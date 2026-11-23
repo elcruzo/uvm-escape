@@ -1,0 +1,49 @@
+# uvm-escape
+
+> Active formal conformance checking of UVM scoreboards and monitors. A production UVM checker is the artifact under verification: its accept/reject decisions are compared against a specification oracle formalised from documentation only, and bounded model checking (SymbiYosys, Yosys, Z3) searches for traces where the checker accepts spec-illegal behaviour (scoreboard escape) or rejects legal behaviour (false alarm). First target: OpenTitan PWM at two pinned commits. Status 2026-11-23: inputs pinned and real RTL simulating under Verilator; spec oracle, checker models and UVM replay engine in progress; no conformance results exist.
+
+All paths are relative to the repository root. Evidence labels used throughout: verified, secondhand, hypothesis.
+
+## Start here
+
+- [README.md](README.md): overview, product-machine diagram, status table, quickstart, repository map, prior art, threats to validity
+- [AGENTS.md](AGENTS.md): operating manual for coding agents: ground rules, oracle access list, environment, canonical commands, directory ownership, writing standard
+- [MEMORY.md](MEMORY.md): dated decisions with reasons, known pitfalls, open questions
+
+## Method
+
+- [docs/RESEARCH_PLAN.md](docs/RESEARCH_PLAN.md): research question, positioning, method, fidelity chain, success criteria
+- [docs/SELF_REVIEW_01.md](docs/SELF_REVIEW_01.md): audit of the first session; errors corrected, assumptions re-tested, methodological weaknesses
+- [harness/INTERFACE.md](harness/INTERFACE.md): shared port list, scenario v1 and v2, unsound/incomplete queries, sampling convention
+- [docs/GLOSSARY.md](docs/GLOSSARY.md): definitions (scoreboard escape, unsound, incomplete, oracle anchoring, conformance, BMC)
+
+## Code
+
+- [Makefile](Makefile): targets setup, rtl-trace, lint, clean
+- [scripts/setup.sh](scripts/setup.sh): recreates third_party/, .venv and build/ipgen from pinned commits
+- [rtl_harness/run_rtl.py](rtl_harness/run_rtl.py): builds and runs the real OpenTitan pwm_core under Verilator; flags --out --variant master|eg --n-cycles --cntr-en-at --en-wr-at key=value
+- [rtl_harness/pwm_rtl_wrap.sv](rtl_harness/pwm_rtl_wrap.sv): wrapper that drives pwm_core with emulated register writes
+- [rtl_harness/trace_tb.sv](rtl_harness/trace_tb.sv): testbench that writes the canonical trace
+- [tools/trace.py](tools/trace.py): canonical trace format reader, writer, printer
+
+## Inputs
+
+- [artifacts/opentitan_pwm/PROVENANCE.txt](artifacts/opentitan_pwm/PROVENANCE.txt): pinned commits and rendering of the vendored OpenTitan PWM files
+- [artifacts/opentitan_pwm/master/dv/env/pwm_scoreboard.sv](artifacts/opentitan_pwm/master/dv/env/pwm_scoreboard.sv): master scoreboard under study
+- [artifacts/opentitan_pwm/master/pwm_monitor/pwm_monitor.sv](artifacts/opentitan_pwm/master/pwm_monitor/pwm_monitor.sv): master monitor under study
+- [artifacts/opentitan_pwm/earlgrey_1.0.0/dv/env/pwm_scoreboard.sv](artifacts/opentitan_pwm/earlgrey_1.0.0/dv/env/pwm_scoreboard.sv): earlgrey_1.0.0 scoreboard under study
+- [artifacts/opentitan_pwm/master/doc/theory_of_operation.md](artifacts/opentitan_pwm/master/doc/theory_of_operation.md): specification text the oracle is derived from
+- [artifacts/opentitan_pwm/LICENSE](artifacts/opentitan_pwm/LICENSE): Apache-2.0 licence of the vendored files
+
+## In progress (not yet reviewed)
+
+- spec/: spec oracle derived from documentation only
+- checker_models/: synthesizable ports of the monitors and scoreboards
+- harness/replay/: replay of traces through the real UVM classes
+
+## Optional
+
+- [CONTRIBUTING.md](CONTRIBUTING.md): contribution rules
+- [CITATION.cff](CITATION.cff): citation metadata (author placeholder)
+- [docs/NAMING.md](docs/NAMING.md): name candidates and collision check
+- [docs/REPORT_TEMPLATE.md](docs/REPORT_TEMPLATE.md): fixed skeleton for session reports

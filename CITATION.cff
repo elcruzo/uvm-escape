@@ -1,0 +1,30 @@
+# Citation metadata for uvm-escape.
+# TODO(owner): replace the placeholder author below with the real author list
+#              (family-names / given-names / orcid). The author name has not been invented.
+# TODO(owner): update repository-code and url after the GitHub repository is renamed
+#              (see docs/NAMING.md, Section 6).
+# TODO(owner): add a `license:` field once the top-level licence is decided.
+cff-version: 1.2.0
+message: "If you use this software, please cite it using the metadata below and include the commit hash."
+type: software
+title: "uvm-escape: active formal conformance checking of UVM scoreboards and monitors"
+abstract: >-
+  Treats a production UVM checker (monitor and scoreboard) as the artifact under verification,
+  compares its accept/reject decisions against an independently formalised specification, and
+  uses bounded model checking to search for traces on which the checker accepts
+  specification-violating behaviour or rejects legal behaviour. First target: OpenTitan PWM.
+  Status at the release date: research code in progress; no conformance results.
+authors:
+  - name: "TODO(owner): author name"
+repository-code: "https://github.com/elcruzo/tapeout-invention"
+url: "https://github.com/elcruzo/tapeout-invention"
+date-released: "2026-11-23"
+keywords:
+  - UVM
+  - scoreboard
+  - formal verification
+  - bounded model checking
+  - conformance checking
+  - hardware verification
+  - SymbiYosys
+  - OpenTitan

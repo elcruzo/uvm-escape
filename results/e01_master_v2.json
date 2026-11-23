@@ -1,0 +1,1650 @@
+{
+ "summary": {
+  "oracle_params": {},
+  "variant": "master",
+  "order": "v2",
+  "n": 400,
+  "seed": 1,
+  "n_violating": 61,
+  "by_requirement": {
+   "REQ-09": 45,
+   "REQ-01": 41,
+   "REQ-16": 38,
+   "REQ-08": 36,
+   "REQ-13": 25,
+   "REQ-07": 22,
+   "REQ-06": 14,
+   "REQ-10": 14,
+   "REQ-22": 13,
+   "REQ-03": 9,
+   "REQ-19": 7,
+   "REQ-21": 6,
+   "REQ-23": 4
+  },
+  "by_mode": {
+   "blink:ok": 63,
+   "blink:viol": 38,
+   "htbt:ok": 79,
+   "htbt:viol": 23,
+   "plain:ok": 197
+  }
+ },
+ "failures": [
+  {
+   "cfg": {
+    "clk_div": 0,
+    "dc_resn": 1,
+    "en": 1,
+    "invert": 0,
+    "phase_delay": 32767,
+    "dc_a": 24367,
+    "dc_b": 15845,
+    "blink_en": 1,
+    "htbt_en": 0,
+    "blink_x": 2,
+    "blink_y": 3
+   },
+   "mode": "blink",
+   "cntr_en_at": 14,
+   "en_wr_at": 25,
+   "n_cycles": 220,
+   "reqs": [
+    "REQ-06",
+    "REQ-09",
+    "REQ-16"
+   ],
+   "first_cycle": 37
+  },
+  {
+   "cfg": {
+    "clk_div": 3,
+    "dc_resn": 1,
+    "en": 1,
+    "invert": 1,
+    "phase_delay": 32768,
+    "dc_a": 50290,
+    "dc_b": 32767,
+    "blink_en": 1,
+    "htbt_en": 1,
+    "blink_x": 2,
+    "blink_y": 16383
+   },
+   "mode": "htbt",
+   "cntr_en_at": 16,
+   "en_wr_at": 31,
+   "n_cycles": 700,
+   "reqs": [
+    "REQ-01",
+    "REQ-08",
+    "REQ-09",
+    "REQ-13",
+    "REQ-21",
+    "REQ-22"
+   ],
+   "first_cycle": 126
+  },
+  {
+   "cfg": {
+    "clk_div": 0,
+    "dc_resn": 3,
+    "en": 1,
+    "invert": 1,
+    "phase_delay": 4969,
+    "dc_a": 22481,
+    "dc_b": 65535,
+    "blink_en": 1,
+    "htbt_en": 0,
+    "blink_x": 0,
+    "blink_y": 3
+   },
+   "mode": "blink",
+   "cntr_en_at": 18,
+   "en_wr_at": 48,
+   "n_cycles": 700,
+   "reqs": [
+    "REQ-07",
+    "REQ-08",
+    "REQ-09",
+    "REQ-13",
+    "REQ-16"
+   ],
+   "first_cycle": 58
+  },
+  {
+   "cfg": {
+    "clk_div": 1,
+    "dc_resn": 3,
+    "en": 1,
+    "invert": 0,
+    "phase_delay": 65535,
+    "dc_a": 64067,
+    "dc_b": 0,
+    "blink_en": 1,
+    "htbt_en": 0,
+    "blink_x": 0,
+    "blink_y": 0
+   },
+   "mode": "blink",
+   "cntr_en_at": 10,
+   "en_wr_at": 56,
+   "n_cycles": 1340,
+   "reqs": [
+    "REQ-01",
+    "REQ-06",
+    "REQ-16"
+   ],
+   "first_cycle": 106
+  },
+  {
+   "cfg": {
+    "clk_div": 2,
+    "dc_resn": 4,
+    "en": 1,
+    "invert": 1,
+    "phase_delay": 32768,
+    "dc_a": 35065,
+    "dc_b": 10973,
+    "blink_en": 1,
+    "htbt_en": 0,
+    "blink_x": 5,
+    "blink_y": 0
+   },
+   "mode": "blink",
+   "cntr_en_at": 15,
+   "en_wr_at": 141,
+   "n_cycles": 3900,
+   "reqs": [
+    "REQ-01",
+    "REQ-08",
+    "REQ-09",
+    "REQ-13",
+    "REQ-16"
+   ],
+   "first_cycle": 752
+  },
+  {
+   "cfg": {
+    "clk_div": 1,
+    "dc_resn": 2,
+    "en": 1,
+    "invert": 0,
+    "phase_delay": 32768,
+    "dc_a": 32768,
+    "dc_b": 26131,
+    "blink_en": 1,
+    "htbt_en": 0,
+    "blink_x": 2,
+    "blink_y": 0
+   },
+   "mode": "blink",
+   "cntr_en_at": 19,
+   "en_wr_at": 39,
+   "n_cycles": 700,
+   "reqs": [
+    "REQ-01",
+    "REQ-08",
+    "REQ-09",
+    "REQ-16"
+   ],
+   "first_cycle": 99
+  },
+  {
+   "cfg": {
+    "clk_div": 0,
+    "dc_resn": 4,
+    "en": 1,
+    "invert": 0,
+    "phase_delay": 6386,
+    "dc_a": 32160,
+    "dc_b": 47392,
+    "blink_en": 1,
+    "htbt_en": 1,
+    "blink_x": 2,
+    "blink_y": 8191
+   },
+   "mode": "htbt",
+   "cntr_en_at": 17,
+   "en_wr_at": 63,
+   "n_cycles": 1340,
+   "reqs": [
+    "REQ-07",
+    "REQ-08",
+    "REQ-09",
+    "REQ-19",
+    "REQ-22"
+   ],
+   "first_cycle": 165
+  },
+  {
+   "cfg": {
+    "clk_div": 0,
+    "dc_resn": 3,
+    "en": 1,
+    "invert": 1,
+    "phase_delay": 32767,
+    "dc_a": 28078,
+    "dc_b": 0,
+    "blink_en": 1,
+    "htbt_en": 1,
+    "blink_x": 2,
+    "blink_y": 38567
+   },
+   "mode": "htbt",
+   "cntr_en_at": 16,
+   "en_wr_at": 50,
+   "n_cycles": 700,
+   "reqs": [
+    "REQ-06",
+    "REQ-08",
+    "REQ-09",
+    "REQ-13",
+    "REQ-21",
+    "REQ-23"
+   ],
+   "first_cycle": 105
+  },
+  {
+   "cfg": {
+    "clk_div": 3,
+    "dc_resn": 1,
+    "en": 1,
+    "invert": 1,
+    "phase_delay": 32768,
+    "dc_a": 62933,
+    "dc_b": 32767,
+    "blink_en": 1,
+    "htbt_en": 1,
+    "blink_x": 2,
+    "blink_y": 16383
+   },
+   "mode": "htbt",
+   "cntr_en_at": 15,
+   "en_wr_at": 33,
+   "n_cycles": 700,
+   "reqs": [
+    "REQ-01",
+    "REQ-08",
+    "REQ-09",
+    "REQ-13",
+    "REQ-21",
+    "REQ-22"
+   ],
+   "first_cycle": 141
+  },
+  {
+   "cfg": {
+    "clk_div": 0,
+    "dc_resn": 4,
+    "en": 1,
+    "invert": 1,
+    "phase_delay": 22555,
+    "dc_a": 15222,
+    "dc_b": 32767,
+    "blink_en": 1,
+    "htbt_en": 0,
+    "blink_x": 0,
+    "blink_y": 1
+   },
+   "mode": "blink",
+   "cntr_en_at": 17,
+   "en_wr_at": 48,
+   "n_cycles": 1340,
+   "reqs": [
+    "REQ-07",
+    "REQ-08",
+    "REQ-09",
+    "REQ-13",
+    "REQ-16"
+   ],
+   "first_cycle": 69
+  },
+  {
+   "cfg": {
+    "clk_div": 3,
+    "dc_resn": 4,
+    "en": 1,
+    "invert": 1,
+    "phase_delay": 58390,
+    "dc_a": 0,
+    "dc_b": 32767,
+    "blink_en": 1,
+    "htbt_en": 0,
+    "blink_x": 1,
+    "blink_y": 0
+   },
+   "mode": "blink",
+   "cntr_en_at": 10,
+   "en_wr_at": 208,
+   "n_cycles": 5180,
+   "reqs": [
+    "REQ-01",
+    "REQ-09",
+    "REQ-10",
+    "REQ-13",
+    "REQ-16"
+   ],
+   "first_cycle": 508
+  },
+  {
+   "cfg": {
+    "clk_div": 2,
+    "dc_resn": 2,
+    "en": 1,
+    "invert": 1,
+    "phase_delay": 31432,
+    "dc_a": 0,
+    "dc_b": 32767,
+    "blink_en": 1,
+    "htbt_en": 0,
+    "blink_x": 1,
+    "blink_y": 2
+   },
+   "mode": "blink",
+   "cntr_en_at": 18,
+   "en_wr_at": 28,
+   "n_cycles": 1020,
+   "reqs": [
+    "REQ-01",
+    "REQ-09",
+    "REQ-10",
+    "REQ-13",
+    "REQ-16"
+   ],
+   "first_cycle": 77
+  },
+  {
+   "cfg": {
+    "clk_div": 0,
+    "dc_resn": 4,
+    "en": 1,
+    "invert": 1,
+    "phase_delay": 0,
+    "dc_a": 51976,
+    "dc_b": 0,
+    "blink_en": 1,
+    "htbt_en": 0,
+    "blink_x": 0,
+    "blink_y": 0
+   },
+   "mode": "blink",
+   "cntr_en_at": 18,
+   "en_wr_at": 43,
+   "n_cycles": 1340,
+   "reqs": [
+    "REQ-03",
+    "REQ-06",
+    "REQ-08",
+    "REQ-13",
+    "REQ-16"
+   ],
+   "first_cycle": 52
+  },
+  {
+   "cfg": {
+    "clk_div": 0,
+    "dc_resn": 3,
+    "en": 1,
+    "invert": 1,
+    "phase_delay": 32767,
+    "dc_a": 65535,
+    "dc_b": 46774,
+    "blink_en": 1,
+    "htbt_en": 1,
+    "blink_x": 0,
+    "blink_y": 39038
+   },
+   "mode": "htbt",
+   "cntr_en_at": 10,
+   "en_wr_at": 35,
+   "n_cycles": 700,
+   "reqs": [
+    "REQ-08",
+    "REQ-09",
+    "REQ-13",
+    "REQ-21",
+    "REQ-22"
+   ],
+   "first_cycle": 57
+  },
+  {
+   "cfg": {
+    "clk_div": 0,
+    "dc_resn": 3,
+    "en": 1,
+    "invert": 0,
+    "phase_delay": 32768,
+    "dc_a": 32767,
+    "dc_b": 0,
+    "blink_en": 1,
+    "htbt_en": 0,
+    "blink_x": 0,
+    "blink_y": 1
+   },
+   "mode": "blink",
+   "cntr_en_at": 9,
+   "en_wr_at": 19,
+   "n_cycles": 700,
+   "reqs": [
+    "REQ-06",
+    "REQ-08",
+    "REQ-16"
+   ],
+   "first_cycle": 35
+  },
+  {
+   "cfg": {
+    "clk_div": 3,
+    "dc_resn": 3,
+    "en": 1,
+    "invert": 1,
+    "phase_delay": 14877,
+    "dc_a": 32768,
+    "dc_b": 44131,
+    "blink_en": 1,
+    "htbt_en": 1,
+    "blink_x": 0,
+    "blink_y": 16383
+   },
+   "mode": "htbt",
+   "cntr_en_at": 9,
+   "en_wr_at": 136,
+   "n_cycles": 2620,
+   "reqs": [
+    "REQ-01",
+    "REQ-07",
+    "REQ-08",
+    "REQ-09",
+    "REQ-13",
+    "REQ-22"
+   ],
+   "first_cycle": 183
+  },
+  {
+   "cfg": {
+    "clk_div": 0,
+    "dc_resn": 3,
+    "en": 1,
+    "invert": 1,
+    "phase_delay": 32767,
+    "dc_a": 0,
+    "dc_b": 32767,
+    "blink_en": 1,
+    "htbt_en": 0,
+    "blink_x": 0,
+    "blink_y": 3
+   },
+   "mode": "blink",
+   "cntr_en_at": 19,
+   "en_wr_at": 63,
+   "n_cycles": 700,
+   "reqs": [
+    "REQ-09",
+    "REQ-10",
+    "REQ-13",
+    "REQ-16"
+   ],
+   "first_cycle": 76
+  },
+  {
+   "cfg": {
+    "clk_div": 3,
+    "dc_resn": 2,
+    "en": 1,
+    "invert": 0,
+    "phase_delay": 0,
+    "dc_a": 16825,
+    "dc_b": 38573,
+    "blink_en": 1,
+    "htbt_en": 0,
+    "blink_x": 0,
+    "blink_y": 0
+   },
+   "mode": "blink",
+   "cntr_en_at": 19,
+   "en_wr_at": 110,
+   "n_cycles": 1340,
+   "reqs": [
+    "REQ-01",
+    "REQ-07",
+    "REQ-08",
+    "REQ-09",
+    "REQ-16"
+   ],
+   "first_cycle": 125
+  },
+  {
+   "cfg": {
+    "clk_div": 3,
+    "dc_resn": 3,
+    "en": 1,
+    "invert": 0,
+    "phase_delay": 0,
+    "dc_a": 64473,
+    "dc_b": 32767,
+    "blink_en": 1,
+    "htbt_en": 0,
+    "blink_x": 0,
+    "blink_y": 0
+   },
+   "mode": "blink",
+   "cntr_en_at": 17,
+   "en_wr_at": 151,
+   "n_cycles": 2620,
+   "reqs": [
+    "REQ-01",
+    "REQ-08",
+    "REQ-09",
+    "REQ-16"
+   ],
+   "first_cycle": 239
+  },
+  {
+   "cfg": {
+    "clk_div": 3,
+    "dc_resn": 3,
+    "en": 1,
+    "invert": 0,
+    "phase_delay": 32767,
+    "dc_a": 4276,
+    "dc_b": 65535,
+    "blink_en": 1,
+    "htbt_en": 0,
+    "blink_x": 1,
+    "blink_y": 2
+   },
+   "mode": "blink",
+   "cntr_en_at": 11,
+   "en_wr_at": 106,
+   "n_cycles": 2620,
+   "reqs": [
+    "REQ-01",
+    "REQ-07",
+    "REQ-08",
+    "REQ-09",
+    "REQ-16"
+   ],
+   "first_cycle": 237
+  },
+  {
+   "cfg": {
+    "clk_div": 0,
+    "dc_resn": 1,
+    "en": 1,
+    "invert": 0,
+    "phase_delay": 32767,
+    "dc_a": 32768,
+    "dc_b": 0,
+    "blink_en": 1,
+    "htbt_en": 0,
+    "blink_x": 2,
+    "blink_y": 3
+   },
+   "mode": "blink",
+   "cntr_en_at": 11,
+   "en_wr_at": 18,
+   "n_cycles": 220,
+   "reqs": [
+    "REQ-06",
+    "REQ-08",
+    "REQ-09",
+    "REQ-16"
+   ],
+   "first_cycle": 30
+  },
+  {
+   "cfg": {
+    "clk_div": 3,
+    "dc_resn": 2,
+    "en": 1,
+    "invert": 1,
+    "phase_delay": 32768,
+    "dc_a": 0,
+    "dc_b": 52036,
+    "blink_en": 1,
+    "htbt_en": 1,
+    "blink_x": 3,
+    "blink_y": 8191
+   },
+   "mode": "htbt",
+   "cntr_en_at": 15,
+   "en_wr_at": 37,
+   "n_cycles": 1340,
+   "reqs": [
+    "REQ-01",
+    "REQ-07",
+    "REQ-10",
+    "REQ-13"
+   ],
+   "first_cycle": 161
+  },
+  {
+   "cfg": {
+    "clk_div": 0,
+    "dc_resn": 4,
+    "en": 1,
+    "invert": 1,
+    "phase_delay": 0,
+    "dc_a": 32768,
+    "dc_b": 58377,
+    "blink_en": 1,
+    "htbt_en": 0,
+    "blink_x": 3,
+    "blink_y": 5
+   },
+   "mode": "blink",
+   "cntr_en_at": 15,
+   "en_wr_at": 103,
+   "n_cycles": 1340,
+   "reqs": [
+    "REQ-07",
+    "REQ-08",
+    "REQ-13",
+    "REQ-16"
+   ],
+   "first_cycle": 225
+  },
+  {
+   "cfg": {
+    "clk_div": 0,
+    "dc_resn": 3,
+    "en": 1,
+    "invert": 0,
+    "phase_delay": 0,
+    "dc_a": 11469,
+    "dc_b": 0,
+    "blink_en": 1,
+    "htbt_en": 0,
+    "blink_x": 2,
+    "blink_y": 0
+   },
+   "mode": "blink",
+   "cntr_en_at": 17,
+   "en_wr_at": 47,
+   "n_cycles": 700,
+   "reqs": [
+    "REQ-03",
+    "REQ-06",
+    "REQ-08",
+    "REQ-16"
+   ],
+   "first_cycle": 83
+  },
+  {
+   "cfg": {
+    "clk_div": 2,
+    "dc_resn": 3,
+    "en": 1,
+    "invert": 1,
+    "phase_delay": 3798,
+    "dc_a": 65535,
+    "dc_b": 32767,
+    "blink_en": 1,
+    "htbt_en": 0,
+    "blink_x": 3,
+    "blink_y": 1
+   },
+   "mode": "blink",
+   "cntr_en_at": 16,
+   "en_wr_at": 63,
+   "n_cycles": 1980,
+   "reqs": [
+    "REQ-01",
+    "REQ-08",
+    "REQ-09",
+    "REQ-13",
+    "REQ-16"
+   ],
+   "first_cycle": 231
+  },
+  {
+   "cfg": {
+    "clk_div": 3,
+    "dc_resn": 3,
+    "en": 1,
+    "invert": 0,
+    "phase_delay": 22231,
+    "dc_a": 0,
+    "dc_b": 65535,
+    "blink_en": 1,
+    "htbt_en": 0,
+    "blink_x": 0,
+    "blink_y": 0
+   },
+   "mode": "blink",
+   "cntr_en_at": 9,
+   "en_wr_at": 140,
+   "n_cycles": 2620,
+   "reqs": [
+    "REQ-01",
+    "REQ-10",
+    "REQ-16"
+   ],
+   "first_cycle": 223
+  },
+  {
+   "cfg": {
+    "clk_div": 1,
+    "dc_resn": 1,
+    "en": 1,
+    "invert": 0,
+    "phase_delay": 0,
+    "dc_a": 1376,
+    "dc_b": 65535,
+    "blink_en": 1,
+    "htbt_en": 0,
+    "blink_x": 1,
+    "blink_y": 3
+   },
+   "mode": "blink",
+   "cntr_en_at": 12,
+   "en_wr_at": 18,
+   "n_cycles": 380,
+   "reqs": [
+    "REQ-01",
+    "REQ-03",
+    "REQ-09",
+    "REQ-10",
+    "REQ-16"
+   ],
+   "first_cycle": 30
+  },
+  {
+   "cfg": {
+    "clk_div": 2,
+    "dc_resn": 3,
+    "en": 1,
+    "invert": 0,
+    "phase_delay": 32768,
+    "dc_a": 32767,
+    "dc_b": 23706,
+    "blink_en": 1,
+    "htbt_en": 0,
+    "blink_x": 4,
+    "blink_y": 0
+   },
+   "mode": "blink",
+   "cntr_en_at": 8,
+   "en_wr_at": 118,
+   "n_cycles": 1980,
+   "reqs": [
+    "REQ-01",
+    "REQ-08",
+    "REQ-09",
+    "REQ-16"
+   ],
+   "first_cycle": 385
+  },
+  {
+   "cfg": {
+    "clk_div": 0,
+    "dc_resn": 1,
+    "en": 1,
+    "invert": 0,
+    "phase_delay": 52281,
+    "dc_a": 61872,
+    "dc_b": 13470,
+    "blink_en": 1,
+    "htbt_en": 0,
+    "blink_x": 0,
+    "blink_y": 0
+   },
+   "mode": "blink",
+   "cntr_en_at": 8,
+   "en_wr_at": 15,
+   "n_cycles": 220,
+   "reqs": [
+    "REQ-06",
+    "REQ-09",
+    "REQ-16"
+   ],
+   "first_cycle": 21
+  },
+  {
+   "cfg": {
+    "clk_div": 3,
+    "dc_resn": 3,
+    "en": 1,
+    "invert": 0,
+    "phase_delay": 32768,
+    "dc_a": 0,
+    "dc_b": 65535,
+    "blink_en": 1,
+    "htbt_en": 1,
+    "blink_x": 5,
+    "blink_y": 16383
+   },
+   "mode": "htbt",
+   "cntr_en_at": 11,
+   "en_wr_at": 136,
+   "n_cycles": 2620,
+   "reqs": [
+    "REQ-01",
+    "REQ-07",
+    "REQ-08",
+    "REQ-10"
+   ],
+   "first_cycle": 493
+  },
+  {
+   "cfg": {
+    "clk_div": 1,
+    "dc_resn": 3,
+    "en": 1,
+    "invert": 0,
+    "phase_delay": 7048,
+    "dc_a": 32768,
+    "dc_b": 55483,
+    "blink_en": 1,
+    "htbt_en": 0,
+    "blink_x": 0,
+    "blink_y": 0
+   },
+   "mode": "blink",
+   "cntr_en_at": 19,
+   "en_wr_at": 97,
+   "n_cycles": 1340,
+   "reqs": [
+    "REQ-01",
+    "REQ-07",
+    "REQ-08",
+    "REQ-09",
+    "REQ-16"
+   ],
+   "first_cycle": 135
+  },
+  {
+   "cfg": {
+    "clk_div": 0,
+    "dc_resn": 1,
+    "en": 1,
+    "invert": 1,
+    "phase_delay": 32767,
+    "dc_a": 65535,
+    "dc_b": 0,
+    "blink_en": 1,
+    "htbt_en": 0,
+    "blink_x": 0,
+    "blink_y": 2
+   },
+   "mode": "blink",
+   "cntr_en_at": 14,
+   "en_wr_at": 21,
+   "n_cycles": 220,
+   "reqs": [
+    "REQ-06",
+    "REQ-08",
+    "REQ-13",
+    "REQ-16"
+   ],
+   "first_cycle": 25
+  },
+  {
+   "cfg": {
+    "clk_div": 1,
+    "dc_resn": 1,
+    "en": 1,
+    "invert": 0,
+    "phase_delay": 560,
+    "dc_a": 32767,
+    "dc_b": 55527,
+    "blink_en": 1,
+    "htbt_en": 1,
+    "blink_x": 2,
+    "blink_y": 25372
+   },
+   "mode": "htbt",
+   "cntr_en_at": 14,
+   "en_wr_at": 29,
+   "n_cycles": 380,
+   "reqs": [
+    "REQ-01",
+    "REQ-07",
+    "REQ-08",
+    "REQ-09",
+    "REQ-22"
+   ],
+   "first_cycle": 50
+  },
+  {
+   "cfg": {
+    "clk_div": 2,
+    "dc_resn": 2,
+    "en": 1,
+    "invert": 0,
+    "phase_delay": 36908,
+    "dc_a": 1341,
+    "dc_b": 41338,
+    "blink_en": 1,
+    "htbt_en": 0,
+    "blink_x": 0,
+    "blink_y": 3
+   },
+   "mode": "blink",
+   "cntr_en_at": 9,
+   "en_wr_at": 64,
+   "n_cycles": 1020,
+   "reqs": [
+    "REQ-01",
+    "REQ-09",
+    "REQ-10",
+    "REQ-16"
+   ],
+   "first_cycle": 95
+  },
+  {
+   "cfg": {
+    "clk_div": 3,
+    "dc_resn": 4,
+    "en": 1,
+    "invert": 0,
+    "phase_delay": 65535,
+    "dc_a": 64598,
+    "dc_b": 0,
+    "blink_en": 1,
+    "htbt_en": 1,
+    "blink_x": 2,
+    "blink_y": 17018
+   },
+   "mode": "htbt",
+   "cntr_en_at": 19,
+   "en_wr_at": 282,
+   "n_cycles": 5180,
+   "reqs": [
+    "REQ-01",
+    "REQ-06",
+    "REQ-09",
+    "REQ-21",
+    "REQ-23"
+   ],
+   "first_cycle": 1937
+  },
+  {
+   "cfg": {
+    "clk_div": 2,
+    "dc_resn": 1,
+    "en": 1,
+    "invert": 1,
+    "phase_delay": 32768,
+    "dc_a": 26849,
+    "dc_b": 65535,
+    "blink_en": 1,
+    "htbt_en": 1,
+    "blink_x": 3,
+    "blink_y": 8191
+   },
+   "mode": "htbt",
+   "cntr_en_at": 19,
+   "en_wr_at": 51,
+   "n_cycles": 540,
+   "reqs": [
+    "REQ-01",
+    "REQ-07",
+    "REQ-09",
+    "REQ-13",
+    "REQ-19"
+   ],
+   "first_cycle": 102
+  },
+  {
+   "cfg": {
+    "clk_div": 0,
+    "dc_resn": 4,
+    "en": 1,
+    "invert": 1,
+    "phase_delay": 0,
+    "dc_a": 0,
+    "dc_b": 36920,
+    "blink_en": 1,
+    "htbt_en": 1,
+    "blink_x": 1,
+    "blink_y": 16383
+   },
+   "mode": "htbt",
+   "cntr_en_at": 8,
+   "en_wr_at": 95,
+   "n_cycles": 1340,
+   "reqs": [
+    "REQ-03",
+    "REQ-07",
+    "REQ-08",
+    "REQ-10",
+    "REQ-13",
+    "REQ-19",
+    "REQ-22"
+   ],
+   "first_cycle": 138
+  },
+  {
+   "cfg": {
+    "clk_div": 1,
+    "dc_resn": 3,
+    "en": 1,
+    "invert": 1,
+    "phase_delay": 0,
+    "dc_a": 32768,
+    "dc_b": 7662,
+    "blink_en": 1,
+    "htbt_en": 0,
+    "blink_x": 2,
+    "blink_y": 0
+   },
+   "mode": "blink",
+   "cntr_en_at": 15,
+   "en_wr_at": 58,
+   "n_cycles": 1340,
+   "reqs": [
+    "REQ-01",
+    "REQ-08",
+    "REQ-09",
+    "REQ-13",
+    "REQ-16"
+   ],
+   "first_cycle": 147
+  },
+  {
+   "cfg": {
+    "clk_div": 2,
+    "dc_resn": 2,
+    "en": 1,
+    "invert": 1,
+    "phase_delay": 2360,
+    "dc_a": 11527,
+    "dc_b": 47677,
+    "blink_en": 1,
+    "htbt_en": 0,
+    "blink_x": 0,
+    "blink_y": 0
+   },
+   "mode": "blink",
+   "cntr_en_at": 14,
+   "en_wr_at": 22,
+   "n_cycles": 1020,
+   "reqs": [
+    "REQ-01",
+    "REQ-07",
+    "REQ-08",
+    "REQ-09",
+    "REQ-13",
+    "REQ-16"
+   ],
+   "first_cycle": 43
+  },
+  {
+   "cfg": {
+    "clk_div": 1,
+    "dc_resn": 0,
+    "en": 1,
+    "invert": 1,
+    "phase_delay": 32768,
+    "dc_a": 32767,
+    "dc_b": 32768,
+    "blink_en": 1,
+    "htbt_en": 0,
+    "blink_x": 4,
+    "blink_y": 0
+   },
+   "mode": "blink",
+   "cntr_en_at": 10,
+   "en_wr_at": 24,
+   "n_cycles": 220,
+   "reqs": [
+    "REQ-01",
+    "REQ-09",
+    "REQ-10",
+    "REQ-13",
+    "REQ-16"
+   ],
+   "first_cycle": 46
+  },
+  {
+   "cfg": {
+    "clk_div": 1,
+    "dc_resn": 3,
+    "en": 1,
+    "invert": 0,
+    "phase_delay": 0,
+    "dc_a": 32767,
+    "dc_b": 32767,
+    "blink_en": 1,
+    "htbt_en": 1,
+    "blink_x": 0,
+    "blink_y": 2047
+   },
+   "mode": "htbt",
+   "cntr_en_at": 10,
+   "en_wr_at": 39,
+   "n_cycles": 1340,
+   "reqs": [
+    "REQ-01",
+    "REQ-22"
+   ],
+   "first_cycle": 90
+  },
+  {
+   "cfg": {
+    "clk_div": 3,
+    "dc_resn": 0,
+    "en": 1,
+    "invert": 1,
+    "phase_delay": 37610,
+    "dc_a": 0,
+    "dc_b": 65535,
+    "blink_en": 1,
+    "htbt_en": 1,
+    "blink_x": 1,
+    "blink_y": 14625
+   },
+   "mode": "htbt",
+   "cntr_en_at": 12,
+   "en_wr_at": 19,
+   "n_cycles": 380,
+   "reqs": [
+    "REQ-01",
+    "REQ-09",
+    "REQ-10",
+    "REQ-13",
+    "REQ-19"
+   ],
+   "first_cycle": 66
+  },
+  {
+   "cfg": {
+    "clk_div": 1,
+    "dc_resn": 2,
+    "en": 1,
+    "invert": 0,
+    "phase_delay": 559,
+    "dc_a": 32768,
+    "dc_b": 0,
+    "blink_en": 1,
+    "htbt_en": 1,
+    "blink_x": 1,
+    "blink_y": 0
+   },
+   "mode": "htbt",
+   "cntr_en_at": 19,
+   "en_wr_at": 40,
+   "n_cycles": 700,
+   "reqs": [
+    "REQ-01",
+    "REQ-08"
+   ],
+   "first_cycle": 75
+  },
+  {
+   "cfg": {
+    "clk_div": 3,
+    "dc_resn": 4,
+    "en": 1,
+    "invert": 0,
+    "phase_delay": 24636,
+    "dc_a": 0,
+    "dc_b": 0,
+    "blink_en": 1,
+    "htbt_en": 1,
+    "blink_x": 1,
+    "blink_y": 2047
+   },
+   "mode": "htbt",
+   "cntr_en_at": 18,
+   "en_wr_at": 383,
+   "n_cycles": 5180,
+   "reqs": [
+    "REQ-01",
+    "REQ-09",
+    "REQ-22"
+   ],
+   "first_cycle": 708
+  },
+  {
+   "cfg": {
+    "clk_div": 1,
+    "dc_resn": 1,
+    "en": 1,
+    "invert": 0,
+    "phase_delay": 65535,
+    "dc_a": 0,
+    "dc_b": 30479,
+    "blink_en": 1,
+    "htbt_en": 1,
+    "blink_x": 2,
+    "blink_y": 16383
+   },
+   "mode": "htbt",
+   "cntr_en_at": 9,
+   "en_wr_at": 25,
+   "n_cycles": 380,
+   "reqs": [
+    "REQ-01",
+    "REQ-03",
+    "REQ-07",
+    "REQ-09",
+    "REQ-22"
+   ],
+   "first_cycle": 75
+  },
+  {
+   "cfg": {
+    "clk_div": 0,
+    "dc_resn": 1,
+    "en": 1,
+    "invert": 0,
+    "phase_delay": 5269,
+    "dc_a": 32768,
+    "dc_b": 45201,
+    "blink_en": 1,
+    "htbt_en": 1,
+    "blink_x": 4,
+    "blink_y": 16383
+   },
+   "mode": "htbt",
+   "cntr_en_at": 10,
+   "en_wr_at": 16,
+   "n_cycles": 220,
+   "reqs": [
+    "REQ-07",
+    "REQ-09",
+    "REQ-22"
+   ],
+   "first_cycle": 38
+  },
+  {
+   "cfg": {
+    "clk_div": 1,
+    "dc_resn": 3,
+    "en": 1,
+    "invert": 0,
+    "phase_delay": 34027,
+    "dc_a": 32767,
+    "dc_b": 0,
+    "blink_en": 1,
+    "htbt_en": 0,
+    "blink_x": 3,
+    "blink_y": 3
+   },
+   "mode": "blink",
+   "cntr_en_at": 11,
+   "en_wr_at": 20,
+   "n_cycles": 1340,
+   "reqs": [
+    "REQ-01",
+    "REQ-06",
+    "REQ-08",
+    "REQ-09",
+    "REQ-16"
+   ],
+   "first_cycle": 157
+  },
+  {
+   "cfg": {
+    "clk_div": 2,
+    "dc_resn": 3,
+    "en": 1,
+    "invert": 0,
+    "phase_delay": 0,
+    "dc_a": 32767,
+    "dc_b": 32768,
+    "blink_en": 1,
+    "htbt_en": 0,
+    "blink_x": 3,
+    "blink_y": 2
+   },
+   "mode": "blink",
+   "cntr_en_at": 16,
+   "en_wr_at": 43,
+   "n_cycles": 1980,
+   "reqs": [
+    "REQ-01",
+    "REQ-07",
+    "REQ-09",
+    "REQ-16"
+   ],
+   "first_cycle": 231
+  },
+  {
+   "cfg": {
+    "clk_div": 2,
+    "dc_resn": 4,
+    "en": 1,
+    "invert": 0,
+    "phase_delay": 30795,
+    "dc_a": 10483,
+    "dc_b": 32768,
+    "blink_en": 1,
+    "htbt_en": 0,
+    "blink_x": 1,
+    "blink_y": 2
+   },
+   "mode": "blink",
+   "cntr_en_at": 15,
+   "en_wr_at": 224,
+   "n_cycles": 3900,
+   "reqs": [
+    "REQ-01",
+    "REQ-07",
+    "REQ-08",
+    "REQ-09",
+    "REQ-16"
+   ],
+   "first_cycle": 461
+  },
+  {
+   "cfg": {
+    "clk_div": 0,
+    "dc_resn": 3,
+    "en": 1,
+    "invert": 0,
+    "phase_delay": 0,
+    "dc_a": 50239,
+    "dc_b": 32767,
+    "blink_en": 1,
+    "htbt_en": 0,
+    "blink_x": 2,
+    "blink_y": 1
+   },
+   "mode": "blink",
+   "cntr_en_at": 8,
+   "en_wr_at": 33,
+   "n_cycles": 700,
+   "reqs": [
+    "REQ-08",
+    "REQ-09",
+    "REQ-16"
+   ],
+   "first_cycle": 81
+  },
+  {
+   "cfg": {
+    "clk_div": 0,
+    "dc_resn": 1,
+    "en": 1,
+    "invert": 0,
+    "phase_delay": 0,
+    "dc_a": 32768,
+    "dc_b": 0,
+    "blink_en": 1,
+    "htbt_en": 0,
+    "blink_x": 3,
+    "blink_y": 2
+   },
+   "mode": "blink",
+   "cntr_en_at": 11,
+   "en_wr_at": 25,
+   "n_cycles": 220,
+   "reqs": [
+    "REQ-03",
+    "REQ-06",
+    "REQ-08",
+    "REQ-16"
+   ],
+   "first_cycle": 41
+  },
+  {
+   "cfg": {
+    "clk_div": 3,
+    "dc_resn": 2,
+    "en": 1,
+    "invert": 0,
+    "phase_delay": 31035,
+    "dc_a": 32768,
+    "dc_b": 32767,
+    "blink_en": 1,
+    "htbt_en": 0,
+    "blink_x": 3,
+    "blink_y": 3
+   },
+   "mode": "blink",
+   "cntr_en_at": 8,
+   "en_wr_at": 93,
+   "n_cycles": 1340,
+   "reqs": [
+    "REQ-01",
+    "REQ-08",
+    "REQ-09",
+    "REQ-16"
+   ],
+   "first_cycle": 226
+  },
+  {
+   "cfg": {
+    "clk_div": 2,
+    "dc_resn": 1,
+    "en": 1,
+    "invert": 0,
+    "phase_delay": 32768,
+    "dc_a": 32768,
+    "dc_b": 32768,
+    "blink_en": 1,
+    "htbt_en": 1,
+    "blink_x": 5,
+    "blink_y": 17073
+   },
+   "mode": "htbt",
+   "cntr_en_at": 17,
+   "en_wr_at": 33,
+   "n_cycles": 540,
+   "reqs": [
+    "REQ-01",
+    "REQ-03",
+    "REQ-22"
+   ],
+   "first_cycle": 115
+  },
+  {
+   "cfg": {
+    "clk_div": 0,
+    "dc_resn": 4,
+    "en": 1,
+    "invert": 1,
+    "phase_delay": 65535,
+    "dc_a": 1510,
+    "dc_b": 64764,
+    "blink_en": 1,
+    "htbt_en": 0,
+    "blink_x": 3,
+    "blink_y": 3
+   },
+   "mode": "blink",
+   "cntr_en_at": 11,
+   "en_wr_at": 98,
+   "n_cycles": 1340,
+   "reqs": [
+    "REQ-10",
+    "REQ-13",
+    "REQ-16"
+   ],
+   "first_cycle": 236
+  },
+  {
+   "cfg": {
+    "clk_div": 2,
+    "dc_resn": 0,
+    "en": 1,
+    "invert": 0,
+    "phase_delay": 32768,
+    "dc_a": 32768,
+    "dc_b": 32767,
+    "blink_en": 1,
+    "htbt_en": 0,
+    "blink_x": 1,
+    "blink_y": 5
+   },
+   "mode": "blink",
+   "cntr_en_at": 10,
+   "en_wr_at": 26,
+   "n_cycles": 300,
+   "reqs": [
+    "REQ-01",
+    "REQ-06",
+    "REQ-09",
+    "REQ-16"
+   ],
+   "first_cycle": 39
+  },
+  {
+   "cfg": {
+    "clk_div": 1,
+    "dc_resn": 0,
+    "en": 1,
+    "invert": 0,
+    "phase_delay": 32767,
+    "dc_a": 25758,
+    "dc_b": 65535,
+    "blink_en": 1,
+    "htbt_en": 0,
+    "blink_x": 0,
+    "blink_y": 0
+   },
+   "mode": "blink",
+   "cntr_en_at": 14,
+   "en_wr_at": 24,
+   "n_cycles": 220,
+   "reqs": [
+    "REQ-01",
+    "REQ-03",
+    "REQ-10",
+    "REQ-16"
+   ],
+   "first_cycle": 28
+  },
+  {
+   "cfg": {
+    "clk_div": 2,
+    "dc_resn": 2,
+    "en": 1,
+    "invert": 1,
+    "phase_delay": 32767,
+    "dc_a": 32767,
+    "dc_b": 53769,
+    "blink_en": 1,
+    "htbt_en": 1,
+    "blink_x": 1,
+    "blink_y": 23758
+   },
+   "mode": "htbt",
+   "cntr_en_at": 9,
+   "en_wr_at": 26,
+   "n_cycles": 1020,
+   "reqs": [
+    "REQ-01",
+    "REQ-07",
+    "REQ-08",
+    "REQ-09",
+    "REQ-13",
+    "REQ-22"
+   ],
+   "first_cycle": 77
+  },
+  {
+   "cfg": {
+    "clk_div": 2,
+    "dc_resn": 1,
+    "en": 1,
+    "invert": 1,
+    "phase_delay": 32768,
+    "dc_a": 16900,
+    "dc_b": 64081,
+    "blink_en": 1,
+    "htbt_en": 0,
+    "blink_x": 1,
+    "blink_y": 0
+   },
+   "mode": "blink",
+   "cntr_en_at": 9,
+   "en_wr_at": 23,
+   "n_cycles": 540,
+   "reqs": [
+    "REQ-01",
+    "REQ-07",
+    "REQ-09",
+    "REQ-13",
+    "REQ-16"
+   ],
+   "first_cycle": 56
+  },
+  {
+   "cfg": {
+    "clk_div": 3,
+    "dc_resn": 3,
+    "en": 1,
+    "invert": 0,
+    "phase_delay": 0,
+    "dc_a": 1466,
+    "dc_b": 60151,
+    "blink_en": 1,
+    "htbt_en": 1,
+    "blink_x": 0,
+    "blink_y": 28303
+   },
+   "mode": "htbt",
+   "cntr_en_at": 10,
+   "en_wr_at": 154,
+   "n_cycles": 2620,
+   "reqs": [
+    "REQ-01",
+    "REQ-03",
+    "REQ-07",
+    "REQ-08",
+    "REQ-09",
+    "REQ-10",
+    "REQ-19",
+    "REQ-23"
+   ],
+   "first_cycle": 204
+  },
+  {
+   "cfg": {
+    "clk_div": 0,
+    "dc_resn": 3,
+    "en": 1,
+    "invert": 0,
+    "phase_delay": 32768,
+    "dc_a": 32767,
+    "dc_b": 4585,
+    "blink_en": 1,
+    "htbt_en": 1,
+    "blink_x": 2,
+    "blink_y": 8191
+   },
+   "mode": "htbt",
+   "cntr_en_at": 18,
+   "en_wr_at": 38,
+   "n_cycles": 700,
+   "reqs": [
+    "REQ-06",
+    "REQ-08",
+    "REQ-09",
+    "REQ-19",
+    "REQ-21",
+    "REQ-23"
+   ],
+   "first_cycle": 97
+  },
+  {
+   "cfg": {
+    "clk_div": 2,
+    "dc_resn": 1,
+    "en": 1,
+    "invert": 0,
+    "phase_delay": 25958,
+    "dc_a": 24055,
+    "dc_b": 65535,
+    "blink_en": 1,
+    "htbt_en": 1,
+    "blink_x": 1,
+    "blink_y": 8191
+   },
+   "mode": "htbt",
+   "cntr_en_at": 12,
+   "en_wr_at": 41,
+   "n_cycles": 540,
+   "reqs": [
+    "REQ-01",
+    "REQ-07",
+    "REQ-09",
+    "REQ-19"
+   ],
+   "first_cycle": 92
+  }
+ ]
+}

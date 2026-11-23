@@ -1,0 +1,8 @@
+// Waiver file for `make lint`.
+// The lint target checks the files written for this repository (rtl_harness/*.sv) with -Wall.
+// The vendored and generated OpenTitan sources are compiled only as dependencies; their
+// warnings are outside the control of this repository and are switched off here.
+`verilator_config
+lint_off -file "*/ipgen/*"
+lint_off -file "*third_party/*"
+lint_off -file "*artifacts/opentitan_pwm/*"
