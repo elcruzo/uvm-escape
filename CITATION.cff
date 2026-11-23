@@ -16,8 +16,8 @@ abstract: >-
   Status at the release date: research code in progress; no conformance results.
 authors:
   - name: "TODO(owner): author name"
-repository-code: "https://github.com/elcruzo/tapeout-invention"
-url: "https://github.com/elcruzo/tapeout-invention"
+repository-code: "https://github.com/elcruzo/uvm-escape"
+url: "https://github.com/elcruzo/uvm-escape"
 date-released: "2026-11-23"
 keywords:
   - UVM
