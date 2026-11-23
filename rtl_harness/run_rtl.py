@@ -3,8 +3,8 @@
 
   run_rtl.py --out t.txt [--variant master|<mutant-name>] [--n-cycles N] [--cntr-en-at C] key=val ...
 
-Variants live in build/rtl_<variant>/ ; mutants are registered in rtl_harness/mutants/<name>/
-as replacement copies of pwm_core.sv / pwm_chan.sv.
+Variants: "master", "eg" (earlgrey_1.0.0 RTL), or a mutant registered in
+rtl_harness/mutants/<name>/ (replacement pwm_core.sv / pwm_chan.sv plus base.txt = master|eg).
 """
 import argparse, pathlib, subprocess, sys
 ROOT = pathlib.Path(__file__).resolve().parents[1]
@@ -13,14 +13,18 @@ import trace as T  # noqa: E402
 
 OT = ROOT / "third_party/opentitan"
 GEN = ROOT / "build/ipgen/pwm/rtl"
+EG = ROOT / "artifacts/opentitan_pwm/earlgrey_1.0.0/rtl"
 
 
 def build(variant="master", force=False) -> pathlib.Path:
     mdir = ROOT / f"build/rtl_{variant}"
     exe = mdir / "trace_tb"
-    srcs = {n: GEN / n for n in ["pwm_reg_pkg.sv", "pwm_chan.sv", "pwm_core.sv"]}
-    if variant != "master":
-        for f in (ROOT / "rtl_harness/mutants" / variant).glob("*.sv"):
+    mut = ROOT / "rtl_harness/mutants" / variant
+    base = variant if variant in ("master", "eg") else (mut / "base.txt").read_text().strip()
+    rtl = GEN if base == "master" else EG
+    srcs = {n: rtl / n for n in ["pwm_reg_pkg.sv", "pwm_chan.sv", "pwm_core.sv"]}
+    if variant not in ("master", "eg"):
+        for f in mut.glob("*.sv"):
             srcs[f.name] = f
     deps = list(srcs.values()) + [ROOT / "rtl_harness/pwm_rtl_wrap.sv", ROOT / "rtl_harness/trace_tb.sv"]
     if exe.exists() and not force and all(exe.stat().st_mtime > d.stat().st_mtime for d in deps):

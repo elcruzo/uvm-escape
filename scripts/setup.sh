@@ -21,4 +21,6 @@ cat > build/ipgen/pwm_cfg.hjson <<'CFG'
 CFG
 (cd third_party/opentitan && ../../.venv/bin/python util/ipgen.py generate -C hw/ip_templates/pwm \
     -o ../../build/ipgen/pwm -f -c ../../build/ipgen/pwm_cfg.hjson)
+# Record tool versions used for results (sby has no releases; pin by commit when publishing).
+{ yosys -V; verilator --version; z3 --version; python3 --version; (sby --version 2>/dev/null || echo "sby: built from YosysHQ/sby HEAD"); } > build/TOOL_VERSIONS.txt 2>&1 || true
 echo "setup done"

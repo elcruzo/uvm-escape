@@ -1,3 +1,16 @@
-master: lowRISC/opentitan@d19cc6e43ed1cd0756fa574c2fc1fa9259a2bdbd (templates rendered with module_instance_name=pwm; pwm_reg_top/pkg are ipgen outputs, not present)
-earlgrey_1.0.0: lowRISC/opentitan@5f6c2406208a86f0c9e5b9fc4893ed08c0912d1f (version used by arXiv:2611.26588)
-License: Apache-2.0 (lowRISC contributors)
+Source: https://github.com/lowRISC/opentitan  (Apache-2.0, see LICENSE; copyright lowRISC contributors)
+
+master/
+  lowRISC/opentitan@d19cc6e43ed1cd0756fa574c2fc1fa9259a2bdbd (master, 2026-11-23).
+  PWM is an ipgen template (hw/ip_templates/pwm). Files here are the templates rendered with
+  module_instance_name=pwm. rtl/pwm_reg_pkg.sv and rtl/pwm_reg_top.sv are outputs of OpenTitan's
+  own util/ipgen.py (nr_output_channels=6), see scripts/setup.sh. Five rendered files
+  (scoreboard, pwm_core, pwm_chan, pwm, tb) were diffed against the ipgen output: identical.
+  The remaining rendered files were NOT individually diffed.
+
+earlgrey_1.0.0/
+  lowRISC/opentitan@5f6c2406208a86f0c9e5b9fc4893ed08c0912d1f (committed 2026-10-01).
+  NOTE: "earlgrey_1.0.0" is a release BRANCH, not a tag (no tag of that name exists). This commit
+  is on that branch, 424 commits behind the branch head as of 2026-11-23. It is the commit that
+  arXiv:2611.26588 is reported to cite; that attribution comes from an automated summary of the
+  paper's HTML and has not been checked against the paper text by a human.

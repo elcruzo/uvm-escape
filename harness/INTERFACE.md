@@ -51,3 +51,26 @@ input  logic        pwm           // observed output pin cio_pwm_o[0]
 * **Unsound (escape)**: reachable `spec_viol && !chk_err` at the final step, with the first
   violation at least K cycles before the end (so it is not just "not yet checked").
 * **Incomplete (false alarm)**: reachable `chk_err && !spec_viol`.
+
+## Sampling convention (added after self-review; binding for all components)
+
+Trace line *i* holds the signal values **during** core-clock cycle *i*, i.e. after the rising edge
+that starts cycle *i* has updated all flops (and, for `start_cntr`, after combinational settling).
+A synchronous model clocked on the same clock therefore **reads line *i* at the rising edge that
+ends cycle *i***. A UVM clocking block with default input skew samples exactly these values, so a
+synthesizable port needs no extra delay register for `pwm`/`start_cntr`. `cntr_en` on line *i* is
+`CFG.CNTR_EN.q` during cycle *i*; in the real DUT `start_cntr` (= `clr_phase_cntr`) is 1 on the
+first line where `cntr_en` is 1.
+
+## Known limitation of v1 (see docs/SELF_REVIEW_01.md, E2)
+
+v1 writes the channel registers and PWM_EN *before* the counter is enabled. No regression sequence
+does this: all of them set PWM_EN=1 after CFG.CNTR_EN=1. v1 results describe a
+"config-before-enable" usage only.
+
+## v2 (planned): free PWM_EN time
+
+`en` becomes a per-cycle signal (`PWM_EN.EN_0.q` in the core domain) that rises once, at a free
+cycle before or after `cntr_en`; the checker model additionally takes `en_tl`, the cycle at which
+the scoreboard observes the TL write (earlier than or equal to the core-domain change, bounded
+skew). Trace lines gain two columns: `<cntr_en> <start_cntr> <pwm> <en> <en_tl>`.
