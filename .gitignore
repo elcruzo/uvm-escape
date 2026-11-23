@@ -1,1 +1,6 @@
 third_party/
+.venv/
+build/
+__pycache__/
+*.pyc
+obj_dir/

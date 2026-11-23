@@ -1,0 +1,3 @@
+master: lowRISC/opentitan@d19cc6e43ed1cd0756fa574c2fc1fa9259a2bdbd (templates rendered with module_instance_name=pwm; pwm_reg_top/pkg are ipgen outputs, not present)
+earlgrey_1.0.0: lowRISC/opentitan@5f6c2406208a86f0c9e5b9fc4893ed08c0912d1f (version used by arXiv:2611.26588)
+License: Apache-2.0 (lowRISC contributors)
