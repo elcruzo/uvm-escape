@@ -1,7 +1,8 @@
 """Canonical trace format shared by every tool in this repo.
 
 key=value config lines, a line '---', then one line per core-clock cycle after reset release:
-'<cntr_en> <start_cntr> <pwm>'.
+'<cntr_en> <start_cntr> <pwm> [<en>]'. The optional 4th column is PWM_EN.EN_0.q in the core domain
+(v2 scenario); when absent, `en` is the static cfg value written before the counter (v1).
 """
 from __future__ import annotations
 import dataclasses, pathlib
@@ -43,11 +44,13 @@ def read(path) -> Trace:
 
 def write(path, tr: Trace):
     lines = [f"{k}={tr.cfg[k]}" for k in CFG_KEYS] + ["---"]
-    lines += [f"{a} {b} {c}" for a, b, c in tr.cycles]
+    lines += [" ".join(str(x) for x in c) for c in tr.cycles]
     pathlib.Path(path).write_text("\n".join(lines) + "\n")
 
 
 def show(tr: Trace, start=0, end=None) -> str:
     cyc = tr.cycles[start:end]
     rows = [("cntr_en", 0), ("start  ", 1), ("pwm    ", 2)]
+    if cyc and len(cyc[0]) > 3:
+        rows.append(("en     ", 3))
     return "\n".join(name + " " + "".join(str(c[i]) for c in cyc) for name, i in rows)

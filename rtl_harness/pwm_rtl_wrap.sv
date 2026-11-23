@@ -2,11 +2,14 @@
 // Channel 0 only; channels 1..5 are left at reset values.
 //
 // Register-write emulation (core clock domain, i.e. after reg_top's CDC):
-//   cycle 1 after reset: DUTY_CYCLE_0   (a.qe, b.qe)
-//   cycle 2            : BLINK_PARAM_0  (x.qe, y.qe)
-//   cycle 3            : PWM_PARAM_0    (phase_delay.qe, htbt_en.qe, blink_en.qe)
-//   cycle 4            : INVERT         (invert[*].qe)
-//   cycle 5            : PWM_EN         (pwm_en[*].qe)
+//   cycle W   : DUTY_CYCLE_0   (a.qe, b.qe)        W = chan_wr_at (>= 1; default 1)
+//   cycle W+1 : BLINK_PARAM_0  (x.qe, y.qe)
+//   cycle W+2 : PWM_PARAM_0    (phase_delay.qe, htbt_en.qe, blink_en.qe)
+//   cycle W+3 : INVERT         (invert[*].qe)
+//   cycle W+4 : PWM_EN         (pwm_en[*].qe)
+// W may be before or after the cntr_en rise (the regression always enables the channel after
+// the counter; see docs/SELF_REVIEW_01.md E2). Writes on consecutive cycles are faster than the
+// real TL-UL + CDC path allows; only their order and the PWM_EN time matter to pwm_core.
 //   cycle of cntr_en rise: CFG          (clk_div, dc_resn, cntr_en .qe)
 // Before its write each field holds its reset value (taken from pwm.hjson / pwm_reg_top).
 module pwm_rtl_wrap
@@ -26,18 +29,25 @@ module pwm_rtl_wrap
   input  logic [15:0] blink_x,
   input  logic [15:0] blink_y,
   input  logic        cntr_en,
+  input  logic [15:0] chan_wr_at,
+  output logic        en_q,       // PWM_EN.EN_0.q as seen by pwm_core
   output logic        start_cntr,
   output logic        pwm,
   output logic        cfg_done    // all channel registers have been written
 );
-  logic [3:0] step;
-  logic       cntr_en_d;
+  logic [3:0]  step;       // 0 = before the write burst; 1..5 = the five writes; >5 = done
+  logic [15:0] cyc;        // index of the current cycle (0 = first cycle after reset release)
+  logic        cntr_en_d;
   always_ff @(posedge clk or negedge rst_n) begin
     if (!rst_n) begin
       step      <= '0;
+      cyc       <= '0;
       cntr_en_d <= 1'b0;
     end else begin
-      if (step != 4'd15) step <= step + 4'd1;
+      cyc <= cyc + 16'd1;
+      if (step == 4'd0) begin
+        if (cyc + 16'd1 == chan_wr_at) step <= 4'd1;
+      end else if (step != 4'd15) step <= step + 4'd1;
       cntr_en_d <= cntr_en;
     end
   end
@@ -90,6 +100,7 @@ module pwm_rtl_wrap
     .pwm_o      (pwm_o)
   );
   assign pwm        = pwm_o[0];
+  assign en_q       = reg2hw.pwm_en[0].q;
 `ifdef START_CNTR_PATH
   assign start_cntr = `START_CNTR_PATH;
 `else

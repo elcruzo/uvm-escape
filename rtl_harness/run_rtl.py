@@ -39,12 +39,12 @@ def build(variant="master", force=False) -> pathlib.Path:
     return exe
 
 
-def run(cfg: dict, n_cycles=400, cntr_en_at=8, variant="master", out=None) -> T.Trace:
+def run(cfg: dict, n_cycles=400, cntr_en_at=8, variant="master", out=None, chan_wr_at=1) -> T.Trace:
     exe = build(variant)
     out = pathlib.Path(out or (ROOT / f"build/rtl_{variant}/last_trace.txt"))
     full = dict(T.CFG_DEFAULT); full.update(cfg)
     args = [str(exe)] + [f"+{k}={v}" for k, v in full.items()] + \
-           [f"+n_cycles={n_cycles}", f"+cntr_en_at={cntr_en_at}", f"+out={out}"]
+           [f"+n_cycles={n_cycles}", f"+cntr_en_at={cntr_en_at}", f"+chan_wr_at={chan_wr_at}", f"+out={out}"]
     subprocess.run(args, check=True, capture_output=True)
     return T.read(out)
 
@@ -53,8 +53,10 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", required=True); ap.add_argument("--variant", default="master")
     ap.add_argument("--n-cycles", type=int, default=400); ap.add_argument("--cntr-en-at", type=int, default=8)
+    ap.add_argument("--chan-wr-at", type=int, default=1,
+                    help="cycle of the first channel-register write; PWM_EN lands 4 cycles later")
     ap.add_argument("kv", nargs="*")
     a = ap.parse_args()
     cfg = {k: int(v, 0) for k, v in (x.split("=") for x in a.kv)}
-    tr = run(cfg, a.n_cycles, a.cntr_en_at, a.variant, a.out)
+    tr = run(cfg, a.n_cycles, a.cntr_en_at, a.variant, a.out, a.chan_wr_at)
     print(T.show(tr, 0, 120))
