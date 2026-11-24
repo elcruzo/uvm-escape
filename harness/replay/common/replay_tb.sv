@@ -25,20 +25,43 @@ module replay_tb;
   `include "uvm_macros.svh"
 
   localparam int ResetCycles = 4;
-  localparam int PostResetIdle = 4;  // >=2 so the scoreboard's reset branch has finished
+  localparam int PostResetIdle = 4;  // (legacy mode: >=2 so the scoreboard's reset branch has finished)
 
   logic clk = 1'b0;
-  logic rst_n = 1'b0;
+  // Start-up reproduces the real bench (dv_base_vseq::apply_reset via clk_rst_if): rst_n is X at
+  // time 0 and only later driven low, and the clock starts after reset assertion. Verilator is
+  // 2-state, so "X" is represented by 1: every reader of rst_n at time 0 then behaves as with X
+  // (`if (!rst_n)` is not taken, `@(rst_n)`/`@(negedge rst_n)` fire on the later fall). Hence
+  // cfg.under_reset is still 0 when compare_trans first runs, it blocks in item_fifo.get() and its
+  // reset branch never executes -- exactly as in a single-reset run of the real bench.
+  // +replay_legacy_reset restores the previous behaviour (rst_n low and clock running from time 0).
+  logic rst_n = 1'b1;
   logic start_cntr = 1'b0;
   logic pwm = 1'b0;
+  bit   legacy_reset = 1'b0;
+  bit   clk_running = 1'b0;
+  bit   reset_done = 1'b0;
 
-  always #5 clk = ~clk;
+  always begin
+    wait (clk_running);
+    #5 clk = ~clk;
+  end
 
   // reset sequence
   initial begin
-    rst_n = 1'b0;
+    legacy_reset = $test$plusargs("replay_legacy_reset");
+    if (legacy_reset) begin
+      rst_n = 1'b0;
+      clk_running = 1'b1;
+    end else begin
+      #1;            // apply_reset: assertion some time after the start of the run phase
+      rst_n = 1'b0;
+      #1;
+      clk_running = 1'b1;
+    end
     repeat (ResetCycles) @(posedge clk);
     #1 rst_n = 1'b1;
+    reset_done = 1'b1;
   end
 
   clk_rst_if clk_rst_if (.clk(clk), .rst_n(rst_n));
@@ -183,29 +206,55 @@ module replay_tb;
 
   // Scoreboard-side register writes, in the same way the pwm_base_vseq tasks perform them
   // (monitor cfg fields are updated exactly where set_ch_invert / set_cfg_reg update them).
+  // csr_utils_pkg::csr_update (master csr_utils_pkg.sv:137, earlgrey :135) returns without any bus
+  // access when !csr.needs_update(), i.e. when every field's desired value (set by the vseq) equals
+  // its mirrored value (reset value, or the last scoreboard-predicted write). The vseqs use
+  // csr_update for CFG, DUTY_CYCLE, BLINK_PARAM, PWM_PARAM and csr_wr (always written) for INVERT and
+  // PWM_EN. +replay_force_writes disables the skip rule.
+  bit force_writes = 1'b0;
+  int n_skipped_writes = 0;
+  string skipped_regs = "";
+
+  task automatic csr_update_like(uvm_reg csr, uvm_reg_data_t value);
+    string rn = pwm_reg_block::type_name();
+    if (force_writes) begin
+      env.scoreboard.tl_write(rn, csr.get_address(), value);
+      return;
+    end
+    csr.set(value);
+    if (!csr.needs_update()) begin
+      n_skipped_writes++;
+      skipped_regs = {skipped_regs, (skipped_regs == "") ? "" : ",", csr.get_name()};
+      $display("WRITE_SKIPPED cycle=%0d reg=%s value=0x%0h (equals mirrored value; csr_update skips it)",
+               cur_cycle, csr.get_name(), value);
+      return;
+    end
+    env.scoreboard.tl_write(rn, csr.get_address(), csr.get());
+  endtask
+
   task automatic do_writes(int unsigned wmask);
     pwm_reg_block ral = env_cfg.ral;
     string rn = pwm_reg_block::type_name();
-    if (wmask[0]) env.scoreboard.tl_write(rn, ral.duty_cycle[0].get_address(), {h_dc_b[15:0], h_dc_a[15:0]});
-    if (wmask[1]) env.scoreboard.tl_write(rn, ral.blink_param[0].get_address(), {h_blink_y[15:0], h_blink_x[15:0]});
+    if (wmask[0]) csr_update_like(ral.duty_cycle[0], {h_dc_b[15:0], h_dc_a[15:0]});
+    if (wmask[1]) csr_update_like(ral.blink_param[0], {h_blink_y[15:0], h_blink_x[15:0]});
     if (wmask[2]) begin
       uvm_reg_data_t v = 0;
       v = v | (uvm_reg_data_t'(h_phase_delay[15:0]) << ral.pwm_param[0].phase_delay.get_lsb_pos());
       v = v | (uvm_reg_data_t'(h_htbt_en[0]) << ral.pwm_param[0].htbt_en.get_lsb_pos());
       v = v | (uvm_reg_data_t'(h_blink_en[0]) << ral.pwm_param[0].blink_en.get_lsb_pos());
-      env.scoreboard.tl_write(rn, ral.pwm_param[0].get_address(), v);
+      csr_update_like(ral.pwm_param[0], v);
     end
     if (wmask[3]) begin  // set_ch_invert: csr_wr then monitor cfg
       env.scoreboard.tl_write(rn, ral.invert[0].get_address(), h_invert[0]);
       env_cfg.m_pwm_monitor_cfg[0].invert = h_invert[0];
     end
-    if (wmask[4]) begin  // set_ch_enables
+    if (wmask[4]) begin  // set_ch_enables: csr_wr
       env.scoreboard.tl_write(rn, ral.pwm_en[0].get_address(), h_en[0]);
 `ifdef REPLAY_EG
       env_cfg.m_pwm_monitor_cfg[0].active = h_en[0];  // eg: monitor active follows PWM_EN
 `endif
     end
-    if (wmask[5]) begin  // set_cfg_reg(ClkDiv, DcResn, CntrEn=1): monitor cfg first, then CSR
+    if (wmask[5]) begin  // set_cfg_reg(ClkDiv, DcResn, CntrEn=1): csr_update
       uvm_reg_data_t v = 0;
 `ifndef REPLAY_EG
       // master set_cfg_reg: monitor cfg updated before the CSR write
@@ -216,7 +265,7 @@ module replay_tb;
       v = v | (uvm_reg_data_t'(h_clk_div) << ral.cfg.clk_div.get_lsb_pos());
       v = v | (uvm_reg_data_t'(h_dc_resn[3:0]) << ral.cfg.dc_resn.get_lsb_pos());
       v = v | (uvm_reg_data_t'(1) << ral.cfg.cntr_en.get_lsb_pos());
-      env.scoreboard.tl_write(rn, ral.cfg.get_address(), v);
+      csr_update_like(ral.cfg, v);
 `ifdef REPLAY_EG
       env_cfg.m_pwm_monitor_cfg[0].resolution = h_dc_resn;  // eg set_cfg_reg: after the CSR write
 `endif
@@ -224,7 +273,7 @@ module replay_tb;
   endtask
 
   task automatic drive_trace();
-    wait (rst_n === 1'b1);
+    wait (reset_done);
     repeat (PostResetIdle) @(posedge clk);
     #1;
     pwm = n_lines > 0 ? tr_pwm[0] : 1'b0;
@@ -265,12 +314,14 @@ module replay_tb;
     else if (catcher.n_chk_err > 0) v = "REJECT";
     else if (catcher.n_other_err > 0 || !finished) v = "HARNESS_ERROR";
     else v = "ACCEPT";
-    $display("VERDICT %s n_items=%0d n_compared=%0d n_matched=%0d n_ignored=%0d n_checker_err=%0d n_harness_err=%0d last_cycle=%0d completed=%0d",
+    $display("REPLAY_MODE legacy_reset=%0d force_writes=%0d skipped=%s", legacy_reset, force_writes,
+             skipped_regs == "" ? "-" : skipped_regs);
+    $display("VERDICT %s n_items=%0d n_compared=%0d n_matched=%0d n_ignored=%0d n_checker_err=%0d n_harness_err=%0d last_cycle=%0d completed=%0d n_skipped_writes=%0d",
              v, n_items,
              catcher == null ? 0 : catcher.n_matched + catcher.n_mismatch,
              catcher == null ? 0 : catcher.n_matched, catcher == null ? 0 : catcher.n_ignored,
              catcher == null ? 0 : catcher.n_chk_err, catcher == null ? 0 : catcher.n_other_err,
-             cur_cycle, finished);
+             cur_cycle, finished, n_skipped_writes);
   end
 
   // ------------------------------------------------------------------------------------------
@@ -323,6 +374,7 @@ module replay_tb;
       $finish;
     end
     read_trace(trace_path);
+    force_writes = $test$plusargs("replay_force_writes");
     catcher = new();
     catcher.verbose = $test$plusargs("replay_verbose");
     uvm_report_cb::add(null, catcher);

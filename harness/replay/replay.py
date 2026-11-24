@@ -15,6 +15,12 @@ at the START of a trace cycle (same slot the trace values are driven):
   * else if an en column (4th) is present and en rises after cycle k-1: pwm_en write at
     (first en=1 line) - 1;
   * --pwm-en-at / --cfg-at override the cycle of the pwm_en / (channel regs + cfg) writes.
+Start-up and write semantics follow the real bench by default (see common/replay_tb.sv):
+  * rst_n is "X" (modelled as 1) at time 0 and asserted later, so the master scoreboard's
+    compare_trans reset branch never executes in a single-reset run;
+  * CFG/DUTY_CYCLE/BLINK_PARAM/PWM_PARAM go through the csr_update rule (skipped when the value
+    equals the mirrored value); INVERT/PWM_EN are csr_wr (always issued).
+  --force-writes / --legacy-reset restore the earlier behaviour for experiments.
 Prints JSON: {"verdict": "ACCEPT"|"REJECT"|"HARNESS_ERROR", "n_items", "n_compared", ...}.
 REJECT = some uvm_error/uvm_fatal raised by env.scoreboard or env.m_pwm_monitor0.
 
@@ -100,6 +106,9 @@ def build(version="master", force=False) -> pathlib.Path:
         deps += [p for p in pathlib.Path(d).glob("*.sv*")] if pathlib.Path(d) != UVM else []
     if exe.exists() and not force and all(exe.stat().st_mtime > d.stat().st_mtime for d in deps):
         return exe
+    # clean build: intermediate files are deleted after linking, so never build incrementally
+    import shutil
+    shutil.rmtree(mdir, ignore_errors=True)
     mdir.mkdir(parents=True, exist_ok=True)
     cmd = ["verilator", "--binary", "--timing", "-j", str(os.cpu_count() or 4),
            "--timescale", "1ns/1ps", "-Wno-fatal", "-Wno-lint", "-Wno-style",
@@ -173,7 +182,8 @@ def plan_writes(cfg, cycles, pwm_en_at=None, cfg_at=None):
     return pre, masks
 
 
-def run(trace_path, version="master", pwm_en_at=None, cfg_at=None, verbose=False, timeout=600):
+def run(trace_path, version="master", pwm_en_at=None, cfg_at=None, verbose=False, timeout=600,
+        force_writes=False, legacy_reset=False):
     exe = build(version)
     cfg, cycles = read_trace(trace_path)
     pre, masks = plan_writes(cfg, cycles, pwm_en_at, cfg_at)
@@ -185,6 +195,10 @@ def run(trace_path, version="master", pwm_en_at=None, cfg_at=None, verbose=False
     args = [str(exe), f"+trace={tpath}", "+UVM_VERBOSITY=UVM_MEDIUM", "+UVM_NO_RELNOTES"]
     if verbose:
         args.append("+replay_verbose")
+    if force_writes:
+        args.append("+replay_force_writes")
+    if legacy_reset:
+        args.append("+replay_legacy_reset")
     r = subprocess.run(args, capture_output=True, text=True, timeout=timeout, cwd=exe.parent)
     os.unlink(tpath)
     out = r.stdout + r.stderr
@@ -198,6 +212,8 @@ def run(trace_path, version="master", pwm_en_at=None, cfg_at=None, verbose=False
     res["items"] = [dict((kv.split("=")[0], int(kv.split("=")[1])) for kv in l.split()[1:])
                     for l in out.splitlines() if l.startswith("ITEM ")]
     res["reports"] = [l for l in out.splitlines() if l.startswith(("CHECKER_REPORT", "HARNESS_REPORT"))]
+    res["skipped_writes"] = [l for l in out.splitlines() if l.startswith("WRITE_SKIPPED")]
+    res["mode"] = {"force_writes": force_writes, "legacy_reset": legacy_reset}
     res["version"] = version
     res["writes"] = {"pre": pre, "at": {i: m for i, m in enumerate(masks) if m}}
     if verbose:
@@ -213,11 +229,16 @@ if __name__ == "__main__":
     ap.add_argument("--cfg-at", type=int)
     ap.add_argument("--items", action="store_true", help="include monitor items in JSON")
     ap.add_argument("--verbose", action="store_true")
+    ap.add_argument("--force-writes", action="store_true",
+                    help="issue every register write (disable the csr_update skip-if-unchanged rule)")
+    ap.add_argument("--legacy-reset", action="store_true",
+                    help="old start-up: rst_n low from time 0 (scoreboard reset branch executes)")
     ap.add_argument("--rebuild", action="store_true")
     a = ap.parse_args()
     if a.rebuild:
         build(a.version, force=True)
-    res = run(a.trace, a.version, a.pwm_en_at, a.cfg_at, a.verbose)
+    res = run(a.trace, a.version, a.pwm_en_at, a.cfg_at, a.verbose,
+              force_writes=a.force_writes, legacy_reset=a.legacy_reset)
     if not a.items:
         res.pop("items", None)
     print(json.dumps(res, indent=1))
