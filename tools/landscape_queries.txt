@@ -1,0 +1,50 @@
+# Landscape scan queries for docs/LANDSCAPE.md. One query per line; lines starting with '#' are comments.
+# First run: 2026-11-23. Engine: the WebSearch tool, mode "standard". Re-run every line, in order.
+TapeoutBench v0.1 Simra AI benchmark agents analog tapeout ngspice KLayout OpenROAD
+"Verify the Verifier" scoreboard escapes UVM LLM OpenTitan arXiv
+CVDP Comprehensive Verilog Design Problems NVIDIA benchmark arXiv
+benchmark LLM agents UVM testbench generation scoreboard evaluation 2026 arXiv
+FVEval benchmark LLM formal verification SystemVerilog assertions successors 2026
+testbench qualification mutation analysis UVM scoreboard checker escapes 2026 paper
+formal verification of UVM testbench scoreboard checker model checking soundness completeness
+Verilator UVM support status 2026 uvm-verilator Antmicro
+AI agents design verification startup 2026 ChipAgents Bronco AI Moores Lab AI Normal Computing benchmark
+RTL bug dataset benchmark LLM debugging hardware bugs mutants corpus 2026 arXiv
+hardware fuzzing oracle problem differential testing reference model bugs golden model 2026
+Build-A-Chip-Bench ChipAgents NVIDIA workload specification to GDS benchmark tasks grading
+VerilogEval v2 RTLLM 2.0 ChipBench RealBench successor benchmark Verilog generation 2026
+benchmark LLM agents hardware verification testbench bug detection mutation score "testbench" benchmark 2026 arXiv agentic verification
+Mutation Cover with Yosys MCY testbench coverage formal mutation 2025 2026 GateTruth
+GateTruth mutation testbench qualification gate-level
+"scoreboard" OR "testbench" bugs false pass "verification environment" bugs empirical study LLM detect testbench bugs arXiv 2026
+formal semantics UVM formalization SystemVerilog testbench symbolic execution model checking testbench code
+analog circuit design agent benchmark 2026 AnalogLayoutWorld SGAnalog ngspice graded LLM agents
+Cadence ChipStack AI Super Agent Synopsys AgentEngineer Siemens Questa One Agentic verification agents 2026 evaluation
+LLM generated testbench false positive false negative verdict reliability benchmark testbench weak VerilogEval RTLLM testbench flaws
+OpenTitan scoreboard bug LLM agent verification OpenTitan DV benchmark agents 2026 arXiv
+reference model generation benchmark LLM hardware verification golden model conformance RTL specification 2026
+SVA assertion generation benchmark 2026 arXiv formal equivalence grading JasperGold "benchmark" AssertionBench SVA-Eval EquivSVA
+UVM testbench dataset corpus open-source UVM environments dataset size LLM training verification
+"TapeoutBench"
+agentic design verification benchmark "DV" agents coverage closure regression triage benchmark 2026 arXiv tool-graded simulator
+Normal Computing Normal EDA Bronco AI MooresLabAI Silimate ChipStack verification agent public evaluation results 2026
+LLM agent formal verification hardware proof benchmark RTL properties agent 2026 arXiv SymbiYosys open-source graded
+DVCon 2026 testbench quality checker qualification formal "scoreboard" missed bugs paper
+Hardware BugBase CirFix HWFixBench SSH-Bench dataset real RTL bugs size open-source commit history benchmark
+semiengineering "Putting AI To The Test" chip design agents benchmark
+synthesizable scoreboard formal verification reuse simulation checker in formal "checker" equivalence UVM monitor formal port bounded model checking testbench component
+chip design agent evals startup benchmark environments for labs RTL verification tasks "agent" "EDA" 2026 launch leaderboard
+LLM specification consistency RTL documentation mismatch detection OpenTitan spec-to-RTL conformance 2026 arXiv
+LLM mutation testing hardware testbench strengthening mutation-guided test generation RTL 2026 arXiv equivalent mutants
+Synopsys Certitude functional qualification 2026 VC Z01X testbench quality AI
+MooresLabAI VerifAgent Bronco AI DV agent claims benchmark UVM testbench generation bugs found
+CVDP benchmark 2026 leaderboard agentic results update version NVlabs cvdp_benchmark contamination canary
+"checker" OR "monitor" correctness "false alarm" verification environment "specification" formal conformance testbench oracle hardware "verifying the testbench"
+Vikash Kumar Arm 806 seeded bugs 25 designs AI verification audit sign-off missed defects
+"Measuring Verification Gaps" LLM-generated post-quantum hardware Lucid EYL arXiv
+OpenTitan UVM testbench Verilator open-source simulator run dvsim scoreboard without commercial simulator 2026
+"conformance checking" OR "conformance testing" verification IP checker against protocol specification formal "VIP" bugs model checking monitor "accepts" illegal trace
+formal scoreboard data integrity checking formal verification "scoreboard" abstraction verify testbench components formally DVCon "testbench" "formally verified" checker
+ChipAgents "The Current Open RTL Benchmarks Are Finished"
+benchmark agents find bugs in testbench OR scoreboard OR "verification environment" defects "testbench repair" hardware LLM 2026
+Siemens Questa One Agentic Toolkit announcement 2026 verification agents
