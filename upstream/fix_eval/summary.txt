@@ -1,0 +1,18 @@
+
+== e02: 990 runs
+base reproduces stored verdict and n_compared: 990 / 990
+  false alarms (base REJECT, oracle clean): 217 -> fix ACCEPT 217, REJECT 0, other 0; n_compared fix-base: min -1, max 28, runs with fewer 15, equal 0, more 202; sum base 877, sum fix 4025; fix runs with n_compared=0: 0 (base: 0)
+  base REJECT with silent-default deviation: 30 -> fix ACCEPT 30, REJECT 0, other 0; n_compared fix-base: min -4, max -1, runs with fewer 30, equal 0, more 0; sum base 133, sum fix 91; fix runs with n_compared=0: 0 (base: 0)
+  base ACCEPT: 743 -> fix ACCEPT 743, REJECT 0, other 0; n_compared fix-base: min -21, max 0, runs with fewer 116, equal 627, more 0; sum base 11226, sum fix 10422; fix runs with n_compared=0: 115 (base: 115)
+  false alarms at skew 3-4: 108 -> fix ACCEPT 108
+  per configuration: [condition not met] runs, compared base/fix | [met, base ACCEPT] runs, compared base/fix, per-run delta | [met, base REJECT] runs, fix ACCEPT
+    blink A=50% B=25% X=3 Y=3        [115, 0/0] | [20, 485/65, [-21]] | [45, 45]
+    plain 25%, period 8              [109, 1353/1353] | [44, 847/671, [-4]] | [27, 27]
+    plain 50%, period 2              [64, 1774/1774] | [4, 137/121, [-4]] | [22, 22]
+    plain 50%, period 4              [115, 2031/2031] | [24, 582/486, [-4]] | [41, 41]
+    plain 50%, period 4, inverted    [115, 2031/2031] | [24, 582/486, [-4]] | [41, 41]
+    plain 50%, period 8, phase 1/4   [109, 1404/1404] | [0, 0/0, []] | [71, 71]
+
+== e03: 3 runs
+base reproduces stored verdict and n_compared: 3 / 3
+  false alarms (base REJECT, oracle clean): 3 -> fix ACCEPT 3, REJECT 0, other 0; n_compared fix-base: min -1, max -1, runs with fewer 3, equal 0, more 0; sum base 6, sum fix 3; fix runs with n_compared=0: 0 (base: 0)

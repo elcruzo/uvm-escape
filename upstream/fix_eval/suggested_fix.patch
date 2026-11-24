@@ -1,0 +1,10 @@
+--- a/hw/ip_templates/pwm/dv/env/pwm_scoreboard.sv.tpl
++++ b/hw/ip_templates/pwm/dv/env/pwm_scoreboard.sv.tpl
+@@ -165,6 +165,7 @@
+             blink_cnt[ii] = blink[ii].X;
+             blink_state[ii] = CycleA;
+             int_dc[ii] = duty_cycle[ii].A;
++            synchronized[ii] = 1'b0;
+           end
+           // Alas we presently must ignore the first couple of items because the PWM configuration
+           // is set up with an arbitrary phase relationship to the shared phase counter.

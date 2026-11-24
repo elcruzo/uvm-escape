@@ -1,0 +1,55 @@
+[1] fetch sources
+    lowRISC/opentitan @ d19cc6e43ed1cd0756fa574c2fc1fa9259a2bdbd
+    verilator/uvm     @ 656f20d087370a7c742e00188d20bbf30fa95339
+    Verilator 5.050 2026-07-01 rev vUNKNOWN-built20260701
+[2] render templates (substitution of ${module_instance_name} by pwm only)
+    hw/ip_templates/pwm/dv/env/pwm_scoreboard.sv.tpl -> rendered/env/pwm_scoreboard.sv (17 substitutions)
+    hw/ip_templates/pwm/rtl/pwm_core.sv.tpl -> rendered/rtl/pwm_core.sv (3 substitutions)
+    hw/ip_templates/pwm/rtl/pwm_chan.sv.tpl -> rendered/rtl/pwm_chan.sv (2 substitutions)
+[3] regenerate the pin trace from the unmodified pwm_core RTL
+    traces/late_enable_p2.txt: regenerated trace IDENTICAL to the shipped file
+[4] build the replay testbench (unmodified pwm_monitor, pwm_item, pwm_scoreboard; real UVM)
+    replay/replay_tb
+[5] replay
+  late_enable_p2 (traces/late_enable_p2.txt)
+    cycle   9  scoreboard: DUTY_CYCLE_0, BLINK_PARAM_0, PWM_PARAM_0, INVERT, CFG (CNTR_EN=1) writes
+    cycle  16  monitor item 0: period=2 active=0 inactive=2 duty_cycle=0
+       ...       (4 further identical items, one every 2 cycles)
+    cycle  26  monitor item 5: period=2 active=0 inactive=2 duty_cycle=0
+    cycle  27  scoreboard: PWM_EN write (EN_0=1)
+    cycle  28  monitor item 6: period=2 active=0 inactive=2 duty_cycle=0
+    cycle  28  UVM_FATAL [uvm_test_top.env.scoreboard] PWM :: Channel = [0] did not MATCH
+    log: UVM_FATAL pwm_scoreboard.sv(384) @ 375000: uvm_test_top.env.scoreboard [uvm_test_top.env.scoreboard]
+    VERDICT REJECT n_items=7 n_compared=3 n_matched=2 n_ignored=4 n_checker_err=1 n_harness_err=0 last_cycle=28 completed=0
+  formal_witness_p2 (traces/formal_witness_p2.txt)
+    cycle   2  scoreboard: DUTY_CYCLE_0, BLINK_PARAM_0, PWM_PARAM_0, INVERT, CFG (CNTR_EN=1) writes
+    cycle  10  monitor item 0: period=2 active=0 inactive=2 duty_cycle=0
+       ...       (3 further identical items, one every 2 cycles)
+    cycle  18  monitor item 4: period=2 active=0 inactive=2 duty_cycle=0
+    cycle  19  scoreboard: PWM_EN write (EN_0=1)
+    cycle  20  monitor item 5: period=2 active=0 inactive=2 duty_cycle=0
+    cycle  20  UVM_FATAL [uvm_test_top.env.scoreboard] PWM :: Channel = [0] did not MATCH
+    log: UVM_FATAL pwm_scoreboard.sv(384) @ 295000: uvm_test_top.env.scoreboard [uvm_test_top.env.scoreboard]
+    VERDICT REJECT n_items=6 n_compared=2 n_matched=1 n_ignored=4 n_checker_err=1 n_harness_err=0 last_cycle=20 completed=0
+[6] replay with the suggested one-line change (synchronized[ii] = 1'b0 when a channel becomes enabled)
+  late_enable_p2 (traces/late_enable_p2.txt)
+    cycle   9  scoreboard: DUTY_CYCLE_0, BLINK_PARAM_0, PWM_PARAM_0, INVERT, CFG (CNTR_EN=1) writes
+    cycle  16  monitor item 0: period=2 active=0 inactive=2 duty_cycle=0
+       ...       (4 further identical items, one every 2 cycles)
+    cycle  26  monitor item 5: period=2 active=0 inactive=2 duty_cycle=0
+    cycle  27  scoreboard: PWM_EN write (EN_0=1)
+    cycle  28  monitor item 6: period=2 active=0 inactive=2 duty_cycle=0
+    cycle  30  monitor item 7: period=2 active=0 inactive=2 duty_cycle=0
+    cycle  34  monitor item 8: period=2 active=1 inactive=1 duty_cycle=32768
+       ...       (28 further identical items, one every 2 cycles)
+    cycle  92  monitor item 37: period=2 active=1 inactive=1 duty_cycle=32768
+    VERDICT ACCEPT n_items=38 n_compared=30 n_matched=30 n_ignored=8 n_checker_err=0 n_harness_err=0 last_cycle=93 completed=1
+  formal_witness_p2 (traces/formal_witness_p2.txt)
+    cycle   2  scoreboard: DUTY_CYCLE_0, BLINK_PARAM_0, PWM_PARAM_0, INVERT, CFG (CNTR_EN=1) writes
+    cycle  10  monitor item 0: period=2 active=0 inactive=2 duty_cycle=0
+       ...       (3 further identical items, one every 2 cycles)
+    cycle  18  monitor item 4: period=2 active=0 inactive=2 duty_cycle=0
+    cycle  19  scoreboard: PWM_EN write (EN_0=1)
+    cycle  20  monitor item 5: period=2 active=0 inactive=2 duty_cycle=0
+    VERDICT ACCEPT n_items=6 n_compared=1 n_matched=1 n_ignored=5 n_checker_err=0 n_harness_err=0 last_cycle=21 completed=1
+RESULT: reproduced (unmodified scoreboard raises uvm_fatal on every case)
