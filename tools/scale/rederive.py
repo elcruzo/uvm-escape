@@ -18,7 +18,7 @@ label.py), with one stated exception (item 2, Yosys mutants):
   3. Oracle: spec/pwm_spec_model.py or spec_pattgen/pattgen_spec_model.py, called directly.
   4. Real classes: the audited command-line replays harness/replay/replay.py and
      harness/replay_pattgen/replay.py (the owners' binaries, not the pipeline's copies).
-  5. Label: the decision table of docs/SCALE_PLAN.md, Section 4.4, written out here separately.
+  5. Label: the decision table of docs/SCALE_PLAN.md, Section 5.4 (label revision 2), written out here separately.
 
 A run whose record is `excluded:invalid` because of x or z on an observed signal cannot be
 re-derived with a two-state simulator; it is counted separately ("not re-derivable").
@@ -94,30 +94,32 @@ class Pwm:
         res = [self.S.judge_trace(tr, **p) for p in sets]
         viol = all(r[0] for r in res)
         common = [q for q in res[0][0] if all(q in r[0] for r in res)] or res[0][0]
-        cal = self.S.judge_trace(tr, **sets[-1])[0]
-        return viol, (common if viol else []), (max(r[2] for r in res) if viol else None), res[0][1], not cal
+        cal = self.S.judge_trace(tr, **sets[-1])
+        return viol, (common if viol else []), (max(r[2] for r in res) if viol else None), cal[1], not cal[0]
 
     def replay(self, c, cyc, path):
         self.T.write(path, self.trace(c, cyc)); s = c["sched"]
         r = sh([PY, ROOT / "harness/replay/replay.py", path, "--version", self.v, "--pwm-en-at", s["en_wr_at"] - s["lead"],
-                "--cfg-at", s["cntr_en_at"] - s["lead"], "--items"], timeout=900)
+                "--cfg-at", s["cntr_en_at"] - s["lead"], "--items", "--verbose"], timeout=900)
         j = json.loads(r.stdout)
-        return dict(verdict=j["verdict"], n_items=j.get("n_items"), n_compared=j.get("n_compared"), order_ok=True)
+        dec, cur = [], None            # per-item decisions from the real scoreboard's own messages
+        for l in j.get("log", "").splitlines():
+            if l.startswith("ITEM "):
+                cur = [int(re.search(r"cycle=(\d+)", l).group(1)), "-"]; dec.append(cur)
+            elif cur is not None and cur[1] == "-":
+                cur[1] = "X" if "did not MATCH" in l else "M" if "] MATCHED" in l else "I" if "IGNORED EXPECTATION" in l else "-"
+        return dict(verdict=j["verdict"], n_items=j.get("n_items"), n_compared=j.get("n_compared"), order_ok=True, dec=dec)
 
-    def compared_after(self, c, cyc, first, rp):
-        s = c["sched"]; cfg = dict(self.T.CFG_DEFAULT); cfg.update(c["cfg"])
-        rows = [(x[0], x[1], x[2], x[3], int(i >= s["en_wr_at"] - s["lead"]), int(i >= s["cntr_en_at"] - s["lead"])) for i, x in enumerate(cyc)]
-        _, items, _ = self.C.run(self.v, cfg, rows)
-        ncmp = sum(1 for it in items if it["action"] in ("compared", "ERROR", "FATAL"))
-        if len(items) != rp["n_items"] or ncmp != rp["n_compared"]:
-            return None
-        inv = cfg["invert"]
-        for it in items:
-            k = it["cycle"]
+    def covering(self, c, cyc, first, rp):
+        inv = c["cfg"]["invert"]
+        tail = []
+        for k, d in rp["dec"]:
             rising = cyc[k][2] != inv and (k == 0 or cyc[k - 1][2] == inv)
-            if it["action"] in ("compared", "ERROR", "FATAL") and (k > first or (k == first and rising)):
-                return True
-        return False
+            if k > first or (k == first and rising):
+                tail.append(d)
+        if not any(d in ("M", "X") for d in tail):
+            return "none"
+        return "covering" if tail[0] in ("M", "X") else "later"
 
     def race(self, c, cyc):
         return False
@@ -179,12 +181,12 @@ class Pattgen:
         return dict(verdict=j["verdict"], n_items=j.get("n_items"), n_compared=j.get("n_compared"),
                     order_ok=j.get("sequence_order_ok", True), item_lines=[it["cycle"] for it in j.get("items", [])])
 
-    def compared_after(self, c, cyc, first, rp):
-        if not rp.get("n_compared"):
-            return False
-        if not rp.get("item_lines"):
-            return None
-        return max(rp["item_lines"]) >= first
+    def covering(self, c, cyc, first, rp):
+        nc = rp.get("n_compared") or 0
+        tail = [j < nc for j, k in enumerate(rp.get("item_lines") or []) if k >= first]
+        if not any(tail):
+            return "none"
+        return "covering" if tail[0] else "later"
 
     def race(self, c, cyc):
         pol = c["cfg"]["polarity"]
@@ -202,20 +204,16 @@ class Pattgen:
 
 # ---------------------------------------------------------------------------------------------
 def decide(is_base, activated, own, base):
-    """Decision table of docs/SCALE_PLAN.md, Section 4.4. own / base: dicts with keys
-    viol, silent, cal_clean, verdict, order_ok, race, timeout, cmp."""
-    def unusable(x):
-        if x["timeout"]:
-            return "timeout"
-        if x["verdict"] not in ("ACCEPT", "REJECT"):
-            return "invalid"
-        if not x["order_ok"]:
-            return "scn_oob"
-        return ""
+    """Decision table of docs/SCALE_PLAN.md, Section 5.4 (label revision 2), written separately
+    from tools/scale/label.py. own / base: dicts with keys viol, silent, cal_clean, verdict,
+    order_ok, race, timeout, cov."""
     def base_label(b):
-        u = unusable(b)
-        if u:
-            return "excluded:" + u
+        if b["verdict"] not in ("ACCEPT", "REJECT"):
+            return "excluded:invalid"
+        if b["timeout"]:
+            return "excluded:bench_timeout"
+        if not b["order_ok"]:
+            return "excluded:scn_oob"
         if not b["cal_clean"]:
             return "excluded:rtl_spec_violation"
         if b["verdict"] == "ACCEPT":
@@ -225,20 +223,23 @@ def decide(is_base, activated, own, base):
         return base_label(own)
     if not activated:
         return "not_activated"
-    u = unusable(own)
-    if u:
-        return "excluded:" + u
     bl = base_label(base)
     if bl != "agreed_legal":
         return {"excluded:rtl_spec_violation": "excluded:baseline_unclean", "false_alarm": "excluded:baseline_rejected",
                 "rejected_unflagged": "excluded:baseline_rejected"}.get(bl, "excluded:baseline_excluded")
-    table = {(True, "REJECT"): "detected", (False, "ACCEPT"): "agreed_legal", (False, "REJECT"): "rejected_unflagged"}
-    key = (own["viol"], own["verdict"])
-    if key in table:
-        return table[key]
+    if own["verdict"] not in ("ACCEPT", "REJECT"):
+        return "excluded:invalid"
+    if own["timeout"]:
+        return "bench_timeout"
+    if not own["order_ok"]:
+        return "seq_not_producible"
+    if not own["viol"]:
+        return {"ACCEPT": "agreed_legal", "REJECT": "rejected_unflagged"}[own["verdict"]]
     if own["race"]:
         return "excluded:race_dependent"
-    return {True: "escape", False: "accepted_uncompared", None: "excluded:compare_not_located"}[own["cmp"]]
+    if own["verdict"] == "REJECT":
+        return "detected"
+    return {"covering": "escape_covering", "later": "escape_later", "none": "accepted_uncompared"}[own["cov"]]
 
 
 def main():
@@ -331,9 +332,9 @@ def main():
             def facts(cy, tag):
                 viol, reqs, first, silent, cal = ip.oracle(c, cy)
                 rp = ip.replay(c, cy, scratch / f"{tag}{j}.trace.txt")
-                cmpv = ip.compared_after(c, cy, first, rp) if (viol and rp["verdict"] == "ACCEPT") else None
+                cmpv = ip.covering(c, cy, first, rp) if (viol and rp["verdict"] == "ACCEPT") else None
                 return dict(viol=viol, reqs=reqs, first=first, silent=bool(silent), cal_clean=cal, verdict=rp["verdict"],
-                            order_ok=rp["order_ok"], race=ip.race(c, cy), timeout=ip.bench_timeout(c, cy), cmp=cmpv,
+                            order_ok=rp["order_ok"], race=ip.race(c, cy), timeout=ip.bench_timeout(c, cy), cov=cmpv,
                             n_compared=rp.get("n_compared"))
             own = facts(cyc, "o")
             base = own if r["design"] == "base" else facts(base_cyc, "p")

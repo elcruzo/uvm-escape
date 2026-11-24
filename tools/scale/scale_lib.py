@@ -135,6 +135,22 @@ def run_sim(exe, in_lines, workdir, timeout=120):
     return [runs.get(i) for i in range(len(in_lines))], status
 
 
+def run_sim_isolated(exe, in_lines, workdir, order=None, timeout=60, tag="iso"):
+    """One simulator process per run: no state survives from one configuration to the next (a
+    mutant that drops a reset assignment starts every run from the simulator's initial value, x).
+    `order` is the order in which the runs are executed (a permutation of the indices); the
+    result list is indexed like in_lines. Returns (runs, statuses)."""
+    n = len(in_lines)
+    runs, stats = [None] * n, ["ok"] * n
+    for i in (order if order is not None else range(n)):
+        d = pathlib.Path(workdir) / f"{tag}{i}"
+        d.mkdir(exist_ok=True)
+        r, st = run_sim(exe, [in_lines[i]], d, timeout=timeout)
+        runs[i], stats[i] = r[0], st
+        shutil.rmtree(d, ignore_errors=True)
+    return runs, stats
+
+
 def parse_lines(lines, n_expected):
     """-> (cycles, invalid_reason). A line with x or z, or a short run, makes the run invalid."""
     if lines is None or len(lines) != n_expected:
@@ -177,6 +193,24 @@ class PwmIP:
         if not self.replay_exe.exists():
             BIN.mkdir(parents=True, exist_ok=True)
             shutil.copy2(ROOT / f"build/replay_{version}/replay_tb", self.replay_exe)
+
+
+    # -- shared by the four-column adapters -------------------------------------------------------
+    def extra_verilog(self):
+        return []
+
+    def parse(self, lines, c):
+        return parse_lines(lines, c["n_cycles"])
+
+    def pack(self, cycles):
+        return pack(cycles)
+
+    def use_snapshot(self, snap, hashes):
+        """Wrapper and testbench are copied into the snapshot; nothing outside it is read later."""
+        for attr in ("wrap", "tb"):
+            src = getattr(self, attr)
+            shutil.copy2(src, snap / src.name); setattr(self, attr, snap / src.name)
+            hashes[src.name] = sha256_file(snap / src.name)
 
     # -- sources ------------------------------------------------------------------------------
     def source_paths(self):
@@ -250,9 +284,11 @@ class PwmIP:
         else:
             spec, first = (common or det["doc"]["req_ids"]), max(firsts)
         cal = self.S.judge_trace(tr, **self.BASELINE_PARAMS[self.version])
+        # silent layer: read under the calibrated parameter set (earlgrey: LAT=1, EN_LAT=0), the set
+        # under which the baseline is judged; the documentation-set ids are kept in `sets`.
         return dict(spec_viol=bool(spec), req_ids=spec, first_viol=first,
-                    silent_viol=bool(det["doc"]["silent_ids"]), silent_ids=det["doc"]["silent_ids"],
-                    first_silent=det["doc"]["first_silent"], calibrated_req_ids=cal[0], sets=det, oracle_oob=False)
+                    silent_viol=bool(cal[1]), silent_ids=cal[1], first_silent=cal[3],
+                    calibrated_req_ids=cal[0], sets=det, oracle_oob=False)
 
     # -- checker port -------------------------------------------------------------------------
     def _rows(self, c, cycles):
@@ -281,8 +317,8 @@ class PwmIP:
             f.write(" ".join(str(cfg[k]) for k in R.CFG_KEYS) + f" {len(cycles)} {pre}\n")
             f.writelines(f"{x[0]} {x[1]} {x[2]} {m}\n" for x, m in zip(cycles, masks))
         try:
-            r = subprocess.run([str(self.replay_exe), f"+trace={tp}", "+UVM_VERBOSITY=UVM_MEDIUM", "+UVM_NO_RELNOTES"],
-                               capture_output=True, text=True, timeout=timeout, cwd=workdir)
+            r = subprocess.run([str(self.replay_exe), f"+trace={tp}", "+UVM_VERBOSITY=UVM_MEDIUM", "+UVM_NO_RELNOTES",
+                                "+replay_verbose"], capture_output=True, text=True, timeout=timeout, cwd=workdir)
             out = r.stdout + r.stderr
         except subprocess.TimeoutExpired:
             tp.unlink(missing_ok=True)
@@ -294,7 +330,23 @@ class PwmIP:
         res = dict(verdict=m.group(1))
         for kv in m.group(2).split():
             k, v = kv.split("="); res[k] = int(v)
-        res["item_cycles"] = [int(re.search(r"cycle=(\d+)", l).group(1)) for l in out.splitlines() if l.startswith("ITEM ")]
+        # Per-item decision of the real scoreboard, from its own messages (+replay_verbose): the
+        # message that follows an ITEM line and precedes the next one. M = compared and matched,
+        # X = compared and mismatched, I = ignored, - = no message.
+        items = []
+        for l in out.splitlines():
+            if l.startswith("ITEM "):
+                items.append([int(re.search(r"cycle=(\d+)", l).group(1)), "-"])
+            elif items and items[-1][1] == "-":
+                if "did not MATCH" in l:
+                    items[-1][1] = "X"
+                elif "] MATCHED" in l:
+                    items[-1][1] = "M"
+                elif "IGNORED EXPECTATION" in l:
+                    items[-1][1] = "I"
+        res["items"] = items
+        res["items_consistent"] = (sum(d == "M" for _, d in items) == res.get("n_matched") and
+                                   sum(d == "I" for _, d in items) == res.get("n_ignored"))
         res["reports"] = [sanitize(l)[:240] for l in out.splitlines() if l.startswith(("CHECKER_REPORT", "HARNESS_REPORT"))][:3]
         res["sequence_order_ok"] = True
         return res
@@ -306,17 +358,29 @@ class PwmIP:
     def bench_timeout(self, c, cycles):
         return None      # the PWM sequences do not wait for a design event
 
-    def compared_at_or_after(self, c, cycles, first_viol, port, real):
-        """True if a compared item covers the first violation: the item is emitted after the
-        violation cycle, or in it by a rising-edge item (validate_escape_witness.py, `carries`).
-        The per-item decision is not printed by the real classes; it is taken from the port and is
-        used only when port and real classes agree on n_items and n_compared. None = not located."""
-        if first_viol is None:
+    def covering(self, c, cycles, first_viol, port, real):
+        """Disposition of the violation in an accepted run, from the real scoreboard's per-item
+        decisions. The covering item is the first item that can carry the first violation: emitted
+        after the violation line, or on it by a rising-edge item (docs/RESULTS_E05.md, 3.2 item 3;
+        validate_escape_witness.py, `carries`).
+          "covering_compared"  the covering item was compared and matched
+          "later_compared"     the covering item was ignored; a later item was compared
+          "none_compared"      no item at or after the violation was compared (or no such item)
+          None                 the per-item decisions are not consistent with the counters"""
+        if first_viol is None or not real.get("items_consistent"):
             return None
-        if port["n_items"] != real.get("n_items") or port["n_compared"] != real.get("n_compared"):
-            return None
-        return any(a in ("compared", "ERROR", "FATAL") and (k > first_viol or (k == first_viol and e))
-                   for k, a, e in port["items"])
+        inv = c["cfg"]["invert"]
+        tail = []
+        for k, d in real["items"]:
+            edge = cycles[k][2] != inv and (k == 0 or cycles[k - 1][2] == inv) if k < len(cycles) else False
+            if k > first_viol or (k == first_viol and edge):
+                tail.append(d)
+        if not tail or not any(d in "MX" for d in tail):
+            return "none_compared"
+        return "covering_compared" if tail[0] in "MX" else "later_compared"
+
+    def enable_line(self, c):
+        return c["sched"]["en_wr_at"]
 
 
 class PattgenIP:
@@ -343,6 +407,22 @@ class PattgenIP:
             shutil.copy2(ROOT / f"build/pattgen_replay_{version}/replay_tb", self.replay_exe)
         srcs, self.defines, self.incdir = L.R.sources(version)
         self.src_list = srcs                                   # ordered: prims, IP, wrapper
+
+
+    # -- shared by the four-column adapters -------------------------------------------------------
+    def extra_verilog(self):
+        return []
+
+    def parse(self, lines, c):
+        return parse_lines(lines, c["n_cycles"])
+
+    def pack(self, cycles):
+        return pack(cycles)
+
+    def use_snapshot(self, snap, hashes):
+        self.src_list = [snap / q.name for q in self.src_list]      # includes the wrapper
+        shutil.copy2(self.tb, snap / self.tb.name); self.tb = snap / self.tb.name
+        hashes[self.tb.name] = sha256_file(self.tb)
 
     def source_paths(self):
         return {p.name: p for p in self.src_list}
@@ -423,7 +503,10 @@ class PattgenIP:
             return dict(verdict="TIMEOUT")
         out = {k: res[k] for k in res if k in ("verdict", "n_items", "n_compared", "n_matched", "n_ignored", "n_checker_err",
                                                "n_harness_err", "completed", "last_cycle", "sequence_order_ok")}
-        out["item_cycles"] = [it["cycle"] for it in res.get("items", [])]
+        # one item per published pattern; the scoreboard compares published items in order
+        nc = res.get("n_compared") or 0
+        out["items"] = [[it["cycle"], "M" if j < nc else "-"] for j, it in enumerate(res.get("items", []))]
+        out["items_consistent"] = True
         out["reports"] = [sanitize(l)[:240] for l in res.get("reports", [])][:3]
         if res["verdict"] == "HARNESS_ERROR":
             out["log_tail"] = sanitize(res.get("log_tail", ""))[-300:]
@@ -447,14 +530,18 @@ class PattgenIP:
         the scoreboard issues no verdict on it."""
         return None if any(x[1] for x in cycles) else "intr_done never rises within the trace window"
 
-    def compared_at_or_after(self, c, cycles, first_viol, port, real):
-        """The scoreboard compares one item per pattern, published at the completion of the
-        pattern. True if a published item was compared on or after the line of the first
-        violation; False if every compared item precedes it."""
-        if first_viol is None or not real.get("n_compared"):
-            return False if first_viol is not None else None
-        ic = real.get("item_cycles") or []
-        return any(k >= first_viol for k in ic) if ic else None
+    def covering(self, c, cycles, first_viol, port, real):
+        """The scoreboard compares one item per pattern, published when the pattern completes. The
+        covering item is the first item published on or after the line of the first violation."""
+        if first_viol is None:
+            return None
+        tail = [d for k, d in real.get("items", []) if k >= first_viol]
+        if not tail or "M" not in tail:
+            return "none_compared"
+        return "covering_compared" if tail[0] == "M" else "later_compared"
+
+    def enable_line(self, c):
+        return c["sched"]["en_at"]
 
 
 def make_ip(name, version):
@@ -462,9 +549,17 @@ def make_ip(name, version):
 
 
 def write_jsonl_gz(path, records):
-    with gzip.open(path, "wt", compresslevel=6) as f:
+    """gzip with a fixed header time and no file name, so that equal content gives equal bytes."""
+    with open(path, "wb") as raw, gzip.GzipFile(filename="", mode="wb", compresslevel=6, fileobj=raw, mtime=0) as f:
         for r in records:
-            f.write(json.dumps(r, separators=(",", ":"), sort_keys=True) + "\n")
+            f.write((json.dumps(r, separators=(",", ":"), sort_keys=True) + "\n").encode())
+
+
+def code_hashes() -> dict:
+    """sha256 of every pipeline file (tools/scale/**), and one hash over all of them."""
+    files = sorted(p for p in HERE.rglob("*") if p.is_file() and "__pycache__" not in p.parts)
+    h = {str(p.relative_to(HERE)): sha256_file(p) for p in files}
+    return dict(files=h, tree_sha256=sha256_text("".join(f"{k}:{v}\n" for k, v in sorted(h.items()))))
 
 
 def read_jsonl_gz(path):

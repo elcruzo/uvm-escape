@@ -1,0 +1,9207 @@
+{
+ "pattgen_eg_planted": {
+  "against_previous": {
+   "mutants_affected": 0,
+   "new_labels_of_changed_runs": {},
+   "previous_labels_of_changed_runs": {},
+   "runs_compared": 144,
+   "runs_with_different_trace": 0
+  },
+  "baseline": {
+   "false_alarm_rule_can_fire": 0,
+   "false_alarms": 0,
+   "labels": {
+    "agreed_legal": 24
+   },
+   "n_compared_zero": 0,
+   "rejected": [],
+   "runs": 24,
+   "silent_layer_not_clean": 24
+  },
+  "behaviour_level": {
+   "accepted_uncompared_and_no_escape": {
+    "ci95_wilson": [
+     0.0,
+     0.4345
+    ],
+    "k": 0,
+    "n": 5,
+    "rate": 0.0
+   },
+   "at_least_one_escape_any": {
+    "ci95_wilson": [
+     0.2307,
+     0.8824
+    ],
+    "k": 3,
+    "n": 5,
+    "rate": 0.6
+   },
+   "at_least_one_escape_covering": {
+    "ci95_wilson": [
+     0.2307,
+     0.8824
+    ],
+    "k": 3,
+    "n": 5,
+    "rate": 0.6
+   },
+   "detected_in_every_D0_run": {
+    "ci95_wilson": [
+     0.1176,
+     0.7693
+    ],
+    "k": 2,
+    "n": 5,
+    "rate": 0.4
+   },
+   "detected_in_no_D0_run": {
+    "ci95_wilson": [
+     0.2307,
+     0.8824
+    ],
+    "k": 3,
+    "n": 5,
+    "rate": 0.6
+   },
+   "with_D0_run": 5
+  },
+  "bench_timeout": {
+   "distinct_traces": 0,
+   "mutants": 0,
+   "runs": 0,
+   "with_spec_violation": 0
+  },
+  "by_operator_runs": {
+   "planted": {
+    "accepted_uncompared": 0,
+    "bench_timeout": 0,
+    "detected": 19,
+    "escape_covering": 62,
+    "escape_later": 0,
+    "not_activated": 28,
+    "runs": 144,
+    "seq_not_producible": 0
+   }
+  },
+  "by_requirement": {
+   "REQ-01": {
+    "D0": 19,
+    "accepted_uncompared": 0,
+    "detected": 6,
+    "escape_covering": 13,
+    "escape_later": 0
+   },
+   "REQ-02": {
+    "D0": 19,
+    "accepted_uncompared": 0,
+    "detected": 6,
+    "escape_covering": 13,
+    "escape_later": 0
+   },
+   "REQ-03": {
+    "D0": 6,
+    "accepted_uncompared": 0,
+    "detected": 6,
+    "escape_covering": 0,
+    "escape_later": 0
+   },
+   "REQ-04": {
+    "D0": 15,
+    "accepted_uncompared": 0,
+    "detected": 11,
+    "escape_covering": 4,
+    "escape_later": 0
+   },
+   "REQ-05": {
+    "D0": 6,
+    "accepted_uncompared": 0,
+    "detected": 6,
+    "escape_covering": 0,
+    "escape_later": 0
+   },
+   "REQ-06": {
+    "D0": 6,
+    "accepted_uncompared": 0,
+    "detected": 6,
+    "escape_covering": 0,
+    "escape_later": 0
+   },
+   "REQ-07": {
+    "D0": 15,
+    "accepted_uncompared": 0,
+    "detected": 0,
+    "escape_covering": 15,
+    "escape_later": 0
+   },
+   "REQ-08": {
+    "D0": 24,
+    "accepted_uncompared": 0,
+    "detected": 0,
+    "escape_covering": 24,
+    "escape_later": 0
+   },
+   "REQ-09": {
+    "D0": 4,
+    "accepted_uncompared": 0,
+    "detected": 0,
+    "escape_covering": 4,
+    "escape_later": 0
+   },
+   "REQ-10": {
+    "D0": 17,
+    "accepted_uncompared": 0,
+    "detected": 6,
+    "escape_covering": 11,
+    "escape_later": 0
+   },
+   "REQ-11": {
+    "D0": 10,
+    "accepted_uncompared": 0,
+    "detected": 6,
+    "escape_covering": 4,
+    "escape_later": 0
+   },
+   "REQ-13": {
+    "D0": 14,
+    "accepted_uncompared": 0,
+    "detected": 12,
+    "escape_covering": 2,
+    "escape_later": 0
+   }
+  },
+  "by_stratum": {
+   "pd0_rep": {
+    "D0": 23,
+    "accepted_uncompared": 0,
+    "activated": 31,
+    "bench_timeout": 0,
+    "detected": 7,
+    "escape_covering": 16,
+    "escape_later": 0,
+    "seq_not_producible": 0
+   },
+   "pd0_single": {
+    "D0": 16,
+    "accepted_uncompared": 0,
+    "activated": 25,
+    "bench_timeout": 0,
+    "detected": 1,
+    "escape_covering": 15,
+    "escape_later": 0,
+    "seq_not_producible": 0
+   },
+   "pdN_rep": {
+    "D0": 27,
+    "accepted_uncompared": 0,
+    "activated": 33,
+    "bench_timeout": 0,
+    "detected": 9,
+    "escape_covering": 18,
+    "escape_later": 0,
+    "seq_not_producible": 0
+   },
+   "pdN_single": {
+    "D0": 15,
+    "accepted_uncompared": 0,
+    "activated": 27,
+    "bench_timeout": 0,
+    "detected": 2,
+    "escape_covering": 13,
+    "escape_later": 0,
+    "seq_not_producible": 0
+   }
+  },
+  "campaign": "pattgen_eg_planted",
+  "concentration": {
+   "configurations_without_escape": 0,
+   "share_of_escapes_in_top3_configurations": 0.145,
+   "share_of_escapes_in_top5_mutants": 1.0
+  },
+  "denominators": {
+   "D0": 81,
+   "D0r": 105,
+   "D1": 116,
+   "D2": 105,
+   "D3": 81,
+   "D4": 81,
+   "S": 81,
+   "T": 81
+  },
+  "funnel": {
+   "activated_without_bench_timeout_or_unproducible_sequence": 4,
+   "compiled": 6,
+   "never_rejected_by_scoreboard": 4,
+   "of_these_activated": 4,
+   "of_these_with_at_least_one_escape": 3,
+   "of_these_with_at_least_one_escape_covering": 3
+  },
+  "generator": "planted",
+  "intervals_D0_two_level_behaviours_and_configurations": {
+   "accepted_uncompared": [
+    0.0,
+    0.0
+   ],
+   "detected": [
+    0.0,
+    0.6923
+   ],
+   "escape": [
+    0.3077,
+    1.0
+   ],
+   "escape_covering": [
+    0.3077,
+    1.0
+   ],
+   "escape_later": [
+    0.0,
+    0.0
+   ]
+  },
+  "intervals_D0_two_level_mutants_and_configurations": {
+   "escape": [
+    0.3077,
+    1.0
+   ]
+  },
+  "ip": "pattgen",
+  "isolation": "one simulator process per run",
+  "label_revision": 2,
+  "mutant_level": {
+   "accepted_uncompared_and_no_escape": {
+    "ci95_wilson": [
+     0.0,
+     0.4345
+    ],
+    "k": 0,
+    "n": 5,
+    "rate": 0.0
+   },
+   "at_least_one_escape_any": {
+    "ci95_wilson": [
+     0.2307,
+     0.8824
+    ],
+    "k": 3,
+    "n": 5,
+    "rate": 0.6
+   },
+   "at_least_one_escape_covering": {
+    "ci95_wilson": [
+     0.2307,
+     0.8824
+    ],
+    "k": 3,
+    "n": 5,
+    "rate": 0.6
+   },
+   "detected_in_every_D0_run": {
+    "ci95_wilson": [
+     0.1176,
+     0.7693
+    ],
+    "k": 2,
+    "n": 5,
+    "rate": 0.4
+   },
+   "detected_in_no_D0_run": {
+    "ci95_wilson": [
+     0.2307,
+     0.8824
+    ],
+    "k": 3,
+    "n": 5,
+    "rate": 0.6
+   },
+   "with_D0_run": 5
+  },
+  "mutants": {
+   "activated": 6,
+   "build_status": {
+    "ok": 6
+   },
+   "by_operator": {
+    "planted": {
+     "activated": 6,
+     "generated": 6
+    }
+   },
+   "candidates_available": null,
+   "compiled": 6,
+   "distinct_behaviours": 6,
+   "generated": 6,
+   "largest_group": 1,
+   "never_activated": 0,
+   "never_activated_shown_equivalent": 0,
+   "redundant_activated": 0
+  },
+  "n_configs": 24,
+  "order_permutation_test": {
+   "designs_all_equal": 6,
+   "designs_tested": 6,
+   "runs_compared": 144,
+   "runs_equal": 144
+  },
+  "port_vs_real": {
+   "distinct_evaluations": 140,
+   "informative": 140,
+   "informative_agreement": {
+    "k": 140,
+    "n": 140,
+    "rate": 1.0
+   },
+   "n_compared_equal_when_both_accept": {
+    "k": 120,
+    "n": 120,
+    "rate": 1.0
+   },
+   "verdict_agreement": {
+    "k": 140,
+    "n": 140,
+    "rate": 1.0
+   }
+  },
+  "race_dependent": {
+   "accepted": 24,
+   "rejected": 0,
+   "runs": 24
+  },
+  "rates": {
+   "accepted_uncompared": {
+    "D0": {
+     "k": 0,
+     "n": 81,
+     "rate": 0.0
+    },
+    "D0r": {
+     "k": 0,
+     "n": 105,
+     "rate": 0.0
+    },
+    "D1": {
+     "k": 0,
+     "n": 116,
+     "rate": 0.0
+    },
+    "D2": {
+     "k": 0,
+     "n": 105,
+     "rate": 0.0
+    },
+    "D3": {
+     "k": 0,
+     "n": 81,
+     "rate": 0.0
+    },
+    "D4": {
+     "k": 0,
+     "n": 81,
+     "rate": 0.0
+    },
+    "S": {
+     "k": 0,
+     "n": 81,
+     "rate": 0.0
+    },
+    "T": {
+     "k": 0,
+     "n": 81,
+     "rate": 0.0
+    }
+   },
+   "detected_by_scoreboard": {
+    "D0": {
+     "k": 19,
+     "n": 81,
+     "rate": 0.2346
+    },
+    "D0r": {
+     "k": 19,
+     "n": 105,
+     "rate": 0.181
+    },
+    "D1": {
+     "k": 19,
+     "n": 116,
+     "rate": 0.1638
+    },
+    "D2": {
+     "k": 19,
+     "n": 105,
+     "rate": 0.181
+    },
+    "D3": {
+     "k": 19,
+     "n": 81,
+     "rate": 0.2346
+    },
+    "D4": {
+     "k": 19,
+     "n": 81,
+     "rate": 0.2346
+    },
+    "S": {
+     "k": 19,
+     "n": 81,
+     "rate": 0.2346
+    },
+    "T": {
+     "k": 19,
+     "n": 81,
+     "rate": 0.2346
+    }
+   },
+   "detected_incl_bench": {
+    "D3": {
+     "k": 19,
+     "n": 81,
+     "rate": 0.2346
+    },
+    "D4": {
+     "k": 19,
+     "n": 81,
+     "rate": 0.2346
+    }
+   },
+   "escape": {
+    "D0": {
+     "k": 62,
+     "n": 81,
+     "rate": 0.7654
+    },
+    "D0r": {
+     "k": 62,
+     "n": 105,
+     "rate": 0.5905
+    },
+    "D1": {
+     "k": 62,
+     "n": 116,
+     "rate": 0.5345
+    },
+    "D2": {
+     "k": 62,
+     "n": 105,
+     "rate": 0.5905
+    },
+    "D3": {
+     "k": 62,
+     "n": 81,
+     "rate": 0.7654
+    },
+    "D4": {
+     "k": 62,
+     "n": 81,
+     "rate": 0.7654
+    },
+    "S": {
+     "k": 62,
+     "n": 81,
+     "rate": 0.7654
+    },
+    "T": {
+     "k": 62,
+     "n": 81,
+     "rate": 0.7654
+    }
+   },
+   "escape_covering": {
+    "D0": {
+     "k": 62,
+     "n": 81,
+     "rate": 0.7654
+    },
+    "D0r": {
+     "k": 62,
+     "n": 105,
+     "rate": 0.5905
+    },
+    "D1": {
+     "k": 62,
+     "n": 116,
+     "rate": 0.5345
+    },
+    "D2": {
+     "k": 62,
+     "n": 105,
+     "rate": 0.5905
+    },
+    "D3": {
+     "k": 62,
+     "n": 81,
+     "rate": 0.7654
+    },
+    "D4": {
+     "k": 62,
+     "n": 81,
+     "rate": 0.7654
+    },
+    "S": {
+     "k": 62,
+     "n": 81,
+     "rate": 0.7654
+    },
+    "T": {
+     "k": 62,
+     "n": 81,
+     "rate": 0.7654
+    }
+   },
+   "escape_later": {
+    "D0": {
+     "k": 0,
+     "n": 81,
+     "rate": 0.0
+    },
+    "D0r": {
+     "k": 0,
+     "n": 105,
+     "rate": 0.0
+    },
+    "D1": {
+     "k": 0,
+     "n": 116,
+     "rate": 0.0
+    },
+    "D2": {
+     "k": 0,
+     "n": 105,
+     "rate": 0.0
+    },
+    "D3": {
+     "k": 0,
+     "n": 81,
+     "rate": 0.0
+    },
+    "D4": {
+     "k": 0,
+     "n": 81,
+     "rate": 0.0
+    },
+    "S": {
+     "k": 0,
+     "n": 81,
+     "rate": 0.0
+    },
+    "T": {
+     "k": 0,
+     "n": 81,
+     "rate": 0.0
+    }
+   }
+  },
+  "runs": {
+   "labels": {
+    "agreed_legal": 10,
+    "detected": 19,
+    "escape_covering": 62,
+    "excluded:race_dependent": 24,
+    "not_activated": 28,
+    "rejected_unflagged": 1
+   },
+   "total": 144
+  },
+  "seed": "20261124",
+  "seq_not_producible": {
+   "runs": 0,
+   "with_spec_violation": 0
+  },
+  "start_up": {
+   "D0_runs_with_first_violation_before_enable": 24,
+   "escapes": 62,
+   "escapes_with_first_violation_before_enable": 24
+  },
+  "storage_bytes": {
+   "configs.json": 7344,
+   "mutants.jsonl": 4325,
+   "runs.jsonl.gz": 12504,
+   "total": 32643,
+   "traces.jsonl.gz": 8470
+  },
+  "strata": [
+   "pd0_single",
+   "pd0_rep",
+   "pdN_single",
+   "pdN_rep"
+  ],
+  "throughput": {
+   "distinct_evaluations": 140,
+   "distinct_evaluations_per_second": 14.74,
+   "jobs": 3,
+   "load_average_end": [
+    19.9,
+    25.5,
+    30.6
+   ],
+   "records": 168,
+   "records_per_second": 17.68,
+   "stages": {
+    "build_baseline": {
+     "count": 1,
+     "per_second": 4.34,
+     "seconds": 0.23
+    },
+    "mutant_build": {
+     "count": 6,
+     "per_second": 1.43,
+     "seconds": 4.21
+    },
+    "oracle_cpu": {
+     "count": 140,
+     "per_second": 31.92,
+     "seconds": 4.39
+    },
+    "oracle_port_wall": {
+     "count": 140,
+     "per_second": 90.95,
+     "seconds": 1.54
+    },
+    "port_cpu": {
+     "count": 140,
+     "per_second": 1188.46,
+     "seconds": 0.12
+    },
+    "replay_proc": {
+     "count": 140,
+     "per_second": 28.65,
+     "seconds": 4.89
+    },
+    "replay_wall": {
+     "count": 140,
+     "per_second": 85.22,
+     "seconds": 1.64
+    },
+    "rtl_sim": {
+     "count": 312,
+     "per_second": 25.3,
+     "seconds": 12.33
+    },
+    "store": {
+     "count": 168,
+     "per_second": 12305.81,
+     "seconds": 0.01
+    }
+   },
+   "wall_seconds": 9.5
+  },
+  "version": "eg"
+ },
+ "pattgen_eg_src": {
+  "against_previous": {
+   "mutants_affected": 5,
+   "new_labels_of_changed_runs": {
+    "excluded:invalid": 108
+   },
+   "previous_labels_of_changed_runs": {
+    "not_activated": 108
+   },
+   "runs_compared": 6432,
+   "runs_with_different_trace": 108
+  },
+  "baseline": {
+   "false_alarm_rule_can_fire": 0,
+   "false_alarms": 0,
+   "labels": {
+    "agreed_legal": 24
+   },
+   "n_compared_zero": 0,
+   "rejected": [],
+   "runs": 24,
+   "silent_layer_not_clean": 24
+  },
+  "behaviour_level": {
+   "accepted_uncompared_and_no_escape": {
+    "ci95_wilson": [
+     0.0,
+     0.0611
+    ],
+    "k": 0,
+    "n": 59,
+    "rate": 0.0
+   },
+   "at_least_one_escape_any": {
+    "ci95_wilson": [
+     0.5337,
+     0.7686
+    ],
+    "k": 39,
+    "n": 59,
+    "rate": 0.661
+   },
+   "at_least_one_escape_covering": {
+    "ci95_wilson": [
+     0.5337,
+     0.7686
+    ],
+    "k": 39,
+    "n": 59,
+    "rate": 0.661
+   },
+   "detected_in_every_D0_run": {
+    "ci95_wilson": [
+     0.2314,
+     0.4663
+    ],
+    "k": 20,
+    "n": 59,
+    "rate": 0.339
+   },
+   "detected_in_no_D0_run": {
+    "ci95_wilson": [
+     0.2169,
+     0.449
+    ],
+    "k": 19,
+    "n": 59,
+    "rate": 0.322
+   },
+   "with_D0_run": 59
+  },
+  "bench_timeout": {
+   "distinct_traces": 170,
+   "mutants": 86,
+   "runs": 1489,
+   "with_spec_violation": 836
+  },
+  "by_operator_runs": {
+   "AOR": {
+    "accepted_uncompared": 0,
+    "bench_timeout": 41,
+    "detected": 0,
+    "escape_covering": 0,
+    "escape_later": 0,
+    "not_activated": 31,
+    "runs": 72,
+    "seq_not_producible": 0
+   },
+   "CONST": {
+    "accepted_uncompared": 0,
+    "bench_timeout": 129,
+    "detected": 117,
+    "escape_covering": 122,
+    "escape_later": 0,
+    "not_activated": 606,
+    "runs": 1152,
+    "seq_not_producible": 48
+   },
+   "DROP": {
+    "accepted_uncompared": 0,
+    "bench_timeout": 89,
+    "detected": 39,
+    "escape_covering": 13,
+    "escape_later": 0,
+    "not_activated": 429,
+    "runs": 720,
+    "seq_not_producible": 0
+   },
+   "LOR": {
+    "accepted_uncompared": 0,
+    "bench_timeout": 72,
+    "detected": 54,
+    "escape_covering": 3,
+    "escape_later": 0,
+    "not_activated": 0,
+    "runs": 168,
+    "seq_not_producible": 24
+   },
+   "MISS": {
+    "accepted_uncompared": 0,
+    "bench_timeout": 0,
+    "detected": 0,
+    "escape_covering": 0,
+    "escape_later": 0,
+    "not_activated": 0,
+    "runs": 24,
+    "seq_not_producible": 0
+   },
+   "NEG": {
+    "accepted_uncompared": 0,
+    "bench_timeout": 171,
+    "detected": 131,
+    "escape_covering": 27,
+    "escape_later": 0,
+    "not_activated": 262,
+    "runs": 672,
+    "seq_not_producible": 24
+   },
+   "OBO": {
+    "accepted_uncompared": 0,
+    "bench_timeout": 195,
+    "detected": 36,
+    "escape_covering": 43,
+    "escape_later": 0,
+    "not_activated": 52,
+    "runs": 336,
+    "seq_not_producible": 0
+   },
+   "ROR": {
+    "accepted_uncompared": 0,
+    "bench_timeout": 91,
+    "detected": 41,
+    "escape_covering": 17,
+    "escape_later": 0,
+    "not_activated": 16,
+    "runs": 168,
+    "seq_not_producible": 0
+   },
+   "STUCK": {
+    "accepted_uncompared": 0,
+    "bench_timeout": 521,
+    "detected": 246,
+    "escape_covering": 135,
+    "escape_later": 0,
+    "not_activated": 1415,
+    "runs": 2664,
+    "seq_not_producible": 144
+   },
+   "UOD": {
+    "accepted_uncompared": 0,
+    "bench_timeout": 180,
+    "detected": 98,
+    "escape_covering": 6,
+    "escape_later": 0,
+    "not_activated": 88,
+    "runs": 456,
+    "seq_not_producible": 24
+   }
+  },
+  "by_requirement": {
+   "REQ-01": {
+    "D0": 254,
+    "accepted_uncompared": 0,
+    "detected": 145,
+    "escape_covering": 109,
+    "escape_later": 0
+   },
+   "REQ-02": {
+    "D0": 254,
+    "accepted_uncompared": 0,
+    "detected": 145,
+    "escape_covering": 109,
+    "escape_later": 0
+   },
+   "REQ-03": {
+    "D0": 162,
+    "accepted_uncompared": 0,
+    "detected": 145,
+    "escape_covering": 17,
+    "escape_later": 0
+   },
+   "REQ-04": {
+    "D0": 320,
+    "accepted_uncompared": 0,
+    "detected": 266,
+    "escape_covering": 54,
+    "escape_later": 0
+   },
+   "REQ-05": {
+    "D0": 162,
+    "accepted_uncompared": 0,
+    "detected": 145,
+    "escape_covering": 17,
+    "escape_later": 0
+   },
+   "REQ-06": {
+    "D0": 162,
+    "accepted_uncompared": 0,
+    "detected": 145,
+    "escape_covering": 17,
+    "escape_later": 0
+   },
+   "REQ-07": {
+    "D0": 37,
+    "accepted_uncompared": 0,
+    "detected": 0,
+    "escape_covering": 37,
+    "escape_later": 0
+   },
+   "REQ-08": {
+    "D0": 183,
+    "accepted_uncompared": 0,
+    "detected": 51,
+    "escape_covering": 132,
+    "escape_later": 0
+   },
+   "REQ-09": {
+    "D0": 26,
+    "accepted_uncompared": 0,
+    "detected": 18,
+    "escape_covering": 8,
+    "escape_later": 0
+   },
+   "REQ-10": {
+    "D0": 258,
+    "accepted_uncompared": 0,
+    "detected": 147,
+    "escape_covering": 111,
+    "escape_later": 0
+   },
+   "REQ-11": {
+    "D0": 177,
+    "accepted_uncompared": 0,
+    "detected": 130,
+    "escape_covering": 47,
+    "escape_later": 0
+   },
+   "REQ-13": {
+    "D0": 553,
+    "accepted_uncompared": 0,
+    "detected": 508,
+    "escape_covering": 45,
+    "escape_later": 0
+   }
+  },
+  "by_stratum": {
+   "pd0_rep": {
+    "D0": 304,
+    "accepted_uncompared": 0,
+    "activated": 877,
+    "bench_timeout": 388,
+    "detected": 237,
+    "escape_covering": 67,
+    "escape_later": 0,
+    "seq_not_producible": 66
+   },
+   "pd0_single": {
+    "D0": 216,
+    "accepted_uncompared": 0,
+    "activated": 739,
+    "bench_timeout": 335,
+    "detected": 159,
+    "escape_covering": 57,
+    "escape_later": 0,
+    "seq_not_producible": 66
+   },
+   "pdN_rep": {
+    "D0": 344,
+    "accepted_uncompared": 0,
+    "activated": 973,
+    "bench_timeout": 408,
+    "detected": 225,
+    "escape_covering": 119,
+    "escape_later": 0,
+    "seq_not_producible": 66
+   },
+   "pdN_single": {
+    "D0": 264,
+    "accepted_uncompared": 0,
+    "activated": 832,
+    "bench_timeout": 358,
+    "detected": 141,
+    "escape_covering": 123,
+    "escape_later": 0,
+    "seq_not_producible": 66
+   }
+  },
+  "campaign": "pattgen_eg_src",
+  "concentration": {
+   "configurations_without_escape": 0,
+   "share_of_escapes_in_top3_configurations": 0.224,
+   "share_of_escapes_in_top5_mutants": 0.314
+  },
+  "denominators": {
+   "D0": 1128,
+   "D0r": 1225,
+   "D1": 3421,
+   "D2": 2325,
+   "D3": 2617,
+   "D4": 2881,
+   "S": 721,
+   "T": 536
+  },
+  "funnel": {
+   "activated_without_bench_timeout_or_unproducible_sequence": 26,
+   "compiled": 268,
+   "never_rejected_by_scoreboard": 197,
+   "of_these_activated": 103,
+   "of_these_with_at_least_one_escape": 19,
+   "of_these_with_at_least_one_escape_covering": 19
+  },
+  "generator": "src",
+  "intervals_D0_two_level_behaviours_and_configurations": {
+   "accepted_uncompared": [
+    0.0,
+    0.0
+   ],
+   "detected": [
+    0.5201,
+    0.777
+   ],
+   "escape": [
+    0.223,
+    0.4799
+   ],
+   "escape_covering": [
+    0.223,
+    0.4799
+   ],
+   "escape_later": [
+    0.0,
+    0.0
+   ]
+  },
+  "intervals_D0_two_level_mutants_and_configurations": {
+   "escape": [
+    0.2159,
+    0.4428
+   ]
+  },
+  "ip": "pattgen",
+  "isolation": "one simulator process per run",
+  "label_revision": 2,
+  "mutant_level": {
+   "accepted_uncompared_and_no_escape": {
+    "ci95_wilson": [
+     0.0,
+     0.0409
+    ],
+    "k": 0,
+    "n": 90,
+    "rate": 0.0
+   },
+   "at_least_one_escape_any": {
+    "ci95_wilson": [
+     0.519,
+     0.7154
+    ],
+    "k": 56,
+    "n": 90,
+    "rate": 0.6222
+   },
+   "at_least_one_escape_covering": {
+    "ci95_wilson": [
+     0.519,
+     0.7154
+    ],
+    "k": 56,
+    "n": 90,
+    "rate": 0.6222
+   },
+   "detected_in_every_D0_run": {
+    "ci95_wilson": [
+     0.2846,
+     0.481
+    ],
+    "k": 34,
+    "n": 90,
+    "rate": 0.3778
+   },
+   "detected_in_no_D0_run": {
+    "ci95_wilson": [
+     0.2347,
+     0.4243
+    ],
+    "k": 29,
+    "n": 90,
+    "rate": 0.3222
+   },
+   "with_D0_run": 90
+  },
+  "mutants": {
+   "activated": 170,
+   "build_status": {
+    "iverilog_fail": 2,
+    "ok": 268
+   },
+   "by_operator": {
+    "AOR": {
+     "activated": 3,
+     "generated": 3
+    },
+    "CONST": {
+     "activated": 27,
+     "generated": 50
+    },
+    "DROP": {
+     "activated": 11,
+     "generated": 30
+    },
+    "LOR": {
+     "activated": 7,
+     "generated": 7
+    },
+    "MISS": {
+     "activated": 1,
+     "generated": 1
+    },
+    "NEG": {
+     "activated": 23,
+     "generated": 28
+    },
+    "OBO": {
+     "activated": 13,
+     "generated": 14
+    },
+    "ROR": {
+     "activated": 7,
+     "generated": 7
+    },
+    "STUCK": {
+     "activated": 60,
+     "generated": 111
+    },
+    "UOD": {
+     "activated": 18,
+     "generated": 19
+    }
+   },
+   "candidates_available": 270,
+   "compiled": 268,
+   "distinct_behaviours": 82,
+   "generated": 270,
+   "largest_group": 15,
+   "never_activated": 98,
+   "never_activated_shown_equivalent": 0,
+   "redundant_activated": 88
+  },
+  "n_configs": 24,
+  "order_permutation_test": {
+   "designs_all_equal": 268,
+   "designs_tested": 268,
+   "runs_compared": 6432,
+   "runs_equal": 6432
+  },
+  "port_vs_real": {
+   "distinct_evaluations": 1123,
+   "informative": 857,
+   "informative_agreement": {
+    "k": 857,
+    "n": 857,
+    "rate": 1.0
+   },
+   "n_compared_equal_when_both_accept": {
+    "k": 711,
+    "n": 711,
+    "rate": 1.0
+   },
+   "verdict_agreement": {
+    "k": 1123,
+    "n": 1123,
+    "rate": 1.0
+   }
+  },
+  "race_dependent": {
+   "accepted": 12,
+   "rejected": 85,
+   "runs": 97
+  },
+  "rates": {
+   "accepted_uncompared": {
+    "D0": {
+     "k": 0,
+     "n": 1128,
+     "rate": 0.0
+    },
+    "D0r": {
+     "k": 0,
+     "n": 1225,
+     "rate": 0.0
+    },
+    "D1": {
+     "k": 0,
+     "n": 3421,
+     "rate": 0.0
+    },
+    "D2": {
+     "k": 0,
+     "n": 2325,
+     "rate": 0.0
+    },
+    "D3": {
+     "k": 0,
+     "n": 2617,
+     "rate": 0.0
+    },
+    "D4": {
+     "k": 0,
+     "n": 2881,
+     "rate": 0.0
+    },
+    "S": {
+     "k": 0,
+     "n": 721,
+     "rate": 0.0
+    },
+    "T": {
+     "k": 0,
+     "n": 536,
+     "rate": 0.0
+    }
+   },
+   "detected_by_scoreboard": {
+    "D0": {
+     "k": 762,
+     "n": 1128,
+     "rate": 0.6755
+    },
+    "D0r": {
+     "k": 762,
+     "n": 1225,
+     "rate": 0.622
+    },
+    "D1": {
+     "k": 762,
+     "n": 3421,
+     "rate": 0.2227
+    },
+    "D2": {
+     "k": 762,
+     "n": 2325,
+     "rate": 0.3277
+    },
+    "D3": {
+     "k": 762,
+     "n": 2617,
+     "rate": 0.2912
+    },
+    "D4": {
+     "k": 762,
+     "n": 2881,
+     "rate": 0.2645
+    },
+    "S": {
+     "k": 470,
+     "n": 721,
+     "rate": 0.6519
+    },
+    "T": {
+     "k": 311,
+     "n": 536,
+     "rate": 0.5802
+    }
+   },
+   "detected_incl_bench": {
+    "D3": {
+     "k": 2251,
+     "n": 2617,
+     "rate": 0.8601
+    },
+    "D4": {
+     "k": 2515,
+     "n": 2881,
+     "rate": 0.873
+    }
+   },
+   "escape": {
+    "D0": {
+     "k": 366,
+     "n": 1128,
+     "rate": 0.3245
+    },
+    "D0r": {
+     "k": 366,
+     "n": 1225,
+     "rate": 0.2988
+    },
+    "D1": {
+     "k": 366,
+     "n": 3421,
+     "rate": 0.107
+    },
+    "D2": {
+     "k": 366,
+     "n": 2325,
+     "rate": 0.1574
+    },
+    "D3": {
+     "k": 366,
+     "n": 2617,
+     "rate": 0.1399
+    },
+    "D4": {
+     "k": 366,
+     "n": 2881,
+     "rate": 0.127
+    },
+    "S": {
+     "k": 251,
+     "n": 721,
+     "rate": 0.3481
+    },
+    "T": {
+     "k": 225,
+     "n": 536,
+     "rate": 0.4198
+    }
+   },
+   "escape_covering": {
+    "D0": {
+     "k": 366,
+     "n": 1128,
+     "rate": 0.3245
+    },
+    "D0r": {
+     "k": 366,
+     "n": 1225,
+     "rate": 0.2988
+    },
+    "D1": {
+     "k": 366,
+     "n": 3421,
+     "rate": 0.107
+    },
+    "D2": {
+     "k": 366,
+     "n": 2325,
+     "rate": 0.1574
+    },
+    "D3": {
+     "k": 366,
+     "n": 2617,
+     "rate": 0.1399
+    },
+    "D4": {
+     "k": 366,
+     "n": 2881,
+     "rate": 0.127
+    },
+    "S": {
+     "k": 251,
+     "n": 721,
+     "rate": 0.3481
+    },
+    "T": {
+     "k": 225,
+     "n": 536,
+     "rate": 0.4198
+    }
+   },
+   "escape_later": {
+    "D0": {
+     "k": 0,
+     "n": 1128,
+     "rate": 0.0
+    },
+    "D0r": {
+     "k": 0,
+     "n": 1225,
+     "rate": 0.0
+    },
+    "D1": {
+     "k": 0,
+     "n": 3421,
+     "rate": 0.0
+    },
+    "D2": {
+     "k": 0,
+     "n": 2325,
+     "rate": 0.0
+    },
+    "D3": {
+     "k": 0,
+     "n": 2617,
+     "rate": 0.0
+    },
+    "D4": {
+     "k": 0,
+     "n": 2881,
+     "rate": 0.0
+    },
+    "S": {
+     "k": 0,
+     "n": 721,
+     "rate": 0.0
+    },
+    "T": {
+     "k": 0,
+     "n": 536,
+     "rate": 0.0
+    }
+   }
+  },
+  "runs": {
+   "labels": {
+    "agreed_legal": 315,
+    "bench_timeout": 1489,
+    "detected": 762,
+    "escape_covering": 366,
+    "excluded:invalid": 112,
+    "excluded:race_dependent": 97,
+    "not_activated": 2899,
+    "rejected_unflagged": 128,
+    "seq_not_producible": 264
+   },
+   "total": 6432
+  },
+  "seed": "20261124",
+  "seq_not_producible": {
+   "runs": 264,
+   "with_spec_violation": 264
+  },
+  "start_up": {
+   "D0_runs_with_first_violation_before_enable": 205,
+   "escapes": 366,
+   "escapes_with_first_violation_before_enable": 136
+  },
+  "storage_bytes": {
+   "configs.json": 7344,
+   "mutants.jsonl": 169274,
+   "runs.jsonl.gz": 370642,
+   "total": 611932,
+   "traces.jsonl.gz": 64672
+  },
+  "strata": [
+   "pd0_single",
+   "pd0_rep",
+   "pdN_single",
+   "pdN_rep"
+  ],
+  "throughput": {
+   "distinct_evaluations": 1123,
+   "distinct_evaluations_per_second": 2.28,
+   "jobs": 3,
+   "load_average_end": [
+    30.8,
+    34.9,
+    35.3
+   ],
+   "records": 6456,
+   "records_per_second": 13.08,
+   "stages": {
+    "build_baseline": {
+     "count": 1,
+     "per_second": 2.68,
+     "seconds": 0.37
+    },
+    "generate": {
+     "count": 270,
+     "per_second": 8094.97,
+     "seconds": 0.03
+    },
+    "mutant_build": {
+     "count": 270,
+     "per_second": 0.7,
+     "seconds": 387.31
+    },
+    "oracle_cpu": {
+     "count": 1123,
+     "per_second": 30.79,
+     "seconds": 36.48
+    },
+    "oracle_port_wall": {
+     "count": 1123,
+     "per_second": 85.62,
+     "seconds": 13.12
+    },
+    "port_cpu": {
+     "count": 1123,
+     "per_second": 831.88,
+     "seconds": 1.35
+    },
+    "replay_proc": {
+     "count": 1123,
+     "per_second": 18.96,
+     "seconds": 59.22
+    },
+    "replay_wall": {
+     "count": 1123,
+     "per_second": 56.72,
+     "seconds": 19.8
+    },
+    "rtl_sim": {
+     "count": 12888,
+     "per_second": 13.22,
+     "seconds": 974.64
+    },
+    "store": {
+     "count": 6456,
+     "per_second": 22351.71,
+     "seconds": 0.29
+    }
+   },
+   "wall_seconds": 493.6
+  },
+  "version": "eg"
+ },
+ "pattgen_eg_yosys": {
+  "baseline": {
+   "false_alarm_rule_can_fire": 0,
+   "false_alarms": 0,
+   "labels": {
+    "agreed_legal": 24
+   },
+   "n_compared_zero": 0,
+   "rejected": [],
+   "runs": 24,
+   "silent_layer_not_clean": 24
+  },
+  "behaviour_level": {
+   "accepted_uncompared_and_no_escape": {
+    "ci95_wilson": [
+     0.0024,
+     0.0736
+    ],
+    "k": 1,
+    "n": 73,
+    "rate": 0.0137
+   },
+   "at_least_one_escape_any": {
+    "ci95_wilson": [
+     0.5714,
+     0.78
+    ],
+    "k": 50,
+    "n": 73,
+    "rate": 0.6849
+   },
+   "at_least_one_escape_covering": {
+    "ci95_wilson": [
+     0.5714,
+     0.78
+    ],
+    "k": 50,
+    "n": 73,
+    "rate": 0.6849
+   },
+   "detected_in_every_D0_run": {
+    "ci95_wilson": [
+     0.2082,
+     0.4144
+    ],
+    "k": 22,
+    "n": 73,
+    "rate": 0.3014
+   },
+   "detected_in_no_D0_run": {
+    "ci95_wilson": [
+     0.1178,
+     0.2966
+    ],
+    "k": 14,
+    "n": 73,
+    "rate": 0.1918
+   },
+   "with_D0_run": 73
+  },
+  "bench_timeout": {
+   "distinct_traces": 229,
+   "mutants": 80,
+   "runs": 1451,
+   "with_spec_violation": 755
+  },
+  "by_operator_runs": {
+   "cnot0": {
+    "accepted_uncompared": 2,
+    "bench_timeout": 165,
+    "detected": 37,
+    "escape_covering": 43,
+    "escape_later": 0,
+    "not_activated": 307,
+    "runs": 576,
+    "seq_not_producible": 0
+   },
+   "cnot1": {
+    "accepted_uncompared": 0,
+    "bench_timeout": 7,
+    "detected": 14,
+    "escape_covering": 3,
+    "escape_later": 0,
+    "not_activated": 498,
+    "runs": 528,
+    "seq_not_producible": 0
+   },
+   "const0": {
+    "accepted_uncompared": 0,
+    "bench_timeout": 431,
+    "detected": 206,
+    "escape_covering": 20,
+    "escape_later": 0,
+    "not_activated": 1203,
+    "runs": 2016,
+    "seq_not_producible": 0
+   },
+   "const1": {
+    "accepted_uncompared": 0,
+    "bench_timeout": 534,
+    "detected": 441,
+    "escape_covering": 144,
+    "escape_later": 0,
+    "not_activated": 719,
+    "runs": 2184,
+    "seq_not_producible": 96
+   },
+   "inv": {
+    "accepted_uncompared": 2,
+    "bench_timeout": 314,
+    "detected": 427,
+    "escape_covering": 140,
+    "escape_later": 0,
+    "not_activated": 573,
+    "runs": 1896,
+    "seq_not_producible": 144
+   }
+  },
+  "by_requirement": {
+   "REQ-01": {
+    "D0": 427,
+    "accepted_uncompared": 0,
+    "detected": 360,
+    "escape_covering": 67,
+    "escape_later": 0
+   },
+   "REQ-02": {
+    "D0": 427,
+    "accepted_uncompared": 0,
+    "detected": 360,
+    "escape_covering": 67,
+    "escape_later": 0
+   },
+   "REQ-03": {
+    "D0": 120,
+    "accepted_uncompared": 3,
+    "detected": 112,
+    "escape_covering": 5,
+    "escape_later": 0
+   },
+   "REQ-04": {
+    "D0": 380,
+    "accepted_uncompared": 3,
+    "detected": 360,
+    "escape_covering": 17,
+    "escape_later": 0
+   },
+   "REQ-05": {
+    "D0": 120,
+    "accepted_uncompared": 3,
+    "detected": 112,
+    "escape_covering": 5,
+    "escape_later": 0
+   },
+   "REQ-06": {
+    "D0": 120,
+    "accepted_uncompared": 3,
+    "detected": 112,
+    "escape_covering": 5,
+    "escape_later": 0
+   },
+   "REQ-07": {
+    "D0": 44,
+    "accepted_uncompared": 1,
+    "detected": 0,
+    "escape_covering": 43,
+    "escape_later": 0
+   },
+   "REQ-08": {
+    "D0": 238,
+    "accepted_uncompared": 0,
+    "detected": 72,
+    "escape_covering": 166,
+    "escape_later": 0
+   },
+   "REQ-09": {
+    "D0": 44,
+    "accepted_uncompared": 0,
+    "detected": 27,
+    "escape_covering": 17,
+    "escape_later": 0
+   },
+   "REQ-10": {
+    "D0": 424,
+    "accepted_uncompared": 0,
+    "detected": 352,
+    "escape_covering": 72,
+    "escape_later": 0
+   },
+   "REQ-11": {
+    "D0": 271,
+    "accepted_uncompared": 0,
+    "detected": 257,
+    "escape_covering": 14,
+    "escape_later": 0
+   },
+   "REQ-13": {
+    "D0": 670,
+    "accepted_uncompared": 0,
+    "detected": 618,
+    "escape_covering": 52,
+    "escape_later": 0
+   }
+  },
+  "by_stratum": {
+   "pd0_rep": {
+    "D0": 397,
+    "accepted_uncompared": 0,
+    "activated": 972,
+    "bench_timeout": 367,
+    "detected": 329,
+    "escape_covering": 68,
+    "escape_later": 0,
+    "seq_not_producible": 60
+   },
+   "pd0_single": {
+    "D0": 331,
+    "accepted_uncompared": 4,
+    "activated": 911,
+    "bench_timeout": 368,
+    "detected": 270,
+    "escape_covering": 57,
+    "escape_later": 0,
+    "seq_not_producible": 60
+   },
+   "pdN_rep": {
+    "D0": 383,
+    "accepted_uncompared": 0,
+    "activated": 1005,
+    "bench_timeout": 362,
+    "detected": 293,
+    "escape_covering": 90,
+    "escape_later": 0,
+    "seq_not_producible": 60
+   },
+   "pdN_single": {
+    "D0": 368,
+    "accepted_uncompared": 0,
+    "activated": 924,
+    "bench_timeout": 354,
+    "detected": 233,
+    "escape_covering": 135,
+    "escape_later": 0,
+    "seq_not_producible": 60
+   }
+  },
+  "campaign": "pattgen_eg_yosys",
+  "concentration": {
+   "configurations_without_escape": 0,
+   "share_of_escapes_in_top3_configurations": 0.314,
+   "share_of_escapes_in_top5_mutants": 0.306
+  },
+  "denominators": {
+   "D0": 1479,
+   "D0r": 1745,
+   "D1": 3812,
+   "D2": 2740,
+   "D3": 2930,
+   "D4": 3170,
+   "S": 853,
+   "T": 647
+  },
+  "funnel": {
+   "activated_without_bench_timeout_or_unproducible_sequence": 20,
+   "compiled": 300,
+   "never_rejected_by_scoreboard": 198,
+   "of_these_activated": 93,
+   "of_these_with_at_least_one_escape": 16,
+   "of_these_with_at_least_one_escape_covering": 16
+  },
+  "generator": "yosys",
+  "identity_round_trip": {
+   "not_activated": 24,
+   "runs": 24
+  },
+  "intervals_D0_two_level_behaviours_and_configurations": {
+   "accepted_uncompared": [
+    0.0,
+    0.0172
+   ],
+   "detected": [
+    0.572,
+    0.8161
+   ],
+   "escape": [
+    0.1815,
+    0.4246
+   ],
+   "escape_covering": [
+    0.1815,
+    0.4246
+   ],
+   "escape_later": [
+    0.0,
+    0.0
+   ]
+  },
+  "intervals_D0_two_level_mutants_and_configurations": {
+   "escape": [
+    0.1435,
+    0.3405
+   ]
+  },
+  "ip": "pattgen",
+  "isolation": "one simulator process per run",
+  "label_revision": 2,
+  "mutant_level": {
+   "accepted_uncompared_and_no_escape": {
+    "ci95_wilson": [
+     0.0015,
+     0.0476
+    ],
+    "k": 1,
+    "n": 115,
+    "rate": 0.0087
+   },
+   "at_least_one_escape_any": {
+    "ci95_wilson": [
+     0.6429,
+     0.8031
+    ],
+    "k": 84,
+    "n": 115,
+    "rate": 0.7304
+   },
+   "at_least_one_escape_covering": {
+    "ci95_wilson": [
+     0.6429,
+     0.8031
+    ],
+    "k": 84,
+    "n": 115,
+    "rate": 0.7304
+   },
+   "detected_in_every_D0_run": {
+    "ci95_wilson": [
+     0.1893,
+     0.3479
+    ],
+    "k": 30,
+    "n": 115,
+    "rate": 0.2609
+   },
+   "detected_in_no_D0_run": {
+    "ci95_wilson": [
+     0.1299,
+     0.2727
+    ],
+    "k": 22,
+    "n": 115,
+    "rate": 0.1913
+   },
+   "with_D0_run": 115
+  },
+  "mutants": {
+   "activated": 192,
+   "build_status": {
+    "ok": 300
+   },
+   "by_operator": {
+    "cnot0": {
+     "activated": 15,
+     "generated": 24
+    },
+    "cnot1": {
+     "activated": 6,
+     "generated": 22
+    },
+    "const0": {
+     "activated": 38,
+     "generated": 84
+    },
+    "const1": {
+     "activated": 71,
+     "generated": 91
+    },
+    "inv": {
+     "activated": 62,
+     "generated": 79
+    }
+   },
+   "candidates_available": null,
+   "compiled": 300,
+   "distinct_behaviours": 107,
+   "generated": 300,
+   "largest_group": 13,
+   "never_activated": 108,
+   "never_activated_shown_equivalent": 0,
+   "redundant_activated": 85
+  },
+  "n_configs": 24,
+  "order_permutation_test": {
+   "designs_all_equal": 301,
+   "designs_tested": 301,
+   "runs_compared": 7224,
+   "runs_equal": 7224
+  },
+  "port_vs_real": {
+   "distinct_evaluations": 1293,
+   "informative": 964,
+   "informative_agreement": {
+    "k": 964,
+    "n": 964,
+    "rate": 1.0
+   },
+   "n_compared_equal_when_both_accept": {
+    "k": 745,
+    "n": 745,
+    "rate": 1.0
+   },
+   "verdict_agreement": {
+    "k": 1293,
+    "n": 1293,
+    "rate": 1.0
+   }
+  },
+  "race_dependent": {
+   "accepted": 46,
+   "rejected": 220,
+   "runs": 266
+  },
+  "rates": {
+   "accepted_uncompared": {
+    "D0": {
+     "k": 4,
+     "n": 1479,
+     "rate": 0.0027
+    },
+    "D0r": {
+     "k": 4,
+     "n": 1745,
+     "rate": 0.0023
+    },
+    "D1": {
+     "k": 4,
+     "n": 3812,
+     "rate": 0.001
+    },
+    "D2": {
+     "k": 4,
+     "n": 2740,
+     "rate": 0.0015
+    },
+    "D3": {
+     "k": 4,
+     "n": 2930,
+     "rate": 0.0014
+    },
+    "D4": {
+     "k": 4,
+     "n": 3170,
+     "rate": 0.0013
+    },
+    "S": {
+     "k": 4,
+     "n": 853,
+     "rate": 0.0047
+    },
+    "T": {
+     "k": 4,
+     "n": 647,
+     "rate": 0.0062
+    }
+   },
+   "detected_by_scoreboard": {
+    "D0": {
+     "k": 1125,
+     "n": 1479,
+     "rate": 0.7606
+    },
+    "D0r": {
+     "k": 1125,
+     "n": 1745,
+     "rate": 0.6447
+    },
+    "D1": {
+     "k": 1125,
+     "n": 3812,
+     "rate": 0.2951
+    },
+    "D2": {
+     "k": 1125,
+     "n": 2740,
+     "rate": 0.4106
+    },
+    "D3": {
+     "k": 1125,
+     "n": 2930,
+     "rate": 0.384
+    },
+    "D4": {
+     "k": 1125,
+     "n": 3170,
+     "rate": 0.3549
+    },
+    "S": {
+     "k": 594,
+     "n": 853,
+     "rate": 0.6964
+    },
+    "T": {
+     "k": 415,
+     "n": 647,
+     "rate": 0.6414
+    }
+   },
+   "detected_incl_bench": {
+    "D3": {
+     "k": 2576,
+     "n": 2930,
+     "rate": 0.8792
+    },
+    "D4": {
+     "k": 2816,
+     "n": 3170,
+     "rate": 0.8883
+    }
+   },
+   "escape": {
+    "D0": {
+     "k": 350,
+     "n": 1479,
+     "rate": 0.2366
+    },
+    "D0r": {
+     "k": 350,
+     "n": 1745,
+     "rate": 0.2006
+    },
+    "D1": {
+     "k": 350,
+     "n": 3812,
+     "rate": 0.0918
+    },
+    "D2": {
+     "k": 350,
+     "n": 2740,
+     "rate": 0.1277
+    },
+    "D3": {
+     "k": 350,
+     "n": 2930,
+     "rate": 0.1195
+    },
+    "D4": {
+     "k": 350,
+     "n": 3170,
+     "rate": 0.1104
+    },
+    "S": {
+     "k": 255,
+     "n": 853,
+     "rate": 0.2989
+    },
+    "T": {
+     "k": 228,
+     "n": 647,
+     "rate": 0.3524
+    }
+   },
+   "escape_covering": {
+    "D0": {
+     "k": 350,
+     "n": 1479,
+     "rate": 0.2366
+    },
+    "D0r": {
+     "k": 350,
+     "n": 1745,
+     "rate": 0.2006
+    },
+    "D1": {
+     "k": 350,
+     "n": 3812,
+     "rate": 0.0918
+    },
+    "D2": {
+     "k": 350,
+     "n": 2740,
+     "rate": 0.1277
+    },
+    "D3": {
+     "k": 350,
+     "n": 2930,
+     "rate": 0.1195
+    },
+    "D4": {
+     "k": 350,
+     "n": 3170,
+     "rate": 0.1104
+    },
+    "S": {
+     "k": 255,
+     "n": 853,
+     "rate": 0.2989
+    },
+    "T": {
+     "k": 228,
+     "n": 647,
+     "rate": 0.3524
+    }
+   },
+   "escape_later": {
+    "D0": {
+     "k": 0,
+     "n": 1479,
+     "rate": 0.0
+    },
+    "D0r": {
+     "k": 0,
+     "n": 1745,
+     "rate": 0.0
+    },
+    "D1": {
+     "k": 0,
+     "n": 3812,
+     "rate": 0.0
+    },
+    "D2": {
+     "k": 0,
+     "n": 2740,
+     "rate": 0.0
+    },
+    "D3": {
+     "k": 0,
+     "n": 2930,
+     "rate": 0.0
+    },
+    "D4": {
+     "k": 0,
+     "n": 3170,
+     "rate": 0.0
+    },
+    "S": {
+     "k": 0,
+     "n": 853,
+     "rate": 0.0
+    },
+    "T": {
+     "k": 0,
+     "n": 647,
+     "rate": 0.0
+    }
+   }
+  },
+  "runs": {
+   "labels": {
+    "accepted_uncompared": 4,
+    "agreed_legal": 259,
+    "bench_timeout": 1451,
+    "detected": 1125,
+    "escape_covering": 350,
+    "excluded:invalid": 88,
+    "excluded:race_dependent": 266,
+    "not_activated": 3300,
+    "rejected_unflagged": 117,
+    "seq_not_producible": 240
+   },
+   "total": 7200
+  },
+  "seed": "20261124",
+  "seq_not_producible": {
+   "runs": 240,
+   "with_spec_violation": 240
+  },
+  "start_up": {
+   "D0_runs_with_first_violation_before_enable": 274,
+   "escapes": 350,
+   "escapes_with_first_violation_before_enable": 181
+  },
+  "storage_bytes": {
+   "configs.json": 7344,
+   "mutants.jsonl": 209256,
+   "runs.jsonl.gz": 430011,
+   "total": 721763,
+   "traces.jsonl.gz": 75152
+  },
+  "strata": [
+   "pd0_single",
+   "pd0_rep",
+   "pdN_single",
+   "pdN_rep"
+  ],
+  "throughput": {
+   "distinct_evaluations": 1293,
+   "distinct_evaluations_per_second": 4.06,
+   "jobs": 3,
+   "load_average_end": [
+    21.1,
+    25.9,
+    30.8
+   ],
+   "records": 7248,
+   "records_per_second": 22.76,
+   "stages": {
+    "build_baseline": {
+     "count": 1,
+     "per_second": 2.32,
+     "seconds": 0.43
+    },
+    "generate": {
+     "count": 300,
+     "per_second": 3500.75,
+     "seconds": 0.09
+    },
+    "mutant_build": {
+     "count": 301,
+     "per_second": 7.61,
+     "seconds": 39.57
+    },
+    "oracle_cpu": {
+     "count": 1293,
+     "per_second": 44.28,
+     "seconds": 29.2
+    },
+    "oracle_port_wall": {
+     "count": 1293,
+     "per_second": 123.9,
+     "seconds": 10.44
+    },
+    "port_cpu": {
+     "count": 1293,
+     "per_second": 751.42,
+     "seconds": 1.72
+    },
+    "replay_proc": {
+     "count": 1293,
+     "per_second": 18.55,
+     "seconds": 69.72
+    },
+    "replay_wall": {
+     "count": 1293,
+     "per_second": 55.52,
+     "seconds": 23.29
+    },
+    "rtl_sim": {
+     "count": 14472,
+     "per_second": 18.15,
+     "seconds": 797.54
+    },
+    "store": {
+     "count": 7248,
+     "per_second": 19173.6,
+     "seconds": 0.38
+    }
+   },
+   "wall_seconds": 318.5
+  },
+  "version": "eg"
+ },
+ "pattgen_master_planted": {
+  "against_previous": {
+   "mutants_affected": 0,
+   "new_labels_of_changed_runs": {},
+   "previous_labels_of_changed_runs": {},
+   "runs_compared": 144,
+   "runs_with_different_trace": 0
+  },
+  "baseline": {
+   "false_alarm_rule_can_fire": 0,
+   "false_alarms": 0,
+   "labels": {
+    "agreed_legal": 24
+   },
+   "n_compared_zero": 0,
+   "rejected": [],
+   "runs": 24,
+   "silent_layer_not_clean": 24
+  },
+  "behaviour_level": {
+   "accepted_uncompared_and_no_escape": {
+    "ci95_wilson": [
+     0.0,
+     0.4345
+    ],
+    "k": 0,
+    "n": 5,
+    "rate": 0.0
+   },
+   "at_least_one_escape_any": {
+    "ci95_wilson": [
+     0.2307,
+     0.8824
+    ],
+    "k": 3,
+    "n": 5,
+    "rate": 0.6
+   },
+   "at_least_one_escape_covering": {
+    "ci95_wilson": [
+     0.2307,
+     0.8824
+    ],
+    "k": 3,
+    "n": 5,
+    "rate": 0.6
+   },
+   "detected_in_every_D0_run": {
+    "ci95_wilson": [
+     0.1176,
+     0.7693
+    ],
+    "k": 2,
+    "n": 5,
+    "rate": 0.4
+   },
+   "detected_in_no_D0_run": {
+    "ci95_wilson": [
+     0.2307,
+     0.8824
+    ],
+    "k": 3,
+    "n": 5,
+    "rate": 0.6
+   },
+   "with_D0_run": 5
+  },
+  "bench_timeout": {
+   "distinct_traces": 0,
+   "mutants": 0,
+   "runs": 0,
+   "with_spec_violation": 0
+  },
+  "by_operator_runs": {
+   "planted": {
+    "accepted_uncompared": 0,
+    "bench_timeout": 0,
+    "detected": 16,
+    "escape_covering": 66,
+    "escape_later": 0,
+    "not_activated": 30,
+    "runs": 144,
+    "seq_not_producible": 0
+   }
+  },
+  "by_requirement": {
+   "REQ-01": {
+    "D0": 20,
+    "accepted_uncompared": 0,
+    "detected": 5,
+    "escape_covering": 15,
+    "escape_later": 0
+   },
+   "REQ-02": {
+    "D0": 20,
+    "accepted_uncompared": 0,
+    "detected": 5,
+    "escape_covering": 15,
+    "escape_later": 0
+   },
+   "REQ-03": {
+    "D0": 7,
+    "accepted_uncompared": 0,
+    "detected": 7,
+    "escape_covering": 0,
+    "escape_later": 0
+   },
+   "REQ-04": {
+    "D0": 14,
+    "accepted_uncompared": 0,
+    "detected": 9,
+    "escape_covering": 5,
+    "escape_later": 0
+   },
+   "REQ-05": {
+    "D0": 7,
+    "accepted_uncompared": 0,
+    "detected": 7,
+    "escape_covering": 0,
+    "escape_later": 0
+   },
+   "REQ-06": {
+    "D0": 7,
+    "accepted_uncompared": 0,
+    "detected": 7,
+    "escape_covering": 0,
+    "escape_later": 0
+   },
+   "REQ-07": {
+    "D0": 20,
+    "accepted_uncompared": 0,
+    "detected": 0,
+    "escape_covering": 20,
+    "escape_later": 0
+   },
+   "REQ-08": {
+    "D0": 24,
+    "accepted_uncompared": 0,
+    "detected": 0,
+    "escape_covering": 24,
+    "escape_later": 0
+   },
+   "REQ-10": {
+    "D0": 17,
+    "accepted_uncompared": 0,
+    "detected": 2,
+    "escape_covering": 15,
+    "escape_later": 0
+   },
+   "REQ-11": {
+    "D0": 7,
+    "accepted_uncompared": 0,
+    "detected": 2,
+    "escape_covering": 5,
+    "escape_later": 0
+   },
+   "REQ-13": {
+    "D0": 13,
+    "accepted_uncompared": 0,
+    "detected": 11,
+    "escape_covering": 2,
+    "escape_later": 0
+   }
+  },
+  "by_stratum": {
+   "pd0_rep": {
+    "D0": 25,
+    "accepted_uncompared": 0,
+    "activated": 31,
+    "bench_timeout": 0,
+    "detected": 7,
+    "escape_covering": 18,
+    "escape_later": 0,
+    "seq_not_producible": 0
+   },
+   "pd0_single": {
+    "D0": 19,
+    "accepted_uncompared": 0,
+    "activated": 26,
+    "bench_timeout": 0,
+    "detected": 2,
+    "escape_covering": 17,
+    "escape_later": 0,
+    "seq_not_producible": 0
+   },
+   "pdN_rep": {
+    "D0": 19,
+    "accepted_uncompared": 0,
+    "activated": 32,
+    "bench_timeout": 0,
+    "detected": 6,
+    "escape_covering": 13,
+    "escape_later": 0,
+    "seq_not_producible": 0
+   },
+   "pdN_single": {
+    "D0": 19,
+    "accepted_uncompared": 0,
+    "activated": 25,
+    "bench_timeout": 0,
+    "detected": 1,
+    "escape_covering": 18,
+    "escape_later": 0,
+    "seq_not_producible": 0
+   }
+  },
+  "campaign": "pattgen_master_planted",
+  "concentration": {
+   "configurations_without_escape": 0,
+   "share_of_escapes_in_top3_configurations": 0.136,
+   "share_of_escapes_in_top5_mutants": 1.0
+  },
+  "denominators": {
+   "D0": 82,
+   "D0r": 106,
+   "D1": 114,
+   "D2": 106,
+   "D3": 82,
+   "D4": 82,
+   "S": 82,
+   "T": 82
+  },
+  "funnel": {
+   "activated_without_bench_timeout_or_unproducible_sequence": 4,
+   "compiled": 6,
+   "never_rejected_by_scoreboard": 4,
+   "of_these_activated": 4,
+   "of_these_with_at_least_one_escape": 3,
+   "of_these_with_at_least_one_escape_covering": 3
+  },
+  "generator": "planted",
+  "intervals_D0_two_level_behaviours_and_configurations": {
+   "accepted_uncompared": [
+    0.0,
+    0.0
+   ],
+   "detected": [
+    0.0,
+    0.6481
+   ],
+   "escape": [
+    0.3519,
+    1.0
+   ],
+   "escape_covering": [
+    0.3519,
+    1.0
+   ],
+   "escape_later": [
+    0.0,
+    0.0
+   ]
+  },
+  "intervals_D0_two_level_mutants_and_configurations": {
+   "escape": [
+    0.3519,
+    1.0
+   ]
+  },
+  "ip": "pattgen",
+  "isolation": "one simulator process per run",
+  "label_revision": 2,
+  "mutant_level": {
+   "accepted_uncompared_and_no_escape": {
+    "ci95_wilson": [
+     0.0,
+     0.4345
+    ],
+    "k": 0,
+    "n": 5,
+    "rate": 0.0
+   },
+   "at_least_one_escape_any": {
+    "ci95_wilson": [
+     0.2307,
+     0.8824
+    ],
+    "k": 3,
+    "n": 5,
+    "rate": 0.6
+   },
+   "at_least_one_escape_covering": {
+    "ci95_wilson": [
+     0.2307,
+     0.8824
+    ],
+    "k": 3,
+    "n": 5,
+    "rate": 0.6
+   },
+   "detected_in_every_D0_run": {
+    "ci95_wilson": [
+     0.1176,
+     0.7693
+    ],
+    "k": 2,
+    "n": 5,
+    "rate": 0.4
+   },
+   "detected_in_no_D0_run": {
+    "ci95_wilson": [
+     0.2307,
+     0.8824
+    ],
+    "k": 3,
+    "n": 5,
+    "rate": 0.6
+   },
+   "with_D0_run": 5
+  },
+  "mutants": {
+   "activated": 6,
+   "build_status": {
+    "ok": 6
+   },
+   "by_operator": {
+    "planted": {
+     "activated": 6,
+     "generated": 6
+    }
+   },
+   "candidates_available": null,
+   "compiled": 6,
+   "distinct_behaviours": 6,
+   "generated": 6,
+   "largest_group": 1,
+   "never_activated": 0,
+   "never_activated_shown_equivalent": 0,
+   "redundant_activated": 0
+  },
+  "n_configs": 24,
+  "order_permutation_test": {
+   "designs_all_equal": 6,
+   "designs_tested": 6,
+   "runs_compared": 144,
+   "runs_equal": 144
+  },
+  "port_vs_real": {
+   "distinct_evaluations": 138,
+   "informative": 138,
+   "informative_agreement": {
+    "k": 138,
+    "n": 138,
+    "rate": 1.0
+   },
+   "n_compared_equal_when_both_accept": {
+    "k": 120,
+    "n": 120,
+    "rate": 1.0
+   },
+   "verdict_agreement": {
+    "k": 138,
+    "n": 138,
+    "rate": 1.0
+   }
+  },
+  "race_dependent": {
+   "accepted": 24,
+   "rejected": 0,
+   "runs": 24
+  },
+  "rates": {
+   "accepted_uncompared": {
+    "D0": {
+     "k": 0,
+     "n": 82,
+     "rate": 0.0
+    },
+    "D0r": {
+     "k": 0,
+     "n": 106,
+     "rate": 0.0
+    },
+    "D1": {
+     "k": 0,
+     "n": 114,
+     "rate": 0.0
+    },
+    "D2": {
+     "k": 0,
+     "n": 106,
+     "rate": 0.0
+    },
+    "D3": {
+     "k": 0,
+     "n": 82,
+     "rate": 0.0
+    },
+    "D4": {
+     "k": 0,
+     "n": 82,
+     "rate": 0.0
+    },
+    "S": {
+     "k": 0,
+     "n": 82,
+     "rate": 0.0
+    },
+    "T": {
+     "k": 0,
+     "n": 82,
+     "rate": 0.0
+    }
+   },
+   "detected_by_scoreboard": {
+    "D0": {
+     "k": 16,
+     "n": 82,
+     "rate": 0.1951
+    },
+    "D0r": {
+     "k": 16,
+     "n": 106,
+     "rate": 0.1509
+    },
+    "D1": {
+     "k": 16,
+     "n": 114,
+     "rate": 0.1404
+    },
+    "D2": {
+     "k": 16,
+     "n": 106,
+     "rate": 0.1509
+    },
+    "D3": {
+     "k": 16,
+     "n": 82,
+     "rate": 0.1951
+    },
+    "D4": {
+     "k": 16,
+     "n": 82,
+     "rate": 0.1951
+    },
+    "S": {
+     "k": 16,
+     "n": 82,
+     "rate": 0.1951
+    },
+    "T": {
+     "k": 16,
+     "n": 82,
+     "rate": 0.1951
+    }
+   },
+   "detected_incl_bench": {
+    "D3": {
+     "k": 16,
+     "n": 82,
+     "rate": 0.1951
+    },
+    "D4": {
+     "k": 16,
+     "n": 82,
+     "rate": 0.1951
+    }
+   },
+   "escape": {
+    "D0": {
+     "k": 66,
+     "n": 82,
+     "rate": 0.8049
+    },
+    "D0r": {
+     "k": 66,
+     "n": 106,
+     "rate": 0.6226
+    },
+    "D1": {
+     "k": 66,
+     "n": 114,
+     "rate": 0.5789
+    },
+    "D2": {
+     "k": 66,
+     "n": 106,
+     "rate": 0.6226
+    },
+    "D3": {
+     "k": 66,
+     "n": 82,
+     "rate": 0.8049
+    },
+    "D4": {
+     "k": 66,
+     "n": 82,
+     "rate": 0.8049
+    },
+    "S": {
+     "k": 66,
+     "n": 82,
+     "rate": 0.8049
+    },
+    "T": {
+     "k": 66,
+     "n": 82,
+     "rate": 0.8049
+    }
+   },
+   "escape_covering": {
+    "D0": {
+     "k": 66,
+     "n": 82,
+     "rate": 0.8049
+    },
+    "D0r": {
+     "k": 66,
+     "n": 106,
+     "rate": 0.6226
+    },
+    "D1": {
+     "k": 66,
+     "n": 114,
+     "rate": 0.5789
+    },
+    "D2": {
+     "k": 66,
+     "n": 106,
+     "rate": 0.6226
+    },
+    "D3": {
+     "k": 66,
+     "n": 82,
+     "rate": 0.8049
+    },
+    "D4": {
+     "k": 66,
+     "n": 82,
+     "rate": 0.8049
+    },
+    "S": {
+     "k": 66,
+     "n": 82,
+     "rate": 0.8049
+    },
+    "T": {
+     "k": 66,
+     "n": 82,
+     "rate": 0.8049
+    }
+   },
+   "escape_later": {
+    "D0": {
+     "k": 0,
+     "n": 82,
+     "rate": 0.0
+    },
+    "D0r": {
+     "k": 0,
+     "n": 106,
+     "rate": 0.0
+    },
+    "D1": {
+     "k": 0,
+     "n": 114,
+     "rate": 0.0
+    },
+    "D2": {
+     "k": 0,
+     "n": 106,
+     "rate": 0.0
+    },
+    "D3": {
+     "k": 0,
+     "n": 82,
+     "rate": 0.0
+    },
+    "D4": {
+     "k": 0,
+     "n": 82,
+     "rate": 0.0
+    },
+    "S": {
+     "k": 0,
+     "n": 82,
+     "rate": 0.0
+    },
+    "T": {
+     "k": 0,
+     "n": 82,
+     "rate": 0.0
+    }
+   }
+  },
+  "runs": {
+   "labels": {
+    "agreed_legal": 6,
+    "detected": 16,
+    "escape_covering": 66,
+    "excluded:race_dependent": 24,
+    "not_activated": 30,
+    "rejected_unflagged": 2
+   },
+   "total": 144
+  },
+  "seed": "20261124",
+  "seq_not_producible": {
+   "runs": 0,
+   "with_spec_violation": 0
+  },
+  "start_up": {
+   "D0_runs_with_first_violation_before_enable": 24,
+   "escapes": 66,
+   "escapes_with_first_violation_before_enable": 24
+  },
+  "storage_bytes": {
+   "configs.json": 7422,
+   "mutants.jsonl": 4277,
+   "runs.jsonl.gz": 12640,
+   "total": 32787,
+   "traces.jsonl.gz": 8448
+  },
+  "strata": [
+   "pd0_single",
+   "pd0_rep",
+   "pdN_single",
+   "pdN_rep"
+  ],
+  "throughput": {
+   "distinct_evaluations": 138,
+   "distinct_evaluations_per_second": 8.26,
+   "jobs": 3,
+   "load_average_end": [
+    44.3,
+    38.9,
+    33.7
+   ],
+   "records": 168,
+   "records_per_second": 10.06,
+   "stages": {
+    "build_baseline": {
+     "count": 1,
+     "per_second": 1.37,
+     "seconds": 0.73
+    },
+    "mutant_build": {
+     "count": 6,
+     "per_second": 1.21,
+     "seconds": 4.96
+    },
+    "oracle_cpu": {
+     "count": 138,
+     "per_second": 17.17,
+     "seconds": 8.04
+    },
+    "oracle_port_wall": {
+     "count": 138,
+     "per_second": 43.98,
+     "seconds": 3.14
+    },
+    "port_cpu": {
+     "count": 138,
+     "per_second": 623.21,
+     "seconds": 0.22
+    },
+    "replay_proc": {
+     "count": 138,
+     "per_second": 9.89,
+     "seconds": 13.95
+    },
+    "replay_wall": {
+     "count": 138,
+     "per_second": 29.49,
+     "seconds": 4.68
+    },
+    "rtl_sim": {
+     "count": 312,
+     "per_second": 18.6,
+     "seconds": 16.78
+    },
+    "store": {
+     "count": 168,
+     "per_second": 8544.03,
+     "seconds": 0.02
+    }
+   },
+   "wall_seconds": 16.7
+  },
+  "version": "master"
+ },
+ "pattgen_master_src": {
+  "against_previous": {
+   "mutants_affected": 5,
+   "new_labels_of_changed_runs": {
+    "excluded:invalid": 110
+   },
+   "previous_labels_of_changed_runs": {
+    "not_activated": 110
+   },
+   "runs_compared": 6408,
+   "runs_with_different_trace": 110
+  },
+  "baseline": {
+   "false_alarm_rule_can_fire": 0,
+   "false_alarms": 0,
+   "labels": {
+    "agreed_legal": 24
+   },
+   "n_compared_zero": 0,
+   "rejected": [],
+   "runs": 24,
+   "silent_layer_not_clean": 24
+  },
+  "behaviour_level": {
+   "accepted_uncompared_and_no_escape": {
+    "ci95_wilson": [
+     0.0,
+     0.0631
+    ],
+    "k": 0,
+    "n": 57,
+    "rate": 0.0
+   },
+   "at_least_one_escape_any": {
+    "ci95_wilson": [
+     0.3499,
+     0.6008
+    ],
+    "k": 27,
+    "n": 57,
+    "rate": 0.4737
+   },
+   "at_least_one_escape_covering": {
+    "ci95_wilson": [
+     0.3499,
+     0.6008
+    ],
+    "k": 27,
+    "n": 57,
+    "rate": 0.4737
+   },
+   "detected_in_every_D0_run": {
+    "ci95_wilson": [
+     0.3992,
+     0.6501
+    ],
+    "k": 30,
+    "n": 57,
+    "rate": 0.5263
+   },
+   "detected_in_no_D0_run": {
+    "ci95_wilson": [
+     0.1808,
+     0.4083
+    ],
+    "k": 16,
+    "n": 57,
+    "rate": 0.2807
+   },
+   "with_D0_run": 57
+  },
+  "bench_timeout": {
+   "distinct_traces": 173,
+   "mutants": 82,
+   "runs": 1436,
+   "with_spec_violation": 880
+  },
+  "by_operator_runs": {
+   "AOR": {
+    "accepted_uncompared": 0,
+    "bench_timeout": 43,
+    "detected": 0,
+    "escape_covering": 0,
+    "escape_later": 0,
+    "not_activated": 29,
+    "runs": 72,
+    "seq_not_producible": 0
+   },
+   "CONST": {
+    "accepted_uncompared": 0,
+    "bench_timeout": 132,
+    "detected": 107,
+    "escape_covering": 128,
+    "escape_later": 0,
+    "not_activated": 596,
+    "runs": 1152,
+    "seq_not_producible": 48
+   },
+   "DROP": {
+    "accepted_uncompared": 0,
+    "bench_timeout": 91,
+    "detected": 39,
+    "escape_covering": 13,
+    "escape_later": 0,
+    "not_activated": 415,
+    "runs": 720,
+    "seq_not_producible": 0
+   },
+   "LOR": {
+    "accepted_uncompared": 0,
+    "bench_timeout": 72,
+    "detected": 51,
+    "escape_covering": 0,
+    "escape_later": 0,
+    "not_activated": 0,
+    "runs": 168,
+    "seq_not_producible": 24
+   },
+   "MISS": {
+    "accepted_uncompared": 0,
+    "bench_timeout": 0,
+    "detected": 10,
+    "escape_covering": 2,
+    "escape_later": 0,
+    "not_activated": 12,
+    "runs": 48,
+    "seq_not_producible": 0
+   },
+   "NEG": {
+    "accepted_uncompared": 0,
+    "bench_timeout": 191,
+    "detected": 122,
+    "escape_covering": 14,
+    "escape_later": 0,
+    "not_activated": 254,
+    "runs": 696,
+    "seq_not_producible": 24
+   },
+   "OBO": {
+    "accepted_uncompared": 0,
+    "bench_timeout": 111,
+    "detected": 32,
+    "escape_covering": 35,
+    "escape_later": 0,
+    "not_activated": 50,
+    "runs": 240,
+    "seq_not_producible": 0
+   },
+   "ROR": {
+    "accepted_uncompared": 0,
+    "bench_timeout": 48,
+    "detected": 28,
+    "escape_covering": 24,
+    "escape_later": 0,
+    "not_activated": 14,
+    "runs": 120,
+    "seq_not_producible": 0
+   },
+   "STUCK": {
+    "accepted_uncompared": 0,
+    "bench_timeout": 547,
+    "detected": 266,
+    "escape_covering": 135,
+    "escape_later": 0,
+    "not_activated": 1410,
+    "runs": 2712,
+    "seq_not_producible": 144
+   },
+   "UOD": {
+    "accepted_uncompared": 0,
+    "bench_timeout": 201,
+    "detected": 89,
+    "escape_covering": 2,
+    "escape_later": 0,
+    "not_activated": 92,
+    "runs": 480,
+    "seq_not_producible": 24
+   }
+  },
+  "by_requirement": {
+   "REQ-01": {
+    "D0": 299,
+    "accepted_uncompared": 0,
+    "detected": 171,
+    "escape_covering": 128,
+    "escape_later": 0
+   },
+   "REQ-02": {
+    "D0": 299,
+    "accepted_uncompared": 0,
+    "detected": 171,
+    "escape_covering": 128,
+    "escape_later": 0
+   },
+   "REQ-03": {
+    "D0": 126,
+    "accepted_uncompared": 0,
+    "detected": 126,
+    "escape_covering": 0,
+    "escape_later": 0
+   },
+   "REQ-04": {
+    "D0": 296,
+    "accepted_uncompared": 0,
+    "detected": 263,
+    "escape_covering": 33,
+    "escape_later": 0
+   },
+   "REQ-05": {
+    "D0": 126,
+    "accepted_uncompared": 0,
+    "detected": 126,
+    "escape_covering": 0,
+    "escape_later": 0
+   },
+   "REQ-06": {
+    "D0": 126,
+    "accepted_uncompared": 0,
+    "detected": 126,
+    "escape_covering": 0,
+    "escape_later": 0
+   },
+   "REQ-07": {
+    "D0": 74,
+    "accepted_uncompared": 0,
+    "detected": 22,
+    "escape_covering": 52,
+    "escape_later": 0
+   },
+   "REQ-08": {
+    "D0": 186,
+    "accepted_uncompared": 0,
+    "detected": 62,
+    "escape_covering": 124,
+    "escape_later": 0
+   },
+   "REQ-09": {
+    "D0": 28,
+    "accepted_uncompared": 0,
+    "detected": 28,
+    "escape_covering": 0,
+    "escape_later": 0
+   },
+   "REQ-10": {
+    "D0": 297,
+    "accepted_uncompared": 0,
+    "detected": 165,
+    "escape_covering": 132,
+    "escape_later": 0
+   },
+   "REQ-11": {
+    "D0": 170,
+    "accepted_uncompared": 0,
+    "detected": 137,
+    "escape_covering": 33,
+    "escape_later": 0
+   },
+   "REQ-13": {
+    "D0": 485,
+    "accepted_uncompared": 0,
+    "detected": 456,
+    "escape_covering": 29,
+    "escape_later": 0
+   }
+  },
+  "by_stratum": {
+   "pd0_rep": {
+    "D0": 294,
+    "accepted_uncompared": 0,
+    "activated": 871,
+    "bench_timeout": 370,
+    "detected": 228,
+    "escape_covering": 66,
+    "escape_later": 0,
+    "seq_not_producible": 66
+   },
+   "pd0_single": {
+    "D0": 270,
+    "accepted_uncompared": 0,
+    "activated": 785,
+    "bench_timeout": 326,
+    "detected": 209,
+    "escape_covering": 61,
+    "escape_later": 0,
+    "seq_not_producible": 66
+   },
+   "pdN_rep": {
+    "D0": 264,
+    "accepted_uncompared": 0,
+    "activated": 933,
+    "bench_timeout": 389,
+    "detected": 162,
+    "escape_covering": 102,
+    "escape_later": 0,
+    "seq_not_producible": 66
+   },
+   "pdN_single": {
+    "D0": 269,
+    "accepted_uncompared": 0,
+    "activated": 832,
+    "bench_timeout": 351,
+    "detected": 145,
+    "escape_covering": 124,
+    "escape_later": 0,
+    "seq_not_producible": 66
+   }
+  },
+  "campaign": "pattgen_master_src",
+  "concentration": {
+   "configurations_without_escape": 0,
+   "share_of_escapes_in_top3_configurations": 0.215,
+   "share_of_escapes_in_top5_mutants": 0.337
+  },
+  "denominators": {
+   "D0": 1097,
+   "D0r": 1242,
+   "D1": 3421,
+   "D2": 2386,
+   "D3": 2533,
+   "D4": 2797,
+   "S": 723,
+   "T": 557
+  },
+  "funnel": {
+   "activated_without_bench_timeout_or_unproducible_sequence": 24,
+   "compiled": 267,
+   "never_rejected_by_scoreboard": 195,
+   "of_these_activated": 101,
+   "of_these_with_at_least_one_escape": 17,
+   "of_these_with_at_least_one_escape_covering": 17
+  },
+  "generator": "src",
+  "intervals_D0_two_level_behaviours_and_configurations": {
+   "accepted_uncompared": [
+    0.0,
+    0.0
+   ],
+   "detected": [
+    0.4988,
+    0.778
+   ],
+   "escape": [
+    0.222,
+    0.5012
+   ],
+   "escape_covering": [
+    0.222,
+    0.5012
+   ],
+   "escape_later": [
+    0.0,
+    0.0
+   ]
+  },
+  "intervals_D0_two_level_mutants_and_configurations": {
+   "escape": [
+    0.2032,
+    0.4505
+   ]
+  },
+  "ip": "pattgen",
+  "isolation": "one simulator process per run",
+  "label_revision": 2,
+  "mutant_level": {
+   "accepted_uncompared_and_no_escape": {
+    "ci95_wilson": [
+     0.0,
+     0.0423
+    ],
+    "k": 0,
+    "n": 87,
+    "rate": 0.0
+   },
+   "at_least_one_escape_any": {
+    "ci95_wilson": [
+     0.3267,
+     0.5302
+    ],
+    "k": 37,
+    "n": 87,
+    "rate": 0.4253
+   },
+   "at_least_one_escape_covering": {
+    "ci95_wilson": [
+     0.3267,
+     0.5302
+    ],
+    "k": 37,
+    "n": 87,
+    "rate": 0.4253
+   },
+   "detected_in_every_D0_run": {
+    "ci95_wilson": [
+     0.4698,
+     0.6733
+    ],
+    "k": 50,
+    "n": 87,
+    "rate": 0.5747
+   },
+   "detected_in_no_D0_run": {
+    "ci95_wilson": [
+     0.2029,
+     0.3898
+    ],
+    "k": 25,
+    "n": 87,
+    "rate": 0.2874
+   },
+   "with_D0_run": 87
+  },
+  "mutants": {
+   "activated": 169,
+   "build_status": {
+    "iverilog_fail": 2,
+    "ok": 267
+   },
+   "by_operator": {
+    "AOR": {
+     "activated": 3,
+     "generated": 3
+    },
+    "CONST": {
+     "activated": 27,
+     "generated": 50
+    },
+    "DROP": {
+     "activated": 11,
+     "generated": 30
+    },
+    "LOR": {
+     "activated": 7,
+     "generated": 7
+    },
+    "MISS": {
+     "activated": 2,
+     "generated": 2
+    },
+    "NEG": {
+     "activated": 24,
+     "generated": 29
+    },
+    "OBO": {
+     "activated": 9,
+     "generated": 10
+    },
+    "ROR": {
+     "activated": 5,
+     "generated": 5
+    },
+    "STUCK": {
+     "activated": 62,
+     "generated": 113
+    },
+    "UOD": {
+     "activated": 19,
+     "generated": 20
+    }
+   },
+   "candidates_available": 269,
+   "compiled": 267,
+   "distinct_behaviours": 80,
+   "generated": 269,
+   "largest_group": 15,
+   "never_activated": 98,
+   "never_activated_shown_equivalent": 0,
+   "redundant_activated": 89
+  },
+  "n_configs": 24,
+  "order_permutation_test": {
+   "designs_all_equal": 267,
+   "designs_tested": 267,
+   "runs_compared": 6408,
+   "runs_equal": 6408
+  },
+  "port_vs_real": {
+   "distinct_evaluations": 1176,
+   "informative": 907,
+   "informative_agreement": {
+    "k": 907,
+    "n": 907,
+    "rate": 1.0
+   },
+   "n_compared_equal_when_both_accept": {
+    "k": 687,
+    "n": 687,
+    "rate": 1.0
+   },
+   "verdict_agreement": {
+    "k": 1176,
+    "n": 1176,
+    "rate": 1.0
+   }
+  },
+  "race_dependent": {
+   "accepted": 17,
+   "rejected": 128,
+   "runs": 145
+  },
+  "rates": {
+   "accepted_uncompared": {
+    "D0": {
+     "k": 0,
+     "n": 1097,
+     "rate": 0.0
+    },
+    "D0r": {
+     "k": 0,
+     "n": 1242,
+     "rate": 0.0
+    },
+    "D1": {
+     "k": 0,
+     "n": 3421,
+     "rate": 0.0
+    },
+    "D2": {
+     "k": 0,
+     "n": 2386,
+     "rate": 0.0
+    },
+    "D3": {
+     "k": 0,
+     "n": 2533,
+     "rate": 0.0
+    },
+    "D4": {
+     "k": 0,
+     "n": 2797,
+     "rate": 0.0
+    },
+    "S": {
+     "k": 0,
+     "n": 723,
+     "rate": 0.0
+    },
+    "T": {
+     "k": 0,
+     "n": 557,
+     "rate": 0.0
+    }
+   },
+   "detected_by_scoreboard": {
+    "D0": {
+     "k": 744,
+     "n": 1097,
+     "rate": 0.6782
+    },
+    "D0r": {
+     "k": 744,
+     "n": 1242,
+     "rate": 0.599
+    },
+    "D1": {
+     "k": 744,
+     "n": 3421,
+     "rate": 0.2175
+    },
+    "D2": {
+     "k": 744,
+     "n": 2386,
+     "rate": 0.3118
+    },
+    "D3": {
+     "k": 744,
+     "n": 2533,
+     "rate": 0.2937
+    },
+    "D4": {
+     "k": 744,
+     "n": 2797,
+     "rate": 0.266
+    },
+    "S": {
+     "k": 465,
+     "n": 723,
+     "rate": 0.6432
+    },
+    "T": {
+     "k": 333,
+     "n": 557,
+     "rate": 0.5978
+    }
+   },
+   "detected_incl_bench": {
+    "D3": {
+     "k": 2180,
+     "n": 2533,
+     "rate": 0.8606
+    },
+    "D4": {
+     "k": 2444,
+     "n": 2797,
+     "rate": 0.8738
+    }
+   },
+   "escape": {
+    "D0": {
+     "k": 353,
+     "n": 1097,
+     "rate": 0.3218
+    },
+    "D0r": {
+     "k": 353,
+     "n": 1242,
+     "rate": 0.2842
+    },
+    "D1": {
+     "k": 353,
+     "n": 3421,
+     "rate": 0.1032
+    },
+    "D2": {
+     "k": 353,
+     "n": 2386,
+     "rate": 0.1479
+    },
+    "D3": {
+     "k": 353,
+     "n": 2533,
+     "rate": 0.1394
+    },
+    "D4": {
+     "k": 353,
+     "n": 2797,
+     "rate": 0.1262
+    },
+    "S": {
+     "k": 258,
+     "n": 723,
+     "rate": 0.3568
+    },
+    "T": {
+     "k": 224,
+     "n": 557,
+     "rate": 0.4022
+    }
+   },
+   "escape_covering": {
+    "D0": {
+     "k": 353,
+     "n": 1097,
+     "rate": 0.3218
+    },
+    "D0r": {
+     "k": 353,
+     "n": 1242,
+     "rate": 0.2842
+    },
+    "D1": {
+     "k": 353,
+     "n": 3421,
+     "rate": 0.1032
+    },
+    "D2": {
+     "k": 353,
+     "n": 2386,
+     "rate": 0.1479
+    },
+    "D3": {
+     "k": 353,
+     "n": 2533,
+     "rate": 0.1394
+    },
+    "D4": {
+     "k": 353,
+     "n": 2797,
+     "rate": 0.1262
+    },
+    "S": {
+     "k": 258,
+     "n": 723,
+     "rate": 0.3568
+    },
+    "T": {
+     "k": 224,
+     "n": 557,
+     "rate": 0.4022
+    }
+   },
+   "escape_later": {
+    "D0": {
+     "k": 0,
+     "n": 1097,
+     "rate": 0.0
+    },
+    "D0r": {
+     "k": 0,
+     "n": 1242,
+     "rate": 0.0
+    },
+    "D1": {
+     "k": 0,
+     "n": 3421,
+     "rate": 0.0
+    },
+    "D2": {
+     "k": 0,
+     "n": 2386,
+     "rate": 0.0
+    },
+    "D3": {
+     "k": 0,
+     "n": 2533,
+     "rate": 0.0
+    },
+    "D4": {
+     "k": 0,
+     "n": 2797,
+     "rate": 0.0
+    },
+    "S": {
+     "k": 0,
+     "n": 723,
+     "rate": 0.0
+    },
+    "T": {
+     "k": 0,
+     "n": 557,
+     "rate": 0.0
+    }
+   }
+  },
+  "runs": {
+   "labels": {
+    "agreed_legal": 254,
+    "bench_timeout": 1436,
+    "detected": 744,
+    "escape_covering": 353,
+    "excluded:invalid": 115,
+    "excluded:race_dependent": 145,
+    "not_activated": 2872,
+    "rejected_unflagged": 225,
+    "seq_not_producible": 264
+   },
+   "total": 6408
+  },
+  "seed": "20261124",
+  "seq_not_producible": {
+   "runs": 264,
+   "with_spec_violation": 264
+  },
+  "start_up": {
+   "D0_runs_with_first_violation_before_enable": 214,
+   "escapes": 353,
+   "escapes_with_first_violation_before_enable": 124
+  },
+  "storage_bytes": {
+   "configs.json": 7422,
+   "mutants.jsonl": 167305,
+   "runs.jsonl.gz": 385815,
+   "total": 629474,
+   "traces.jsonl.gz": 68932
+  },
+  "strata": [
+   "pd0_single",
+   "pd0_rep",
+   "pdN_single",
+   "pdN_rep"
+  ],
+  "throughput": {
+   "distinct_evaluations": 1176,
+   "distinct_evaluations_per_second": 1.4,
+   "jobs": 3,
+   "load_average_end": [
+    31.2,
+    31.3,
+    28.4
+   ],
+   "records": 6432,
+   "records_per_second": 7.66,
+   "stages": {
+    "build_baseline": {
+     "count": 1,
+     "per_second": 1.25,
+     "seconds": 0.8
+    },
+    "generate": {
+     "count": 269,
+     "per_second": 5390.44,
+     "seconds": 0.05
+    },
+    "mutant_build": {
+     "count": 269,
+     "per_second": 0.45,
+     "seconds": 602.32
+    },
+    "oracle_cpu": {
+     "count": 1176,
+     "per_second": 9.6,
+     "seconds": 122.45
+    },
+    "oracle_port_wall": {
+     "count": 1176,
+     "per_second": 26.49,
+     "seconds": 44.39
+    },
+    "port_cpu": {
+     "count": 1176,
+     "per_second": 260.0,
+     "seconds": 4.52
+    },
+    "replay_proc": {
+     "count": 1176,
+     "per_second": 6.21,
+     "seconds": 189.29
+    },
+    "replay_wall": {
+     "count": 1176,
+     "per_second": 18.6,
+     "seconds": 63.22
+    },
+    "rtl_sim": {
+     "count": 12840,
+     "per_second": 8.26,
+     "seconds": 1554.46
+    },
+    "store": {
+     "count": 6432,
+     "per_second": 10700.35,
+     "seconds": 0.6
+    }
+   },
+   "wall_seconds": 840.0
+  },
+  "version": "master"
+ },
+ "pattgen_master_yosys": {
+  "against_previous": {
+   "mutants_affected": 3,
+   "new_labels_of_changed_runs": {
+    "excluded:invalid": 64
+   },
+   "previous_labels_of_changed_runs": {
+    "detected": 11,
+    "not_activated": 47,
+    "rejected_unflagged": 6
+   },
+   "runs_compared": 7200,
+   "runs_with_different_trace": 64
+  },
+  "baseline": {
+   "false_alarm_rule_can_fire": 0,
+   "false_alarms": 0,
+   "labels": {
+    "agreed_legal": 24
+   },
+   "n_compared_zero": 0,
+   "rejected": [],
+   "runs": 24,
+   "silent_layer_not_clean": 24
+  },
+  "behaviour_level": {
+   "accepted_uncompared_and_no_escape": {
+    "ci95_wilson": [
+     0.0022,
+     0.0675
+    ],
+    "k": 1,
+    "n": 80,
+    "rate": 0.0125
+   },
+   "at_least_one_escape_any": {
+    "ci95_wilson": [
+     0.3341,
+     0.5466
+    ],
+    "k": 35,
+    "n": 80,
+    "rate": 0.4375
+   },
+   "at_least_one_escape_covering": {
+    "ci95_wilson": [
+     0.3341,
+     0.5466
+    ],
+    "k": 35,
+    "n": 80,
+    "rate": 0.4375
+   },
+   "detected_in_every_D0_run": {
+    "ci95_wilson": [
+     0.4412,
+     0.6542
+    ],
+    "k": 44,
+    "n": 80,
+    "rate": 0.55
+   },
+   "detected_in_no_D0_run": {
+    "ci95_wilson": [
+     0.1681,
+     0.3548
+    ],
+    "k": 20,
+    "n": 80,
+    "rate": 0.25
+   },
+   "with_D0_run": 80
+  },
+  "bench_timeout": {
+   "distinct_traces": 248,
+   "mutants": 87,
+   "runs": 1474,
+   "with_spec_violation": 876
+  },
+  "by_operator_runs": {
+   "cnot0": {
+    "accepted_uncompared": 2,
+    "bench_timeout": 170,
+    "detected": 16,
+    "escape_covering": 30,
+    "escape_later": 0,
+    "not_activated": 352,
+    "runs": 600,
+    "seq_not_producible": 0
+   },
+   "cnot1": {
+    "accepted_uncompared": 0,
+    "bench_timeout": 24,
+    "detected": 18,
+    "escape_covering": 0,
+    "escape_later": 0,
+    "not_activated": 460,
+    "runs": 504,
+    "seq_not_producible": 0
+   },
+   "const0": {
+    "accepted_uncompared": 1,
+    "bench_timeout": 552,
+    "detected": 206,
+    "escape_covering": 27,
+    "escape_later": 0,
+    "not_activated": 941,
+    "runs": 1968,
+    "seq_not_producible": 0
+   },
+   "const1": {
+    "accepted_uncompared": 0,
+    "bench_timeout": 446,
+    "detected": 448,
+    "escape_covering": 121,
+    "escape_later": 0,
+    "not_activated": 647,
+    "runs": 1992,
+    "seq_not_producible": 144
+   },
+   "inv": {
+    "accepted_uncompared": 23,
+    "bench_timeout": 282,
+    "detected": 336,
+    "escape_covering": 132,
+    "escape_later": 0,
+    "not_activated": 986,
+    "runs": 2136,
+    "seq_not_producible": 72
+   }
+  },
+  "by_requirement": {
+   "REQ-01": {
+    "D0": 483,
+    "accepted_uncompared": 0,
+    "detected": 408,
+    "escape_covering": 75,
+    "escape_later": 0
+   },
+   "REQ-02": {
+    "D0": 483,
+    "accepted_uncompared": 0,
+    "detected": 408,
+    "escape_covering": 75,
+    "escape_later": 0
+   },
+   "REQ-03": {
+    "D0": 149,
+    "accepted_uncompared": 0,
+    "detected": 148,
+    "escape_covering": 1,
+    "escape_later": 0
+   },
+   "REQ-04": {
+    "D0": 427,
+    "accepted_uncompared": 1,
+    "detected": 417,
+    "escape_covering": 9,
+    "escape_later": 0
+   },
+   "REQ-05": {
+    "D0": 149,
+    "accepted_uncompared": 0,
+    "detected": 148,
+    "escape_covering": 1,
+    "escape_later": 0
+   },
+   "REQ-06": {
+    "D0": 149,
+    "accepted_uncompared": 0,
+    "detected": 148,
+    "escape_covering": 1,
+    "escape_later": 0
+   },
+   "REQ-07": {
+    "D0": 140,
+    "accepted_uncompared": 25,
+    "detected": 20,
+    "escape_covering": 95,
+    "escape_later": 0
+   },
+   "REQ-08": {
+    "D0": 157,
+    "accepted_uncompared": 0,
+    "detected": 52,
+    "escape_covering": 105,
+    "escape_later": 0
+   },
+   "REQ-09": {
+    "D0": 17,
+    "accepted_uncompared": 0,
+    "detected": 15,
+    "escape_covering": 2,
+    "escape_later": 0
+   },
+   "REQ-10": {
+    "D0": 476,
+    "accepted_uncompared": 1,
+    "detected": 404,
+    "escape_covering": 71,
+    "escape_later": 0
+   },
+   "REQ-11": {
+    "D0": 278,
+    "accepted_uncompared": 1,
+    "detected": 269,
+    "escape_covering": 8,
+    "escape_later": 0
+   },
+   "REQ-13": {
+    "D0": 497,
+    "accepted_uncompared": 0,
+    "detected": 467,
+    "escape_covering": 30,
+    "escape_later": 0
+   }
+  },
+  "by_stratum": {
+   "pd0_rep": {
+    "D0": 370,
+    "accepted_uncompared": 6,
+    "activated": 963,
+    "bench_timeout": 381,
+    "detected": 296,
+    "escape_covering": 68,
+    "escape_later": 0,
+    "seq_not_producible": 54
+   },
+   "pd0_single": {
+    "D0": 359,
+    "accepted_uncompared": 9,
+    "activated": 926,
+    "bench_timeout": 343,
+    "detected": 284,
+    "escape_covering": 66,
+    "escape_later": 0,
+    "seq_not_producible": 54
+   },
+   "pdN_rep": {
+    "D0": 294,
+    "accepted_uncompared": 4,
+    "activated": 968,
+    "bench_timeout": 406,
+    "detected": 210,
+    "escape_covering": 80,
+    "escape_later": 0,
+    "seq_not_producible": 54
+   },
+   "pdN_single": {
+    "D0": 337,
+    "accepted_uncompared": 7,
+    "activated": 890,
+    "bench_timeout": 344,
+    "detected": 234,
+    "escape_covering": 96,
+    "escape_later": 0,
+    "seq_not_producible": 54
+   }
+  },
+  "campaign": "pattgen_master_yosys",
+  "concentration": {
+   "configurations_without_escape": 0,
+   "share_of_escapes_in_top3_configurations": 0.216,
+   "share_of_escapes_in_top5_mutants": 0.352
+  },
+  "denominators": {
+   "D0": 1360,
+   "D0r": 1691,
+   "D1": 3747,
+   "D2": 2783,
+   "D3": 2834,
+   "D4": 3050,
+   "S": 907,
+   "T": 772
+  },
+  "funnel": {
+   "activated_without_bench_timeout_or_unproducible_sequence": 14,
+   "compiled": 300,
+   "never_rejected_by_scoreboard": 195,
+   "of_these_activated": 89,
+   "of_these_with_at_least_one_escape": 9,
+   "of_these_with_at_least_one_escape_covering": 9
+  },
+  "generator": "yosys",
+  "identity_round_trip": {
+   "not_activated": 24,
+   "runs": 24
+  },
+  "intervals_D0_two_level_behaviours_and_configurations": {
+   "accepted_uncompared": [
+    0.0,
+    0.0789
+   ],
+   "detected": [
+    0.5566,
+    0.8
+   ],
+   "escape": [
+    0.1767,
+    0.4116
+   ],
+   "escape_covering": [
+    0.1767,
+    0.4116
+   ],
+   "escape_later": [
+    0.0,
+    0.0
+   ]
+  },
+  "intervals_D0_two_level_mutants_and_configurations": {
+   "escape": [
+    0.1482,
+    0.3266
+   ]
+  },
+  "ip": "pattgen",
+  "isolation": "one simulator process per run",
+  "label_revision": 2,
+  "mutant_level": {
+   "accepted_uncompared_and_no_escape": {
+    "ci95_wilson": [
+     0.0015,
+     0.0476
+    ],
+    "k": 1,
+    "n": 115,
+    "rate": 0.0087
+   },
+   "at_least_one_escape_any": {
+    "ci95_wilson": [
+     0.3151,
+     0.4914
+    ],
+    "k": 46,
+    "n": 115,
+    "rate": 0.4
+   },
+   "at_least_one_escape_covering": {
+    "ci95_wilson": [
+     0.3151,
+     0.4914
+    ],
+    "k": 46,
+    "n": 115,
+    "rate": 0.4
+   },
+   "detected_in_every_D0_run": {
+    "ci95_wilson": [
+     0.4999,
+     0.6768
+    ],
+    "k": 68,
+    "n": 115,
+    "rate": 0.5913
+   },
+   "detected_in_no_D0_run": {
+    "ci95_wilson": [
+     0.1667,
+     0.32
+    ],
+    "k": 27,
+    "n": 115,
+    "rate": 0.2348
+   },
+   "with_D0_run": 115
+  },
+  "mutants": {
+   "activated": 192,
+   "build_status": {
+    "ok": 300
+   },
+   "by_operator": {
+    "cnot0": {
+     "activated": 17,
+     "generated": 25
+    },
+    "cnot1": {
+     "activated": 7,
+     "generated": 21
+    },
+    "const0": {
+     "activated": 51,
+     "generated": 82
+    },
+    "const1": {
+     "activated": 61,
+     "generated": 83
+    },
+    "inv": {
+     "activated": 56,
+     "generated": 89
+    }
+   },
+   "candidates_available": null,
+   "compiled": 300,
+   "distinct_behaviours": 112,
+   "generated": 300,
+   "largest_group": 14,
+   "never_activated": 108,
+   "never_activated_shown_equivalent": 0,
+   "redundant_activated": 80
+  },
+  "n_configs": 24,
+  "order_permutation_test": {
+   "designs_all_equal": 301,
+   "designs_tested": 301,
+   "runs_compared": 7224,
+   "runs_equal": 7224
+  },
+  "port_vs_real": {
+   "distinct_evaluations": 1435,
+   "informative": 1113,
+   "informative_agreement": {
+    "k": 1113,
+    "n": 1113,
+    "rate": 1.0
+   },
+   "n_compared_equal_when_both_accept": {
+    "k": 766,
+    "n": 766,
+    "rate": 1.0
+   },
+   "verdict_agreement": {
+    "k": 1435,
+    "n": 1435,
+    "rate": 1.0
+   }
+  },
+  "race_dependent": {
+   "accepted": 40,
+   "rejected": 291,
+   "runs": 331
+  },
+  "rates": {
+   "accepted_uncompared": {
+    "D0": {
+     "k": 26,
+     "n": 1360,
+     "rate": 0.0191
+    },
+    "D0r": {
+     "k": 26,
+     "n": 1691,
+     "rate": 0.0154
+    },
+    "D1": {
+     "k": 26,
+     "n": 3747,
+     "rate": 0.0069
+    },
+    "D2": {
+     "k": 26,
+     "n": 2783,
+     "rate": 0.0093
+    },
+    "D3": {
+     "k": 26,
+     "n": 2834,
+     "rate": 0.0092
+    },
+    "D4": {
+     "k": 26,
+     "n": 3050,
+     "rate": 0.0085
+    },
+    "S": {
+     "k": 25,
+     "n": 907,
+     "rate": 0.0276
+    },
+    "T": {
+     "k": 25,
+     "n": 772,
+     "rate": 0.0324
+    }
+   },
+   "detected_by_scoreboard": {
+    "D0": {
+     "k": 1024,
+     "n": 1360,
+     "rate": 0.7529
+    },
+    "D0r": {
+     "k": 1024,
+     "n": 1691,
+     "rate": 0.6056
+    },
+    "D1": {
+     "k": 1024,
+     "n": 3747,
+     "rate": 0.2733
+    },
+    "D2": {
+     "k": 1024,
+     "n": 2783,
+     "rate": 0.3679
+    },
+    "D3": {
+     "k": 1024,
+     "n": 2834,
+     "rate": 0.3613
+    },
+    "D4": {
+     "k": 1024,
+     "n": 3050,
+     "rate": 0.3357
+    },
+    "S": {
+     "k": 620,
+     "n": 907,
+     "rate": 0.6836
+    },
+    "T": {
+     "k": 495,
+     "n": 772,
+     "rate": 0.6412
+    }
+   },
+   "detected_incl_bench": {
+    "D3": {
+     "k": 2498,
+     "n": 2834,
+     "rate": 0.8814
+    },
+    "D4": {
+     "k": 2714,
+     "n": 3050,
+     "rate": 0.8898
+    }
+   },
+   "escape": {
+    "D0": {
+     "k": 310,
+     "n": 1360,
+     "rate": 0.2279
+    },
+    "D0r": {
+     "k": 310,
+     "n": 1691,
+     "rate": 0.1833
+    },
+    "D1": {
+     "k": 310,
+     "n": 3747,
+     "rate": 0.0827
+    },
+    "D2": {
+     "k": 310,
+     "n": 2783,
+     "rate": 0.1114
+    },
+    "D3": {
+     "k": 310,
+     "n": 2834,
+     "rate": 0.1094
+    },
+    "D4": {
+     "k": 310,
+     "n": 3050,
+     "rate": 0.1016
+    },
+    "S": {
+     "k": 262,
+     "n": 907,
+     "rate": 0.2889
+    },
+    "T": {
+     "k": 252,
+     "n": 772,
+     "rate": 0.3264
+    }
+   },
+   "escape_covering": {
+    "D0": {
+     "k": 310,
+     "n": 1360,
+     "rate": 0.2279
+    },
+    "D0r": {
+     "k": 310,
+     "n": 1691,
+     "rate": 0.1833
+    },
+    "D1": {
+     "k": 310,
+     "n": 3747,
+     "rate": 0.0827
+    },
+    "D2": {
+     "k": 310,
+     "n": 2783,
+     "rate": 0.1114
+    },
+    "D3": {
+     "k": 310,
+     "n": 2834,
+     "rate": 0.1094
+    },
+    "D4": {
+     "k": 310,
+     "n": 3050,
+     "rate": 0.1016
+    },
+    "S": {
+     "k": 262,
+     "n": 907,
+     "rate": 0.2889
+    },
+    "T": {
+     "k": 252,
+     "n": 772,
+     "rate": 0.3264
+    }
+   },
+   "escape_later": {
+    "D0": {
+     "k": 0,
+     "n": 1360,
+     "rate": 0.0
+    },
+    "D0r": {
+     "k": 0,
+     "n": 1691,
+     "rate": 0.0
+    },
+    "D1": {
+     "k": 0,
+     "n": 3747,
+     "rate": 0.0
+    },
+    "D2": {
+     "k": 0,
+     "n": 2783,
+     "rate": 0.0
+    },
+    "D3": {
+     "k": 0,
+     "n": 2834,
+     "rate": 0.0
+    },
+    "D4": {
+     "k": 0,
+     "n": 3050,
+     "rate": 0.0
+    },
+    "S": {
+     "k": 0,
+     "n": 907,
+     "rate": 0.0
+    },
+    "T": {
+     "k": 0,
+     "n": 772,
+     "rate": 0.0
+    }
+   }
+  },
+  "runs": {
+   "labels": {
+    "accepted_uncompared": 26,
+    "agreed_legal": 187,
+    "bench_timeout": 1474,
+    "detected": 1024,
+    "escape_covering": 310,
+    "excluded:invalid": 67,
+    "excluded:race_dependent": 331,
+    "not_activated": 3386,
+    "rejected_unflagged": 179,
+    "seq_not_producible": 216
+   },
+   "total": 7200
+  },
+  "seed": "20261124",
+  "seq_not_producible": {
+   "runs": 216,
+   "with_spec_violation": 216
+  },
+  "start_up": {
+   "D0_runs_with_first_violation_before_enable": 174,
+   "escapes": 310,
+   "escapes_with_first_violation_before_enable": 107
+  },
+  "storage_bytes": {
+   "configs.json": 7422,
+   "mutants.jsonl": 208821,
+   "runs.jsonl.gz": 445078,
+   "total": 745633,
+   "traces.jsonl.gz": 84312
+  },
+  "strata": [
+   "pd0_single",
+   "pd0_rep",
+   "pdN_single",
+   "pdN_rep"
+  ],
+  "throughput": {
+   "distinct_evaluations": 1435,
+   "distinct_evaluations_per_second": 2.0,
+   "jobs": 3,
+   "load_average_end": [
+    49.1,
+    39.4,
+    33.8
+   ],
+   "records": 7248,
+   "records_per_second": 10.08,
+   "stages": {
+    "build_baseline": {
+     "count": 1,
+     "per_second": 1.26,
+     "seconds": 0.79
+    },
+    "generate": {
+     "count": 300,
+     "per_second": 2513.42,
+     "seconds": 0.12
+    },
+    "mutant_build": {
+     "count": 301,
+     "per_second": 3.2,
+     "seconds": 94.08
+    },
+    "oracle_cpu": {
+     "count": 1435,
+     "per_second": 15.52,
+     "seconds": 92.44
+    },
+    "oracle_port_wall": {
+     "count": 1435,
+     "per_second": 43.23,
+     "seconds": 33.19
+    },
+    "port_cpu": {
+     "count": 1435,
+     "per_second": 230.22,
+     "seconds": 6.23
+    },
+    "replay_proc": {
+     "count": 1435,
+     "per_second": 9.23,
+     "seconds": 155.55
+    },
+    "replay_wall": {
+     "count": 1435,
+     "per_second": 27.64,
+     "seconds": 51.92
+    },
+    "rtl_sim": {
+     "count": 14472,
+     "per_second": 8.19,
+     "seconds": 1766.67
+    },
+    "store": {
+     "count": 7248,
+     "per_second": 10121.78,
+     "seconds": 0.72
+    }
+   },
+   "wall_seconds": 718.9
+  },
+  "version": "master"
+ },
+ "pwm_eg_planted": {
+  "against_previous": {
+   "mutants_affected": 0,
+   "new_labels_of_changed_runs": {},
+   "previous_labels_of_changed_runs": {},
+   "runs_compared": 120,
+   "runs_with_different_trace": 0
+  },
+  "baseline": {
+   "false_alarm_rule_can_fire": 13,
+   "false_alarms": 0,
+   "labels": {
+    "agreed_legal": 23,
+    "rejected_unflagged": 1
+   },
+   "n_compared_zero": 5,
+   "rejected": [
+    {
+     "cfg_id": "blink-004",
+     "label": "rejected_unflagged",
+     "silent_ids": [
+      "S-04",
+      "S-05"
+     ]
+    }
+   ],
+   "runs": 24,
+   "silent_layer_not_clean": 11
+  },
+  "behaviour_level": {
+   "accepted_uncompared_and_no_escape": {
+    "ci95_wilson": [
+     0.2307,
+     0.8824
+    ],
+    "k": 3,
+    "n": 5,
+    "rate": 0.6
+   },
+   "at_least_one_escape_any": {
+    "ci95_wilson": [
+     0.1176,
+     0.7693
+    ],
+    "k": 2,
+    "n": 5,
+    "rate": 0.4
+   },
+   "at_least_one_escape_covering": {
+    "ci95_wilson": [
+     0.0362,
+     0.6245
+    ],
+    "k": 1,
+    "n": 5,
+    "rate": 0.2
+   },
+   "detected_in_every_D0_run": {
+    "ci95_wilson": [
+     0.0,
+     0.4345
+    ],
+    "k": 0,
+    "n": 5,
+    "rate": 0.0
+   },
+   "detected_in_no_D0_run": {
+    "ci95_wilson": [
+     0.2307,
+     0.8824
+    ],
+    "k": 3,
+    "n": 5,
+    "rate": 0.6
+   },
+   "with_D0_run": 5
+  },
+  "bench_timeout": {
+   "distinct_traces": 0,
+   "mutants": 0,
+   "runs": 0,
+   "with_spec_violation": 0
+  },
+  "by_operator_runs": {
+   "planted": {
+    "accepted_uncompared": 65,
+    "bench_timeout": 0,
+    "detected": 14,
+    "escape_covering": 9,
+    "escape_later": 21,
+    "not_activated": 5,
+    "runs": 120,
+    "seq_not_producible": 0
+   }
+  },
+  "by_requirement": {
+   "REQ-01": {
+    "D0": 66,
+    "accepted_uncompared": 45,
+    "detected": 11,
+    "escape_covering": 7,
+    "escape_later": 3
+   },
+   "REQ-03": {
+    "D0": 56,
+    "accepted_uncompared": 43,
+    "detected": 5,
+    "escape_covering": 5,
+    "escape_later": 3
+   },
+   "REQ-06": {
+    "D0": 64,
+    "accepted_uncompared": 54,
+    "detected": 3,
+    "escape_covering": 4,
+    "escape_later": 3
+   },
+   "REQ-07": {
+    "D0": 32,
+    "accepted_uncompared": 23,
+    "detected": 0,
+    "escape_covering": 6,
+    "escape_later": 3
+   },
+   "REQ-08": {
+    "D0": 58,
+    "accepted_uncompared": 40,
+    "detected": 8,
+    "escape_covering": 7,
+    "escape_later": 3
+   },
+   "REQ-09": {
+    "D0": 68,
+    "accepted_uncompared": 53,
+    "detected": 3,
+    "escape_covering": 9,
+    "escape_later": 3
+   },
+   "REQ-10": {
+    "D0": 2,
+    "accepted_uncompared": 2,
+    "detected": 0,
+    "escape_covering": 0,
+    "escape_later": 0
+   },
+   "REQ-11": {
+    "D0": 16,
+    "accepted_uncompared": 10,
+    "detected": 6,
+    "escape_covering": 0,
+    "escape_later": 0
+   },
+   "REQ-12": {
+    "D0": 23,
+    "accepted_uncompared": 5,
+    "detected": 1,
+    "escape_covering": 0,
+    "escape_later": 17
+   },
+   "REQ-13": {
+    "D0": 43,
+    "accepted_uncompared": 31,
+    "detected": 4,
+    "escape_covering": 2,
+    "escape_later": 6
+   },
+   "REQ-14": {
+    "D0": 16,
+    "accepted_uncompared": 2,
+    "detected": 0,
+    "escape_covering": 0,
+    "escape_later": 14
+   },
+   "REQ-16": {
+    "D0": 8,
+    "accepted_uncompared": 8,
+    "detected": 0,
+    "escape_covering": 0,
+    "escape_later": 0
+   },
+   "REQ-18": {
+    "D0": 15,
+    "accepted_uncompared": 11,
+    "detected": 1,
+    "escape_covering": 2,
+    "escape_later": 1
+   },
+   "REQ-19": {
+    "D0": 8,
+    "accepted_uncompared": 6,
+    "detected": 1,
+    "escape_covering": 0,
+    "escape_later": 1
+   },
+   "REQ-21": {
+    "D0": 7,
+    "accepted_uncompared": 5,
+    "detected": 0,
+    "escape_covering": 2,
+    "escape_later": 0
+   },
+   "REQ-22": {
+    "D0": 8,
+    "accepted_uncompared": 6,
+    "detected": 1,
+    "escape_covering": 0,
+    "escape_later": 1
+   }
+  },
+  "by_stratum": {
+   "blink": {
+    "D0": 33,
+    "accepted_uncompared": 24,
+    "activated": 38,
+    "bench_timeout": 0,
+    "detected": 3,
+    "escape_covering": 1,
+    "escape_later": 5,
+    "seq_not_producible": 0
+   },
+   "htbt": {
+    "D0": 39,
+    "accepted_uncompared": 23,
+    "activated": 40,
+    "bench_timeout": 0,
+    "detected": 5,
+    "escape_covering": 4,
+    "escape_later": 7,
+    "seq_not_producible": 0
+   },
+   "plain": {
+    "D0": 37,
+    "accepted_uncompared": 18,
+    "activated": 37,
+    "bench_timeout": 0,
+    "detected": 6,
+    "escape_covering": 4,
+    "escape_later": 9,
+    "seq_not_producible": 0
+   }
+  },
+  "campaign": "pwm_eg_planted",
+  "concentration": {
+   "configurations_without_escape": 6,
+   "share_of_escapes_in_top3_configurations": 0.2,
+   "share_of_escapes_in_top5_mutants": 1.0
+  },
+  "denominators": {
+   "D0": 109,
+   "D0r": 109,
+   "D1": 115,
+   "D2": 114,
+   "D3": 109,
+   "D4": 109,
+   "S": 109,
+   "T": 103
+  },
+  "funnel": {
+   "activated_without_bench_timeout_or_unproducible_sequence": 3,
+   "compiled": 5,
+   "never_rejected_by_scoreboard": 3,
+   "of_these_activated": 3,
+   "of_these_with_at_least_one_escape": 1,
+   "of_these_with_at_least_one_escape_covering": 1
+  },
+  "generator": "planted",
+  "intervals_D0_two_level_behaviours_and_configurations": {
+   "accepted_uncompared": [
+    0.2301,
+    0.8917
+   ],
+   "detected": [
+    0.0,
+    0.375
+   ],
+   "escape": [
+    0.0,
+    0.6471
+   ],
+   "escape_covering": [
+    0.0,
+    0.297
+   ],
+   "escape_later": [
+    0.0,
+    0.5301
+   ]
+  },
+  "intervals_D0_two_level_mutants_and_configurations": {
+   "escape": [
+    0.0,
+    0.6471
+   ]
+  },
+  "ip": "pwm",
+  "isolation": "one simulator process per run",
+  "label_revision": 2,
+  "mutant_level": {
+   "accepted_uncompared_and_no_escape": {
+    "ci95_wilson": [
+     0.2307,
+     0.8824
+    ],
+    "k": 3,
+    "n": 5,
+    "rate": 0.6
+   },
+   "at_least_one_escape_any": {
+    "ci95_wilson": [
+     0.1176,
+     0.7693
+    ],
+    "k": 2,
+    "n": 5,
+    "rate": 0.4
+   },
+   "at_least_one_escape_covering": {
+    "ci95_wilson": [
+     0.0362,
+     0.6245
+    ],
+    "k": 1,
+    "n": 5,
+    "rate": 0.2
+   },
+   "detected_in_every_D0_run": {
+    "ci95_wilson": [
+     0.0,
+     0.4345
+    ],
+    "k": 0,
+    "n": 5,
+    "rate": 0.0
+   },
+   "detected_in_no_D0_run": {
+    "ci95_wilson": [
+     0.2307,
+     0.8824
+    ],
+    "k": 3,
+    "n": 5,
+    "rate": 0.6
+   },
+   "with_D0_run": 5
+  },
+  "mutants": {
+   "activated": 5,
+   "build_status": {
+    "ok": 5
+   },
+   "by_operator": {
+    "planted": {
+     "activated": 5,
+     "generated": 5
+    }
+   },
+   "candidates_available": null,
+   "compiled": 5,
+   "distinct_behaviours": 5,
+   "generated": 5,
+   "largest_group": 1,
+   "never_activated": 0,
+   "never_activated_shown_equivalent": 0,
+   "redundant_activated": 0
+  },
+  "n_configs": 24,
+  "order_permutation_test": {
+   "designs_all_equal": 5,
+   "designs_tested": 5,
+   "runs_compared": 120,
+   "runs_equal": 120
+  },
+  "port_vs_real": {
+   "distinct_evaluations": 133,
+   "informative": 67,
+   "informative_agreement": {
+    "k": 67,
+    "n": 67,
+    "rate": 1.0
+   },
+   "n_compared_equal_when_both_accept": {
+    "k": 116,
+    "n": 116,
+    "rate": 1.0
+   },
+   "verdict_agreement": {
+    "k": 133,
+    "n": 133,
+    "rate": 1.0
+   }
+  },
+  "race_dependent": {
+   "accepted": 0,
+   "rejected": 0,
+   "runs": 0
+  },
+  "rates": {
+   "accepted_uncompared": {
+    "D0": {
+     "k": 65,
+     "n": 109,
+     "rate": 0.5963
+    },
+    "D0r": {
+     "k": 65,
+     "n": 109,
+     "rate": 0.5963
+    },
+    "D1": {
+     "k": 65,
+     "n": 115,
+     "rate": 0.5652
+    },
+    "D2": {
+     "k": 65,
+     "n": 114,
+     "rate": 0.5702
+    },
+    "D3": {
+     "k": 65,
+     "n": 109,
+     "rate": 0.5963
+    },
+    "D4": {
+     "k": 65,
+     "n": 109,
+     "rate": 0.5963
+    },
+    "S": {
+     "k": 65,
+     "n": 109,
+     "rate": 0.5963
+    },
+    "T": {
+     "k": 59,
+     "n": 103,
+     "rate": 0.5728
+    }
+   },
+   "detected_by_scoreboard": {
+    "D0": {
+     "k": 14,
+     "n": 109,
+     "rate": 0.1284
+    },
+    "D0r": {
+     "k": 14,
+     "n": 109,
+     "rate": 0.1284
+    },
+    "D1": {
+     "k": 14,
+     "n": 115,
+     "rate": 0.1217
+    },
+    "D2": {
+     "k": 14,
+     "n": 114,
+     "rate": 0.1228
+    },
+    "D3": {
+     "k": 14,
+     "n": 109,
+     "rate": 0.1284
+    },
+    "D4": {
+     "k": 14,
+     "n": 109,
+     "rate": 0.1284
+    },
+    "S": {
+     "k": 14,
+     "n": 109,
+     "rate": 0.1284
+    },
+    "T": {
+     "k": 14,
+     "n": 103,
+     "rate": 0.1359
+    }
+   },
+   "detected_incl_bench": {
+    "D3": {
+     "k": 14,
+     "n": 109,
+     "rate": 0.1284
+    },
+    "D4": {
+     "k": 14,
+     "n": 109,
+     "rate": 0.1284
+    }
+   },
+   "escape": {
+    "D0": {
+     "k": 30,
+     "n": 109,
+     "rate": 0.2752
+    },
+    "D0r": {
+     "k": 30,
+     "n": 109,
+     "rate": 0.2752
+    },
+    "D1": {
+     "k": 30,
+     "n": 115,
+     "rate": 0.2609
+    },
+    "D2": {
+     "k": 30,
+     "n": 114,
+     "rate": 0.2632
+    },
+    "D3": {
+     "k": 30,
+     "n": 109,
+     "rate": 0.2752
+    },
+    "D4": {
+     "k": 30,
+     "n": 109,
+     "rate": 0.2752
+    },
+    "S": {
+     "k": 30,
+     "n": 109,
+     "rate": 0.2752
+    },
+    "T": {
+     "k": 30,
+     "n": 103,
+     "rate": 0.2913
+    }
+   },
+   "escape_covering": {
+    "D0": {
+     "k": 9,
+     "n": 109,
+     "rate": 0.0826
+    },
+    "D0r": {
+     "k": 9,
+     "n": 109,
+     "rate": 0.0826
+    },
+    "D1": {
+     "k": 9,
+     "n": 115,
+     "rate": 0.0783
+    },
+    "D2": {
+     "k": 9,
+     "n": 114,
+     "rate": 0.0789
+    },
+    "D3": {
+     "k": 9,
+     "n": 109,
+     "rate": 0.0826
+    },
+    "D4": {
+     "k": 9,
+     "n": 109,
+     "rate": 0.0826
+    },
+    "S": {
+     "k": 9,
+     "n": 109,
+     "rate": 0.0826
+    },
+    "T": {
+     "k": 9,
+     "n": 103,
+     "rate": 0.0874
+    }
+   },
+   "escape_later": {
+    "D0": {
+     "k": 21,
+     "n": 109,
+     "rate": 0.1927
+    },
+    "D0r": {
+     "k": 21,
+     "n": 109,
+     "rate": 0.1927
+    },
+    "D1": {
+     "k": 21,
+     "n": 115,
+     "rate": 0.1826
+    },
+    "D2": {
+     "k": 21,
+     "n": 114,
+     "rate": 0.1842
+    },
+    "D3": {
+     "k": 21,
+     "n": 109,
+     "rate": 0.1927
+    },
+    "D4": {
+     "k": 21,
+     "n": 109,
+     "rate": 0.1927
+    },
+    "S": {
+     "k": 21,
+     "n": 109,
+     "rate": 0.1927
+    },
+    "T": {
+     "k": 21,
+     "n": 103,
+     "rate": 0.2039
+    }
+   }
+  },
+  "runs": {
+   "labels": {
+    "accepted_uncompared": 65,
+    "agreed_legal": 1,
+    "detected": 14,
+    "escape_covering": 9,
+    "escape_later": 21,
+    "excluded:baseline_rejected": 5,
+    "not_activated": 5
+   },
+   "total": 120
+  },
+  "seed": "20261124",
+  "seq_not_producible": {
+   "runs": 0,
+   "with_spec_violation": 0
+  },
+  "start_up": {
+   "D0_runs_with_first_violation_before_enable": 23,
+   "escapes": 30,
+   "escapes_with_first_violation_before_enable": 17
+  },
+  "storage_bytes": {
+   "configs.json": 8306,
+   "mutants.jsonl": 2463,
+   "runs.jsonl.gz": 19609,
+   "total": 45759,
+   "traces.jsonl.gz": 15381
+  },
+  "strata": [
+   "plain",
+   "blink",
+   "htbt"
+  ],
+  "throughput": {
+   "distinct_evaluations": 133,
+   "distinct_evaluations_per_second": 2.81,
+   "jobs": 3,
+   "load_average_end": [
+    27.7,
+    35.4,
+    36.7
+   ],
+   "records": 144,
+   "records_per_second": 3.04,
+   "stages": {
+    "build_baseline": {
+     "count": 1,
+     "per_second": 0.85,
+     "seconds": 1.18
+    },
+    "mutant_build": {
+     "count": 5,
+     "per_second": 1.27,
+     "seconds": 3.93
+    },
+    "oracle_cpu": {
+     "count": 133,
+     "per_second": 5.54,
+     "seconds": 24.02
+    },
+    "oracle_port_wall": {
+     "count": 133,
+     "per_second": 14.82,
+     "seconds": 8.98
+    },
+    "port_cpu": {
+     "count": 133,
+     "per_second": 500.91,
+     "seconds": 0.27
+    },
+    "replay_proc": {
+     "count": 133,
+     "per_second": 12.08,
+     "seconds": 11.01
+    },
+    "replay_wall": {
+     "count": 133,
+     "per_second": 35.97,
+     "seconds": 3.7
+    },
+    "rtl_sim": {
+     "count": 264,
+     "per_second": 4.32,
+     "seconds": 61.14
+    },
+    "store": {
+     "count": 144,
+     "per_second": 2700.28,
+     "seconds": 0.05
+    }
+   },
+   "wall_seconds": 47.3
+  },
+  "version": "eg"
+ },
+ "pwm_eg_src": {
+  "against_previous": {
+   "mutants_affected": 2,
+   "new_labels_of_changed_runs": {
+    "excluded:invalid": 30
+   },
+   "previous_labels_of_changed_runs": {
+    "accepted_uncompared": 1,
+    "escape": 8,
+    "not_activated": 21
+   },
+   "runs_compared": 8304,
+   "runs_with_different_trace": 30
+  },
+  "baseline": {
+   "false_alarm_rule_can_fire": 13,
+   "false_alarms": 0,
+   "labels": {
+    "agreed_legal": 23,
+    "rejected_unflagged": 1
+   },
+   "n_compared_zero": 5,
+   "rejected": [
+    {
+     "cfg_id": "blink-004",
+     "label": "rejected_unflagged",
+     "silent_ids": [
+      "S-04",
+      "S-05"
+     ]
+    }
+   ],
+   "runs": 24,
+   "silent_layer_not_clean": 11
+  },
+  "behaviour_level": {
+   "accepted_uncompared_and_no_escape": {
+    "ci95_wilson": [
+     0.601,
+     0.7769
+    ],
+    "k": 71,
+    "n": 102,
+    "rate": 0.6961
+   },
+   "at_least_one_escape_any": {
+    "ci95_wilson": [
+     0.2231,
+     0.399
+    ],
+    "k": 31,
+    "n": 102,
+    "rate": 0.3039
+   },
+   "at_least_one_escape_covering": {
+    "ci95_wilson": [
+     0.147,
+     0.305
+    ],
+    "k": 22,
+    "n": 102,
+    "rate": 0.2157
+   },
+   "detected_in_every_D0_run": {
+    "ci95_wilson": [
+     0.0,
+     0.0363
+    ],
+    "k": 0,
+    "n": 102,
+    "rate": 0.0
+   },
+   "detected_in_no_D0_run": {
+    "ci95_wilson": [
+     0.2849,
+     0.4694
+    ],
+    "k": 38,
+    "n": 102,
+    "rate": 0.3725
+   },
+   "with_D0_run": 102
+  },
+  "bench_timeout": {
+   "distinct_traces": 0,
+   "mutants": 0,
+   "runs": 0,
+   "with_spec_violation": 0
+  },
+  "by_operator_runs": {
+   "AOR": {
+    "accepted_uncompared": 73,
+    "bench_timeout": 0,
+    "detected": 21,
+    "escape_covering": 9,
+    "escape_later": 6,
+    "not_activated": 170,
+    "runs": 288,
+    "seq_not_producible": 0
+   },
+   "CONST": {
+    "accepted_uncompared": 195,
+    "bench_timeout": 0,
+    "detected": 37,
+    "escape_covering": 22,
+    "escape_later": 35,
+    "not_activated": 599,
+    "runs": 936,
+    "seq_not_producible": 0
+   },
+   "DROP": {
+    "accepted_uncompared": 58,
+    "bench_timeout": 0,
+    "detected": 20,
+    "escape_covering": 1,
+    "escape_later": 0,
+    "not_activated": 474,
+    "runs": 600,
+    "seq_not_producible": 0
+   },
+   "LOR": {
+    "accepted_uncompared": 153,
+    "bench_timeout": 0,
+    "detected": 62,
+    "escape_covering": 10,
+    "escape_later": 4,
+    "not_activated": 903,
+    "runs": 1152,
+    "seq_not_producible": 0
+   },
+   "MISS": {
+    "accepted_uncompared": 84,
+    "bench_timeout": 0,
+    "detected": 54,
+    "escape_covering": 7,
+    "escape_later": 9,
+    "not_activated": 554,
+    "runs": 720,
+    "seq_not_producible": 0
+   },
+   "NEG": {
+    "accepted_uncompared": 208,
+    "bench_timeout": 0,
+    "detected": 70,
+    "escape_covering": 9,
+    "escape_later": 4,
+    "not_activated": 440,
+    "runs": 744,
+    "seq_not_producible": 0
+   },
+   "OBO": {
+    "accepted_uncompared": 186,
+    "bench_timeout": 0,
+    "detected": 56,
+    "escape_covering": 14,
+    "escape_later": 7,
+    "not_activated": 682,
+    "runs": 960,
+    "seq_not_producible": 0
+   },
+   "ROR": {
+    "accepted_uncompared": 80,
+    "bench_timeout": 0,
+    "detected": 45,
+    "escape_covering": 5,
+    "escape_later": 3,
+    "not_activated": 317,
+    "runs": 456,
+    "seq_not_producible": 0
+   },
+   "STUCK": {
+    "accepted_uncompared": 751,
+    "bench_timeout": 0,
+    "detected": 118,
+    "escape_covering": 37,
+    "escape_later": 17,
+    "not_activated": 837,
+    "runs": 1800,
+    "seq_not_producible": 0
+   },
+   "UOD": {
+    "accepted_uncompared": 135,
+    "bench_timeout": 0,
+    "detected": 77,
+    "escape_covering": 16,
+    "escape_later": 6,
+    "not_activated": 400,
+    "runs": 648,
+    "seq_not_producible": 0
+   }
+  },
+  "by_requirement": {
+   "REQ-01": {
+    "D0": 2157,
+    "accepted_uncompared": 1494,
+    "detected": 504,
+    "escape_covering": 101,
+    "escape_later": 58
+   },
+   "REQ-03": {
+    "D0": 1256,
+    "accepted_uncompared": 868,
+    "detected": 259,
+    "escape_covering": 79,
+    "escape_later": 50
+   },
+   "REQ-06": {
+    "D0": 1228,
+    "accepted_uncompared": 993,
+    "detected": 120,
+    "escape_covering": 54,
+    "escape_later": 61
+   },
+   "REQ-07": {
+    "D0": 1226,
+    "accepted_uncompared": 914,
+    "detected": 187,
+    "escape_covering": 71,
+    "escape_later": 54
+   },
+   "REQ-08": {
+    "D0": 1477,
+    "accepted_uncompared": 1149,
+    "detected": 246,
+    "escape_covering": 54,
+    "escape_later": 28
+   },
+   "REQ-09": {
+    "D0": 2342,
+    "accepted_uncompared": 1718,
+    "detected": 468,
+    "escape_covering": 94,
+    "escape_later": 62
+   },
+   "REQ-10": {
+    "D0": 108,
+    "accepted_uncompared": 103,
+    "detected": 0,
+    "escape_covering": 4,
+    "escape_later": 1
+   },
+   "REQ-11": {
+    "D0": 220,
+    "accepted_uncompared": 134,
+    "detected": 58,
+    "escape_covering": 27,
+    "escape_later": 1
+   },
+   "REQ-12": {
+    "D0": 133,
+    "accepted_uncompared": 89,
+    "detected": 19,
+    "escape_covering": 3,
+    "escape_later": 22
+   },
+   "REQ-13": {
+    "D0": 1147,
+    "accepted_uncompared": 927,
+    "detected": 166,
+    "escape_covering": 18,
+    "escape_later": 36
+   },
+   "REQ-14": {
+    "D0": 110,
+    "accepted_uncompared": 69,
+    "detected": 19,
+    "escape_covering": 0,
+    "escape_later": 22
+   },
+   "REQ-16": {
+    "D0": 278,
+    "accepted_uncompared": 242,
+    "detected": 10,
+    "escape_covering": 22,
+    "escape_later": 4
+   },
+   "REQ-18": {
+    "D0": 807,
+    "accepted_uncompared": 428,
+    "detected": 345,
+    "escape_covering": 20,
+    "escape_later": 14
+   },
+   "REQ-19": {
+    "D0": 256,
+    "accepted_uncompared": 184,
+    "detected": 65,
+    "escape_covering": 0,
+    "escape_later": 7
+   },
+   "REQ-21": {
+    "D0": 535,
+    "accepted_uncompared": 235,
+    "detected": 273,
+    "escape_covering": 20,
+    "escape_later": 7
+   },
+   "REQ-22": {
+    "D0": 260,
+    "accepted_uncompared": 185,
+    "detected": 68,
+    "escape_covering": 0,
+    "escape_later": 7
+   }
+  },
+  "by_stratum": {
+   "blink": {
+    "D0": 738,
+    "accepted_uncompared": 592,
+    "activated": 881,
+    "bench_timeout": 0,
+    "detected": 66,
+    "escape_covering": 38,
+    "escape_later": 42,
+    "seq_not_producible": 0
+   },
+   "htbt": {
+    "D0": 1284,
+    "accepted_uncompared": 801,
+    "activated": 1318,
+    "bench_timeout": 0,
+    "detected": 422,
+    "escape_covering": 36,
+    "escape_later": 25,
+    "seq_not_producible": 0
+   },
+   "plain": {
+    "D0": 682,
+    "accepted_uncompared": 530,
+    "activated": 691,
+    "bench_timeout": 0,
+    "detected": 72,
+    "escape_covering": 56,
+    "escape_later": 24,
+    "seq_not_producible": 0
+   }
+  },
+  "campaign": "pwm_eg_src",
+  "concentration": {
+   "configurations_without_escape": 6,
+   "share_of_escapes_in_top3_configurations": 0.335,
+   "share_of_escapes_in_top5_mutants": 0.357
+  },
+  "denominators": {
+   "D0": 2704,
+   "D0r": 2704,
+   "D1": 2890,
+   "D2": 2818,
+   "D3": 2704,
+   "D4": 2704,
+   "S": 1315,
+   "T": 713
+  },
+  "funnel": {
+   "activated_without_bench_timeout_or_unproducible_sequence": 92,
+   "compiled": 346,
+   "never_rejected_by_scoreboard": 198,
+   "of_these_activated": 92,
+   "of_these_with_at_least_one_escape": 14,
+   "of_these_with_at_least_one_escape_covering": 12
+  },
+  "generator": "src",
+  "intervals_D0_two_level_behaviours_and_configurations": {
+   "accepted_uncompared": [
+    0.5504,
+    0.803
+   ],
+   "detected": [
+    0.0956,
+    0.2995
+   ],
+   "escape": [
+    0.0621,
+    0.2067
+   ],
+   "escape_covering": [
+    0.0249,
+    0.1314
+   ],
+   "escape_later": [
+    0.0221,
+    0.1034
+   ]
+  },
+  "intervals_D0_two_level_mutants_and_configurations": {
+   "escape": [
+    0.0391,
+    0.1328
+   ]
+  },
+  "ip": "pwm",
+  "isolation": "one simulator process per run",
+  "label_revision": 2,
+  "mutant_level": {
+   "accepted_uncompared_and_no_escape": {
+    "ci95_wilson": [
+     0.726,
+     0.8309
+    ],
+    "k": 184,
+    "n": 235,
+    "rate": 0.783
+   },
+   "at_least_one_escape_any": {
+    "ci95_wilson": [
+     0.1691,
+     0.274
+    ],
+    "k": 51,
+    "n": 235,
+    "rate": 0.217
+   },
+   "at_least_one_escape_covering": {
+    "ci95_wilson": [
+     0.1313,
+     0.2281
+    ],
+    "k": 41,
+    "n": 235,
+    "rate": 0.1745
+   },
+   "detected_in_every_D0_run": {
+    "ci95_wilson": [
+     0.0,
+     0.0161
+    ],
+    "k": 0,
+    "n": 235,
+    "rate": 0.0
+   },
+   "detected_in_no_D0_run": {
+    "ci95_wilson": [
+     0.3191,
+     0.4422
+    ],
+    "k": 89,
+    "n": 235,
+    "rate": 0.3787
+   },
+   "with_D0_run": 235
+  },
+  "mutants": {
+   "activated": 240,
+   "build_status": {
+    "ok": 346
+   },
+   "by_operator": {
+    "AOR": {
+     "activated": 12,
+     "generated": 12
+    },
+    "CONST": {
+     "activated": 25,
+     "generated": 39
+    },
+    "DROP": {
+     "activated": 12,
+     "generated": 25
+    },
+    "LOR": {
+     "activated": 28,
+     "generated": 48
+    },
+    "MISS": {
+     "activated": 13,
+     "generated": 30
+    },
+    "NEG": {
+     "activated": 28,
+     "generated": 31
+    },
+    "OBO": {
+     "activated": 23,
+     "generated": 40
+    },
+    "ROR": {
+     "activated": 11,
+     "generated": 19
+    },
+    "STUCK": {
+     "activated": 63,
+     "generated": 75
+    },
+    "UOD": {
+     "activated": 25,
+     "generated": 27
+    }
+   },
+   "candidates_available": 346,
+   "compiled": 346,
+   "distinct_behaviours": 107,
+   "generated": 346,
+   "largest_group": 32,
+   "never_activated": 106,
+   "never_activated_shown_equivalent": 0,
+   "redundant_activated": 133
+  },
+  "n_configs": 24,
+  "order_permutation_test": {
+   "designs_all_equal": 346,
+   "designs_tested": 346,
+   "runs_compared": 8304,
+   "runs_equal": 8304
+  },
+  "port_vs_real": {
+   "distinct_evaluations": 827,
+   "informative": 397,
+   "informative_agreement": {
+    "k": 397,
+    "n": 397,
+    "rate": 1.0
+   },
+   "n_compared_equal_when_both_accept": {
+    "k": 597,
+    "n": 597,
+    "rate": 1.0
+   },
+   "verdict_agreement": {
+    "k": 827,
+    "n": 827,
+    "rate": 1.0
+   }
+  },
+  "race_dependent": {
+   "accepted": 0,
+   "rejected": 0,
+   "runs": 0
+  },
+  "rates": {
+   "accepted_uncompared": {
+    "D0": {
+     "k": 1923,
+     "n": 2704,
+     "rate": 0.7112
+    },
+    "D0r": {
+     "k": 1923,
+     "n": 2704,
+     "rate": 0.7112
+    },
+    "D1": {
+     "k": 1923,
+     "n": 2890,
+     "rate": 0.6654
+    },
+    "D2": {
+     "k": 1923,
+     "n": 2818,
+     "rate": 0.6824
+    },
+    "D3": {
+     "k": 1923,
+     "n": 2704,
+     "rate": 0.7112
+    },
+    "D4": {
+     "k": 1923,
+     "n": 2704,
+     "rate": 0.7112
+    },
+    "S": {
+     "k": 893,
+     "n": 1315,
+     "rate": 0.6791
+    },
+    "T": {
+     "k": 409,
+     "n": 713,
+     "rate": 0.5736
+    }
+   },
+   "detected_by_scoreboard": {
+    "D0": {
+     "k": 560,
+     "n": 2704,
+     "rate": 0.2071
+    },
+    "D0r": {
+     "k": 560,
+     "n": 2704,
+     "rate": 0.2071
+    },
+    "D1": {
+     "k": 560,
+     "n": 2890,
+     "rate": 0.1938
+    },
+    "D2": {
+     "k": 560,
+     "n": 2818,
+     "rate": 0.1987
+    },
+    "D3": {
+     "k": 560,
+     "n": 2704,
+     "rate": 0.2071
+    },
+    "D4": {
+     "k": 560,
+     "n": 2704,
+     "rate": 0.2071
+    },
+    "S": {
+     "k": 252,
+     "n": 1315,
+     "rate": 0.1916
+    },
+    "T": {
+     "k": 191,
+     "n": 713,
+     "rate": 0.2679
+    }
+   },
+   "detected_incl_bench": {
+    "D3": {
+     "k": 560,
+     "n": 2704,
+     "rate": 0.2071
+    },
+    "D4": {
+     "k": 560,
+     "n": 2704,
+     "rate": 0.2071
+    }
+   },
+   "escape": {
+    "D0": {
+     "k": 221,
+     "n": 2704,
+     "rate": 0.0817
+    },
+    "D0r": {
+     "k": 221,
+     "n": 2704,
+     "rate": 0.0817
+    },
+    "D1": {
+     "k": 221,
+     "n": 2890,
+     "rate": 0.0765
+    },
+    "D2": {
+     "k": 221,
+     "n": 2818,
+     "rate": 0.0784
+    },
+    "D3": {
+     "k": 221,
+     "n": 2704,
+     "rate": 0.0817
+    },
+    "D4": {
+     "k": 221,
+     "n": 2704,
+     "rate": 0.0817
+    },
+    "S": {
+     "k": 170,
+     "n": 1315,
+     "rate": 0.1293
+    },
+    "T": {
+     "k": 113,
+     "n": 713,
+     "rate": 0.1585
+    }
+   },
+   "escape_covering": {
+    "D0": {
+     "k": 130,
+     "n": 2704,
+     "rate": 0.0481
+    },
+    "D0r": {
+     "k": 130,
+     "n": 2704,
+     "rate": 0.0481
+    },
+    "D1": {
+     "k": 130,
+     "n": 2890,
+     "rate": 0.045
+    },
+    "D2": {
+     "k": 130,
+     "n": 2818,
+     "rate": 0.0461
+    },
+    "D3": {
+     "k": 130,
+     "n": 2704,
+     "rate": 0.0481
+    },
+    "D4": {
+     "k": 130,
+     "n": 2704,
+     "rate": 0.0481
+    },
+    "S": {
+     "k": 93,
+     "n": 1315,
+     "rate": 0.0707
+    },
+    "T": {
+     "k": 60,
+     "n": 713,
+     "rate": 0.0842
+    }
+   },
+   "escape_later": {
+    "D0": {
+     "k": 91,
+     "n": 2704,
+     "rate": 0.0337
+    },
+    "D0r": {
+     "k": 91,
+     "n": 2704,
+     "rate": 0.0337
+    },
+    "D1": {
+     "k": 91,
+     "n": 2890,
+     "rate": 0.0315
+    },
+    "D2": {
+     "k": 91,
+     "n": 2818,
+     "rate": 0.0323
+    },
+    "D3": {
+     "k": 91,
+     "n": 2704,
+     "rate": 0.0337
+    },
+    "D4": {
+     "k": 91,
+     "n": 2704,
+     "rate": 0.0337
+    },
+    "S": {
+     "k": 77,
+     "n": 1315,
+     "rate": 0.0586
+    },
+    "T": {
+     "k": 53,
+     "n": 713,
+     "rate": 0.0743
+    }
+   }
+  },
+  "runs": {
+   "labels": {
+    "accepted_uncompared": 1923,
+    "agreed_legal": 64,
+    "detected": 560,
+    "escape_covering": 130,
+    "escape_later": 91,
+    "excluded:baseline_rejected": 115,
+    "excluded:invalid": 38,
+    "not_activated": 5376,
+    "rejected_unflagged": 7
+   },
+   "total": 8304
+  },
+  "seed": "20261124",
+  "seq_not_producible": {
+   "runs": 0,
+   "with_spec_violation": 0
+  },
+  "start_up": {
+   "D0_runs_with_first_violation_before_enable": 124,
+   "escapes": 221,
+   "escapes_with_first_violation_before_enable": 22
+  },
+  "storage_bytes": {
+   "configs.json": 8306,
+   "mutants.jsonl": 230418,
+   "runs.jsonl.gz": 655011,
+   "total": 1010010,
+   "traces.jsonl.gz": 116275
+  },
+  "strata": [
+   "plain",
+   "blink",
+   "htbt"
+  ],
+  "throughput": {
+   "distinct_evaluations": 827,
+   "distinct_evaluations_per_second": 0.89,
+   "jobs": 3,
+   "load_average_end": [
+    28.4,
+    32.8,
+    31.7
+   ],
+   "records": 8328,
+   "records_per_second": 9.0,
+   "stages": {
+    "build_baseline": {
+     "count": 1,
+     "per_second": 8.42,
+     "seconds": 0.12
+    },
+    "generate": {
+     "count": 346,
+     "per_second": 17057.63,
+     "seconds": 0.02
+    },
+    "mutant_build": {
+     "count": 346,
+     "per_second": 1.94,
+     "seconds": 178.46
+    },
+    "oracle_cpu": {
+     "count": 827,
+     "per_second": 2.11,
+     "seconds": 392.07
+    },
+    "oracle_port_wall": {
+     "count": 827,
+     "per_second": 6.25,
+     "seconds": 132.38
+    },
+    "port_cpu": {
+     "count": 827,
+     "per_second": 222.82,
+     "seconds": 3.71
+    },
+    "replay_proc": {
+     "count": 827,
+     "per_second": 9.01,
+     "seconds": 91.81
+    },
+    "replay_wall": {
+     "count": 827,
+     "per_second": 26.97,
+     "seconds": 30.67
+    },
+    "rtl_sim": {
+     "count": 16632,
+     "per_second": 8.14,
+     "seconds": 2044.36
+    },
+    "store": {
+     "count": 8328,
+     "per_second": 12315.05,
+     "seconds": 0.68
+    }
+   },
+   "wall_seconds": 925.2
+  },
+  "version": "eg"
+ },
+ "pwm_eg_yosys": {
+  "baseline": {
+   "false_alarm_rule_can_fire": 13,
+   "false_alarms": 0,
+   "labels": {
+    "agreed_legal": 23,
+    "rejected_unflagged": 1
+   },
+   "n_compared_zero": 5,
+   "rejected": [
+    {
+     "cfg_id": "blink-004",
+     "label": "rejected_unflagged",
+     "silent_ids": [
+      "S-04",
+      "S-05"
+     ]
+    }
+   ],
+   "runs": 24,
+   "silent_layer_not_clean": 11
+  },
+  "behaviour_level": {
+   "accepted_uncompared_and_no_escape": {
+    "ci95_wilson": [
+     0.6296,
+     0.8086
+    ],
+    "k": 67,
+    "n": 92,
+    "rate": 0.7283
+   },
+   "at_least_one_escape_any": {
+    "ci95_wilson": [
+     0.1914,
+     0.3704
+    ],
+    "k": 25,
+    "n": 92,
+    "rate": 0.2717
+   },
+   "at_least_one_escape_covering": {
+    "ci95_wilson": [
+     0.0845,
+     0.2269
+    ],
+    "k": 13,
+    "n": 92,
+    "rate": 0.1413
+   },
+   "detected_in_every_D0_run": {
+    "ci95_wilson": [
+     0.0,
+     0.0401
+    ],
+    "k": 0,
+    "n": 92,
+    "rate": 0.0
+   },
+   "detected_in_no_D0_run": {
+    "ci95_wilson": [
+     0.2389,
+     0.4272
+    ],
+    "k": 30,
+    "n": 92,
+    "rate": 0.3261
+   },
+   "with_D0_run": 92
+  },
+  "bench_timeout": {
+   "distinct_traces": 0,
+   "mutants": 0,
+   "runs": 0,
+   "with_spec_violation": 0
+  },
+  "by_operator_runs": {
+   "cnot0": {
+    "accepted_uncompared": 88,
+    "bench_timeout": 0,
+    "detected": 18,
+    "escape_covering": 14,
+    "escape_later": 17,
+    "not_activated": 397,
+    "runs": 552,
+    "seq_not_producible": 0
+   },
+   "cnot1": {
+    "accepted_uncompared": 56,
+    "bench_timeout": 0,
+    "detected": 9,
+    "escape_covering": 1,
+    "escape_later": 0,
+    "not_activated": 1083,
+    "runs": 1152,
+    "seq_not_producible": 0
+   },
+   "const0": {
+    "accepted_uncompared": 197,
+    "bench_timeout": 0,
+    "detected": 86,
+    "escape_covering": 19,
+    "escape_later": 6,
+    "not_activated": 1641,
+    "runs": 1968,
+    "seq_not_producible": 0
+   },
+   "const1": {
+    "accepted_uncompared": 315,
+    "bench_timeout": 0,
+    "detected": 106,
+    "escape_covering": 15,
+    "escape_later": 41,
+    "not_activated": 1164,
+    "runs": 1680,
+    "seq_not_producible": 0
+   },
+   "inv": {
+    "accepted_uncompared": 287,
+    "bench_timeout": 0,
+    "detected": 235,
+    "escape_covering": 45,
+    "escape_later": 32,
+    "not_activated": 1207,
+    "runs": 1848,
+    "seq_not_producible": 0
+   }
+  },
+  "by_requirement": {
+   "REQ-01": {
+    "D0": 1200,
+    "accepted_uncompared": 670,
+    "detected": 402,
+    "escape_covering": 67,
+    "escape_later": 61
+   },
+   "REQ-03": {
+    "D0": 764,
+    "accepted_uncompared": 434,
+    "detected": 225,
+    "escape_covering": 55,
+    "escape_later": 50
+   },
+   "REQ-06": {
+    "D0": 704,
+    "accepted_uncompared": 464,
+    "detected": 123,
+    "escape_covering": 49,
+    "escape_later": 68
+   },
+   "REQ-07": {
+    "D0": 761,
+    "accepted_uncompared": 437,
+    "detected": 198,
+    "escape_covering": 56,
+    "escape_later": 70
+   },
+   "REQ-08": {
+    "D0": 786,
+    "accepted_uncompared": 513,
+    "detected": 219,
+    "escape_covering": 34,
+    "escape_later": 20
+   },
+   "REQ-09": {
+    "D0": 1328,
+    "accepted_uncompared": 816,
+    "detected": 371,
+    "escape_covering": 69,
+    "escape_later": 72
+   },
+   "REQ-10": {
+    "D0": 49,
+    "accepted_uncompared": 43,
+    "detected": 0,
+    "escape_covering": 1,
+    "escape_later": 5
+   },
+   "REQ-11": {
+    "D0": 137,
+    "accepted_uncompared": 48,
+    "detected": 69,
+    "escape_covering": 20,
+    "escape_later": 0
+   },
+   "REQ-12": {
+    "D0": 165,
+    "accepted_uncompared": 75,
+    "detected": 61,
+    "escape_covering": 0,
+    "escape_later": 29
+   },
+   "REQ-13": {
+    "D0": 686,
+    "accepted_uncompared": 519,
+    "detected": 121,
+    "escape_covering": 11,
+    "escape_later": 35
+   },
+   "REQ-14": {
+    "D0": 147,
+    "accepted_uncompared": 61,
+    "detected": 60,
+    "escape_covering": 0,
+    "escape_later": 26
+   },
+   "REQ-16": {
+    "D0": 162,
+    "accepted_uncompared": 132,
+    "detected": 12,
+    "escape_covering": 16,
+    "escape_later": 2
+   },
+   "REQ-18": {
+    "D0": 503,
+    "accepted_uncompared": 225,
+    "detected": 251,
+    "escape_covering": 13,
+    "escape_later": 14
+   },
+   "REQ-19": {
+    "D0": 137,
+    "accepted_uncompared": 89,
+    "detected": 45,
+    "escape_covering": 0,
+    "escape_later": 3
+   },
+   "REQ-21": {
+    "D0": 359,
+    "accepted_uncompared": 130,
+    "detected": 205,
+    "escape_covering": 13,
+    "escape_later": 11
+   },
+   "REQ-22": {
+    "D0": 134,
+    "accepted_uncompared": 86,
+    "detected": 45,
+    "escape_covering": 0,
+    "escape_later": 3
+   }
+  },
+  "by_stratum": {
+   "blink": {
+    "D0": 473,
+    "accepted_uncompared": 345,
+    "activated": 574,
+    "bench_timeout": 0,
+    "detected": 62,
+    "escape_covering": 28,
+    "escape_later": 38,
+    "seq_not_producible": 0
+   },
+   "htbt": {
+    "D0": 751,
+    "accepted_uncompared": 391,
+    "activated": 765,
+    "bench_timeout": 0,
+    "detected": 309,
+    "escape_covering": 19,
+    "escape_later": 32,
+    "seq_not_producible": 0
+   },
+   "plain": {
+    "D0": 363,
+    "accepted_uncompared": 207,
+    "activated": 369,
+    "bench_timeout": 0,
+    "detected": 83,
+    "escape_covering": 47,
+    "escape_later": 26,
+    "seq_not_producible": 0
+   }
+  },
+  "campaign": "pwm_eg_yosys",
+  "concentration": {
+   "configurations_without_escape": 6,
+   "share_of_escapes_in_top3_configurations": 0.326,
+   "share_of_escapes_in_top5_mutants": 0.416
+  },
+  "denominators": {
+   "D0": 1587,
+   "D0r": 1587,
+   "D1": 1708,
+   "D2": 1673,
+   "D3": 1587,
+   "D4": 1587,
+   "S": 998,
+   "T": 604
+  },
+  "funnel": {
+   "activated_without_bench_timeout_or_unproducible_sequence": 51,
+   "compiled": 300,
+   "never_rejected_by_scoreboard": 195,
+   "of_these_activated": 51,
+   "of_these_with_at_least_one_escape": 10,
+   "of_these_with_at_least_one_escape_covering": 7
+  },
+  "generator": "yosys",
+  "identity_round_trip": {
+   "not_activated": 24,
+   "runs": 24
+  },
+  "intervals_D0_two_level_behaviours_and_configurations": {
+   "accepted_uncompared": [
+    0.4761,
+    0.7589
+   ],
+   "detected": [
+    0.1395,
+    0.3867
+   ],
+   "escape": [
+    0.0577,
+    0.2119
+   ],
+   "escape_covering": [
+    0.021,
+    0.1162
+   ],
+   "escape_later": [
+    0.0214,
+    0.1212
+   ]
+  },
+  "intervals_D0_two_level_mutants_and_configurations": {
+   "escape": [
+    0.0568,
+    0.1973
+   ]
+  },
+  "ip": "pwm",
+  "isolation": "one simulator process per run",
+  "label_revision": 2,
+  "mutant_level": {
+   "accepted_uncompared_and_no_escape": {
+    "ci95_wilson": [
+     0.6406,
+     0.7812
+    ],
+    "k": 111,
+    "n": 155,
+    "rate": 0.7161
+   },
+   "at_least_one_escape_any": {
+    "ci95_wilson": [
+     0.2188,
+     0.3594
+    ],
+    "k": 44,
+    "n": 155,
+    "rate": 0.2839
+   },
+   "at_least_one_escape_covering": {
+    "ci95_wilson": [
+     0.1391,
+     0.2628
+    ],
+    "k": 30,
+    "n": 155,
+    "rate": 0.1935
+   },
+   "detected_in_every_D0_run": {
+    "ci95_wilson": [
+     0.0,
+     0.0242
+    ],
+    "k": 0,
+    "n": 155,
+    "rate": 0.0
+   },
+   "detected_in_no_D0_run": {
+    "ci95_wilson": [
+     0.254,
+     0.3997
+    ],
+    "k": 50,
+    "n": 155,
+    "rate": 0.3226
+   },
+   "with_D0_run": 155
+  },
+  "mutants": {
+   "activated": 156,
+   "build_status": {
+    "ok": 300
+   },
+   "by_operator": {
+    "cnot0": {
+     "activated": 13,
+     "generated": 23
+    },
+    "cnot1": {
+     "activated": 9,
+     "generated": 48
+    },
+    "const0": {
+     "activated": 40,
+     "generated": 82
+    },
+    "const1": {
+     "activated": 40,
+     "generated": 70
+    },
+    "inv": {
+     "activated": 54,
+     "generated": 77
+    }
+   },
+   "candidates_available": null,
+   "compiled": 300,
+   "distinct_behaviours": 93,
+   "generated": 300,
+   "largest_group": 12,
+   "never_activated": 144,
+   "never_activated_shown_equivalent": 0,
+   "redundant_activated": 63
+  },
+  "n_configs": 24,
+  "order_permutation_test": {
+   "designs_all_equal": 301,
+   "designs_tested": 301,
+   "runs_compared": 7224,
+   "runs_equal": 7224
+  },
+  "port_vs_real": {
+   "distinct_evaluations": 688,
+   "informative": 330,
+   "informative_agreement": {
+    "k": 330,
+    "n": 330,
+    "rate": 1.0
+   },
+   "n_compared_equal_when_both_accept": {
+    "k": 485,
+    "n": 485,
+    "rate": 1.0
+   },
+   "verdict_agreement": {
+    "k": 688,
+    "n": 688,
+    "rate": 1.0
+   }
+  },
+  "race_dependent": {
+   "accepted": 0,
+   "rejected": 0,
+   "runs": 0
+  },
+  "rates": {
+   "accepted_uncompared": {
+    "D0": {
+     "k": 943,
+     "n": 1587,
+     "rate": 0.5942
+    },
+    "D0r": {
+     "k": 943,
+     "n": 1587,
+     "rate": 0.5942
+    },
+    "D1": {
+     "k": 943,
+     "n": 1708,
+     "rate": 0.5521
+    },
+    "D2": {
+     "k": 943,
+     "n": 1673,
+     "rate": 0.5637
+    },
+    "D3": {
+     "k": 943,
+     "n": 1587,
+     "rate": 0.5942
+    },
+    "D4": {
+     "k": 943,
+     "n": 1587,
+     "rate": 0.5942
+    },
+    "S": {
+     "k": 624,
+     "n": 998,
+     "rate": 0.6253
+    },
+    "T": {
+     "k": 345,
+     "n": 604,
+     "rate": 0.5712
+    }
+   },
+   "detected_by_scoreboard": {
+    "D0": {
+     "k": 454,
+     "n": 1587,
+     "rate": 0.2861
+    },
+    "D0r": {
+     "k": 454,
+     "n": 1587,
+     "rate": 0.2861
+    },
+    "D1": {
+     "k": 454,
+     "n": 1708,
+     "rate": 0.2658
+    },
+    "D2": {
+     "k": 454,
+     "n": 1673,
+     "rate": 0.2714
+    },
+    "D3": {
+     "k": 454,
+     "n": 1587,
+     "rate": 0.2861
+    },
+    "D4": {
+     "k": 454,
+     "n": 1587,
+     "rate": 0.2861
+    },
+    "S": {
+     "k": 249,
+     "n": 998,
+     "rate": 0.2495
+    },
+    "T": {
+     "k": 169,
+     "n": 604,
+     "rate": 0.2798
+    }
+   },
+   "detected_incl_bench": {
+    "D3": {
+     "k": 454,
+     "n": 1587,
+     "rate": 0.2861
+    },
+    "D4": {
+     "k": 454,
+     "n": 1587,
+     "rate": 0.2861
+    }
+   },
+   "escape": {
+    "D0": {
+     "k": 190,
+     "n": 1587,
+     "rate": 0.1197
+    },
+    "D0r": {
+     "k": 190,
+     "n": 1587,
+     "rate": 0.1197
+    },
+    "D1": {
+     "k": 190,
+     "n": 1708,
+     "rate": 0.1112
+    },
+    "D2": {
+     "k": 190,
+     "n": 1673,
+     "rate": 0.1136
+    },
+    "D3": {
+     "k": 190,
+     "n": 1587,
+     "rate": 0.1197
+    },
+    "D4": {
+     "k": 190,
+     "n": 1587,
+     "rate": 0.1197
+    },
+    "S": {
+     "k": 125,
+     "n": 998,
+     "rate": 0.1253
+    },
+    "T": {
+     "k": 90,
+     "n": 604,
+     "rate": 0.149
+    }
+   },
+   "escape_covering": {
+    "D0": {
+     "k": 94,
+     "n": 1587,
+     "rate": 0.0592
+    },
+    "D0r": {
+     "k": 94,
+     "n": 1587,
+     "rate": 0.0592
+    },
+    "D1": {
+     "k": 94,
+     "n": 1708,
+     "rate": 0.055
+    },
+    "D2": {
+     "k": 94,
+     "n": 1673,
+     "rate": 0.0562
+    },
+    "D3": {
+     "k": 94,
+     "n": 1587,
+     "rate": 0.0592
+    },
+    "D4": {
+     "k": 94,
+     "n": 1587,
+     "rate": 0.0592
+    },
+    "S": {
+     "k": 61,
+     "n": 998,
+     "rate": 0.0611
+    },
+    "T": {
+     "k": 43,
+     "n": 604,
+     "rate": 0.0712
+    }
+   },
+   "escape_later": {
+    "D0": {
+     "k": 96,
+     "n": 1587,
+     "rate": 0.0605
+    },
+    "D0r": {
+     "k": 96,
+     "n": 1587,
+     "rate": 0.0605
+    },
+    "D1": {
+     "k": 96,
+     "n": 1708,
+     "rate": 0.0562
+    },
+    "D2": {
+     "k": 96,
+     "n": 1673,
+     "rate": 0.0574
+    },
+    "D3": {
+     "k": 96,
+     "n": 1587,
+     "rate": 0.0605
+    },
+    "D4": {
+     "k": 96,
+     "n": 1587,
+     "rate": 0.0605
+    },
+    "S": {
+     "k": 64,
+     "n": 998,
+     "rate": 0.0641
+    },
+    "T": {
+     "k": 47,
+     "n": 604,
+     "rate": 0.0778
+    }
+   }
+  },
+  "runs": {
+   "labels": {
+    "accepted_uncompared": 943,
+    "agreed_legal": 35,
+    "detected": 454,
+    "escape_covering": 94,
+    "escape_later": 96,
+    "excluded:baseline_rejected": 86,
+    "not_activated": 5492
+   },
+   "total": 7200
+  },
+  "seed": "20261124",
+  "seq_not_producible": {
+   "runs": 0,
+   "with_spec_violation": 0
+  },
+  "start_up": {
+   "D0_runs_with_first_violation_before_enable": 161,
+   "escapes": 190,
+   "escapes_with_first_violation_before_enable": 29
+  },
+  "storage_bytes": {
+   "configs.json": 8306,
+   "mutants.jsonl": 221944,
+   "runs.jsonl.gz": 457070,
+   "total": 789715,
+   "traces.jsonl.gz": 102395
+  },
+  "strata": [
+   "plain",
+   "blink",
+   "htbt"
+  ],
+  "throughput": {
+   "distinct_evaluations": 688,
+   "distinct_evaluations_per_second": 0.65,
+   "jobs": 3,
+   "load_average_end": [
+    37.8,
+    38.1,
+    37.6
+   ],
+   "records": 7248,
+   "records_per_second": 6.84,
+   "stages": {
+    "build_baseline": {
+     "count": 1,
+     "per_second": 4.66,
+     "seconds": 0.21
+    },
+    "generate": {
+     "count": 300,
+     "per_second": 2684.71,
+     "seconds": 0.11
+    },
+    "mutant_build": {
+     "count": 301,
+     "per_second": 3.39,
+     "seconds": 88.72
+    },
+    "oracle_cpu": {
+     "count": 688,
+     "per_second": 2.75,
+     "seconds": 250.57
+    },
+    "oracle_port_wall": {
+     "count": 688,
+     "per_second": 8.06,
+     "seconds": 85.33
+    },
+    "port_cpu": {
+     "count": 688,
+     "per_second": 360.53,
+     "seconds": 1.91
+    },
+    "replay_proc": {
+     "count": 688,
+     "per_second": 8.14,
+     "seconds": 84.49
+    },
+    "replay_wall": {
+     "count": 688,
+     "per_second": 24.37,
+     "seconds": 28.23
+    },
+    "rtl_sim": {
+     "count": 14472,
+     "per_second": 5.39,
+     "seconds": 2686.67
+    },
+    "store": {
+     "count": 7248,
+     "per_second": 8008.48,
+     "seconds": 0.91
+    }
+   },
+   "wall_seconds": 1059.4
+  },
+  "version": "eg"
+ },
+ "pwm_master_planted": {
+  "against_previous": {
+   "mutants_affected": 0,
+   "new_labels_of_changed_runs": {},
+   "previous_labels_of_changed_runs": {},
+   "runs_compared": 120,
+   "runs_with_different_trace": 0
+  },
+  "baseline": {
+   "false_alarm_rule_can_fire": 15,
+   "false_alarms": 0,
+   "labels": {
+    "agreed_legal": 24
+   },
+   "n_compared_zero": 3,
+   "rejected": [],
+   "runs": 24,
+   "silent_layer_not_clean": 9
+  },
+  "behaviour_level": {
+   "accepted_uncompared_and_no_escape": {
+    "ci95_wilson": [
+     0.2307,
+     0.8824
+    ],
+    "k": 3,
+    "n": 5,
+    "rate": 0.6
+   },
+   "at_least_one_escape_any": {
+    "ci95_wilson": [
+     0.1176,
+     0.7693
+    ],
+    "k": 2,
+    "n": 5,
+    "rate": 0.4
+   },
+   "at_least_one_escape_covering": {
+    "ci95_wilson": [
+     0.0,
+     0.4345
+    ],
+    "k": 0,
+    "n": 5,
+    "rate": 0.0
+   },
+   "detected_in_every_D0_run": {
+    "ci95_wilson": [
+     0.0,
+     0.4345
+    ],
+    "k": 0,
+    "n": 5,
+    "rate": 0.0
+   },
+   "detected_in_no_D0_run": {
+    "ci95_wilson": [
+     0.0362,
+     0.6245
+    ],
+    "k": 1,
+    "n": 5,
+    "rate": 0.2
+   },
+   "with_D0_run": 5
+  },
+  "bench_timeout": {
+   "distinct_traces": 0,
+   "mutants": 0,
+   "runs": 0,
+   "with_spec_violation": 0
+  },
+  "by_operator_runs": {
+   "planted": {
+    "accepted_uncompared": 13,
+    "bench_timeout": 0,
+    "detected": 64,
+    "escape_covering": 0,
+    "escape_later": 33,
+    "not_activated": 8,
+    "runs": 120,
+    "seq_not_producible": 0
+   }
+  },
+  "by_requirement": {
+   "REQ-01": {
+    "D0": 65,
+    "accepted_uncompared": 3,
+    "detected": 52,
+    "escape_covering": 0,
+    "escape_later": 10
+   },
+   "REQ-03": {
+    "D0": 46,
+    "accepted_uncompared": 3,
+    "detected": 36,
+    "escape_covering": 0,
+    "escape_later": 7
+   },
+   "REQ-06": {
+    "D0": 49,
+    "accepted_uncompared": 5,
+    "detected": 44,
+    "escape_covering": 0,
+    "escape_later": 0
+   },
+   "REQ-07": {
+    "D0": 32,
+    "accepted_uncompared": 2,
+    "detected": 17,
+    "escape_covering": 0,
+    "escape_later": 13
+   },
+   "REQ-08": {
+    "D0": 55,
+    "accepted_uncompared": 11,
+    "detected": 36,
+    "escape_covering": 0,
+    "escape_later": 8
+   },
+   "REQ-09": {
+    "D0": 68,
+    "accepted_uncompared": 7,
+    "detected": 48,
+    "escape_covering": 0,
+    "escape_later": 13
+   },
+   "REQ-10": {
+    "D0": 3,
+    "accepted_uncompared": 0,
+    "detected": 3,
+    "escape_covering": 0,
+    "escape_later": 0
+   },
+   "REQ-11": {
+    "D0": 8,
+    "accepted_uncompared": 0,
+    "detected": 8,
+    "escape_covering": 0,
+    "escape_later": 0
+   },
+   "REQ-12": {
+    "D0": 22,
+    "accepted_uncompared": 2,
+    "detected": 0,
+    "escape_covering": 0,
+    "escape_later": 20
+   },
+   "REQ-13": {
+    "D0": 42,
+    "accepted_uncompared": 9,
+    "detected": 22,
+    "escape_covering": 0,
+    "escape_later": 11
+   },
+   "REQ-14": {
+    "D0": 16,
+    "accepted_uncompared": 1,
+    "detected": 0,
+    "escape_covering": 0,
+    "escape_later": 15
+   },
+   "REQ-16": {
+    "D0": 5,
+    "accepted_uncompared": 0,
+    "detected": 5,
+    "escape_covering": 0,
+    "escape_later": 0
+   },
+   "REQ-18": {
+    "D0": 8,
+    "accepted_uncompared": 2,
+    "detected": 4,
+    "escape_covering": 0,
+    "escape_later": 2
+   },
+   "REQ-19": {
+    "D0": 2,
+    "accepted_uncompared": 2,
+    "detected": 0,
+    "escape_covering": 0,
+    "escape_later": 0
+   },
+   "REQ-21": {
+    "D0": 6,
+    "accepted_uncompared": 2,
+    "detected": 2,
+    "escape_covering": 0,
+    "escape_later": 2
+   },
+   "REQ-22": {
+    "D0": 2,
+    "accepted_uncompared": 2,
+    "detected": 0,
+    "escape_covering": 0,
+    "escape_later": 0
+   }
+  },
+  "by_stratum": {
+   "blink": {
+    "D0": 35,
+    "accepted_uncompared": 0,
+    "activated": 35,
+    "bench_timeout": 0,
+    "detected": 26,
+    "escape_covering": 0,
+    "escape_later": 9,
+    "seq_not_producible": 0
+   },
+   "htbt": {
+    "D0": 37,
+    "accepted_uncompared": 13,
+    "activated": 39,
+    "bench_timeout": 0,
+    "detected": 16,
+    "escape_covering": 0,
+    "escape_later": 8,
+    "seq_not_producible": 0
+   },
+   "plain": {
+    "D0": 38,
+    "accepted_uncompared": 0,
+    "activated": 38,
+    "bench_timeout": 0,
+    "detected": 22,
+    "escape_covering": 0,
+    "escape_later": 16,
+    "seq_not_producible": 0
+   }
+  },
+  "campaign": "pwm_master_planted",
+  "concentration": {
+   "configurations_without_escape": 4,
+   "share_of_escapes_in_top3_configurations": 0.182,
+   "share_of_escapes_in_top5_mutants": 1.0
+  },
+  "denominators": {
+   "D0": 110,
+   "D0r": 110,
+   "D1": 112,
+   "D2": 110,
+   "D3": 110,
+   "D4": 110,
+   "S": 110,
+   "T": 101
+  },
+  "funnel": {
+   "activated_without_bench_timeout_or_unproducible_sequence": 1,
+   "compiled": 5,
+   "never_rejected_by_scoreboard": 1,
+   "of_these_activated": 1,
+   "of_these_with_at_least_one_escape": 1,
+   "of_these_with_at_least_one_escape_covering": 0
+  },
+  "generator": "planted",
+  "intervals_D0_two_level_behaviours_and_configurations": {
+   "accepted_uncompared": [
+    0.0,
+    0.2632
+   ],
+   "detected": [
+    0.2427,
+    0.8917
+   ],
+   "escape": [
+    0.0,
+    0.6765
+   ],
+   "escape_covering": [
+    0.0,
+    0.0
+   ],
+   "escape_later": [
+    0.0,
+    0.6765
+   ]
+  },
+  "intervals_D0_two_level_mutants_and_configurations": {
+   "escape": [
+    0.0,
+    0.6765
+   ]
+  },
+  "ip": "pwm",
+  "isolation": "one simulator process per run",
+  "label_revision": 2,
+  "mutant_level": {
+   "accepted_uncompared_and_no_escape": {
+    "ci95_wilson": [
+     0.2307,
+     0.8824
+    ],
+    "k": 3,
+    "n": 5,
+    "rate": 0.6
+   },
+   "at_least_one_escape_any": {
+    "ci95_wilson": [
+     0.1176,
+     0.7693
+    ],
+    "k": 2,
+    "n": 5,
+    "rate": 0.4
+   },
+   "at_least_one_escape_covering": {
+    "ci95_wilson": [
+     0.0,
+     0.4345
+    ],
+    "k": 0,
+    "n": 5,
+    "rate": 0.0
+   },
+   "detected_in_every_D0_run": {
+    "ci95_wilson": [
+     0.0,
+     0.4345
+    ],
+    "k": 0,
+    "n": 5,
+    "rate": 0.0
+   },
+   "detected_in_no_D0_run": {
+    "ci95_wilson": [
+     0.0362,
+     0.6245
+    ],
+    "k": 1,
+    "n": 5,
+    "rate": 0.2
+   },
+   "with_D0_run": 5
+  },
+  "mutants": {
+   "activated": 5,
+   "build_status": {
+    "ok": 5
+   },
+   "by_operator": {
+    "planted": {
+     "activated": 5,
+     "generated": 5
+    }
+   },
+   "candidates_available": null,
+   "compiled": 5,
+   "distinct_behaviours": 5,
+   "generated": 5,
+   "largest_group": 1,
+   "never_activated": 0,
+   "never_activated_shown_equivalent": 0,
+   "redundant_activated": 0
+  },
+  "n_configs": 24,
+  "order_permutation_test": {
+   "designs_all_equal": 5,
+   "designs_tested": 5,
+   "runs_compared": 120,
+   "runs_equal": 120
+  },
+  "port_vs_real": {
+   "distinct_evaluations": 127,
+   "informative": 109,
+   "informative_agreement": {
+    "k": 109,
+    "n": 109,
+    "rate": 1.0
+   },
+   "n_compared_equal_when_both_accept": {
+    "k": 72,
+    "n": 72,
+    "rate": 1.0
+   },
+   "verdict_agreement": {
+    "k": 127,
+    "n": 127,
+    "rate": 1.0
+   }
+  },
+  "race_dependent": {
+   "accepted": 0,
+   "rejected": 0,
+   "runs": 0
+  },
+  "rates": {
+   "accepted_uncompared": {
+    "D0": {
+     "k": 13,
+     "n": 110,
+     "rate": 0.1182
+    },
+    "D0r": {
+     "k": 13,
+     "n": 110,
+     "rate": 0.1182
+    },
+    "D1": {
+     "k": 13,
+     "n": 112,
+     "rate": 0.1161
+    },
+    "D2": {
+     "k": 13,
+     "n": 110,
+     "rate": 0.1182
+    },
+    "D3": {
+     "k": 13,
+     "n": 110,
+     "rate": 0.1182
+    },
+    "D4": {
+     "k": 13,
+     "n": 110,
+     "rate": 0.1182
+    },
+    "S": {
+     "k": 13,
+     "n": 110,
+     "rate": 0.1182
+    },
+    "T": {
+     "k": 13,
+     "n": 101,
+     "rate": 0.1287
+    }
+   },
+   "detected_by_scoreboard": {
+    "D0": {
+     "k": 64,
+     "n": 110,
+     "rate": 0.5818
+    },
+    "D0r": {
+     "k": 64,
+     "n": 110,
+     "rate": 0.5818
+    },
+    "D1": {
+     "k": 64,
+     "n": 112,
+     "rate": 0.5714
+    },
+    "D2": {
+     "k": 64,
+     "n": 110,
+     "rate": 0.5818
+    },
+    "D3": {
+     "k": 64,
+     "n": 110,
+     "rate": 0.5818
+    },
+    "D4": {
+     "k": 64,
+     "n": 110,
+     "rate": 0.5818
+    },
+    "S": {
+     "k": 64,
+     "n": 110,
+     "rate": 0.5818
+    },
+    "T": {
+     "k": 55,
+     "n": 101,
+     "rate": 0.5446
+    }
+   },
+   "detected_incl_bench": {
+    "D3": {
+     "k": 64,
+     "n": 110,
+     "rate": 0.5818
+    },
+    "D4": {
+     "k": 64,
+     "n": 110,
+     "rate": 0.5818
+    }
+   },
+   "escape": {
+    "D0": {
+     "k": 33,
+     "n": 110,
+     "rate": 0.3
+    },
+    "D0r": {
+     "k": 33,
+     "n": 110,
+     "rate": 0.3
+    },
+    "D1": {
+     "k": 33,
+     "n": 112,
+     "rate": 0.2946
+    },
+    "D2": {
+     "k": 33,
+     "n": 110,
+     "rate": 0.3
+    },
+    "D3": {
+     "k": 33,
+     "n": 110,
+     "rate": 0.3
+    },
+    "D4": {
+     "k": 33,
+     "n": 110,
+     "rate": 0.3
+    },
+    "S": {
+     "k": 33,
+     "n": 110,
+     "rate": 0.3
+    },
+    "T": {
+     "k": 33,
+     "n": 101,
+     "rate": 0.3267
+    }
+   },
+   "escape_covering": {
+    "D0": {
+     "k": 0,
+     "n": 110,
+     "rate": 0.0
+    },
+    "D0r": {
+     "k": 0,
+     "n": 110,
+     "rate": 0.0
+    },
+    "D1": {
+     "k": 0,
+     "n": 112,
+     "rate": 0.0
+    },
+    "D2": {
+     "k": 0,
+     "n": 110,
+     "rate": 0.0
+    },
+    "D3": {
+     "k": 0,
+     "n": 110,
+     "rate": 0.0
+    },
+    "D4": {
+     "k": 0,
+     "n": 110,
+     "rate": 0.0
+    },
+    "S": {
+     "k": 0,
+     "n": 110,
+     "rate": 0.0
+    },
+    "T": {
+     "k": 0,
+     "n": 101,
+     "rate": 0.0
+    }
+   },
+   "escape_later": {
+    "D0": {
+     "k": 33,
+     "n": 110,
+     "rate": 0.3
+    },
+    "D0r": {
+     "k": 33,
+     "n": 110,
+     "rate": 0.3
+    },
+    "D1": {
+     "k": 33,
+     "n": 112,
+     "rate": 0.2946
+    },
+    "D2": {
+     "k": 33,
+     "n": 110,
+     "rate": 0.3
+    },
+    "D3": {
+     "k": 33,
+     "n": 110,
+     "rate": 0.3
+    },
+    "D4": {
+     "k": 33,
+     "n": 110,
+     "rate": 0.3
+    },
+    "S": {
+     "k": 33,
+     "n": 110,
+     "rate": 0.3
+    },
+    "T": {
+     "k": 33,
+     "n": 101,
+     "rate": 0.3267
+    }
+   }
+  },
+  "runs": {
+   "labels": {
+    "accepted_uncompared": 13,
+    "agreed_legal": 2,
+    "detected": 64,
+    "escape_later": 33,
+    "not_activated": 8
+   },
+   "total": 120
+  },
+  "seed": "20261124",
+  "seq_not_producible": {
+   "runs": 0,
+   "with_spec_violation": 0
+  },
+  "start_up": {
+   "D0_runs_with_first_violation_before_enable": 20,
+   "escapes": 33,
+   "escapes_with_first_violation_before_enable": 18
+  },
+  "storage_bytes": {
+   "configs.json": 8309,
+   "mutants.jsonl": 2343,
+   "runs.jsonl.gz": 13243,
+   "total": 35640,
+   "traces.jsonl.gz": 11745
+  },
+  "strata": [
+   "plain",
+   "blink",
+   "htbt"
+  ],
+  "throughput": {
+   "distinct_evaluations": 127,
+   "distinct_evaluations_per_second": 4.55,
+   "jobs": 3,
+   "load_average_end": [
+    38.1,
+    38.2,
+    37.7
+   ],
+   "records": 144,
+   "records_per_second": 5.16,
+   "stages": {
+    "build_baseline": {
+     "count": 1,
+     "per_second": 1.26,
+     "seconds": 0.79
+    },
+    "mutant_build": {
+     "count": 5,
+     "per_second": 1.41,
+     "seconds": 3.54
+    },
+    "oracle_cpu": {
+     "count": 127,
+     "per_second": 10.05,
+     "seconds": 12.63
+    },
+    "oracle_port_wall": {
+     "count": 127,
+     "per_second": 26.33,
+     "seconds": 4.82
+    },
+    "port_cpu": {
+     "count": 127,
+     "per_second": 399.44,
+     "seconds": 0.32
+    },
+    "replay_proc": {
+     "count": 127,
+     "per_second": 7.22,
+     "seconds": 17.6
+    },
+    "replay_wall": {
+     "count": 127,
+     "per_second": 21.44,
+     "seconds": 5.92
+    },
+    "rtl_sim": {
+     "count": 264,
+     "per_second": 8.22,
+     "seconds": 32.14
+    },
+    "store": {
+     "count": 144,
+     "per_second": 2380.79,
+     "seconds": 0.06
+    }
+   },
+   "wall_seconds": 27.9
+  },
+  "version": "master"
+ },
+ "pwm_master_src": {
+  "against_previous": {
+   "mutants_affected": 2,
+   "new_labels_of_changed_runs": {
+    "excluded:invalid": 46
+   },
+   "previous_labels_of_changed_runs": {
+    "accepted_uncompared": 23,
+    "agreed_legal": 5,
+    "escape": 6,
+    "not_activated": 12
+   },
+   "runs_compared": 8280,
+   "runs_with_different_trace": 46
+  },
+  "baseline": {
+   "false_alarm_rule_can_fire": 15,
+   "false_alarms": 0,
+   "labels": {
+    "agreed_legal": 24
+   },
+   "n_compared_zero": 3,
+   "rejected": [],
+   "runs": 24,
+   "silent_layer_not_clean": 9
+  },
+  "behaviour_level": {
+   "accepted_uncompared_and_no_escape": {
+    "ci95_wilson": [
+     0.5825,
+     0.7414
+    ],
+    "k": 88,
+    "n": 132,
+    "rate": 0.6667
+   },
+   "at_least_one_escape_any": {
+    "ci95_wilson": [
+     0.1641,
+     0.3059
+    ],
+    "k": 30,
+    "n": 132,
+    "rate": 0.2273
+   },
+   "at_least_one_escape_covering": {
+    "ci95_wilson": [
+     0.021,
+     0.0956
+    ],
+    "k": 6,
+    "n": 132,
+    "rate": 0.0455
+   },
+   "detected_in_every_D0_run": {
+    "ci95_wilson": [
+     0.0642,
+     0.1702
+    ],
+    "k": 14,
+    "n": 132,
+    "rate": 0.1061
+   },
+   "detected_in_no_D0_run": {
+    "ci95_wilson": [
+     0.0585,
+     0.1612
+    ],
+    "k": 13,
+    "n": 132,
+    "rate": 0.0985
+   },
+   "with_D0_run": 132
+  },
+  "bench_timeout": {
+   "distinct_traces": 0,
+   "mutants": 0,
+   "runs": 0,
+   "with_spec_violation": 0
+  },
+  "by_operator_runs": {
+   "AOR": {
+    "accepted_uncompared": 18,
+    "bench_timeout": 0,
+    "detected": 94,
+    "escape_covering": 0,
+    "escape_later": 2,
+    "not_activated": 76,
+    "runs": 192,
+    "seq_not_producible": 0
+   },
+   "CONST": {
+    "accepted_uncompared": 71,
+    "bench_timeout": 0,
+    "detected": 226,
+    "escape_covering": 2,
+    "escape_later": 57,
+    "not_activated": 445,
+    "runs": 816,
+    "seq_not_producible": 0
+   },
+   "DROP": {
+    "accepted_uncompared": 25,
+    "bench_timeout": 0,
+    "detected": 118,
+    "escape_covering": 0,
+    "escape_later": 2,
+    "not_activated": 502,
+    "runs": 696,
+    "seq_not_producible": 0
+   },
+   "LOR": {
+    "accepted_uncompared": 54,
+    "bench_timeout": 0,
+    "detected": 182,
+    "escape_covering": 2,
+    "escape_later": 6,
+    "not_activated": 662,
+    "runs": 936,
+    "seq_not_producible": 0
+   },
+   "MISS": {
+    "accepted_uncompared": 31,
+    "bench_timeout": 0,
+    "detected": 114,
+    "escape_covering": 1,
+    "escape_later": 1,
+    "not_activated": 379,
+    "runs": 528,
+    "seq_not_producible": 0
+   },
+   "NEG": {
+    "accepted_uncompared": 90,
+    "bench_timeout": 0,
+    "detected": 309,
+    "escape_covering": 1,
+    "escape_later": 25,
+    "not_activated": 583,
+    "runs": 1008,
+    "seq_not_producible": 0
+   },
+   "OBO": {
+    "accepted_uncompared": 32,
+    "bench_timeout": 0,
+    "detected": 220,
+    "escape_covering": 0,
+    "escape_later": 4,
+    "not_activated": 271,
+    "runs": 528,
+    "seq_not_producible": 0
+   },
+   "ROR": {
+    "accepted_uncompared": 18,
+    "bench_timeout": 0,
+    "detected": 90,
+    "escape_covering": 0,
+    "escape_later": 1,
+    "not_activated": 107,
+    "runs": 216,
+    "seq_not_producible": 0
+   },
+   "STUCK": {
+    "accepted_uncompared": 303,
+    "bench_timeout": 0,
+    "detected": 1106,
+    "escape_covering": 4,
+    "escape_later": 38,
+    "not_activated": 1335,
+    "runs": 2808,
+    "seq_not_producible": 0
+   },
+   "UOD": {
+    "accepted_uncompared": 66,
+    "bench_timeout": 0,
+    "detected": 197,
+    "escape_covering": 0,
+    "escape_later": 5,
+    "not_activated": 282,
+    "runs": 552,
+    "seq_not_producible": 0
+   }
+  },
+  "by_requirement": {
+   "REQ-01": {
+    "D0": 2584,
+    "accepted_uncompared": 292,
+    "detected": 2214,
+    "escape_covering": 10,
+    "escape_later": 68
+   },
+   "REQ-03": {
+    "D0": 1389,
+    "accepted_uncompared": 125,
+    "detected": 1194,
+    "escape_covering": 0,
+    "escape_later": 70
+   },
+   "REQ-06": {
+    "D0": 1789,
+    "accepted_uncompared": 318,
+    "detected": 1423,
+    "escape_covering": 2,
+    "escape_later": 46
+   },
+   "REQ-07": {
+    "D0": 1374,
+    "accepted_uncompared": 170,
+    "detected": 1123,
+    "escape_covering": 0,
+    "escape_later": 81
+   },
+   "REQ-08": {
+    "D0": 1652,
+    "accepted_uncompared": 460,
+    "detected": 1179,
+    "escape_covering": 7,
+    "escape_later": 6
+   },
+   "REQ-09": {
+    "D0": 2959,
+    "accepted_uncompared": 663,
+    "detected": 2195,
+    "escape_covering": 9,
+    "escape_later": 92
+   },
+   "REQ-10": {
+    "D0": 341,
+    "accepted_uncompared": 18,
+    "detected": 272,
+    "escape_covering": 0,
+    "escape_later": 51
+   },
+   "REQ-11": {
+    "D0": 257,
+    "accepted_uncompared": 12,
+    "detected": 244,
+    "escape_covering": 1,
+    "escape_later": 0
+   },
+   "REQ-12": {
+    "D0": 230,
+    "accepted_uncompared": 29,
+    "detected": 148,
+    "escape_covering": 0,
+    "escape_later": 53
+   },
+   "REQ-13": {
+    "D0": 1370,
+    "accepted_uncompared": 423,
+    "detected": 915,
+    "escape_covering": 0,
+    "escape_later": 32
+   },
+   "REQ-14": {
+    "D0": 218,
+    "accepted_uncompared": 27,
+    "detected": 140,
+    "escape_covering": 0,
+    "escape_later": 51
+   },
+   "REQ-16": {
+    "D0": 676,
+    "accepted_uncompared": 19,
+    "detected": 595,
+    "escape_covering": 9,
+    "escape_later": 53
+   },
+   "REQ-18": {
+    "D0": 765,
+    "accepted_uncompared": 290,
+    "detected": 469,
+    "escape_covering": 0,
+    "escape_later": 6
+   },
+   "REQ-19": {
+    "D0": 238,
+    "accepted_uncompared": 238,
+    "detected": 0,
+    "escape_covering": 0,
+    "escape_later": 0
+   },
+   "REQ-21": {
+    "D0": 762,
+    "accepted_uncompared": 399,
+    "detected": 357,
+    "escape_covering": 0,
+    "escape_later": 6
+   },
+   "REQ-22": {
+    "D0": 448,
+    "accepted_uncompared": 335,
+    "detected": 113,
+    "escape_covering": 0,
+    "escape_later": 0
+   }
+  },
+  "by_stratum": {
+   "blink": {
+    "D0": 1206,
+    "accepted_uncompared": 32,
+    "activated": 1226,
+    "bench_timeout": 0,
+    "detected": 1075,
+    "escape_covering": 9,
+    "escape_later": 90,
+    "seq_not_producible": 0
+   },
+   "htbt": {
+    "D0": 1456,
+    "accepted_uncompared": 644,
+    "activated": 1499,
+    "bench_timeout": 0,
+    "detected": 792,
+    "escape_covering": 1,
+    "escape_later": 19,
+    "seq_not_producible": 0
+   },
+   "plain": {
+    "D0": 853,
+    "accepted_uncompared": 32,
+    "activated": 865,
+    "bench_timeout": 0,
+    "detected": 789,
+    "escape_covering": 0,
+    "escape_later": 32,
+    "seq_not_producible": 0
+   }
+  },
+  "campaign": "pwm_master_src",
+  "concentration": {
+   "configurations_without_escape": 3,
+   "share_of_escapes_in_top3_configurations": 0.503,
+   "share_of_escapes_in_top5_mutants": 0.55
+  },
+  "denominators": {
+   "D0": 3515,
+   "D0r": 3515,
+   "D1": 3590,
+   "D2": 3515,
+   "D3": 3515,
+   "D4": 3515,
+   "S": 1804,
+   "T": 902
+  },
+  "funnel": {
+   "activated_without_bench_timeout_or_unproducible_sequence": 31,
+   "compiled": 345,
+   "never_rejected_by_scoreboard": 115,
+   "of_these_activated": 31,
+   "of_these_with_at_least_one_escape": 7,
+   "of_these_with_at_least_one_escape_covering": 4
+  },
+  "generator": "src",
+  "intervals_D0_two_level_behaviours_and_configurations": {
+   "accepted_uncompared": [
+    0.0606,
+    0.3812
+   ],
+   "detected": [
+    0.5817,
+    0.8914
+   ],
+   "escape": [
+    0.0126,
+    0.0909
+   ],
+   "escape_covering": [
+    0.0,
+    0.0127
+   ],
+   "escape_later": [
+    0.0096,
+    0.0867
+   ]
+  },
+  "intervals_D0_two_level_mutants_and_configurations": {
+   "escape": [
+    0.0154,
+    0.0789
+   ]
+  },
+  "ip": "pwm",
+  "isolation": "one simulator process per run",
+  "label_revision": 2,
+  "mutant_level": {
+   "accepted_uncompared_and_no_escape": {
+    "ci95_wilson": [
+     0.5876,
+     0.7044
+    ],
+    "k": 164,
+    "n": 253,
+    "rate": 0.6482
+   },
+   "at_least_one_escape_any": {
+    "ci95_wilson": [
+     0.2034,
+     0.31
+    ],
+    "k": 64,
+    "n": 253,
+    "rate": 0.253
+   },
+   "at_least_one_escape_covering": {
+    "ci95_wilson": [
+     0.0161,
+     0.0611
+    ],
+    "k": 8,
+    "n": 253,
+    "rate": 0.0316
+   },
+   "detected_in_every_D0_run": {
+    "ci95_wilson": [
+     0.0678,
+     0.1418
+    ],
+    "k": 25,
+    "n": 253,
+    "rate": 0.0988
+   },
+   "detected_in_no_D0_run": {
+    "ci95_wilson": [
+     0.0678,
+     0.1418
+    ],
+    "k": 25,
+    "n": 253,
+    "rate": 0.0988
+   },
+   "with_D0_run": 253
+  },
+  "mutants": {
+   "activated": 259,
+   "build_status": {
+    "ok": 345
+   },
+   "by_operator": {
+    "AOR": {
+     "activated": 7,
+     "generated": 8
+    },
+    "CONST": {
+     "activated": 21,
+     "generated": 34
+    },
+    "DROP": {
+     "activated": 12,
+     "generated": 29
+    },
+    "LOR": {
+     "activated": 26,
+     "generated": 39
+    },
+    "MISS": {
+     "activated": 15,
+     "generated": 22
+    },
+    "NEG": {
+     "activated": 33,
+     "generated": 42
+    },
+    "OBO": {
+     "activated": 14,
+     "generated": 22
+    },
+    "ROR": {
+     "activated": 7,
+     "generated": 9
+    },
+    "STUCK": {
+     "activated": 104,
+     "generated": 117
+    },
+    "UOD": {
+     "activated": 20,
+     "generated": 23
+    }
+   },
+   "candidates_available": 345,
+   "compiled": 345,
+   "distinct_behaviours": 135,
+   "generated": 345,
+   "largest_group": 15,
+   "never_activated": 86,
+   "never_activated_shown_equivalent": 0,
+   "redundant_activated": 124
+  },
+  "n_configs": 24,
+  "order_permutation_test": {
+   "designs_all_equal": 345,
+   "designs_tested": 345,
+   "runs_compared": 8280,
+   "runs_equal": 8280
+  },
+  "port_vs_real": {
+   "distinct_evaluations": 970,
+   "informative": 745,
+   "informative_agreement": {
+    "k": 745,
+    "n": 745,
+    "rate": 1.0
+   },
+   "n_compared_equal_when_both_accept": {
+    "k": 344,
+    "n": 344,
+    "rate": 1.0
+   },
+   "verdict_agreement": {
+    "k": 970,
+    "n": 970,
+    "rate": 1.0
+   }
+  },
+  "race_dependent": {
+   "accepted": 0,
+   "rejected": 0,
+   "runs": 0
+  },
+  "rates": {
+   "accepted_uncompared": {
+    "D0": {
+     "k": 708,
+     "n": 3515,
+     "rate": 0.2014
+    },
+    "D0r": {
+     "k": 708,
+     "n": 3515,
+     "rate": 0.2014
+    },
+    "D1": {
+     "k": 708,
+     "n": 3590,
+     "rate": 0.1972
+    },
+    "D2": {
+     "k": 708,
+     "n": 3515,
+     "rate": 0.2014
+    },
+    "D3": {
+     "k": 708,
+     "n": 3515,
+     "rate": 0.2014
+    },
+    "D4": {
+     "k": 708,
+     "n": 3515,
+     "rate": 0.2014
+    },
+    "S": {
+     "k": 383,
+     "n": 1804,
+     "rate": 0.2123
+    },
+    "T": {
+     "k": 213,
+     "n": 902,
+     "rate": 0.2361
+    }
+   },
+   "detected_by_scoreboard": {
+    "D0": {
+     "k": 2656,
+     "n": 3515,
+     "rate": 0.7556
+    },
+    "D0r": {
+     "k": 2656,
+     "n": 3515,
+     "rate": 0.7556
+    },
+    "D1": {
+     "k": 2656,
+     "n": 3590,
+     "rate": 0.7398
+    },
+    "D2": {
+     "k": 2656,
+     "n": 3515,
+     "rate": 0.7556
+    },
+    "D3": {
+     "k": 2656,
+     "n": 3515,
+     "rate": 0.7556
+    },
+    "D4": {
+     "k": 2656,
+     "n": 3515,
+     "rate": 0.7556
+    },
+    "S": {
+     "k": 1337,
+     "n": 1804,
+     "rate": 0.7411
+    },
+    "T": {
+     "k": 626,
+     "n": 902,
+     "rate": 0.694
+    }
+   },
+   "detected_incl_bench": {
+    "D3": {
+     "k": 2656,
+     "n": 3515,
+     "rate": 0.7556
+    },
+    "D4": {
+     "k": 2656,
+     "n": 3515,
+     "rate": 0.7556
+    }
+   },
+   "escape": {
+    "D0": {
+     "k": 151,
+     "n": 3515,
+     "rate": 0.043
+    },
+    "D0r": {
+     "k": 151,
+     "n": 3515,
+     "rate": 0.043
+    },
+    "D1": {
+     "k": 151,
+     "n": 3590,
+     "rate": 0.0421
+    },
+    "D2": {
+     "k": 151,
+     "n": 3515,
+     "rate": 0.043
+    },
+    "D3": {
+     "k": 151,
+     "n": 3515,
+     "rate": 0.043
+    },
+    "D4": {
+     "k": 151,
+     "n": 3515,
+     "rate": 0.043
+    },
+    "S": {
+     "k": 84,
+     "n": 1804,
+     "rate": 0.0466
+    },
+    "T": {
+     "k": 63,
+     "n": 902,
+     "rate": 0.0698
+    }
+   },
+   "escape_covering": {
+    "D0": {
+     "k": 10,
+     "n": 3515,
+     "rate": 0.0028
+    },
+    "D0r": {
+     "k": 10,
+     "n": 3515,
+     "rate": 0.0028
+    },
+    "D1": {
+     "k": 10,
+     "n": 3590,
+     "rate": 0.0028
+    },
+    "D2": {
+     "k": 10,
+     "n": 3515,
+     "rate": 0.0028
+    },
+    "D3": {
+     "k": 10,
+     "n": 3515,
+     "rate": 0.0028
+    },
+    "D4": {
+     "k": 10,
+     "n": 3515,
+     "rate": 0.0028
+    },
+    "S": {
+     "k": 7,
+     "n": 1804,
+     "rate": 0.0039
+    },
+    "T": {
+     "k": 3,
+     "n": 902,
+     "rate": 0.0033
+    }
+   },
+   "escape_later": {
+    "D0": {
+     "k": 141,
+     "n": 3515,
+     "rate": 0.0401
+    },
+    "D0r": {
+     "k": 141,
+     "n": 3515,
+     "rate": 0.0401
+    },
+    "D1": {
+     "k": 141,
+     "n": 3590,
+     "rate": 0.0393
+    },
+    "D2": {
+     "k": 141,
+     "n": 3515,
+     "rate": 0.0401
+    },
+    "D3": {
+     "k": 141,
+     "n": 3515,
+     "rate": 0.0401
+    },
+    "D4": {
+     "k": 141,
+     "n": 3515,
+     "rate": 0.0401
+    },
+    "S": {
+     "k": 77,
+     "n": 1804,
+     "rate": 0.0427
+    },
+    "T": {
+     "k": 60,
+     "n": 902,
+     "rate": 0.0665
+    }
+   }
+  },
+  "runs": {
+   "labels": {
+    "accepted_uncompared": 708,
+    "agreed_legal": 75,
+    "detected": 2656,
+    "escape_covering": 10,
+    "escape_later": 141,
+    "excluded:invalid": 48,
+    "not_activated": 4642
+   },
+   "total": 8280
+  },
+  "seed": "20261124",
+  "seq_not_producible": {
+   "runs": 0,
+   "with_spec_violation": 0
+  },
+  "start_up": {
+   "D0_runs_with_first_violation_before_enable": 217,
+   "escapes": 151,
+   "escapes_with_first_violation_before_enable": 51
+  },
+  "storage_bytes": {
+   "configs.json": 8309,
+   "mutants.jsonl": 219428,
+   "runs.jsonl.gz": 496905,
+   "total": 820735,
+   "traces.jsonl.gz": 96093
+  },
+  "strata": [
+   "plain",
+   "blink",
+   "htbt"
+  ],
+  "throughput": {
+   "distinct_evaluations": 970,
+   "distinct_evaluations_per_second": 1.67,
+   "jobs": 3,
+   "load_average_end": [
+    28.7,
+    29.8,
+    31.4
+   ],
+   "records": 8304,
+   "records_per_second": 14.32,
+   "stages": {
+    "build_baseline": {
+     "count": 1,
+     "per_second": 2.38,
+     "seconds": 0.42
+    },
+    "generate": {
+     "count": 345,
+     "per_second": 12009.98,
+     "seconds": 0.03
+    },
+    "mutant_build": {
+     "count": 345,
+     "per_second": 2.47,
+     "seconds": 139.57
+    },
+    "oracle_cpu": {
+     "count": 970,
+     "per_second": 8.72,
+     "seconds": 111.18
+    },
+    "oracle_port_wall": {
+     "count": 970,
+     "per_second": 25.49,
+     "seconds": 38.05
+    },
+    "port_cpu": {
+     "count": 970,
+     "per_second": 553.47,
+     "seconds": 1.75
+    },
+    "replay_proc": {
+     "count": 970,
+     "per_second": 15.09,
+     "seconds": 64.26
+    },
+    "replay_wall": {
+     "count": 970,
+     "per_second": 45.2,
+     "seconds": 21.46
+    },
+    "rtl_sim": {
+     "count": 16584,
+     "per_second": 11.97,
+     "seconds": 1386.02
+    },
+    "store": {
+     "count": 8304,
+     "per_second": 16559.71,
+     "seconds": 0.5
+    }
+   },
+   "wall_seconds": 579.8
+  },
+  "version": "master"
+ },
+ "pwm_master_yosys": {
+  "against_previous": {
+   "mutants_affected": 1,
+   "new_labels_of_changed_runs": {
+    "excluded:invalid": 8
+   },
+   "previous_labels_of_changed_runs": {
+    "not_activated": 8
+   },
+   "runs_compared": 7200,
+   "runs_with_different_trace": 8
+  },
+  "baseline": {
+   "false_alarm_rule_can_fire": 15,
+   "false_alarms": 0,
+   "labels": {
+    "agreed_legal": 24
+   },
+   "n_compared_zero": 3,
+   "rejected": [],
+   "runs": 24,
+   "silent_layer_not_clean": 9
+  },
+  "behaviour_level": {
+   "accepted_uncompared_and_no_escape": {
+    "ci95_wilson": [
+     0.6576,
+     0.8141
+    ],
+    "k": 87,
+    "n": 117,
+    "rate": 0.7436
+   },
+   "at_least_one_escape_any": {
+    "ci95_wilson": [
+     0.1065,
+     0.2398
+    ],
+    "k": 19,
+    "n": 117,
+    "rate": 0.1624
+   },
+   "at_least_one_escape_covering": {
+    "ci95_wilson": [
+     0.0134,
+     0.0846
+    ],
+    "k": 4,
+    "n": 117,
+    "rate": 0.0342
+   },
+   "detected_in_every_D0_run": {
+    "ci95_wilson": [
+     0.0533,
+     0.1605
+    ],
+    "k": 11,
+    "n": 117,
+    "rate": 0.094
+   },
+   "detected_in_no_D0_run": {
+    "ci95_wilson": [
+     0.0726,
+     0.1909
+    ],
+    "k": 14,
+    "n": 117,
+    "rate": 0.1197
+   },
+   "with_D0_run": 117
+  },
+  "bench_timeout": {
+   "distinct_traces": 0,
+   "mutants": 0,
+   "runs": 0,
+   "with_spec_violation": 0
+  },
+  "by_operator_runs": {
+   "cnot0": {
+    "accepted_uncompared": 44,
+    "bench_timeout": 0,
+    "detected": 175,
+    "escape_covering": 0,
+    "escape_later": 4,
+    "not_activated": 592,
+    "runs": 816,
+    "seq_not_producible": 0
+   },
+   "cnot1": {
+    "accepted_uncompared": 3,
+    "bench_timeout": 0,
+    "detected": 17,
+    "escape_covering": 0,
+    "escape_later": 0,
+    "not_activated": 484,
+    "runs": 504,
+    "seq_not_producible": 0
+   },
+   "const0": {
+    "accepted_uncompared": 102,
+    "bench_timeout": 0,
+    "detected": 240,
+    "escape_covering": 0,
+    "escape_later": 6,
+    "not_activated": 1664,
+    "runs": 2016,
+    "seq_not_producible": 0
+   },
+   "const1": {
+    "accepted_uncompared": 153,
+    "bench_timeout": 0,
+    "detected": 424,
+    "escape_covering": 0,
+    "escape_later": 8,
+    "not_activated": 1539,
+    "runs": 2136,
+    "seq_not_producible": 0
+   },
+   "inv": {
+    "accepted_uncompared": 166,
+    "bench_timeout": 0,
+    "detected": 434,
+    "escape_covering": 5,
+    "escape_later": 4,
+    "not_activated": 1109,
+    "runs": 1728,
+    "seq_not_producible": 0
+   }
+  },
+  "by_requirement": {
+   "REQ-01": {
+    "D0": 1309,
+    "accepted_uncompared": 222,
+    "detected": 1061,
+    "escape_covering": 5,
+    "escape_later": 21
+   },
+   "REQ-03": {
+    "D0": 787,
+    "accepted_uncompared": 100,
+    "detected": 670,
+    "escape_covering": 0,
+    "escape_later": 17
+   },
+   "REQ-06": {
+    "D0": 911,
+    "accepted_uncompared": 237,
+    "detected": 666,
+    "escape_covering": 0,
+    "escape_later": 8
+   },
+   "REQ-07": {
+    "D0": 854,
+    "accepted_uncompared": 138,
+    "detected": 700,
+    "escape_covering": 0,
+    "escape_later": 16
+   },
+   "REQ-08": {
+    "D0": 867,
+    "accepted_uncompared": 305,
+    "detected": 557,
+    "escape_covering": 5,
+    "escape_later": 0
+   },
+   "REQ-09": {
+    "D0": 1542,
+    "accepted_uncompared": 438,
+    "detected": 1077,
+    "escape_covering": 5,
+    "escape_later": 22
+   },
+   "REQ-10": {
+    "D0": 209,
+    "accepted_uncompared": 21,
+    "detected": 174,
+    "escape_covering": 0,
+    "escape_later": 14
+   },
+   "REQ-11": {
+    "D0": 141,
+    "accepted_uncompared": 13,
+    "detected": 128,
+    "escape_covering": 0,
+    "escape_later": 0
+   },
+   "REQ-12": {
+    "D0": 102,
+    "accepted_uncompared": 11,
+    "detected": 91,
+    "escape_covering": 0,
+    "escape_later": 0
+   },
+   "REQ-13": {
+    "D0": 720,
+    "accepted_uncompared": 262,
+    "detected": 452,
+    "escape_covering": 0,
+    "escape_later": 6
+   },
+   "REQ-14": {
+    "D0": 102,
+    "accepted_uncompared": 11,
+    "detected": 91,
+    "escape_covering": 0,
+    "escape_later": 0
+   },
+   "REQ-16": {
+    "D0": 386,
+    "accepted_uncompared": 24,
+    "detected": 343,
+    "escape_covering": 5,
+    "escape_later": 14
+   },
+   "REQ-18": {
+    "D0": 451,
+    "accepted_uncompared": 182,
+    "detected": 269,
+    "escape_covering": 0,
+    "escape_later": 0
+   },
+   "REQ-19": {
+    "D0": 141,
+    "accepted_uncompared": 141,
+    "detected": 0,
+    "escape_covering": 0,
+    "escape_later": 0
+   },
+   "REQ-21": {
+    "D0": 461,
+    "accepted_uncompared": 254,
+    "detected": 207,
+    "escape_covering": 0,
+    "escape_later": 0
+   },
+   "REQ-22": {
+    "D0": 273,
+    "accepted_uncompared": 208,
+    "detected": 65,
+    "escape_covering": 0,
+    "escape_later": 0
+   }
+  },
+  "by_stratum": {
+   "blink": {
+    "D0": 610,
+    "accepted_uncompared": 43,
+    "activated": 614,
+    "bench_timeout": 0,
+    "detected": 541,
+    "escape_covering": 5,
+    "escape_later": 21,
+    "seq_not_producible": 0
+   },
+   "htbt": {
+    "D0": 778,
+    "accepted_uncompared": 382,
+    "activated": 793,
+    "bench_timeout": 0,
+    "detected": 396,
+    "escape_covering": 0,
+    "escape_later": 0,
+    "seq_not_producible": 0
+   },
+   "plain": {
+    "D0": 397,
+    "accepted_uncompared": 43,
+    "activated": 397,
+    "bench_timeout": 0,
+    "detected": 353,
+    "escape_covering": 0,
+    "escape_later": 1,
+    "seq_not_producible": 0
+   }
+  },
+  "campaign": "pwm_master_yosys",
+  "concentration": {
+   "configurations_without_escape": 19,
+   "share_of_escapes_in_top3_configurations": 0.926,
+   "share_of_escapes_in_top5_mutants": 0.296
+  },
+  "denominators": {
+   "D0": 1785,
+   "D0r": 1785,
+   "D1": 1804,
+   "D2": 1785,
+   "D3": 1785,
+   "D4": 1785,
+   "S": 1341,
+   "T": 828
+  },
+  "funnel": {
+   "activated_without_bench_timeout_or_unproducible_sequence": 20,
+   "compiled": 300,
+   "never_rejected_by_scoreboard": 160,
+   "of_these_activated": 20,
+   "of_these_with_at_least_one_escape": 2,
+   "of_these_with_at_least_one_escape_covering": 2
+  },
+  "generator": "yosys",
+  "identity_round_trip": {
+   "not_activated": 24,
+   "runs": 24
+  },
+  "intervals_D0_two_level_behaviours_and_configurations": {
+   "accepted_uncompared": [
+    0.1009,
+    0.4558
+   ],
+   "detected": [
+    0.5346,
+    0.8835
+   ],
+   "escape": [
+    0.002,
+    0.0417
+   ],
+   "escape_covering": [
+    0.0,
+    0.0129
+   ],
+   "escape_later": [
+    0.0,
+    0.0371
+   ]
+  },
+  "intervals_D0_two_level_mutants_and_configurations": {
+   "escape": [
+    0.0012,
+    0.0375
+   ]
+  },
+  "ip": "pwm",
+  "isolation": "one simulator process per run",
+  "label_revision": 2,
+  "mutant_level": {
+   "accepted_uncompared_and_no_escape": {
+    "ci95_wilson": [
+     0.6537,
+     0.7912
+    ],
+    "k": 115,
+    "n": 158,
+    "rate": 0.7278
+   },
+   "at_least_one_escape_any": {
+    "ci95_wilson": [
+     0.1042,
+     0.2161
+    ],
+    "k": 24,
+    "n": 158,
+    "rate": 0.1519
+   },
+   "at_least_one_escape_covering": {
+    "ci95_wilson": [
+     0.0136,
+     0.0719
+    ],
+    "k": 5,
+    "n": 158,
+    "rate": 0.0316
+   },
+   "detected_in_every_D0_run": {
+    "ci95_wilson": [
+     0.0784,
+     0.1802
+    ],
+    "k": 19,
+    "n": 158,
+    "rate": 0.1203
+   },
+   "detected_in_no_D0_run": {
+    "ci95_wilson": [
+     0.0784,
+     0.1802
+    ],
+    "k": 19,
+    "n": 158,
+    "rate": 0.1203
+   },
+   "with_D0_run": 158
+  },
+  "mutants": {
+   "activated": 160,
+   "build_status": {
+    "ok": 300
+   },
+   "by_operator": {
+    "cnot0": {
+     "activated": 22,
+     "generated": 34
+    },
+    "cnot1": {
+     "activated": 1,
+     "generated": 21
+    },
+    "const0": {
+     "activated": 36,
+     "generated": 84
+    },
+    "const1": {
+     "activated": 51,
+     "generated": 89
+    },
+    "inv": {
+     "activated": 50,
+     "generated": 72
+    }
+   },
+   "candidates_available": null,
+   "compiled": 300,
+   "distinct_behaviours": 119,
+   "generated": 300,
+   "largest_group": 8,
+   "never_activated": 140,
+   "never_activated_shown_equivalent": 0,
+   "redundant_activated": 41
+  },
+  "n_configs": 24,
+  "order_permutation_test": {
+   "designs_all_equal": 301,
+   "designs_tested": 301,
+   "runs_compared": 7224,
+   "runs_equal": 7224
+  },
+  "port_vs_real": {
+   "distinct_evaluations": 861,
+   "informative": 628,
+   "informative_agreement": {
+    "k": 628,
+    "n": 628,
+    "rate": 1.0
+   },
+   "n_compared_equal_when_both_accept": {
+    "k": 270,
+    "n": 270,
+    "rate": 1.0
+   },
+   "verdict_agreement": {
+    "k": 861,
+    "n": 861,
+    "rate": 1.0
+   }
+  },
+  "race_dependent": {
+   "accepted": 0,
+   "rejected": 0,
+   "runs": 0
+  },
+  "rates": {
+   "accepted_uncompared": {
+    "D0": {
+     "k": 468,
+     "n": 1785,
+     "rate": 0.2622
+    },
+    "D0r": {
+     "k": 468,
+     "n": 1785,
+     "rate": 0.2622
+    },
+    "D1": {
+     "k": 468,
+     "n": 1804,
+     "rate": 0.2594
+    },
+    "D2": {
+     "k": 468,
+     "n": 1785,
+     "rate": 0.2622
+    },
+    "D3": {
+     "k": 468,
+     "n": 1785,
+     "rate": 0.2622
+    },
+    "D4": {
+     "k": 468,
+     "n": 1785,
+     "rate": 0.2622
+    },
+    "S": {
+     "k": 349,
+     "n": 1341,
+     "rate": 0.2603
+    },
+    "T": {
+     "k": 227,
+     "n": 828,
+     "rate": 0.2742
+    }
+   },
+   "detected_by_scoreboard": {
+    "D0": {
+     "k": 1290,
+     "n": 1785,
+     "rate": 0.7227
+    },
+    "D0r": {
+     "k": 1290,
+     "n": 1785,
+     "rate": 0.7227
+    },
+    "D1": {
+     "k": 1290,
+     "n": 1804,
+     "rate": 0.7151
+    },
+    "D2": {
+     "k": 1290,
+     "n": 1785,
+     "rate": 0.7227
+    },
+    "D3": {
+     "k": 1290,
+     "n": 1785,
+     "rate": 0.7227
+    },
+    "D4": {
+     "k": 1290,
+     "n": 1785,
+     "rate": 0.7227
+    },
+    "S": {
+     "k": 970,
+     "n": 1341,
+     "rate": 0.7233
+    },
+    "T": {
+     "k": 590,
+     "n": 828,
+     "rate": 0.7126
+    }
+   },
+   "detected_incl_bench": {
+    "D3": {
+     "k": 1290,
+     "n": 1785,
+     "rate": 0.7227
+    },
+    "D4": {
+     "k": 1290,
+     "n": 1785,
+     "rate": 0.7227
+    }
+   },
+   "escape": {
+    "D0": {
+     "k": 27,
+     "n": 1785,
+     "rate": 0.0151
+    },
+    "D0r": {
+     "k": 27,
+     "n": 1785,
+     "rate": 0.0151
+    },
+    "D1": {
+     "k": 27,
+     "n": 1804,
+     "rate": 0.015
+    },
+    "D2": {
+     "k": 27,
+     "n": 1785,
+     "rate": 0.0151
+    },
+    "D3": {
+     "k": 27,
+     "n": 1785,
+     "rate": 0.0151
+    },
+    "D4": {
+     "k": 27,
+     "n": 1785,
+     "rate": 0.0151
+    },
+    "S": {
+     "k": 22,
+     "n": 1341,
+     "rate": 0.0164
+    },
+    "T": {
+     "k": 11,
+     "n": 828,
+     "rate": 0.0133
+    }
+   },
+   "escape_covering": {
+    "D0": {
+     "k": 5,
+     "n": 1785,
+     "rate": 0.0028
+    },
+    "D0r": {
+     "k": 5,
+     "n": 1785,
+     "rate": 0.0028
+    },
+    "D1": {
+     "k": 5,
+     "n": 1804,
+     "rate": 0.0028
+    },
+    "D2": {
+     "k": 5,
+     "n": 1785,
+     "rate": 0.0028
+    },
+    "D3": {
+     "k": 5,
+     "n": 1785,
+     "rate": 0.0028
+    },
+    "D4": {
+     "k": 5,
+     "n": 1785,
+     "rate": 0.0028
+    },
+    "S": {
+     "k": 4,
+     "n": 1341,
+     "rate": 0.003
+    },
+    "T": {
+     "k": 1,
+     "n": 828,
+     "rate": 0.0012
+    }
+   },
+   "escape_later": {
+    "D0": {
+     "k": 22,
+     "n": 1785,
+     "rate": 0.0123
+    },
+    "D0r": {
+     "k": 22,
+     "n": 1785,
+     "rate": 0.0123
+    },
+    "D1": {
+     "k": 22,
+     "n": 1804,
+     "rate": 0.0122
+    },
+    "D2": {
+     "k": 22,
+     "n": 1785,
+     "rate": 0.0123
+    },
+    "D3": {
+     "k": 22,
+     "n": 1785,
+     "rate": 0.0123
+    },
+    "D4": {
+     "k": 22,
+     "n": 1785,
+     "rate": 0.0123
+    },
+    "S": {
+     "k": 18,
+     "n": 1341,
+     "rate": 0.0134
+    },
+    "T": {
+     "k": 10,
+     "n": 828,
+     "rate": 0.0121
+    }
+   }
+  },
+  "runs": {
+   "labels": {
+    "accepted_uncompared": 468,
+    "agreed_legal": 18,
+    "detected": 1290,
+    "escape_covering": 5,
+    "escape_later": 22,
+    "excluded:invalid": 8,
+    "not_activated": 5388,
+    "rejected_unflagged": 1
+   },
+   "total": 7200
+  },
+  "seed": "20261124",
+  "seq_not_producible": {
+   "runs": 0,
+   "with_spec_violation": 0
+  },
+  "start_up": {
+   "D0_runs_with_first_violation_before_enable": 99,
+   "escapes": 27,
+   "escapes_with_first_violation_before_enable": 0
+  },
+  "storage_bytes": {
+   "configs.json": 8309,
+   "mutants.jsonl": 216608,
+   "runs.jsonl.gz": 331337,
+   "total": 641853,
+   "traces.jsonl.gz": 85599
+  },
+  "strata": [
+   "plain",
+   "blink",
+   "htbt"
+  ],
+  "throughput": {
+   "distinct_evaluations": 861,
+   "distinct_evaluations_per_second": 0.98,
+   "jobs": 3,
+   "load_average_end": [
+    36.9,
+    38.1,
+    36.0
+   ],
+   "records": 7248,
+   "records_per_second": 8.28,
+   "stages": {
+    "build_baseline": {
+     "count": 1,
+     "per_second": 3.57,
+     "seconds": 0.28
+    },
+    "generate": {
+     "count": 300,
+     "per_second": 3667.39,
+     "seconds": 0.08
+    },
+    "mutant_build": {
+     "count": 301,
+     "per_second": 3.53,
+     "seconds": 85.17
+    },
+    "oracle_cpu": {
+     "count": 861,
+     "per_second": 7.25,
+     "seconds": 118.81
+    },
+    "oracle_port_wall": {
+     "count": 861,
+     "per_second": 21.16,
+     "seconds": 40.69
+    },
+    "port_cpu": {
+     "count": 861,
+     "per_second": 382.97,
+     "seconds": 2.25
+    },
+    "replay_proc": {
+     "count": 861,
+     "per_second": 9.3,
+     "seconds": 92.59
+    },
+    "replay_wall": {
+     "count": 861,
+     "per_second": 27.82,
+     "seconds": 30.95
+    },
+    "rtl_sim": {
+     "count": 14472,
+     "per_second": 6.33,
+     "seconds": 2286.99
+    },
+    "store": {
+     "count": 7248,
+     "per_second": 12055.33,
+     "seconds": 0.6
+    }
+   },
+   "wall_seconds": 875.4
+  },
+  "version": "master"
+ }
+}
