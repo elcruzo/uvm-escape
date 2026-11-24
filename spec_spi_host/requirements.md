@@ -1,4 +1,4 @@
-# OpenTitan SPI Host: requirements for the v1 slice (revision 1)
+# OpenTitan SPI Host: requirements for the v1 slice (revision 2)
 
 ## 1. Sources and conventions
 
@@ -12,6 +12,14 @@ Quotations are verbatim with link markup removed (`[text](target)` becomes `text
 space normalised. ToO-DD marks a quotation from the part "Design Details" of ToO; each such use is
 entered in `INDEPENDENCE_LOG.md` section 3.
 
+1.1a Revision 2 applies `AUDIT_01.md` section 4. Rule: a line, a window or a deadline that no
+sentence or figure states is not enforced by `spec_viol` under the default parameters. Changes:
+REQ-10 and REQ-11 force only the line of each sampling edge and the line before it (audit 4.1);
+no deadline is taken from the end of the test by default (`EOT_CHECK = 0`, audit 4.2), and
+section 7a states what can and cannot be judged about the return to idle; the line `F_1 - 1` of
+REQ-01 moved to S-09 (4.5); a deferred violation is attributed to its line (`viol_prev`, 4.6);
+REQ-12 has a parameter (4.9); REQ-02 is class R with the reasoning of A-03 (4.10).
+
 1.2 Slice (INT section 1). `NumCS` = 1, `ByteOrder` = 1, `CSID` = 0, `SPIEN` = `OUTPUT_EN` = 1.
 One or two commands; each is one TXDATA write followed by one COMMAND write with `SPEED` = 0,
 `CSAAT` = 0, `DIRECTION` in {2, 3}, `LEN` in {0, 1, 3}. The configuration is static.
@@ -24,6 +32,11 @@ One or two commands; each is one TXDATA write followed by one COMMAND write with
   (S-01..S-14) without a specification violation. Never a specification violation.
 * `cfg_oob` / `oob_id`: the trace is outside INT sections 1, 2 and 5 (O1..O6). From the line on
   which `cfg_oob` rises no verdict of either layer is produced.
+* `verdict_valid`: an `eot` line has been judged and `cfg_oob = 0`. While it is 0 the trace has
+  no clean verdict; a `spec_viol` already raised stands. `open_id[2:0]` names the obligations
+  that are open after the last judged line (section 7a).
+* `viol_prev`: the first violation was established for the line before the one on which
+  `spec_viol` rose (section 9.2).
 * `STRICT = 1`: the default reading is the only reading (section 9.3).
 
 1.4 Classification.
@@ -55,8 +68,8 @@ difference between line `t` and line `t-1`.
 
 ## 2. Serial clock
 
-**REQ-01 SCK idle level.** Class F (level while idle; `cpol = 0` from line 0), R (`cpol = 1`
-before the first transaction: envelope, A-05). Versions: both.
+**REQ-01 SCK idle level.** Class F ((a); (b) on line `F`; (c)), I admitted as an envelope ((d),
+A-05). Versions: both.
 RG `CONFIGOPTS.CPOL`: *"The polarity of the sck clock signal. When CPOL is 0, sck is low when
 idle, and emits high pulses. When CPOL is 1, sck is high when idle, and emits a series of low
 pulses."* ToO "SPI Protocol Basics": *"Some devices expect the clock line to be low when the host
@@ -71,14 +84,18 @@ Operation": *"Idle state: In this initial reset state, The `SCK` signal is low, 
 lines are high (i.e., inactive)."*
 Restatement.
 (a) On every line `t >= F_1` with `csb = 1`: `sck = cpol`.
-(b) On line `F_j` and on line `F_j - 1`: `sck = cpol`.
+(b) On line `F_j`: `sck = cpol`. For j = 2 the line `F_2 - 1` is covered by (a). The line `F_1 -
+1` with `cpol = 1` is not enforced: a polarity change coincident with the first fall of `csb`
+contradicts *"should not toggle except when `CSB` is high"* only as a reasonable reading (the
+change is completed on the first line with `csb = 0`); it is reported as S-09.
 (c) Before `F_1`, `cpol = 0`: `sck = 0` on every line from line 0. The reset level and the
 configured level coincide; no settling is involved.
 (d) Before `F_1`, `cpol = 1`: `sck` is 0 or 1 on line 0, never changes from 1 to 0, and therefore
-changes at most once, from 0 to 1. Two readings are admissible (A-05): the configured polarity
+changes at most once, from 0 to 1, on any line up to and including `F_1`. Two readings are admissible (A-05): the configured polarity
 reaches the pin after the CONFIGOPTS write, or with the first command.
 
-**REQ-02 SCK half period.** Class F (lower bound), I (equality: A-04, S-05). Versions: both.
+**REQ-02 SCK half period.** Class R (lower bound: the value rests on the resolution of four
+contradictory statements, A-03), I (equality: A-04, S-05). Versions: both.
 RG-M `CONFIGOPTS.CLKDIV`: *"Core clock divider. Slows down subsequent SPI transactions by a factor
 of (CLKDIV+1) relative to the SPI_HOST core clock frequency. The period of sck, T(sck) then
 becomes `2*(CLK_DIV+1)*T(core)`."* RG-E: *"Core clock divider. Slows down subsequent SPI
@@ -89,8 +106,11 @@ typically toggles at 1/2 the core clock frequency"*. ToO "Stall Conditions": *"D
 event, `CSB` remains active, and there are no `SCK` clock ticks until there is more data to
 transmit or there is some space to receive more data."* *"The exact conditions for these
 *transient* stall conditions are implementation dependent, and described in detail in the Design
-Details section."* The formula of ToO "Clock rate selection" and the foot line of the timing
-figure contradict RG; A-03 records why the RG value is the only admissible one.
+Details section."* The formula of ToO "Clock rate selection", the foot line of the timing figure
+and the timeslice formula of ToO-DD "Clock Divider" contradict RG. A-03 shows that each of the
+three contradicts a sentence, a figure or a numeric example of its own section, and that the RG
+value is the only statement that is not self-contradictory; the lower bound `H = CLKDIV + 1`
+therefore survives every statement that remains (class R, not F).
 Restatement. Inside a transaction every interval between two consecutive edges of `sck` (each
 active phase `T_n - L_n` and each idle phase `L_{n+1} - T_n`) is at least `H` lines.
 Specification layer: at least `H` (`STRETCH = 1`, default), exactly `H` (`STRETCH = 0`). Silent
@@ -147,8 +167,10 @@ label: *"C<->D minimum (CSNTRAIL+1)"*. RG `CONFIGOPTS.CSNTRAIL`: *"CS_N Trailing
 the number of half sck cycles, CSNTRAIL+1, to leave between last edge of sck and the rising edge
 of cs_n. Setting this register to zero corresponds to the minimum delay of one-half sck cycle."*
 ToO: *"Typically the `CSB` line is automatically deasserted after the last edge of `SCK`."*
-Restatement. `R_j - T_{j,N_j-1} >= TRAILMIN`. No upper bound is enforced (REQ-08 covers a
-transaction that never ends). Silent default S-04: equality.
+Restatement. `R_j - T_{j,N_j-1} >= TRAILMIN`. No upper bound is enforced. A `csb` that never
+rises is not a violation of this requirement and is not reported by REQ-08 either: INT section 1,
+item 6 admits no `eot` while `csb = 0`, so such a trace has no verdict (`verdict_valid = 0`,
+`open_id[0] = 1`; section 7a). Silent default S-04: equality.
 
 **REQ-07 Idle time.** Class F (lower bound), I (equality with a pending command: A-02, S-02).
 Versions: both.
@@ -163,7 +185,9 @@ Delays When Changing Configurations": `CLKDIV` 2, `CSNIDLE` 2 gives *"9 idle clo
 Restatement. `F_2 - R_1 >= IDLEMIN`. The requirement does not apply before `F_1`: no rising edge
 of `csb` precedes it (A-15).
 
-**REQ-08 Every command is executed.** Class R (A-10). Versions: both. Judged on the `eot` line.
+**REQ-08 Every command is executed.** Class F (it is executed), I (by the end of the test: the
+deadline is the harness's, A-10); parameter `EOT_CHECK`, default 0. Versions: both. Judged on the
+`eot` line only with `EOT_CHECK = 1`.
 ToO "Command Interface": *"A SPI transaction always consists of at least one segment, and the
 Command Interface will begin to enact a new segment as soon as the previous segment has
 completed."* ToO "Creating a SPI Command from multiple segments": *"Setting `COMMAND.CSAAT` to
@@ -172,9 +196,10 @@ segment."* ToO-DD "Clock Divider": *"making it possible to immediately transitio
 state as soon as a new command appears."* INT section 3: *"Requirements that can be judged only
 when the test ends (for example a transaction that never completes) are evaluated on the line with
 `eot` = 1."*
-Restatement. On the `eot` line the number of rising edges of `csb` equals the number of COMMAND
-writes. The documentation states no latency; the only deadline is the end of the test as INT
-defines it. `EOT_CHECK = 0` moves this requirement to the silent layer (S-14).
+Restatement. Every COMMAND write is followed by one transaction. The documentation states no
+latency and no deadline. Default (`EOT_CHECK = 0`): an `eot` line with fewer rising edges of `csb`
+than COMMAND writes sets S-14 and no requirement bit. `EOT_CHECK = 1`: the same observation sets
+REQ-08; the rule of 11.4 is then binding.
 
 ## 4. Transmitted data
 
@@ -208,38 +233,45 @@ if CPHA = 1 high, data lines change on the leading edge of sck and are typically
 trailing edge."*
 Restatement. For every bit `n` of every transaction, `sd_o[0] = bit(W, n)` on the forced lines:
 
-| `cpha` | Forced lines of bit `n` (`SD_SKEW = 1`, default) | Additional forced lines with `SD_SKEW = 0` |
-|---|---|---|
-| 0 | every line after the launch edge up to and including `E_n = L_n`; when `H = 1`, also the line of the launch edge `T_{n-1}` (n > 0); for n = 0, the line `F` when `L_0 = F + 1` (checked on line `L_0`) | the line of the launch edge (`F`, `T_{n-1}`) |
-| 1 | every line after the launch edge `L_n` up to and including `E_n = T_n`; when `H = 1`, also line `L_n` | line `L_n` |
+| `SD_SKEW` | Forced lines of bit `n` |
+|---|---|
+| 1 (default) | the line `E_n - 1` and the line `E_n` of its sampling edge. Nothing else. |
+| 0 | `cpha = 0`: every line from the launch edge (`F`, `T_{n-1}`) to `E_n = L_n`. `cpha = 1`: every line from the launch edge `L_n` to `E_n = T_n`. |
 
-In every case the line `E_n - 1` and the line `E_n` are forced: the device samples on the edge
-between them. The remaining lines of a bit (the line of the launch edge when the following phase
-is longer than one line, and the lines after `E_n`) are not judged in the specification layer:
-the text names the edge, not the cycle (A-06). When `H = 1` a shift of one line would place the
-change on a sampling edge, which contradicts both quoted sentences; exact alignment is then
-forced. Silent default S-06: `sd_o[0]` changes on the line of the launch edge and holds the last
-bit until `R - 1`.
+The device samples on the edge between `E_n - 1` and `E_n`; a value that is absent on either line
+contradicts both quoted sentences under every reading. All other lines of a bit are not judged in
+the specification layer: the text names edges, not cycles (A-06), and the stall text (*"no `SCK`
+clock ticks until there is more data to transmit"*, REQ-02) describes a state in which the next
+data is not yet available, so a lengthened lead or SCK phase may show the bit late. When a phase
+lasts one line (`H = 1`, not lengthened) the line of the launch edge is `E_n - 1` and exact
+alignment follows. The line `E_n - 1` is known only on line `E_n`: its check is deferred by one
+line and attributed to `E_n - 1` (`viol_prev`, 9.2). Silent default S-06: `sd_o[0]` changes on the
+line of the launch edge and holds the last bit until `R - 1`.
 
 **REQ-11 Output enables of `sd[0]` and `sd[1]`.** Class F (inside the forced range), I (extent of
-the enable window outside it: A-09, S-07). Versions: both.
+the enable window outside it: A-09, S-07; the text says "always", the requirement is narrower).
+Versions: both.
 ToO "SPI Protocol Basics": *"Therefore, for Standard-mode commands `SD[0]` is always configured as
 an output and `SD[1]` is always an input."* ToO "About Command Segments": *"For a device using
 "Standard" SPI commands, each command is very consistent in structure: the host transmits data on
 `SD[0]`, and always receives data on `SD[1]`."* RG `CONTROL.OUTPUT_EN`: *"Enable the SPI host
 output buffers for the sck, csb, and sd lines."*
-Restatement. `sd_en[0] = 1` and `sd_en[1] = 0` on every line from the first forced line of bit 0
-(REQ-10) to the last sampling edge `E_{N-1}` of the transaction, inclusive. Silent default S-07:
+Restatement. `sd_en[0] = 1` and `sd_en[1] = 0` on every line from `E_0 - 1` (the line before
+the first sampling edge; deferred check) to the last sampling edge `E_{N-1}` of the transaction,
+inclusive. With `SD_SKEW = 0` the range starts at the launch edge of bit 0. Silent default S-07:
 `sd_en[1:0] = 01` on every line with `csb = 0`.
 
-**REQ-12 Output enables of `sd[3:2]`.** Class R (three figures; no sentence). Versions: both.
+**REQ-12 Output enables of `sd[3:2]`.** Class R (three figures; no sentence); parameter
+`SD32_CHECK`, default 1. Versions: both.
 ToO "About Command Segments": *"many commands require that some segments are transmitted in
 Standard-mode (only on `SD[0]`), while the bulk of the data is transmitted in Dual- or
 Quad-mode."* The figures "Example Quad SPI transaction" (ToO "Command Interface"), "Serial bit
 ordering for 6 bytes transmitted" (ToO "Command Length and Alignment in DATA") and the Fast Quad
 Read figure of PG draw `SD[2]` and `SD[3]` as `z` during the Standard-mode segment.
-Restatement. `sd_en[3:2] = 00` on the lines of the REQ-11 range. Silent default S-07: `sd_en[3:1]
-= 000` on every line.
+Restatement. `sd_en[3:2] = 00` on the lines of the REQ-11 range. The requirement rests on
+figures only; `SD32_CHECK = 0` removes it from the specification layer and reports the same
+observation as S-07. A finding that carries only REQ-12 is to be reported with that
+qualification. Silent default S-07: `sd_en[3:1] = 000` on every line.
 
 ## 5. Received data
 
@@ -290,14 +322,16 @@ written, and on a line later than the sampling edge `E_{N-1}` of the last bit of
 them. The environment reads once per word the IP reports (INT section 1, item 4), so a read
 without such a command is a word the documentation does not allow.
 
-**REQ-16 Every bidirectional command yields one word.** Class R (A-10). Versions: both. Judged on
-the `eot` line.
+**REQ-16 Every bidirectional command yields one word.** Class F (one word is stored), I (it has
+been read by the end of the test: this depends on the harness deadline and on the environment's
+polling of `STATUS.RXQD`, which RG says *"may an underestimate due to synchronization delays"*,
+A-10); parameter `EOT_CHECK`, default 0. Versions: both.
 Quotations: REQ-13 first sentence, REQ-14 first sentence. INT section 1, item 4: *"The number of
 read events in a trace is therefore the number of words the IP made available before the end of
 the trace."*
 Restatement. On the `eot` line the number of `rx_rd` events equals the number of bidirectional
-commands. With `B <= 4` each such command yields exactly one word. `EOT_CHECK = 0` moves this
-requirement to the silent layer (S-14).
+commands. With `B <= 4` each such command yields exactly one word. Default (`EOT_CHECK = 0`):
+fewer reads set S-14 only. `EOT_CHECK = 1`: REQ-16, under the rule of 11.4.
 
 ## 6. Status
 
@@ -308,15 +342,20 @@ FIFO"*. *"If high, signifies that an ongoing transaction has stalled due to lack
 space in the RX FIFO"*. Reset value of each field: `0x0` (RG table).
 Restatement. `st_active = 0`, `st_txstall = 0` and `st_rxstall = 0` on every line before `a_1`.
 
-**REQ-18 ACTIVE is asserted for each command.** Class R. Versions: both.
+**REQ-18 ACTIVE is asserted for each command.** Class R (existence), I (the two windows are
+chosen by the author; (b) uses the harness deadline and follows `EOT_CHECK`). Versions: both.
 ToO "Special Command Fields": *"Once the command is issued, the core will immediately deassert
 `STATUS.READY`, and once the command has started `STATUS.ACTIVE` will go high."* *"The command is
 complete when `STATUS.ACTIVE` goes low."* ToO "Status Indicators": *"The register `STATUS.ACTIVE`
 indicates whether a command segment is currently being processed by the FSM."*
-Restatement. (a) `st_active = 1` on at least one line in `a_1 .. F_2`. (b) If every command has
-been executed on the `eot` line, `st_active = 1` on at least one line `>= a_last`. The alignment
-of `st_active` with the pins is not defined (A-11) and is not enforced; silent defaults S-10 and
-S-11.
+Restatement. (a) `st_active = 1` on at least one line in `a_1 .. F_2`. (b) With `EOT_CHECK = 1`
+only: if every command has been executed on the `eot` line, `st_active = 1` on at least one line
+`>= a_last`; with `EOT_CHECK = 0` the observation is S-14. The text states that `ACTIVE` goes
+high for a started command and gives no instant. The windows are the author's: (a) ends at the
+start of the next transaction, by which the first command has been completed at the pins; (b)
+ends at the harness deadline. Both are weak: a status that lags the pins by less than a whole
+transaction is accepted. The alignment of `st_active` with the pins is not defined (A-11) and is
+not enforced; silent defaults S-10 and S-11. That `st_active` returns to 0 is treated in 7a.
 
 ## 7. Requirement without a check
 
@@ -325,6 +364,39 @@ ToO "Full-Cycle Sampling": *"This full cycle mode has no effect on any of the si
 only on the timing of the sampling of the incoming signals."*
 Restatement. REQ-01..REQ-12 do not depend on `fullcyc`. The requirement is met by construction
 of the oracle; `req_viol[18]` is never set.
+
+## 7a. Return to idle and the absence of a verdict
+
+7a.1 What the documentation forces. RG `COMMAND.CSAAT`: *"If `COMMAND.CSAAT` = 0, the chip select
+line is raised immediately at the end of the command segment."* ToO "Special Command Fields":
+*"The command is complete when `STATUS.ACTIVE` goes low."* ToO "About Command Segments": *"For
+bidirectional segments, the SPI_HOST IP will store one byte in the RX FIFO for each byte
+transmitted from the TX FIFO."* Therefore, for every command: `csb` falls, `N` pulses follow,
+`csb` rises (REQ-03, REQ-06 give the order and the minimum distances); `st_active` is 0 at some
+later line; a bidirectional command yields a readable word. No sentence gives a time for any of
+the three. They are liveness statements; a finite trace cannot violate them.
+
+7a.2 What the oracle reports. `open_id` is evaluated after every line:
+
+| Bit | Open obligation |
+|---|---|
+| `open_id[0]` | fewer rising edges of `csb` than COMMAND writes, or `csb = 0` |
+| `open_id[1]` | fewer `rx_rd` events than bidirectional commands |
+| `open_id[2]` | `st_active = 1` |
+
+`verdict_valid` rises after an admissible `eot` line. INT section 1, item 6 admits `eot` only 16
+lines after the last line with `csb = 0`, `st_active = 1` or an event; an `eot` placed otherwise
+is O4. Consequences:
+
+| Trace | Outputs | Meaning |
+|---|---|---|
+| `csb` never rises, or `st_active` never returns to 0 | no admissible `eot`; `verdict_valid = 0`; `open_id[0]` or `open_id[2]` = 1 | **no verdict**: the oracle cannot judge whether the obligation would have been met. A harness must treat a bounded trace that ends with `verdict_valid = 0` as unjudged, not as clean. |
+| `eot` with a command not executed or a word not read | `verdict_valid = 1`; `open_id[0]` or `open_id[1]` = 1; S-14 (default) or REQ-08 / REQ-16 (`EOT_CHECK = 1`) | clean in the specification layer by default; the open obligation is visible |
+| a violation of any other requirement before `eot` | `spec_viol = 1`, `verdict_valid = 0` | the violation stands; it needs no `eot` |
+
+7a.3 A `csb` held low, or `st_active` held high, beyond every bound of the search is therefore
+never a specification violation of this oracle. It is visible as `open_id` and, in the silent
+layer, as S-04 (`csb` held beyond the exact trail time).
 
 ## 8. Differences between the documentation versions
 
@@ -341,6 +413,11 @@ of the oracle; `req_viol[18]` is never set.
 | D-9 | ToO "SPI Events and Event Interrupts" | RXWM *"greater than or equal to"* | *"currently exceeds"* | None: interrupts are outside the slice. |
 | D-10 | RG `CONTROL.SW_RST`, `ALERT_TEST` | reworded; `regwen` bit | earlier wording | None. |
 | D-11 | Spelling and wording (ToO line 25, PG lines 6, 28, 87) | | | None. |
+| D-12 | PG "Per-target Configuration" | `CONFIGOPTS` *"must be programmed to reflect the requirements of the target device of the next command selected with `CSID`"* | adds *"As such these registers can be programmed once at initialization"* | None: the configuration is static. |
+| D-13 | ToO "SPI Events and Event Interrupts", TXWM | *"is currently less than"* | *"currently is currently less than"* | None. |
+| D-14 | RG / HJ `COMMAND` reset mask | `0x1ffffff` | `0x3fff` | None (follows D-2). |
+| D-15 | HJ: version block (`3.0.0` entry, `commit_id`), `racl_support`, `lsio_trigger` and RACL signals, `NumCS` attributes `local` / `expose`, `csb` width `"NumCS"` against `"1"`, interrupt type attributes | present | absent or earlier form | None. |
+| D-16 | RM: regression table and tape-out note | generated table; *"This IP has been taped out in Earl Grey 1.0.0."* | badge links | None. |
 
 No pin-level requirement differs between the versions. `DOC_VERSION` selects D-1 only.
 
@@ -352,32 +429,37 @@ and `req_viol` hold, the silent layer stops, `exp_valid` = 0.
 
 | Observation | Bits |
 |---|---|
-| `sck` at the wrong idle level, or changing 1 to 0 before `F_1` with `cpol = 1`, or not at `cpol` on `F - 1`, `F` | REQ-01 |
+| `sck` at the wrong idle level, or changing 1 to 0 before `F_1` with `cpol = 1`, or not at `cpol` on `F` | REQ-01 |
 | a phase of the pulse train shorter than `H` (longer, with `STRETCH = 0`) | REQ-02 |
 | `csb` rises before the last trailing edge; an edge of `sck` after it | REQ-03 |
 | `csb` falls without a pending command | REQ-04 |
 | first leading edge earlier than `F + LEADMIN` | REQ-05 |
 | `csb` rises earlier than `T_{N-1} + TRAILMIN` | REQ-06 |
 | `csb` falls earlier than `R_1 + IDLEMIN` | REQ-07 |
-| on `eot`: fewer completed transactions than commands | REQ-08 |
+| on `eot`, `EOT_CHECK = 1`: fewer completed transactions than commands | REQ-08 |
 | `sd_o[0]` differs from the bit on a forced line | REQ-09 and REQ-10 |
 | `sd_en[1:0] != 01` on a line of the forced range | REQ-11 |
 | `sd_en[3:2] != 00` on a line of the forced range | REQ-12 |
 | a read bit matches no admissible sample | REQ-13 |
 | a padding bit is 1 | REQ-14 |
 | a read without a completed bidirectional reception | REQ-15 |
-| on `eot`: fewer reads than bidirectional commands | REQ-16 |
+| on `eot`, `EOT_CHECK = 1`: fewer reads than bidirectional commands | REQ-16 |
 | `st_active`, `st_txstall` or `st_rxstall` high before `a_1` | REQ-17 |
-| `st_active` never high for a command (on `F_2`, on `eot`) | REQ-18 |
+| `st_active` never high for a command (on `F_2`; on `eot` with `EOT_CHECK = 1`) | REQ-18 |
+| `sd_en[3:2] != 00`, `SD32_CHECK = 0` | none (S-07) |
 
-9.2 REQ-09 and REQ-10 are reported together; the bits are not individually established. One
-check is deferred by one line: with `SD_SKEW = 1`, `cpha = 0` and `L_0 = F + 1`, a wrong
-`sd_o[0]` or `sd_en` on line `F` is reported on line `F + 1`.
+9.2 REQ-09 and REQ-10 are reported together; the bits are not individually established. With
+`SD_SKEW = 1` the check of line `E_n - 1` (`sd_o[0]`; for n = 0 also `sd_en`) is made on line
+`E_n`. `spec_viol` then rises on line `E_n` with `viol_prev = 1`, and the violation is attributed
+to line `E_n - 1`: `judge_trace` returns `viol_line = E_n - 1` and `raised_line = E_n`. Every
+other check is made on its own line (`viol_prev = 0`).
 
 9.3 `STRICT = 1`. The silent defaults become requirements and `silent_id` stays 0. Charged bits:
 S-01 gives REQ-04; S-02 REQ-07; S-03 REQ-05; S-04 REQ-06; S-05 REQ-02; S-06 REQ-09 and REQ-10;
 S-07 REQ-11; S-08 and S-09 REQ-01; S-10 and S-11 REQ-18; S-12 REQ-17; S-13 REQ-13; S-14 REQ-08 or
-REQ-16. `STRICT` implies `STRETCH = 0`, `SD_SKEW = 0`, `RX_AMB = 0`, `EOT_CHECK = 1`.
+REQ-16 or REQ-18. `STRICT` implies `STRETCH = 0`, `SD_SKEW = 0`, `RX_AMB = 0`, `EOT_CHECK = 1`.
+`SD32_CHECK` is not implied: with `SD32_CHECK = 0` a driven `sd[3:2]` is S-07 and, under
+`STRICT`, REQ-11.
 
 ## 10. Parameters
 
@@ -386,15 +468,17 @@ REQ-16. `STRICT` implies `STRETCH = 0`, `SD_SKEW = 0`, `RX_AMB = 0`, `EOT_CHECK 
 | `DOC_VERSION` | 0 | 0 master, 1 earlgrey_1.0.0 (D-1) | n/a |
 | `STRICT` | 0 | single default reading | 0 |
 | `STRETCH` | 1 | lengthened SCK phases are specification-clean (A-04) | 1 |
-| `SD_SKEW` | 1 | `sd_o[0]` may change one line off the launch edge when the adjacent phase exceeds one line (A-06) | 1 |
+| `SD_SKEW` | 1 | 1: `sd_o[0]` is forced only on `E_n - 1` and `E_n`; 0: on the whole default window (A-06) | 1 |
 | `RX_AMB` | 1 | both sampling instants of `fullcyc` = 1 (A-08) | 1 |
-| `EOT_CHECK` | 1 | REQ-08 and REQ-16 in the specification layer on `eot` (A-10) | see 11.4 |
-| `RX_CHECK` | 1 | REQ-13 and REQ-14 evaluated; 0 removes 131 flip-flops | n/a |
+| `EOT_CHECK` | 0 | 1: REQ-08, REQ-16 and REQ-18 (b) in the specification layer on `eot` (A-10) | 0 |
+| `SD32_CHECK` | 1 | REQ-12 in the specification layer; class R, figures only (A-09) | 0 (see REQ-12) |
+| `RX_CHECK` | 1 | REQ-13 and REQ-14 evaluated; 0 removes the RX candidate words | n/a |
 | `CMD_LAT_DEF` | 0 | S-01: lines from a COMMAND write to the fall of `csb`; silent layer only | any |
 
-No parameter introduces a numeric bound into the specification layer. Every number in the
-specification layer is a value of the text: `CLKDIV+1`, `CSNLEAD+1`, `CSNTRAIL+1`, `CSNIDLE+1`,
-`8 (LEN+1)`; the one-line tolerance of `SD_SKEW` widens the admitted set.
+Under the default parameters every number in the specification layer is a value of the text:
+`CLKDIV+1`, `CSNLEAD+1`, `CSNTRAIL+1`, `CSNIDLE+1`, `8 (LEN+1)`. `EOT_CHECK = 1` imports the
+16-line quiet interval of INT section 1, item 6 as a deadline; it is off by default for that
+reason.
 
 ## 11. Exclusions and known limits
 
@@ -408,18 +492,26 @@ adopted: `sd_o[0]` while `csb = 1`; `sd_o[0]` between `F` and the first leading 
 1`; `sd_o[3:1]`; `sd_en[0]` while `csb = 1`; `sd_i[0]`, `sd_i[3:2]`; the pins after the `eot`
 line.
 
-11.3 With `STRETCH = 1` a phase of any length is admitted, at any position of the pulse train.
-The documentation ties stalls to byte transfers (ToO-DD "Stall") but gives no pin-level rule; a
-finding that needs the position of a stall is outside the specification layer.
+11.3 Blind spots of the default specification layer (each is reported on the silent layer;
+`silent_defaults.md` section 5):
+* `STRETCH = 1`: a phase of any length is admitted, at any position of the pulse train. A wrong
+  divider in the slow direction (for example `CLKDIV = 0` with every phase 3 lines) is
+  specification-clean and is reported as S-05 only. The documentation ties stalls to byte
+  transfers (ToO-DD "Stall") and to a stall indication, but gives no pin-level rule. An S-05
+  finding with `st_txstall = st_rxstall = 0` on every line is a candidate specification finding
+  and is to be reviewed against RG `CONFIGOPTS.CLKDIV`.
+* `SD_SKEW = 1`: any `sd_o[0]` value is admitted off the lines `E_n - 1`, `E_n`. A data line that
+  is misaligned by one line at `CLKDIV = 1`, or late in a lengthened phase, is S-06 only.
+* `EOT_CHECK = 0`: a command that is never executed and a word that is never read are S-14 only.
+* No latency from a COMMAND write to the fall of `csb` is a violation (S-01).
 
-11.4 REQ-08 and REQ-16 use the end of the test as a deadline. The text gives none. A finding that
-carries only REQ-08 or REQ-16 is to be reproduced with a longer trace (later `eot`) before it is
-reported as a specification violation; with `EOT_CHECK = 0` both are silent (S-14).
+11.4 Binding rule for `EOT_CHECK = 1`. REQ-08, REQ-16 and REQ-18 (b) then use the harness
+deadline of 16 quiet lines, which the text does not contain. A finding that carries only these
+bits is not a specification violation until it has been reproduced with the `eot` line moved
+later by at least the length of the longest transaction of the configuration, and it is to be
+reported as conditional on the harness deadline.
 
-11.5 When `H = 1` exact alignment of `sd_o[0]` with the launch edge is forced also in a
-lengthened phase. A design that lengthens every phase and launches one line late would be
-reported; such a design contradicts REQ-02's period statement in every unlengthened phase, and no
-reading of the text supports it (A-06, item 4).
-
-11.6 REQ-13 admits the two instants of `fullcyc` = 1 independently per bit. A read word that
+11.5 REQ-13 admits the two instants of `fullcyc` = 1 independently per bit. A read word that
 mixes the instants is accepted in the specification layer (S-13 reports any use of `b_n`).
+
+11.6 A `csb` or `st_active` that never returns yields no verdict (7a); it is never a violation.

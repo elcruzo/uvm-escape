@@ -9,22 +9,31 @@
 // Contract conditions: INTERFACE.md section 6       (oob_id[i]    <=> O(i+1),    i = 0..5)
 // Reference model with identical per-line semantics: spec_spi_host/spi_host_spec_model.py.
 //
+// Revision 2 applies spec_spi_host/AUDIT_01.md section 4.
+//
 // 1. Layers.
 //    1.1 spec_viol / req_viol: the trace contradicts the documentation under every admissible
 //        reading. Timing parameters of the text that are stated as minima (CSNLEAD, CSNTRAIL,
 //        CSNIDLE) are enforced as minima; the SCK half period is enforced as a minimum (stall
 //        readings, STRETCH); the latency from a COMMAND write to the pins is unbounded; sd_o[0]
-//        is judged in the lines around each sampling edge (SD_SKEW); received data is judged
-//        against both sampling instants that FULLCYC = 1 admits (RX_AMB).
+//        is judged on the line of each sampling edge and on the line before it only (SD_SKEW);
+//        received data is judged against both sampling instants that FULLCYC = 1 admits
+//        (RX_AMB); the end of the test is not a deadline (EOT_CHECK = 0).
 //    1.2 silent_viol / silent_id: deviation from the default reading (silent_defaults.md)
 //        without a specification violation.
-//    1.3 STRICT = 1: the default reading is the only reading; every silent deviation except
-//        S-14 sets spec_viol (requirements.md 9.3) and the silent outputs stay 0.
+//    1.3 STRICT = 1: the default reading is the only reading; every silent deviation sets
+//        spec_viol (requirements.md 9.3) and the silent outputs stay 0.
 //    1.4 After the first specification violation the verdict state is frozen. After cfg_oob no
 //        verdict is produced. After the eot line all outputs are frozen (an event after eot
 //        sets O4).
 //    1.5 exp_csb / exp_sck / exp_sd0: prediction of the default reading for the current line
 //        from the history and the events of the current line; exp_valid = {sd0, sck, csb}.
+//    1.6 verdict_valid: an admissible eot line has been judged. While it is 0 the trace has no
+//        clean verdict (a spec_viol already raised stands). open_id names what is still open:
+//        a csb or st_active that never returns keeps eot inadmissible and is NOT a violation;
+//        the harness must treat such a trace as unjudged (requirements.md 7a).
+//    1.7 viol_prev: the check of the line before a sampling edge is made on the edge line; the
+//        violation then concerns the previous line (requirements.md 9.2).
 // 2. Sampling (INTERFACE.md section 4): the inputs hold trace line i during cycle i; the verdict
 //    of line i is registered at the rising edge that ends cycle i.
 // 3. st_txstall, st_rxstall, st_active never serve as a time reference.
@@ -35,9 +44,10 @@ module spi_host_spec_oracle #(
   parameter int DOC_VERSION = 0,     // 0: master documentation; 1: earlgrey_1.0.0 documentation
   parameter bit STRICT      = 1'b0,  // 1: single default reading
   parameter bit STRETCH     = 1'b1,  // 1: lengthened SCK phases are specification-clean (A-04)
-  parameter bit SD_SKEW     = 1'b1,  // 1: sd_o[0] may change one line off the launch edge (A-06)
+  parameter bit SD_SKEW     = 1'b1,  // 1: sd_o[0] forced on lines E-1 and E only (A-06)
   parameter bit RX_AMB      = 1'b1,  // 1: FULLCYC = 1 admits both sampling instants (A-08)
-  parameter bit EOT_CHECK   = 1'b1,  // 1: REQ-08 / REQ-16 in the specification layer at eot (A-10)
+  parameter bit EOT_CHECK   = 1'b0,  // 1: REQ-08 / REQ-16 / REQ-18(b) in the specification layer at eot (A-10)
+  parameter bit SD32_CHECK  = 1'b1,  // 1: REQ-12 (figures only) in the specification layer (A-09)
   parameter bit RX_CHECK    = 1'b1,  // 0: REQ-13 / REQ-14 not evaluated, RX storage removed
   parameter int CMD_LAT_DEF = 0      // S-01: default lines from a COMMAND write to the fall of csb
 ) (
@@ -83,7 +93,12 @@ module spi_host_spec_oracle #(
   output logic [2:0]  exp_valid,   // {sd_o[0], sck, csb} determined by the default reading
   output logic        exp_csb,
   output logic        exp_sck,
-  output logic        exp_sd0
+  output logic        exp_sd0,
+  output logic        viol_prev,   // the first violation was established for the line before the
+                                   // one on which spec_viol rose (deferred check, REQ-10)
+  output logic        verdict_valid, // the eot line has been judged and cfg_oob = 0
+  output logic [2:0]  open_id      // obligations open after the last judged line: {st_active = 1,
+                                   // a received word not read, a command not completed}
 );
 
   localparam logic [1:0] LEAD = 2'd0, HI = 2'd1, LO = 2'd2, TRAIL = 2'd3;
@@ -112,7 +127,7 @@ module spi_host_spec_oracle #(
   // ---------------------------------------------------------------------------------------
   // contract bookkeeping (runs until eot)
   logic        first_q, done_q, p_csb_q, p_sck_q, p_sdi_q, p_act_q, fr_q;
-  logic [1:0]  n_tx_q, n_cmd_q;
+  logic [1:0]  n_tx_q, n_cmd_q, n_rise_q, n_rd_q;   // n_rise, n_rd: saturating at 3
   logic [3:0]  be_q, r8_q;
   logic [31:0] w0_q, w1_q;
   logic [1:0]  len0_q, len1_q;
@@ -120,11 +135,13 @@ module spi_host_spec_oracle #(
   logic [4:0]  q_q;
   logic [5:0]  oob_q;
   // verdict state (frozen by a violation or by cfg_oob)
-  logic [1:0]  n_fall_q, n_rise_q, n_rd_q, ph_q;
+  logic [1:0]  n_fall_q, ph_q;
   logic [3:0]  c_q, ic_q, lc0_q, lc1_q, sc_q;
   logic [4:0]  k_q;
   logic        chg_q, seen0_q, seen1_q, b2b_q, rxd0_q, rxd1_q;
-  logic [2:0]  fbad_q;   // deviations on the line of the fall of csb: {sd_en[3:2], sd_en[1:0], sd_o[0]}
+  logic [2:0]  fbad_q;   // deviations from the default reading on the previous line:
+                         // {sd_en[3:2], sd_en[1:0], sd_o[0]}
+  logic        vprev_q;
   logic [31:0] a0_q, a1_q, b0_q, b1_q;
   logic        spec_q;
   logic [18:0] req_q;
@@ -141,8 +158,8 @@ module spi_host_spec_oracle #(
   assign idlemin  = clkdiv[0] ? {({1'b0, csnidle[1:0]}  + 3'd1), 1'b0} : {1'b0, ({1'b0, csnidle[1:0]}  + 3'd1)};
 
   logic       s_lead, s_half;
-  assign s_lead = SKEW_ON;
-  assign s_half = SKEW_ON & clkdiv[0];
+  assign s_lead = 1'b0;   // no-skew forced ranges (SD_SKEW = 0 or STRICT)
+  assign s_half = 1'b0;
 
   logic       sd0, sdi, stall, psck;
   logic [2:0] nev;
@@ -219,7 +236,9 @@ module spi_host_spec_oracle #(
 
   logic [18:0] req, req_x, e_req;
   logic [13:0] sil;
-  logic [1:0]  n_fall_d, n_rise_d, n_rd_d, ph_d, nbid;
+  logic [1:0]  n_fall_d, ph_d, nbid;
+  logic        samp, enk, sdc_f, prev_x;
+  logic [1:0]  enc_f;
   logic [3:0]  c_d, ic_d, lc0_d, lc1_d, sc_d;
   logic [4:0]  k_d;
   logic        chg_d, seen0_d, seen1_d, b2b_d;
@@ -240,8 +259,6 @@ module spi_host_spec_oracle #(
     sil      = 14'd0;
     e_req    = 19'd0;
     n_fall_d = n_fall_q;
-    n_rise_d = n_rise_q;
-    n_rd_d   = n_rd_q;
     ph_d     = ph_q;
     c_d      = c_q;
     k_d      = k_q;
@@ -253,7 +270,9 @@ module spi_host_spec_oracle #(
       else                 lc1_d = 4'd1;
     end
     chg_d      = chg_q;
-    fbad_d     = fbad_q;
+    samp       = 1'b0;   // this line carries a sampling edge
+    enk        = 1'b0;   // SD_SKEW = 1: the enables are forced on this line
+    prev_x     = 1'b0;
     sc_d       = sat4(sc_q);
     sdc_on     = 1'b0;
     sdc_exp    = 1'b0;
@@ -294,7 +313,8 @@ module spi_host_spec_oracle #(
           req[R04] = 1'b1;
         end else begin
           if ((n_rise_q != 2'd0) && (ic_q < idlemin)) req[R07] = 1'b1;
-          if ((sck != cpol) || (psck != cpol)) req[R01] = 1'b1;
+          if (sck != cpol)       req[R01] = 1'b1;
+          else if (psck != cpol) sil[S09] = 1'b1;
           if (!lat_ge) sil[S01] = 1'b1;
           if (chg_q && (sc_q < idlemin)) sil[S09] = 1'b1;
           if ((n_fall_q == 2'd1) && !(seen0_q || st_active)) req[R18] = 1'b1;
@@ -303,7 +323,6 @@ module spi_host_spec_oracle #(
             sdc_exp    = txbit(w_idle, 5'd0);
             sdc_forced = !s_lead;
             enc        = s_lead ? 2'd1 : 2'd2;
-            fbad_d     = {sd_en[3:2] != 2'b00, sd_en[1:0] != 2'b01, sd0 != txbit(w_idle, 5'd0)};
           end else begin
             enc = 2'd1;
           end
@@ -331,15 +350,8 @@ module spi_host_spec_oracle #(
             c_d = sat4(c_q);
           end else begin
             if (c_q < leadmin) req[R05] = 1'b1;
-            if (!cpha && s_lead && (c_q == 4'd1)) begin
-              // the line of the fall of csb was the line before the sampling edge
-              if (fbad_q[0]) begin
-                req[R09] = 1'b1;
-                req[R10] = 1'b1;
-              end
-              if (fbad_q[1]) req[R11] = 1'b1;
-              if (fbad_q[2]) req[R12] = 1'b1;
-            end
+            samp       = !cpha;
+            enk        = !cpha;
             sdc_on     = 1'b1;
             sdc_exp    = txbit(w_txn, 5'd0);
             sdc_forced = !cpha || !s_half;
@@ -364,6 +376,7 @@ module spi_host_spec_oracle #(
             end
             sdc_on  = 1'b1;
             sdc_exp = txbit(w_txn, k_q);
+            enk     = cpha ? (k_q != 5'd0) : !last;
             if (!cpha) begin
               sdc_forced = 1'b0;
               enc        = last ? 2'd1 : 2'd2;
@@ -375,6 +388,8 @@ module spi_host_spec_oracle #(
           end else begin
             if (c_q < {2'd0, half}) req[R02] = 1'b1;
             sdc_on = 1'b1;
+            samp   = cpha;
+            enk    = cpha || !last;
             if (!cpha) begin
               sdc_exp    = txbit(w_txn, last ? k_q : (k_q + 5'd1));
               sdc_forced = !last && !s_half;
@@ -410,6 +425,7 @@ module spi_host_spec_oracle #(
               sdc_forced = 1'b0;
             end
             enc = 2'd2;
+            enk = 1'b1;
             c_d = sat4(c_q);
           end else begin
             if (c_q < {2'd0, half}) req[R02] = 1'b1;
@@ -417,6 +433,8 @@ module spi_host_spec_oracle #(
             sdc_exp    = txbit(w_txn, k_q);
             sdc_forced = !cpha || !s_half;
             enc        = 2'd2;
+            samp       = !cpha;
+            enk        = 1'b1;
             if (!cpha) begin
               a_we    = 1'b1;
               b_we    = 1'b1;
@@ -439,7 +457,6 @@ module spi_host_spec_oracle #(
           end else if (csb) begin
             if (c_q < trailmin) req[R06] = 1'b1;
             en31_sil = 1'b1;
-            n_rise_d = n_rise_q + 2'd1;
             ic_d     = 4'd1;
           end else begin
             if (c_q == trailmin) sil[S04] = 1'b1;
@@ -454,22 +471,46 @@ module spi_host_spec_oracle #(
     end
 
     // ---- data line and output enables
+    // SD_SKEW = 1: sd_o[0] is forced on the line of each sampling edge (here) and on the line
+    // before it (deferred: fbad_q); the enables are forced from the first sampling edge to the
+    // last (enk) and on the line before the first (deferred).
+    sdc_f  = SKEW_ON ? samp : sdc_forced;
+    enc_f  = (enc == 2'd0) ? 2'd0 : (SKEW_ON ? (enk ? 2'd2 : 2'd1) : enc);
+    fbad_d = 3'd0;
     if (sdc_on && (sd0 != sdc_exp)) begin
-      if (sdc_forced) begin
+      fbad_d[0] = 1'b1;
+      if (sdc_f) begin
         req[R09] = 1'b1;
         req[R10] = 1'b1;
       end else begin
         sil[S06] = 1'b1;
       end
     end
-    if (enc != 2'd0) begin
+    if (enc_f != 2'd0) begin
       if (sd_en[1:0] != 2'b01) begin
-        if (enc == 2'd2) req[R11] = 1'b1;
-        else             sil[S07] = 1'b1;
+        fbad_d[1] = 1'b1;
+        if (enc_f == 2'd2) req[R11] = 1'b1;
+        else               sil[S07] = 1'b1;
       end
       if (sd_en[3:2] != 2'b00) begin
-        if (enc == 2'd2) req[R12] = 1'b1;
-        else             sil[S07] = 1'b1;
+        fbad_d[2] = 1'b1;
+        if ((enc_f == 2'd2) && SD32_CHECK) req[R12] = 1'b1;
+        else                               sil[S07] = 1'b1;
+      end
+    end
+    if (SKEW_ON && samp) begin
+      if (fbad_q[0]) begin
+        req[R09] = 1'b1;
+        req[R10] = 1'b1;
+        prev_x   = 1'b1;
+      end
+      if (fbad_q[1]) begin
+        req[R11] = 1'b1;
+        prev_x   = 1'b1;
+      end
+      if (fbad_q[2] && SD32_CHECK) begin
+        req[R12] = 1'b1;
+        prev_x   = 1'b1;
       end
     end
     if (en31_sil && (sd_en[3:1] != 3'd0)) sil[S07] = 1'b1;
@@ -528,18 +569,17 @@ module spi_host_spec_oracle #(
           else        req[R13] = 1'b1;
         end
       end
-      n_rd_d = (n_rd_q == 2'd3) ? 2'd3 : (n_rd_q + 2'd1);
     end
 
     // ---- end of test
     nbid      = {1'b0, (n_cmd_q >= 2'd1) && bid0_q} + {1'b0, (n_cmd_q == 2'd2) && bid1_q};
     seen_last = (ncmd == 2'd2) ? seen1_d : seen0_d;
     if (eot) begin
-      if (n_rise_d < ncmd) e_req[R08] = 1'b1;
-      if (n_rd_d < nbid)   e_req[R16] = 1'b1;
+      if (n_rise_q < ncmd) e_req[R08] = 1'b1;
+      if (n_rd_q < nbid)   e_req[R16] = 1'b1;
+      if ((ncmd != 2'd0) && (n_rise_q >= ncmd) && !seen_last) e_req[R18] = 1'b1;
       if (EOT_CHECK || STRICT) req = req | e_req;
       else if (e_req != 19'd0) sil[S14] = 1'b1;
-      if ((ncmd != 2'd0) && (n_rise_d >= ncmd) && !seen_last) req[R18] = 1'b1;
     end
 
     // ---- STRICT: the default reading is the only reading
@@ -619,6 +659,7 @@ module spi_host_spec_oracle #(
       k_q      <= 5'd0;
       chg_q    <= 1'b0;
       fbad_q   <= 3'd0;
+      vprev_q  <= 1'b0;
       seen0_q  <= 1'b0;
       seen1_q  <= 1'b0;
       b2b_q    <= 1'b0;
@@ -637,13 +678,12 @@ module spi_host_spec_oracle #(
       // ---- verdict state
       if (run) begin
         if (req_x != 19'd0) begin
-          spec_q <= 1'b1;
-          req_q  <= req_q | req_x;
+          spec_q  <= 1'b1;
+          req_q   <= req_q | req_x;
+          vprev_q <= prev_x;
         end else begin
           if (!STRICT) sil_q <= sil_q | sil;
           n_fall_q <= n_fall_d;
-          n_rise_q <= n_rise_d;
-          n_rd_q   <= n_rd_d;
           ph_q     <= ph_d;
           c_q      <= c_d;
           k_q      <= k_d;
@@ -692,6 +732,8 @@ module spi_host_spec_oracle #(
         fr_q <= 1'b1;
         r8_q <= 4'd1;
       end
+      if (!p_csb_q && csb && (n_rise_q != 2'd3)) n_rise_q <= n_rise_q + 2'd1;
+      if (rx_rd && (n_rd_q != 2'd3))             n_rd_q   <= n_rd_q + 2'd1;
       p_csb_q <= csb;
       p_sck_q <= sck;
       p_sdi_q <= sdi;
@@ -710,6 +752,9 @@ module spi_host_spec_oracle #(
   assign silent_viol = |sil_q;
   assign oob_id      = oob_q;
   assign cfg_oob     = |oob_q;
+  assign viol_prev     = vprev_q;
+  assign verdict_valid = done_q & ~(|oob_q);
+  assign open_id       = {p_act_q, (n_rd_q < nbid), (n_rise_q < n_cmd_q) | ~p_csb_q};
 
   // default-reading prediction for the current line
   logic e_lead, e_half, e_trail;

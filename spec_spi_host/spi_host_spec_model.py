@@ -24,8 +24,8 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."
 import spi_host_trace as T  # noqa: E402
 
 N_REQ, N_SIL, N_OOB = 19, 14, 6
-PARAM_DEFAULT = dict(DOC_VERSION=0, STRICT=0, STRETCH=1, SD_SKEW=1, RX_AMB=1, EOT_CHECK=1,
-                     RX_CHECK=1, CMD_LAT_DEF=0)
+PARAM_DEFAULT = dict(DOC_VERSION=0, STRICT=0, STRETCH=1, SD_SKEW=1, RX_AMB=1, EOT_CHECK=0,
+                     SD32_CHECK=1, RX_CHECK=1, CMD_LAT_DEF=0)
 LEAD, HI, LO, TRAIL = 0, 1, 2, 3
 CSAT = 15           # saturation of the 4-bit line counters
 QSAT = 16           # saturation of the end-of-test quiet counter
@@ -86,14 +86,16 @@ class Oracle:
         self.len = [0, 0]
         self.bid = [0, 0]
         self.q, self.fr, self.r8 = QSAT, 0, 0
+        self.n_rise = self.n_rd = 0          # raw counts, saturating at 3
         self.oob_id = 0
         # verdict state (frozen by a violation or by cfg_oob)
-        self.n_fall = self.n_rise = self.n_rd = 0
+        self.n_fall = 0
+        self.viol_prev = 0
         self.ph, self.c, self.k = LEAD, 0, 0
         self.ic = 0
         self.lc = [0, 0]
         self.chg, self.sc = 0, 0
-        self.fbad = 0                # deviations on the line of the fall of csb (deferred check)
+        self.fbad = 0                # deviations from the default reading on the previous line
         self.seen = [0, 0]
         self.b2b = 0
         self.A = [0, 0]
@@ -217,6 +219,10 @@ class Oracle:
             self.r8 = min(8, self.r8 + 1)
         elif self.p_csb == 0 and csb == 1:
             self.fr, self.r8 = 1, 1
+        if self.p_csb == 0 and csb == 1:
+            self.n_rise = min(3, self.n_rise + 1)
+        if rx_rd:
+            self.n_rd = min(3, self.n_rd + 1)
         self.p_csb, self.p_sck, self.p_sdi, self.p_act = csb, sck, sdi, act
         self.first = 0
         if eot:
@@ -224,7 +230,12 @@ class Oracle:
         return self._out(exp)
 
     def _out(self, exp):
-        return dict(exp_valid=exp[0], exp_csb=exp[1], exp_sck=exp[2], exp_sd0=exp[3],
+        nbid = sum(self.bid[i] for i in range(self.n_cmd))
+        open_id = (int(self.n_rise < self.n_cmd or self.p_csb == 0) | (int(self.n_rd < nbid) << 1)
+                   | (self.p_act << 2))
+        return dict(viol_prev=self.viol_prev, verdict_valid=int(self.done and not self.oob_id),
+                    open_id=open_id,
+                    exp_valid=exp[0], exp_csb=exp[1], exp_sck=exp[2], exp_sd0=exp[3],
                     spec_viol=self.spec_viol, req_viol=self.req_viol,
                     silent_viol=int(self.silent_id != 0), silent_id=self.silent_id,
                     cfg_oob=int(self.oob_id != 0), oob_id=self.oob_id)
@@ -236,48 +247,31 @@ class Oracle:
         half, leadmin, trailmin, idlemin = self.derived()
         LAT, STRICT = P["CMD_LAT_DEF"], P["STRICT"]
         skew = P["SD_SKEW"] and not STRICT
-        s_lead = 1 if skew else 0
-        s_half = 1 if (skew and half > 1) else 0
+        sd32 = P["SD32_CHECK"]
         stretch_ok = P["STRETCH"] and not STRICT
         sck, csb = L.sck, L.csb
         sd0, sd_en, sdi = L.sd_o & 1, L.sd_en & 0xF, (L.sd_i >> 1) & 1
         act, stall = L.st_active, (L.st_txstall | L.st_rxstall)
         req = sil = 0
         ncmd = self.n_cmd + cmd_wr
-        len_e, bid_e = list(self.len), list(self.bid)
-        if cmd_wr:
-            len_e[self.n_cmd] = evd["C"][1] & 3
-            bid_e[self.n_cmd] = int((evd["C"][2] & 3) == 3)
         # next-state defaults
-        n_fall, n_rise, ph, c, k = self.n_fall, self.n_rise, self.ph, self.c, self.k
+        n_fall, ph, c, k = self.n_fall, self.ph, self.c, self.k
         c_inc = min(CSAT, c + 1)
         ic = min(CSAT, self.ic + 1)
         lc = [min(CSAT, x + 1) for x in self.lc]
         if cmd_wr:
             lc[self.n_cmd] = 1
-        chg, sc, fbad = self.chg, min(CSAT, self.sc + 1), self.fbad
+        chg, sc = self.chg, min(CSAT, self.sc + 1)
+        chk = dict(sd=None, en=None, samp=False)
         A, B, rxd = list(self.A), list(self.B), list(self.rxd)
 
         def sd_check(expbit, forced):
-            nonlocal req, sil
-            if sd0 != expbit:
-                if forced:
-                    req |= R(9, 10)
-                else:
-                    sil |= R(6)
+            """Compare sd_o[0] with the default reading; `forced`: forced without SD_SKEW."""
+            chk["sd"] = (expbit, forced)
 
-        def en_check(forced):
-            nonlocal req, sil
-            if (sd_en & 3) != 1:
-                if forced:
-                    req |= R(11)
-                else:
-                    sil |= R(7)
-            if (sd_en >> 2) != 0:
-                if forced:
-                    req |= R(12)
-                else:
-                    sil |= R(7)
+        def en_check(forced, forced_skew=False):
+            """Compare sd_en with 0001; forced without / with SD_SKEW."""
+            chk["en"] = (forced, forced_skew)
 
         def setbit(word, kk, v):
             return (word & ~(1 << pos(kk))) | (v << pos(kk))
@@ -316,8 +310,10 @@ class Oracle:
                 else:
                     if self.n_rise > 0 and self.ic < idlemin:
                         req |= R(7)
-                    if sck != cpol or psck != cpol:
+                    if sck != cpol:
                         req |= R(1)
+                    elif psck != cpol:
+                        sil |= R(9)
                     if lce < LAT:
                         sil |= R(1)
                     if self.chg and self.sc < idlemin:
@@ -325,10 +321,8 @@ class Oracle:
                     if self.n_fall == 1 and not (self.seen[0] or act):
                         req |= R(18)
                     if cpha == 0:
-                        sd_check(txbit(self.w[j], 0), s_lead == 0)
-                        en_check(s_lead == 0)
-                        fbad = (int(sd0 != txbit(self.w[j], 0)) | (int((sd_en & 3) != 1) << 1)
-                                | (int((sd_en >> 2) != 0) << 2))
+                        sd_check(txbit(self.w[j], 0), True)
+                        en_check(True)
                     else:
                         en_check(False)
                 n_fall = self.n_fall + 1
@@ -344,24 +338,17 @@ class Oracle:
                     if c0 == leadmin:
                         sil |= R(3)
                     if cpha == 0:
-                        sd_check(txbit(word, 0), c0 >= s_lead)
-                        en_check(c0 >= s_lead)
+                        sd_check(txbit(word, 0), True)
+                        en_check(True)
                     else:
                         en_check(False)
                     c = c_inc
                 else:
                     if c0 < leadmin:
                         req |= R(5)
-                    if cpha == 0 and s_lead and c0 == 1:
-                        # the line of the fall of csb was the line before the sampling edge
-                        if self.fbad & 1:
-                            req |= R(9, 10)
-                        if self.fbad & 2:
-                            req |= R(11)
-                        if self.fbad & 4:
-                            req |= R(12)
-                    sd_check(txbit(word, 0), cpha == 0 or s_half == 0)
-                    en_check(cpha == 0 or s_half == 0)
+                    chk["samp"] = cpha == 0
+                    sd_check(txbit(word, 0), True)
+                    en_check(True, cpha == 0)
                     if cpha == 0:
                         A[j] = setbit(A[j], 0, sdi)
                         B[j] = setbit(B[j], 0, sdi)
@@ -380,23 +367,23 @@ class Oracle:
                             req |= R(2)
                     if cpha == 0:
                         sd_check(txbit(word, self.k), False)
-                        en_check(not last)
+                        en_check(not last, not last)
                     else:
-                        sd_check(txbit(word, self.k), c0 >= s_half)
-                        en_check(c0 >= s_half or self.k > 0)
+                        sd_check(txbit(word, self.k), True)
+                        en_check(True, self.k > 0)
                     c = c_inc
                 else:
                     if c0 < half:
                         req |= R(2)
                     if cpha == 0:
-                        sd_check(txbit(word, self.k if last else self.k + 1),
-                                 (not last) and s_half == 0)
-                        en_check(not last)
+                        sd_check(txbit(word, self.k if last else self.k + 1), not last)
+                        en_check(not last, not last)
                         if fullcyc:
                             B[j] = setbit(B[j], self.k, sdi)
                     else:
+                        chk["samp"] = True
                         sd_check(txbit(word, self.k), True)
-                        en_check(True)
+                        en_check(True, True)
                         A[j] = setbit(A[j], self.k, sdi)
                         B[j] = setbit(B[j], self.k, sdi)
                         if last:
@@ -412,16 +399,17 @@ class Oracle:
                         else:
                             req |= R(2)
                     if cpha == 0:
-                        sd_check(txbit(word, self.k), c0 >= s_half)
+                        sd_check(txbit(word, self.k), True)
                     else:
                         sd_check(txbit(word, self.k - 1), False)
-                    en_check(True)
+                    en_check(True, True)
                     c = c_inc
                 else:
                     if c0 < half:
                         req |= R(2)
-                    sd_check(txbit(word, self.k), cpha == 0 or s_half == 0)
-                    en_check(True)
+                    chk["samp"] = cpha == 0
+                    sd_check(txbit(word, self.k), True)
+                    en_check(True, True)
                     if cpha == 0:
                         A[j] = setbit(A[j], self.k, sdi)
                         B[j] = setbit(B[j], self.k, sdi)
@@ -440,13 +428,50 @@ class Oracle:
                         req |= R(6)
                     if (sd_en >> 1) != 0:
                         sil |= R(7)
-                    n_rise, ic = self.n_rise + 1, 1
+                    ic = 1
                 else:
                     if c0 == trailmin:
                         sil |= R(4)
                     sd_check(txbit(word, klast), False)
                     en_check(False)
                     c = c_inc
+        # ---- data line and output enables. SD_SKEW = 1: sd_o[0] is forced on the line of each
+        # sampling edge and on the line before it (deferred: self.fbad); the enables are forced
+        # from the first sampling edge to the last and on the line before the first (deferred).
+        fbad, prev = 0, 0
+        if chk["sd"] is not None:
+            expbit, f_ns = chk["sd"]
+            if sd0 != expbit:
+                fbad |= 1
+                if (chk["samp"] if skew else f_ns):
+                    req |= R(9, 10)
+                else:
+                    sil |= R(6)
+        if chk["en"] is not None:
+            f_ns, f_sk = chk["en"]
+            forced = f_sk if skew else f_ns
+            if (sd_en & 3) != 1:
+                fbad |= 2
+                if forced:
+                    req |= R(11)
+                else:
+                    sil |= R(7)
+            if (sd_en >> 2) != 0:
+                fbad |= 4
+                if forced and sd32:
+                    req |= R(12)
+                else:
+                    sil |= R(7)
+        if skew and chk["samp"]:
+            if self.fbad & 1:
+                req |= R(9, 10)
+                prev = 1
+            if self.fbad & 2:
+                req |= R(11)
+                prev = 1
+            if (self.fbad & 4) and sd32:
+                req |= R(12)
+                prev = 1
         # ---- status
         if csb == 0 and not act:
             sil |= R(10)
@@ -465,7 +490,6 @@ class Oracle:
         if cmd_wr and self.n_cmd == 1 and self.n_rise == 0 and not (self.p_csb == 0 and csb == 1):
             b2b = 1
         # ---- RXDATA read
-        n_rd = self.n_rd
         if rx_rd:
             rdata = evd["R"][1] & 0xFFFFFFFF
             if self.n_rd == 0:
@@ -490,21 +514,20 @@ class Oracle:
                         sil |= R(13)
                     else:
                         req |= R(13)
-            n_rd = min(3, self.n_rd + 1)
         # ---- end of test
         if eot:
             e_req = 0
-            if n_rise < ncmd:
+            if self.n_rise < ncmd:
                 e_req |= R(8)
             nbid = sum(self.bid[i] for i in range(self.n_cmd))
-            if n_rd < nbid:
+            if self.n_rd < nbid:
                 e_req |= R(16)
+            if ncmd > 0 and self.n_rise >= ncmd and not seen[ncmd - 1]:
+                e_req |= R(18)
             if P["EOT_CHECK"] or STRICT:
                 req |= e_req
             elif e_req:
                 sil |= R(14)
-            if ncmd > 0 and n_rise >= ncmd and not seen[ncmd - 1]:
-                req |= R(18)
         # ---- layers
         if STRICT:
             for sid, rids in STRICT_MAP.items():
@@ -514,9 +537,10 @@ class Oracle:
         if req:
             self.spec_viol = 1
             self.req_viol |= req
+            self.viol_prev = prev
             return
         self.silent_id |= sil
-        self.n_fall, self.n_rise, self.n_rd = n_fall, n_rise, n_rd
+        self.n_fall = n_fall
         self.ph, self.c, self.k, self.ic, self.lc = ph, c, k, ic, lc
         self.chg, self.sc, self.seen, self.b2b, self.fbad = chg, sc, seen, b2b, fbad
         self.A, self.B, self.rxd = A, B, rxd
@@ -543,11 +567,14 @@ class Verdict(tuple):
 def judge_trace(trace, version=None, **params):
     """Returns (violated REQ ids, silent ids, {id: first line}).
 
-    The returned object also carries: has_verdict (an eot line is present), eot_line, cfg_oob,
-    oob_ids, spec_viol, silent_viol, viol_line. The verdict of a trace is the value of the outputs
-    on the eot line (INTERFACE.md section 3); a trace without eot has no verdict and the ids
-    returned are those accumulated up to its last line. With cfg_oob the verdict is outside the
-    contract."""
+    The returned object also carries: has_verdict (verdict_valid: an eot line was judged and
+    cfg_oob = 0), eot_line, cfg_oob, oob_ids, spec_viol, silent_viol, viol_line (the line the
+    first violation concerns: the line on which spec_viol rose, raised_line, minus viol_prev),
+    open_ids (obligations open after the last judged line: 'command' = a command not completed
+    or csb = 0, 'rx_word' = a received word not read, 'active' = st_active = 1). The verdict of a
+    trace is the value of the outputs on the eot line (INTERFACE.md section 3). A trace without
+    an admissible eot has NO VERDICT (has_verdict False): the oracle cannot judge whether the
+    open obligations would have been met; the ids returned are those accumulated so far."""
     outs = run(trace, version, **params)
     first, eot_line = {}, None
     pr = ps = po = 0
@@ -564,28 +591,41 @@ def judge_trace(trace, version=None, **params):
     req = ids_of(last["req_viol"], "REQ-") if last else []
     sil = ids_of(last["silent_id"], "S-") if last else []
     oob = [x.replace("O0", "O") for x in ids_of(last["oob_id"], "O")] if last else []
-    viol_line = min([first[r] for r in req], default=None)
-    return Verdict(req, sil, first, has_verdict=eot_line is not None, eot_line=eot_line,
-                   cfg_oob=bool(oob), oob_ids=oob, spec_viol=bool(req), silent_viol=bool(sil),
-                   viol_line=viol_line)
+    raised = min([first[r] for r in req], default=None)
+    viol_line = None if raised is None else raised - last["viol_prev"]
+    if viol_line is not None:
+        for r in req:
+            first[r] = viol_line
+    open_ids = [n for b, n in enumerate(("command", "rx_word", "active"))
+                if last and (last["open_id"] >> b) & 1]
+    return Verdict(req, sil, first, has_verdict=bool(last and last["verdict_valid"]),
+                   eot_line=eot_line, cfg_oob=bool(oob), oob_ids=oob, spec_viol=bool(req),
+                   silent_viol=bool(sil), viol_line=viol_line, raised_line=raised,
+                   open_ids=open_ids)
 
 
 def det_mask(trace, version=None, **params):
     """For each line: the set of pin bits whose single inversion on that line (all other values
-    unchanged) sets spec_viol on that same line, given the unmodified history. Pin names:
+    unchanged) yields a first violation attributed to that line (spec_viol on that line, or on
+    the next line with viol_prev = 1), given the unmodified history. Pin names:
     'csb', 'sck', 'sd_o0', 'sd_en0'..'sd_en3'."""
     p = dict(params)
     if "DOC_VERSION" not in p:
         p["DOC_VERSION"] = version_id(version if version is not None else trace.version)
     o = Oracle(trace.cfg, **p)
     res = []
-    for l in trace.lines:
+    for i, l in enumerate(trace.lines):
         d = set()
         if not o.halted():
             for name in PINS:
                 o2 = o.clone()
                 if o2.step(flip(l, name))["spec_viol"]:
-                    d.add(name)
+                    if not o2.viol_prev:
+                        d.add(name)
+                elif i + 1 < len(trace.lines):
+                    r = o2.step(trace.lines[i + 1])
+                    if r["spec_viol"] and r["viol_prev"]:
+                        d.add(name)          # deferred check: attributed to this line
         res.append(d)
         o.step(l)
     return res
@@ -631,6 +671,8 @@ def build_trace(cfg, cmds, version="master", lat_def=0, rng=None, **kn):
       en            0: sd_en = 0001 while csb = 0, 0000 otherwise; 1: forced range only, random
                     elsewhere; 2: sd_en[0] = 1 on every line
       skew_tol      value of the oracle parameter SD_SKEW assumed by en = 1 (default 1)
+      sdmin         1: sd_o[0] random, 2: inverted, on every line of a transaction other than the
+                    line of each sampling edge and the line before it (admissible with SD_SKEW)
       sck_pre       None or line at which sck first shows CPOL = 1 (earlier lines 0)
       active        'auto' (default): st_active = !csb, and held between the two transactions
                     when the second COMMAND write precedes the first rise of csb; 'csb':
@@ -725,8 +767,11 @@ def build_trace(cfg, cmds, version="master", lat_def=0, rng=None, **kn):
         if sk < 0 and cpha == 0 and launch[0] < F and launch[0] < len(lines):
             lines[launch[0]].sd_o = (lines[launch[0]].sd_o & 0xE) | txbit(cm["data"], 0)
         tol = kn.get("skew_tol", 1)
-        first_forced = (F + (1 if (tol and leadmin + leadx[j] > 1) else 0)) if cpha == 0 else \
-            (Le[0] + (1 if (tol and half > 1) else 0))
+        E0 = Le[0] if cpha == 0 else Te[0]
+        first_forced = (E0 - 1) if tol else (F if cpha == 0 else Le[0])
+        samp_lines = set()
+        for e in (Le if cpha == 0 else Te):
+            samp_lines.update((e - 1, e))
         last_forced = Le[-1] if cpha == 0 else Te[-1]
         dv = rng.getrandbits(1)
         for i, s in enumerate(seq):
@@ -736,6 +781,8 @@ def build_trace(cfg, cmds, version="master", lat_def=0, rng=None, **kn):
                 b0 = rng.getrandbits(1) if junk else 0
             else:
                 b0 = txbit(cm["data"], nl - 1)
+            if kn.get("sdmin") and t not in samp_lines:
+                b0 = 1 - b0 if kn["sdmin"] == 2 else rng.getrandbits(1)
             if en_mode == 1:
                 en = 1 if first_forced <= t <= last_forced else rng.getrandbits(4)
             else:

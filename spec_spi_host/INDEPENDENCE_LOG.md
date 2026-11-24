@@ -61,9 +61,10 @@ statement from it is used only where it concerns a pin, a register or a document
 | 3.3 | "hold `SCK` low for at least `csnlead` + 1 timeslices" (Basic Operation) | A-02 | agrees with the minimum reading of the user-level text; adds nothing |
 | 3.4 | "Transient stalls only occur for Quad-mode segments", "no known mechanism for transient stalls at these speeds" (Bubbles in the Data Pipeline) | A-04 | the reading "no pause in the slice"; kept on the silent layer (S-05, S-12) |
 | 3.5 | "the FSM immediately stalls" at a byte transfer (Stall) | requirements 11.3 | named as not enforced |
+| 3.10 | timeslice formula and the text "repeatedly counts down from `CONFIGOPTS.CLKDIV` to 0", with its figure (Clock Divider) | A-03 (iv) | fourth, self-contradictory statement of the half period; discarded |
 | 3.6 | "`full_cyc_i`: ... input data are sampled from `sd_i` whenever new data is shifted out to `sd_o`" (Shift Register) | A-08 | agrees with the figure of "Full-Cycle Sampling"; adds nothing |
 | 3.7 | Figure "Shift Register During Standard SPI Transaction": `sd_o[0]`, `sd_i[1]`, `rx_data_o` 0xcf | self-test D8, A-19 | numeric example reproduced (pins only) |
-| 3.8 | Figure of "Basic Operation": lead, trail and idle of two columns | self-test D11 | timing relation reproduced |
+| 3.8 | Figure of "Basic Operation": lead, trail and idle of two columns | self-test D11 | timing relation reproduced. The figure states no configuration; the self-test assumes `CSNLEAD = CSNTRAIL = CSNIDLE = 1`. Under `CSN* = 0` the same figure shows margins above the minimum. The check supports neither reading over the other. |
 | 3.9 | "It is assumed that the input data-words and byte enables have already been byte-swapped at the IP top level" (Byte Select) | A-19 | explains why 3.7 does not contradict REQ-09 |
 
 Not used: the FSM state diagram and state names, the counters (`clk_cntr_q`, `wait_cntr_q`,
@@ -95,3 +96,20 @@ None.
 
 Yosys, Verilator, Icarus Verilog and SymbiYosys were run on `spi_host_spec_oracle.sv` and on test
 benches written for this deliverable only. No simulation of any other design was run.
+
+## 7. Revision 2
+
+7.1 Additional file read: `spec_spi_host/AUDIT_01.md` (the audit of revision 1), in full. It
+contains documentation-derived content and the results of probes run on the revision 1 oracle; no
+RTL or DV content.
+
+7.2 Correction to 1.5. The permission to read `docs/AUDIT_E06.md` sections 6 and 9 came from the
+commissioning brief, not from INTERFACE.md section 9, which does not list that file. The audit
+could not verify it from the files open to it (audit 6.3). The exposure is as described in 2.3
+and 4.1.
+
+7.3 Passages of the documentation re-read for the revision: ToO-DD "Clock Divider" (formula and
+figure, for A-03); ToO "Stall Conditions"; PG "Per-target Configuration" in both versions; the
+`diff` of the two `spi_host.hjson` files and of the two `README.md` files (for D-12..D-16).
+
+7.4 No forbidden file was opened during the revision. No network access was used.

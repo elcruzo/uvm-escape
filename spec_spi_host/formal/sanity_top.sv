@@ -1,7 +1,8 @@
 // Formal sanity wrapper for spi_host_spec_oracle (not part of the oracle).
 // bmc.sby:   output consistency assertions, all inputs free, bounded.
 // reach.sby: with REACH defined, the assertion "no clean verdict" must FAIL: a trace exists with
-//            one executed command, one RXDATA read, eot, no spec_viol, no silent_viol, no cfg_oob.
+//            one executed command, one RXDATA read, verdict_valid, no open obligation, no
+//            spec_viol, no silent_viol.
 `default_nettype none
 module sanity_top (
   input wire clk, input wire cpol, cpha, fullcyc,
@@ -14,7 +15,8 @@ module sanity_top (
 );
   reg rst_n = 1'b0;
   always @(posedge clk) rst_n <= 1'b1;
-  wire spec_viol, silent_viol, cfg_oob, exp_csb, exp_sck, exp_sd0;
+  wire spec_viol, silent_viol, cfg_oob, exp_csb, exp_sck, exp_sd0, viol_prev, verdict_valid;
+  wire [2:0]  open_id;
   wire [18:0] req_viol;
   wire [13:0] silent_id;
   wire [5:0]  oob_id;
@@ -44,9 +46,12 @@ module sanity_top (
       if ($past(rst_n) && $past(spec_viol)) assert (spec_viol && req_viol == $past(req_viol));
       if ($past(rst_n) && $past(spec_viol)) assert (silent_id == $past(silent_id));
       if (spec_viol || cfg_oob) assert (exp_valid == 3'd0);
+      if (viol_prev) assert (spec_viol);
+      if (verdict_valid) assert (seen_eot && !cfg_oob);
+      if (verdict_valid && !cfg_oob) assert (!open_id[2]);   // an admissible eot has st_active = 0
 `ifdef REACH
       assume (csnlead == 4'd0 && csntrail == 4'd0 && csnidle == 4'd0 && clkdiv == 16'd0);
-      assert (!(seen_eot && !spec_viol && !cfg_oob && !silent_viol && n_rd == 2'd1 && n_rise == 2'd1));
+      assert (!(verdict_valid && !spec_viol && !silent_viol && open_id == 3'd0 && n_rd == 2'd1 && n_rise == 2'd1));
 `endif
     end
   end
