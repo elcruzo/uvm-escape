@@ -1,0 +1,4 @@
+E07 mutant sd_o_late (earlgrey_1.0.0). Mechanism: K7. Plausible single fault: no (contrived).
+File: spi_host.sv. sd[0] passes through one additional flop (launch one core cycle late).
+  original: '  assign cio_sd_o     = passthrough_en ? pt_sd_out : sd_out;'
+  mutant:   '  logic sd0_dly_q;\n  always_ff @(posedge clk_i) sd0_dly_q <= sd_out[0];\n  assign cio_sd_o     = passthrough_en ? pt_sd_out : {sd_out[3:1], sd0_dly_q};'

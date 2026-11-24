@@ -1,0 +1,4 @@
+E07 mutant ctl_trail_long (master). Mechanism: control (master). Plausible single fault: yes.
+File: spi_host_fsm.sv. the trail is one half period longer than the unmodified design's.
+  original: 'WaitTrail: begin\n           wait_cntr_d = csntrail;'
+  mutant:   "WaitTrail: begin\n           wait_cntr_d = csntrail + 4'h1;"

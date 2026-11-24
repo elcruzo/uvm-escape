@@ -1,0 +1,4 @@
+E07 mutant trail_ignored (master). Mechanism: K2. Plausible single fault: yes.
+File: spi_host_fsm.sv. the trail counter ignores CONFIGOPTS.CSNTRAIL.
+  original: 'WaitTrail: begin\n           wait_cntr_d = csntrail;'
+  mutant:   "WaitTrail: begin\n           wait_cntr_d = 4'h0;"

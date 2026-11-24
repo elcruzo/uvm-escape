@@ -1,0 +1,4 @@
+E07 mutant idle_ignored (earlgrey_1.0.0). Mechanism: K3. Plausible single fault: yes.
+File: spi_host_fsm.sv. the idle counter ignores CONFIGOPTS.CSNIDLE between commands.
+  original: 'WaitIdle: begin\n           wait_cntr_d = csnidle;'
+  mutant:   "WaitIdle: begin\n           wait_cntr_d = 4'h0;"

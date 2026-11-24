@@ -12,7 +12,8 @@ trace is replayed on the version named in its header.
 
 Spec file entries: either a path string, or an object
   {"trace": PATH, "version": "master"|"eg", "clk_period_ps": P, "en_scb": 0|1, "write_d": bool,
-   "status_read": [LINE, ...], "eot_at": LINE, "drv_sio_first": bool, "build_variant": "ps"|"nocb"}
+   "status_read": [LINE, ...], "eot_at": LINE, "pin_order": ORDER, "cont": bool,
+   "build_variant": "ps"|"nocb"}
 Every key except "trace" is optional and overrides the command-line default for that entry.
 
 Python API:
@@ -28,7 +29,7 @@ import replay  # noqa: E402
 T = replay.T
 
 PREP_KEYS = ("write_d", "status_read", "eot_at")
-SIM_KEYS = ("clk_period_ps", "en_scb", "drv_sio_first")
+SIM_KEYS = ("clk_period_ps", "en_scb", "pin_order", "cont")
 
 
 def run_many(specs, version=None, jobs=2, items=False, timeout=600, **defaults):
@@ -54,8 +55,8 @@ def run_many(specs, version=None, jobs=2, items=False, timeout=600, **defaults):
             res = {"verdict": "HARNESS_ERROR", "log_tail": s["_err"]}
         else:
             try:
-                prep = {k: s.get(k, defaults[k]) for k in PREP_KEYS if k in s or k in defaults}
-                sim = {k: s.get(k, defaults[k]) for k in SIM_KEYS if k in s or k in defaults}
+                prep = {k: (s[k] if k in s else defaults[k]) for k in PREP_KEYS if k in s or k in defaults}
+                sim = {k: (s[k] if k in s else defaults[k]) for k in SIM_KEYS if k in s or k in defaults}
                 text, meta = replay.prepare(s["_tr"], s["_ver"], **prep)
                 res = replay.simulate(exes[(s["_ver"], s["_var"])], text, meta, timeout=timeout, **sim)
             except Exception as e:

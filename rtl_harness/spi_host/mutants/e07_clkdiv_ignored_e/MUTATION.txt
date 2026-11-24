@@ -1,0 +1,4 @@
+E07 mutant clkdiv_ignored (earlgrey_1.0.0). Mechanism: K4. Plausible single fault: yes.
+File: spi_host_fsm.sv. the clock counter reloads 0 instead of CLKDIV: every half period after the first is one core cycle.
+  original: "(clk_cntr_q == 16'h0) ? clkdiv :"
+  mutant:   "(clk_cntr_q == 16'h0) ? 16'h0 :"

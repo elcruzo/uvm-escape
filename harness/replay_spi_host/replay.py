@@ -5,7 +5,8 @@ bound SVA, dv/tb.sv assertions), under the real UVM library and Verilator, on a 
 (harness/spi_host/INTERFACE.md Section 7), and report the verdict.
 
   replay.py <trace> [--version master|eg] [--items] [--verbose] [--rebuild]
-            [--clk-period-ps P] [--en-scb 0|1] [--no-write-d] [--drv-sio-first]
+            [--clk-period-ps P] [--en-scb 0|1] [--no-write-d] [--pin-order O] [--resolutions]
+            [--continue-after-report]
             [--build-variant ps|nocb] [--status-read LINE ...]
 
 The version defaults to the `version` key of the trace. Every scoreboard-side TL item and every
@@ -251,10 +252,58 @@ def sampling_edge(cfg, prev_sck, sck):
     return (prev_sck, sck) == ((0, 1) if pos else (1, 0))
 
 
-def analyse(tr: T.Trace):
+# Legal resolutions of a clock edge at which more than one of sck, csb, sio changes (replay_tb.sv,
+# +pin_order): the six strict orders, as ranks of (sck, csb, sio). "" is the engine (one NBA region).
+PIN_ORDERS = {"sck<csb<sio": "012", "sck<sio<csb": "021", "csb<sck<sio": "102", "sio<sck<csb": "120",
+              "csb<sio<sck": "201", "sio<csb<sck": "210"}
+
+
+def races(tr: T.Trace, version, n=None):
+    """Lines on which the real races of AUDIT_01.md Section 8 occur (R1, R2, R3, R5; R4 is not a
+    race). A list of strings "line <i>: R<k> ...". R3 exists on master only (check_csaat)."""
+    L, cfg = tr.lines, tr.cfg
+    n = len(L) if n is None else n
+    out = []
+    cmds = [e for i, e in tr.events("C") if i < n]
+    k = -1          # index of the current transaction
+    samp = []       # sampling edges the monitor takes in the current transaction
+    edges_after = None   # SCK edges after the last sampling edge of the commanded bytes
+    first_edge_skipped = False
+    for i in range(1, n):
+        l, p = L[i], L[i - 1]
+        fall = l[T.CSB] == 0 and p[T.CSB] == 1
+        rise = l[T.CSB] == 1 and p[T.CSB] == 0
+        edge = l[T.SCK] != p[T.SCK]
+        se = sampling_edge(cfg, p[T.SCK], l[T.SCK])
+        if fall:
+            k += 1; samp = []; edges_after = None; first_edge_skipped = False
+            if edge:
+                out.append(f"line {i}: R2 sck edge on the line of the falling edge of csb")
+            continue
+        if p[T.CSB] == 1:
+            continue
+        # csb was low on the previous line: line i is inside the transaction or its rising edge
+        if edge:
+            if rise and se:
+                out.append(f"line {i}: R1 sampling edge on the line of the rising edge of csb")
+            if edges_after is not None:
+                edges_after += 1
+                if rise and edges_after == 2 and version == "master":
+                    out.append(f"line {i}: R3 second sck edge after the last sample on the line of the rising edge of csb")
+            if se and not rise:
+                samp.append(i)
+                if resolve_sio(l) != resolve_sio(p):
+                    out.append(f"line {i}: R5 sio changes ({resolve_sio(p):x} -> {resolve_sio(l):x}) on the line of a sampling edge")
+                need = 8 * (cmds[k][1] + 1) if 0 <= k < len(cmds) else None
+                if need is not None and len(samp) == need and edges_after is None:
+                    edges_after = 0
+    return out
+
+
+def analyse(tr: T.Trace, version=None):
     """(warnings, race, wiring_ok, regression_subslice, n_lines)."""
     L, cfg = tr.lines, tr.cfg
-    w, race, sub = [], [], []
+    w, sub = [], []
     eot = tr.eot
     n = len(L) if eot is None else eot + 1
     if eot is None:
@@ -320,14 +369,7 @@ def analyse(tr: T.Trace):
                 sub.append("R2: sd_i[1] = 0 with csb = 0")
         if (l[T.TXSTALL] or l[T.RXSTALL]) and not any(s.startswith("R4") for s in sub):
             sub.append("R4: a stall bit is 1")
-        if i == 0:
-            continue
-        p = L[i - 1]
-        if l[T.SCK] != p[T.SCK] and l[T.CSB] != p[T.CSB]:
-            race.append(f"line {i}: sck edge on the line of a csb edge")
-        if l[T.CSB] == 0 and p[T.CSB] == 0 and sampling_edge(cfg, p[T.SCK], l[T.SCK]) and \
-           resolve_sio(l) != resolve_sio(p):
-            race.append(f"line {i}: sio changes ({resolve_sio(p):x} -> {resolve_sio(l):x}) on the line of a sampling edge")
+    race = races(tr, version or cfg["version"], n)
     if not wiring_ok:
         w.append("W1/W2: sd_i differs from the level the bench wiring produces from sd_o, sd_en and the pull-ups "
                  "(the replay drives the resolved level)")
@@ -337,7 +379,7 @@ def analyse(tr: T.Trace):
 def prepare(tr: T.Trace, version=None, write_d=True, status_read=(), eot_at=None):
     """Return (simulator input text, meta) for one trace."""
     version = version or tr.cfg["version"]
-    w, race, wiring_ok, sub, n = analyse(tr)
+    w, race, wiring_ok, sub, n = analyse(tr, version)
     L, cfg = tr.lines[:n], tr.cfg
     acts = []   # (row, code, a, b)
     for line, code, _ in PRE:
@@ -393,7 +435,12 @@ def prepare(tr: T.Trace, version=None, write_d=True, status_read=(), eot_at=None
     meta = {"version": version, "writes": {k: "+".join(v) for k, v in writes.items()},
             "cfg_schedule": "preamble", "warnings": w, "sequence_order_ok": not w, "race": race,
             "race_free": not race, "wiring_ok": wiring_ok, "regression_subslice": not sub,
-            "off_regression": sub, "notes": notes}
+            "off_regression": sub, "notes": notes,
+            # AUDIT_01 R5: one line with a stall bit disables the trail check (master :413-431), and
+            # the unmodified RTL never sets the bits in the slice (SETTLED.md Q8).
+            "stall_bit_set": any(x.startswith("R4") for x in sub),
+            # AUDIT_01 R8: a trace is usable as a witness for the real bench only if all hold
+            "witness_ok": (not w) and (not race) and wiring_ok and not any(x.startswith("R4") for x in sub)}
     return text, meta
 
 
@@ -429,6 +476,8 @@ def parse_output(out, meta, verbose=False):
                 res["bytes"].append({"cycle": int(mm.group(1)), "host": int(mm.group(2), 16), "device": int(mm.group(3), 16)})
     res["items"] = [items[k] for k in sorted(items)]
     res["reports"] = [l for l in out.splitlines() if l.startswith(("CHECKER_REPORT", "HARNESS_REPORT"))]
+    mm = re.search(r"STOPPED (\d)", out)
+    res["stopped_at_first_report"] = bool(mm and mm.group(1) == "1")
     res["control_reports"] = [l for l in out.splitlines() if l.startswith("CONTROL_REPORT")]
     res.update(meta)
     if verbose:
@@ -436,7 +485,8 @@ def parse_output(out, meta, verbose=False):
     return res
 
 
-def simulate(exe, text, meta, verbose=False, drv_sio_first=False, clk_period_ps=10000, en_scb=1, timeout=600):
+def simulate(exe, text, meta, verbose=False, pin_order="", clk_period_ps=10000, en_scb=1, timeout=600,
+             cont=False):
     with tempfile.NamedTemporaryFile("w", suffix=".rtr", delete=False) as f:
         f.write(text)
         tpath = f.name
@@ -444,8 +494,10 @@ def simulate(exe, text, meta, verbose=False, drv_sio_first=False, clk_period_ps=
             f"+clk_period_ps={clk_period_ps}", f"+en_scb={en_scb}"]
     if verbose:
         args.append("+replay_verbose")
-    if drv_sio_first:
-        args.append("+drv_sio_first")
+    if pin_order:
+        args.append(f"+pin_order={PIN_ORDERS.get(pin_order, pin_order)}")
+    if cont:
+        args.append("+replay_continue")
     try:
         r = subprocess.run(args, capture_output=True, text=True, timeout=timeout, cwd=exe.parent)
         out = r.stdout + r.stderr
@@ -454,16 +506,33 @@ def simulate(exe, text, meta, verbose=False, drv_sio_first=False, clk_period_ps=
     os.unlink(tpath)
     res = parse_output(out, meta, verbose)
     res["clk_period_ps"] = clk_period_ps
+    res["pin_order"] = pin_order or "engine"
     return res
 
 
-def run(trace, version=None, verbose=False, drv_sio_first=False, clk_period_ps=10000, en_scb=1,
-        build_variant="", timeout=600, **prep_kw):
+def run(trace, version=None, verbose=False, pin_order="", clk_period_ps=10000, en_scb=1,
+        build_variant="", timeout=600, cont=False, **prep_kw):
     tr = trace if isinstance(trace, T.Trace) else T.read(trace)
     version = version or tr.cfg["version"]
     exe = build(version, variant=build_variant)
     text, meta = prepare(tr, version, **prep_kw)
-    return simulate(exe, text, meta, verbose, drv_sio_first, clk_period_ps, en_scb, timeout)
+    return simulate(exe, text, meta, verbose, pin_order, clk_period_ps, en_scb, timeout, cont)
+
+
+def signature(res):
+    """What must be equal for two resolutions to agree: verdict, compared bytes, first report."""
+    m = re.search(r"file=([\w.]+:\d+)", res["reports"][0]) if res.get("reports") else None
+    return (res["verdict"], res.get("n_compared"), m.group(1) if m else "-")
+
+
+def resolutions(trace, version=None, **kw):
+    """Replay under the engine order and the six strict pin orders. Returns
+    (dependent, {order: signature}): dependent is True when a legal order changes the result."""
+    tr = trace if isinstance(trace, T.Trace) else T.read(trace)
+    out = {"engine": signature(run(tr, version, **kw))}
+    for name in PIN_ORDERS:
+        out[name] = signature(run(tr, version, pin_order=name, **kw))
+    return len(set(out.values())) > 1, out
 
 
 if __name__ == "__main__":
@@ -476,8 +545,13 @@ if __name__ == "__main__":
     ap.add_argument("--status-read", type=int, action="append", default=[], metavar="LINE",
                     help="add a STATUS read (A item on LINE, D item on LINE+1)")
     ap.add_argument("--eot-at", type=int, help="end of test on this line; overrides the trace")
-    ap.add_argument("--drv-sio-first", action="store_true",
-                    help="order of the pin-flop assignments sio, csb, sck (sampling experiment only)")
+    ap.add_argument("--pin-order", default="", choices=[""] + list(PIN_ORDERS),
+                    help="race control: order in which sck, csb, sio change inside the time step of a clock "
+                         "edge (default: together, the engine)")
+    ap.add_argument("--resolutions", action="store_true",
+                    help="replay under the engine order and the six pin orders; adds resolution_dependent")
+    ap.add_argument("--continue-after-report", action="store_true",
+                    help="do not stop at the first checker report (diagnostics; not what the bench does)")
     ap.add_argument("--build-variant", default="", choices=["", "ps", "nocb"],
                     help="control builds of SETTLED.md (Q9, Q3); not the engine")
     ap.add_argument("--items", action="store_true", help="include monitor items and extracted bytes")
@@ -488,8 +562,14 @@ if __name__ == "__main__":
     ver = a.version or tr.cfg["version"]
     if a.rebuild:
         build(ver, force=True, variant=a.build_variant)
-    res = run(tr, ver, a.verbose, a.drv_sio_first, a.clk_period_ps, a.en_scb, a.build_variant,
-              write_d=not a.no_write_d, status_read=a.status_read, eot_at=a.eot_at)
+    kw = dict(write_d=not a.no_write_d, status_read=a.status_read, eot_at=a.eot_at)
+    res = run(tr, ver, a.verbose, a.pin_order, a.clk_period_ps, a.en_scb, a.build_variant,
+              cont=a.continue_after_report, **kw)
+    if a.resolutions:
+        dep, sig = resolutions(tr, ver, clk_period_ps=a.clk_period_ps, en_scb=a.en_scb,
+                               build_variant=a.build_variant, **kw)
+        res["resolution_dependent"] = dep
+        res["resolutions"] = {k: list(v) for k, v in sig.items()}
     if not a.items:
         res.pop("items", None); res.pop("bytes", None)
     print(json.dumps(res, indent=1))

@@ -1,0 +1,4 @@
+E07 mutant oe_sd32_on (master). Mechanism: K6. Plausible single fault: yes.
+File: spi_host_fsm.sv. sd[3:2] are driven in Standard mode.
+  original: "          sd_en_o[1]   = 1'b0;\n          sd_en_o[3:2] = 2'b00;"
+  mutant:   "          sd_en_o[1]   = 1'b0;\n          sd_en_o[3:2] = 2'b11;"

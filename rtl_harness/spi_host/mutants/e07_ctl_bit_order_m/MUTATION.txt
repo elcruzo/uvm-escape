@@ -1,0 +1,4 @@
+E07 mutant ctl_bit_order (master). Mechanism: control. Plausible single fault: yes.
+File: spi_host_shift_register.sv. Standard mode transmits bit 6 of the shift register instead of bit 7.
+  original: "(speed_i == Standard) ? {3'b000, sr_q[7]}   :"
+  mutant:   "(speed_i == Standard) ? {3'b000, sr_q[6]}   :"

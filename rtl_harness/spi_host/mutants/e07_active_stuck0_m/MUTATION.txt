@@ -1,0 +1,4 @@
+E07 mutant active_stuck0 (master). Mechanism: K8. Plausible single fault: yes.
+File: spi_host_fsm.sv. STATUS.ACTIVE is never set.
+  original: 'assign active_o   = ~is_idle;'
+  mutant:   "assign active_o   = 1'b0;"

@@ -134,8 +134,10 @@ module replay_tb;
   assign cio_sd_i   = sio;     // tb.sv: cio_sd_i = si_pulldown = sio (passthrough_en = 0)
 
   // dv/tb.sv master :114-120 (verbatim for i < NumCS; master ties the remaining lines to 1).
-  // earlgrey leaves spi_if.csb[CSB_WIDTH-1:NumCS] undriven (X); here they are 1, the value under
-  // which every reader behaves as with X (README.md Section 7).
+  // earlgrey leaves spi_if.csb[CSB_WIDTH-1:NumCS] undriven (X); here they are 1. The readers of
+  // the slice behave with 1 as with X, except spi_monitor::monitor_ready_to_end (:417-423), whose
+  // ok_to_end stays 0 in the bench; the replay does not use that watchdog (README.md Section 7;
+  // AUDIT_01.md Section 4). The end of test of the real earlgrey bench is recorded as open.
   for (genvar i = 0; i < spi_agent_pkg::CSB_WIDTH; i++) begin : gen_drive_csb
     if (i < NumCS) begin : gen_dut_csb
       assign spi_if.csb[i] = cio_csb_en_o[i] ? cio_csb_o[i] : 1'b1;
@@ -255,21 +257,29 @@ module replay_tb;
 
   // ------------------------------------------------------------------------------------------
   // Pin driver. row_drv: row driven at the next edge. row_now: row on the pins (-1 before).
+  //
+  // Default (the engine): sck, csb and sio are written by nonblocking assignments of one clock
+  // edge and change in one NBA region. +pin_order=<rs><rc><ri> (three digits 0..2: the rank of
+  // sck, csb, sio) is the RACE CONTROL of SETTLED.md Section 6: the pins of rank 0 change in the
+  // NBA region of the clock edge; every process woken by them runs to its next suspension; then
+  // the pins of rank 1 change (next NBA region of the same time step), then those of rank 2. All
+  // changes remain inside the time step of the clock edge and before its Observed region. In the
+  // bench the three pins reach spi_if through separate continuous assignments (dv/tb.sv master
+  // :104, :108, :116-118), whose order relative to the woken processes IEEE 1800-2017 leaves open;
+  // each rank assignment is one such order.
   bit driving = 1'b0;
-  bit swap_order = 1'b0;   // +drv_sio_first: opposite statement order (sampling experiment, Q4)
+  int rk_sck = 0, rk_csb = 0, rk_sio = 0;
+  bit stg1 = 1'b0, stg2 = 1'b0;
   int row_drv = 0;
   int row_now = -1;
+  task automatic drive_pins(int rank, int row);
+    if (rk_sck == rank) cio_sck_o <= r_sck[row];
+    if (rk_csb == rank) cio_csb_o <= {NumCS{1'b1}} & {{(NumCS-1){1'b1}}, r_csb[row]};
+    if (rk_sio == rank) sio_q     <= r_sio[row];
+  endtask
   always @(posedge clk) begin
     if (driving && row_drv < n_rows) begin
-      if (!swap_order) begin
-        cio_sck_o <= r_sck[row_drv];
-        cio_csb_o <= {NumCS{1'b1}} & {{(NumCS-1){1'b1}}, r_csb[row_drv]};
-        sio_q     <= r_sio[row_drv];
-      end else begin
-        sio_q     <= r_sio[row_drv];
-        cio_csb_o <= {NumCS{1'b1}} & {{(NumCS-1){1'b1}}, r_csb[row_drv]};
-        cio_sck_o <= r_sck[row_drv];
-      end
+      drive_pins(0, row_drv);
       cio_sd_o     <= r_sdo[row_drv];
       cio_sd_en_o  <= r_sden[row_drv];
       cio_sck_en_o <= r_flags[row_drv][0];
@@ -286,11 +296,21 @@ module replay_tb;
       csr_utils_pkg::replay_status <= r_status[row_drv];
       row_now <= row_drv;
       row_drv <= row_drv + 1;
+      stg1    <= ~stg1;
     end
   end
+  always @(stg1) begin   // row_now already holds the row of this clock edge
+    drive_pins(1, row_now);
+    stg2 <= ~stg2;
+  end
+  always @(stg2) drive_pins(2, row_now);
 
   int sck_changes = 0;
   always @(cio_sck_o) sck_changes++;
+
+  // State at the first checker report (see verdict_catcher.cont).
+  bit frozen = 0;
+  int frz_items = 0, frz_left = 0, frz_row = 0;
 
   // ------------------------------------------------------------------------------------------
   // Observers. They never change severity or action.
@@ -305,6 +325,7 @@ module replay_tb;
       super.new(name, parent);
     endfunction
     function void write(spi_item t);
+      if (frozen) return;
       $display("ITEM idx=%0d cycle=%0d", items.size(), row_now - n_pre);
       items.push_back(t);
       cyc.push_back(row_now - n_pre);
@@ -325,6 +346,11 @@ module replay_tb;
     int n_other_err = 0;
     int n_ctl = 0;
     bit verbose = 0;
+    // The real bench ends at the first uvm_error or uvm_fatal (max_quit_count = 1,
+    // dv_base_test.sv:14, 115-116). At the first checker report the counters and the items are
+    // frozen and the run is finished; +replay_continue keeps the earlier behaviour (diagnostics:
+    // everything after the first report does not exist in the bench).
+    bit cont = 0;
     function new(string name = "verdict_catcher");
       super.new(name);
       n_err["scb"] = 0; n_err["agent"] = 0; n_err["spi_if"] = 0; n_err["sva"] = 0; n_err["tb_assert"] = 0;
@@ -335,6 +361,7 @@ module replay_tb;
       id = get_id();
       while (m.len() > 0 && (m[0] == "\n" || m[0] == " ")) m = m.substr(1, m.len() - 1);
       who = get_client() == null ? "" : get_client().get_full_name();
+      if (frozen) return CAUGHT;
       oneline = m;
       foreach (oneline[i]) if (oneline[i] == "\n" || oneline[i] == "\t") oneline[i] = " ";
       if (get_severity() == UVM_INFO || get_severity() == UVM_WARNING) begin
@@ -373,6 +400,10 @@ module replay_tb;
         $display("CHECKER_REPORT comp=%s cycle=%0d sev=%s id=%s file=%s:%0d msg=%s", comp, row_now - n_pre,
                  get_severity() == UVM_FATAL ? "FATAL" : "ERROR", id, basename(get_fname()),
                  get_line(), oneline);
+        if (!cont) begin
+          freeze();
+          $finish;
+        end
       end else begin
         n_other_err++;
         $display("HARNESS_REPORT cycle=%0d id=%s client=%s msg=%s", row_now - n_pre, id, who, oneline);
@@ -435,6 +466,19 @@ module replay_tb;
       m_spi_agent.monitor.plain_sampling_analysis_port.connect(logger.analysis_export);
     endfunction
   endclass
+
+  function automatic void freeze();
+    frozen = 1;
+    frz_row = row_now;
+    if (env != null && env.logger != null) begin
+      frz_items = env.logger.items.size();
+      foreach (env.logger.items[i]) begin
+        $display("ITEM_END idx=%0d cycle=%0d left=%0d", i, env.logger.cyc[i],
+                 env.logger.items[i].plain_data_q.size());
+        frz_left += env.logger.items[i].plain_data_q.size();
+      end
+    end
+  endfunction
 
   spi_host_env_cfg env_cfg;
   replay_env       env;
@@ -587,7 +631,9 @@ module replay_tb;
   final begin
     string v;
     int n_left = 0, n_items = 0, n_chk = 0;
-    if (env != null && env.logger != null) begin
+    if (frozen) begin
+      n_items = frz_items; n_left = frz_left;
+    end else if (env != null && env.logger != null) begin
       n_items = env.logger.items.size();
       foreach (env.logger.items[i]) begin
         $display("ITEM_END idx=%0d cycle=%0d left=%0d", i, env.logger.cyc[i],
@@ -614,8 +660,9 @@ module replay_tb;
              n_left,
              catcher == null ? 0 : catcher.n_tx_bytes,
              catcher == null ? 0 : 4 * catcher.n_rx_words_ok + catcher.n_rx_bytes_bad,
-             n_chk, catcher == null ? 0 : catcher.n_other_err, row_now - n_pre, finished,
+             n_chk, catcher == null ? 0 : catcher.n_other_err, (frozen ? frz_row : row_now) - n_pre, finished,
              csr_utils_pkg::replay_n_backdoor);
+    $display("STOPPED %0d", frozen);
   end
 
   // ------------------------------------------------------------------------------------------
@@ -661,9 +708,19 @@ module replay_tb;
     end
     void'($value$plusargs("clk_period_ps=%d", clk_period_ps));
     read_trace(trace_path);
-    swap_order = $test$plusargs("drv_sio_first");
+    begin
+      int po = 0;
+      if ($value$plusargs("pin_order=%d", po)) begin
+        rk_sck = po / 100; rk_csb = (po / 10) % 10; rk_sio = po % 10;
+        if (rk_sck > 2 || rk_csb > 2 || rk_sio > 2) begin
+          $display("REPLAY_ERROR bad +pin_order");
+          $finish;
+        end
+      end
+    end
     catcher = new();
     catcher.verbose = $test$plusargs("replay_verbose");
+    catcher.cont = $test$plusargs("replay_continue");
     uvm_report_cb::add(null, catcher);
     // as dv/tb.sv (master :130-139); the interface's own sio driver is disconnected (Section 2)
     spi_if.disconnect();

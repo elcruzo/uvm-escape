@@ -1,0 +1,4 @@
+E07 mutant sck_idle_inv (earlgrey_1.0.0). Mechanism: K5. Plausible single fault: no (contrived).
+File: spi_host_fsm.sv. SCK takes the level opposite to CPOL while the FSM is in state Idle.
+  original: 'assign sck_d = cpol ? (state_d != InternalClkHigh) :\n                        (state_d == InternalClkHigh);'
+  mutant:   'assign sck_d = (cpol ^ (state_d == Idle)) ? (state_d != InternalClkHigh) :\n                        (state_d == InternalClkHigh);'

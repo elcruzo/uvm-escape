@@ -1,0 +1,4 @@
+E07 mutant lead_ignored (master). Mechanism: K1. Plausible single fault: yes.
+File: spi_host_fsm.sv. the lead counter ignores CONFIGOPTS.CSNLEAD (lead = one half period).
+  original: 'WaitLead: begin\n           wait_cntr_d = csnlead;'
+  mutant:   "WaitLead: begin\n           wait_cntr_d = 4'h0;"
