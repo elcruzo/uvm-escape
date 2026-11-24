@@ -7,7 +7,8 @@ Every trace runs through six SV instances (xcheck_tb.sv: both versions, three bo
 through the Python port with the matching version and bounds in `defer` mode (the timing of the
 SV ports, FIDELITY.md Section 2.4).  Compared on EVERY line of every trace, per instance:
   chk_err, item_valid, n_compared, n_words, n_ignored, n_items, chk_blocked, gen_open, cfg_oob,
-  scn_oob, bound_oob, hist_oob, err_kind, err_line, exp_sts, sb_inst, sb_compl, hist_eq.
+  scn_oob, bound_oob, hist_oob, err_kind, err_line, exp_sts, sb_inst, sb_compl, hist_eq, tag_oob,
+  order_dep, pending_eot.
 After the first line on which the Python port raises bound_oob only cfg_oob, bound_oob and
 scn_oob are compared (nothing else is claimed once a bound is exceeded).
 
@@ -53,11 +54,12 @@ INST = [("master", 6, 4, 3, 1), ("eg", 6, 4, 3, 1), ("master", 3, 2, 1, 1), ("eg
         ("master", 9, 7, 4, 0), ("eg", 9, 7, 4, 0)]
 FIELDS = ("chk_err", "item_valid", "n_compared", "n_words", "n_ignored", "n_items", "chk_blocked", "gen_open",
           "cfg_oob", "scn_oob", "bound_oob", "hist_oob", "err_kind", "err_line", "exp_sts", "sb_inst", "sb_compl",
-          "hist_eq")
+          "hist_eq", "tag_oob", "order_dep", "pending_eot")
 AFTER_BOUND = ("cfg_oob", "scn_oob", "bound_oob")
-FINAL_ERR = ("chk_err", "err_line", "cfg_oob", "scn_oob", "bound_oob", "hist_oob")
+FINAL_ERR = ("chk_err", "err_line", "scn_oob", "bound_oob", "hist_oob", "order_dep", "pending_eot")
 FINAL = ("chk_err", "n_compared", "n_words", "n_ignored", "n_items", "chk_blocked", "gen_open", "cfg_oob", "scn_oob",
-         "bound_oob", "hist_oob", "err_kind", "err_line", "exp_sts", "sb_inst", "sb_compl", "hist_eq")
+         "bound_oob", "hist_oob", "err_kind", "err_line", "exp_sts", "sb_inst", "sb_compl", "hist_eq", "tag_oob",
+         "order_dep", "pending_eot")
 
 
 def vec(r):
@@ -124,7 +126,7 @@ def main():
     with open(out) as f:
         for line in f:
             t = line.split()
-            rec = [int(t[2])] + [int(x, 2) if j in (0, 1, 6, 7, 8, 10, 11, 15, 16, 17) else int(x)
+            rec = [int(t[2])] + [int(x, 2) if j in (0, 1, 6, 7, 8, 10, 11, 15, 16, 17, 18, 19, 20) else int(x)
                                  for j, x in enumerate(t[3:])]
             sv[(int(t[0]), int(t[1]))].append(rec)
 
@@ -149,6 +151,7 @@ def main():
             s["items"] += log["n_items"]; s["compares"] += log["n_compared"]
             s["cfg_oob"] += log["cfg_oob"]; s["hist_oob"] += log["hist_oob"]; s["bound_oob"] += log["bound_oob"]
             s["scn"] += int(log["scn_oob"] != 0)
+            s["tag_oob"] += log["tag_oob"]; s["order_dep_flag"] += log["order_dep"]; s["pending"] += log["pending_eot"]
             ok, bound_seen = True, False
             for i, st in enumerate(steps):
                 bound_seen = bound_seen or bool(st["bound_oob"])
@@ -195,12 +198,12 @@ def main():
     print("instances: " + "; ".join(f"{k}={v} NC{nc} GL{gl} NS{ns}{'' if d else ' DEBUG0'}"
                                     for k, (v, nc, gl, ns, d) in enumerate(INST)))
     hdr = ("runs", "agree", "lines", "accept", "reject", "items", "compares", "cfg_oob", "bound_oob", "hist_oob",
-           "scn", "final_same", "final_differ", "order_dep")
-    print(f"{'class':11} {'k':>2} " + " ".join(f"{h:>9}" for h in hdr))
+           "scn", "tag_oob", "order_dep_flag", "pending", "final_same", "final_differ", "order_dep")
+    print(f"{'class':11} {'k':>2} " + " ".join(f"{h:>{max(9, len(h) + 1)}}" for h in hdr))
     tot = collections.Counter()
     per_version = collections.Counter()
     for (cls, k), s in sorted(stats.items()):
-        print(f"{cls:11} {k:2d} " + " ".join(f"{s[h]:9d}" for h in hdr))
+        print(f"{cls:11} {k:2d} " + " ".join(f"{s[h]:{max(9, len(h) + 1)}d}" for h in hdr))
         tot.update(s)
         per_version[INST[k][0]] += s["runs"]
         per_version[INST[k][0] + "_agree"] += s["agree"]

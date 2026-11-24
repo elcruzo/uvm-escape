@@ -129,6 +129,12 @@ class Checker:
         # ---- flags
         self.bound_oob = False                 # a bound of the port is exceeded (sticky)
         self.hist_oob = False                  # bit mode not exact from here on (sticky)
+        self.tag_oob = False                   # a data verdict that no tag can express (sticky)
+        self.tag_amb = None                    # first such comparison: (capture line, G op index, word)
+        self.order_dep = False                 # acknowledgement and glen-th rising edge on one line
+        self.cur_acked = False                 # the last header transferred has seen an acknowledgement
+        self.at_eot = False
+        self.s_ops = []                        # operations the scoreboard model executed (replay_diff)
         self.scn = [False, False, self.interval != RESEED_RESET]
         # ---- pin-time command parser (same grammar as M mon:62-74)
         self.cmds = []                         # every command whose header was transferred
@@ -219,6 +225,7 @@ class Checker:
             self.ack_latch, self.had_ack = self.had_ack, False
         if ack:
             self.had_ack = True
+            self.cur_acked = True
         if arb > 3 or arb < 0:
             self.bound_oob = True
 
@@ -227,6 +234,8 @@ class Checker:
                 # ---- header
                 if self.cmds and not self.ack_latch:
                     self.scn[1] = True
+                self.cur_acked = self.had_ack  # replay.py::seq_acks: first acknowledgement at or after
+                                               # the line on which this header was first presented
                 if self.w_need and not self.w_got:
                     self.r_dead = True         # ctrace.reference_ops: the history ends here
                     self.r_pend = None
@@ -384,28 +393,40 @@ class Checker:
         if gv and not self.gv_prev:            # @(posedge mon_cb.cmd_rsp.genbits_valid), M mon:79
             j = len(g["words"])
             t = self.xtag[i] if self.xtag is not None else (tag if tag < 7 else -1)
-            ok = (t == j) and self.g_idx == g["cmd"].idx
-            g["words"].append((ok, gf))        # M mon:80-81; genbits_ready is not read
+            att = self.g_idx == g["cmd"].idx   # the tag refers to the Generate being collected
+            g["words"].append((t == j and att, gf, att, i))   # M mon:80-81; genbits_ready is not read
         full = len(g["words"]) == g["cmd"].glen
+        if full and ack:
+            # Both branches of the fork (M mon:76-85) end on this line.  The source does not order
+            # them: word first (Verilator, SETTLED M11) gives glen words; acknowledgement first
+            # gives glen - 1 words and a data mismatch.  FIDELITY.md Section 2.5.
+            self.order_dep = True
         if full or ack:                        # join_any, M mon:76-85; if:68-71
             self._write_item(i, g["cmd"], sts, g["words"])   # status of this line, M mon:87
             self.gen = None
             return "rise" if full else "ack"
         return None
 
-    def _mon_decode(self, i, row, n_cplt):
-        """Commands the monitor takes from its fifo on this line (complete commands below n_cplt)."""
+    def _mon_decode(self, i, row, n_cplt, ack_live=False):
+        """Commands the monitor takes from its fifo on this line (complete commands below n_cplt).
+        ack_live: the previous collection closed at its glen-th rising edge on a line with
+        rsp_ack (order_dep).  Under Verilator the word branch runs before the clocking event of
+        that edge is delivered, so the acknowledgement wait of a queued Generate started in the
+        same time step returns at once: its item is written on this line with no word
+        (observed on the real classes, FIDELITY.md Section 2.5 item 5)."""
         sts = row[4]
         while self.gen is None and self.m_next < n_cplt:
             c = self.cmds[self.m_next]
             self.m_next += 1
-            if c.a3 == GEN and c.glen > 0:
+            if c.a3 == GEN and c.glen > 0 and not ack_live:
                 self.gen = dict(cmd=c, start=i, words=[])
             else:
                 self._write_item(i, c, sts, [])
 
-    def _monitor(self, i, row):
-        self._mon_gen(i, row)
+    def _monitor(self, i, row, n_cplt_prev):
+        closed = self._mon_gen(i, row)
+        if closed:
+            self._mon_decode(i, row, n_cplt_prev, closed == "rise" and bool(row[3]))
         self._mon_decode(i, row, self.n_cplt)
 
     # --------------------------------------------------------------------------------------------
@@ -444,6 +465,7 @@ class Checker:
             self.compl = bool(seed and seed[0]) or self.force
             self.eq = c.ok and (seed[1] == c.want if seed else True)
             self.s_term = self._t("U", self.Z, mat)
+            self.s_ops.append(("I", seed[2] if seed else None, c.add, seed[0] if seed else 0))
         elif a == RES:
             self.model.append((line, "Reseed"))
             if not self.st:                               # M scb:530-532 and :468-470; E scb:458-460
@@ -452,6 +474,7 @@ class Checker:
             self.compl = bool(seed and seed[0]) or self.force
             self.eq = self.eq and c.ok and (seed[1] == c.want if seed else True)
             self.s_term = self._t("U", self.s_term, mat)
+            self.s_ops.append(("R", seed[2] if seed else None, c.add, seed[0] if seed else 0))
         elif a == GEN:
             self.model.append((line, "Generate"))
             skip = False
@@ -484,10 +507,19 @@ class Checker:
                 self.s_term = self._t("U", t, (None, c.add))
                 self.rc = (self.rc + 1) & M32             # M scb:597, E scb:576
                 self.eq = self.eq and c.ok
+                self.s_ops.append(("G", c.glen, c.clen, c.add))
                 words = it["words"]
                 for k in range(c.glen):                   # M scb:677-680, E scb:659-662
                     self.n_words += 1
                     if not (k < len(words) and words[k][0] and gate):
+                        if k < len(words) and not (gate and words[k][2]):
+                            # The prediction is not a block of the request the tag refers to: no
+                            # tag value says "equals the prediction".  The port rejects (the word
+                            # of the canonical concretisation differs); real data equal to the
+                            # prediction passes.  FIDELITY.md Section 5.7.
+                            if not self.tag_oob:
+                                self.tag_amb = (words[k][3], sum(1 for o in self.s_ops if o[0] == "G") - 1, k)
+                            self.tag_oob = True
                         self._fatal("data", line)         # a missing word reads as 0 (SETTLED Q8)
                         return
                     if bool(words[k][1]) != self.compl:
@@ -499,10 +531,12 @@ class Checker:
                 self.cmd_sts = STS_INVALID_CMD_SEQ
             self.eq = self.eq and c.ok
             self.s_term = self._t("U", self.s_term, (None, c.add))
+            self.s_ops.append(("U", c.add))
         elif a == UNI:
             self.model.append((line, "Uninstantiate"))
             self.st, self.rc, self.compl, self.eq = False, 0, False, False   # M scb:544-548
             self.s_term = self.Z
+            self.s_ops.append(("X",))
         else:
             self.cmd_sts = STS_INVALID_ACMD               # M scb:700-703, E scb:700-703
 
@@ -511,6 +545,7 @@ class Checker:
         n = len(rows)
         for i, row in enumerate(rows):
             last = i == n - 1
+            self.at_eot = last
             self.item_valid = False
             er, ea, ef, arb = row[9], row[10], row[11], row[12]
             if self.err and not (self.defer and self.pd is not None):
@@ -524,6 +559,15 @@ class Checker:
                     self._mon_decode(i, row, n_cplt_prev)          # words queued on earlier lines
                 if closed == "rise" and self.s_wait is None:
                     self._drain(i)
+                if (not self.err and closed == "rise" and row[3] and self.gen is not None
+                        and self.gen["start"] == i):
+                    # order_dep: the acknowledgement wait of the queued Generate just started
+                    # returns on the clocking event of this same edge, which is delivered after
+                    # the scoreboard has processed the first item (FIDELITY.md Section 2.5 item 5)
+                    g, self.gen = self.gen, None
+                    self._write_item(i, g["cmd"], row[4], [])
+                    self._mon_decode(i, row, n_cplt_prev)
+                    closed = "ack"
                 if not self.err and er and ea:
                     nxt = rows[i + 1][12] if not last else arb     # SETTLED.md Section 5
                     self._seed(i, ef, self.seed_owner, nxt)
@@ -550,7 +594,7 @@ class Checker:
                 # the fatal report precedes everything of line i-1: restore the counters
                 self.err, self.err_line = "arb", i - 1
                 (n_items, self.n_status, self.n_words, self.gen, self.s_wait, self.cmd_sts, self.st,
-                 self.compl, self.eq) = self.snap
+                 self.compl, self.eq) = self.snap                   # the flags are not retracted
                 del self.items[n_items:]
             elif not self.err:
                 self._seed(i - 1, fips, owner, arb)
@@ -558,6 +602,7 @@ class Checker:
         if self.err:
             self._pin_frozen(i, row)
             return
+        n_cplt_prev = self.n_cplt
         self._pin(i, row)
         if er and ea:
             if last:
@@ -567,17 +612,22 @@ class Checker:
                 self.snap = (len(self.items), self.n_status, self.n_words, self.gen, self.s_wait,
                              self.cmd_sts, self.st, self.compl, self.eq)
         if not self.err:
-            self._monitor(i, row)
+            self._monitor(i, row, n_cplt_prev)
             self._drain(i)
 
     def outputs(self):
-        cfg_oob = (self.cfg.get("enable", 1) != 1) or self.bound_oob or self.hist_oob
+        cfg_oob = (self.cfg.get("enable", 1) != 1) or self.bound_oob or self.hist_oob or self.tag_oob
+        seq_pending = bool(self.cmds) and not self.cur_acked
+        pending = self.at_eot and not self.err and (
+            self.s_wait is not None or self.gen is not None or self.n_items != self.n_status
+            or self.p_open is not None or seq_pending)
         return dict(chk_err=int(bool(self.err)), item_valid=int(self.item_valid), n_items=self.n_items,
                     n_compared=self.n_status + self.n_words, n_words=self.n_words, n_status=self.n_status,
                     n_ignored=self.n_items - self.n_status, chk_blocked=int(self.s_wait is not None),
                     gen_open=int(self.gen is not None), cfg_oob=int(cfg_oob),
                     scn_oob=sum(int(b) << k for k, b in enumerate(self.scn)),
-                    bound_oob=int(self.bound_oob), hist_oob=int(self.hist_oob),
+                    bound_oob=int(self.bound_oob), hist_oob=int(self.hist_oob), tag_oob=int(self.tag_oob),
+                    order_dep=int(self.order_dep), pending_eot=int(pending), seq_pending=int(seq_pending),
                     err_kind=ERR_CODE[self.err], err_line=(self.err_line if self.err else 0) or 0,
                     exp_sts=self.cmd_sts, sb_inst=int(self.st), sb_compl=int(self.compl),
                     hist_eq=int(self.eq))
@@ -603,7 +653,8 @@ def check(tr, version=None, *, exact=False, xtag=None, nc=None, gl=7, ns=None, d
                model=list(ck.model), scn_oob_bits=[int(b) for b in ck.scn],
                eq_disagree=ck.eq_disagree, eq_disagree_unflagged=ck.eq_disagree_unflagged,
                n_lines=len(rows), steps=ck.steps,
-               pending_items=len(ck.fifo), n_seeds_queued=len(ck.es_q))
+               pending_items=len(ck.fifo), n_seeds_queued=len(ck.es_q), tag_amb=ck.tag_amb,
+               s_ops=list(ck.s_ops))
     return bool(ck.err), items, log
 
 

@@ -36,7 +36,10 @@ original-source line of the report and scn_oob.
 
 INVALID replay runs (liveness failure, crash) have no verdict: excluded and counted.
 A run in which P1 raises cfg_oob is "flagged" (FIDELITY.md Section 6): counted separately; its
-agreement is still reported.  Exit status 0 iff every unflagged P1 run and every P4 run agrees.
+agreement is still reported.  A P4 run that raises tag_oob (FIDELITY.md Section 5.7) still agrees with the replay of the canonical
+concretisation; class scb_data replays the same pins with the scoreboard's prediction on the
+flagged word and requires that the flagged comparison passes there.
+Exit status 0 iff every unflagged P1 run and every P4 run agrees and no scb_data word fails.
 """
 from __future__ import annotations
 
@@ -100,7 +103,9 @@ def port_sig(tr, version, **kw):
                 n_status=log["n_status_compared"], n_words=log["n_words_compared"],
                 items=[(i["line"], i["acmd"], i["status"], i["n_words"]) for i in items],
                 orig=log["err_orig_line"], scn=log["scn_oob_bits"], cfg_oob=log["cfg_oob"],
-                bound=log["bound_oob"], hist=log["hist_oob"], eqd=log["eq_disagree_unflagged"])
+                bound=log["bound_oob"], hist=log["hist_oob"], eqd=log["eq_disagree_unflagged"],
+                tag=log["tag_oob"], order_dep=log["order_dep"], pending=log["pending_eot"],
+                seq_pending=log["seq_pending"], tag_amb=log["tag_amb"], s_ops=log["s_ops"])
 
 
 def replay_sig(r):
@@ -123,6 +128,34 @@ ALL = MAIN + ("n_status", "n_words", "items", "orig")
 
 def differs(a, b, keys):
     return [k for k in keys if a[k] != b[k]]
+
+
+def scb_data(conc, p, version, exe):
+    """FIDELITY.md Section 5.7: the concrete trace in which the word of the first tag_oob
+    comparison carries the scoreboard's own prediction (computed by the real model from the
+    operations the scoreboard model executed).  None if the seed data is not available."""
+    line, gi, k = p["tag_amb"]
+    ops, n_g = [], -1
+    k_lc = T.lc_const(conc)
+    for o in p["s_ops"]:
+        if o[0] in "IR":
+            if o[1] is None:
+                seed = 0
+            else:
+                if conc.lines[o[1]].es is None:
+                    return None
+                seed = conc.lines[o[1]].es ^ k_lc
+            ops.append((o[0], seed, o[2], o[3]))
+        else:
+            ops.append(o)
+        if o[0] == "G":
+            n_g += 1
+            if n_g == gi:
+                break
+    blocks = replay.model_blocks(version, ops, n_blocks=NB, exe=exe)
+    out = conc.copy()
+    out.lines[line].gb = blocks[gi][k]
+    return out
 
 
 def collect(version, n_rtl, n_rand, seed, exe):
@@ -198,6 +231,7 @@ def run_version(version, a):
     res = batch.run_many(conc, version=version, jobs=a.jobs, items=True)
     st = collections.defaultdict(lambda: collections.Counter())
     bad, invalid, flagged_bad = [], [], []
+    amb = []      # (class, name, concrete trace with the scoreboard's word, P4 signature)
     for (cls, name, kind, tr), c, lab, wt, orig, r in zip(work, conc, labs, wides, origs, res):
         s = st[cls]
         s["runs"] += 1
@@ -212,6 +246,15 @@ def run_version(version, a):
         p2 = port_sig(lab, version, exact=True)
         p3 = port_sig(lab, version, xtag=wt, gl=None)
         p4 = port_sig(lab, version, xtag=wt, gl=None, exact=True)
+        if p4["tag"] and p4["tag_amb"] is not None:
+            c2 = scb_data(c, p4, version, exe)
+            if c2 is not None:
+                amb.append((cls, name, c2, p4))
+        s["order_dep"] += int(p4["order_dep"])
+        s["pending"] += int(p4["pending"])
+        if bool(p4["seq_pending"]) != bool(r.get("seq_pending")):
+            s["seq_pending_differs"] += 1
+            bad.append((cls, name, "seq_pending", p4["seq_pending"], r.get("seq_pending")))
         if p1["scn"] != rs["scn"]:
             s["scn_differs"] += 1
             bad.append((cls, name, "scn_oob", p1["scn"], rs["scn"]))
@@ -238,10 +281,10 @@ def run_version(version, a):
         d1 = differs(p1, rs, ALL)
         if p1["cfg_oob"]:
             s["flagged"] += 1
-            s["flag_bound"] += int(p1["bound"]); s["flag_hist"] += int(p1["hist"])
+            s["flag_bound"] += int(p1["bound"]); s["flag_hist"] += int(p1["hist"]); s["flag_tag"] += int(p1["tag"])
             if differs(p1, rs, MAIN):
                 s["flagged_differ"] += 1
-                flagged_bad.append((cls, name, "bound" if p1["bound"] else "hist"))
+                flagged_bad.append((cls, name, "bound" if p1["bound"] else "hist" if p1["hist"] else "tag"))
         elif d1:
             s["p1_differ"] += 1
             bad.append((cls, name, "P1", d1, {k: p1[k] for k in d1}, {k: rs[k] for k in d1}))
@@ -267,6 +310,23 @@ def run_version(version, a):
             d = pathlib.Path(a.out) / f"bad_{version}"
             d.mkdir(parents=True, exist_ok=True)
             T.write(d / f"{name}.txt", lab)
+    # ---- class scb_data: the same pins with the scoreboard's prediction on the tag_oob word
+    res2 = batch.run_many([a_[2] for a_ in amb], version=version, jobs=a.jobs, items=True)
+    for (cls, name, c2, p4), r2 in zip(amb, res2):
+        s = st["scb_data"]
+        s["runs"] += 1
+        if r2["verdict"] == "INVALID":
+            s["invalid"] += 1
+            invalid.append(("scb_data", name, r2.get("invalid_reason", "")[:160]))
+            continue
+        r2s = replay_sig(r2)
+        s["reject" if r2s["rej"] else "accept"] += 1
+        # the comparison the port flagged passes in the real classes: the run goes further
+        same_stop = (r2s["rej"] and r2s["err_line"] == p4["err_line"] and r2s["orig"] == p4["orig"]
+                     and r2s["n_compared"] == p4["n_compared"])
+        s["word_passes" if not same_stop else "word_fails"] += 1
+        if same_stop:
+            bad.append(("scb_data", name, "the flagged word comparison still fails with the scoreboard's block"))
     return st, bad, invalid, flagged_bad, len(work)
 
 
@@ -283,7 +343,7 @@ def main():
     rc = 0
     cols = ("runs", "invalid", "accept", "reject", "race", "scn_any", "flagged", "p1_agree", "p1_differ",
             "flagged_differ", "p3_agree", "p3_differ", "p3_flagged", "p4_agree", "p4_differ", "p0_agree",
-            "p0_differ", "unrealised")
+            "p0_differ", "unrealised", "order_dep", "pending", "word_passes", "word_fails")
     for v in a.versions:
         st, bad, invalid, flagged_bad, n = run_version(v, a)
         lines = [f"replay_diff version={v} seed={a.seed} n_rtl={a.n_rtl} n_rand={a.n_rand} traces={n}",
@@ -292,7 +352,10 @@ def main():
                  "P1 against replay, all compared fields); flagged_differ (flagged P1 runs whose verdict, items, "
                  "n_compared or first-error line differ); p3: wide tags, bit mode; p4: wide tags, term mode; p0: "
                  "tag-level original before concretise; unrealised: tag-level traces in which label(concretise) "
-                 "changes a tag",
+                 "changes a tag; order_dep, pending: P4 runs with the flag order_dep / the output pending_eot; "
+                 "class scb_data: for every trace on which P4 raises tag_oob, the same pins with the scoreboard's own "
+                 "prediction on the flagged word (accept / reject = replay verdict; word_passes: the real comparison "
+                 "the port flagged passes; word_fails: it still fails)",
                  f"{'class':28} " + " ".join(f"{c:>9}" if len(c) <= 9 else f" {c}" for c in cols)]
         tot = collections.Counter()
         for cls in sorted(st):
@@ -300,7 +363,8 @@ def main():
             lines.append(f"{cls:28} " + " ".join(f"{s[c]:>{max(9, len(c) + 1)}}" for c in cols))
             tot.update(s)
         lines.append(f"{'TOTAL':28} " + " ".join(f"{tot[c]:>{max(9, len(c) + 1)}}" for c in cols))
-        lines.append(f"flag causes: bound {tot['flag_bound']}, hist_oob {tot['flag_hist']}; scn_oob differing from "
+        lines.append(f"flag causes: bound {tot['flag_bound']}, hist_oob {tot['flag_hist']}, tag_oob {tot['flag_tag']}; "
+                     f"seq_pending differing from replay.py: {tot['seq_pending_differs']}; scn_oob differing from "
                      f"replay.py: {tot['scn_differs']}; Generates on which bit mode and term mode differ without "
                      f"hist_oob: {tot['eq_disagree_unflagged']}; P2 (canonical tags, term mode) agree "
                      f"{tot['p2_agree']} differ {tot['p2_differ']}")

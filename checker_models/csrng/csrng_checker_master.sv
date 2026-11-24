@@ -52,6 +52,16 @@
 //   B4  hist_oob: an Instantiate re-keys the scoreboard model with the material of the
 //       reference instance after the reference state has advanced; the 1-bit state comparison
 //       is then not exact (FIDELITY.md Section 5.4)
+//   B5  tag_oob: a data mismatch is reported for a captured word while the scoreboard's
+//       prediction is not a block of the request the tag refers to (model state differs from the
+//       reference state, no reference stream, or the tag belongs to a later request).  No tag
+//       value says "equals the prediction": the port's REJECT is the verdict for the canonical
+//       concretisation only; real data equal to the prediction passes (FIDELITY.md Section 5.7)
+// SCOPE LIMIT: glen <= GL <= 7.  The regression draws glen from 1..4095, 75 % in 1..32
+// (csrng_item.sv:35-44); 11 of 38 master and 8 of 38 earlgrey grammar RTL traces of the audit
+// contain a Generate with glen > 7 and raise B2.  A formal search with these ports covers the
+// regression's Generates of at most GL words only.
+// Not in cfg_oob: order_dep (scheduling-dependent verdict, see the output) and pending_eot.
 //   enable = 0 (INTERFACE.md Section 3.1)
 // No bound is assumed on reseed_interval (the comparison is on all 32 bits; the counters cannot
 // exceed NC), on clen (0..15), on the number of lines, or on any delay.
@@ -103,6 +113,14 @@ module csrng_checker_master #(
   // debug
   output logic        bound_oob,    // B1, B2 or B3
   output logic        hist_oob,     // B4
+  output logic        tag_oob,      // B5: a data mismatch was reported for a word whose prediction no
+                                    //   tag can name; real data equal to the prediction passes
+  output logic        order_dep,    // sticky; NOT part of cfg_oob: rsp_ack and the glen-th rising edge of
+                                    //   gb_valid fell on one line.  The verdict from then on is that of
+                                    //   one legal process order (word first) and is scheduling dependent
+  output logic        pending_eot,  // eot line and after: no report, but the run is not complete (seed
+                                    //   wait, open Generate, unprocessed item, command without
+                                    //   acknowledgement): the real test ends in its timeout
   output logic [2:0]  err_kind,     // 0 none, 1 status, 2 data, 3 FIPS flag, 4 arbiter index
   output logic [15:0] err_line,     // line of the first report (DEBUG)
   output logic [2:0]  exp_sts,      // cmd_sts[0]
@@ -142,7 +160,7 @@ module csrng_checker_master #(
   // scenario flags
   logic            seen_uni_q, had_ack_q, ack_latch_q;
   logic [1:0]      scn_q;
-  logic            bound_q, hist_q;
+  logic            bound_q, hist_q, tag_q, od_q, cur_acked_q, pend_q;
   // reference history (harness/replay_csrng/ctrace.py::reference_ops, synchronous form)
   logic            r_inst_q, r_dead_q, r_fresh_q, r_fsd_q;
   logic [CW-1:0]   r_rsd_q, r_fidx_q;
@@ -161,6 +179,7 @@ module csrng_checker_master #(
   logic [NC*3-1:0]  i_nw_q;                 // genbits_q.size()
   logic [NC*GL-1:0] i_wok_q;                // word j: tag j, of the request being collected
   logic [NC*GL-1:0] i_wf_q;                 // fips_q[j]
+  logic [NC*GL-1:0] i_wat_q;                // word j was captured while this Generate was the request in progress
   // monitor
   logic [CW-1:0]   m_next_q;                // commands taken from csrng_monitor.csrng_cmd_fifo
   logic            gen_open_q;
@@ -197,7 +216,7 @@ module csrng_checker_master #(
   logic [CW-1:0]   n_hdr_n, n_cplt_n;
   logic            seen_uni_n, had_ack_n, ack_latch_n;
   logic [1:0]      scn_n;
-  logic            bound_n, hist_n;
+  logic            bound_n, hist_n, tag_n, od_n, cur_acked_n, pend_c;
   logic            r_inst_n, r_dead_n, r_fresh_n, r_fsd_n;
   logic [CW-1:0]   r_rsd_n, r_fidx_n;
   logic [383:0]    r_fadd_n;
@@ -213,6 +232,7 @@ module csrng_checker_master #(
   logic [NC*3-1:0]  i_nw_n;
   logic [NC*GL-1:0] i_wok_n;
   logic [NC*GL-1:0] i_wf_n;
+  logic [NC*GL-1:0] i_wat_n;
   logic [CW-1:0]   m_next_n;
   logic            gen_open_n;
   logic [NS-1:0]    q_f_n, q_ov_n;
@@ -235,7 +255,7 @@ module csrng_checker_master #(
   logic            item_valid_c;
 
   // temporaries of the combinational step
-  logic            live, live_b, bound_a, hist_a, cplt, starts, run_drain, do_exec, skip, gate;
+  logic            live, live_b, bound_a, hist_a, ack_live, cplt, starts, run_drain, do_exec, skip, gate;
   logic            dead, inst, ref_exec, sdef, ok, seeded3, seeded4, ft;
   logic            own_v, sd, sf, sov, push_v, push_f, push_ov;
   logic [3:0]      a4;
@@ -246,7 +266,7 @@ module csrng_checker_master #(
   logic [383:0]    add;
   logic [CW-1:0]   idx, want, own, so, push_o, c, lim;
   logic [15:0]     stamp;
-  logic [GL-1:0]   wok, wfl;
+  logic [GL-1:0]   wok, wfl, wat;
   wire             force_c = fips_force_en & fips_force;   // M scb:514-515, E scb:504-505
 
   // ------------------------------------------------------------------------------------------
@@ -283,6 +303,7 @@ module csrng_checker_master #(
     n_hdr_n = n_hdr_q;       n_cplt_n = n_cplt_q;
     seen_uni_n = seen_uni_q; had_ack_n = had_ack_q; ack_latch_n = ack_latch_q;
     scn_n = scn_q;           bound_n = bound_q;     hist_n = hist_q;
+    tag_n = tag_q;           od_n = od_q;           cur_acked_n = cur_acked_q;
     r_inst_n = r_inst_q;     r_dead_n = r_dead_q;   r_fresh_n = r_fresh_q; r_fsd_n = r_fsd_q;
     r_rsd_n = r_rsd_q;       r_fidx_n = r_fidx_q;   r_fadd_n = r_fadd_q;
     w_got_n = w_got_q;       w_closed_n = w_closed_q; w_need_n = w_need_q;
@@ -290,6 +311,7 @@ module csrng_checker_master #(
     t_a3_n = t_a3_q;         t_ft_n = t_ft_q;       t_gl_n = t_gl_q;       t_ok_n = t_ok_q;
     t_want_n = t_want_q;
     i_sts_n = i_sts_q;       i_nw_n = i_nw_q;       i_wok_n = i_wok_q;     i_wf_n = i_wf_q;
+    i_wat_n = i_wat_q;
     m_next_n = m_next_q;     gen_open_n = gen_open_q;
     q_f_n = q_f_q;           q_ov_n = q_ov_q;       q_o_n = q_o_q;         q_cnt_n = q_cnt_q;
     pd_v_n = pd_v_q;         pd_f_n = pd_f_q;       pd_ov_n = pd_ov_q;     pd_o_n = pd_o_q;
@@ -302,13 +324,13 @@ module csrng_checker_master #(
     err_n = err_q;           err_kind_n = err_kind_q; err_line_n = err_line_q;
     item_valid_c = 1'b0;
 
-    live = 1'b0; live_b = 1'b0; bound_a = 1'b0; hist_a = 1'b0; cplt = 1'b0; starts = 1'b0; run_drain = 1'b0; do_exec = 1'b0; skip = 1'b0;
+    live = 1'b0; live_b = 1'b0; bound_a = 1'b0; hist_a = 1'b0; ack_live = 1'b0; cplt = 1'b0; starts = 1'b0; run_drain = 1'b0; do_exec = 1'b0; skip = 1'b0;
     gate = 1'b0; dead = 1'b0; inst = 1'b0; ref_exec = 1'b0; sdef = 1'b0; ok = 1'b0;
     seeded3 = 1'b0; seeded4 = 1'b0; ft = 1'b0; own_v = 1'b0; sd = 1'b0; sf = 1'b0; sov = 1'b0;
     push_v = 1'b0; push_f = 1'b0; push_ov = 1'b0;
     a4 = '0; a3 = '0; nw = '0; clen = '0; glen12 = '0; gl3 = '0; add = '0;
     idx = '0; want = '0; own = '0; so = '0; push_o = '0; c = '0; lim = '0; stamp = '0;
-    wok = '0; wfl = '0;
+    wok = '0; wfl = '0; wat = '0;
 
     if (rst_n && !ended_q) begin
       live = !err_q;
@@ -330,7 +352,7 @@ module csrng_checker_master #(
               err_n = 1'b1; err_kind_n = E_ARB; err_line_n = stamp;
               m_next_n = sn_mnext_q; gen_open_n = sn_gen_q; s_next_n = sn_snext_q; n_words_n = sn_words_q;
               s_wait_n = sn_wait_q;  cmd_sts_n = sn_sts_q;  st_n = sn_st_q;        compl_n = sn_compl_q;
-              eq_n = sn_eq_q;
+              eq_n = sn_eq_q;        // tag_oob and order_dep are not retracted
               live = 1'b0;
             end else if (live) begin
               push_v = (arb_idx == 2'd0);   // 1, 2: another instance's queue, never read here
@@ -358,7 +380,9 @@ module csrng_checker_master #(
             ack_latch_n = had_ack_q;
             had_ack_n   = 1'b0;
           end
-          if (rsp_ack) had_ack_n = 1'b1;
+          if (rsp_ack) begin
+            had_ack_n = 1'b1; cur_acked_n = 1'b1;
+          end
 
           // ---- command word (push_pull_monitor, M ppm:57-61, E ppm:56-60)
           cplt = 1'b0;
@@ -371,6 +395,7 @@ module csrng_checker_master #(
               // reference history: a seeded command without a seed in its window ends it
               if (w_need_q && !w_got_q) r_dead_n = 1'b1;
               if ((n_hdr_q != '0) && !ack_latch_n) scn_n[1] = 1'b1;
+              cur_acked_n = had_ack_n;   // first acknowledgement at or after the presentation of this header
               if (n_hdr_q == CW'(NC)) bound_n = 1'b1;                       // B1
               // scn_oob[0]: grammar of csrng_cmds_vseq (SCENARIO.md Section 3.4)
               if ((n_hdr_q == '0) && (a4 != 4'd1)) scn_n[0] = 1'b1;
@@ -507,9 +532,15 @@ module csrng_checker_master #(
                 if (nw < 3'(GL)) begin
                   `SETW(i_wok_n, c, nw, (gb_tag == nw) && g_v_n && (g_idx_n == c))
                   `SETW(i_wf_n, c, nw, gb_fips)            // M mon:80-81; genbits_ready is not read
+                  `SETW(i_wat_n, c, nw, g_v_n && (g_idx_n == c))
                 end
                 nw = nw + 3'd1;
                 `SET3(i_nw_n, c, nw)
+              end
+              // Both fork branches end on this line: the source does not order them (word first,
+              // as here and under Verilator: glen words; acknowledgement first: glen - 1 words).
+              if ((nw == get3(t_gl_n, c)) && rsp_ack) begin
+                od_n = 1'b1; ack_live = 1'b1;
               end
               if ((nw == get3(t_gl_n, c)) || rsp_ack) begin   // join_any, M mon:76-85; M if:68-71
                 `SET3(i_sts_n, c, rsp_sts)                     // M mon:87
@@ -521,7 +552,11 @@ module csrng_checker_master #(
               if (!gen_open_n && (m_next_n < n_cplt_n) && (m_next_n < CW'(NC))) begin
                 c = m_next_n;
                 m_next_n = m_next_n + CW'(1);
-                if ((get3(t_a3_n, c) == GEN) && (get3(t_gl_n, c) != 3'd0)) begin
+                // ack_live: under the word-first order the acknowledgement wait of a Generate
+                // that was queued before this line and starts now returns on this same edge
+                // (observed on the real classes; only with order_dep, FIDELITY.md Section 2.5).
+                if ((get3(t_a3_n, c) == GEN) && (get3(t_gl_n, c) != 3'd0) &&
+                    !(ack_live && (c < n_cplt_q))) begin
                   gen_open_n = 1'b1;                       // rising edges count from the next line
                   `SET3(i_nw_n, c, 3'd0)
                 end else begin
@@ -588,6 +623,7 @@ module csrng_checker_master #(
               nw   = get3(i_nw_n, c);
               wok  = getw(i_wok_n, c);
               wfl  = getw(i_wf_n, c);
+              wat  = getw(i_wat_n, c);
               case (a3)
                 INS: begin                                 // ctr_drbg_instantiate, M scb:493-517, E scb:483-507
                   if (st_n) cmd_sts_n = STS_INVALID_CMD_SEQ;
@@ -624,6 +660,8 @@ module csrng_checker_master #(
                         n_words_n = n_words_n + WW'(1);
                         if (!((3'(w) < nw) && wok[w] && gate)) begin
                           err_n = 1'b1; err_kind_n = E_DATA; err_line_n = stamp;   // a missing word reads 0
+                          // B5: the prediction is not a block the tag can name (FIDELITY.md 5.7)
+                          if ((3'(w) < nw) && !(gate && wat[w])) tag_n = 1'b1;
                         end else if (wfl[w] != compl_n) begin
                           err_n = 1'b1; err_kind_n = E_FIPS; err_line_n = stamp;
                         end
@@ -662,6 +700,8 @@ module csrng_checker_master #(
       n_hdr_q <= '0;      n_cplt_q <= '0;
       seen_uni_q <= 1'b0; had_ack_q <= 1'b0; ack_latch_q <= 1'b0;
       scn_q <= 2'b00;     bound_q <= 1'b0;   hist_q <= 1'b0;
+      tag_q <= 1'b0;      od_q <= 1'b0;      cur_acked_q <= 1'b0; pend_q <= 1'b0;
+      i_wat_q <= '0;
       r_inst_q <= 1'b0;   r_dead_q <= 1'b0;  r_fresh_q <= 1'b0; r_fsd_q <= 1'b0;
       r_rsd_q <= '0;      r_fidx_q <= '0;    r_fadd_q <= '0;
       w_got_q <= 1'b0;    w_closed_q <= 1'b0; w_need_q <= 1'b0;
@@ -689,6 +729,8 @@ module csrng_checker_master #(
       n_hdr_q <= n_hdr_n;       n_cplt_q <= n_cplt_n;
       seen_uni_q <= seen_uni_n; had_ack_q <= had_ack_n; ack_latch_q <= ack_latch_n;
       scn_q <= scn_n;           bound_q <= bound_n;     hist_q <= hist_n;
+      tag_q <= tag_n;           od_q <= od_n;           cur_acked_q <= cur_acked_n; pend_q <= pend_c;
+      i_wat_q <= i_wat_n;
       r_inst_q <= r_inst_n;     r_dead_q <= r_dead_n;   r_fresh_q <= r_fresh_n; r_fsd_q <= r_fsd_n;
       r_rsd_q <= r_rsd_n;       r_fidx_q <= r_fidx_n;   r_fadd_q <= r_fadd_n;
       w_got_q <= w_got_n;       w_closed_q <= w_closed_n; w_need_q <= w_need_n;
@@ -724,7 +766,16 @@ module csrng_checker_master #(
   assign gen_open    = gen_open_n;
   assign bound_oob   = bound_n;
   assign hist_oob    = hist_n;
-  assign cfg_oob     = !enable | bound_n | hist_n;
+  assign cfg_oob     = !enable | bound_n | hist_n | tag_n;
+  assign tag_oob     = tag_n;
+  assign order_dep   = od_n;
+  // C3 of AUDIT_01.md: an end state from which the real test cannot complete (dv_base_test.sv:15:
+  // 200 ms test timeout) is not an acceptance.
+  assign pend_c      = ended_q ? pend_q :
+                       (rst_n && eot && !err_n &&
+                        (s_wait_n || gen_open_n || (n_items_c != s_next_n) || p_open_n ||
+                         ((n_hdr_n != '0) && !cur_acked_n)));
+  assign pending_eot = pend_c;
   assign scn_oob     = {reseed_interval != 32'hFFFF_FFFF, scn_n};
   assign err_kind    = err_kind_n;
   assign err_line    = DEBUG ? err_line_n : 16'd0;

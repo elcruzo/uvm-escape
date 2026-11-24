@@ -429,4 +429,14 @@ def directed(v):
     b = B(v); b.l(er=1, ea=1, ef=1); b.cmd(INS); b.idle(3); b.ack(); b.idle(2); b.gf = 1
     b.cmd(GEN, glen=1); b.idle(2); b.gword(7); b.idle(2); b.ack()
     add("seed_on_line_0", b, "seed handshake on line 0, before any command: queued and used; no reference seed")
+    b = B(v); b.idle(2); b.seed(fips=1, lead=1); b.idle(1); b.cmd(INS); b.idle(3); b.ack(); b.idle(2); b.gf = 1
+    b.cmd(GEN, glen=1); b.idle(2); b.gword(7); b.idle(2); b.ack(); b.idle(2); b.cmd(UNI); b.idle(2); b.ack()
+    add("d1_seed_before_header", b, "AUDIT_01 D1: seed handshake before the Instantiate header. The word is tag 7 "
+        "(no reference stream); the port rejects and raises tag_oob; with the scoreboard's own block on the bus "
+        "(replay_diff class scb_data) the real classes accept")
+    b = B(v); b.idle(2); b.cmd(GEN, glen=1); b.idle(2); b.gword(7); b.idle(2); b.ack(); b.idle(2)
+    add("tag_oob_generate_first", b, "Generate on the uninstantiated instance: the prediction comes from the zero "
+        "state and has no tag (tag_oob)")
+    b = B(v); pre(b, seeded=True); b.cmd(GEN, glen=1); b.idle(2); b.gword(0, ack=1); b.idle(3); b.cmd(UNI); b.idle(2); b.ack()
+    add("order_dep_ack_with_last_rise", b, "acknowledgement on the line of the glen-th rising edge: order_dep")
     return D

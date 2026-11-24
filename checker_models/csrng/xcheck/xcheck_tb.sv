@@ -40,6 +40,9 @@ module xcheck_tb;
   wire         sb_inst [N];
   wire         sb_compl [N];
   wire         hist_eq [N];
+  wire         tag_oob [N];
+  wire         order_dep [N];
+  wire         pending_eot [N];
 
   `define PORTS(k) ( \
       .clk(clk), .rst_n(rst_n), .enable(1'b1), .fips_force_en(ffe), .fips_force(ff), \
@@ -51,7 +54,8 @@ module xcheck_tb;
       .n_ignored(n_ign[k]), .n_items(n_itm[k]), .chk_blocked(blocked[k]), .gen_open(gen_open[k]), \
       .cfg_oob(cfg_oob[k]), .scn_oob(scn_oob[k]), .bound_oob(bound_oob[k]), .hist_oob(hist_oob[k]), \
       .err_kind(err_kind[k]), .err_line(err_line[k]), .exp_sts(exp_sts[k]), .sb_inst(sb_inst[k]), \
-      .sb_compl(sb_compl[k]), .hist_eq(hist_eq[k]))
+      .sb_compl(sb_compl[k]), .hist_eq(hist_eq[k]), .tag_oob(tag_oob[k]), .order_dep(order_dep[k]), \
+      .pending_eot(pending_eot[k]))
 
   csrng_checker_master u0 `PORTS(0);
   csrng_checker_eg     u1 `PORTS(1);
@@ -85,12 +89,14 @@ module xcheck_tb;
         for (k = 0; k < N; k = k + 1) begin
           cur = {chk_err[k], item_valid[k], n_cmp[k][15:0], n_wrd[k][15:0], n_ign[k][15:0], n_itm[k][15:0],
                  blocked[k], gen_open[k], cfg_oob[k], scn_oob[k], bound_oob[k], hist_oob[k], err_kind[k],
-                 err_line[k], exp_sts[k], sb_inst[k], sb_compl[k], hist_eq[k]};
+                 err_line[k], exp_sts[k], sb_inst[k], sb_compl[k], hist_eq[k], tag_oob[k], order_dep[k],
+                 pending_eot[k]};
           if ((cyc == 0) || (cur != prev[k]) || (cyc == ncyc - 1)) begin
-            $fdisplay(fo, "%0d %0d %0d %b %b %0d %0d %0d %0d %b %b %b %0d %b %b %0d %0d %0d %b %b %b",
+            $fdisplay(fo, "%0d %0d %0d %b %b %0d %0d %0d %0d %b %b %b %0d %b %b %0d %0d %0d %b %b %b %b %b %b",
                       id, k, cyc, chk_err[k], item_valid[k], n_cmp[k], n_wrd[k], n_ign[k], n_itm[k],
                       blocked[k], gen_open[k], cfg_oob[k], scn_oob[k], bound_oob[k], hist_oob[k],
-                      err_kind[k], err_line[k], exp_sts[k], sb_inst[k], sb_compl[k], hist_eq[k]);
+                      err_kind[k], err_line[k], exp_sts[k], sb_inst[k], sb_compl[k], hist_eq[k],
+                      tag_oob[k], order_dep[k], pending_eot[k]);
           end
           prev[k] = cur;
         end

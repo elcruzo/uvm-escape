@@ -6,16 +6,26 @@ Subject: the ports of the OpenTitan CSRNG UVM checker (monitor and scoreboard, l
 two pinned versions. Access: checker side; **not to be read by the oracle author**. Nothing under
 `spec_csrng/` was read for this work.
 
+Revision 2 (2026-11-24, after `AUDIT_01.md`): Sections 2.3, 2.5, 5.7, 6.2 (B5), 6.5 and 13 are
+new or changed; Section 11 reports the reruns.
+
+**Scope limit (audit correction C4).** The tag range limits the ports to Generates of at most 7
+words (`glen` <= `GL` <= 7; SV default `GL` = 4). The regression draws `glen` from 1..4095, 75 %
+of the draws in 1..32 (`M item`:35-44, `E item`:35-44). 11 of 38 `master` and 8 of 38
+`earlgrey_1.0.0` grammar RTL traces of the audit contain a Generate with `glen` > 7; each raises
+`cfg_oob` (B2) and differs from the replay under canonical tags. A formal search with these ports
+covers the regression's Generates of at most `GL` words and no others.
+
 ## 1. Scope, files and sources
 
 ### 1.1 Files
 
 | File | Content |
 |---|---|
-| `csrng_checker_master.sv` | Synthesizable port, `master`. Yosys 0.71: `read_verilog -sv -formal; prep -top csrng_checker_master`: 0 warnings, 0 latches, 0 problems; 5866 cells, 73 flip-flop cells, no multiplier, no variable shift (default bounds `NC` 6, `GL` 4, `NS` 3). |
-| `csrng_checker_eg.sv` | Synthesizable port, `earlgrey_1.0.0`. Same text below the header except the module name and `IS_MASTER = 0` (5592 cells). |
+| `csrng_checker_master.sv` | Synthesizable port, `master`. Yosys 0.71: `read_verilog -sv -formal; prep -top csrng_checker_master`: 0 warnings, 0 latches, 0 problems; 6448 cells, no multiplier, no variable shift (default bounds `NC` 6, `GL` 4, `NS` 3). |
+| `csrng_checker_eg.sv` | Synthesizable port, `earlgrey_1.0.0`. Same text below the header except the module name and `IS_MASTER = 0` (6163 cells). |
 | `csrng_checker_model.py` | Python port of both versions, standard library only, on canonical traces (`tools/csrng_trace.py`). `check(trace, version) -> (rejected, items, log)`. |
-| `xcheck/scenarios.py` | Stimulus: ideal streams, mutants, random columns, 47 directed traces. |
+| `xcheck/scenarios.py` | Stimulus: ideal streams, mutants, random columns, 50 directed traces. |
 | `xcheck/xcheck.py`, `xcheck/xcheck_tb.sv` | SV ports against the Python port, every output on every line. |
 | `xcheck/replay_diff.py` | Python port against the original classes (`harness/replay_csrng/batch.py`). |
 | `xcheck/formal_smoke.sv` | SymbiYosys smoke test (Section 11.3). |
@@ -81,12 +91,14 @@ two pinned versions. Access: checker side; **not to be read by the oracle author
 
 The real bench has four processes that can act on one line: the entropy monitor with
 `collect_seeds`, the command-bus monitor, `csrng_monitor`, and `process_csrng_cmd_fifo`. The
-source text does not order them. Two facts hold for every order:
+source text does not order them.
 
-1. The verdict and the line of the first report do not depend on the order: every process runs
-   to its blocking point within the line, and each report is fatal.
+1. For every pair of processes except one, the verdict and the line of the first report do not
+   depend on the order: each process runs to its blocking point within the line, and each report
+   is fatal. The exception is Section 2.5 (acknowledgement and `glen`-th rising edge on one
+   line): there the verdict itself depends on the order, and the ports raise `order_dep`.
 2. The counters at a fatal report (`n_items`, `n_compared`), the kind of that report and the
-   state left behind do depend on it.
+   state left behind depend on the order in the other cases too.
 
 **Exact order** (Python port, default; the order of the original classes under Verilator
 5.050, settled by the directed traces below):
@@ -101,7 +113,7 @@ source text does not order them. Two facts hold for every order:
 
 **Canonical order** (SV ports; Python port with `defer=True`): seed; every item of the line;
 scoreboard until it blocks. By fact 1 the SV ports give the verdict and the report line of the
-real bench. On a trace without a fatal report every output is equal in both orders. On the line
+real bench under Verilator, and under every other legal order while `order_dep` is 0. On a trace without a fatal report every output is equal in both orders. On the line
 of a fatal report the SV counters and `err_kind` are those of the canonical order. Verified on
 every trace of `xcheck` (Section 11.1, "SV order against exact order").
 
@@ -114,7 +126,7 @@ every trace of `xcheck` (Section 11.1, "SV order against exact order").
 | `order_ack_close_and_arb3` | Generate closed at the acknowledgement on a line with a seed of index 3: the item is written and not compared | 1, 3 before 4 |
 | `order_rise_close_and_arb3` | Generate closed at its last rising edge on such a line: the item is compared (status and word) before the seed report | 2 before 3 |
 | `order_seed_unblocks_then_item`, `order_blocked_close_seed_word` | scoreboard in the seed wait; the seed and a command word (and a closing Generate) on one line: every item of the line is written before the scoreboard resumes | 1, 3, 5 |
-| `queued_gen_does_not_see_same_line_ack` | a queued Generate opened on the closing line of its predecessor is not closed by the acknowledgement of that line | SETTLED M10 for queued commands |
+| `queued_gen_does_not_see_same_line_ack` | superseded by Section 2.5 item 5: with the canonical tags the run ends in a fatal report before the queued Generate can be observed; with the scoreboard's data the queued Generate **is** closed by the acknowledgement of the closing line when the predecessor closed at its last rising edge | `order_dep` |
 | `seed_on_last_word_line`; SETTLED `Q10a` | seed and last word of its command on one line: the command executes on that line | 3, 5 |
 
 The order is a property of Verilator 5.050 scheduling. The replay flag `race` marks only the
@@ -139,6 +151,41 @@ seed cases; the cases of steps 1, 2, 4 against 5 are not flagged by the replay e
    | Outputs before `eot` | An effect of the seed of line *i* (model step, comparisons, `chk_err`, counters) appears on line *i* + 1. `err_line` carries the true line *i*. No effect is lost or reordered. |
    | Index 3 | The real run ends before the items of line *i* are written. The SV ports restore the counters and the scoreboard state to their values before line *i* (snapshot registers `sn_*`). `item_valid` of line *i* has already been asserted and is not retracted. |
    | Formal use | A product machine evaluates `chk_err` at the step with `eot`. A property over `chk_err` before `eot` must allow one line of latency after a seed handshake. |
+
+### 2.5 Acknowledgement and `glen`-th rising edge on one line: `order_dep`
+
+Audit correction C2 (`AUDIT_01.md` Section 6.2; derived from IEEE 1800-2017 4.7, not executed
+on a second simulator).
+
+1. Situation: a collection is open, the sampled `genbits_valid` rises for the `glen`-th time on
+   line *j*, and `rsp_ack` is 1 on line *j*. Both branches of the monitor's `fork ... join_any`
+   (`M mon`:76-85, `E mon`:81-90) become runnable at the same edge: the word branch by the update
+   of the sampled value, the acknowledgement branch by the clocking event (`M if`:68-71).
+
+   | Legal order | Item | Scoreboard |
+   |---|---|---|
+   | word branch first (Verilator 5.050; SETTLED M11, `V5_ack_with_last_rise`) | `glen` words, status of line *j* | compares `glen` words |
+   | acknowledgement branch and the parent first, the word branch killed by `disable fork` or run after the scoreboard | `glen` - 1 words | reads the missing word as 0: `uvm_fatal` at `M scb`:678 / `E scb`:660 (if the earlier comparisons pass) |
+   | acknowledgement branch first, word branch before the scoreboard thread (the item is passed by handle) | `glen` words | as the first row |
+
+2. The ports implement the first row and raise the sticky output `order_dep` on line *j*
+   (Python: `log["order_dep"]`). The flag is raised on exactly that coincidence and on nothing
+   else. It is not part of `cfg_oob`.
+3. **A verdict with `order_dep` = 1 is scheduling dependent.** `chk_err` = 0 then means "accepted
+   under the Verilator order"; another simulator can reject the same pins. A product machine
+   reports results with `order_dep` = 1 separately or assumes `!order_dep`. A design that
+   acknowledges in the cycle in which its last word becomes valid reaches the coincidence.
+4. Deciding test: `settle_V5_ack_with_last_rise` on an event-driven simulator.
+5. Second effect of the same coincidence, found in the rerun (class `scb_data`, trace
+   `queued_gen_does_not_see_same_line_ack`): if a Generate was queued before line *j*, the
+   monitor starts its collection in the time step of line *j*, and its acknowledgement wait
+   returns on the acknowledgement of line *j* itself; the original monitor wrote that item on
+   line *j* with no word. (When the first collection closes at the acknowledgement instead, the
+   queued Generate does not see that acknowledgement: `order_close_*` traces.) The ports
+   reproduce this (`ack_live`). The replay's liveness twin prescribes the item later and
+   returns `INVALID` for such a run, so the evidence is the item printed in the liveness
+   message, not a replay verdict. The earlier directed-trace name is kept; its statement holds
+   only for a close at the acknowledgement.
 
 ## 3. Inputs
 
@@ -437,6 +484,55 @@ the liveness check and returns `INVALID`. This is the cause of both `INVALID` ru
 `replay_diff` (`master` `random_91`, `random_105`, Section 11.2); in both the items the original
 monitor wrote equal the items of the port.
 
+### 5.7 The abstraction is sound and not complete: `tag_oob`
+
+Audit disagreement D1 (`AUDIT_01.md` Section 5.2), reproduced here (`replay_diff` class
+`scb_data`, Section 11.2).
+
+1. *Sound*: if the port passes a word comparison, the real comparison of every real-data trace
+   with that label passes (Section 5.4).
+2. *Not complete*: the scoreboard always predicts a definite 128-bit word
+   (`prd_genbits_q[app][i]`, `M scb`:590, `E scb`:569). The tag alphabet names blocks of the
+   **reference** stream of the request in progress and "none of them". When the prediction is
+   not one of those blocks, real data equal to the prediction passes `M scb`:678 / `E scb`:660,
+   and every such word has tag 7. The port, like the canonical concretisation, takes tag 7 as a
+   word that differs from the prediction, and rejects.
+3. D1 itself: seed handshake before the Instantiate header. `collect_seeds` queues the seed
+   whatever command is outstanding (`M scb`:617-619, `E scb`:597-600); the Instantiate pops the
+   queue head (`M scb`:657-667, `E scb`:642-653). The reference history gives that command no
+   seed and ends (`ctrace.reference_ops`), so no stream is defined and no tag names the
+   scoreboard's block. Real classes: ACCEPT with the scoreboard's block on the bus; port: REJECT.
+   The port was wrong against its contract and raised no flag.
+4. The class is wider than D1. It is every word comparison in which the scoreboard's prediction
+   is not a block the tag can name:
+
+   | Cause (port condition at the comparison of a captured word) | Example |
+   |---|---|
+   | model state differs from the reference state (`hist_eq` = 0) | seed consumed that the reference attributes to no command or to another one (before the header, after the acknowledgement, queue shifted); second Instantiate with other data; any command the model executes and the reference does not |
+   | the reference defines no stream for the Generate (`t_ok` = 0) | Generate on an uninstantiated instance (prediction from the zero state); reseed count reached; `glen` = 0 history; header nibble 0xB; history ended |
+   | the tag refers to a later request (`g_idx != c`) | Generate header transferred while a collection is open |
+
+5. Decision: **flag, not model.** Exact modelling needs a tag value "equals the scoreboard's
+   prediction", which `INTERFACE.md` Section 5 does not have and which the oracle could not
+   judge (the prediction is checker-internal). The ports raise the sticky bound `tag_oob` (B5,
+   part of `cfg_oob`) at the comparison: a captured word fails the data comparison while one of
+   the three conditions holds. The flag is raised at the comparison rather than at the
+   precondition "seed before the Instantiate header" because the precondition covers one row of
+   the table only. A missing word, and a wrong tag while the prediction is nameable, are
+   definite mismatches and raise no flag.
+6. Meaning of `chk_err` with `tag_oob`: the canonical concretisation of the trace is rejected;
+   the real-data trace that carries the scoreboard's prediction on that word passes that
+   comparison. Executed: Section 11.2, class `scb_data`.
+7. Real-data behaviours that no tag-level trace can express (complete list for the slice):
+   a. a word equal to the scoreboard's prediction where the prediction is not a reference
+      block of the request in progress (item 4);
+   b. a word equal to block *k* >= 7 of the request (hence the bound `glen` <= 7);
+   c. a word equal to a block of another request, to zero, or to another specific non-reference
+      value (all are tag 7; they differ in the real comparison only through a or through the
+      collisions excluded by A1);
+   d. seed and additional-data values other than: seed identity by handshake line, the seed
+      FIPS bit, and the data words as transferred (Section 5.5).
+
 ## 6. Abstractions, bounds and flags
 
 ### 6.1 Abstractions
@@ -466,6 +562,7 @@ monitor wrote equal the items of the port.
 | B1 | a header is transferred while `NC` headers have been transferred | `NC = 6` | none |
 | B2 | the last word of a Generate (3-bit `acmd`) with `glen > GL` is transferred | `GL = 4`; at most 7 (tag range) | 7 |
 | B3 | a seed is queued for instance 0 while `NS` seeds are queued | `NS = 3` | none |
+| B5 (`tag_oob`) | the scoreboard reports a data mismatch on a captured word whose prediction no tag can name (Section 5.7) | | same |
 | B4 (`hist_oob`) | the last word of an Instantiate (3-bit `acmd`) is transferred that the reference does not execute, while the reference is instantiated and **not fresh**, with the additional data and seededness of the reference's Instantiate | | same |
 
 1. No bound on `reseed_interval`: the comparison `reseed_counter == mirror` is on all 32 bits and
@@ -476,7 +573,7 @@ monitor wrote equal the items of the port.
 3. After B1, B2 or B3 the port's verdict is not claimed. B1 to B3 and the scenario flags are not
    changed by `chk_err`: after the fatal report the bounds freeze and the scenario flags keep
    running.
-4. `bound_oob` (B1 to B3) and `hist_oob` (B4) are separate debug outputs. A formal run assumes
+4. `bound_oob` (B1 to B3), `hist_oob` (B4) and `tag_oob` (B5) are separate debug outputs. A formal run assumes
    `!cfg_oob` on every line.
 5. The Python port also raises `bound_oob` for a `c1` value above 3 (the SV input has two bits).
 
@@ -511,6 +608,8 @@ real scoreboard on real RTL (RESULTS:610-615, 1606-1611). The ports reproduce ea
 | U8 | `gb_tag` not following the conventions of `INTERFACE.md` Section 5 (for example a tag 0..6 where no stream is defined) | the port takes the tag as written; the real data of such a line is a junk word, which the port also rejects (Section 11.2, column `unrealised`) |
 | U9 | A trace in which the order of Section 2.3 matters on a simulator other than Verilator | `race` is a flag of the replay engine, not of the ports |
 | U10 | Life-cycle debug enable and data values | data only |
+| U11 | `arb_idx` 1 or 2 at a seed: the scoreboard is blinded for the rest of the trace and the run is accepted (Section 13 item 4). Visible as `chk_blocked` and `pending_eot`, not as a scenario flag | the product machine's switch `A_ARB` |
+| U12 | `genbits_valid` high on the last-word line of a Generate | not flagged; the rising edge is missed as in the real monitor (SETTLED M4, M5) |
 
 ### 6.5 Outputs
 
@@ -523,7 +622,9 @@ real scoreboard on real RTL (RESULTS:610-615, 1606-1611). The ports reproduce ea
 | `n_words` | Word comparisons executed (a word whose data comparison fails counts once). |
 | `n_ignored` | `n_items` minus status comparisons (the replay's `n_ignored`). |
 | `chk_blocked`, `gen_open` | Scoreboard in the seed wait; monitor collecting. |
-| `cfg_oob`, `scn_oob`, `bound_oob`, `hist_oob` | Sections 6.2, 6.3. |
+| `cfg_oob`, `scn_oob`, `bound_oob`, `hist_oob`, `tag_oob` | Sections 6.2, 6.3, 5.7. |
+| `order_dep` | Sticky; not in `cfg_oob`. Section 2.5: the verdict is scheduling dependent from this line on. |
+| `pending_eot` | On the `eot` line and after: no report, and the run is not complete: scoreboard in the seed wait, a collection open, an item not taken, a command with outstanding words, or the last command without an acknowledgement since its header was presented. On the real bench such a run ends in the test timeout (Section 13 item 3); `chk_err = 0 && pending_eot = 1` is **not** an acceptance. The last condition equals the replay's `seq_pending` (verified, Section 11.2). |
 | `err_kind` | 1 status (`M scb`:643, `E scb`:629), 2 data (:678, :660), 3 FIPS flag (:680, :662), 4 arbiter index (:621, :609). |
 | `err_line` | Line of the report (16 bits, `DEBUG`). |
 | `exp_sts`, `sb_inst`, `sb_compl`, `hist_eq` | `cmd_sts[0]`, `cfg.status[0]`, `cfg.compliance[0]`, `eq`. |
@@ -646,6 +747,53 @@ vocabulary: *supported* (the replay shows the checker behaviour the hypothesis p
 | `SCENARIO.md` Section 6.3, `scn_oob[0]` | `acmd` outside 1..5 | The flag uses the 4-bit field; the checker uses 3 bits (Section 5.6) |
 
 ## 11. Evidence by execution
+
+### 11.0 Rerun after `AUDIT_01.md` (revision 2; authoritative)
+
+Same commands as Sections 11.1 and 11.2, on the revised ports, with the replay engine as
+corrected by its owner (liveness twin with 3-bit `acmd`). Outputs: `xcheck/results/xcheck.txt`,
+`replay_diff_master.txt`, `replay_diff_eg.txt` (these files now hold the rerun). The tables of
+Sections 11.1 and 11.2 are those of revision 1 and are kept for the record; the figures below
+replace them.
+
+| Check | Result |
+|---|---|
+| Yosys 0.71, both ports | 0 warnings, 0 latches, 0 problems |
+| SV against Python, every line, 21 outputs (now with `tag_oob`, `order_dep`, `pending_eot`) | 21,100 traces per version; 126,600 of 126,600 runs agree; 3,624,390 lines |
+| SV order against exact order at `eot` (verdict, report line, `scn_oob`, `bound_oob`, `hist_oob`, `order_dep`, `pending_eot`; every output without a fatal report) | 111,290 agree, 0 differ; 532 runs with order-dependent counters at a fatal report |
+| Bit mode against term mode without `hist_oob` | 0 Generates differ |
+
+| `replay_diff` | `master` | `earlgrey_1.0.0` |
+|---|---|---|
+| Traces (class `scb_data` included) | 1,820 | 1,905 |
+| Replay ACCEPT / REJECT / `INVALID` | 1,126 / 692 / 2 | 1,160 / 744 / 1 |
+| P1 (SV semantics) unflagged: agree / differ | 1,558 / **0** | 1,689 / **0** |
+| P1 flagged: B2 `glen` > 7 / B4 `hist_oob` / B5 `tag_oob` | 186 / 2 / 39 | 131 / 4 / 42 |
+| Flagged P1 runs that differ from the replay | 159 | 115 |
+| P4 (wide tags, term mode): agree / differ | 1,782 / **0** | 1,864 / **0** |
+| P0 (tags as written) unflagged: agree / differ | 610 / 0 | 606 / 0 |
+| `scn_oob` / `seq_pending` different from `replay.py` | 0 / 0 | 0 / 0 |
+| Runs with `order_dep` / with `pending_eot` (P4) | 5 / 195 | 5 / 191 |
+| Class `scb_data`: runs / flagged comparison passes on the real classes / still fails | 38 / 36 / 0 | 41 / 40 / 0 |
+
+1. `tag_oob` runs agree with the replay of the canonical concretisation (they are part of the
+   P4 agreement). Class `scb_data` replays the same pins with the scoreboard's prediction on the
+   flagged word: in every run with a replay verdict the real comparison that the port flagged
+   passes (76 of 76). This is D1 and its class, reproduced: `d1_seed_before_header` is REJECT
+   with canonical data and ACCEPT with the scoreboard's block, both versions.
+2. `INVALID` runs, all in class `scb_data` (no replay verdict; excluded and counted): `master`
+   `queued_gen_does_not_see_same_line_ack`, `random_112`; `earlgrey_1.0.0`
+   `queued_gen_does_not_see_same_line_ack`. Cause: Section 2.5 item 5 (`order_dep`): the original
+   monitor writes the queued Generate's item on the closing line with no word; the replay's
+   liveness twin prescribes it later. The item the original monitor wrote equals the port's.
+   The two false `INVALID` runs of revision 1 (header nibble 0xB) have a verdict now and agree.
+3. Disagreements outside flagged runs: **none**. History of this revision: the first rerun had
+   three disagreeing traces (item count only, verdict and `n_compared` equal), all in the
+   situation of Section 2.5 item 5 with a fatal report on the first item: the port wrote the
+   queued Generate's item before the scoreboard's report; the original writes it after. The
+   port was wrong; the exact order was corrected and the run repeated.
+4. One author's two ports agreeing cannot detect a shared misreading; D1 was such a case for
+   the abstraction and was found by the audit, not by these checks.
 
 ### 11.1 SV ports against the Python port
 
@@ -807,7 +955,20 @@ ports, not a result (open question O8).
 | O10 | Whether the SV ports should reproduce the Verilator order of Section 2.3 for the counters on the line of a fatal report (three scoreboard passes per line instead of two) | decision of the lead; the verdict does not depend on it |
 | O9 | An independent audit of these ports (`AGENTS.md` Section 3.4 rule 1) | `AUDIT_01.md` by an examiner who did not write them |
 
-## 13. Not modelled
+## 13. Findings of `AUDIT_01.md` recorded here
+
+| # | Finding | Source | Consequence for the ports |
+|---|---|---|---|
+| 1 | The acknowledgement missed on the last-word line (SETTLED M10) is the behaviour of the **original** code, not of replay patch 2: a UVM-free miniature executing the unpatched text of `wait_cmd_ack_or_rst_n` and of the monitor's fork gave the same events as the patched text, 0 mismatches in 10,168 compared events, both versions | `harness/replay_csrng/AUDIT_01.md` Section 3.3.3 (executed by the examiner; secondhand here) | The accepted perturbation classes that rest on it (acknowledgement missing, duplicated, widened, early; status wrong at the acknowledgement only; Section 10.1 H2, H3) are properties of the real checker. The ports keep rule I6: `rsp_ack` is read only on lines after the collection starts |
+| 2 | Replay patch 2 is behaviour preserving only while `rst_n` = 1 | same, Sections 3.3.1, 3.3.4; Section 9 here | Scenario bound: no reset after line 0 (A9). The ports model no reset |
+| 3 | An accepted run with a pending command is not an acceptance: the test timeout is 200 ms (`B/dv_lib/dv_base_test.sv`:15,117-118) and precedes both 1 s timeouts (A11). Affected: `ack_missing_last`, the two accepted `earlgrey_1.0.0` out-of-grammar streams, every run with a blocked seed wait and no acknowledgement | `AUDIT_01.md` Section 7.3 (C3) | Output `pending_eot` (Section 6.5). A product machine counts "checker passed" only with `!chk_err && !pending_eot` |
+| 4 | A wrong arbiter index of 1 or 2 blinds the scoreboard (accepted, one comparison); 3 is fatal; a wrong value on the seed line only has no effect | `AUDIT_01.md` Section 3 rows 15a to 15c | Reproduced before the audit (`arb_2_blinds`, `order_arb3_*`); U11 |
+| 5 | D1: port rejects a concrete stimulus the real classes accept, unflagged | `AUDIT_01.md` Section 5.2 (C1) | Section 5.7: `tag_oob` |
+| 6 | Order independence fails for one coincidence | `AUDIT_01.md` Section 6.2 (C2, C5) | Section 2.5: `order_dep`; Section 2.3 and the SV header reworded |
+| 7 | Legal RTL traces with `glen` > 7 are flagged | `AUDIT_01.md` Section 4.4 (C4) | Scope limit stated at the head of this file and in the SV headers |
+| 8 | Header nibble 0xB: the replay's `INVALID` is false (the liveness twin reads 4 bits) | `harness/replay_csrng/AUDIT_01.md` R1 | Section 5.6; Section 11.2 states whether the correction had landed at the rerun |
+
+## 14. Not modelled
 
 1. Layers L2 (interface assertions) and L3 (sequence self-check, test timeout).
 2. Coverage sampling (`cov_vif`, `cfg.en_cov`).
