@@ -1,4 +1,4 @@
-E07 mutant sck_idle_csb (earlgrey_1.0.0). Mechanism: K5. Plausible single fault: yes.
+E07 mutant sck_idle_csb (earlgrey_1.0.0). Mechanism: K5a (race-flagged only, not counted). Plausible single fault: yes.
 File: spi_host_fsm.sv. CPOL is applied only while CSB is asserted: SCK idles low for CPOL = 1 (SCK edge on the lines of the CSB edges).
   original: 'assign sck_d = cpol ? (state_d != InternalClkHigh) :'
   mutant:   'assign sck_d = (cpol & ~csb_single_d) ? (state_d != InternalClkHigh) :'

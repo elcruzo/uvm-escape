@@ -1,4 +1,4 @@
-E07 mutant active_stuck0 (master). Mechanism: K8. Plausible single fault: yes.
+E07 mutant active_stuck0 (master). Mechanism: K7b (withdrawn as an escape: docs/AUDIT_E07.md R3; the regression checks the bit at spi_host_event_vseq.sv:43). Plausible single fault: yes.
 File: spi_host_fsm.sv. STATUS.ACTIVE is never set.
   original: 'assign active_o   = ~is_idle;'
   mutant:   "assign active_o   = 1'b0;"

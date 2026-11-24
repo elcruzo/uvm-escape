@@ -1,0 +1,234 @@
+{
+ "later": {
+  "master": {
+   "class lead_short": {
+    "escapes": 271,
+    "later": 271
+   },
+   "class trail_short": {
+    "escapes": 262,
+    "later": 74
+   },
+   "class sck_idle_level": {
+    "escapes": 300,
+    "later": 255
+   },
+   "class oe_off_on_ones": {
+    "escapes": 236,
+    "later": 236
+   },
+   "class sck_fast": {
+    "escapes": 149,
+    "later": 149
+   },
+   "class csb_gap": {
+    "escapes": 235,
+    "later": 235
+   },
+   "class active_early": {
+    "escapes": 300,
+    "later": 300
+   },
+   "class oe_sd32_on": {
+    "escapes": 300,
+    "later": 300
+   },
+   "class active0": {
+    "escapes": 91,
+    "later": 91
+   },
+   "class oe_sd1_on": {
+    "escapes": 105,
+    "later": 105
+   },
+   "class trail_short_2nd": {
+    "escapes": 75,
+    "later": 0
+   },
+   "class lead_short_2nd": {
+    "escapes": 72,
+    "later": 72
+   },
+   "class oe_off_on_ones_2nd": {
+    "escapes": 72,
+    "later": 72
+   },
+   "class sck_inverted": {
+    "escapes": 32,
+    "later": 32
+   },
+   "class oe_off": {
+    "escapes": 61,
+    "later": 61
+   },
+   "mutant e07_lead_ignored_m": {
+    "escapes": 154,
+    "later": 154
+   },
+   "mutant e07_trail_ignored_m": {
+    "escapes": 111,
+    "later": 42
+   },
+   "mutant e07_clkdiv_ignored_m": {
+    "escapes": 61,
+    "later": 61
+   },
+   "mutant e07_sck_idle_inv_m": {
+    "escapes": 183,
+    "later": 94
+   },
+   "mutant e07_oe_open_drain_m": {
+    "escapes": 173,
+    "later": 173
+   },
+   "mutant e07_oe_sd32_on_m": {
+    "escapes": 200,
+    "later": 200
+   },
+   "mutant e07_active_stuck0_m": {
+    "escapes": 83,
+    "later": 83
+   }
+  },
+  "eg": {
+   "class lead_short": {
+    "escapes": 272,
+    "later": 272
+   },
+   "class sck_idle_level": {
+    "escapes": 300,
+    "later": 263
+   },
+   "class oe_off_on_ones": {
+    "escapes": 238,
+    "later": 238
+   },
+   "class extra_byte": {
+    "escapes": 198,
+    "later": 16
+   },
+   "class csb_gap": {
+    "escapes": 246,
+    "later": 246
+   },
+   "class active_early": {
+    "escapes": 300,
+    "later": 300
+   },
+   "class oe_sd32_on": {
+    "escapes": 300,
+    "later": 300
+   },
+   "class trail_short": {
+    "escapes": 268,
+    "later": 79
+   },
+   "class sck_fast": {
+    "escapes": 142,
+    "later": 142
+   },
+   "class oe_sd1_on": {
+    "escapes": 101,
+    "later": 101
+   },
+   "class idle_short_1": {
+    "escapes": 77,
+    "later": 77
+   },
+   "class active0": {
+    "escapes": 90,
+    "later": 90
+   },
+   "class trail_short_2nd": {
+    "escapes": 79,
+    "later": 0
+   },
+   "class lead_short_2nd": {
+    "escapes": 75,
+    "later": 75
+   },
+   "class oe_off_on_ones_2nd": {
+    "escapes": 69,
+    "later": 69
+   },
+   "class sck_inverted": {
+    "escapes": 31,
+    "later": 31
+   },
+   "class oe_off": {
+    "escapes": 62,
+    "later": 62
+   },
+   "mutant e07_lead_ignored_e": {
+    "escapes": 156,
+    "later": 156
+   },
+   "mutant e07_trail_ignored_e": {
+    "escapes": 124,
+    "later": 35
+   },
+   "mutant e07_idle_ignored_e": {
+    "escapes": 40,
+    "later": 40
+   },
+   "mutant e07_clkdiv_ignored_e": {
+    "escapes": 91,
+    "later": 91
+   },
+   "mutant e07_sck_idle_inv_e": {
+    "escapes": 196,
+    "later": 97
+   },
+   "mutant e07_oe_open_drain_e": {
+    "escapes": 174,
+    "later": 174
+   },
+   "mutant e07_oe_sd32_on_e": {
+    "escapes": 200,
+    "later": 200
+   },
+   "mutant e07_active_stuck0_e": {
+    "escapes": 61,
+    "later": 61
+   }
+  }
+ },
+ "status": {
+  "master": {
+   "active_early": {
+    "n": 30,
+    "spec_viol": 30,
+    "accept": 30,
+    "seq_ok": 30,
+    "harness_error": 0,
+    "status_read_in_writes": 0
+   },
+   "active0": {
+    "n": 30,
+    "spec_viol": 30,
+    "accept": 30,
+    "seq_ok": 30,
+    "harness_error": 0,
+    "status_read_in_writes": 0
+   }
+  },
+  "eg": {
+   "active_early": {
+    "n": 30,
+    "spec_viol": 30,
+    "accept": 30,
+    "seq_ok": 30,
+    "harness_error": 0,
+    "status_read_in_writes": 0
+   },
+   "active0": {
+    "n": 30,
+    "spec_viol": 30,
+    "accept": 30,
+    "seq_ok": 30,
+    "harness_error": 0,
+    "status_read_in_writes": 0
+   }
+  }
+ }
+}

@@ -1,4 +1,4 @@
-E07 mutant oe_open_drain (earlgrey_1.0.0). Mechanism: K6. Plausible single fault: yes.
+E07 mutant oe_open_drain (earlgrey_1.0.0). Mechanism: K6a (single line, shaped to the bench: the enable is removed where the pull-up restores the level). Plausible single fault: yes.
 File: spi_host.sv. sd outputs are enabled only while they drive 0 (open-drain behaviour).
   original: "assign sd_en     = output_en ? sd_en_core : 4'h0;"
   mutant:   "assign sd_en     = output_en ? (sd_en_core & ~sd_out) : 4'h0;"

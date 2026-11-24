@@ -678,8 +678,82 @@ def sweep(a):
                   and r["port"]["n_compared"] == exp and p["n_compared"] == exp and p["n_ignored"] == 0)
             if not ok:
                 bad.append(dict(cfg=r["cfg"], spec=r["spec"], strict=r["strict"], port=r["port"], replay=L.slim(p)))
+        # per-recording records (docs/AUDIT_E07.md, I2 / R12): written by every run from now on
+        (OUT / f"sweep_{variant}.json").write_text(json.dumps([dict(
+            cfg=r["cfg"], spec=r["spec"], strict=r["strict"], has_verdict=r["has_verdict"], oob=r["oob"],
+            port=dict(verdict=r["port"]["verdict"], n_compared=r["port"]["n_compared"], oob=r["port"]["oob"]),
+            replay=L.slim(p)) for r, p in zip(recs, rep)]))
         out[variant] = dict(n=len(recs), configopts=1024, not_ok=len(bad), examples=bad[:5], wall_s=round(time.time() - t0, 1),
                             real_accept=sum(p["verdict"] == "ACCEPT" for p in rep),
                             spec_clean=sum(not r["spec"] and not r["strict"] for r in recs))
         print(variant, json.dumps({k: v for k, v in out[variant].items() if k != "examples"}), flush=True)
     (OUT / "sweep.json").write_text(json.dumps(out, indent=1))
+
+
+def followup(a):
+    """Measurements requested by docs/AUDIT_E07.md (R4, R14).
+    later:  for every escape of the directed classes and of the mutant campaign, whether a byte
+            sampled by the monitor is compared on or after the first violating line (the compare
+            of an RXDATA word at its read is not counted: lower bound).  Traces are regenerated
+            from the stored configurations (deterministic).
+    status: the two ACTIVE classes with a STATUS read delivered to the scoreboard (replay option
+            status_read): active_early with ACTIVE = 1 on lines 0..1 and the read response on
+            line 1; active0 with the read response four lines after the first fall of csb."""
+    out = dict(later={}, status={})
+    for variant, sfx in (("master", "m"), ("eg", "e")):
+        res = {}
+        def tally(key, tr, viol):
+            pr = L.C.run(L.to_ref(tr), variant)
+            s = res.setdefault(key, dict(escapes=0, later=0))
+            s["escapes"] += 1
+            s["later"] += any(b[0] >= viol for b in pr.bytes)
+        d = json.loads((OUT / f"classes_{variant}.json").read_text())["records"]
+        cache = {}
+        for r in d:
+            j, rp, pt = r["judge"]["default"], r["replay"], r["port"]
+            if not (j["spec"] and rp["verdict"] == "ACCEPT" and rp["sequence_order_ok"] and rp["race_free"] and rp["wiring_ok"]
+                    and not j["cfg_oob"] and not pt["cfg_oob"] and not pt["scn_oob"] and pt["n_compared"] >= 1):
+                continue
+            k = (r["space"], r["i"])
+            if k not in cache:
+                cache[k] = L.rtl(r["cfg"], variant)
+            tally("class " + r["cls"], K.CLASSES[r["cls"]](cache[k]), j["viol_line"])
+        m = json.loads((OUT / f"mutants_{variant}.json").read_text())["records"]
+        for nm, rr in m.items():
+            for r in rr:
+                if "replay" not in r:
+                    continue
+                j, rp, pt = r["judge"]["default"], r["replay"], r["port"]
+                if (j["spec"] and rp["verdict"] == "ACCEPT" and rp["sequence_order_ok"] and rp["race_free"] and rp["wiring_ok"]
+                        and not j["cfg_oob"] and not pt["cfg_oob"] and not pt["scn_oob"] and not pt["race_id"] and pt["n_compared"] >= 1):
+                    tally("mutant " + nm, L.rtl(r["cfg"], nm), j["viol_line"])
+        out["later"][variant] = res
+        print(variant, "later", json.dumps(res), flush=True)
+        rng = random.Random(f"{a.seed}/status/{variant}")
+        st = {}
+        for cls in ("active_early", "active0"):
+            trs, specs = [], []
+            for _ in range(30):
+                cfg = L.rand_cfg(rng, "reg")
+                if cls == "active0":
+                    cfg["n_cmd"] = 2
+                t = L.rtl(cfg, variant)
+                if cls == "active_early":
+                    p = t.copy()
+                    for i in (0, 1):
+                        p.lines[i] = K.P._set(p.lines[i], active=1)
+                    rd = 0
+                else:
+                    p = K.active0(t)
+                    rd = L.falls_rises(t)[0][0] + 3
+                trs.append(p); specs.append(dict(trace=p, status_read=[rd]))
+            import batch
+            rep = batch.run_many(specs, version=variant, jobs=2)
+            st[cls] = dict(n=len(trs), spec_viol=sum(bool(L.judge(t, variant)["spec"]) for t in trs),
+                           accept=sum(r["verdict"] == "ACCEPT" for r in rep),
+                           seq_ok=sum(bool(r.get("sequence_order_ok")) for r in rep),
+                           harness_error=sum(r["verdict"] not in ("ACCEPT", "REJECT") for r in rep),
+                           status_read_in_writes=sum("STATUS" in json.dumps(r.get("writes", "")) for r in rep))
+        out["status"][variant] = st
+        print(variant, "status", json.dumps(st), flush=True)
+    (OUT / "followup.json").write_text(json.dumps(out, indent=1))

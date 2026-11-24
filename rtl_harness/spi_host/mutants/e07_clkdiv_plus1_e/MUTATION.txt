@@ -1,4 +1,4 @@
-E07 mutant clkdiv_plus1 (earlgrey_1.0.0). Mechanism: K4. Plausible single fault: yes.
+E07 mutant clkdiv_plus1 (earlgrey_1.0.0). Mechanism: K4b (stricter reading STRETCH = 0). Plausible single fault: yes.
 File: spi_host_fsm.sv. the clock counter reloads CLKDIV + 1: every half period after the first is one core cycle longer.
   original: "(clk_cntr_q == 16'h0) ? clkdiv :"
   mutant:   "(clk_cntr_q == 16'h0) ? clkdiv + 16'h1 :"
