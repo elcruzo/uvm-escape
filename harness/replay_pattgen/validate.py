@@ -14,7 +14,9 @@ For the given version:
   3. PERTURBED  for each configuration, perturbed copies of the RTL trace, one per class in
                 PERTURBATIONS. An ACCEPT here is a candidate escape and is printed unfiltered with
                 n_compared.
-  4. TIMING     the RTL trace of three configurations replayed over a grid of checker-side
+  4. CFGSWEEP   five RTL traces replayed with the agent-cfg update, and the CTRL configuration
+                write, on each line around the line on which the pins react to that write.
+  5. TIMING     the RTL trace of three configurations replayed over a grid of checker-side
                 timings (CTRL-enable write lead, INTR_STATE read lag, polls, omitted clear/disable).
 
 Output lines are self-describing; a summary table per perturbation class follows. Nothing is
@@ -137,8 +139,10 @@ PERTURBATIONS = [
 def fmt(r):
     rep = r.get("reports", [])
     first = (rep[0][:230] + (" ..." if len(rep[0]) > 230 else "")) if rep else "-"
+    bits = ",".join(i["bits"] for i in r.get("items", [])) or "-"
     return (f"{r['verdict']:7s} items={r.get('n_items')} compared={r.get('n_compared')} "
-            f"matched={r.get('n_matched')} n_reports={len(rep)} first_report={first}")
+            f"matched={r.get('n_matched')} ignored={r.get('n_ignored')} order_ok={r.get('sequence_order_ok')} "
+            f"item_bits={bits} n_reports={len(rep)} first_report={first}")
 
 
 def sampling(version, td):
@@ -174,6 +178,7 @@ def main():
     summary = {n: {"REJECT": 0, "ACCEPT": 0, "HARNESS_ERROR": 0} for n, _, _ in PERTURBATIONS}
     clean = {"ACCEPT": 0, "REJECT": 0, "HARNESS_ERROR": 0}
     clean_chk = {"ACCEPT": 0, "REJECT": 0, "HARNESS_ERROR": 0}
+    clean_lag = {"ACCEPT": 0, "REJECT": 0, "HARNESS_ERROR": 0}
     n_edges = n_coincident = 0
     for idx, (label, c, reach) in enumerate(CONFIGS):
         cfg = dict(T.CFG_DEFAULT); cfg.update(c)
@@ -195,6 +200,14 @@ def main():
         print(f"RTL       {name} [{tag}] {desc} clr_lag={clr} dis_lag={dis} bits={g[2]} :: {fmt(r)}")
         if r["verdict"] != "ACCEPT":
             false_alarms.append((name, desc, r))
+        if version == "master":
+            # master: update_pattgen_agent_cfg follows the CTRL response; d_ready delay 2 puts it
+            # after the line on which the pins react to the CTRL write (README Section 5.4)
+            rl = replay.run(td / f"{name}.txt", version, agent_cfg_lag=2)
+            clean_lag[rl["verdict"]] += 1
+            print(f"RTL+agent_cfg_lag2 {name} :: {fmt(rl)}")
+            if rl["verdict"] != "ACCEPT":
+                false_alarms.append((name + "+agent_cfg_lag2", desc, rl))
         # the same trace with the monitor's pcl period check switched on (no regression sequence does)
         rc = replay.run(td / f"{name}.txt", version, chk_prediv=True)
         clean_chk[rc["verdict"]] += 1
@@ -210,6 +223,18 @@ def main():
             if rb["verdict"] != "REJECT":
                 escapes.append((f"{name}__{pname}", desc, rb))
 
+    print("# CFGSWEEP: line of the configuration actions (pins react to the CTRL write on line 13)")
+    for label in ("x23", "x26", "x25", "c04", "c03"):
+        p = td / f"rtl_{version}_{label}.txt"
+        r = replay.run(p, version, cfg_at=-1)
+        print(f"CFGSWEEP  {label} all configuration actions before line 0 :: {fmt(r)}")
+        for al in (9, 10, 11, 12, 13, 14, 15):
+            r = replay.run(p, version, at={"agent": al})
+            print(f"CFGSWEEP  {label} ctrl=11 agent={al} :: {fmt(r)}")
+        for cl in (9, 11, 12, 13, 14, 15):  # CTRL write and agent update moved together
+            ag = cl - 1 if version == "eg" else cl + 1
+            r = replay.run(p, version, at={"ctrl": cl, "agent": ag})
+            print(f"CFGSWEEP  {label} ctrl={cl} agent={ag} :: {fmt(r)}")
     print("# TIMING grid (verdict must not depend on realistic checker-side timing)")
     grid_bad = 0; grid_n = 0
     for label in ("c03", "c06", "c09"):
@@ -218,7 +243,7 @@ def main():
         for en_lead in (0, 1, 2, 3):
             for done_lag in (2, 3, 4):  # the read precedes CLR (clr_lag >= 5 in these three traces)
                 for extra in ({}, {"clear": False}, {"disable": False}, {"poll_at": [e + 2, d - 1]},
-                              {"cfg_at": 3}):
+                              {"cfg_at": 2}):
                     r = replay.run(p, version, en_lead=en_lead, done_lag=done_lag, **extra)
                     grid_n += 1
                     if r["verdict"] != "ACCEPT" or r.get("n_compared") != 1:
@@ -238,6 +263,9 @@ def main():
           f"of {len(CONFIGS)}")
     print(f"real RTL traces with --chk-prediv: {clean_chk['ACCEPT']} ACCEPT, {clean_chk['REJECT']} REJECT, "
           f"{clean_chk['HARNESS_ERROR']} HARNESS_ERROR of {len(CONFIGS)}")
+    if version == "master":
+        print(f"real RTL traces with --agent-cfg-lag 2: {clean_lag['ACCEPT']} ACCEPT, {clean_lag['REJECT']} REJECT, "
+              f"{clean_lag['HARNESS_ERROR']} HARNESS_ERROR of {len(CONFIGS)}")
     print(f"sampling pcl edges in the real RTL traces: {n_edges}; edges with a pda change on the same line: {n_coincident}")
     print(f"{'perturbation class':26s} REJECT ACCEPT HARNESS_ERROR")
     for pname, _, _ in PERTURBATIONS:
@@ -251,7 +279,7 @@ def main():
     print(f"# ACCEPTED PERTURBATIONS (candidate escapes), unfiltered: {len(escapes)}")
     for name, desc, r in escapes:
         print(f"ESCAPE_CANDIDATE {name} {desc} verdict={r['verdict']} n_items={r.get('n_items')} "
-              f"n_compared={r.get('n_compared')} n_matched={r.get('n_matched')}")
+              f"n_compared={r.get('n_compared')} n_matched={r.get('n_matched')} n_ignored={r.get('n_ignored')}")
 
 
 if __name__ == "__main__":

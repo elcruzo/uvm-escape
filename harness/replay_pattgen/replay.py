@@ -4,39 +4,60 @@ pattgen_item, pattgen_agent_cfg) and pattgen_scoreboard, under the real UVM libr
 Verilator, on a canonical trace, and report whether the checker raised uvm_error / uvm_fatal or
 failed an end-of-test check.
 
-  replay.py <trace> --version master|eg [--done-lag N | --done-seen-at C] [--en-lead N]
-            [--cfg-at C] [--no-clear] [--no-disable] [--poll-at C ...] [--chk-prediv]
-            [--items] [--verbose] [--rebuild]
+  replay.py <trace> --version master|eg [--at NAME=LINE ...] [--cfg-at C] [--agent-cfg-lag N]
+            [--en-lead N] [--done-lag N | --done-seen-at C] [--no-clear] [--no-disable]
+            [--poll-at C ...] [--chk-prediv] [--items] [--verbose] [--rebuild]
 
 Trace: harness/pattgen/INTERFACE.md Section 4: key=value lines, '---', then per cycle
 '<enable> <intr_done> <pcl> <pda> [<done_seen> <eot>]'.
 
-Checker-side actions derived from the trace (each is executed 1 ns after the rising edge that
-starts the named line; see SAMPLING.md and README.md Section 4):
-  CFG  INTR_ENABLE, SIZE, PREDIV_CH0, DATA_CH0_0, DATA_CH0_1, CTRL(enable 0) writes and the
-       agent-cfg update: before line 0, or at line --cfg-at.
-  EN   CTRL(enable 1) write: first line with enable = 1, minus --en-lead (default 0: PATTGEN has
-       one clock and no register CDC, so the scoreboard's view leads the core by 0 cycles).
-  RD1  INTR_STATE read returning done_ch0 = 1, then cfg.channel_done = 2'b01: every line with
-       done_seen = 1 if the trace has that column; otherwise (first line with intr_done = 1) +
-       --done-lag (default 2, the minimum the TL-UL read path allows); --done-seen-at overrides.
-  CLR  INTR_STATE W1C write: first line on which intr_done has fallen (omitted with --no-clear).
-  DIS  CTRL(enable 0) write: first line on which enable has fallen (omitted with --no-disable);
-       cfg.channel_done = 2'b00 one line later (the sequence resumes after the D-channel response).
-  EOT  end-of-test checks after the first line with eot = 1, or after the last line. Lines after
-       the eot line are not driven.
+Every scoreboard-side register access and every sequence-side cfg update is one ACTION with its
+own line. An action of line i executes 1 ns after the rising edge that starts cycle i (after the
+monitor has processed the pins of line i); line -1 means before line 0. Actions of one line
+execute in the statement order of pattgen_base_vseq.sv of the version (ORDER below).
+
+  name    action                                         default line
+  ie      write INTR_ENABLE                              1   } the lines at which the wrapper
+  size    write SIZE                                     3   } rtl_harness/pattgen/pattgen_rtl_wrap.sv
+  prediv  write PREDIV_CH0                               5   } makes the value visible to the core
+  data0   write DATA_CH0_0                               7   } (we in cycles 0,2,..,10; lead 0)
+  data1   write DATA_CH0_1                               9   }
+  ctrl    write CTRL (polarity, inactive levels)         11  }
+  agent   update_pattgen_agent_cfg (polarity, length)    eg: 10 (statement before the CTRL write,
+                                                         after the DATA_CH0_1 response);
+                                                         master: 12 + --agent-cfg-lag (statement
+                                                         after the CTRL response; d_ready delay
+                                                         0..10 in the real bench, default 0)
+  en      write CTRL, enable_ch0 = 1                     first line with enable = 1, minus --en-lead
+  rd1     read INTR_STATE returning done_ch0 = 1         each line with done_seen = 1; without that
+                                                         column (first intr_done = 1 line) +
+                                                         --done-lag (default and minimum 2)
+  cd1     cfg.channel_done = 2'b01                       line of rd1
+  clr     write INTR_STATE = 1 (W1C)                     first line on which intr_done has fallen
+  dis     write CTRL, enable_ch0 = 0                     first line on which enable has fallen
+  cd0     cfg.channel_done = 2'b00                       line of dis + 1
+  rd0     read INTR_STATE returning 0                    --poll-at only
+
+If enable rises before line 12 the wrapper's configuration schedule does not fit the trace; the
+seven configuration actions are then placed before line 0 ("cfg_schedule": "pre"). --cfg-at C
+moves the block so that ie is on line C (C = -1: all before line 0). --at NAME=LINE overrides any
+single action (LINE = -1: before line 0; repeatable for rd1 / rd0). End of test: after the first
+line with eot = 1, else after the last line; later lines are not driven.
+
 Prints JSON: {"verdict": "ACCEPT"|"REJECT"|"HARNESS_ERROR", "n_items", "n_compared", "n_matched",
 "n_ignored", "n_checker_err", "n_harness_err", "last_cycle", "completed", "reports", "version",
-"writes", "warnings", ["items"]}. "warnings" lists departures of the planned actions from the
-sequence order CFG < EN < RD1 < CLR < DIS < CD0. REJECT = at least one uvm_error / uvm_fatal raised by env.scoreboard or
-env.m_pattgen_agent.* (including the end-of-test queue checks). n_ignored is always 0: the
-PATTGEN scoreboard has no ignore path; the key is kept for shape compatibility with
-harness/replay/replay.py.
+"writes", "cfg_schedule", "warnings", "sequence_order_ok", ["items"]}.
+  REJECT     at least one uvm_error / uvm_fatal raised by env.scoreboard or env.m_pattgen_agent.*
+             (including the end-of-test queue checks).
+  n_ignored  expectations the scoreboard dropped in its error-injection branch
+             (pattgen_scoreboard.sv master :158-164, :283-284: CTRL enable 0 while start && !stop).
+  warnings   departures of the planned actions from the order the sequence can produce. A run
+             with sequence_order_ok = false is NOT a checker verdict for the real bench.
 
 What is compiled verbatim and what is stubbed: README.md Section 2.
 """
 from __future__ import annotations
-import argparse, json, os, pathlib, re, shutil, subprocess, sys, tempfile
+import argparse, fcntl, json, os, pathlib, re, shutil, subprocess, sys, tempfile
 
 HERE = pathlib.Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
@@ -49,8 +70,25 @@ OT_MA = ROOT / "third_party/opentitan_master_pattgen"  # top_pkg.sv at d19cc6e4 
 UVM = ROOT / "third_party/uvm/verilator-uvm/src"
 ART = ROOT / "artifacts/opentitan_pattgen"
 
-A_CFG, A_EN, A_RD1, A_CLR, A_DIS, A_CD0, A_RD0 = 1, 2, 4, 8, 16, 32, 64
-ACTION_NAMES = {A_CFG: "CFG", A_EN: "EN", A_RD1: "RD1", A_CLR: "CLR", A_DIS: "DIS", A_CD0: "CD0", A_RD0: "RD0"}
+# Action codes of common/replay_tb.sv.
+CODE = dict(ie=0, size=1, prediv=2, data0=3, data1=4, ctrl=5, agent=6, en=7, rd1=8, cd1=9, clr=10,
+            dis=11, cd0=12, rd0=13)
+# Statement order within one time step (pattgen_base_vseq.sv of each version):
+#   master: ie :134; size :218; prediv :219; data0, data1 :220 (:190-196); ctrl :221-224;
+#           agent :226; en :253 (:404); INTR_STATE read :269; cd1 :303; clr :304 (:414-417);
+#           dis :306; cd0 :343.
+#   eg:     ie :77; size :110-112; prediv :113; data0 :114; data1 :115; agent :119; ctrl :120;
+#           en :175 (:314); INTR_STATE read :192 (:319); cd1 :222; clr :223 (:325-337); dis :224;
+#           cd0 :256.
+ORDER = {
+    "master": ["ie", "size", "prediv", "data0", "data1", "ctrl", "agent", "en", "rd0", "rd1", "cd1",
+               "clr", "dis", "cd0"],
+    "eg":     ["ie", "size", "prediv", "data0", "data1", "agent", "ctrl", "en", "rd0", "rd1", "cd1",
+               "clr", "dis", "cd0"],
+}
+# Lines at which pattgen_rtl_wrap.sv makes each configuration write visible to the core.
+WRAP_LINES = dict(ie=1, size=3, prediv=5, data0=7, data1=9, ctrl=11)
+WRAP_EN_MIN = 12
 DONE_LAG_MIN = 2
 
 
@@ -119,8 +157,24 @@ def build(version="master", force=False) -> pathlib.Path:
     deps = list(files) + [HERE / f"patches/pattgen_monitor.{version}.patch"]
     for d in incdirs:
         deps += [p for p in pathlib.Path(d).glob("*.sv*")] if pathlib.Path(d) != UVM else []
-    if exe.exists() and not force and all(exe.stat().st_mtime > d.stat().st_mtime for d in deps):
+    def fresh():
+        return exe.exists() and all(exe.stat().st_mtime > d.stat().st_mtime for d in deps)
+    if fresh() and not force:
         return exe
+    # One build at a time per version: a second caller (another agent, a batch worker) waits for
+    # the lock and then finds the binary fresh instead of deleting a directory that is being built.
+    lock = open(ROOT / f"build/pattgen_replay_{version}.lock", "w")
+    fcntl.flock(lock, fcntl.LOCK_EX)
+    try:
+        if fresh() and not force:
+            return exe
+        return _build_locked(version, mdir, exe, defines, incdirs, files)
+    finally:
+        fcntl.flock(lock, fcntl.LOCK_UN)
+        lock.close()
+
+
+def _build_locked(version, mdir, exe, defines, incdirs, files):
     # Start from an empty directory: stale Verilator dependency files break an incremental make.
     shutil.rmtree(mdir, ignore_errors=True)
     mdir.mkdir(parents=True, exist_ok=True)
@@ -164,9 +218,9 @@ def first(seq, pred, start=0):
     return next((i for i in range(start, len(seq)) if pred(seq[i])), None)
 
 
-def plan(tr: T.Trace, done_lag=DONE_LAG_MIN, done_seen_at=None, en_lead=0, cfg_at=None,
-         clear=True, disable=True, poll_at=()):
-    """Return (pre_mask, per-line masks, n_lines_driven)."""
+def plan(tr: T.Trace, version="master", done_lag=DONE_LAG_MIN, done_seen_at=None, en_lead=0, cfg_at=None,
+         agent_cfg_lag=0, clear=True, disable=True, poll_at=(), at=None):
+    """Return (actions, n_lines_driven, cfg_schedule); actions = sorted list of (line, name)."""
     cyc = tr.cycles
     n = len(cyc)
     six = n > 0 and len(cyc[0]) == 6
@@ -175,96 +229,106 @@ def plan(tr: T.Trace, done_lag=DONE_LAG_MIN, done_seen_at=None, en_lead=0, cfg_a
         if e is not None:
             n = e + 1
     cyc = cyc[:n]
-    masks = [0] * n
-    pre = 0
-
-    def add(at, m):
-        nonlocal pre
-        if at is None:
-            return
-        if at < 0:
-            pre |= m
-        elif at < n:
-            masks[at] |= m
-
-    add(-1 if cfg_at is None else cfg_at, A_CFG)
+    sched = {}  # name -> list of lines
     en = first(cyc, lambda c: c[T.EN])
+    if cfg_at is None:
+        cfg_at = WRAP_LINES["ie"] if (en is None or en >= WRAP_EN_MIN) else -1
+    if cfg_at < 0:
+        cfg_schedule = "pre"
+        for k in list(WRAP_LINES) + ["agent"]:
+            sched[k] = [-1]
+    else:
+        cfg_schedule = "wrapper" if cfg_at == WRAP_LINES["ie"] else f"wrapper{cfg_at - WRAP_LINES['ie']:+d}"
+        off = cfg_at - WRAP_LINES["ie"]
+        for k, l in WRAP_LINES.items():
+            sched[k] = [l + off]
+        # eg: the statement precedes the CTRL write (sequence resumes after the DATA_CH0_1 response);
+        # master: it follows the CTRL response (A handshake in cycle ctrl-1, D one cycle later).
+        sched["agent"] = [sched["ctrl"][0] - 1] if version == "eg" else [sched["ctrl"][0] + 1 + agent_cfg_lag]
     if en is not None:
-        add(en - en_lead, A_EN)
+        sched["en"] = [en - en_lead]
     d = first(cyc, lambda c: c[T.INTR])
     if done_seen_at is not None:
-        add(done_seen_at, A_RD1)
+        sched["rd1"] = [done_seen_at]
     elif six:
-        for i, c in enumerate(cyc):
-            if c[T.DONE_SEEN]:
-                add(i, A_RD1)
+        sched["rd1"] = [i for i, c in enumerate(cyc) if c[T.DONE_SEEN]]
     elif d is not None:
-        add(d + done_lag, A_RD1)
-    for p in poll_at:
-        add(p, A_RD0)
+        sched["rd1"] = [d + done_lag]
+    if poll_at:
+        sched["rd0"] = list(poll_at)
     if clear and d is not None:
-        add(first(cyc, lambda c: not c[T.INTR], d), A_CLR)
+        f = first(cyc, lambda c: not c[T.INTR], d)
+        if f is not None:
+            sched["clr"] = [f]
     if disable and en is not None:
         f = first(cyc, lambda c: not c[T.EN], en)
         if f is not None:
-            add(f, A_DIS)
-            add(f + 1, A_CD0)
-    return pre, masks, n
+            sched["dis"] = [f]
+    for k, v in (at or {}).items():
+        if k not in CODE:
+            raise SystemExit(f"unknown action {k!r}; names: {' '.join(CODE)}")
+        sched[k] = list(v) if isinstance(v, (list, tuple)) else [v]
+    if "cd1" not in (at or {}) and "rd1" in sched:
+        sched["cd1"] = list(sched["rd1"])
+    if "cd0" not in (at or {}) and "dis" in sched:
+        sched["cd0"] = [sched["dis"][0] + 1]
+    rank = {k: i for i, k in enumerate(ORDER[version])}
+    actions = sorted(((max(l, -1), k) for k, ls in sched.items() for l in ls if l < n),
+                     key=lambda x: (x[0], rank[x[1]]))
+    return actions, n, cfg_schedule
 
 
-def order_warnings(pre, masks):
-    """The sequence performs CFG < EN < RD1 < CLR < DIS < CD0 (pattgen_base_vseq). Report any
-    departure; the replay still runs the trace as planned."""
+def order_warnings(actions, version):
+    """Departures from what pattgen_base_vseq can produce. The replay still runs the plan."""
     at = {}
-    for i, m in enumerate([pre] + masks):
-        for bit in (A_CFG, A_EN, A_RD1, A_CLR, A_DIS, A_CD0):
-            if m & bit:
-                at.setdefault(bit, i - 1)  # -1 = before line 0
+    for l, k in actions:
+        at.setdefault(k, l)
     w = []
-    seq = [A_CFG, A_EN, A_RD1, A_CLR, A_DIS, A_CD0]
-    for a, b in zip(seq, seq[1:]):
-        if a in at and b in at and not at[a] < at[b] and not (a == A_CFG and at[a] == at[b] == -1):
-            w.append(f"{ACTION_NAMES[a]} (line {at[a]}) is not before {ACTION_NAMES[b]} (line {at[b]})")
-    if A_RD1 not in at and (A_CLR in at or A_DIS in at):
-        w.append("CLR or DIS without RD1")
-    if A_RD1 in at and A_DIS in at and at[A_DIS] <= at[A_RD1]:
-        w.append("DIS at or before RD1: the scoreboard takes its error-injection branch and drops the expectation")
+    chain = [k for k in ORDER[version] if k != "rd0"]
+    strict = {("ctrl", "en"), ("agent", "en"), ("en", "rd1"), ("cd1", "clr"), ("clr", "dis"), ("dis", "cd0")}
+    present = [k for k in chain if k in at]
+    for a, b in zip(present, present[1:]):
+        bad = at[a] >= at[b] if ((a, b) in strict and at[b] >= 0) else at[a] > at[b]
+        if bad:
+            w.append(f"{a} (line {at[a]}) is not before {b} (line {at[b]})")
+    for k in ("ie", "size", "prediv", "data0", "data1", "ctrl", "agent"):
+        if k not in at:
+            w.append(f"{k} is never performed")
+    if "rd1" not in at and ("clr" in at or "dis" in at):
+        w.append("clr or dis without rd1")
+    if "rd1" in at and "dis" in at and at["dis"] <= at["rd1"]:
+        w.append("dis at or before rd1: the scoreboard takes its error-injection branch and drops the expectation")
+    if "en" in at and any(l > at["en"] for l, k in actions if k == "ctrl"):
+        w.append("ctrl (enable 0) after en: the scoreboard takes its error-injection branch")
     return w
 
 
-def describe(pre, masks):
-    def names(m):
-        return "+".join(v for k, v in ACTION_NAMES.items() if m & k)
+def describe(actions):
     out = {}
-    if pre:
-        out["pre"] = names(pre)
-    out.update({str(i): names(m) for i, m in enumerate(masks) if m})
+    for l, k in actions:
+        key = "pre" if l < 0 else str(l)
+        out[key] = (out[key] + "+" + k) if key in out else k
     return out
 
 
-def run(trace_path, version="master", verbose=False, chk_prediv=False, timeout=600, drv_pda_first=False,
-        **plan_kw):
-    exe = build(version)
-    tr = T.read(trace_path)
-    pre, masks, n = plan(tr, **plan_kw)
+def prepare(tr: T.Trace, version, chk_prediv=False, **plan_kw):
+    """Return (simulator input text, meta) for one trace."""
+    actions, n, cfg_schedule = plan(tr, version, **plan_kw)
     cfg = tr.cfg
-    with tempfile.NamedTemporaryFile("w", suffix=".rtr", delete=False) as f:
-        f.write(f"{cfg['prediv']} {cfg['len']} {cfg['reps']} {cfg['data']:x} {cfg['polarity']} "
-                f"{cfg['inact_pcl']} {cfg['inact_pda']} {n} {pre} {int(chk_prediv)}\n")
-        for c, m in zip(tr.cycles[:n], masks):
-            f.write(f"{c[T.PCL]} {c[T.PDA]} {m}\n")
-        tpath = f.name
-    args = [str(exe), f"+trace={tpath}", "+UVM_VERBOSITY=UVM_MEDIUM", "+UVM_NO_RELNOTES"]
-    if verbose:
-        args.append("+replay_verbose")
-    if drv_pda_first:
-        args.append("+drv_pda_first")
-    r = subprocess.run(args, capture_output=True, text=True, timeout=timeout, cwd=exe.parent)
-    os.unlink(tpath)
-    out = r.stdout + r.stderr
+    lines = [f"{cfg['prediv']} {cfg['len']} {cfg['reps']} {cfg['data']:x} {cfg['polarity']} "
+             f"{cfg['inact_pcl']} {cfg['inact_pda']} {n} {len(actions)} {int(chk_prediv)}"]
+    lines += [f"{c[T.PCL]} {c[T.PDA]}" for c in tr.cycles[:n]]
+    lines += [f"{l} {CODE[k]}" for l, k in actions]
+    w = order_warnings(actions, version)
+    meta = {"version": version, "writes": describe(actions), "cfg_schedule": cfg_schedule,
+            "warnings": w, "sequence_order_ok": not w}
+    return "\n".join(lines) + "\n", meta
+
+
+def parse_output(out, meta, verbose=False):
     m = re.search(r"VERDICT (\w+) (.*)", out)
     if not m or "REPLAY_ERROR" in out:
-        return {"verdict": "HARNESS_ERROR", "log_tail": out[-3000:]}
+        return dict(meta, verdict="HARNESS_ERROR", log_tail=out[-3000:])
     res = {"verdict": m.group(1)}
     for kv in m.group(2).split():
         k, v = kv.split("=")
@@ -276,12 +340,43 @@ def run(trace_path, version="master", verbose=False, chk_prediv=False, timeout=6
             res["items"].append({"idx": int(d["idx"]), "cycle": int(d["cycle"]),
                                  "n_bits": int(d["n_bits"]), "bits": d.get("bits", "")})
     res["reports"] = [l for l in out.splitlines() if l.startswith(("CHECKER_REPORT", "HARNESS_REPORT"))]
-    res["version"] = version
-    res["writes"] = describe(pre, masks)
-    res["warnings"] = order_warnings(pre, masks)
+    res.update(meta)
     if verbose:
         res["log"] = out
     return res
+
+
+def simulate(exe, text, meta, verbose=False, drv_pda_first=False, timeout=600):
+    with tempfile.NamedTemporaryFile("w", suffix=".rtr", delete=False) as f:
+        f.write(text)
+        tpath = f.name
+    args = [str(exe), f"+trace={tpath}", "+UVM_VERBOSITY=UVM_MEDIUM", "+UVM_NO_RELNOTES"]
+    if verbose:
+        args.append("+replay_verbose")
+    if drv_pda_first:
+        args.append("+drv_pda_first")
+    try:
+        r = subprocess.run(args, capture_output=True, text=True, timeout=timeout, cwd=exe.parent)
+        out = r.stdout + r.stderr
+    except subprocess.TimeoutExpired:
+        out = "REPLAY_ERROR timeout"
+    os.unlink(tpath)
+    return parse_output(out, meta, verbose)
+
+
+def run(trace_path, version="master", verbose=False, chk_prediv=False, timeout=600, drv_pda_first=False,
+        **plan_kw):
+    exe = build(version)
+    text, meta = prepare(T.read(trace_path), version, chk_prediv, **plan_kw)
+    return simulate(exe, text, meta, verbose, drv_pda_first, timeout)
+
+
+def parse_at(items):
+    at = {}
+    for x in items or []:
+        k, v = x.split("=")
+        at.setdefault(k, []).append(int(v))
+    return at
 
 
 if __name__ == "__main__":
@@ -292,7 +387,12 @@ if __name__ == "__main__":
                     help="lines from the first intr_done = 1 line to the INTR_STATE read (no done_seen column)")
     ap.add_argument("--done-seen-at", type=int, help="line of the INTR_STATE read; overrides the trace")
     ap.add_argument("--en-lead", type=int, default=0, help="lines by which the CTRL enable write precedes enable")
-    ap.add_argument("--cfg-at", type=int, help="line of the configuration writes (default: before line 0)")
+    ap.add_argument("--cfg-at", type=int, help="line of the INTR_ENABLE write; the other configuration "
+                    "actions keep the wrapper's spacing (default 1; -1: all before line 0)")
+    ap.add_argument("--agent-cfg-lag", type=int, default=0,
+                    help="master: extra lines between the CTRL response and update_pattgen_agent_cfg")
+    ap.add_argument("--at", action="append", metavar="NAME=LINE",
+                    help="place one action: " + " ".join(CODE))
     ap.add_argument("--no-clear", action="store_true"); ap.add_argument("--no-disable", action="store_true")
     ap.add_argument("--poll-at", type=int, action="append", default=[], help="INTR_STATE read returning 0")
     ap.add_argument("--chk-prediv", action="store_true",
@@ -306,8 +406,8 @@ if __name__ == "__main__":
     if a.rebuild:
         build(a.version, force=True)
     res = run(a.trace, a.version, a.verbose, a.chk_prediv, drv_pda_first=a.drv_pda_first, done_lag=a.done_lag, done_seen_at=a.done_seen_at,
-              en_lead=a.en_lead, cfg_at=a.cfg_at, clear=not a.no_clear, disable=not a.no_disable,
-              poll_at=a.poll_at)
+              en_lead=a.en_lead, cfg_at=a.cfg_at, agent_cfg_lag=a.agent_cfg_lag, clear=not a.no_clear,
+              disable=not a.no_disable, poll_at=a.poll_at, at=parse_at(a.at))
     if not a.items:
         res.pop("items", None)
     print(json.dumps(res, indent=1))

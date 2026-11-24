@@ -5,20 +5,22 @@
 // per-cycle trace. The testbench plays the roles of dv/tb.sv, pattgen_env and pattgen_base_vseq.
 //
 // 1. Input file (+trace=<path>, written by replay.py from the canonical trace format)
-//      line 1:  prediv len reps data(hex) polarity inact_pcl inact_pda n pre_mask flags
-//      n lines: pcl pda mask
-//    mask = actions performed in trace line i (bit numbers):
-//      0 CFG   INTR_ENABLE, SIZE, PREDIV_CH0, DATA_CH0_0, DATA_CH0_1, CTRL (polarity, inactive
-//              levels, enable 0) writes and the agent-cfg update (polarity, length)
-//      1 EN    CTRL write with enable_ch0 = 1
-//      2 RD1   INTR_STATE read returning done_ch0 = 1, then cfg.channel_done = 2'b01
-//      3 CLR   INTR_STATE write 1 (W1C)
-//      4 DIS   CTRL write with enable_ch0 = 0
-//      5 CD0   cfg.channel_done = 2'b00   (last statement of stop_pattgen_channels)
-//      6 RD0   INTR_STATE read returning 0 (a poll before completion)
-//    pre_mask: actions performed before line 0. flags bit 0: cfg.chk_prediv[0] = 1 and
-//    cfg.div[0] = 2 * (prediv + 1) at CFG (no regression sequence sets chk_prediv).
-//    The last line of the file is the end of test: after it, the end-of-test checks run.
+//      line 1:  prediv len reps data(hex) polarity inact_pcl inact_pda n n_actions flags
+//      n lines: pcl pda
+//      n_actions lines: line code      (sorted; line -1 = before line 0)
+//    Each action is one statement group of pattgen_base_vseq, placed individually by replay.py.
+//    Actions of one line execute in file order; replay.py writes them in the statement order of
+//    the sequence of the version being replayed. Codes:
+//      0 IE     write INTR_ENABLE = all ones          7 EN   write CTRL with enable_ch0 = 1
+//      1 SIZE   write SIZE                            8 RD1  read INTR_STATE, done_ch0 = 1
+//      2 PREDIV write PREDIV_CH0                      9 CD1  cfg.channel_done = 2'b01
+//      3 DATA0  write DATA_CH0_0                     10 CLR  write INTR_STATE = 1 (W1C)
+//      4 DATA1  write DATA_CH0_1                     11 DIS  write CTRL with enable_ch0 = 0
+//      5 CTRL   write CTRL (polarity, inactive       12 CD0  cfg.channel_done = 2'b00
+//               levels, enable 0)                    13 RD0  read INTR_STATE returning 0
+//      6 AGENT  update_pattgen_agent_cfg (cfg.polarity[0], cfg.length[0])
+//    flags bit 0: AGENT also sets cfg.chk_prediv[0] = 1 and cfg.div[0] = 2 * (prediv + 1)
+//    (no block-level sequence sets chk_prediv). The last pin line is the end of test.
 //
 // 2. Pin driving (binding description: harness/replay_pattgen/SAMPLING.md)
 //    pcl_tx_o[0] and pda_tx_o[0] are flops written with nonblocking assignments at posedge clk
@@ -70,31 +72,41 @@ module replay_tb;
   // Trace storage
   int unsigned h_prediv, h_len, h_reps, h_polarity, h_inact_pcl, h_inact_pda;
   logic [63:0] h_data;
-  int unsigned n_lines, pre_mask, h_flags;
+  int unsigned n_lines, n_actions, h_flags;
   bit tr_pcl[$], tr_pda[$];
-  int unsigned tr_mask[$];
+  int act_line[$], act_code[$];
+  int act_ptr = 0;
 
   task automatic read_trace(string path);
     int fd, r;
-    int unsigned a, b, c;
+    int unsigned a, b;
+    int l, c;
     fd = $fopen(path, "r");
     if (fd == 0) begin
       $display("REPLAY_ERROR cannot open %s", path);
       $finish;
     end
     r = $fscanf(fd, "%d %d %d %h %d %d %d %d %d %d\n", h_prediv, h_len, h_reps, h_data, h_polarity,
-                h_inact_pcl, h_inact_pda, n_lines, pre_mask, h_flags);
+                h_inact_pcl, h_inact_pda, n_lines, n_actions, h_flags);
     if (r != 10) begin
       $display("REPLAY_ERROR bad header (%0d fields)", r);
       $finish;
     end
     for (int i = 0; i < n_lines; i++) begin
-      r = $fscanf(fd, "%d %d %d\n", a, b, c);
-      if (r != 3) begin
+      r = $fscanf(fd, "%d %d\n", a, b);
+      if (r != 2) begin
         $display("REPLAY_ERROR bad line %0d", i);
         $finish;
       end
-      tr_pcl.push_back(a[0]); tr_pda.push_back(b[0]); tr_mask.push_back(c);
+      tr_pcl.push_back(a[0]); tr_pda.push_back(b[0]);
+    end
+    for (int i = 0; i < n_actions; i++) begin
+      r = $fscanf(fd, "%d %d\n", l, c);
+      if (r != 2 || (i > 0 && l < act_line[i-1])) begin
+        $display("REPLAY_ERROR bad action %0d", i);
+        $finish;
+      end
+      act_line.push_back(l); act_code.push_back(c);
     end
     $fclose(fd);
   endtask
@@ -139,10 +151,10 @@ module replay_tb;
 
   // Observes every report. It never changes severity or action; INFO messages are hidden from the
   // log unless +replay_verbose. Records the origin of each error/fatal and counts the scoreboard's
-  // per-item decisions from the scoreboard's own messages (pattgen_scoreboard.sv "item match!" /
-  // "item mismatch!").
+  // per-item decisions from the scoreboard's own messages (pattgen_scoreboard.sv "item match!",
+  // "item mismatch!", "drop exp_item").
   class verdict_catcher extends uvm_report_catcher;
-    int n_matched = 0, n_mismatch = 0;
+    int n_matched = 0, n_mismatch = 0, n_dropped = 0;
     int n_chk_err = 0, n_other_err = 0;
     bit verbose = 0;
     function new(string name = "verdict_catcher");
@@ -157,6 +169,8 @@ module replay_tb;
       who = get_client() == null ? "" : get_client().get_full_name();
       if (get_severity() == UVM_INFO || get_severity() == UVM_WARNING) begin
         if (str_has(who, "env.scoreboard") && str_has(m, "item match!")) n_matched++;
+        // generate_exp_items, error_injected branch: "scb: drop exp_item for channel"
+        if (str_has(who, "env.scoreboard") && str_has(m, "drop exp_item")) n_dropped++;
         return (verbose || get_severity() == UVM_WARNING) ? THROW : CAUGHT;
       end
       if (str_has(who, "env.scoreboard") && str_has(m, "item mismatch!")) n_mismatch++;
@@ -252,37 +266,42 @@ module replay_tb;
     end
   endfunction
 
-  task automatic do_actions(int unsigned mask);
+  task automatic do_action(int code);
     pattgen_reg_block ral = env_cfg.ral;
     string rn = pattgen_reg_block::type_name();
-    if (mask[0]) begin  // body + setup_pattgen_channel
-      uvm_reg_data_t size_v = 0;
-      env.scoreboard.tl_write(rn, ral.intr_enable.get_address(), '1);
-      size_v = size_v | (uvm_reg_data_t'(h_len[5:0]) << ral.size.len_ch0.get_lsb_pos());
-      size_v = size_v | (uvm_reg_data_t'(h_reps[9:0]) << ral.size.reps_ch0.get_lsb_pos());
-      env.scoreboard.tl_write(rn, ral.size.get_address(), size_v);
-      env.scoreboard.tl_write(rn, ral.prediv_ch0.get_address(), h_prediv);
-      env.scoreboard.tl_write(rn, ral.data_ch0[0].get_address(), h_data[31:0]);
-      env.scoreboard.tl_write(rn, ral.data_ch0[1].get_address(), h_data[63:32]);
-`ifdef REPLAY_EG
-      update_pattgen_agent_cfg();  // earlgrey :119, before csr_update(ral.ctrl) :120
-      env.scoreboard.tl_write(rn, ral.ctrl.get_address(), ctrl_value(1'b0));
-`else
-      env.scoreboard.tl_write(rn, ral.ctrl.get_address(), ctrl_value(1'b0));
-      update_pattgen_agent_cfg();  // master :226, after update_ctrl_for_channel :221
-`endif
+    uvm_reg_data_t done_bit = uvm_reg_data_t'(1) << ral.intr_state.done_ch0.get_lsb_pos();
+    case (code)
+      0: env.scoreboard.tl_write(rn, ral.intr_enable.get_address(), '1);
+      1: begin
+        uvm_reg_data_t size_v = 0;
+        size_v = size_v | (uvm_reg_data_t'(h_len[5:0]) << ral.size.len_ch0.get_lsb_pos());
+        size_v = size_v | (uvm_reg_data_t'(h_reps[9:0]) << ral.size.reps_ch0.get_lsb_pos());
+        env.scoreboard.tl_write(rn, ral.size.get_address(), size_v);
+      end
+      2: env.scoreboard.tl_write(rn, ral.prediv_ch0.get_address(), h_prediv);
+      3: env.scoreboard.tl_write(rn, ral.data_ch0[0].get_address(), h_data[31:0]);
+      4: env.scoreboard.tl_write(rn, ral.data_ch0[1].get_address(), h_data[63:32]);
+      5: env.scoreboard.tl_write(rn, ral.ctrl.get_address(), ctrl_value(1'b0));
+      6: update_pattgen_agent_cfg();
+      7: env.scoreboard.tl_write(rn, ral.ctrl.get_address(), ctrl_value(1'b1));
+      8: env.scoreboard.tl_read(rn, ral.intr_state.get_address(), done_bit);
+      9: env_cfg.m_pattgen_agent_cfg.channel_done = 2'b01;
+      10: env.scoreboard.tl_write(rn, ral.intr_state.get_address(), done_bit);
+      11: env.scoreboard.tl_write(rn, ral.ctrl.get_address(), ctrl_value(1'b0));
+      12: env_cfg.m_pattgen_agent_cfg.channel_done = 2'b00;
+      13: env.scoreboard.tl_read(rn, ral.intr_state.get_address(), 32'h0);
+      default: begin
+        $display("REPLAY_ERROR unknown action code %0d", code);
+        $finish;
+      end
+    endcase
+  endtask
+
+  task automatic do_actions_of(int line);
+    while (act_ptr < act_line.size() && act_line[act_ptr] == line) begin
+      do_action(act_code[act_ptr]);
+      act_ptr++;
     end
-    if (mask[1]) env.scoreboard.tl_write(rn, ral.ctrl.get_address(), ctrl_value(1'b1));
-    if (mask[6]) env.scoreboard.tl_read(rn, ral.intr_state.get_address(), 32'h0);
-    if (mask[2]) begin  // get_interrupt_status, then stop_pattgen_channels case 2'b01
-      env.scoreboard.tl_read(rn, ral.intr_state.get_address(),
-                             32'h1 << ral.intr_state.done_ch0.get_lsb_pos());
-      env_cfg.m_pattgen_agent_cfg.channel_done = 2'b01;
-    end
-    if (mask[3]) env.scoreboard.tl_write(rn, ral.intr_state.get_address(),
-                                         32'h1 << ral.intr_state.done_ch0.get_lsb_pos());
-    if (mask[4]) env.scoreboard.tl_write(rn, ral.ctrl.get_address(), ctrl_value(1'b0));
-    if (mask[5]) env_cfg.m_pattgen_agent_cfg.channel_done = 2'b00;
   endtask
 
   initial begin
@@ -294,7 +313,7 @@ module replay_tb;
     wait (rst_n === 1'b1);
     repeat (PostResetIdle) @(posedge clk);
     #1;
-    if (pre_mask != 0) do_actions(pre_mask);
+    do_actions_of(-1);
     driving = 1'b1;
     for (int i = 0; i < n_lines; i++) begin
       @(posedge clk);
@@ -306,7 +325,7 @@ module replay_tb;
       end
       cur_cycle = i;
       env.logger.cyc = i;
-      if (tr_mask[i] != 0) do_actions(tr_mask[i]);
+      do_actions_of(i);
     end
     // The cycle of the last line completes; one further edge lets pending zero-delay activity of
     // the monitor and the scoreboard settle. The pins keep the last line's values.
@@ -334,7 +353,7 @@ module replay_tb;
     $display("VERDICT %s n_items=%0d n_compared=%0d n_matched=%0d n_ignored=%0d n_checker_err=%0d n_harness_err=%0d last_cycle=%0d completed=%0d",
              v, n_items,
              catcher == null ? 0 : catcher.n_matched + catcher.n_mismatch,
-             catcher == null ? 0 : catcher.n_matched, 0,
+             catcher == null ? 0 : catcher.n_matched, catcher == null ? 0 : catcher.n_dropped,
              catcher == null ? 0 : catcher.n_chk_err, catcher == null ? 0 : catcher.n_other_err,
              cur_cycle, finished);
   end
