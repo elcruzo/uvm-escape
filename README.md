@@ -314,5 +314,5 @@ or the authors of openTPU. "UVM" refers to the Universal Verification Methodolog
 
 ## 13. How to cite
 
-Citation metadata is in [CITATION.cff](CITATION.cff). The author field is a placeholder to be
-completed by the owner. There is no publication yet; cite the repository and the commit hash.
+Citation metadata is in [CITATION.cff](CITATION.cff). Author: Ayomide Caleb Adekoya. There is no
+publication yet; cite the repository and the commit hash.
