@@ -7,7 +7,7 @@ in spec_csrng/requirements.md section 1 and harness/csrng/INTERFACE.md. Standard
 
 Verdict layers (requirements.md 1.3):
   req  : REQ ids (1..26) violated under every admissible reading          -> spec_viol
-  sil  : S ids (1..19) where the trace leaves the default reading           -> silent_viol
+  sil  : S ids (1..24) where the trace leaves the default reading           -> silent_viol
 A cycle is one trace line: (req_valid, req_ready, req_bus, rsp_ack, rsp_sts, gb_valid, gb_ready,
 gb_fips, gb_tag, es_req, es_ack, es_fips).
 
@@ -23,16 +23,18 @@ import os
 import sys
 
 NREQ = 26
-NSIL = 19
+NSIL = 24
 ACMD_INS, ACMD_RES, ACMD_GEN, ACMD_UPD, ACMD_UNI = 1, 2, 3, 4, 5
 STS_OK, STS_ACMD, STS_GEN, STS_SEQ, STS_CNT = 0, 1, 2, 3, 4
 VERSIONS = {"master": 0, "eg": 1, "earlgrey_1.0.0": 1, 0: 0, 1: 1}
 
 # STRICT = 1: a deviation from silent default S-k is reported on this REQ id.
 STRICT_MAP = {1: 3, 2: 6, 3: 18, 4: 16, 5: 20, 6: 21, 7: 22, 8: 11, 9: 13, 10: 18, 11: 12,
-              12: 2, 13: 2, 14: 22, 15: 23, 16: 24, 17: 8, 18: 15, 19: 14}
+              12: 2, 13: 2, 14: 22, 15: 23, 16: 24, 17: 8, 18: 15, 19: 14, 20: 2, 21: 21,
+              22: 23, 23: 18, 24: 22}
 
-DEFAULT_PARAMS = dict(STRICT=0, ERR_TAINT=0, CNT_W=32, MUBI_TRUE=0x6, MUBI_FALSE=0x9)
+DEFAULT_PARAMS = dict(STRICT=0, ERR_TAINT=1, FIPS_CONST=0, INST_SEQ_ONLY=0, CNT_W=32,
+                      MUBI_TRUE=0x6, MUBI_FALSE=0x9)
 DEFAULT_CFG = dict(enable=1, fips_force_en=0, fips_force=0, reseed_interval=0xFFFFFFFF)
 
 
@@ -43,8 +45,8 @@ def hdr(acmd, clen=0, flag0=0x9, glen=0):
 
 class Info:
     """Status sets and classification of one command against the tracked instance state."""
-    __slots__ = ("a", "ab", "d", "zc", "undef", "eg_g0", "f_inv", "c_big", "succ_ok", "fail_ok",
-                 "is_ins", "is_res", "is_gen", "is_upd", "is_uni", "valid")
+    __slots__ = ("a", "ab", "d", "zc", "undef", "eg_g0", "f_nf", "f_inv", "f_true", "c_big",
+                 "succ_ok", "fail_ok", "is_ins", "is_res", "is_gen", "is_upd", "is_uni", "valid")
 
 
 class Oracle:
@@ -66,20 +68,29 @@ class Oracle:
         self.ever = 0          # a header has been transferred at some time
         self.rx_left = 0       # additional-data words of the command under reception still due
         self.acmd = self.clen = self.flag0 = self.glen = 0
+        self.p_ack = 0         # rsp_ack of the previous cycle
         # tracked instance state
         self.inst = 0          # instantiated (REQ-15)
         self.unk = 0           # instance state not determined by the documentation
         self.cunk = 0          # generate count not determined
-        self.dunk = 0          # output stream not defined by the documentation
+        self.dunk = 0          # output stream not defined under the default reading
         self.cnt = 0           # successful Generate commands since the last (re)seed
-        self.hyp = 7           # bit e alive: K = reseed_interval + e - 1 Generates succeed
-        self.fk = self.fv = 0  # compliance flag known / value (all readings agree)
+        self.hyp_i = 7         # bit e alive: K = reseed_interval + e - 1 after an Instantiate
+        self.hyp_r = 7         # the same after a Reseed
+        self.sr = 0            # the last successful seeding command was a Reseed
+        self.ff = 0            # compliance flag forced to true (REQ-22 clause 1)
+        self.fk = self.fv = 0  # compliance flag determined under the constancy reading / value
         self.fd = 0            # compliance flag under the default reading
         # per-command
         self.words = 0         # genbits words transferred for the command
         self.wseen = 0         # genbits_valid seen during the command
-        self.es_cnt = 0        # seeds received for the command (saturating at 3)
+        self.wx = 0            # a genbits transfer seen during the command
+        self.es_cnt = 0        # seeds received during the command (saturating at 3)
         self.es_f = 0          # es_fips of the last seed
+        # entropy source interface
+        self.seed_av = 0       # a seed has been received and not consumed (REQ-25)
+        self.own_f = 0         # the running request began in a command with flag0 false
+        self.own_d = 0         # the running request began in a seeded command (default reading)
         # previous cycle
         self.p_gbv = self.p_gbx = self.p_tag = self.p_gbf = self.p_esr = self.p_esa = 0
         # verdicts
@@ -93,14 +104,18 @@ class Oracle:
         i = Info()
         T, F = self.p["MUBI_TRUE"], self.p["MUBI_FALSE"]
         n = self.cfg["reseed_interval"]
+        hyp = self.hyp_r if self.sr else self.hyp_i
         i.is_ins, i.is_res, i.is_gen = acmd == ACMD_INS, acmd == ACMD_RES, acmd == ACMD_GEN
         i.is_upd, i.is_uni = acmd == ACMD_UPD, acmd == ACMD_UNI
         i.valid = 1 <= acmd <= 5
-        i.f_inv = (i.is_ins or i.is_res) and flag0 != T and flag0 != F
+        seeded = i.is_ins or i.is_res
+        i.f_nf = seeded and flag0 != F                  # not the documented "false" encoding
+        i.f_true = seeded and flag0 == T                # "true" under the MUBI_TRUE parameter
+        i.f_inv = seeded and flag0 != T and flag0 != F  # invalid under the MUBI_TRUE parameter
         i.c_big = clen > 12
         g0 = i.is_gen and glen == 0
         i.eg_g0 = self.eg and g0
-        i.undef = i.f_inv or i.c_big or i.eg_g0
+        i.undef = i.f_nf or i.c_big or i.eg_g0
         sat = self.cnt == self.sat
         i.succ_ok, i.fail_ok = 0, 0
         for e in range(3):
@@ -113,15 +128,18 @@ class Oracle:
                 f = 1 - s
             i.succ_ok |= s << e
             i.fail_ok |= f << e
-        may_succ = (self.hyp & i.succ_ok) != 0
-        may_fail = (self.hyp & i.fail_ok) != 0
+        may_succ = (hyp & i.succ_ok) != 0
+        may_fail = (hyp & i.fail_ok) != 0
         def_fail = self.cnt >= n
         ab, zc, d = 0, 7, 0
         if not i.valid:
             ab = (1 << STS_ACMD) | (0 if self.inst else 1 << STS_SEQ)
             zc, d = 8, STS_ACMD
         elif i.is_ins:
-            ab = (1 << STS_SEQ) if self.inst else 1
+            if self.inst:
+                ab = (1 << STS_SEQ) | (0 if self.p["INST_SEQ_ONLY"] else 1 << STS_ACMD)
+            else:
+                ab = 1
             zc, d = 10, (STS_SEQ if self.inst else STS_OK)
         elif i.is_res or i.is_upd:
             ab = 1 if self.inst else (1 << STS_SEQ)
@@ -161,7 +179,7 @@ class Oracle:
             self.t += 1
             return self.outputs(cfg_oob=1)
         eg, p = self.eg, self.p
-        T, F = p["MUBI_TRUE"], p["MUBI_FALSE"]
+        F = p["MUBI_FALSE"]
         rv, sv = [], []
         xfer = req_valid and req_ready
         gbx = gb_valid and gb_ready
@@ -170,22 +188,26 @@ class Oracle:
         if self.open:
             e_open = True
             acmd, clen, flag0, glen = self.acmd, self.clen, self.flag0, self.glen
-            words, wseen, es_cnt, es_f = self.words, self.wseen, self.es_cnt, self.es_f
+            words, wseen, wx, es_cnt, es_f = (self.words, self.wseen, self.wx, self.es_cnt,
+                                              self.es_f)
             rxdone = self.rx_left == 0
+            rem = self.rx_left - (1 if (xfer and not is_hdr) else 0)
         elif is_hdr:
             e_open = True
             acmd, clen = req_bus & 0xF, (req_bus >> 4) & 0xF
             flag0, glen = (req_bus >> 8) & 0xF, (req_bus >> 12) & 0xFFF
-            words = wseen = es_cnt = es_f = 0
+            words = wseen = wx = es_cnt = es_f = 0
             rxdone = False
+            rem = clen
         else:
             e_open = False
-            acmd = clen = flag0 = glen = words = wseen = es_cnt = es_f = 0
+            acmd = clen = flag0 = glen = words = wseen = wx = es_cnt = es_f = rem = 0
             rxdone = False
         i = self.info(acmd, clen, flag0, glen)
-        fk, fv, fd = self.fk, self.fv, self.fd
-        inst, unk, cunk, dunk, cnt, hyp = (self.inst, self.unk, self.cunk, self.dunk, self.cnt,
-                                           self.hyp)
+        seeded = i.is_ins or i.is_res
+        ff, fk, fv, fd = self.ff, self.fk, self.fv, self.fd
+        inst, unk, cunk, dunk, cnt = self.inst, self.unk, self.cunk, self.dunk, self.cnt
+        hyp_i, hyp_r, sr, seed_av = self.hyp_i, self.hyp_r, self.sr, self.seed_av
 
         # REQ-03: a further command is accepted before the response of the previous one
         if is_hdr and self.open and not rsp_ack:
@@ -195,43 +217,68 @@ class Oracle:
             sv.append(1)
 
         # ---- entropy source interface
-        es_ok = e_open and (i.is_ins or i.is_res) and flag0 != T
-        if es_req and not es_ok:
-            rv.append(23)
+        es_start = es_req and (not self.p_esr or self.p_esa)
+        if es_start:
+            own_f = int(bool(e_open and seeded and flag0 == F))
+            own_d = int(bool(e_open and seeded and not i.f_true))
+        elif es_req:
+            own_f, own_d = self.own_f, self.own_d
+        else:
+            own_f = own_d = 0
+        if es_start and self.open and self.acmd == ACMD_UPD:
+            rv.append(23)                   # a request begun while an Update is in progress
+        if es_req and not own_d:
+            sv.append(20 if (e_open and i.f_true) else 22)
         if self.p_esr and not self.p_esa and not es_req:
-            (sv if eg else rv).append(16 if eg else 24)
-        if es_req and es_ok and es_cnt >= 1:
+            if self.own_f and not eg:
+                rv.append(24)
+            else:
+                sv.append(16)
+        if es_start and e_open and seeded and es_cnt >= 1:
             sv.append(15)
-        if es_req and es_ack and es_ok:
-            es_cnt = min(3, es_cnt + 1)
-            es_f = es_fips
+        if es_req and es_ack:
+            seed_av = 1
+            if e_open and seeded:
+                es_cnt = min(3, es_cnt + 1)
+                es_f = es_fips
 
-        # ---- genbits
+        # ---- genbits (specification layer: transfer cycles only)
         counted = False
         if gb_valid:
             if not e_open:
-                rv.append(18)
+                (rv if gbx else sv).append(18 if gbx else 23)
             elif not i.is_gen:
-                (sv if eg else rv).append(10 if eg else 18)
+                if eg:
+                    sv.append(10)
+                else:
+                    (rv if gbx else sv).append(18 if gbx else 23)
             else:
                 wseen = 1
+                if gbx:
+                    wx = 1
                 if i.eg_g0:
                     sv.append(11)
                 elif not i.a & 1:
-                    rv.append(19)
+                    (rv if gbx else sv).append(19 if gbx else 23)
                 elif words >= glen:
-                    rv.append(17)
+                    (rv if gbx else sv).append(17 if gbx else 23)
                 else:
                     j = words
                     if not rxdone:
                         sv.append(3)
-                    tag_def = (not dunk) and (not unk) and inst and j <= 6 and not i.c_big
+                    tag_def = (not dunk) and inst and j <= 6 and not i.c_big
+                    kn, kv = (ff or fk), (1 if ff else fv)
                     if gbx:
                         if tag_def and gb_tag != j:
-                            rv.append(21)
-                        if fk and gb_fips != fv:
-                            rv.append(22)
-                        elif not fk:
+                            sv.append(21)
+                        if ff:
+                            if gb_fips != 1:
+                                rv.append(22)
+                        elif fk:
+                            if gb_fips != fv:
+                                (rv if p["FIPS_CONST"] else sv).append(22 if p["FIPS_CONST"]
+                                                                        else 24)
+                        else:
                             fk, fv = 1, gb_fips
                             if gb_fips != fd:
                                 sv.append(14)
@@ -240,7 +287,7 @@ class Oracle:
                     else:
                         if tag_def and gb_tag != j:
                             sv.append(6)
-                        if fk and gb_fips != fv:
+                        if kn and gb_fips != kv:
                             sv.append(7)
                     if self.p_gbv and not self.p_gbx:
                         if gb_tag != self.p_tag:
@@ -251,6 +298,8 @@ class Oracle:
             sv.append(5)
 
         # ---- acknowledgement
+        if rsp_ack and self.p_ack:
+            rv.append(5)                    # not a single cycle pulse
         if rsp_ack and not e_open:
             rv.append(5 if self.ever else 4)
         if rsp_ack and e_open:
@@ -260,6 +309,8 @@ class Oracle:
                     rv.append(i.zc)
                 elif i.is_uni:
                     rv.append(11)
+                elif i.is_gen and st == STS_CNT:
+                    rv.append(13)
                 elif i.ab == 1:
                     rv.append(7)
                 else:
@@ -273,6 +324,8 @@ class Oracle:
                     sv.append(11)
                 elif i.f_inv:
                     sv.append(12)
+                elif i.f_true:
+                    sv.append(20)
                 elif i.c_big:
                     sv.append(13)
                 elif i.is_uni:
@@ -284,6 +337,9 @@ class Oracle:
                     sv.append(9)
                 else:
                     sv.append(19)
+            # REQ-06: SUCCESS before the additional data of the command has been received
+            if st == 0 and rem > 0 and i.valid and not i.is_uni and not i.c_big:
+                rv.append(6)
             if not rxdone:
                 sv.append(2)
             if i.is_gen and not i.eg_g0:
@@ -292,39 +348,41 @@ class Oracle:
                         rv.append(16)
                     if counted:
                         sv.append(4)
-                elif wseen:
+                elif wx:
                     rv.append(19)
-            if st == 0 and (i.is_ins or i.is_res) and flag0 == F and es_cnt == 0:
+                elif wseen:
+                    sv.append(23)
+            fl_f = flag0 == F
+            if st == 0 and seeded and fl_f and not seed_av:
                 rv.append(25)
             # state effects follow the observed status (REQ-15)
             force = self.cfg["fips_force_en"] and self.cfg["fips_force"]
-            fl_t, fl_f = flag0 == T, flag0 == F
             in_a = (i.a >> st) & 1
+            hyp = hyp_r if sr else hyp_i
             skip = i.undef and not inst and not i.is_ins   # undefined command, no instance
             if st == 0 and not skip:
-                if i.is_ins or i.is_res:
-                    und = i.f_inv or i.c_big or (fl_f and es_cnt != 1)
-                    fd = 1 if force else 0 if fl_t else (es_f if es_cnt >= 1 else 0)
+                if seeded:
+                    und = i.f_inv or i.c_big or (not i.f_true and es_cnt != 1)
+                    fd = 1 if force else 0 if i.f_true else (es_f if es_cnt >= 1 else 0)
                     if force:
-                        fk, fv = 1, 1
-                    elif i.f_inv:
-                        fk = 0
-                    elif i.is_ins:
-                        if fl_t:
-                            fk, fv = 1, 0
-                        elif not eg and es_cnt == 1:
-                            fk, fv = 1, es_f
-                        else:
-                            fk = 0
+                        ff, fk, fv = 1, 1, 1
                     else:
-                        if fl_t:
-                            if not (fk and fv == 0):
+                        ff = 0
+                        if not fl_f:
+                            fk = 0
+                        elif i.is_ins:
+                            if not eg and es_cnt == 1:
+                                fk, fv = 1, es_f
+                            else:
                                 fk = 0
                         elif not (not eg and es_cnt == 1 and fk and fv == es_f):
                             fk = 0
-                    dunk = int(bool(und or inst or unk)) if i.is_ins else \
+                    dunk = int(bool(und or inst)) if i.is_ins else \
                         int(bool(dunk or und or not inst))
                     cnt, cunk, inst = 0, 0, 1
+                    sr = 0 if i.is_ins else 1
+                    if fl_f:
+                        seed_av = 0
                 elif i.is_gen:
                     if in_a and not unk and not i.undef and (hyp & i.succ_ok):
                         hyp &= i.succ_ok
@@ -334,21 +392,29 @@ class Oracle:
                     dunk = int(bool(dunk or not inst or i.c_big or i.eg_g0))
                     inst = 1
                 elif i.is_upd:
-                    fk = 0
+                    ff = fk = 0
                     dunk = int(bool(dunk or not inst or i.c_big))
                     inst = 1
                 elif i.is_uni:
-                    inst = cnt = cunk = unk = dunk = fk = fd = 0
+                    inst = cnt = cunk = unk = dunk = ff = fk = fd = sr = 0
             elif st != 0:
                 if i.is_gen and st == STS_CNT and in_a and not unk and not i.undef \
                         and (hyp & i.fail_ok):
                     hyp &= i.fail_ok
                 if i.eg_g0 and inst:
                     cunk, dunk = 1, 1
-                if i.is_uni and st == STS_SEQ and unk:
-                    inst = cnt = cunk = unk = dunk = fk = fd = 0
-                elif (p["ERR_TAINT"] and inst) or (eg and not i.is_gen and st == STS_GEN):
+                if i.is_uni and st == STS_SEQ:
+                    if unk:
+                        inst = cnt = cunk = unk = dunk = ff = fk = fd = sr = 0
+                elif eg and not i.is_gen and st == STS_GEN:
+                    unk, fk, ff = 1, 0, 0
+                elif p["ERR_TAINT"]:
                     unk, fk = 1, 0
+            if sr == self.sr:
+                if sr:
+                    hyp_r = hyp
+                else:
+                    hyp_i = hyp
 
         # ---- commit
         if is_hdr:
@@ -357,20 +423,24 @@ class Oracle:
             self.rx_left = self.clen
             if self.open:
                 self.open = 1
-                self.words = self.wseen = self.es_cnt = self.es_f = 0
+                self.words = self.wseen = self.wx = self.es_cnt = self.es_f = 0
             else:
                 self.open = 0 if rsp_ack else 1
-                self.words, self.wseen, self.es_cnt, self.es_f = words, wseen, es_cnt, es_f
+                self.words, self.wseen, self.wx, self.es_cnt, self.es_f = (words, wseen, wx,
+                                                                           es_cnt, es_f)
             self.ever = 1
         else:
             if xfer:
                 self.rx_left -= 1
             if rsp_ack:
                 self.open = 0
-            self.words, self.wseen, self.es_cnt, self.es_f = words, wseen, es_cnt, es_f
-        self.inst, self.unk, self.cunk, self.dunk, self.cnt, self.hyp = (inst, unk, cunk, dunk,
-                                                                         cnt, hyp)
-        self.fk, self.fv, self.fd = fk, fv, fd
+            self.words, self.wseen, self.wx, self.es_cnt, self.es_f = (words, wseen, wx, es_cnt,
+                                                                       es_f)
+        self.inst, self.unk, self.cunk, self.dunk, self.cnt = inst, unk, cunk, dunk, cnt
+        self.hyp_i, self.hyp_r, self.sr, self.seed_av = hyp_i, hyp_r, sr, seed_av
+        self.ff, self.fk, self.fv, self.fd = ff, fk, fv, fd
+        self.own_f, self.own_d = own_f, own_d
+        self.p_ack = int(bool(rsp_ack))
         self.p_gbv, self.p_gbx, self.p_tag, self.p_gbf = (int(bool(gb_valid)), int(bool(gbx)),
                                                           gb_tag, gb_fips)
         self.p_esr, self.p_esa = int(bool(es_req)), int(bool(es_ack))
@@ -394,12 +464,14 @@ class Oracle:
         ab1 = i.ab != 0 and (i.ab & (i.ab - 1)) == 0
         if self.p["STRICT"]:
             sts_valid, sts = self.open, i.d
-            fips_valid, fips = self.open and i.is_gen, (self.fv if self.fk else self.fd)
+            fips_valid = self.open and i.is_gen
+            fips = 1 if self.ff else (self.fv if self.fk else self.fd)
         else:
             sts_valid = self.open and ab1 and not i.undef and not self.unk
             sts = i.ab.bit_length() - 1 if ab1 else 0
-            fips_valid = self.open and i.is_gen and self.fk and not i.eg_g0 and (i.a & 1)
-            fips = self.fv
+            fips_valid = (self.open and i.is_gen and not i.eg_g0 and (i.a & 1)
+                          and (self.ff or (self.p["FIPS_CONST"] and self.fk)))
+            fips = 1 if self.ff else self.fv
         sts_valid, fips_valid = int(bool(sts_valid)), int(bool(fips_valid))
         return dict(spec_viol=int(self.req != 0), req_viol=self.req,
                     silent_viol=int(self.sil != 0), silent_id=self.sil, cfg_oob=cfg_oob,
@@ -615,24 +687,24 @@ def doc_traces():
     out.append(("N7 interval 2: third Generate rejected (default K = N)", cfg2,
                 ri([0, 0, 4, 4]), clean))
     out.append(("N7b interval 2: second Generate rejected (K = N - 1)", cfg2, ri([0, 4, 4]),
-                {"master": ([], ["S-09"]), "eg": ([], ["S-09"])}))
+                {"master": ([], ["S-09", "S-18"]), "eg": ([], ["S-09", "S-18"])}))
     out.append(("N7c interval 2: fourth Generate rejected (K = N + 1)", cfg2,
                 ri([0, 0, 0, 4]), {"master": ([], ["S-09"]), "eg": ([], ["S-09"])}))
     out.append(("N7d interval 2: first Generate rejected", cfg2, ri([4]),
-                {"master": (["REQ-07"], []), "eg": (["REQ-07"], [])}))
+                {"master": (["REQ-13"], []), "eg": (["REQ-13"], [])}))
     out.append(("N7e interval 2: fourth Generate succeeds", cfg2, ri([0, 0, 0, 0]),
                 {"master": (["REQ-13", "REQ-19"], ["S-09"]),
                  "eg": (["REQ-13", "REQ-19"], ["S-09"])}))
     out.append(("N7f interval 2: rejected, then accepted without reseed", cfg2, ri([0, 4, 0]),
-                {"master": (["REQ-13", "REQ-19"], ["S-09"]),
-                 "eg": (["REQ-13", "REQ-19"], ["S-09"])}))
+                {"master": ([], ["S-09"]), "eg": ([], ["S-09"])}))
     # N8 Status table: commands other than Instantiate on a fresh instance.
     for a in (ACMD_RES, ACMD_GEN, ACMD_UPD):
         b = Builder().idle(1).cmd(a, 0, F4, 1).busy(1).ack(STS_SEQ).idle(2)
         out.append((f"N8 acmd {a} without Instantiate: INVALID_CMD_SEQ", {}, b.c, clean))
-        b = Builder().idle(1).cmd(a, 0, T4, 1).busy(1).ack(STS_OK).idle(2)
+        b = Builder().idle(1).cmd(a, 0, F4, 1).busy(1).ack(STS_OK).idle(2)
+        e8 = ["REQ-09"] + (["REQ-25"] if a == ACMD_RES else [])
         out.append((f"N8b acmd {a} without Instantiate: SUCCESS", {}, b.c,
-                    {"master": (["REQ-09"], []), "eg": (["REQ-09"], [])}))
+                    {"master": (e8, []), "eg": (e8, [])}))
     # N9 FIPS_FORCE: flag forced to true upon the next Instantiate (flag0 true).
     def fipsgen(flag0, es, gbf):
         b = Builder().idle(1).cmd(ACMD_INS, 0, flag0).busy(1)
@@ -647,11 +719,11 @@ def doc_traces():
     out.append(("N9c FIPS_FORCE without FIPS_FORCE_ENABLE: genbits_fips 0",
                 dict(fips_force=1), fipsgen(T4, None, 0), clean))
     out.append(("N9d flag0 true, no force: genbits_fips 1", {}, fipsgen(T4, None, 1),
-                {"master": (["REQ-22"], []), "eg": (["REQ-22"], [])}))
+                {"master": ([], ["S-14"]), "eg": ([], ["S-14"])}))
     # N10 master: 'The es_fips signal indicates whether the seed is FIPS/CC compliant.'
     out.append(("N10 seed es_fips 1: genbits_fips 1", {}, fipsgen(F4, 1, 1), clean))
     out.append(("N10b seed es_fips 1: genbits_fips 0", {}, fipsgen(F4, 1, 0),
-                {"master": (["REQ-22"], []), "eg": ([], ["S-14"])}))
+                {"master": ([], ["S-24"]), "eg": ([], ["S-14"])}))
     out.append(("N10c seed es_fips 0: genbits_fips 0", {}, fipsgen(F4, 0, 0), clean))
     return out
 

@@ -11,7 +11,11 @@ c1, c2 (checker side) and the optional data columns after '|' are stored and wri
 unchanged, as strings; this module assigns them no meaning. Lines starting with '#' are
 comments; comments that follow the '---' line are kept and written back after the body.
 
-This module is a reader and writer only. It contains no model of CSRNG.
+The writer applies the qualifier conventions of INTERFACE.md section 6 (canonical_row). Unknown
+header keys are an error; a missing key takes its CFG_DEFAULT value.
+
+This module is a reader and writer only. It contains no model of CSRNG and no data labeller.
+It was written by the author of the documentation-only oracle (spec_csrng/INDEPENDENCE_LOG.md).
 """
 from __future__ import annotations
 
@@ -132,8 +136,21 @@ def read(path) -> Trace:
     return parse(pathlib.Path(path).read_text())
 
 
+def canonical_row(row) -> tuple:
+    """INTERFACE.md section 6, 'Convention when its qualifier is 0': req_bus is 00000000 when
+    req_valid = 0, gb_tag is 0 when gb_valid = 0, es_fips is 0 when es_ack = 0."""
+    r = list(row)
+    if not r[0]:
+        r[2] = 0
+    if not r[5]:
+        r[8] = 0
+    if not r[10]:
+        r[11] = 0
+    return tuple(r)
+
+
 def format_row(row) -> str:
-    return " ".join(f"{v:08x}" if i == 2 else str(v) for i, v in enumerate(row))
+    return " ".join(f"{v:08x}" if i == 2 else str(v) for i, v in enumerate(canonical_row(row)))
 
 
 def dumps(tr: Trace) -> str:

@@ -1,4 +1,4 @@
-# OpenTitan CSRNG: requirements for one hardware application interface (revision 1)
+# OpenTitan CSRNG: requirements for one hardware application interface (revision 2)
 
 ## 1. Sources and conventions
 
@@ -11,6 +11,10 @@ RG-M, RG-E. A source cited without suffix has identical text in both versions at
 place. Quotations are verbatim with link markup removed; HTML tags of the source tables are kept.
 `INDEPENDENCE_LOG.md` lists what was read.
 
+1.1a Revision 2 applies `AUDIT_01.md` sections 4 and 5. Rule: a requirement, or a clause of one,
+that is not stated by a sentence, or that depends on a value the documentation does not give, is
+not enforced by `spec_viol` with the default parameters. Section 13 lists the changes.
+
 1.2 Slice. Control conformance of one hardware application interface port with the entropy
 source hardware interface; CSRNG enabled from trace line 0; every other port idle; no halt, no
 abort, no internal-state access (INTERFACE.md section 2). Data values are abstract: the oracle
@@ -21,7 +25,7 @@ verdicts and one status.
 * `spec_viol` / `req_viol`: the observation contradicts every admissible reading. Bit `i` of
   `req_viol` corresponds to REQ-(i+1), REQ-01..REQ-26.
 * `silent_viol` / `silent_id`: deviation from the default reading (`silent_defaults.md`,
-  S-01..S-19). This is never a specification violation. The silent layer stops at the first
+  S-01..S-24). This is never a specification violation. The silent layer stops at the first
   specification violation.
 * `cfg_oob`: `enable = 0`. No state and no verdict changes while it is set.
 * `STRICT = 1` makes the default reading the only reading: a deviation from S-k sets the REQ
@@ -31,7 +35,8 @@ verdicts and one status.
 * **F** (forced): a sentence, table or figure states it; no other reading is admissible.
 * **R** (reasonable reading): derived from sentences that agree; every alternative reading is
   contradicted by a quoted sentence. Enforced in the specification layer; the alternative and
-  the contradicting sentence are recorded in `ambiguities.md`.
+  the contradicting sentence are recorded in `ambiguities.md`. A reading whose alternative is
+  merely unsupported, and not contradicted, is class I.
 * **I** (interpretation): the documentation gives no value or admits several readings. The
   specification layer admits every reading; one default is checked on the silent layer.
 
@@ -56,8 +61,11 @@ verdicts and one status.
 * A command is *open* from the cycle of its header transfer `h` to the cycle `a` of its
   acknowledgement, both inclusive. `w` is the cycle of its last word transfer (`w = h` for
   `clen = 0`).
-* `T4`, `F4`: the encodings of `kMultiBitBool4True`, `kMultiBitBool4False` (parameters
-  `MUBI_TRUE = 0x6`, `MUBI_FALSE = 0x9`; `ambiguities.md` A-16).
+* `F4 = 0x9`: the encoding of `kMultiBitBool4False`, derived from the documentation (A-16).
+  The encoding of `kMultiBitBool4True` is given by no permitted file. The specification layer
+  uses `F4` only: `flag0 = F4` is "flag0 not set"; any other value is "not known to be false".
+  `T4` is the parameter `MUBI_TRUE` (default 0x6, outside knowledge); it is used by the silent
+  layer and by `STRICT` only.
 * Commands: INS (0x1), RES (0x2), GEN (0x3), UPD (0x4), UNI (0x5); every other `acmd` is
   *reserved*.
 * Status values: 0 SUCCESS, 1 INVALID_ACMD, 2 INVALID_GEN_CMD, 3 INVALID_CMD_SEQ,
@@ -65,9 +73,10 @@ verdicts and one status.
 * Tracked instance state (REQ-15): `inst` (instantiated), `cnt` (successful Generate commands
   since the last successful Instantiate or Reseed), `C` (compliance flag), `N =
   reseed_interval`.
-* A command is *undefined* when the documentation does not define its behaviour: `clen > 12`
-  (A-14), INS or RES with `flag0` neither `T4` nor `F4` (A-13), and, in earlgrey_1.0.0 only,
-  GEN with `glen = 0` (A-06).
+* A command is *undefined* for the specification layer when the documentation does not
+  determine its behaviour from the header: `clen > 12` (A-14); INS or RES with `flag0 != F4`
+  (the value is "true" or an invalid encoding, and the documentation does not say which: A-13,
+  A-16); and, in earlgrey_1.0.0 only, GEN with `glen = 0` (A-06).
 
 ## 2. Command transfer
 
@@ -81,7 +90,7 @@ Restatement: a command word is transferred in cycle `t` if and only if `req_vali
 `req_ready(t) = 1`. `req_ready` may be 0 in any cycle; no cycle requires `req_ready = 1`.
 
 **REQ-02 Command format.** Class F. Versions: both. Definition; raises no verdict by default
-(STRICT: S-12, S-13).
+(STRICT: S-12, S-13, S-20).
 ToO "General Command Format": *"The general format for the application interface is a 32-bit
 command header, optionally followed by additional data, such as a personalization string,
 typically twelve 32-bit words in length."* *"However, in general, the additional data can be any
@@ -119,24 +128,33 @@ Restatement: `rsp_ack(t) = 1` requires a header transfer at some cycle `<= t`. V
 
 **REQ-05 One single-cycle acknowledgement per command.** Class F. Versions: both.
 Quotation: REQ-04, first sentence (*"a single cycle pulse"*).
-Restatement: between the acknowledgement of a command and the header transfer of the next
-command `rsp_ack = 0`. This covers a second acknowledgement of one command and a pulse wider
-than one cycle. Violation: `rsp_ack(t) = 1`, some command has been opened before, and no command
-is open in cycle `t`.
+Restatement: (a) `rsp_ack` is not 1 in two consecutive cycles: two adjacent high cycles are one
+pulse of two cycles on the wire, whatever commands they are meant for. (b) Between the
+acknowledgement of a command and the header transfer of the next command `rsp_ack = 0`: a
+command has one acknowledgement. Violation: `rsp_ack(t) = rsp_ack(t-1) = 1`; or `rsp_ack(t) = 1`,
+some command has been opened before, and no command is open in cycle `t`.
 The lower bound (every command is acknowledged) is liveness and is not judged (1.5 rule 4); its
 safety consequence is REQ-03.
 
-**REQ-06 The acknowledgement follows the reception of the command.** Class I. Versions: both.
-Specification layer: never set by default. Silent layer: S-02.
-Quotations: REQ-04; all five request waveforms of ToO "Waveforms" draw `csrng_rsp_ack` after the
-last word.
-Restatement of the default: `a > w`. The text does not state that a command which is rejected or
-whose additional data is ignored (*"since any additional data will be ignored"*, UNI) cannot be
-completed before its last word; the specification layer therefore admits `h <= a <= w` (A-02).
+**REQ-06 The acknowledgement follows the reception of the command.** Class F (clause a), I
+(clause b). Versions: both.
+ToO, introduction: *"Once all of the prerequisites have been collected, a CTR_DRBG command can be
+launched."* ToO "General Command Format": *"The exact function of the additional data field
+depends in the command."* Quotations of REQ-04; the seed table of REQ-23; all five request
+waveforms of ToO "Waveforms" draw `csrng_rsp_ack` after the last word.
+(a) Forced: a command that uses its additional data cannot be completed successfully before
+that data has been received. Violation, reported in cycle `a`: `rsp_sts = 0`, the command is
+INS, RES, GEN or UPD with `clen <= 12`, and `a < w` (words of the command are still due after
+cycle `a`). The clause holds for every value of `flag0`: both rows of the seed table with
+`clen` 1-12 use the additional data.
+(b) Not stated: whether an acknowledgement with an error status, or of an Uninstantiate
+(*"since any additional data will be ignored"*), may precede the last word, and whether any
+acknowledgement may share the cycle `w`. The specification layer admits `h <= a` for these;
+default S-02: `a > w`. These are stated blind spots (12.6).
 
 ## 4. Instance state
 
-**REQ-15 Instance state.** Class F (transitions), R (no effect of a rejected command).
+**REQ-15 Instance state.** Class F (transitions), I (no effect of a rejected command).
 Versions: both. Raises no verdict by itself; REQ-07..REQ-14 are judged against this state
 (STRICT: S-18).
 ToO "Working State Values": *"Set when instantiated."* (Status) *"Set when FIPS/CC compliant
@@ -163,9 +181,14 @@ cycle of a command and only if `rsp_sts = 0`:
 | UPD | none on `inst`, `cnt` |
 | UNI | `inst := 0`, `cnt := 0` |
 
-A command acknowledged with a status other than 0 leaves the state unchanged (the "ignored"
-sentences). The alternative reading (an error leaves the instance in an error condition until it
-is uninstantiated) is A-09; parameter `ERR_TAINT = 1` adopts it.
+A command acknowledged with a status other than 0: two readings (A-09). (i) It leaves the state
+unchanged (the "ignored" sentences). (ii) The instance may hold an error until it is
+uninstantiated (ToO, Uninstantiate: *"clearing any errors that it may have encountered due to bad
+command syntax or entropy source failures"*). Neither is contradicted. With the default
+parameter `ERR_TAINT = 1` the specification layer admits both: after any acknowledgement with a
+status other than 0 (except status 3 for an Uninstantiate) no status is judged until an
+Uninstantiate acknowledged with 0 or 3. Reading (i) is the silent default S-18. `ERR_TAINT = 0`
+enforces reading (i).
 Where the documentation does not determine the state the oracle stops judging the affected
 property instead of guessing: after an undefined command (1.6) and, in earlgrey_1.0.0, after an
 acknowledgement with status 2 for a command other than GEN (A-06). Section 12.1 lists these
@@ -182,7 +205,7 @@ set `A` of statuses that some admissible reading allows; `rsp_sts` outside `A` i
 | reserved `acmd` | `inst = 1` | {1} | 1 | 08, 14 |
 | reserved `acmd` | `inst = 0` | {1, 3} | 1 (S-17) | 08, 14 |
 | INS | `inst = 0` | {0} | 0 | 07 |
-| INS | `inst = 1` | {3} | 3 | 10, 14 |
+| INS | `inst = 1` | {1, 3} ({3} with `INST_SEQ_ONLY = 1`) | 3 (S-19) | 10, 14 |
 | RES, UPD | `inst = 1` | {0} | 0 | 07 |
 | RES, UPD | `inst = 0` | {3} | 3 | 09, 14 |
 | UNI | `inst = 1` | {0} | 0 | 11 |
@@ -190,13 +213,14 @@ set `A` of statuses that some admissible reading allows; `rsp_sts` outside `A` i
 | GEN | `inst = 0` | {3} and 2 if `glen = 0`, 4 if REQ-13 admits it | 3 (S-19) | 09, 14 |
 | GEN | `inst = 1`, `glen = 0` | {2} and 4 if REQ-13 admits it | 2 (S-19) | 12, 14 |
 | GEN | `inst = 1`, `glen > 0` | per REQ-13: {0}, {0, 4} or {4} | per S-09 | 07, 13, 14 |
-| undefined command | any | all values | S-11, S-12, S-13 | none |
+| undefined command (includes INS, RES with `flag0 != F4`) | any | all values | S-11, S-12, S-13, S-20 | none |
+| any, after an error acknowledgement and before an Uninstantiate (`ERR_TAINT = 1`) | any | all values | S-18 | none |
 
 earlgrey_1.0.0: status 2 is added to `A` for every command other than GEN (REQ-14, S-10); GEN
 with `glen = 0` is undefined (REQ-12).
 Attribution of a status outside `A`: `rsp_sts = 0` although an error is forced: the REQ of the
-forced cause (08, 09, 10, 12, 13). `rsp_sts != 0` for UNI: REQ-11. `rsp_sts != 0` where `A` =
-{0}: REQ-07. Any other value outside `A`: REQ-14.
+forced cause (08, 09, 10, 12, 13). `rsp_sts != 0` for UNI: REQ-11. Status 4 for GEN: REQ-13.
+Another `rsp_sts != 0` where `A` = {0}: REQ-07. Any other value outside `A`: REQ-14.
 
 **REQ-07 SUCCESS.** Class F. Versions: both.
 ToO "Command Response": *"If the command is successful, the `csrng_rsp_sts` signal will indicate
@@ -230,15 +254,17 @@ Restatement: RES, GEN, UPD with `inst = 0` are not acknowledged with status 0; R
 acknowledged with status 3; GEN with status 3, or with another error status whose cause also
 applies (REQ-12, REQ-13; A-10).
 
-**REQ-10 INVALID_CMD_SEQ for an Instantiate of an instantiated instance.** Class R. Versions:
-both.
+**REQ-10 An Instantiate of an instantiated instance is rejected.** Class F (status not 0),
+I (the code). Versions: both.
 Quotations: REQ-09, second quotation (*"an instantiate command is sent for a state that was
 already instantiated"*), with *"This bit is set when an out of order command is received by the
 main state machine."* and *"The invalid command is ignored and CSRNG continues to operate."*; RG
-`SW_CMD_STS.CMD_STS`, value 0x3, first sentence.
-Restatement: INS with `inst = 1` is acknowledged with status 3 and leaves `inst = 1`. The status
-table does not list this case among its two examples; the alert text names it an out-of-order
-command, and REQ-07 leaves no status but an error for a command that is ignored (A-07).
+`SW_CMD_STS.CMD_STS`, value 0x3, first sentence; value 0x1 (REQ-08).
+Restatement: INS with `inst = 1` is not acknowledged with status 0 (REQ-07 gives status 0 to a
+successful command only, and the alert text calls the command invalid and ignored) and leaves
+`inst = 1`. The code: status 3 rests on the identity of the alert name and the status name;
+status 1 (*"doesn't represent a valid operation"*) is not contradicted. The specification layer
+admits {1, 3}; default 3 (S-19). Parameter `INST_SEQ_ONLY = 1` admits {3} only (A-07).
 
 **REQ-11 Uninstantiate.** Class F (`inst = 1`), I (`inst = 0`). Versions: both.
 ToO "Command Description", Uninstantiate: *"Uninstantiating an instance effectively resets it,
@@ -264,8 +290,8 @@ and 4095."* and *"The <tt>glen</tt> field needs to be a minimum value of one."* 
 status 2 differently (REQ-14). The behaviour for `glen = 0` is not defined: status and word
 count are not judged (A-06, S-11).
 
-**REQ-13 RESEED_CNT_EXCEEDED.** Class F (existence and direction), I (the exact count).
-Versions: both.
+**REQ-13 RESEED_CNT_EXCEEDED.** Class F (existence and direction), I (the exact count), R
+(two assumptions, stated below). Versions: both.
 RG `RESEED_INTERVAL`: *"Setting this field will set the number of generate requests that can be
 made to CSRNG before a reseed request needs to be made."* *"This register supports a maximum of
 2^32 requests between reseeds."* *"This register will be compared to a counter, which counts the
@@ -276,14 +302,17 @@ between reseeds exceeded the maximum number allowed (see `RESEED_INTERVAL`). Thi
 Generate commands."* (RG-E writes `!!RESEED_INTERVAL`.) ToO "Command Response": *"Attempts to
 generate data when an instance has exceeded its maximum seed life."*
 Restatement: let `K` be the number of Generate commands that succeed after a successful
-Instantiate or Reseed. The sentences admit `K = N - 1` (the command with which the counter
-"reaches" `N` is the violating one), `K = N` (`N` requests "can be made") and `K = N + 1` (a
-32-bit register "supports a maximum of 2^32 requests") (A-05). `K` is a property of the design
-and is the same for the whole trace. A GEN received with `cnt < K` is not rejected for this
-cause; a GEN received with `cnt >= K` is acknowledged with status 4 (or with another applicable
-error, REQ-09, REQ-12) and leaves `cnt` unchanged. The oracle keeps the three values of `K` as
-parallel hypotheses; an observed status removes the hypotheses it contradicts; a status that
-contradicts every remaining hypothesis is a violation. Status 4 is admissible for GEN only.
+seeding command. The sentences admit `K = N - 1`, `K = N` and `K = N + 1` (A-05). A GEN
+received with `cnt < K` is not rejected for this cause; a GEN received with `cnt >= K` is
+acknowledged with status 4 (or with another applicable error, REQ-09, REQ-12). The oracle keeps
+the three values as parallel hypotheses, separately for the Generates that follow an
+Instantiate and for those that follow a Reseed; an observed status removes the hypotheses it
+contradicts; a status that contradicts every remaining hypothesis is a violation. Status 4 is
+admissible for GEN only; status 4 outside the admissible set is reported on REQ-13.
+Assumptions (class R, A-05): each of the two values of `K` is a constant of the design; the
+counter counts commands, not bits. Whether a rejected Generate is counted is not assumed with
+the default parameters: a rejection suspends the status checks (REQ-15); with `ERR_TAINT = 0`
+it is not counted (A-20).
 A counter that saturates (`CNT_W < 32` or more than 2^32 - 1 Generates) makes both outcomes
 admissible unless every hypothesis lies below the saturation value.
 
@@ -321,37 +350,50 @@ Restatement: for GEN acknowledged with status 0 in cycle `a`, the number of cycl
 `a`: the count differs. The last quotations tie `rsp_ack` to the genbits transfers (1.5 rule 3).
 A transfer in cycle `a` itself is admitted in the specification layer (S-04: strictly before).
 Not judged: GEN with `glen = 0` in earlgrey_1.0.0.
+Scenario exclusions: master documents two cases with fewer than `glen` words, an aborted Generate
+(ToO-M "Aborting Generate Commands": *"Once the current block is complete, the instance is
+uninstantiated instead of generating the next block, and unread blocks are discarded."*) and a
+restored state (PG-M: *"If the Generate flag is set but the remaining Generate block count is 0,
+the instance acknowledges the Generate command upon resuming without producing further
+blocks."*). Both need register writes that INTERFACE.md section 2 excludes. PG-M also restates
+the order: *"the command is only acknowledged after the instance has been resumed and the
+application has read out the final block."*
 
-**REQ-17 No more than `glen` words.** Class F. Versions: both.
+**REQ-17 No more than `glen` words.** Class F (transfer), I (a word offered and not taken).
+Versions: both.
 Quotations: REQ-16, first three.
-Restatement: after `glen` words of an open GEN have been transferred, `gb_valid = 0` until the
-acknowledgement. Violation, reported in the cycle concerned: `gb_valid = 1`, with or without
-`gb_ready`. A word offered is a word returned: ToO "Handshaking signals" defines `genbits_valid`
-as the qualifier of valid data (REQ-20).
+Restatement: at most `glen` genbits transfers occur for an open GEN. Violation, reported in the
+cycle concerned: a transfer (`gb_valid = gb_ready = 1`) after `glen` words of the command have
+been transferred. `gb_valid = 1` without `gb_ready` after `glen` transfers transfers nothing
+and is not judged in the specification layer (A-03, A-17; S-23). The exceptions of REQ-16 apply.
 
-**REQ-18 Generated bits only for a Generate command in progress.** Class R. Versions: both
-(one clause master only).
+**REQ-18 Generated bits only for a Generate command in progress.** Class R (transfer), I
+(valid without ready). Versions: both (one clause master only).
 ToO "Application Interface": *"For the `generate` application command, the obfuscated entropy will
 be returned on the `genbits` bus."* ToO, introduction: *"If the command was a `generate` command,
 the genbits data word will be returned to the requesting `cmd_stage` block."* RG `GENBITS_VLD`:
 *"This bit is set when genbits are available on this application interface after a generate
 command has been issued."*
-Restatement: `gb_valid(t) = 1` requires an open GEN in cycle `t`. Violations: (a) `gb_valid = 1`
-while no command is open, judged from line 0, in both versions; (b) master: `gb_valid = 1` while
-a command other than GEN is open. earlgrey_1.0.0 documents (b) as a reported fault (REQ-14,
-RG-E value 0x2); there it is S-10 only. The window `[h, a]` uses the acknowledgement as its end
-because REQ-16 places every word before it. `gb_valid` in `h <= t <= w` is admitted (S-03).
+Restatement: a genbits transfer in cycle `t` requires an open GEN in cycle `t`. Violations,
+transfers only: (a) a transfer while no command is open, judged from line 0, in both versions;
+(b) master: a transfer while a command other than GEN is open. earlgrey_1.0.0 documents (b) as a
+reported fault (REQ-14, RG-E value 0x2); there it is S-10 only. The window `[h, a]` uses the
+acknowledgement as its end because REQ-16 places every word before it. A transfer in
+`h <= t <= w` is admitted (S-03). `gb_valid = 1` without `gb_ready` outside a Generate is S-23.
+The alternative to the transfer clause, a word delivered to a requester that asked for none,
+contradicts the three quotations and REQ-16 (the words of a request lie inside its window).
 
 **REQ-19 No generated bits for a rejected Generate.** Class F (master, `glen = 0`), R (other
-causes). Versions: both.
+causes), I (valid without ready). Versions: both.
 Quotations: RG-M value 0x2 (REQ-12): *"The command is ignored and no entropy is generated."* RG
 `RECOV_ALERT_STS.CMD_STAGE_RESEED_CNT_ALERT`: *"The invalid generate command is ignored and CSRNG
 continues to operate."* RG `RECOV_ALERT_STS.CMD_STAGE_INVALID_CMD_SEQ_ALERT`: *"The invalid command
 is ignored and CSRNG continues to operate."*
-Restatement: for a GEN acknowledged with a status other than 0, `gb_valid = 0` in all cycles
-`h..a`. Violation: `gb_valid = 1` during a GEN for which status 0 is not admissible (reported in
-that cycle), or an error acknowledgement of a GEN during which `gb_valid` was 1 (reported in
-cycle `a`). Not judged: GEN with `glen = 0` in earlgrey_1.0.0.
+Restatement: no genbits transfer occurs in the cycles `h..a` of a GEN acknowledged with a status
+other than 0. Violation: a transfer during a GEN for which status 0 is not admissible (reported
+in that cycle), or an error acknowledgement of a GEN during which a transfer occurred (reported
+in cycle `a`). `gb_valid = 1` without transfer in these cases is S-23. Not judged: GEN with
+`glen = 0` in earlgrey_1.0.0.
 
 **REQ-20 Genbits handshake.** Class F (transfer), I (behaviour while `genbits_ready` is low).
 Versions: both. Specification layer: definition only. Silent layer: S-05, S-06, S-07.
@@ -367,7 +409,8 @@ rule for `gb_valid`, `gb_tag` or `gb_fips` in a cycle with `gb_valid = 1` and `g
 Default: `gb_valid` stays 1 until the transfer; tag and flag are those of the word in every
 valid cycle.
 
-**REQ-21 Word order.** Class F. Versions: both.
+**REQ-21 Word order.** Class R; specification layer: never set by default. Silent layer:
+S-21 (transfer cycle), S-06 (waiting cycle). Versions: both.
 ToO, first paragraph: *"The CSRNG block has been constructed to follow the NIST recommendation
 for a DRBG mechanism based on block ciphers."* *"Specifically, it is a CTR_DRBG that uses an
 approved block cipher algorithm in counter mode."* RM "Features": *"Utilizes the CTR_DRBG
@@ -376,18 +419,23 @@ bit generator (DRBG)."* PG "Endianness and Known-Answer Tests": *"Note that alwa
 1 128-bit GENBITS block."* *"In particular, the most significant byte B<sub>1</sub> of the string
 is read in Word 4 and the least significant byte B<sub>64</sub> of the string is read in Word
 13."*
-Restatement: the `j`-th word transferred for a request (`j` from 0) is block `Bj` of the output
-stream of INTERFACE.md section 5: `gb_tag = j` in the transfer cycle, for `j <= 6`. Judged only
-when the documentation defines the stream: the instance was instantiated from the not
-instantiated state by a defined Instantiate, with exactly one seed if `flag0 = F4`, and no
-undefined command, unknown state (REQ-15) or command with other than one seed (S-15) lies between
-that Instantiate and the request. Words with index above 6 are not judged.
+Restatement of the default: the `j`-th word transferred for a request (`j` from 0) is block `Bj`
+of the output stream of INTERFACE.md section 5: `gb_tag = j`, for `j <= 6`, where the default
+reading defines the stream (a defined Instantiate of an instance that was not instantiated, one
+seed per command seeded from the entropy source, no undefined command since).
+Why it is not enforced: the OpenTitan text gives the order of blocks for the software register
+`GENBITS` only, and relative to a byte string *"as defined in Appendix A of NIST's SP 800-90A"*;
+that the string is the concatenation of the output blocks in generation order is a statement of
+the standard, which was not opened (`INDEPENDENCE_LOG.md` 3.1), and the transfer to the hardware
+bus is an inference. The substance that the text does force, that `glen` words are delivered,
+is REQ-16 and REQ-17.
 What the documentation requires and the slice does not check: the 128-bit value (section 11).
 
 ## 7. FIPS flag
 
-**REQ-22 `genbits_fips`.** Class F (clauses 1 to 3), R (clauses 4, 5). Versions: both (clause 3
-master only).
+**REQ-22 `genbits_fips`.** Class F (clause 1), R (clauses 3, 5, enforced only with
+`FIPS_CONST = 1`), conditional on the unknown encoding (clause 2: silent layer only). Versions:
+both (clause 3 master only).
 ToO "Generated Bits (`genbits`) Interface": *"This 129-bit bus consists of 128-bits,
 `genbits_bus`, for the random bit sequence itself, along with a single bit flag, `genbits_fips`,
 indicating whether the bits were considered fully in accordance with FIPS/CC standards."* *"If
@@ -402,30 +450,27 @@ command."* *"Note that for this to work, `CTRL.FIPS_FORCE_ENABLE` needs to be se
 kMultiBitBool4True."* ToO "Working State Values": *"Set when FIPS/CC compliant entropy was used
 to seed this instance."* ToO-M "Entropy Source Hardware Interface": *"The `es_fips` signal
 indicates whether the seed is FIPS/CC compliant."*
-Restatement: `gb_fips` in a transfer cycle equals the compliance flag `C` of the instance. `C` is
-set in the acknowledgement cycle of a successful command:
+Restatement: `gb_fips` in a transfer cycle is the compliance flag `C` of the instance.
 
-| # | Case | `C` | Class |
-|---|---|---|---|
-| 1 | INS or RES, `fips_force_en = 1` and `fips_force = 1` | 1 | F |
-| 2 | INS, `flag0 = T4`, not case 1 | 0 | F |
-| 3 | INS, `flag0 = F4`, one seed, not case 1 | `es_fips` of that seed (master); not determined (earlgrey_1.0.0, which has no sentence on `es_fips`) | F (master) |
-| 4 | RES, not case 1 | unchanged where every reading agrees: `flag0 = T4` and `C = 0`; `flag0 = F4`, one seed, `es_fips = C` (master). Otherwise not determined | R |
-| 5 | GEN, UNI, rejected commands | unchanged | R |
-| 6 | UPD | not determined | I |
+| # | Case | `C` | Class | Layer with default parameters |
+|---|---|---|---|---|
+| 1 | INS or RES acknowledged with SUCCESS, `fips_force_en = 1` and `fips_force = 1` | 1 for every word until the next successful INS, RES, UPD or UNI (*"forced to true"*) | F | specification |
+| 2 | INS with `flag0` true, not case 1 | 0 | F in the text; the encoding of "true" is not documented | silent (S-14, with `MUBI_TRUE`) |
+| 3 | INS, `flag0 = F4`, one seed, not case 1 | `es_fips` of that seed (master); not determined (earlgrey_1.0.0) | R (two master sentences combined) | silent (S-24); specification with `FIPS_CONST = 1` |
+| 4 | RES, not case 1 | unchanged where every reading agrees (`flag0 = F4`, one seed, `es_fips = C`, master); otherwise not determined | R | as clause 3 |
+| 5 | Between two successful seeding commands the flag does not change | constant | R: follows from the flag being a stored state bit; no sentence states it | silent (S-24); specification with `FIPS_CONST = 1` |
+| 6 | UPD | not determined | I | learned |
 
-`C` is also not determined after an INS or RES with an invalid `flag0` encoding or with more than
-one seed, unless case 1 applies. Where `C` is not determined (A-04) the first transferred word
-fixes it, and every later word up
-to the next successful INS, RES or UPD carries the same value (clause 5: the flag belongs to the
-working state, which only these commands reseed). Violation: `gb_fips` in a transfer cycle
-differs from a determined `C`. `exp_fips_valid = 1` while a GEN is open and `C` is determined.
-Default for the undetermined cases: S-14.
+Where `C` is not determined (A-04) the first transferred word fixes the value against which
+later words are compared (S-24, or REQ-22 with `FIPS_CONST = 1`); the default for the first word
+is S-14. Violation with the default parameters: `gb_fips = 0` in a transfer cycle under clause 1.
+`exp_fips_valid = 1` while a GEN is open and clause 1 applies (with `FIPS_CONST = 1`: whenever `C`
+is determined).
 
 ## 8. Entropy requests
 
-**REQ-23 `es_req` only for a command that takes an entropy source seed.** Class R. Versions:
-both.
+**REQ-23 No entropy request for an Update.** Class R. Versions: both. The wider default
+("`es_req` only for a seeded command") is class I: S-22, S-20.
 ToO, introduction: *"At this point, some seed entropy may be required depending on the command
 and any flags."* *"If needed, a request to the entropy source hardware interface will be made."*
 *"Once all of the prerequisites have been collected, a CTR_DRBG command can be launched."* ToO
@@ -437,25 +482,37 @@ ToO-M "Entropy Source Hardware Interface": *"For `instantiate` and `reseed` comm
 not set, CSRNG asserts `es_req` and keeps it asserted until ENTROPY_SRC returns a 384-bit seed on
 `es_bits` with a single cycle pulse on `es_ack`."* PG "Fully deterministic mode": *"If no
 additional data is provided, CSRNG will use an all-zero seed."*
-Restatement: `es_req(t) = 1` requires an open INS or RES with `flag0 != T4` in cycle `t`.
-Violation, reported in the cycle concerned and judged from line 0: `es_req = 1` while no command
-is open, or while a GEN, UPD, UNI, reserved command, or an INS or RES with `flag0 = T4` is open.
-The tie to the acknowledgement (1.5 rule 3) is the third quotation: the seed is a prerequisite of
-the command, which is complete at `a`. `es_req` for an INS or RES that is then rejected is
-admitted and not required. A second request inside one command is admitted (S-15).
+Restatement (specification layer): no entropy request begins while an Update is open. A request
+begins in cycle `t` if `es_req(t) = 1` and (`es_req(t-1) = 0` or `es_ack(t-1) = 1`). Violation,
+reported in that cycle: a request begins in a cycle at whose start an UPD is open. The
+alternative, physical entropy gathered for an Update, is contradicted by the Update sentence. A
+request that began earlier and is still held (REQ-24) is not a violation.
+Not enforced (A-18): neither version states that `es_req` is low while no command is open or
+during a Generate, an Uninstantiate or a reserved command; these are S-22. A request during an
+INS or RES with `flag0` true contradicts *"no entropy source seed used"*, but the encoding of
+"true" is not documented; it is S-20.
 
 **REQ-24 `es_req` is held until `es_ack`.** Class F. Version: master only. earlgrey_1.0.0: class
 I, silent layer S-16.
 Quotation: ToO-M sentence quoted under REQ-23 (*"keeps it asserted until"*). ToO-E has no sentence
 on the entropy source hardware interface; its waveform (identical in both versions, bus named
 `es_bus` in ToO-E) shows `es_req` held until the `es_ack` pulse in each of three requests.
-Restatement (master): if `es_req(t-1) = 1` and `es_ack(t-1) = 0` then `es_req(t) = 1`.
+Restatement (master): a request that began while an INS or RES with `flag0 = F4` was open is
+held: if `es_req(t-1) = 1` and `es_ack(t-1) = 0` then `es_req(t) = 1`. The rule has no end at the
+acknowledgement: a request of a command that is rejected before the seed arrives stays asserted
+after `rsp_ack`, and this is admitted on both layers; dropping it is the violation. A request
+that began outside such a command is covered by no sentence; its release is S-16.
 
-**REQ-25 A successful seeded command has obtained a seed.** Class F. Versions: both.
+**REQ-25 A successful seeded command has obtained a seed.** Class R. Versions: both.
 Quotations: REQ-23, seed table rows for `flag0` 0, and the introduction sentences.
-Restatement: an INS or RES with `flag0 = F4` acknowledged with status 0 in cycle `a` has at least
-one cycle `t`, `h <= t <= a`, with `es_req(t) = es_ack(t) = 1`. Violation, reported in cycle `a`:
-none. More than one such cycle is admitted (S-15: exactly one).
+Restatement: when an INS or RES with `flag0 = F4` is acknowledged with status 0 in cycle `a`, at
+least one entropy handshake (`es_req = es_ack = 1`) has occurred at a cycle `<= a` that has not
+been consumed by an earlier such command. Violation, reported in cycle `a`: none. The
+alternative, a SUCCESS with *"Only entropy source seed is used"* and no seed ever delivered,
+contradicts the seed table. That the seed is requested inside the window of the command is
+stated by master only and for `es_req`, not for the delivery; a seed delivered before the header
+is admitted (the request itself is then S-22), and the default of exactly one seed per command,
+inside the command, is S-15.
 
 ## 9. Disabled operation
 
@@ -471,7 +528,7 @@ disabled CSRNG beyond the first quotation.
 | # | Difference | master | earlgrey_1.0.0 | Effect on the oracle |
 |---|---|---|---|---|
 | D-1 | Generate with `glen = 0` | rejected with INVALID_GEN_CMD (ToO three sentences, RG status 2, RG `CMD_STAGE_INVALID_GEN_CMD_ALERT`) | no statement; RG status 2 means "entropy was generated for a command that is not a Generate command" | REQ-12 master only; earlgrey: undefined command, S-11; status 2 for other commands and `gb_valid` during other commands are S-10 (REQ-14, REQ-18) |
-| D-2 | Entropy source interface text | two sentences: `es_req` held until `es_ack`; meaning of `es_fips`; bus `es_bits` | waveform only; bus `es_bus` | REQ-24 master only (earlgrey S-16); REQ-22 clause 3 master only (earlgrey S-14) |
+| D-2 | Entropy source interface text | two sentences: `es_req` held until `es_ack`; meaning of `es_fips`; bus `es_bits` | waveform only; bus `es_bus` | REQ-24 master only (earlgrey S-16); REQ-22 clause 3 master only (earlgrey S-14; clause 3 reaches the specification layer only with `FIPS_CONST = 1`) |
 | D-3 | Status 5 GEN_ABORTED; sections "Halting Instances", "Saving and Restoring the Internal State", "Aborting Generate Commands"; registers `INT_STATE_HALT*`, `GEN_ABORT*`, `CTRL.WRITE_INT_STATE` | present | absent | none: excluded by the scenario; status 5 is inadmissible in both |
 | D-4 | Software port | last application interface port; parameter `NumApps`, fixed at 3 | port 0; parameter `NHwApp` | none |
 | D-5 | RG `SW_CMD_STS.CMD_RDY`, `CMD_REQ` | polled before each word | polled before each command | none (software port) |
@@ -507,16 +564,17 @@ receive `csrng_rsp_ack` and `csrng_rsp_sts` signals."*; RG `CMD_REQ` (REQ-03).
 
 ## 12. Implementation notes
 
-12.1 State (parameter defaults). 96 state bits and 45 sticky verdict bits; with `CNT_W = 4`,
-68 state bits.
+12.1 State (parameter defaults). 106 state bits and 50 sticky verdict bits (26 + 24); with
+`CNT_W = 4`, 78 state bits.
 
 | Group | Bits | Content |
 |---|---|---|
-| Reception | 18 | command open; any header seen; words due (4); `acmd`, `clen`, `flag0` (4 each) |
+| Reception | 19 | command open; any header seen; words due (4); `acmd`, `clen`, `flag0` (4 each); `rsp_ack` of the previous cycle |
 | Header `glen` | 12 | |
-| Instance | 7 + `CNT_W` | `inst`; state unknown; count unknown; stream undefined; three hypotheses on `K`; `cnt` (saturating) |
-| Compliance | 3 | determined, value, default-reading value |
-| Per command | 16 | words transferred (12), `gb_valid` seen, seeds received (2, saturating), `es_fips` of the last seed |
+| Instance | 11 + `CNT_W` | `inst`; state unknown; count unknown; stream undefined; three hypotheses on `K` after Instantiate, three after Reseed; last seeding was a Reseed; `cnt` (saturating) |
+| Compliance | 4 | forced; determined; value; default-reading value |
+| Per command | 17 | words transferred (12), `gb_valid` seen, transfer seen, seeds received (2, saturating), `es_fips` of the last seed |
+| Entropy | 3 | unconsumed seed; running request began in a `flag0 = F4` command; began in a seeded command of the default reading |
 | Previous cycle | 8 | `gb_valid`, transfer, `gb_fips`, `gb_tag` (3), `es_req`, `es_ack` |
 
 12.2 Events in one cycle. Response-side signals of cycle `t` are judged against the command that
@@ -528,17 +586,56 @@ status, also when that status is a violation.
 
 | S | REQ | S | REQ | S | REQ | S | REQ |
 |---|---|---|---|---|---|---|---|
-| 01 | 03 | 06 | 21 | 11 | 12 | 16 | 24 |
-| 02 | 06 | 07 | 22 | 12 | 02 | 17 | 08 |
-| 03 | 18 | 08 | 11 | 13 | 02 | 18 | 15 |
-| 04 | 16 | 09 | 13 | 14 | 22 | 19 | 14 |
-| 05 | 20 | 10 | 18 | 15 | 23 | | |
+| 01 | 03 | 07 | 22 | 13 | 02 | 19 | 14 |
+| 02 | 06 | 08 | 11 | 14 | 22 | 20 | 02 |
+| 03 | 18 | 09 | 13 | 15 | 23 | 21 | 21 |
+| 04 | 16 | 10 | 18 | 16 | 24 | 22 | 23 |
+| 05 | 20 | 11 | 12 | 17 | 08 | 23 | 18 |
+| 06 | 21 | 12 | 02 | 18 | 15 | 24 | 22 |
 
 12.4 Attribution is coarse in two places. A Generate that must be rejected and is served
 reports REQ-19 at the first word and the status requirement at the acknowledgement. A status
 outside `A` is attributed by the rules of section 5; the bit names one requirement of the
 violated set, not a diagnosis.
 
-12.5 Requirements by class. F: 01, 02, 03, 04, 05, 07, 08, 09, 12 (master), 14, 16, 17, 21, 24
-(master), 25, 26; F with an I part routed to the silent layer or to hypotheses: 11, 13, 15, 19,
-20, 22; R: 10, 18, 23; I (silent layer only): 06.
+12.5 Requirements by class, and the layer each reaches with the default parameters.
+
+| Class | Requirements |
+|---|---|
+| F, specification layer | 01, 02, 03, 04, 05, 06 (clause a), 07, 08, 09, 12 (master), 14, 16, 24 (master), 26 (not judged) |
+| F with a part routed to hypotheses, sets or the silent layer | 10 (code), 11, 13 (count), 15 (effect of an error), 17 (offered word), 19, 20, 22 (clause 1 enforced; the rest silent) |
+| R, specification layer (alternative contradicted by a quoted sentence) | 18 (transfer), 19 (transfer, other causes), 23 (Update), 25 |
+| R or I, silent layer only | 21, 06 (clause b) |
+
+12.6 Stated blind spots of the specification layer (each is on the silent layer).
+
+| # | Not detected | Reason | Silent id |
+|---|---|---|---|
+| B-1 | An acknowledgement with an error status, or of an Uninstantiate, before the last word of the command | no sentence orders them | S-02 |
+| B-2 | An acknowledgement in the cycle of the last command word or of the last genbits transfer | no latency is stated | S-02, S-04 |
+| B-3 | earlgrey_1.0.0: after status 2 for a command other than Generate, every status until an Uninstantiate (a wrong status and all later statuses are silent only) | RG-E defines status 2 as a fault report; the state after it is not documented | S-10, S-18 |
+| B-4 | After any error acknowledgement, every status until an Uninstantiate (`ERR_TAINT = 1`) | REQ-15, reading (ii) | S-18 |
+| B-5 | Status, entropy request and compliance flag of an INS or RES with `flag0 != 0x9` | the encoding of "true" is not documented | S-12, S-20, S-14 |
+| B-6 | Order and content of the generated words | REQ-21 | S-21 |
+| B-7 | A changing compliance flag (unless forced) | REQ-22 clause 5 | S-24 |
+| B-8 | `es_req` outside a seeded command, except a request begun during an Update | REQ-23 | S-22 |
+| B-9 | `genbits_valid` without `genbits_ready`, anywhere | REQ-17, REQ-18, REQ-19, REQ-20 | S-05, S-23 |
+
+A two-cycle acknowledgement is not a blind spot: REQ-05 clause (a) reports it also when its
+second cycle coincides with the next header.
+
+## 13. Changes of revision 2 (AUDIT_01.md)
+
+| Audit | Change |
+|---|---|
+| 4.1, C1 | REQ-23 reduced to a request begun during an Update; idle, Generate, Uninstantiate, reserved: S-22; `flag0` true: S-20 |
+| 4.2, C2 | REQ-24 follows the request, not the command window; a held request after a rejection is clean on both layers |
+| 4.3, C3 | REQ-17, REQ-18, REQ-19 judge transfers only; valid without ready: S-23 |
+| 4.4, C4 | `ERR_TAINT = 1` is the default and covers every error acknowledgement; REQ-15 no-effect clause is class I |
+| 4.5 | hypotheses on `K` separate after Instantiate and after Reseed; assumptions and the "bits requested" sentence recorded (A-05, A-20); status 4 attributed to REQ-13 |
+| 4.6 | flag constancy and clause 3: S-24 by default, parameter `FIPS_CONST` |
+| 4.8, C8 | REQ-06 clause (a) added; REQ-05 clause (a) added; blind spots stated (12.6) |
+| 4.9 | blind spot B-3 stated; REQ-10 code parameterised (`INST_SEQ_ONLY`) |
+| 5.1, C5 | no specification verdict depends on `MUBI_TRUE`; `flag0 != 0x9` makes INS and RES undefined for the specification layer; HJ cited for false = 0x9 |
+| 5.2, C6 | REQ-21 on the silent layer (S-21) |
+| C7, C9 | classes of REQ-17, 21, 22, 25, 15 corrected; master exceptions to REQ-16 named |

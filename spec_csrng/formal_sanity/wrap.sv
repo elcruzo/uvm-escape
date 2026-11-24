@@ -10,7 +10,7 @@ module wrap (
   reg rst_n = 1'b0;
   always @(posedge clk) rst_n <= 1'b1;
   wire spec_viol, silent_viol, cfg_oob, exp_sts_valid, exp_fips, exp_fips_valid;
-  wire [25:0] req_viol; wire [18:0] silent_id; wire [2:0] exp_sts;
+  wire [25:0] req_viol; wire [23:0] silent_id; wire [2:0] exp_sts;
   csrng_spec_oracle #(.CNT_W(3)) u (.enable(1'b1), .*);
   reg [3:0] n = 0;
   always @(posedge clk) if (rst_n && n != 4'd15) n <= n + 1;
@@ -22,7 +22,7 @@ module wrap (
       assert (!cfg_oob);
       // reachability: a clean trace with an instantiate, a seeded flag and a judged word
       cover (!spec_viol && !silent_viol && exp_fips_valid && exp_fips && gb_valid && gb_ready);
-      cover (req_viol[20] && $past(!spec_viol));
+      cover (req_viol[5] && $past(!spec_viol));     // REQ-06 as first violation
       cover (silent_id[8] && !spec_viol);
     end
   end

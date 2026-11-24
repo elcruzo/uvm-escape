@@ -42,25 +42,49 @@ SymbiYosys were run on the oracle only.
 
 ## 3. Knowledge from outside the reading list
 
-3.1 NIST SP 800-90A. Not opened or downloaded; used from general knowledge in two places.
+3.1 NIST SP 800-90A. Not opened or downloaded at any time. Revision 1 used recalled content in
+two places; revision 2 removes both from every verdict.
 
-| Use | Deferring sentence of the documentation | Effect |
+| Use in revision 1 | Deferring sentence of the documentation | Revision 2 |
 |---|---|---|
-| Reseed counter semantics (reseed required when `reseed_counter > reseed_interval`, counter starting at 1) | ToO "Working State Values": "Value required and defined by NIST's SP 800-90A to be held in the state instance." | support for one of the three readings of A-05; decides nothing |
-| Output of a request is the CTR_DRBG output for the working state, in block order | ToO: "Specifically, it is a CTR_DRBG that uses an approved block cipher algorithm in counter mode."; RM: "Utilizes the CTR_DRBG construction specified in NIST SP 800-90A"; and INTERFACE.md section 5, which defines the tag by that standard | REQ-21 (tag equals word index); the oracle computes no block |
+| Reseed counter semantics as support for `K = N` | ToO "Working State Values": "Value required and defined by NIST's SP 800-90A to be held in the state instance." | withdrawn (`ambiguities.md` 2.5.6); the sentence defers the stored value, not `RESEED_INTERVAL`; nothing rests on it |
+| The output of a request is the sequence of CTR_DRBG output blocks in generation order, so that word `j` is block `Bj` | ToO: "Specifically, it is a CTR_DRBG that uses an approved block cipher algorithm in counter mode."; RM: "Utilizes the CTR_DRBG construction specified in NIST SP 800-90A"; PG cites "Appendix A of NIST's SP 800-90A" for the byte string | REQ-21 is on the silent layer only (S-21, S-06); no specification verdict rests on it |
+
+What would have to be checked in the text of the standard before REQ-21 could be enforced
+(section titles as the author recalls them; the clause numbers are to be taken from the
+document, not from this log): (1) the generate process of CTR_DRBG without a derivation
+function ("CTR_DRBG_Generate_algorithm" in the section on CTR_DRBG, recalled as 10.2.1.5): the
+steps that increment V, compute an output block with the block cipher, append it to a temporary
+string, and return the leftmost requested bits of that string, which fix that the returned
+bits are the output blocks in generation order; (2) the conversion conventions of Appendix A
+(bit strings, byte strings and their order), to which PG refers for the byte string
+B1..Bn; (3) independently of the standard, an OpenTitan statement that the hardware
+`genbits_bus` delivers the blocks in the order PG states for the software register `GENBITS`;
+no permitted file contains one.
 
 3.2 Valid/ready conventions of other bus protocols were not used as a source: the hold of
 `genbits_valid` and of `es_req` is enforced only where a CSRNG sentence states it (REQ-24 in
 master) and is otherwise a silent default.
 
-3.3 `kMultiBitBool4True = 0x6`. The value is not stated in any file of the reading list. It is
-the OpenTitan-wide definition of the four-bit multi-bit boolean, known to the author from
-general knowledge of OpenTitan, not from CSRNG sources. `kMultiBitBool4False = 0x9` is
-corroborated by the reset value of `CTRL` in RG. Both are parameters of the oracle
-(`ambiguities.md` A-16).
+3.3 `kMultiBitBool4True = 0x6`. The value is stated in no file of the reading list. It is the
+OpenTitan-wide definition of the four-bit multi-bit boolean, known to the author from general
+knowledge of OpenTitan, not from CSRNG sources. Revision 2: no specification verdict depends on
+it. The specification layer tests `flag0` against `kMultiBitBool4False = 0x9` only, which is
+derived from permitted files (HJ `CTRL` fields: `mubi: true`, `resval: false`; RG `CTRL` reset
+value 0x9 per field; `ambiguities.md` A-16). `MUBI_TRUE` remains a parameter of the silent layer
+(S-12, S-14, S-20, S-21, S-22) and of `STRICT`; findings on these ids for commands with
+`flag0 != 0x9` are conditional on it.
 
 3.4 No other item. No requirement, default or parameter value was taken from an implementation.
-The oracle contains no number of cycles.
+The oracle contains no number of cycles. The silent defaults S-08, S-11, S-17 and the priority
+of S-19 have no documentary source and no outside source; they are choices of the author.
+
+3.5 Revision 2. Additionally read: `spec_csrng/AUDIT_01.md` (in full). The audit refers to
+`build/audit_csrng_oracle/x7_hand.py`; the file was not opened (INTERFACE.md section 1 excludes
+`build/`); the traces H7b, P3, P6, P7, P8, P9 and P12 were reconstructed from their descriptions
+in the audit. The three master sentences on halting and abort quoted under REQ-16 were taken
+from the audit's quotation and from the `diff` output of revision 1 and verified mechanically
+against the files.
 
 ## 4. Accidental exposure
 
@@ -71,5 +95,12 @@ None.
 `spec_csrng/requirements.md`, `ambiguities.md`, `silent_defaults.md`, `csrng_spec_oracle.sv`,
 `csrng_spec_model.py`, `test_oracle_equiv.py`, `check_quotes.py`, `SELFCHECK.md`,
 `INDEPENDENCE_LOG.md`, `formal_sanity/wrap.sv`, `formal_sanity/san.sby`; `tools/csrng_trace.py`.
-INTERFACE.md section 1 reserves `tools/csrng_trace.py` for a later data labeller that the oracle
-author must not read; the file written here is the reader and writer only.
+
+Deviation from INTERFACE.md. Section 6 of INTERFACE.md assigns `tools/csrng_trace.py` to the
+infrastructure builder, and section 1 forbids the oracle author to read it beyond its module
+docstring because it is to contain a data labeller validated against the RTL. The file did not
+exist; the commissioning brief asked the oracle author to write the reader and writer. The file
+written here contains the format of INTERFACE.md section 6 and nothing else: header keys and
+defaults, unknown key is an error, twelve formal columns, optional checker columns and data
+columns kept as opaque strings, comments, and the writer conventions for a qualifier that is 0.
+If a labeller is added to this file later, the oracle author must not read it from then on.

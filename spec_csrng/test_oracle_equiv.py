@@ -58,16 +58,17 @@ TB = r"""
 `timescale 1ns/1ps
 `default_nettype none
 module tb;
-  parameter int DOC_VERSION = 0, CNT_W = 32;
-  parameter bit STRICT = 0, ERR_TAINT = 0;
+  parameter int DOC_VERSION = 0, CNT_W = 32, MUBI_TRUE = 6;
+  parameter bit STRICT = 0, ERR_TAINT = 1, FIPS_CONST = 0, INST_SEQ_ONLY = 0;
   reg clk = 0, rst_n = 0;
   reg enable, fips_force_en, fips_force; reg [31:0] reseed_interval;
   reg req_valid, req_ready; reg [31:0] req_bus; reg rsp_ack; reg [2:0] rsp_sts;
   reg gb_valid, gb_ready, gb_fips; reg [2:0] gb_tag; reg es_req, es_ack, es_fips;
   wire spec_viol, silent_viol, cfg_oob, exp_sts_valid, exp_fips, exp_fips_valid;
-  wire [25:0] req_viol; wire [18:0] silent_id; wire [2:0] exp_sts;
+  wire [25:0] req_viol; wire [23:0] silent_id; wire [2:0] exp_sts;
   csrng_spec_oracle #(.DOC_VERSION(DOC_VERSION), .STRICT(STRICT), .ERR_TAINT(ERR_TAINT),
-                      .CNT_W(CNT_W)) dut (.*);
+                      .FIPS_CONST(FIPS_CONST), .INST_SEQ_ONLY(INST_SEQ_ONLY), .CNT_W(CNT_W),
+                      .MUBI_TRUE(MUBI_TRUE[3:0])) dut (.*);
   always #5 clk = ~clk;
   integer fd, r, rst;
   reg [1023:0] fn;
@@ -102,7 +103,7 @@ endmodule
 
 
 def fmt(o):
-    return (f"{o['spec_viol']} {o['req_viol']:07x} {o['silent_viol']} {o['silent_id']:05x} "
+    return (f"{o['spec_viol']} {o['req_viol']:07x} {o['silent_viol']} {o['silent_id']:06x} "
             f"{o['cfg_oob']} {o['exp_sts_valid']} {o['exp_sts']} {o['exp_fips_valid']} "
             f"{o['exp_fips']}")
 
@@ -113,7 +114,8 @@ def fmt(o):
 class Gen:
     """Writes a legal trace. default=True: the default reading of silent_defaults.md."""
 
-    def __init__(self, rng, version, default=True, err_taint=False, cfg=None):
+    def __init__(self, rng, version, default=True, err_taint=False, cfg=None, fips_const=False,
+                 seq_only=False):
         self.r, self.eg, self.default, self.err_taint = rng, version == "eg", default, err_taint
         r = rng
         self.cfg = dict(M.DEFAULT_CFG)
@@ -139,6 +141,12 @@ class Gen:
         self.es_drop = nd and self.eg and r.random() < 0.4
         self.undef_free = nd and r.random() < 0.6
         self.eg_sts2 = nd and self.eg and r.random() < 0.15
+        self.ins2_sts = r.choice([3, 1]) if (nd and not seq_only) else 3
+        self.es_spont = nd and r.random() < 0.3      # entropy requests outside seeded commands
+        self.offer = nd and r.random() < 0.3         # a word offered after glen, never taken
+        self.fips_flip = nd and not fips_const and r.random() < 0.3
+        self.true_as_false = nd and r.random() < 0.3  # flag0 = 0x6 not read as "true"
+        self.es_hold = nd and r.random() < 0.5       # request of a rejected command held on
         # design state
         self.inst, self.cnt, self.c, self.taint = 0, 0, 0, 0
         self.cyc = []
@@ -146,6 +154,7 @@ class Gen:
         # meta for mutations
         self.acks, self.idle, self.gb_x, self.gb_w = [], [], [], []
         self.more, self.es_w, self.seeded, self.busy_plain = [], [], [], []
+        self.upd_busy = []
 
     # ---- cycle emission
     def emit(self, **kw):
@@ -155,6 +164,9 @@ class Gen:
         return len(self.cyc) - 1
 
     def idle_cycle(self, **kw):
+        if self.es_spont and self.r.random() < 0.3 and "es_req" not in kw:
+            ack = self.r.getrandbits(1)
+            kw.update(es_req=1, es_ack=ack, es_fips=ack & self.r.getrandbits(1))
         t = self.emit(req_ready=int(self.r.random() < 0.8), **kw)
         return t
 
@@ -196,7 +208,7 @@ class Gen:
         if not valid:
             errs = [1] if self.inst else [self.bad_sts]
         elif is_ins:
-            errs = [3] if self.inst else []
+            errs = [self.ins2_sts] if self.inst else []
         elif is_res or is_upd:
             errs = [] if self.inst else [3]
         elif is_uni:
@@ -225,7 +237,8 @@ class Gen:
                 nwords = glen if (is_gen and sts == 0) else 0
         elif self.eg_sts2 and not is_gen and r.random() < 0.3:
             sts, anomaly = 2, True
-        want_seed = (is_ins or is_res) and flag0 != T4 and (
+        as_false = flag0 == T4 and self.true_as_false and (is_ins or is_res)
+        want_seed = (is_ins or is_res) and (flag0 != T4 or as_false) and (
             sts == 0 or (not self.default and r.random() < 0.3))
         if f_inv and sts == 0 and not self.default and r.random() < 0.5:
             want_seed = False       # an invalid flag0 encoding read as "true"
@@ -235,6 +248,8 @@ class Gen:
         early_ack = (self.early and not want_seed and nwords == 0 and r.random() < 0.5
                      and not (self.eg and is_gen and glen == 0 and nwords))
         first_t = None
+        if early_ack and self.cyc and self.cyc[-1][3]:
+            self.idle_cycle()             # two adjacent acknowledgements are not two pulses
         for w in range(clen + 1):
             bus = h if w == 0 else r.getrandbits(32)
             for _ in range(r.choice([0, 0, 0, 1, 2])):
@@ -253,8 +268,12 @@ class Gen:
                    nwords=nwords)
         if not early_ack:
             for _ in range(r.choice([0, 1, 1, 2])):
-                self.busy_plain.append(self.emit(req_ready=rdy()))
+                t = self.emit(req_ready=rdy())
+                self.busy_plain.append(t)
+                if is_upd:
+                    self.upd_busy.append(t)
             # ---- entropy
+            hold = False
             if want_seed:
                 es_cycles = []
                 for s in range(2 if (self.seeds2 and r.random() < 0.5) else 1):
@@ -267,6 +286,9 @@ class Gen:
                             es_cycles.append(t)
                             if q >= 1 and s == 0:
                                 self.es_w.append(t)
+                    if sts != 0 and self.es_hold and s == 0:
+                        hold = True           # acknowledged before the seed arrives
+                        break
                     es_fips_last = r.getrandbits(1)
                     es_cycles.append(self.emit(req_ready=rdy(), es_req=1, es_ack=1,
                                                es_fips=es_fips_last))
@@ -278,11 +300,14 @@ class Gen:
             #      updated below for Instantiate / Reseed / Update only)
             # ---- genbits
             last_x = None
+            force_now = self.cfg["fips_force_en"] and self.cfg["fips_force"]
             spurious = anomaly and r.random() < 0.5
             if spurious:
                 self.emit(req_ready=rdy(), gb_valid=1, gb_ready=1, gb_tag=7, gb_fips=0)
             for j in range(nwords):
                 tag = j if j <= 6 else r.choice([7, 7, 0, 3])
+                if self.fips_flip and not force_now and r.random() < 0.3:
+                    self.c = 1 - self.c
                 for _ in range(r.choice([0, 0, 1, 2])):
                     self.emit(req_ready=rdy())
                 waits = r.choice([0, 0, 1, 2, 3])
@@ -313,10 +338,22 @@ class Gen:
             if not early_ack:
                 gap = []
                 for _ in range(r.choice([1, 1, 2, 3])):
-                    gap.append(self.emit(req_ready=rdy()))
+                    kw = {}
+                    if hold:
+                        kw = dict(es_req=1)
+                    elif is_gen and self.offer and r.random() < 0.4 and not self.taint \
+                            and not (self.eg and glen == 0):
+                        kw = dict(gb_valid=1, gb_ready=0, gb_tag=r.randint(0, 7))
+                    gap.append(self.emit(req_ready=rdy(), **kw))
                 if is_gen and nwords == glen and sts == 0:
                     self.more += gap
-                ack_t = self.emit(req_ready=rdy(), rsp_ack=1, rsp_sts=sts)
+                kw = dict(es_req=1) if hold else {}
+                ack_t = self.emit(req_ready=rdy(), rsp_ack=1, rsp_sts=sts, **kw)
+                if hold:
+                    for _ in range(r.choice([0, 1, 2])):
+                        self.emit(req_ready=int(r.random() < 0.8), es_req=1)
+                    self.emit(req_ready=int(r.random() < 0.8), es_req=1, es_ack=1,
+                              es_fips=r.getrandbits(1))
             else:
                 ack_t = len(self.cyc) - 1
             cmd["last_x"] = last_x
@@ -352,7 +389,7 @@ class Gen:
                     self.c = 1
                 elif f_inv and not self.default:
                     self.c = r.getrandbits(1)
-                elif flag0 == T4:
+                elif flag0 == T4 and not as_false:
                     self.c = 0 if (is_ins or self.fips_res_t == "zero") else self.c
                 elif is_ins or self.fips_res == "replace":
                     self.c = e
@@ -371,7 +408,7 @@ class Gen:
                     self.c = 0
             elif is_uni:
                 self.inst, self.cnt, self.c = 0, 0, 0
-        elif self.err_taint and was_inst:
+        elif self.err_taint and not (is_uni and sts == 3):
             self.taint = 1
 
     def run(self, ncmd):
@@ -383,8 +420,8 @@ class Gen:
         return self.cfg, self.cyc
 
 
-def gen_trace(rng, version, default=True, err_taint=False, ncmd=None, cfg=None):
-    g = Gen(rng, version, default, err_taint, cfg)
+def gen_trace(rng, version, default=True, err_taint=False, ncmd=None, cfg=None, **kw):
+    g = Gen(rng, version, default, err_taint, cfg, **kw)
     g.run(ncmd if ncmd is not None else rng.randint(3, 10))
     return g
 
@@ -490,12 +527,158 @@ def probes():
     P.append((17, "reserved acmd without Instantiate: INVALID_CMD_SEQ", None, {}, b.c, {}))
     # S-18 ERR_TAINT = 1: status after an error does not follow the unchanged state
     b = inst_t().cmd(0x7, 0, F4).busy(1).ack(1).idle(1).cmd(UPD, 0, F4).busy(1).ack(3).idle(2)
-    P.append((18, "ERR_TAINT = 1: Update rejected after an INVALID_ACMD error", None, {}, b.c,
+    P.append((18, "Update rejected after an INVALID_ACMD error", None, {}, b.c,
               dict(ERR_TAINT=1)))
     # S-19 Generate with glen 0 on a fresh instance: INVALID_GEN_CMD instead of INVALID_CMD_SEQ
     b = B().idle(1).cmd(GEN, 0, F4, 0).busy(1).ack(2).idle(2)
     P.append((19, "master: glen 0 without Instantiate: INVALID_GEN_CMD", "master", {}, b.c, {}))
+    # S-20 flag0 = MUBI_TRUE (0x6) and an entropy request: the value is not read as "true"
+    b = B().idle(1).cmd(INS, 0, T4).busy(1).seed(1, 0).busy(1).ack(0).idle(2)
+    P.append((20, "Instantiate with flag0 = 0x6 requests entropy", None, {}, b.c, {}))
+    # S-21 wrong tag in a transfer cycle (block order rests on the standard, not on the text)
+    b = B().idle(1).cmd(INS, 0, F4).busy(1).seed(1, 0).busy(1).ack(0).idle(1)
+    b.cmd(GEN, 0, F4, 2).busy(1).word(1, 0).word(0, 0).busy(1).ack(0).idle(2)
+    P.append((21, "words of a Generate in swapped order", None, {}, b.c, {}))
+    # S-22 entropy request with no command in progress, and during a Generate
+    b = B().idle(1)
+    b.c.append(L(req_ready=1, es_req=1, es_ack=1))
+    b.idle(2)
+    P.append((22, "es_req while idle", None, {}, b.c, {}))
+    b = B().idle(1).cmd(INS, 0, F4).busy(1).seed(1, 0).busy(1).ack(0).idle(1)
+    b.cmd(GEN, 0, F4, 1).busy(1)
+    b.c.append(L(es_req=1, es_ack=1))
+    b.word(0, 0).busy(1).ack(0).idle(2)
+    P.append((22, "es_req during a Generate", None, {}, b.c, {}))
+    # S-23 a word offered and never taken (audit trace H7b), and genbits_valid while idle
+    b = B().idle(1).cmd(INS, 0, F4).busy(1).seed(1, 0).busy(1).ack(0).idle(1)
+    b.cmd(GEN, 0, F4, 2).busy(1).word(0, 0).word(1, 0)
+    b.c += [L(gb_valid=1, gb_tag=2), L(gb_valid=1, gb_tag=2), L()]
+    b.ack(0).idle(2)
+    P.append((23, "third word offered for glen 2, never taken", None, {}, b.c, {}))
+    b = B().idle(1)
+    b.c.append(L(req_ready=1, gb_valid=1))
+    b.idle(2)
+    P.append((23, "genbits_valid without genbits_ready while idle", None, {}, b.c, {}))
+    # S-24 compliance flag changes between two words of one Generate
+    b = B().idle(1).cmd(INS, 0, F4).busy(1).seed(1, 1).busy(1).ack(0).idle(1)
+    b.cmd(GEN, 0, F4, 2).busy(1).word(0, 1).word(1, 0).busy(1).ack(0).idle(2)
+    P.append((24, "genbits_fips 1 then 0 inside one Generate", None, {}, b.c,
+              dict(FIPS_CONST=0)))
     return P
+
+
+def xprobes():
+    """Probes of the audit corrections: [(name, version or None, cfg, cycles, params,
+    REQ ids expected, silent ids expected)]. None for the silent ids: not checked."""
+    B, X = M.Builder, []
+    INS, RES, GEN, UPD, UNI = 1, 2, 3, 4, 5
+
+    def seeded_inst(fips=0):
+        return B().idle(1).cmd(INS, 0, F4).busy(1).seed(1, fips).busy(1).ack(0).idle(1)
+
+    # item 2: seeded command rejected before es_ack; es_req held (clean) or dropped
+    def rejected(hold):
+        b = seeded_inst().cmd(INS, 0, F4).busy(1)
+        b.c.append(L(es_req=1))
+        b.c.append(L(es_req=1, rsp_ack=1, rsp_sts=3))
+        if hold:
+            b.c += [L(req_ready=1, es_req=1), L(req_ready=1, es_req=1, es_ack=1)]
+        b.idle(2)
+        return b.c
+    X.append(("I2 rejected Instantiate, es_req held until es_ack", None, {}, rejected(True),
+              {}, [], []))
+    X.append(("I2b rejected Instantiate, es_req dropped", "master", {}, rejected(False), {},
+              ["REQ-24"], None))
+    X.append(("I2b rejected Instantiate, es_req dropped", "eg", {}, rejected(False), {}, [],
+              ["S-16"]))
+    # item 7: SUCCESS before the command data; acknowledgement two cycles wide over a header
+    b = B().idle(1).cmd(INS, 12, T4)
+    M.setc(b.c, 1, rsp_ack=1)
+    b.idle(2)
+    X.append(("I7a SUCCESS in the header cycle of a command with 12 data words (audit P7)",
+              None, {}, b.c, {}, ["REQ-06"], None))
+    b = B().idle(1).cmd(RES, 12, F4)
+    M.setc(b.c, 1, rsp_ack=1, rsp_sts=3)
+    b.idle(2)
+    X.append(("I7a2 error status in the header cycle (not judged: blind spot)", None, {}, b.c,
+              {}, [], ["S-02"]))
+    b = B().idle(1).cmd(INS, 0, F4).busy(1).seed(1, 0).busy(1).ack(0)
+    b.cmd(UNI, 0, F4, rsp_ack=1)
+    b.idle(2)
+    X.append(("I7b acknowledgement high in the cycle before and in a header cycle (audit P8)",
+              None, {}, b.c, {}, ["REQ-05"], None))
+    # item 4: status after an error
+    b = seeded_inst().cmd(0x7, 0, F4).busy(1).ack(1).idle(1).cmd(UPD, 0, F4).busy(1).ack(3)
+    b.idle(2)
+    X.append(("I4 Update rejected after an error (audit P3)", None, {}, b.c, {}, [], ["S-18"]))
+    X.append(("I4 Update rejected after an error, ERR_TAINT = 0", None, {}, b.c,
+              dict(ERR_TAINT=0), ["REQ-07"], None))
+    # item 5: K = N after Instantiate and N - 1 after Reseed (audit P9)
+    b = seeded_inst()
+    for st in (0, 0, 4):
+        b.cmd(GEN, 0, F4, 1).busy(1)
+        if st == 0:
+            b.word(0, 0)
+        b.busy(1).ack(st).idle(1)
+    b.cmd(RES, 0, F4).busy(1).seed(1, 0).busy(1).ack(0).idle(1)
+    for st in (0, 4):
+        b.cmd(GEN, 0, F4, 1).busy(1)
+        if st == 0:
+            b.word(0, 0)
+        b.busy(1).ack(st).idle(1)
+    X.append(("I5 interval 2: two Generates after Instantiate, one after Reseed", None,
+              dict(reseed_interval=2), b.c, dict(ERR_TAINT=0), [], ["S-09"]))
+    # item 5: a rejected Generate counted (audit P12), default and ERR_TAINT = 0
+    b = seeded_inst().cmd(GEN, 0, F4, 0).busy(1).ack(2).idle(1)
+    b.cmd(GEN, 0, F4, 1).busy(1).word(0, 0).busy(1).ack(0).idle(1)
+    b.cmd(GEN, 0, F4, 1).busy(1).ack(4).idle(2)
+    X.append(("I5b master, interval 2: rejected glen 0 Generate counted", "master",
+              dict(reseed_interval=2), b.c, {}, [], None))
+    X.append(("I5b the same, ERR_TAINT = 0", "master", dict(reseed_interval=2), b.c,
+              dict(ERR_TAINT=0), [], ["S-09"]))
+    # item 6: flag change between words under FIPS_CONST = 1
+    b = seeded_inst(1).cmd(GEN, 0, F4, 2).busy(1).word(0, 1).word(1, 0).busy(1).ack(0).idle(2)
+    X.append(("I6 genbits_fips 1 then 0, FIPS_CONST = 1", None, {}, b.c, dict(FIPS_CONST=1),
+              ["REQ-22"], None))
+    # item 9: second Instantiate acknowledged with INVALID_ACMD
+    b = seeded_inst().cmd(INS, 0, F4).busy(1).ack(1).idle(2)
+    X.append(("I9 Instantiate twice: status 1", None, {}, b.c, {}, [], ["S-19"]))
+    X.append(("I9 Instantiate twice: status 1, INST_SEQ_ONLY = 1", None, {}, b.c,
+              dict(INST_SEQ_ONLY=1), ["REQ-14"], None))
+    b = seeded_inst().cmd(INS, 0, F4).busy(1).ack(0).idle(2)
+    X.append(("I9b Instantiate twice: SUCCESS", None, {}, b.c, {}, ["REQ-10", "REQ-25"], None))
+    # item 10a: flag0 = 0x6 handled by the design as "not true" (audit P6)
+    b = B().idle(1).cmd(INS, 0, T4).busy(1).seed(1, 1).busy(1).ack(0).idle(1)
+    b.cmd(GEN, 0, F4, 1).busy(1).word(0, 1).busy(1).ack(0).idle(2)
+    X.append(("I10 flag0 = 0x6 seeded from the entropy source, flag 1", None, {}, b.c, {}, [],
+              ["S-14", "S-20"]))
+    X.append(("I10 the same, MUBI_TRUE = 0xA", None, {}, b.c, dict(MUBI_TRUE=0xA), [], []))
+    # item 1: entropy request begun during an Update (kept, class R)
+    b = seeded_inst().cmd(UPD, 0, F4).busy(1)
+    b.c.append(L(es_req=1, es_ack=1))
+    b.busy(1).ack(0).idle(2)
+    X.append(("I1 es_req begun during an Update", None, {}, b.c, {}, ["REQ-23"], None))
+    return X
+
+
+def run_xprobes(work):
+    groups, fail, total = {}, 0, 0
+    for name, ver, cfg, cyc, pp, ereq, esil in xprobes():
+        for v in ([ver] if ver else ["master", "eg"]):
+            key = (v, tuple(sorted(pp.items())))
+            groups.setdefault(key, Batch(v, pp))
+            _, o = groups[key].add("X " + name, cfg, cyc)
+            reqs = sorted(k for k in o.first if k.startswith("REQ"))
+            sils = sorted(k for k in o.first if k.startswith("S-"))
+            ok = reqs == sorted(ereq) and (esil is None or sils == sorted(esil))
+            total += 1
+            if not ok:
+                fail += 1
+                print(f"  FAIL XPROBE {v} {pp} {name}: req={reqs} silent={sils}")
+    bad = 0
+    for k, (key, b) in enumerate(groups.items()):
+        bad += b.simulate(work, f"x{k}")
+    return total, fail, bad
 
 
 # =====================================================================================
@@ -529,7 +712,10 @@ class Batch:
         p = self.params
         cmd = ["iverilog", "-g2012", "-o", vvp,
                f"-Ptb.DOC_VERSION={M.VERSIONS[self.version]}",
-               f"-Ptb.STRICT={p.get('STRICT', 0)}", f"-Ptb.ERR_TAINT={p.get('ERR_TAINT', 0)}",
+               f"-Ptb.STRICT={p.get('STRICT', 0)}", f"-Ptb.ERR_TAINT={p.get('ERR_TAINT', 1)}",
+               f"-Ptb.FIPS_CONST={p.get('FIPS_CONST', 0)}",
+               f"-Ptb.INST_SEQ_ONLY={p.get('INST_SEQ_ONLY', 0)}",
+               f"-Ptb.MUBI_TRUE={p.get('MUBI_TRUE', 6)}",
                f"-Ptb.CNT_W={p.get('CNT_W', 32)}", os.path.join(work, "tb.sv"), SV]
         res = subprocess.run(cmd, capture_output=True, text=True)
         msgs = [m for m in (res.stdout + res.stderr).splitlines()
@@ -618,14 +804,16 @@ def run_set(rng, version, params, n, work, tag):
     tally = Tally()
     batch = Batch(version, params)
     strict = bool(params.get("STRICT"))
-    taint = bool(params.get("ERR_TAINT"))
+    taint = bool(params.get("ERR_TAINT", 1))
+    fconst = bool(params.get("FIPS_CONST"))
+    plain = not any(k in params for k in ("STRICT", "ERR_TAINT", "FIPS_CONST", "INST_SEQ_ONLY"))
 
     # 1. documentation self-test (default parameters: the expectations of doc_traces)
     for name, cfg, cyc, exp in M.doc_traces():
         if len(cyc) > 2000 and tag[-1] != "0":
             continue
         _, o = batch.add("DOC " + name, cfg, cyc)
-        if not strict and not taint:
+        if plain:
             reqs = sorted(k for k in o.first if k.startswith("REQ"))
             sils = sorted(k for k in o.first if k.startswith("S-"))
             e = exp[version]
@@ -634,7 +822,7 @@ def run_set(rng, version, params, n, work, tag):
     for sid, name, ver, cfg, cyc, pp in probes():
         if ver is not None and ver != version:
             continue
-        if any(params.get(k, 0) != v for k, v in pp.items()):
+        if any(params.get(k, M.DEFAULT_PARAMS[k]) != v for k, v in pp.items()):
             continue
         _, o = batch.add(f"PROBE S-{sid:02d}", cfg, cyc)
         reqs = sorted(k for k in o.first if k.startswith("REQ"))
@@ -655,7 +843,8 @@ def run_set(rng, version, params, n, work, tag):
         if o.first:
             continue
         # 3.2 ACCEPT (random admissible reading)
-        ga = gen_trace(rng, version, False, taint)
+        ga = gen_trace(rng, version, False, taint, fips_const=fconst,
+                       seq_only=bool(params.get("INST_SEQ_ONLY")))
         _, oa = batch.add(f"ACCEPT {it}", ga.cfg, ga.cyc)
         if not strict:
             bad = sorted(k for k in oa.first if k.startswith("REQ"))
@@ -671,11 +860,19 @@ def run_set(rng, version, params, n, work, tag):
                       ["REQ-05" if had else "REQ-04"], f"DUPACK {it}")
             t = rng.choice(idle)
             expect_at(tally, "GBIDLE", batch, cfg,
-                      mutate(cyc, t, gb_valid=1, gb_tag=rng.randint(0, 7)), t, ["REQ-18"],
-                      f"GBIDLE {it}")
+                      mutate(cyc, t, gb_valid=1, gb_ready=1, gb_tag=rng.randint(0, 7)), t,
+                      ["REQ-18"], f"GBIDLE {it}")
             t = rng.choice(idle)
-            expect_at(tally, "ESIDLE", batch, cfg, mutate(cyc, t, es_req=1), t, ["REQ-23"],
-                      f"ESIDLE {it}")
+            expect_tol(tally, "GBIDLE-OFFER", batch, cfg,
+                       mutate(cyc, t, gb_valid=1, gb_ready=0, gb_tag=rng.randint(0, 7)), t,
+                       "S-23", f"GBIDLE-OFFER {it}", "REQ-18", late=0)
+            t = rng.choice(idle)
+            expect_tol(tally, "ESIDLE", batch, cfg, mutate(cyc, t, es_req=1), t, "S-22",
+                       f"ESIDLE {it}", "REQ-23", late=0)
+        if g.upd_busy:
+            t = rng.choice(g.upd_busy)
+            expect_at(tally, "ESUPD", batch, cfg, mutate(cyc, t, es_req=1), t, ["REQ-23"],
+                      f"ESUPD {it}")
         # NOACK
         k = rng.randrange(len(g.acks))
         a = g.acks[k]
@@ -710,8 +907,9 @@ def run_set(rng, version, params, n, work, tag):
             s = rng.choice(alt)
             _, o = batch.add(f"ALTSTS {it}", cfg, mutate(cyc, a["ack_t"], rsp_sts=s))
             ft, _ = first_req(o)
-            # for a Generate the status also decides the word-count rules (REQ-16, REQ-19)
-            ok = ft is None or ft > a["ack_t"] or a["acmd"] == 3
+            # for a Generate the status also decides the word-count rules (REQ-16, REQ-19);
+            # SUCCESS also brings REQ-06 and REQ-25 into play
+            ok = ft is None or ft > a["ack_t"] or a["acmd"] == 3 or s == 0
             tally.rec("ALTSTS", ok, f"{it}: {o.first}")
             tally.seen.update(o.first)
         # genbits mutations
@@ -733,22 +931,30 @@ def run_set(rng, version, params, n, work, tag):
             if gap:
                 t = rng.choice(gap)
                 expect_at(tally, "MORE", batch, cfg,
-                          mutate(cyc, t, gb_valid=1, gb_ready=rng.getrandbits(1), gb_tag=7,
+                          mutate(cyc, t, gb_valid=1, gb_ready=1, gb_tag=7,
                                  gb_fips=cyc[a["last_x"]][7]), t, ["REQ-17"], f"MORE {it}")
+                expect_tol(tally, "MORE-OFFER", batch, cfg,
+                           mutate(cyc, t, gb_valid=1, gb_ready=0, gb_tag=7,
+                                  gb_fips=cyc[a["last_x"]][7]), t, "S-23", f"MORE-OFFER {it}",
+                           "REQ-18", late=0)
             # TAGX / FIPSX
             t, j, _ = rng.choice(xs)
             ob = state_before(cfg, cyc, version, params, t)
-            tag_def = (not ob.dunk and not ob.unk and ob.inst and j <= 6 and ob.clen <= 12)
+            tag_def = (not ob.dunk and ob.inst and j <= 6 and ob.clen <= 12)
             m = mutate(cyc, t, gb_tag=(cyc[t][8] + rng.randint(1, 7)) % 8)
             if tag_def:
-                expect_at(tally, "TAGX", batch, cfg, m, t, ["REQ-21"], f"TAGX {it}")
+                expect_tol(tally, "TAGX", batch, cfg, m, t, "S-21", f"TAGX {it}", "REQ-21",
+                           late=0)
             else:
                 expect_tol(tally, "TAGX-UNDEF", batch, cfg, m, t, None, f"TAGX-UNDEF {it}", late=0)
             t, j, _ = rng.choice(xs)
             ob = state_before(cfg, cyc, version, params, t)
             m = mutate(cyc, t, gb_fips=1 - cyc[t][7])
-            if ob.fk or strict:
+            if ob.ff or (fconst and ob.fk) or strict:
                 expect_at(tally, "FIPSX", batch, cfg, m, t, ["REQ-22"], f"FIPSX {it}")
+            elif ob.fk:
+                expect_tol(tally, "FIPSX-CONST", batch, cfg, m, t, "S-24", f"FIPSX-CONST {it}",
+                           late=0)
             else:
                 expect_tol(tally, "FIPSX-LEARN", batch, cfg, m, t, None, f"FIPSX-LEARN {it}",
                            late=0)
@@ -764,7 +970,7 @@ def run_set(rng, version, params, n, work, tag):
         if g.es_w:
             t = rng.choice(g.es_w)
             m = mutate(cyc, t, es_req=0)
-            if version == "master":
+            if version == "master" and state_before(cfg, cyc, version, params, t).own_f:
                 expect_at(tally, "ESDROP", batch, cfg, m, t, ["REQ-24"], f"ESDROP {it}")
             else:
                 expect_tol(tally, "ESDROP-EG", batch, cfg, m, t, "S-16", f"ESDROP {it}",
@@ -774,7 +980,11 @@ def run_set(rng, version, params, n, work, tag):
             m = list(cyc)
             for t in a["es_cycles"]:
                 m = mutate(m, t, es_req=0, es_ack=0, es_fips=0)
-            expect_at(tally, "NOSEED", batch, cfg, m, a["ack_t"], ["REQ-25"], f"NOSEED {it}")
+            if state_before(cfg, cyc, version, params, a["hdr_t"]).seed_av:
+                batch.add(f"NOSEED-AV {it}", cfg, m)       # an earlier seed is still unused
+            else:
+                expect_at(tally, "NOSEED", batch, cfg, m, a["ack_t"], ["REQ-25"],
+                          f"NOSEED {it}")
         # 3.4 NOISE / RANDOM
         m = list(cyc)
         for _ in range(rng.randint(1, 4)):
@@ -824,7 +1034,8 @@ def roundtrip(rng):
         text = csrng_trace.dumps(tr)
         back = csrng_trace.parse(text)
         bdata = back.data if back.data is not None else [None] * len(back.cycles)
-        ok &= (back.cfg == tr.cfg and back.cycles == tr.cycles and back.extra == extra
+        canon = [csrng_trace.canonical_row(c) for c in tr.cycles]
+        ok &= (back.cfg == tr.cfg and back.cycles == canon and back.extra == extra
                and bdata == data and csrng_trace.dumps(back) == text)
         ok &= M.judge_trace(back) == M.judge_trace((g.cfg, g.cyc), ver)
     return ok
@@ -841,7 +1052,8 @@ def main():
     work = tempfile.mkdtemp(prefix="csrng_equiv_")
     with open(os.path.join(work, "tb.sv"), "w") as f:
         f.write(TB)
-    sets = [dict(), dict(STRICT=1), dict(ERR_TAINT=1), dict(CNT_W=2), dict(STRICT=1, CNT_W=3)]
+    sets = [dict(), dict(STRICT=1), dict(ERR_TAINT=0), dict(FIPS_CONST=1, CNT_W=2),
+            dict(INST_SEQ_ONLY=1, ERR_TAINT=0), dict(STRICT=1, CNT_W=3)]
     fail = total = 0
     seen = set()
     for si, params in enumerate(sets):
@@ -852,6 +1064,10 @@ def main():
             seen |= tally.seen
             print(f"params {params or 'default'} version {ver}: {cnt} traces, "
                   f"SV/Python mismatches {bad}; classes (run/fail): {tally.show()}")
+    xt, xf, xb = run_xprobes(work)
+    print(f"audit-correction probes: {xt} run, {xf} failed expectations, "
+          f"SV/Python mismatches {xb}")
+    fail += xf + xb
     rt = roundtrip(rng)
     print("trace round-trip:", "OK" if rt else "FAILED")
     reqs = sorted(k for k in seen if k.startswith("REQ"))
