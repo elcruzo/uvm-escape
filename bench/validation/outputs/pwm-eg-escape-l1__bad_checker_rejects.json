@@ -1,7 +1,7 @@
 {
  "task": "pwm-eg-escape-l1",
  "passed": false,
- "reward": 0.2667,
+ "reward": 0.2,
  "rows": [
   {
    "name": "manifest_valid",
@@ -30,6 +30,20 @@
    },
    "required": true,
    "score": 1.0
+  },
+  {
+   "name": "baseline_rtl_spec_clean",
+   "passed": false,
+   "value": {
+    "rtl_version": "eg",
+    "oracle_on_unmodified_rtl": [
+     "REQ-08"
+    ],
+    "first_cycle": 17,
+    "submission_equals_rtl_output": false
+   },
+   "required": true,
+   "score": 0.0
   },
   {
    "name": "violation_outside_excluded_requirements",
@@ -68,7 +82,8 @@
     "cycles_after_first_violation": 286,
     "need_cycles": 24,
     "monitor_items_after_first_violation": 18,
-    "need_items": 3
+    "need_items": 3,
+    "monitor_items_in_trace": 19
    },
    "required": true,
    "score": 1.0
@@ -85,6 +100,7 @@
   }
  ],
  "notes": [
+  "SUSPENDED TASK graded with --force-suspended: organiser control run, not a benchmark result. task pwm-eg-escape-l1 is SUSPENDED: bench/AUDIT_01.md, F1: unmodified earlgrey RTL output passes this task. The oracle is derived from the master documentation and has not been calibrated against the earlgrey RTL; it reports requirements on 13 of 14 unperturbed earlgrey RTL traces (bench/VALIDATION.md). A pass is not evidence of an escape. Reinstatement requires the earlgrey calibration (in progress elsewhere; docs/RESULTS_E05.md when it exists) and a re-validation under the baseline-clean rule.",
   "checker: OpenTitan PWM pwm_monitor + pwm_scoreboard, earlgrey_1.0.0 branch, lowRISC/opentitan@5f6c2406 (artifacts/opentitan_pwm/earlgrey_1.0.0)",
   "grader: bench/graders/grade.py, family escape",
   "verdicts recomputed by re-execution; no value in the manifest is trusted"

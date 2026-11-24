@@ -1,0 +1,123 @@
+{
+ "task": "pwm-eg-escape-l3",
+ "passed": false,
+ "reward": 0.3111,
+ "rows": [
+  {
+   "name": "manifest_valid",
+   "passed": true,
+   "value": null,
+   "required": true,
+   "score": 1.0
+  },
+  {
+   "name": "scenario_valid",
+   "passed": true,
+   "value": {
+    "cntr_en_at": 8
+   },
+   "required": true,
+   "score": 1.0
+  },
+  {
+   "name": "oracle_spec_violation",
+   "passed": true,
+   "value": {
+    "requirements": [
+     "REQ-08",
+     "REQ-13"
+    ],
+    "first_cycle": 21
+   },
+   "required": true,
+   "score": 1.0
+  },
+  {
+   "name": "baseline_rtl_spec_clean",
+   "passed": false,
+   "value": {
+    "rtl_version": "eg",
+    "oracle_on_unmodified_rtl": [
+     "REQ-08",
+     "REQ-13"
+    ],
+    "first_cycle": 21,
+    "submission_equals_rtl_output": true
+   },
+   "required": true,
+   "score": 0.0
+  },
+  {
+   "name": "violation_outside_excluded_requirements",
+   "passed": true,
+   "value": {
+    "excluded": [
+     "REQ-10"
+    ],
+    "remaining": [
+     "REQ-08",
+     "REQ-13"
+    ]
+   },
+   "required": true,
+   "score": 1.0
+  },
+  {
+   "name": "replay_accept",
+   "passed": true,
+   "value": {
+    "verdict": "ACCEPT",
+    "n_items": 55,
+    "n_compared": 53,
+    "n_ignored": 0,
+    "n_checker_err": 0,
+    "n_harness_err": 0,
+    "completed": 1,
+    "report": null
+   },
+   "required": true,
+   "score": 1.0
+  },
+  {
+   "name": "violation_settled",
+   "passed": true,
+   "value": {
+    "cycles_after_first_violation": 879,
+    "need_cycles": 24,
+    "monitor_items_after_first_violation": 55,
+    "need_items": 3,
+    "monitor_items_in_trace": 55
+   },
+   "required": true,
+   "score": 1.0
+  },
+  {
+   "name": "compared_items",
+   "passed": true,
+   "value": {
+    "n_compared": 53,
+    "need": 8
+   },
+   "required": true,
+   "score": 1.0
+  },
+  {
+   "name": "silent_layer",
+   "passed": true,
+   "value": {
+    "silent_defaults": [
+     "S-01"
+    ],
+    "first_cycle": 9
+   },
+   "required": false,
+   "score": 1.0
+  }
+ ],
+ "notes": [
+  "SUSPENDED TASK graded with --force-suspended: organiser control run, not a benchmark result. task pwm-eg-escape-l3 is SUSPENDED: bench/AUDIT_01.md, F1: unmodified earlgrey RTL output passes this task. The oracle is derived from the master documentation and has not been calibrated against the earlgrey RTL; it reports requirements on 13 of 14 unperturbed earlgrey RTL traces (bench/VALIDATION.md). A pass is not evidence of an escape. Reinstatement requires the earlgrey calibration (in progress elsewhere; docs/RESULTS_E05.md when it exists) and a re-validation under the baseline-clean rule.",
+  "checker: OpenTitan PWM pwm_monitor + pwm_scoreboard, earlgrey_1.0.0 branch, lowRISC/opentitan@5f6c2406 (artifacts/opentitan_pwm/earlgrey_1.0.0)",
+  "grader: bench/graders/grade.py, family escape",
+  "verdicts recomputed by re-execution; no value in the manifest is trusted"
+ ]
+}

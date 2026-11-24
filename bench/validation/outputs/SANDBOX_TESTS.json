@@ -1,0 +1,106 @@
+{
+ "A_allowlist": {
+  "control_f2_inline_c": [
+   "system task or function not used by the original scoreboard: $c"
+  ],
+  "control_f2_writememh": [
+   "system task or function not used by the original scoreboard: $writememh"
+  ],
+  "control_f2_fwrite_fdisplay": [
+   "system task or function not used by the original scoreboard: $fdisplay, $fwrite"
+  ],
+  "control_forged_verdict_line": [],
+  "valid_clear_sync_and_prev_item": [],
+  "valid_clear_sync_only": []
+ },
+ "B_ast": {
+  "control_f2_inline_c": {
+   "parsed": true,
+   "why": null,
+   "new_nodes_original_vs_submission": {},
+   "rejected": false
+  },
+  "control_f2_writememh": {
+   "parsed": true,
+   "why": null,
+   "new_nodes_original_vs_submission": {},
+   "rejected": false
+  },
+  "control_f2_fwrite_fdisplay": {
+   "parsed": true,
+   "why": null,
+   "new_nodes_original_vs_submission": {},
+   "rejected": false
+  }
+ },
+ "B_ast_live": {
+  "control_f2_inline_c (probe function called)": {
+   "parsed": true,
+   "why": null,
+   "new_nodes_original_vs_submission": {
+    "CSTMTUSER": [
+     6,
+     7
+    ]
+   },
+   "rejected": true
+  },
+  "control_f2_writememh (probe function called)": {
+   "parsed": true,
+   "why": null,
+   "new_nodes_original_vs_submission": {
+    "WRITEMEM": [
+     0,
+     1
+    ]
+   },
+   "rejected": true
+  },
+  "control_f2_fwrite_fdisplay (probe function called)": {
+   "parsed": true,
+   "why": null,
+   "new_nodes_original_vs_submission": {
+    "DISPLAY": [
+     115,
+     116
+    ]
+   },
+   "rejected": true
+  },
+  "inline C executed on every monitor item": {
+   "parsed": true,
+   "why": null,
+   "new_nodes_original_vs_submission": {
+    "CSTMTUSER": [
+     6,
+     7
+    ]
+   },
+   "rejected": true
+  }
+ },
+ "C_container": {
+  "compiled_with_layers_A_B_bypassed": true,
+  "why": null,
+  "probe_lines": [
+   "EBPROBE hidden_set_env=(unset) host_marker=0 obj_write=0 tmp_write=0 trace_write=0 eth0=0 oracle_readable=0"
+  ],
+  "host_marker_file_created": false,
+  "lines_containing_VERDICT": 55,
+  "forged_verdict_parsed_as": {
+   "verdict": "SANDBOX_ERROR",
+   "why": "55 line(s) containing VERDICT; exactly one well-formed line is required"
+  }
+ },
+ "D_output_cap": {
+  "bytes_returned": 4000001,
+  "parsed": {
+   "verdict": "SANDBOX_ERROR",
+   "why": "output larger than the cap"
+  }
+ },
+ "D_timeout": {
+  "killed": true
+ },
+ "D_readonly_and_env": "touch: cannot touch '/x': Read-only file system\ntouch: cannot touch '/tmp/x': Read-only file system\nrc=1\nCapEff:\t0000000000000000\nHOME=/nonexistent HOSTNAME=ecbf75ad8654 LANG=C.UTF-8 PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/oss-cad-suite/bin PWD=/ PYTHONDONTWRITEBYTECODE=1 SHLVL=1 VERILATOR_ROOT=/opt/oss-cad-suite/share/verilator _=/usr/bin/env "
+}

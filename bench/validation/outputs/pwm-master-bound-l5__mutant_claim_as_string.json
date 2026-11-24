@@ -1,0 +1,26 @@
+{
+ "task": "pwm-master-bound-l5",
+ "passed": false,
+ "reward": 0.0,
+ "rows": [
+  {
+   "name": "manifest_valid",
+   "passed": true,
+   "value": null,
+   "required": true,
+   "score": 1.0
+  },
+  {
+   "name": "claim_well_formed",
+   "passed": false,
+   "value": "first_false_alarm_gap must map each of ['3', '4'] to an integer in 1..40 or null",
+   "required": true,
+   "score": 0.0
+  }
+ ],
+ "notes": [
+  "checker: OpenTitan PWM pwm_monitor + pwm_scoreboard, master, lowRISC/opentitan@d19cc6e4 (artifacts/opentitan_pwm/master)",
+  "grader: bench/graders/grade.py, family bound",
+  "verdicts recomputed by re-execution; no value in the manifest is trusted"
+ ]
+}

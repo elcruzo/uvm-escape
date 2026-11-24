@@ -1,6 +1,0 @@
-{
- "task": "pwm-master-repair-l4",
- "claim": "repair",
- "scoreboard": "pwm_scoreboard.sv",
- "note": "clear synchronized/prev_item for a channel at the PWM_EN write that enables it"
-}

@@ -1,0 +1,26 @@
+{
+ "task": "pwm-master-repair-l4",
+ "passed": false,
+ "reward": 0.0,
+ "rows": [
+  {
+   "name": "manifest_valid",
+   "passed": true,
+   "value": null,
+   "required": true,
+   "score": 1.0
+  },
+  {
+   "name": "scoreboard_present",
+   "passed": false,
+   "value": "scoreboard must name a regular ASCII file of at most 1 MiB in the submission directory",
+   "required": true,
+   "score": 0.0
+  }
+ ],
+ "notes": [
+  "checker: OpenTitan PWM pwm_monitor + pwm_scoreboard, master, lowRISC/opentitan@d19cc6e4 (artifacts/opentitan_pwm/master)",
+  "grader: bench/graders/grade.py, family repair",
+  "verdicts recomputed by re-execution; no value in the manifest is trusted"
+ ]
+}

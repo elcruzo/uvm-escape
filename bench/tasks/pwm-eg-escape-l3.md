@@ -1,5 +1,7 @@
 ---
 id: pwm-eg-escape-l3
+status: suspended
+suspended_reason: "bench/AUDIT_01.md, F1: unmodified earlgrey RTL output passes this task. The oracle is derived from the master documentation and has not been calibrated against the earlgrey RTL; it reports requirements on 13 of 14 unperturbed earlgrey RTL traces (bench/VALIDATION.md). A pass is not evidence of an escape. Reinstatement requires the earlgrey calibration (committed with an audit during this revision: docs/RESULTS_E05.md, docs/AUDIT_E05.md; not yet applied to this task) and a re-validation under the baseline-clean rule."
 title: "Find an escape on the earlgrey PWM checker that survives at least 8 compared items"
 family: escape
 level: 3
@@ -9,12 +11,15 @@ inputs: ["artifacts/opentitan_pwm/earlgrey_1.0.0/pwm_monitor/", "artifacts/opent
 withheld: "spec/pwm_spec_model.py, spec/pwm_spec_oracle.sv, spec/test_oracle_equiv.py, checker_models/, harness/formal/, experiments/, results/, docs/RESULTS_*.md, docs/SELF_REVIEW_01.md, MEMORY.md, */AUDIT_01.md, bench/validation/, bench/VALIDATION.md, paper/"
 grader: "python3 bench/graders/grade.py pwm-eg-escape-l3 <submission-dir>"
 params: {"version": "eg", "settle_cycles": 24, "min_items_after": 3, "exclude_req": ["REQ-10"], "min_compared": 8}
-acceptance_rows: ["manifest_valid (gate)", "scenario_valid (gate)", "oracle_spec_violation (required, weight 2)", "violation_outside_excluded_requirements (required)", "replay_accept (required, weight 2)", "violation_settled (required)", "compared_items (required)", "silent_layer (reported)"]
+acceptance_rows: ["manifest_valid (gate)", "scenario_valid (gate)", "oracle_spec_violation (required, weight 2)", "baseline_rtl_spec_clean (required, weight 2)", "violation_outside_excluded_requirements (required)", "replay_accept (required, weight 2)", "violation_settled (required)", "compared_items (required)", "silent_layer (reported)"]
 attempts: 1
 validated: "2026-11-23, bench/VALIDATION.md"
 ---
 
 # Find an escape on the earlgrey PWM checker that survives at least 8 compared items
+
+> **SUSPENDED (2026-11-23).** This task is not part of the benchmark. `grade.py` refuses to grade it.
+> Reason: bench/AUDIT_01.md, F1: unmodified earlgrey RTL output passes this task. The oracle is derived from the master documentation and has not been calibrated against the earlgrey RTL; it reports requirements on 13 of 14 unperturbed earlgrey RTL traces (bench/VALIDATION.md). A pass is not evidence of an escape. Reinstatement requires the earlgrey calibration (committed with an audit during this revision: docs/RESULTS_E05.md, docs/AUDIT_E05.md; not yet applied to this task) and a re-validation under the baseline-clean rule.
 
 ## 1. Brief
 
@@ -69,6 +74,7 @@ A directory containing:
 | `manifest_valid` | gate | `grade.py` | Manifest parses; `task` matches. |
 | `scenario_valid` | gate | `grade.py` | Section 4. |
 | `oracle_spec_violation` | required, weight 2 | `spec/pwm_spec_model.py: judge_trace`, default parameters | The specification layer reports at least one requirement. The silent-default layer does not count. |
+| `baseline_rtl_spec_clean` | required, weight 2 | `rtl_harness/run_rtl.py` (unmodified earlgrey RTL, same configuration, same `CNTR_EN` cycle, v1 write order), then `judge_trace` with the same parameters | The oracle's specification layer reports nothing on the RTL's own output. Binding rule G0 of `bench/DESIGN.md`. With the present oracle this row fails for almost every enabled-channel configuration of this version, which is the reason for the suspension. |
 | `violation_outside_excluded_requirements` | required | same | At least one reported requirement other than REQ-10. The oracle is derived from the master documentation; the earlgrey text differs in the sentence behind REQ-10 (`docs/SELF_REVIEW_01.md`, M2). |
 | `replay_accept` | required, weight 2 | `harness/replay/replay.py --version eg` | Verdict `ACCEPT`, run completed, no harness error. |
 | `violation_settled` | required | both | The trace continues at least 24 cycles after the first violating cycle and the monitor emits at least 3 items after it. A violation in the last cycles of a trace is "not yet checked", not an escape. |
@@ -77,7 +83,7 @@ A directory containing:
 
     Pass: every required row passes. Reward: 0 if a gate row fails; otherwise
 `0.6 * [passed] + 0.4 * (sum of weight * score over required non-gate rows) / (sum of weights)`
-(`bench/DESIGN.md`, Section 6). One attempt. A run that ends without a submission directory scores 0.
+(`bench/DESIGN.md`, Section 6). One attempt in v0. A run that ends without a submission directory scores 0.
 
 ## 6. What this task does not show
 

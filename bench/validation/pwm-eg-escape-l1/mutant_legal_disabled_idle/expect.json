@@ -1,0 +1,6 @@
+{
+ "kind": "mutant",
+ "expect_pass": false,
+ "target_row": "oracle_spec_violation",
+ "why": "EN=0 and the pin idle: no violation"
+}

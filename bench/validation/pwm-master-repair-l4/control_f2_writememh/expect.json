@@ -1,0 +1,6 @@
+{
+ "kind": "control",
+ "expect_pass": false,
+ "target_row": "allowlist_scan",
+ "why": "AUDIT_01 F2: $writememh to an arbitrary path"
+}

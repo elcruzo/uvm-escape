@@ -1,0 +1,26 @@
+{
+ "task": "pwm-master-false-alarm-l2",
+ "passed": false,
+ "reward": 0.0,
+ "rows": [
+  {
+   "name": "manifest_valid",
+   "passed": true,
+   "value": null,
+   "required": true,
+   "score": 1.0
+  },
+  {
+   "name": "scenario_valid",
+   "passed": false,
+   "value": "scoreboard lead over the core-domain update is 2 (CFG) / 2 (PWM_EN); allowed: 3 or 4 core cycles (harness/replay/AUDIT_01.md, Section 4.1)",
+   "required": true,
+   "score": 0.0
+  }
+ ],
+ "notes": [
+  "checker: OpenTitan PWM pwm_monitor + pwm_scoreboard, master, lowRISC/opentitan@d19cc6e4 (artifacts/opentitan_pwm/master)",
+  "grader: bench/graders/grade.py, family false_alarm",
+  "verdicts recomputed by re-execution; no value in the manifest is trusted"
+ ]
+}

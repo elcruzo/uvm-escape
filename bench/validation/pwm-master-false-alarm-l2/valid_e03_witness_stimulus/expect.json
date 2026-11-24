@@ -1,0 +1,6 @@
+{
+ "kind": "valid",
+ "expect_pass": true,
+ "target_row": null,
+ "why": "stimulus of the formal witness results/e03/rtl_m_real_witnesses.json (CNTR_EN 6, PWM_EN 23, lead 4), re-simulated to 64 cycles"
+}

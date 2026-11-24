@@ -1,0 +1,6 @@
+{
+ "kind": "mutant",
+ "expect_pass": false,
+ "target_row": "oracle_silent_clean",
+ "why": "RTL-produced and rejected, with a silent-default deviation (blink alignment)"
+}

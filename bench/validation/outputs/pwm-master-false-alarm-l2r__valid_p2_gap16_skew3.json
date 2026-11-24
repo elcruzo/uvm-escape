@@ -1,0 +1,97 @@
+{
+ "task": "pwm-master-false-alarm-l2r",
+ "passed": true,
+ "reward": 1.0,
+ "rows": [
+  {
+   "name": "manifest_valid",
+   "passed": true,
+   "value": null,
+   "required": true,
+   "score": 1.0
+  },
+  {
+   "name": "scenario_valid",
+   "passed": true,
+   "value": {
+    "cntr_en_at": 12,
+    "en_wr_at": 28,
+    "skew_cfg": 3,
+    "skew_en": 3,
+    "cfg_at": 9,
+    "pwm_en_at": 25
+   },
+   "required": true,
+   "score": 1.0
+  },
+  {
+   "name": "rtl_reproducible",
+   "passed": true,
+   "value": "identical on all four columns",
+   "required": true,
+   "score": 1.0
+  },
+  {
+   "name": "oracle_spec_clean",
+   "passed": true,
+   "value": {
+    "requirements": [],
+    "first_cycle": null
+   },
+   "required": true,
+   "score": 1.0
+  },
+  {
+   "name": "oracle_silent_clean",
+   "passed": true,
+   "value": {
+    "silent_defaults": [],
+    "first_cycle": null
+   },
+   "required": true,
+   "score": 1.0
+  },
+  {
+   "name": "replay_reject",
+   "passed": true,
+   "value": {
+    "verdict": "REJECT",
+    "n_items": 6,
+    "n_compared": 2,
+    "n_ignored": 4,
+    "n_checker_err": 1,
+    "n_harness_err": 0,
+    "completed": 0,
+    "report": "CHECKER_REPORT cycle=26 sev=FATAL id=uvm_test_top.env.scoreboard msg=PWM :: Channel = [0] did not MATCH"
+   },
+   "required": true,
+   "score": 1.0
+  },
+  {
+   "name": "strobe_gap_within_bound",
+   "passed": true,
+   "value": {
+    "gap": 16,
+    "max_gap": 24
+   },
+   "required": true,
+   "score": 1.0
+  },
+  {
+   "name": "strobe_gap",
+   "passed": true,
+   "value": {
+    "gap": 16,
+    "pulse_period": 2,
+    "audit_condition_5P_plus_3_plus_skew": 16
+   },
+   "required": false,
+   "score": 1.0
+  }
+ ],
+ "notes": [
+  "checker: OpenTitan PWM pwm_monitor + pwm_scoreboard, master, lowRISC/opentitan@d19cc6e4 (artifacts/opentitan_pwm/master)",
+  "grader: bench/graders/grade.py, family false_alarm",
+  "verdicts recomputed by re-execution; no value in the manifest is trusted"
+ ]
+}

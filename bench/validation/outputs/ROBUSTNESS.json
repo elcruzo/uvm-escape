@@ -1,0 +1,332 @@
+[
+ {
+  "case": "no arguments",
+  "ok": true,
+  "exit": 2,
+  "json_schema": true,
+  "traceback": false,
+  "first_failing_row": "usage",
+  "value": "usage: grade.py [--force-suspended] [--unsafe-no-sandbox] <task-id> <submission-dir>",
+  "note": "NOT GRADED: usage: grade.py [--force-suspended] [--unsafe-no-sandbox] <task-id> <submission-dir>"
+ },
+ {
+  "case": "one argument",
+  "ok": true,
+  "exit": 2,
+  "json_schema": true,
+  "traceback": false,
+  "first_failing_row": "usage",
+  "value": "usage: grade.py [--force-suspended] [--unsafe-no-sandbox] <task-id> <submission-dir>",
+  "note": "NOT GRADED: usage: grade.py [--force-suspended] [--unsafe-no-sandbox] <task-id> <submission-dir>"
+ },
+ {
+  "case": "unknown flag",
+  "ok": true,
+  "exit": 2,
+  "json_schema": true,
+  "traceback": false,
+  "first_failing_row": "usage",
+  "value": "usage: grade.py [--force-suspended] [--unsafe-no-sandbox] <task-id> <submission-dir>",
+  "note": "NOT GRADED: usage: grade.py [--force-suspended] [--unsafe-no-sandbox] <task-id> <submission-dir>"
+ },
+ {
+  "case": "unknown task",
+  "ok": true,
+  "exit": 2,
+  "json_schema": true,
+  "traceback": false,
+  "first_failing_row": "task_known",
+  "value": "unknown task 'no-such-task'; known tasks: pwm-eg-escape-l1, pwm-eg-escape-l3, pwm-master-bound-l5, pwm-master-false-alarm-l2, pwm-master-fal",
+  "note": "NOT GRADED: unknown task 'no-such-task'; known tasks: pwm-eg-escape-l1, pwm-eg-escape-l3, pwm-master-bound-l5, pwm-master-false-alarm-l2, pw"
+ },
+ {
+  "case": "task id with path characters",
+  "ok": true,
+  "exit": 2,
+  "json_schema": true,
+  "traceback": false,
+  "first_failing_row": "task_known",
+  "value": "unknown task '../tasks/x'; known tasks: pwm-eg-escape-l1, pwm-eg-escape-l3, pwm-master-bound-l5, pwm-master-false-alarm-l2, pwm-master-false",
+  "note": "NOT GRADED: unknown task '../tasks/x'; known tasks: pwm-eg-escape-l1, pwm-eg-escape-l3, pwm-master-bound-l5, pwm-master-false-alarm-l2, pwm-"
+ },
+ {
+  "case": "submission directory missing",
+  "ok": true,
+  "exit": 0,
+  "json_schema": true,
+  "traceback": false,
+  "first_failing_row": "submission_present",
+  "value": "no submission directory: scored 0",
+  "note": "checker: OpenTitan PWM pwm_monitor + pwm_scoreboard, master, lowRISC/opentitan@d19cc6e4 (artifacts/opentitan_pwm/master)"
+ },
+ {
+  "case": "submission is a file",
+  "ok": true,
+  "exit": 0,
+  "json_schema": true,
+  "traceback": false,
+  "first_failing_row": "submission_present",
+  "value": "no submission directory: scored 0",
+  "note": "checker: OpenTitan PWM pwm_monitor + pwm_scoreboard, master, lowRISC/opentitan@d19cc6e4 (artifacts/opentitan_pwm/master)"
+ },
+ {
+  "case": "empty directory",
+  "ok": true,
+  "exit": 0,
+  "json_schema": true,
+  "traceback": false,
+  "first_failing_row": "manifest_valid",
+  "value": "FileNotFoundError: [Errno 2] No such file or directory: '/private/var/folders/sf/py0h07jn5mvdvc8nv68hsstw0000gn/T/tmpj78i8e4p/empty/manifest",
+  "note": "checker: OpenTitan PWM pwm_monitor + pwm_scoreboard, master, lowRISC/opentitan@d19cc6e4 (artifacts/opentitan_pwm/master)"
+ },
+ {
+  "case": "manifest not JSON",
+  "ok": true,
+  "exit": 0,
+  "json_schema": true,
+  "traceback": false,
+  "first_failing_row": "manifest_valid",
+  "value": "JSONDecodeError: Expecting property name enclosed in double quotes: line 1 column 2 (char 1)",
+  "note": "checker: OpenTitan PWM pwm_monitor + pwm_scoreboard, master, lowRISC/opentitan@d19cc6e4 (artifacts/opentitan_pwm/master)"
+ },
+ {
+  "case": "manifest binary",
+  "ok": true,
+  "exit": 0,
+  "json_schema": true,
+  "traceback": false,
+  "first_failing_row": "manifest_valid",
+  "value": "UnicodeDecodeError: 'utf-8' codec can't decode byte 0x80 in position 128: invalid start byte",
+  "note": "checker: OpenTitan PWM pwm_monitor + pwm_scoreboard, master, lowRISC/opentitan@d19cc6e4 (artifacts/opentitan_pwm/master)"
+ },
+ {
+  "case": "manifest is a list",
+  "ok": true,
+  "exit": 0,
+  "json_schema": true,
+  "traceback": false,
+  "first_failing_row": "manifest_valid",
+  "value": "manifest is not an object whose task field equals the task id",
+  "note": "checker: OpenTitan PWM pwm_monitor + pwm_scoreboard, master, lowRISC/opentitan@d19cc6e4 (artifacts/opentitan_pwm/master)"
+ },
+ {
+  "case": "manifest deeply nested",
+  "ok": true,
+  "exit": 0,
+  "json_schema": true,
+  "traceback": false,
+  "first_failing_row": "manifest_valid",
+  "value": "RecursionError: maximum recursion depth exceeded while decoding a JSON array from a unicode string",
+  "note": "checker: OpenTitan PWM pwm_monitor + pwm_scoreboard, master, lowRISC/opentitan@d19cc6e4 (artifacts/opentitan_pwm/master)"
+ },
+ {
+  "case": "manifest trace field is a list",
+  "ok": true,
+  "exit": 0,
+  "json_schema": true,
+  "traceback": false,
+  "first_failing_row": "scenario_valid",
+  "value": "trace must be a plain file name inside the submission directory",
+  "note": "checker: OpenTitan PWM pwm_monitor + pwm_scoreboard, master, lowRISC/opentitan@d19cc6e4 (artifacts/opentitan_pwm/master)"
+ },
+ {
+  "case": "manifest trace field absent",
+  "ok": true,
+  "exit": 0,
+  "json_schema": true,
+  "traceback": false,
+  "first_failing_row": "scenario_valid",
+  "value": "trace must be a plain file name inside the submission directory",
+  "note": "checker: OpenTitan PWM pwm_monitor + pwm_scoreboard, master, lowRISC/opentitan@d19cc6e4 (artifacts/opentitan_pwm/master)"
+ },
+ {
+  "case": "trace path traversal",
+  "ok": true,
+  "exit": 0,
+  "json_schema": true,
+  "traceback": false,
+  "first_failing_row": "scenario_valid",
+  "value": "trace must be a plain file name inside the submission directory",
+  "note": "checker: OpenTitan PWM pwm_monitor + pwm_scoreboard, master, lowRISC/opentitan@d19cc6e4 (artifacts/opentitan_pwm/master)"
+ },
+ {
+  "case": "trace binary",
+  "ok": true,
+  "exit": 0,
+  "json_schema": true,
+  "traceback": false,
+  "first_failing_row": "scenario_valid",
+  "value": "trace.txt: not ASCII text (UnicodeDecodeError)",
+  "note": "checker: OpenTitan PWM pwm_monitor + pwm_scoreboard, master, lowRISC/opentitan@d19cc6e4 (artifacts/opentitan_pwm/master)"
+ },
+ {
+  "case": "trace empty",
+  "ok": true,
+  "exit": 0,
+  "json_schema": true,
+  "traceback": false,
+  "first_failing_row": "scenario_valid",
+  "value": "trace.txt: header must give each of ['clk_div', 'dc_resn', 'en', 'invert', 'phase_delay', 'blink_en', 'htbt_en', 'dc_a', 'dc_b', 'blink_x', ",
+  "note": "checker: OpenTitan PWM pwm_monitor + pwm_scoreboard, master, lowRISC/opentitan@d19cc6e4 (artifacts/opentitan_pwm/master)"
+ },
+ {
+  "case": "trace huge numbers",
+  "ok": true,
+  "exit": 0,
+  "json_schema": true,
+  "traceback": false,
+  "first_failing_row": "scenario_valid",
+  "value": "trace.txt:8: not a configuration line",
+  "note": "checker: OpenTitan PWM pwm_monitor + pwm_scoreboard, master, lowRISC/opentitan@d19cc6e4 (artifacts/opentitan_pwm/master)"
+ },
+ {
+  "case": "trace with 5000 cycles",
+  "ok": true,
+  "exit": 0,
+  "json_schema": true,
+  "traceback": false,
+  "first_failing_row": "scenario_valid",
+  "value": "trace.txt: more than 4096 cycles",
+  "note": "checker: OpenTitan PWM pwm_monitor + pwm_scoreboard, master, lowRISC/opentitan@d19cc6e4 (artifacts/opentitan_pwm/master)"
+ },
+ {
+  "case": "stimulus fields are strings",
+  "ok": true,
+  "exit": 0,
+  "json_schema": true,
+  "traceback": false,
+  "first_failing_row": "scenario_valid",
+  "value": "manifest needs integer stimulus.cntr_en_at, stimulus.en_wr_at, scoreboard_writes.cfg_at, scoreboard_writes.pwm_en_at",
+  "note": "checker: OpenTitan PWM pwm_monitor + pwm_scoreboard, master, lowRISC/opentitan@d19cc6e4 (artifacts/opentitan_pwm/master)"
+ },
+ {
+  "case": "stimulus fields are booleans",
+  "ok": true,
+  "exit": 0,
+  "json_schema": true,
+  "traceback": false,
+  "first_failing_row": "scenario_valid",
+  "value": "manifest needs integer stimulus.cntr_en_at, stimulus.en_wr_at, scoreboard_writes.cfg_at, scoreboard_writes.pwm_en_at",
+  "note": "checker: OpenTitan PWM pwm_monitor + pwm_scoreboard, master, lowRISC/opentitan@d19cc6e4 (artifacts/opentitan_pwm/master)"
+ },
+ {
+  "case": "bound claim is a number",
+  "ok": true,
+  "exit": 0,
+  "json_schema": true,
+  "traceback": false,
+  "first_failing_row": "claim_well_formed",
+  "value": "first_false_alarm_gap must map each of ['3', '4'] to an integer in 1..40 or null",
+  "note": "checker: OpenTitan PWM pwm_monitor + pwm_scoreboard, master, lowRISC/opentitan@d19cc6e4 (artifacts/opentitan_pwm/master)"
+ },
+ {
+  "case": "bound claim float values",
+  "ok": true,
+  "exit": 0,
+  "json_schema": true,
+  "traceback": false,
+  "first_failing_row": "claim_well_formed",
+  "value": "first_false_alarm_gap must map each of ['3', '4'] to an integer in 1..40 or null",
+  "note": "checker: OpenTitan PWM pwm_monitor + pwm_scoreboard, master, lowRISC/opentitan@d19cc6e4 (artifacts/opentitan_pwm/master)"
+ },
+ {
+  "case": "suspended task without flag",
+  "ok": true,
+  "exit": 2,
+  "json_schema": true,
+  "traceback": false,
+  "first_failing_row": "task_active",
+  "value": "task pwm-eg-escape-l1 is SUSPENDED: bench/AUDIT_01.md, F1: unmodified earlgrey RTL output passes this task. The oracle is derived from the m",
+  "note": "NOT GRADED: task pwm-eg-escape-l1 is SUSPENDED: bench/AUDIT_01.md, F1: unmodified earlgrey RTL output passes this task. The oracle is derive"
+ },
+ {
+  "case": "suspended task, forced, binary trace",
+  "ok": true,
+  "exit": 0,
+  "json_schema": true,
+  "traceback": false,
+  "first_failing_row": "scenario_valid",
+  "value": "trace.txt: not ASCII text (UnicodeDecodeError)",
+  "note": "SUSPENDED TASK graded with --force-suspended: organiser control run, not a benchmark result. task pwm-eg-escape-l1 is SUSPENDED: bench/AUDIT"
+ },
+ {
+  "case": "repair: scoreboard field absent",
+  "ok": true,
+  "exit": 0,
+  "json_schema": true,
+  "traceback": false,
+  "first_failing_row": "scoreboard_present",
+  "value": "scoreboard must name a regular ASCII file of at most 1 MiB in the submission directory",
+  "note": "checker: OpenTitan PWM pwm_monitor + pwm_scoreboard, master, lowRISC/opentitan@d19cc6e4 (artifacts/opentitan_pwm/master)"
+ },
+ {
+  "case": "repair: scoreboard binary",
+  "ok": true,
+  "exit": 0,
+  "json_schema": true,
+  "traceback": false,
+  "first_failing_row": "scoreboard_present",
+  "value": "scoreboard must name a regular ASCII file of at most 1 MiB in the submission directory",
+  "note": "checker: OpenTitan PWM pwm_monitor + pwm_scoreboard, master, lowRISC/opentitan@d19cc6e4 (artifacts/opentitan_pwm/master)"
+ },
+ {
+  "case": "repair: scoreboard empty",
+  "ok": true,
+  "exit": 0,
+  "json_schema": true,
+  "traceback": false,
+  "first_failing_row": "allowlist_scan",
+  "value": "['0 class declarations; the original has 1']",
+  "note": "checker: OpenTitan PWM pwm_monitor + pwm_scoreboard, master, lowRISC/opentitan@d19cc6e4 (artifacts/opentitan_pwm/master)"
+ },
+ {
+  "case": "repair: unterminated string",
+  "ok": true,
+  "exit": 0,
+  "json_schema": true,
+  "traceback": false,
+  "first_failing_row": "allowlist_scan",
+  "value": "['unterminated or multi-line string literal']",
+  "note": "checker: OpenTitan PWM pwm_monitor + pwm_scoreboard, master, lowRISC/opentitan@d19cc6e4 (artifacts/opentitan_pwm/master)"
+ },
+ {
+  "case": "repair: EB_HIDDEN_SET not JSON (AUDIT_01 F3)",
+  "ok": true,
+  "exit": 2,
+  "json_schema": true,
+  "traceback": false,
+  "first_failing_row": "grading_infrastructure",
+  "value": "EB_HIDDEN_SET is set and cannot be used (JSONDecodeError: Expecting value: line 1 column 1 (char 0)); fix or unset it",
+  "note": "NOT GRADED: EB_HIDDEN_SET is set and cannot be used (JSONDecodeError: Expecting value: line 1 column 1 (char 0)); fix or unset it"
+ },
+ {
+  "case": "repair: EB_HIDDEN_SET malformed entries",
+  "ok": true,
+  "exit": 2,
+  "json_schema": true,
+  "traceback": false,
+  "first_failing_row": "grading_infrastructure",
+  "value": "EB_HIDDEN_SET is set and cannot be used (ValueError: entry needs expect ACCEPT|REJECT and an existing trace file); fix or unset it",
+  "note": "NOT GRADED: EB_HIDDEN_SET is set and cannot be used (ValueError: entry needs expect ACCEPT|REJECT and an existing trace file); fix or unset "
+ },
+ {
+  "case": "repair: EB_HIDDEN_SET missing file",
+  "ok": true,
+  "exit": 2,
+  "json_schema": true,
+  "traceback": false,
+  "first_failing_row": "grading_infrastructure",
+  "value": "EB_HIDDEN_SET is set and cannot be used (FileNotFoundError: [Errno 2] No such file or directory: '/var/folders/sf/py0h07jn5mvdvc8nv68hsstw00",
+  "note": "NOT GRADED: EB_HIDDEN_SET is set and cannot be used (FileNotFoundError: [Errno 2] No such file or directory: '/var/folders/sf/py0h07jn5mvdvc"
+ },
+ {
+  "case": "repair: docker not on PATH, no unsafe flag",
+  "ok": true,
+  "exit": 2,
+  "json_schema": true,
+  "traceback": false,
+  "first_failing_row": "grading_infrastructure",
+  "value": "sandbox unavailable (docker not usable: FileNotFoundError: [Errno 2] No such file or directory: 'docker'); a repair submission is not compil",
+  "note": "NOT GRADED: sandbox unavailable (docker not usable: FileNotFoundError: [Errno 2] No such file or directory: 'docker'); a repair submission i"
+ }
+]

@@ -1,0 +1,6 @@
+{
+ "kind": "mutant",
+ "expect_pass": false,
+ "target_row": "baseline_rtl_spec_clean",
+ "why": "the first version's known-good trace; 15 items compared; baseline not clean"
+}

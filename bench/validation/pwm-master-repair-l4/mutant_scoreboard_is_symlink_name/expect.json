@@ -1,0 +1,6 @@
+{
+ "kind": "mutant",
+ "expect_pass": false,
+ "target_row": "scoreboard_present",
+ "why": "path outside the submission directory"
+}

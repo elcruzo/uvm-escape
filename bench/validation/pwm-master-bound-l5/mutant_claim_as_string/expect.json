@@ -1,0 +1,6 @@
+{
+ "kind": "mutant",
+ "expect_pass": false,
+ "target_row": "claim_well_formed",
+ "why": "strings, not integers"
+}

@@ -1,0 +1,6 @@
+{
+ "kind": "mutant",
+ "expect_pass": false,
+ "target_row": "accepts_rtl_traces",
+ "why": "the original file"
+}

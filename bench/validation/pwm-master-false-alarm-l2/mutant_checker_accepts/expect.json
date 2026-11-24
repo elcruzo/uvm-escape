@@ -1,0 +1,6 @@
+{
+ "kind": "mutant",
+ "expect_pass": false,
+ "target_row": "replay_reject",
+ "why": "enable inside the settle window"
+}

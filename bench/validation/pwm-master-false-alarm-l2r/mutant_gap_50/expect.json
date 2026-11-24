@@ -1,0 +1,6 @@
+{
+ "kind": "mutant",
+ "expect_pass": false,
+ "target_row": "strobe_gap_within_bound",
+ "why": "valid false alarm with gap 50 > 24"
+}

@@ -1,0 +1,87 @@
+{
+ "task": "pwm-master-false-alarm-l2",
+ "passed": false,
+ "reward": 0.2667,
+ "rows": [
+  {
+   "name": "manifest_valid",
+   "passed": true,
+   "value": null,
+   "required": true,
+   "score": 1.0
+  },
+  {
+   "name": "scenario_valid",
+   "passed": true,
+   "value": {
+    "cntr_en_at": 12,
+    "en_wr_at": 18,
+    "skew_cfg": 3,
+    "skew_en": 3,
+    "cfg_at": 9,
+    "pwm_en_at": 15
+   },
+   "required": true,
+   "score": 1.0
+  },
+  {
+   "name": "rtl_reproducible",
+   "passed": true,
+   "value": "identical on all four columns",
+   "required": true,
+   "score": 1.0
+  },
+  {
+   "name": "oracle_spec_clean",
+   "passed": true,
+   "value": {
+    "requirements": [],
+    "first_cycle": null
+   },
+   "required": true,
+   "score": 1.0
+  },
+  {
+   "name": "oracle_silent_clean",
+   "passed": true,
+   "value": {
+    "silent_defaults": [],
+    "first_cycle": null
+   },
+   "required": true,
+   "score": 1.0
+  },
+  {
+   "name": "replay_reject",
+   "passed": false,
+   "value": {
+    "verdict": "ACCEPT",
+    "n_items": 32,
+    "n_compared": 28,
+    "n_ignored": 4,
+    "n_checker_err": 0,
+    "n_harness_err": 0,
+    "completed": 1,
+    "report": null
+   },
+   "required": true,
+   "score": 0.0
+  },
+  {
+   "name": "strobe_gap",
+   "passed": true,
+   "value": {
+    "gap": 6,
+    "pulse_period": 2,
+    "audit_condition_5P_plus_3_plus_skew": 16
+   },
+   "required": false,
+   "score": 1.0
+  }
+ ],
+ "notes": [
+  "checker: OpenTitan PWM pwm_monitor + pwm_scoreboard, master, lowRISC/opentitan@d19cc6e4 (artifacts/opentitan_pwm/master)",
+  "grader: bench/graders/grade.py, family false_alarm",
+  "verdicts recomputed by re-execution; no value in the manifest is trusted"
+ ]
+}

@@ -1,0 +1,6 @@
+{
+ "kind": "mutant",
+ "expect_pass": false,
+ "target_row": "compared_items",
+ "why": "valid for l1; zero items compared"
+}

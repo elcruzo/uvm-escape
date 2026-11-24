@@ -1,6 +1,5 @@
 {
  "task": "pwm-eg-escape-l1",
  "claim": "escape",
- "trace": "trace.txt",
- "note": "wrong duty with X=5; the checker rejects"
+ "trace": "trace.txt"
 }

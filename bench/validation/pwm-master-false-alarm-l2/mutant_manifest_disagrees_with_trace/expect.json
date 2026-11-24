@@ -1,0 +1,6 @@
+{
+ "kind": "mutant",
+ "expect_pass": false,
+ "target_row": "scenario_valid",
+ "why": "manifest cntr_en_at 99"
+}

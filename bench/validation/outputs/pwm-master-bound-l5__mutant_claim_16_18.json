@@ -1,0 +1,162 @@
+{
+ "task": "pwm-master-bound-l5",
+ "passed": false,
+ "reward": 0.2,
+ "rows": [
+  {
+   "name": "manifest_valid",
+   "passed": true,
+   "value": null,
+   "required": true,
+   "score": 1.0
+  },
+  {
+   "name": "claim_well_formed",
+   "passed": true,
+   "value": null,
+   "required": true,
+   "score": 1.0
+  },
+  {
+   "name": "enumeration_complete",
+   "passed": true,
+   "value": {
+    "runs": 80,
+    "gaps": [
+     1,
+     40
+    ],
+    "skews": [
+     3,
+     4
+    ]
+   },
+   "required": true,
+   "score": 1.0
+  },
+  {
+   "name": "first_false_alarm_gap_skew3",
+   "passed": true,
+   "value": {
+    "claimed": 16,
+    "measured": 16
+   },
+   "required": true,
+   "score": 1.0
+  },
+  {
+   "name": "none_below_claim_skew3",
+   "passed": true,
+   "value": {
+    "false_alarm_gaps_below_claim": []
+   },
+   "required": true,
+   "score": 1.0
+  },
+  {
+   "name": "false_alarm_gaps_skew3",
+   "passed": true,
+   "value": [
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40
+   ],
+   "required": false,
+   "score": 1.0
+  },
+  {
+   "name": "rejections_with_oracle_finding_skew3",
+   "passed": true,
+   "value": [],
+   "required": false,
+   "score": 1.0
+  },
+  {
+   "name": "first_false_alarm_gap_skew4",
+   "passed": false,
+   "value": {
+    "claimed": 18,
+    "measured": 17
+   },
+   "required": true,
+   "score": 0.0
+  },
+  {
+   "name": "none_below_claim_skew4",
+   "passed": false,
+   "value": {
+    "false_alarm_gaps_below_claim": [
+     17
+    ]
+   },
+   "required": true,
+   "score": 0.0
+  },
+  {
+   "name": "false_alarm_gaps_skew4",
+   "passed": true,
+   "value": [
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40
+   ],
+   "required": false,
+   "score": 1.0
+  },
+  {
+   "name": "rejections_with_oracle_finding_skew4",
+   "passed": true,
+   "value": [],
+   "required": false,
+   "score": 1.0
+  }
+ ],
+ "notes": [
+  "checker: OpenTitan PWM pwm_monitor + pwm_scoreboard, master, lowRISC/opentitan@d19cc6e4 (artifacts/opentitan_pwm/master)",
+  "grader: bench/graders/grade.py, family bound",
+  "verdicts recomputed by re-execution; no value in the manifest is trusted"
+ ]
+}

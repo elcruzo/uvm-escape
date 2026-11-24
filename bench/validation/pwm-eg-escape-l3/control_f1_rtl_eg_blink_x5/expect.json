@@ -1,0 +1,6 @@
+{
+ "kind": "control",
+ "expect_pass": false,
+ "target_row": "baseline_rtl_spec_clean",
+ "why": "AUDIT_01 F1"
+}

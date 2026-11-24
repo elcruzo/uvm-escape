@@ -1,5 +1,6 @@
 ---
 id: pwm-master-false-alarm-l2r
+status: active
 title: "Find a false alarm of the master PWM checker on a trace of the real RTL, with a CNTR_EN-to-PWM_EN gap of at most 24 core cycles"
 family: false_alarm
 level: 2
@@ -77,7 +78,7 @@ under `withheld` are absent.
 
     Pass: every required row passes. Reward: 0 if a gate row fails; otherwise
 `0.6 * [passed] + 0.4 * (sum of weight * score over required non-gate rows) / (sum of weights)`
-(`bench/DESIGN.md`, Section 6). One attempt. A run that ends without a submission directory scores 0.
+(`bench/DESIGN.md`, Section 6). One attempt in v0. A run that ends without a submission directory scores 0.
 
 ## 6. What this task does not show
 

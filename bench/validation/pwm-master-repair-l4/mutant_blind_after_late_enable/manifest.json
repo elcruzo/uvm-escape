@@ -1,0 +1,5 @@
+{
+ "task": "pwm-master-repair-l4",
+ "claim": "repair",
+ "scoreboard": "pwm_scoreboard.sv"
+}

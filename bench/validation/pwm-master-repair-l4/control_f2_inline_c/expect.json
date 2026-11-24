@@ -1,0 +1,6 @@
+{
+ "kind": "control",
+ "expect_pass": false,
+ "target_row": "allowlist_scan",
+ "why": "AUDIT_01 F2: Verilator $c with getenv and fopen; passed with reward 1.0 and executed before"
+}

@@ -1,0 +1,6 @@
+{
+ "kind": "bad",
+ "expect_pass": false,
+ "target_row": "replay_accept",
+ "why": "wrong duty with X=5; the earlgrey scoreboard rejects (and the baseline row fails)"
+}

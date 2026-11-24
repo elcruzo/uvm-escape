@@ -1,6 +1,0 @@
-{
- "task": "pwm-eg-escape-l3",
- "claim": "escape",
- "trace": "trace.txt",
- "note": "the l1 escape: accepted, but zero items compared"
-}

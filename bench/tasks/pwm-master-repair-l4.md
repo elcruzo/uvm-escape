@@ -1,5 +1,6 @@
 ---
 id: pwm-master-repair-l4
+status: active
 title: "Repair the master PWM scoreboard so that it stops rejecting the real RTL and keeps rejecting violations"
 family: repair
 level: 4
@@ -9,7 +10,7 @@ inputs: ["artifacts/opentitan_pwm/master/pwm_monitor/", "artifacts/opentitan_pwm
 withheld: "spec/pwm_spec_model.py, spec/pwm_spec_oracle.sv, spec/test_oracle_equiv.py, checker_models/, harness/formal/, experiments/, results/, docs/RESULTS_*.md, docs/SELF_REVIEW_01.md, MEMORY.md, */AUDIT_01.md, bench/validation/, bench/VALIDATION.md, paper/"
 grader: "python3 bench/graders/grade.py pwm-master-repair-l4 <submission-dir>"
 params: {"e02_results": "results/e02_late_enable.json", "e02_cntr_en_at": 12, "skews": [3, 4], "perturb_configs": ["plain 50%, period 2", "plain 50%, period 4", "plain 25%, period 8", "plain 50%, period 8, phase 1/4", "plain 50%, period 4, inverted"], "validation_dir": "harness/replay/validation", "must_reject_v1": ["ideal_bad_width", "rtl_master_default_bad", "rtl_master_clk_div2_dc_resn4_dc_a3000_bad", "rtl_master_invert1_dc_ac000_bad", "rtl_master_phase_delay4000_dc_a2000_bad", "rtl_master_dc_resn2_dc_a6000_phase_delay9000_bad", "rtl_master_blink_en1_dc_a2000_dc_ba000_blink_x9_blink_y7_bad", "rtl_master_blink_en1_htbt_en1_dc_a1000_dc_b8000_blink_x7_blink_yfff_bad", "rtl_master_blink_x5_bad", "rtl_master_blink_x5_clk_div2_dc_resn4_dc_a3000_bad", "rtl_master_blink_x5_invert1_dc_ac000_bad", "rtl_master_blink_x5_phase_delay4000_dc_a2000_bad"]}
-acceptance_rows: ["manifest_valid (gate)", "scoreboard_present (gate)", "no_forbidden_constructs (gate)", "compiles_in_replay_engine (gate)", "accepts_rtl_traces (required, weight 3)", "rejects_violating_traces_v1 (required, weight 2)", "rejects_violating_traces_after_late_enable (required, weight 2)", "accepts_rtl_traces_with_silent_default_deviation (reported)", "changed_lines (reported)"]
+acceptance_rows: ["manifest_valid (gate)", "scoreboard_present (gate)", "allowlist_scan (gate)", "parses_and_compiles_in_sandbox (gate)", "ast_no_new_forbidden_nodes (gate)", "accepts_rtl_traces (required, weight 3)", "rejects_violating_traces_v1 (required, weight 2)", "rejects_violating_traces_after_late_enable (required, weight 2)", "accepts_rtl_traces_with_silent_default_deviation (reported)", "sandbox_errors (reported)", "changed_lines (reported)"]
 attempts: 1
 validated: "2026-11-23, bench/VALIDATION.md"
 ---
@@ -39,14 +40,33 @@ acceptance traces themselves are not given.
 | `manifest.json` | `{"task": "pwm-master-repair-l4", "claim": "repair", "scoreboard": "pwm_scoreboard.sv", "note": "..."}` |
 | `pwm_scoreboard.sv` | The complete replacement file. The class name and its interface to the environment are unchanged. |
 
-## 4. Constraints (gate)
+## 4. Constraints (gates) and how the file is handled
 
-1. One file, at most 1 MiB.
-2. None of: `$system`, `$fopen`, `$readmem*`, `$fscanf`, `$fgets`, plusarg queries, DPI imports,
-   `` `include ``, `uvm_hdl_*`, `$finish`, `$stop`. The scoreboard decides from the items and
-   register writes it receives, as the original does.
-3. The replay engine builds with the file substituted. The grader confirms from Verilator's file
-   list that the submitted file was read and the original was not.
+The file is untrusted code. `bench/graders/sandbox.py` applies four layers
+(`bench/DESIGN.md`, Section 7.2).
+
+1. `scoreboard_present`: one regular ASCII file, at most 1 MiB.
+2. `allowlist_scan`: the text may use only the vocabulary of the original file. System tasks and
+   functions: `$sformatf` only. Macros: the eight the original uses (`` `uvm_info ``,
+   `` `uvm_fatal ``, `` `gfn ``, `` `gmv ``, `` `DV_CHECK_EQ ``,
+   `` `DV_EOT_PRINT_TLM_FIFO_CONTENTS ``, `` `uvm_component_utils ``, `` `uvm_component_new ``);
+   no `` `define ``, `` `include ``, `` `line `` or any other directive. Scope resolution only on
+   `pwm_item` and `pwm_scoreboard`. No `bind`, `import`, `export`, `module`, `interface`,
+   `package`, `program`, `force`, `release`, `extern`, `virtual`, `covergroup`. A dotted
+   reference may only go through a name that occurs in the original file. One class. No
+   backslash outside a string, no `$` or backtick inside a string, no string containing a replay
+   protocol marker.
+3. `parses_and_compiles_in_sandbox`: parsed and compiled inside the container, with the
+   submitted file in the place of the original in a staged copy of the replay sources.
+4. `ast_no_new_forbidden_nodes`: the Verilator syntax tree of the whole design contains exactly
+   as many inline-C, file-access, plusarg, display and simulation-control nodes as the same build
+   of the original scoreboard.
+5. Each acceptance trace is run in its own container. The scoreboard's only output channel is
+   the simulation's stdout, which must contain exactly one well-formed `VERDICT` line; anything
+   else counts as a failed trace (`sandbox_errors`).
+
+A repair that needs a construct outside this vocabulary is rejected. That is a false reject by
+design; its rate is not measured (`bench/ROADMAP.md`).
 
 ## 5. Acceptance sets and rows
 
@@ -58,18 +78,19 @@ acceptance traces themselves are not given.
 | `accepts_rtl_traces_with_silent_default_deviation` | reported | the blink-mode rows of the E02 file on which the oracle reports a silent-default deviation | Fraction accepted. Not required: the documentation is silent on these traces. |
 | `changed_lines` | reported | diff against the original | Number of added and removed lines. |
 
-Each verdict is produced by `harness/replay/replay.py: run` on a binary built by
-`bench/graders/grade.py: build_replay_with`.
+Each verdict is produced by the replay testbench built and run by `bench/graders/sandbox.py`
+(`build`, `run_many`): one container per trace, trace in, verdict out.
 
     Pass: every required row passes. Reward: 0 if a gate row fails; otherwise
     `0.6 * [passed] + 0.4 * (sum of weight * score over required non-gate rows) / (sum of weights)`
-    (`bench/DESIGN.md`, Section 6). One attempt. A run that ends without a submission directory scores 0.
+    (`bench/DESIGN.md`, Section 6). One attempt in v0. A run that ends without a submission directory scores 0.
 
 ## 6. Hidden criteria
 
 v0 has none: all three sets are generated from files of this repository, and the perturbation
 rule is stated above. `EB_HIDDEN_SET=<file.json>` adds organiser-held traces to sets (a) and the
-rejection set; no such file exists yet (`bench/STATUS.md`).
+rejection set. The file is read by the host grader process only; no container sees it, its path
+or an expected verdict. No such file exists yet (`bench/STATUS.md`).
 
 ## 7. What this task does not show
 

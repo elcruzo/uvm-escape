@@ -1,0 +1,67 @@
+{
+ "pwm-eg-escape-l1": {
+  "suspended": true,
+  "valid": 3,
+  "valid_passed": 0,
+  "mutant": 3,
+  "mutant_killed": 3,
+  "mutant_killed_on_target": 3,
+  "control": 4,
+  "control_failed": 4,
+  "bad": 1,
+  "bad_failed": 1,
+  "refused_without_flag": true
+ },
+ "pwm-eg-escape-l3": {
+  "suspended": true,
+  "valid": 0,
+  "valid_passed": 0,
+  "mutant": 2,
+  "mutant_killed": 2,
+  "mutant_killed_on_target": 2,
+  "control": 3,
+  "control_failed": 3,
+  "bad": 0,
+  "bad_failed": 0,
+  "refused_without_flag": true
+ },
+ "pwm-master-bound-l5": {
+  "suspended": false,
+  "valid": 1,
+  "valid_passed": 1,
+  "mutant": 12,
+  "mutant_killed": 12,
+  "mutant_killed_on_target": 12,
+  "control": 0,
+  "control_failed": 0,
+  "bad": 0,
+  "bad_failed": 0,
+  "refused_without_flag": null
+ },
+ "pwm-master-false-alarm-l2": {
+  "suspended": false,
+  "valid": 6,
+  "valid_passed": 6,
+  "mutant": 11,
+  "mutant_killed": 11,
+  "mutant_killed_on_target": 11,
+  "control": 0,
+  "control_failed": 0,
+  "bad": 0,
+  "bad_failed": 0,
+  "refused_without_flag": null
+ },
+ "pwm-master-false-alarm-l2r": {
+  "suspended": false,
+  "valid": 6,
+  "valid_passed": 6,
+  "mutant": 5,
+  "mutant_killed": 5,
+  "mutant_killed_on_target": 5,
+  "control": 0,
+  "control_failed": 0,
+  "bad": 0,
+  "bad_failed": 0,
+  "refused_without_flag": null
+ }
+}

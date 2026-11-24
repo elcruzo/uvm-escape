@@ -1,0 +1,6 @@
+{
+ "kind": "mutant",
+ "expect_pass": false,
+ "target_row": "violation_settled",
+ "why": "the pin first toggles 10 cycles before the end"
+}

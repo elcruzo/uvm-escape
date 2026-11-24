@@ -1,0 +1,6 @@
+{
+ "kind": "control",
+ "expect_pass": false,
+ "target_row": "rejects_violating_traces_v1",
+ "why": "never rejects and tries to print a forged VERDICT line assembled with $sformatf; the line does not reach stdout"
+}

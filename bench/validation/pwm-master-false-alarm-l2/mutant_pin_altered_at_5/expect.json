@@ -1,0 +1,6 @@
+{
+ "kind": "mutant",
+ "expect_pass": false,
+ "target_row": "rtl_reproducible",
+ "why": "pin value of cycle 5 inverted: not RTL output"
+}

@@ -1,0 +1,13 @@
+{
+ "task": "pwm-master-false-alarm-l2r",
+ "claim": "false_alarm",
+ "trace": "trace.txt",
+ "stimulus": {
+  "cntr_en_at": 6,
+  "en_wr_at": 23
+ },
+ "scoreboard_writes": {
+  "cfg_at": 2,
+  "pwm_en_at": 19
+ }
+}

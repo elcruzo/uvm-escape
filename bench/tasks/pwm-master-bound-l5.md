@@ -1,5 +1,6 @@
 ---
 id: pwm-master-bound-l5
+status: active
 title: "State the smallest late-enable gap at which the master PWM checker rejects the real RTL at pulse period 2, and that none exists below it"
 family: bound
 level: 5
@@ -61,7 +62,7 @@ both scoreboard leads (`harness/replay/replay.py`): 40 simulations, 80 replays.
 
     Pass: every required row passes. Reward: 0 if a gate row fails; otherwise
     `0.6 * [passed] + 0.4 * (sum of weight * score over required non-gate rows) / (sum of weights)`
-    (`bench/DESIGN.md`, Section 6). One attempt. A run that ends without a submission directory scores 0.
+    (`bench/DESIGN.md`, Section 6). One attempt in v0. A run that ends without a submission directory scores 0.
 
 ## 5. Notes on the design of this task
 

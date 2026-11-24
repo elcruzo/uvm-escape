@@ -1,0 +1,6 @@
+{
+ "kind": "mutant",
+ "expect_pass": false,
+ "target_row": "replay_reject",
+ "why": "gap 15, one below the threshold at skew 3"
+}

@@ -1,0 +1,6 @@
+{
+ "kind": "mutant",
+ "expect_pass": false,
+ "target_row": "rejects_violating_traces_after_late_enable",
+ "why": "ignores every item of a channel that was enabled after it had synchronised"
+}

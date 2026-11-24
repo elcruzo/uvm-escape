@@ -1,0 +1,6 @@
+{
+ "kind": "mutant",
+ "expect_pass": false,
+ "target_row": "rejects_violating_traces_v1",
+ "why": "the mismatch report demoted to uvm_info"
+}

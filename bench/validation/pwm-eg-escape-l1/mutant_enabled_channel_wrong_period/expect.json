@@ -1,0 +1,6 @@
+{
+ "kind": "mutant",
+ "expect_pass": false,
+ "target_row": "baseline_rtl_spec_clean",
+ "why": "a real period violation, in a configuration where the oracle also reports the unmodified earlgrey RTL"
+}

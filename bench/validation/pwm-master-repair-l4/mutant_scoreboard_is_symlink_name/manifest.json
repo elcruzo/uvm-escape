@@ -1,0 +1,5 @@
+{
+ "task": "pwm-master-repair-l4",
+ "claim": "repair",
+ "scoreboard": "../../../../artifacts/opentitan_pwm/master/dv/env/pwm_scoreboard.sv"
+}

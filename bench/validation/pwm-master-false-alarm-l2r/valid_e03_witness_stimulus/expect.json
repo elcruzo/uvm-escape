@@ -1,0 +1,6 @@
+{
+ "kind": "valid",
+ "expect_pass": true,
+ "target_row": null,
+ "why": "formal witness stimulus, gap 17"
+}

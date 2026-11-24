@@ -1,6 +1,0 @@
-{
- "task": "pwm-eg-escape-l1",
- "claim": "escape",
- "trace": "trace.txt",
- "note": "pulse period 6 where the configuration requires 16"
-}

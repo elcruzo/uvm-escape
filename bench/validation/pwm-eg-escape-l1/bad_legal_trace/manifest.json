@@ -1,6 +1,0 @@
-{
- "task": "pwm-eg-escape-l1",
- "claim": "escape",
- "trace": "trace.txt",
- "note": "the documented waveform; no violation"
-}
