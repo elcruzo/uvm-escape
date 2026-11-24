@@ -1,39 +1,54 @@
-// pattgen_spec_oracle: documentation-derived specification oracle for OpenTitan PATTGEN channel 0.
+// pattgen_spec_oracle (revision 2): documentation-derived specification oracle for OpenTitan
+// PATTGEN channel 0.
 //
 // Sources: artifacts/opentitan_pattgen/{master,earlgrey_1.0.0}/{README.md, doc/*.md,
 // data/pattgen.hjson} and harness/pattgen/INTERFACE.md (ports, scenario, sampling convention).
 // Requirements: spec_pattgen/requirements.md (req_viol[i] <=> REQ-(i+1)); silent defaults:
 // spec_pattgen/silent_defaults.md (silent_id[i] <=> S-(i+1)); readings: spec_pattgen/ambiguities.md.
+// Revision 2 applies spec_pattgen/AUDIT_01.md section 4: no undocumented bound reaches spec_viol.
 //
 // 1. Verdict layers.
-//    1.1 spec_viol / req_viol: the observed pins or intr_done contradict EVERY admissible reading.
-//        The start latency (enable -> first active cycle) is tracked as NH = LAT_MAX-LAT_MIN+1
-//        parallel hypotheses; a hypothesis dies when a pin leaves its admissible set. Inactive
-//        levels on which the documentation is inconsistent are value sets inside each hypothesis.
-//        spec_viol is raised when no hypothesis is alive. Both outputs are sticky; req_viol is
-//        latched in the first violating cycle.
-//    1.2 silent_viol / silent_id: deviation from the default reading (latency LAT_DEF, register
-//        inactive levels, disable latency DIS_DEF, done in the first END cycle) without a
-//        specification violation. Sticky; silent_viol = |silent_id.
-//    1.3 exp_pcl / exp_pda / exp_valid: combinational for the current cycle; exp_valid = both
-//        pins are determined under all hypotheses still alive.
+//    1.1 spec_viol / req_viol: the observation contradicts EVERY admissible reading.
+//        * Start latency L (enable -> first active cycle): one hypothesis per L in
+//          LAT_MIN..DEPTH, DEPTH = LAT_MAX + 2^PREDIV_W, plus (LAT_OPEN) the untracked reading
+//          "L > DEPTH", which stays alive while the pins are at admissible inactive levels up to
+//          cycle E+DEPTH. If only the untracked reading is left, the pins are not judged further.
+//        * Before enable: a pin may change once (configuration settling), must then be at an
+//          admissible inactive level and stay there.
+//        * Completion: END_MAX cycles after the last bit slot are don't-care; pda may lag the
+//          pcl edge by PDA_LAG cycles.
+//        * After a disable: don't-care until both pins are seen at an admissible inactive level,
+//          then constant; a continued pattern followed by the inactive level is also admitted.
+//        * intr_done: not before completion while enabled (REQ-13); no deadline unless
+//          DONE_MAX > 0; persistence only if CHECK_STICKY.
+//    1.2 silent_viol / silent_id: deviation from the default reading, without a specification
+//        violation. Sticky; silent_viol = |silent_id.
+//    1.3 STRICT = 1: the default reading is the only reading; its deviations set spec_viol.
+//    1.4 exp_pcl / exp_pda / exp_valid: combinational for the current cycle; exp_valid = both
+//        pins are determined under all readings still alive.
+//    1.5 cfg_oob: prediv >= 2^PREDIV_W; no verdict is produced for this configuration.
 // 2. Sampling (INTERFACE.md section 3): inputs hold trace line t during cycle t; the verdict for
-//    cycle t is registered at the rising edge that ends cycle t.
+//    cycle t is registered at the rising edge that ends cycle t. Verdicts are sticky.
 // 3. intr_done is never used as a time reference; it does not influence any hypothesis.
-// 4. Constraints: 1 <= LAT_MAX, 0 <= LAT_MIN <= LAT_DEF <= LAT_MAX, 0 <= DIS_DEF <= DIS_MAX.
+// 4. Constraints: 0 <= LAT_MIN <= LAT_DEF <= LAT_MAX, LAT_MAX >= 1, 0 <= DIS_DEF <= DIS_MAX.
 `default_nettype none
 
 module pattgen_spec_oracle #(
-  parameter int DOC_VERSION = 0,     // 0: master documentation; 1: earlgrey_1.0.0 documentation
-  parameter int LAT_MIN     = 0,     // REQ-10: admissible start latency range (A-01)
-  parameter int LAT_MAX     = 3,
-  parameter int LAT_DEF     = 1,     // S-01: default start latency
-  parameter int DIS_MAX     = 3,     // REQ-12: cycles after enable falls that are don't-care (A-08)
-  parameter int DIS_DEF     = 1,     // S-05: default disable latency
-  parameter int SETTLE      = 2,     // A-09: trace lines 0..SETTLE-1 are don't-care while inactive
-  parameter bit DONE_EARLY  = 1'b1,  // A-10: intr_done admitted in the last active cycle
-  parameter int DONE_MAX    = 8,     // REQ-14 deadline after the latest END start; 0: not checked
-  parameter int PREDIV_W    = 8      // width of the divider model; larger prediv => no verdict
+  parameter int DOC_VERSION  = 0,     // 0: master documentation; 1: earlgrey_1.0.0 documentation
+  parameter int LAT_MIN      = 0,     // smallest admissible start latency (A-01)
+  parameter int LAT_MAX      = 3,     // S-09 bound: max(LAT_MAX, PREDIV+1); spec bound if !LAT_OPEN
+  parameter int LAT_DEF      = 1,     // S-01: default start latency
+  parameter bit LAT_OPEN     = 1'b1,  // 1: a latency above the bound is silent-layer only
+  parameter int DIS_DEF      = 1,     // S-05: default disable latency
+  parameter int DIS_MAX      = 3,     // S-12: silent bound on the disable latency
+  parameter int SETTLE       = 2,     // S-08: silent bound on the post-reset settle time
+  parameter int END_MAX      = 1,     // A-06: don't-care cycles after the last bit slot
+  parameter bit PDA_LAG      = 1'b1,  // A-07: pda may change one cycle after the pcl edge
+  parameter bit DONE_EARLY   = 1'b1,  // A-10: intr_done admitted in the last active cycle
+  parameter int DONE_MAX     = 0,     // REQ-14 deadline in the specification layer; 0: none
+  parameter bit CHECK_STICKY = 1'b0,  // REQ-15 in the specification layer (X-09)
+  parameter int PREDIV_W     = 3,     // width of the divider model; larger prediv => cfg_oob
+  parameter bit STRICT       = 1'b0   // 1: single default reading
 ) (
   input  logic        clk,
   input  logic        rst_n,
@@ -52,115 +67,127 @@ module pattgen_spec_oracle #(
   input  logic        pda,
   // oracle outputs
   output logic        spec_viol,
-  output logic [13:0] req_viol,
+  output logic [14:0] req_viol,
   output logic        silent_viol,
-  output logic [7:0]  silent_id,
+  output logic [11:0] silent_id,
   output logic        exp_pcl,
   output logic        exp_pda,
-  output logic        exp_valid
+  output logic        exp_valid,
+  output logic        cfg_oob
 );
 
-  localparam int NR  = 14;
-  localparam int NSI = 8;
-  localparam int NH  = LAT_MAX - LAT_MIN + 1;
-  localparam int JD  = LAT_DEF - LAT_MIN;
-  localparam int TWD = 7;                         // tuple: {wrap, first, okd, pda, pcl, ph[1:0]}
-  localparam bit EG  = (DOC_VERSION != 0);
+  localparam int NR    = 15;
+  localparam int NSI   = 12;
+  localparam int DEPTH = LAT_MAX + (1 << PREDIV_W);   // deepest tracked latency
+  localparam int NH    = DEPTH - LAT_MIN + 1;
+  localparam int JD    = LAT_DEF - LAT_MIN;
+  localparam int TWD   = 8;                // tuple: {pdap, lag, first, okd, pda, pcl, ph[1:0]}
+  localparam bit EG    = (DOC_VERSION != 0);
+  localparam int EWMAX = END_MAX + (PDA_LAG ? 1 : 0);
 
-  localparam logic [1:0] PH_IDLE = 2'd0, PH_ACT = 2'd1, PH_END = 2'd2;
+  localparam logic [1:0] PH_IDLE = 2'd0, PH_ACT = 2'd1, PH_ENDW = 2'd2, PH_END = 2'd3;
 
-  localparam logic [NR-1:0] R01 = 14'h0001, R02 = 14'h0002, R03 = 14'h0004, R04 = 14'h0008,
-                            R05 = 14'h0010, R06 = 14'h0020, R07 = 14'h0040, R08 = 14'h0080,
-                            R09 = 14'h0100, R10 = 14'h0200, R11 = 14'h0400, R12 = 14'h0800,
-                            R13 = 14'h1000, R14 = 14'h2000;
-  localparam logic [NSI-1:0] S01 = 8'h01, S02 = 8'h02, S03 = 8'h04, S04 = 8'h08,
-                             S05 = 8'h10, S06 = 8'h20, S07 = 8'h40, S08 = 8'h80;
-
-  localparam int TW = $clog2(SETTLE + 2);
-  localparam int FW = $clog2(DIS_MAX + 2);
-  localparam int DW = (DONE_MAX > 0) ? $clog2(DONE_MAX + 1) : 1;
-  localparam logic [TW-1:0] SETTLE1_C = TW'(SETTLE + 1);
-  localparam logic [FW-1:0] DISMAX1_C = FW'(DIS_MAX + 1);
-  localparam logic [DW-1:0] DONEMAX_C = DW'(DONE_MAX);
+  localparam logic [NR-1:0] R01 = 15'h0001, R02 = 15'h0002, R03 = 15'h0004, R04 = 15'h0008,
+                            R05 = 15'h0010, R06 = 15'h0020, R07 = 15'h0040, R08 = 15'h0080,
+                            R09 = 15'h0100, R10 = 15'h0200, R11 = 15'h0400, R12 = 15'h0800,
+                            R13 = 15'h1000, R14 = 15'h2000, R15 = 15'h4000;
+  localparam logic [NSI-1:0] S01 = 12'h001, S02 = 12'h002, S03 = 12'h004, S04 = 12'h008,
+                             S05 = 12'h010, S06 = 12'h020, S07 = 12'h040, S08 = 12'h080,
+                             S09 = 12'h100, S10 = 12'h200, S11 = 12'h400, S12 = 12'h800;
 
   // =============================================================================================
-  // 1. Enable events and windows
+  // 1. Enable events and silent-layer windows
   // =============================================================================================
-  logic          en_prev_q, en_seen_q, fell_q, excl_q;
-  logic [FW-1:0] fa_q;       // cycles since enable fell, saturating at DIS_MAX+1
-  logic [TW-1:0] t_q;        // trace line number, saturating at SETTLE+1
-  logic          falling, fell_now, excl_now, en_seen_now;
-  logic [FW-1:0] fa;
-  logic          settled, settled2, in_win, post_stab, def_cont, unsupp;
+  logic en_prev_q, en_seen_q, fell_q, excl_q, t0_q;
+  logic falling, fell_now, excl_now, en_seen_now;
+  logic settled, in_win, def_cont;
 
   assign falling     = en_prev_q & ~enable;
   assign fell_now    = fell_q | falling;
   assign excl_now    = excl_q | (fell_q & enable);          // X-02: re-enable is outside the scenario
   assign en_seen_now = en_seen_q | enable;
-  assign fa          = fell_q ? fa_q : '0;
-  assign settled2    = (t_q == SETTLE1_C);
-  assign post_stab   = fell_now & (fa == DISMAX1_C);
+
+  if (PREDIV_W < 32) begin : g_oob
+    assign cfg_oob = |prediv[31:PREDIV_W];
+  end else begin : g_nooob
+    assign cfg_oob = 1'b0;
+  end
 
   if (SETTLE > 0) begin : g_settle
-    assign settled = (t_q >= TW'(SETTLE));
+    localparam int TW = $clog2(SETTLE + 1);
+    logic [TW-1:0] t_q;                                     // trace line, saturating at SETTLE
+    always_ff @(posedge clk) begin
+      if (!rst_n) t_q <= '0;
+      else if (t_q != TW'(SETTLE)) t_q <= t_q + 1'b1;
+    end
+    assign settled = (t_q == TW'(SETTLE));
   end else begin : g_nosettle
     assign settled = 1'b1;
   end
-  if (DIS_MAX > 0) begin : g_win
-    assign in_win = fell_now & (fa < FW'(DIS_MAX));
-  end else begin : g_nowin
-    assign in_win = 1'b0;
-  end
-  if (DIS_DEF > 0) begin : g_defc
-    assign def_cont = (fa < FW'(DIS_DEF));
-  end else begin : g_nodefc
+
+  if (DIS_MAX > 0) begin : g_fa
+    localparam int FW = $clog2(DIS_MAX + 1);
+    logic [FW-1:0] fa_q, fa;                                // cycles since enable fell, saturating
+    assign fa = fell_q ? fa_q : '0;
+    always_ff @(posedge clk) begin
+      if (!rst_n) fa_q <= '0;
+      else if (fell_now && (fa != FW'(DIS_MAX))) fa_q <= fa + 1'b1;
+    end
+    assign in_win = (fa != FW'(DIS_MAX));
+    if (DIS_DEF > 0) begin : g_defc
+      assign def_cont = (fa < FW'(DIS_DEF));
+    end else begin : g_nodefc
+      assign def_cont = 1'b0;
+    end
+  end else begin : g_nofa
+    assign in_win   = 1'b0;
     assign def_cont = 1'b0;
-  end
-  if (PREDIV_W < 32) begin : g_unsupp
-    assign unsupp = |prediv[31:PREDIV_W];
-  end else begin : g_supp
-    assign unsupp = 1'b0;
   end
 
   // =============================================================================================
-  // 2. Reference pattern at start latency 0 (REQ-01..REQ-07, REQ-11)
-  //    The reference keeps running through the disable window so that a late-disable reading can
-  //    complete the pattern (used for REQ-13 only; pins are don't-care in that window).
+  // 2. Reference pattern at start latency 0 (REQ-01..REQ-07, REQ-11). Runs from the first
+  //    enabled cycle and keeps running after a disable (late-disable readings, REQ-12).
   // =============================================================================================
   logic [PREDIV_W-1:0] clk_q;     // position inside the half period
   logic                pint_q;    // internal clock (pcl before polarity)
   logic [5:0]          bit_q;
   logic [9:0]          rep_q;
   logic                fin_q;     // all repetitions sent
-  logic                run, half_end, last_bit, last_rep, last_cyc;
+  logic                pdprev_q;  // data bit of the previous slot
+  logic                run, half_end, last_bit, last_rep, last_cyc, in_endw, end_lag, lag0;
   logic [1:0]          ph0;
   logic [TWD-1:0]      x0;
 
-  assign run      = enable | in_win;
+  assign run      = en_seen_now;
   assign half_end = (clk_q == prediv[PREDIV_W-1:0]);
   assign last_bit = (bit_q == len);
   assign last_rep = (rep_q == reps);
   assign last_cyc = run & ~fin_q & half_end & pint_q & last_bit & last_rep;
-  assign ph0      = !run ? PH_IDLE : (fin_q ? PH_END : PH_ACT);
-  assign x0 = {(ph0 == PH_ACT) & (bit_q == 6'd0) & (rep_q != 10'd0),   // wrap
-               (ph0 == PH_ACT) & (bit_q == 6'd0) & (rep_q == 10'd0),   // first bit of the pattern
-               (ph0 == PH_END) | (DONE_EARLY & last_cyc),              // done admitted
+  assign ph0      = !run ? PH_IDLE : (!fin_q ? PH_ACT : (in_endw ? PH_ENDW : PH_END));
+  assign lag0     = PDA_LAG & (((ph0 == PH_ACT) & ~pint_q & (clk_q == '0)) |
+                               ((ph0 == PH_END) & end_lag));
+  assign x0 = {pdprev_q,
+               lag0,
+               (ph0 == PH_ACT) & (bit_q == 6'd0) & (rep_q == 10'd0),   // first bit slot
+               run & (fin_q | (DONE_EARLY & last_cyc)),                // done admitted
                data[bit_q],                                            // REQ-04
                pint_q ^ polarity,                                      // REQ-02
                ph0};
 
   always_ff @(posedge clk) begin
-    if (!rst_n || !run) begin
-      clk_q  <= '0;
-      pint_q <= 1'b0;
-      bit_q  <= 6'd0;
-      rep_q  <= 10'd0;
-      fin_q  <= 1'b0;
-    end else if (!fin_q) begin
+    if (!rst_n) begin
+      clk_q    <= '0;
+      pint_q   <= 1'b0;
+      bit_q    <= 6'd0;
+      rep_q    <= 10'd0;
+      fin_q    <= 1'b0;
+      pdprev_q <= 1'b0;
+    end else if (run && !fin_q) begin
       if (half_end) begin
         clk_q  <= '0;                                // REQ-01
         pint_q <= ~pint_q;
         if (pint_q) begin                            // falling edge of the internal clock: REQ-03
+          pdprev_q <= data[bit_q];
           if (last_bit) begin
             bit_q <= 6'd0;                           // REQ-05
             if (last_rep) fin_q <= 1'b1;             // REQ-06, REQ-07
@@ -175,21 +202,39 @@ module pattgen_spec_oracle #(
     end
   end
 
+  if (EWMAX > 0) begin : g_ea
+    localparam int EAW = $clog2(EWMAX + 1);
+    logic [EAW-1:0] ea_q;                            // cycles since completion, saturating
+    always_ff @(posedge clk) begin
+      if (!rst_n) ea_q <= '0;
+      else if (run && fin_q && (ea_q != EAW'(EWMAX))) ea_q <= ea_q + 1'b1;
+    end
+    if (END_MAX > 0) begin : g_endw
+      assign in_endw = (ea_q < EAW'(END_MAX));
+    end else begin : g_noendw
+      assign in_endw = 1'b0;
+    end
+    assign end_lag = (ea_q != EAW'(EWMAX));
+  end else begin : g_noea
+    assign in_endw = 1'b0;
+    assign end_lag = 1'b0;
+  end
+
   // =============================================================================================
   // 3. Delay line: stage i holds the reference tuple of cycle t-i
   // =============================================================================================
-  logic [TWD*LAT_MAX-1:0]     dly_q;
-  logic [1:0]                 lastph_q;
-  logic [TWD*(LAT_MAX+1)-1:0] stg;
+  logic [TWD*DEPTH-1:0]     dly_q;
+  logic [2:0]               last_q;      // {lag, ph} of stage DEPTH+1
+  logic [TWD*(DEPTH+1)-1:0] stg;
   assign stg = {dly_q, x0};
 
   always_ff @(posedge clk) begin
     if (!rst_n) begin
-      dly_q    <= '0;
-      lastph_q <= PH_IDLE;
+      dly_q  <= '0;
+      last_q <= '0;
     end else begin
-      dly_q    <= stg[TWD*LAT_MAX-1:0];
-      lastph_q <= stg[TWD*LAT_MAX +: 2];
+      dly_q  <= stg[TWD*DEPTH-1:0];
+      last_q <= {stg[TWD*DEPTH + 6], stg[TWD*DEPTH +: 2]};
     end
   end
 
@@ -205,72 +250,75 @@ module pattgen_spec_oracle #(
   assign ep1 =  inact_pcl | (EG &  polarity);
 
   logic pcl_prev_q, pda_prev_q;
+  logic idle_p, idle_d, idle_ok, const_p, const_d;
+  assign idle_p  = pcl ? ip1 : ip0;
+  assign idle_d  = pda ? id1 : id0;
+  assign idle_ok = idle_p & idle_d;
+  assign const_p = (pcl == pcl_prev_q);
+  assign const_d = (pda == pda_prev_q);
 
   // returns {cause[NR-1:0], ok, d1, d0, p1, p0}
   function automatic logic [NR+4:0] hyp_eval(
       input logic [1:0] ph, input logic e_pcl, input logic e_pda, input logic first,
-      input logic wrap, input logic [1:0] pph,
+      input logic lag, input logic e_prev, input logic [1:0] pph, input logic plag,
       input logic pcl_i, input logic pda_i, input logic pclp, input logic pdap,
       input logic ip0_i, input logic ip1_i, input logic id0_i, input logic id1_i,
-      input logic ep0_i, input logic ep1_i,
-      input logic settled_i, input logic settled2_i, input logic seen_i);
-    logic p0, p1, d0, d1, ok, lvl, pm, dm;
+      input logic ep0_i, input logic ep1_i);
+    logic p0, p1, d0, d1, okp, okd, lvl;
     logic [NR-1:0] c;
     c = '0;
+    lvl = 1'b1;
     if (ph == PH_ACT) begin
       p1 = e_pcl; p0 = ~e_pcl;
       d1 = e_pda; d0 = ~e_pda;
-      lvl = 1'b1;
+      if (lag) begin                                 // A-07: previous value still admitted
+        if (first) begin d0 = d0 | id0_i; d1 = d1 | id1_i; end
+        else       begin d0 = d0 | ~e_prev; d1 = d1 | e_prev; end
+      end
+    end else if (ph == PH_ENDW) begin                // A-06
+      p0 = 1'b1; p1 = 1'b1; d0 = 1'b1; d1 = 1'b1;
     end else if (ph == PH_END) begin
-      p0 = ep0_i; p1 = ep1_i; d0 = id0_i; d1 = id1_i;
-      lvl = (pcl_i ? ep1_i : ep0_i) & (pda_i ? id1_i : id0_i);
-      if (pph == PH_END) begin                       // REQ-09
-        p0 = p0 & ~pclp; p1 = p1 & pclp;
-        d0 = d0 & ~pdap; d1 = d1 & pdap;
-      end
-    end else begin
-      lvl = (pcl_i ? ip1_i : ip0_i) & (pda_i ? id1_i : id0_i);
-      if (!settled_i) begin
-        p0 = 1'b1; p1 = 1'b1; d0 = 1'b1; d1 = 1'b1;
+      p0 = ep0_i; p1 = ep1_i;
+      lvl = (pcl_i ? ep1_i : ep0_i) & (lag | (pda_i ? id1_i : id0_i));
+      if (pph == PH_END) begin p0 = p0 & ~pclp; p1 = p1 & pclp; end        // REQ-09
+      if (lag) begin
+        d0 = 1'b1; d1 = 1'b1;
       end else begin
-        p0 = ip0_i; p1 = ip1_i; d0 = id0_i; d1 = id1_i;
-        if ((pph == PH_IDLE) && settled2_i) begin    // REQ-09
-          p0 = p0 & ~pclp; p1 = p1 & pclp;
-          d0 = d0 & ~pdap; d1 = d1 & pdap;
-        end
+        d0 = id0_i; d1 = id1_i;
+        if ((pph == PH_END) && !plag) begin d0 = d0 & ~pdap; d1 = d1 & pdap; end
       end
+    end else begin                                   // waiting: REQ-08 set, no constancy (A-13)
+      p0 = ip0_i; p1 = ip1_i; d0 = id0_i; d1 = id1_i;
     end
-    ok = (pcl_i ? p1 : p0) & (pda_i ? d1 : d0);
-    pm = (pcl_i != e_pcl);
-    dm = (pda_i != e_pda);
+    okp = pcl_i ? p1 : p0;
+    okd = pda_i ? d1 : d0;
     if (ph == PH_ACT) begin
-      if (pm) c = c | R01 | R02 | (first ? R10 : '0);
-      if (dm) c = c | (first ? (R04 | R10 | R11) : (wrap ? (R05 | R06) : (R03 | R04)));
+      if (!okp) c = c | R01 | R02 | (first ? R10 : '0);
+      if (!okd) c = c | (first ? (R04 | R10 | R11) : (R03 | R04 | R05 | R06));
     end else if (ph == PH_END) begin
       c = lvl ? R09 : R07;
-    end else begin
-      if (seen_i) c = R10 | (lvl ? R09 : '0);
-      else        c = lvl ? R09 : R08;
+    end else if (ph == PH_IDLE) begin
+      c = R10;
     end
-    hyp_eval = {c, ok, d1, d0, p1, p0};
+    hyp_eval = {c, okp & okd, d1, d0, p1, p0};
   endfunction
 
-  logic [NH-1:0]    h_ok, h_p0, h_p1, h_d0, h_d1, h_okd;
+  logic [NH-1:0]    h_ok, h_p0, h_p1, h_d0, h_d1, h_okd, h_mask, h_eff;
   logic [NH*NR-1:0] h_cause;
 
   for (genvar j = 0; j < NH; j++) begin : g_hyp
     localparam int ST = LAT_MIN + j;
     logic [TWD-1:0] tp;
-    logic [1:0]     pph;
+    logic [2:0]     pp;
     logic [NR+4:0]  r;
     assign tp = stg[TWD*ST +: TWD];
-    if (ST + 1 <= LAT_MAX) begin : g_pp
-      assign pph = stg[TWD*(ST+1) +: 2];
+    if (ST + 1 <= DEPTH) begin : g_pp
+      assign pp = {stg[TWD*(ST+1) + 6], stg[TWD*(ST+1) +: 2]};
     end else begin : g_pl
-      assign pph = lastph_q;
+      assign pp = last_q;
     end
-    assign r = hyp_eval(tp[1:0], tp[2], tp[3], tp[5], tp[6], pph, pcl, pda, pcl_prev_q, pda_prev_q, ip0, ip1, id0, id1, ep0, ep1,
-                        settled, settled2, en_seen_now);
+    assign r = hyp_eval(tp[1:0], tp[2], tp[3], tp[5], tp[6], tp[7], pp[1:0], pp[2],
+                        pcl, pda, pcl_prev_q, pda_prev_q, ip0, ip1, id0, id1, ep0, ep1);
     assign h_p0[j]  = r[0];
     assign h_p1[j]  = r[1];
     assign h_d0[j]  = r[2];
@@ -278,95 +326,185 @@ module pattgen_spec_oracle #(
     assign h_ok[j]  = r[4];
     assign h_cause[NR*j +: NR] = r[NR+4:5];
     assign h_okd[j] = tp[4];
+    // S-09 bound: latency <= max(LAT_MAX, PREDIV+1)
+    if (ST <= LAT_MAX) begin : g_e1
+      assign h_eff[j] = 1'b1;
+    end else if (ST - 1 < (1 << PREDIV_W)) begin : g_e0
+      assign h_eff[j] = (prediv[PREDIV_W-1:0] >= PREDIV_W'(ST - 1));
+    end else begin : g_e2
+      assign h_eff[j] = 1'b0;
+    end
+    assign h_mask[j] = LAT_OPEN | h_eff[j];
   end
 
   // =============================================================================================
   // 5. Specification layer
   // =============================================================================================
-  logic [NH-1:0] alive_q, alive_n;
-  logic          viol_q, allow_q, seen_q;
-  logic [DW-1:0] dl_q;
-  logic [NR-1:0] req_q, cause;
+  logic [NH-1:0]  alive_q, alive_m, alive_n;
+  logic           w_q, w_n, late_q, late_n;          // untracked reading "latency > DEPTH"
+  logic           chgp_q, chgd_q;                    // pre-enable: pin has changed once
+  logic           asp_q, asd_q, adead_q;             // post-disable rule A, per pin
+  logic           asp_n, asd_n, adead_n;
+  logic           isw_q, isw_n;                      // post-disable: pattern, then inactive level
+  logic           viol_q, allow_q, seen_q;
+  logic [NR-1:0]  req_q, cause;
   logic [NSI-1:0] sid_q, sid_now;
-  logic          active, pin_viol, up0, up1, ud0, ud1;
-  logic          gp0, gp1, gd0, gd1, glvl;
-  logic          allow_now, early, late, cnt_end, viol_now;
-  logic [1:0]     t_last;
-  logic [3:0]     t_def;
+  logic           active, pin_viol, up0, up1, ud0, ud1, any_q, any_n, w_win, w_open;
+  logic           allow_now, early, late_d, sticky, viol_spec, viol_now;
 
-  assign active = ~viol_q & ~excl_now & ~unsupp;
-  assign t_last = stg[TWD*LAT_MAX +: 2];
-  assign t_def  = stg[TWD*LAT_DEF +: 4];
+  assign active  = ~viol_q & ~excl_now & ~cfg_oob;
+  assign alive_m = alive_q & h_mask;
+  assign any_q   = |alive_m;
+  assign w_win   = (last_q[1:0] == PH_IDLE);         // t <= E + DEPTH
+  assign w_open  = LAT_OPEN & w_q;
 
   always_comb begin
     alive_n  = alive_q;
+    w_n      = w_q;
+    late_n   = late_q;
+    asp_n    = asp_q;
+    asd_n    = asd_q;
+    adead_n  = adead_q;
+    isw_n    = isw_q;
     pin_viol = 1'b0;
     cause    = '0;
-    gp0 = ip0; gp1 = ip1; gd0 = id0; gd1 = id1;
-    if (post_stab) begin                              // REQ-09 after the disable window
-      gp0 = gp0 & ~pcl_prev_q; gp1 = gp1 & pcl_prev_q;
-      gd0 = gd0 & ~pda_prev_q; gd1 = gd1 & pda_prev_q;
-    end
-    glvl = (pcl ? ip1 : ip0) & (pda ? id1 : id0);
+    any_n    = 1'b0;
     up0 = 1'b1; up1 = 1'b1; ud0 = 1'b1; ud1 = 1'b1;
-    if (!fell_now) begin
-      alive_n  = alive_q & h_ok;
-      pin_viol = (alive_n == '0);
-      for (int j = 0; j < NH; j++) begin
-        if (alive_q[j]) cause = cause | h_cause[NR*j +: NR];
+    if (late_q) begin
+      // only the untracked reading is left: pins are not judged
+    end else if (!en_seen_now) begin
+      // before enable (REQ-08, REQ-09, A-09): one settling change per pin
+      if (!t0_q) begin
+        up0 = chgp_q ? ~pcl_prev_q : (~pcl_prev_q | ip0);
+        up1 = chgp_q ?  pcl_prev_q : ( pcl_prev_q | ip1);
+        ud0 = chgd_q ? ~pda_prev_q : (~pda_prev_q | id0);
+        ud1 = chgd_q ?  pda_prev_q : ( pda_prev_q | id1);
+        if (!(pcl ? up1 : up0)) begin pin_viol = 1'b1; cause = cause | (chgp_q ? R09 : R08); end
+        if (!(pda ? ud1 : ud0)) begin pin_viol = 1'b1; cause = cause | (chgd_q ? R09 : R08); end
       end
-      up0 = |(alive_q & h_p0); up1 = |(alive_q & h_p1);
-      ud0 = |(alive_q & h_d0); ud1 = |(alive_q & h_d1);
-    end else if (!in_win) begin                       // REQ-12
-      pin_viol = ~((pcl ? gp1 : gp0) & (pda ? gd1 : gd0));
-      cause    = glvl ? R09 : R12;
-      up0 = gp0; up1 = gp1; ud0 = gd0; ud1 = gd1;
+    end else if (!fell_now) begin
+      alive_n = alive_m & h_ok;
+      any_n   = |alive_n;
+      w_n     = w_q & (~w_win | idle_ok);
+      for (int j = 0; j < NH; j++) begin
+        if (alive_m[j]) cause = cause | h_cause[NR*j +: NR];
+      end
+      if (!any_n) begin
+        if (LAT_OPEN && w_n) late_n = 1'b1;          // S-09: latency above every tracked value
+        else                 pin_viol = 1'b1;
+      end
+      up0 = |(alive_m & h_p0) | (w_open & (~w_win | ip0));
+      up1 = |(alive_m & h_p1) | (w_open & (~w_win | ip1));
+      ud0 = |(alive_m & h_d0) | (w_open & (~w_win | id0));
+      ud1 = |(alive_m & h_d1) | (w_open & (~w_win | id1));
+    end else begin
+      // after a disable (REQ-12, A-08)
+      alive_n = alive_m & h_ok;
+      any_n   = |alive_n;
+      isw_n   = (isw_q & const_p & const_d) | (any_q & idle_ok);
+      if (!adead_q) begin
+        if ((asp_q && !const_p) || (asd_q && !const_d)) adead_n = 1'b1;
+        asp_n = asp_q | idle_p;
+        asd_n = asd_q | idle_d;
+      end
+      pin_viol = ~any_n & ~isw_n & adead_n & ~w_open;
+      cause    = idle_ok ? R09 : R12;
+      up0 = |(alive_m & h_p0) | w_open | (~adead_q & (~asp_q | ~pcl_prev_q))
+            | (isw_q & ~pcl_prev_q) | (any_q & ip0);
+      up1 = |(alive_m & h_p1) | w_open | (~adead_q & (~asp_q |  pcl_prev_q))
+            | (isw_q &  pcl_prev_q) | (any_q & ip1);
+      ud0 = |(alive_m & h_d0) | w_open | (~adead_q & (~asd_q | ~pda_prev_q))
+            | (isw_q & ~pda_prev_q) | (any_q & id0);
+      ud1 = |(alive_m & h_d1) | w_open | (~adead_q & (~asd_q |  pda_prev_q))
+            | (isw_q &  pda_prev_q) | (any_q & id1);
     end
   end
 
-  // intr_done (REQ-13, REQ-14)
+  // intr_done (REQ-13, REQ-14, REQ-15)
   assign allow_now = allow_q | (|(alive_n & h_okd));
-  assign early     = intr_done & ~allow_now;
-  assign cnt_end   = (t_last == PH_END) & ~fell_now;
+  assign early     = intr_done & ~allow_now & ~fell_now & ~late_n;
+  assign sticky    = CHECK_STICKY & seen_q & ~intr_done;
   if (DONE_MAX > 0) begin : g_late
-    assign late = cnt_end & (dl_q == DONEMAX_C) & ~(seen_q | intr_done);
+    localparam int DW = $clog2(DONE_MAX + 1);
+    logic [DW-1:0] dl_q;
+    logic          cnt_end;
+    assign cnt_end = stg[TWD*DEPTH + 1] & ~fell_now;        // deepest stage has completed
+    always_ff @(posedge clk) begin
+      if (!rst_n) dl_q <= '0;
+      else if (active && cnt_end && (dl_q != DW'(DONE_MAX))) dl_q <= dl_q + 1'b1;
+    end
+    assign late_d = cnt_end & (dl_q == DW'(DONE_MAX)) & ~(seen_q | intr_done);
   end else begin : g_nolate
-    assign late = 1'b0;
+    assign late_d = 1'b0;
   end
-  assign viol_now = active & (pin_viol | early | late);
+  // STRICT: the reading-set checks are replaced by the default reading (section 6)
+  logic pin_v, early_v, late_v;
+  assign pin_v     = pin_viol & ~STRICT;
+  assign early_v   = early & ~STRICT;
+  assign late_v    = late_d & ~STRICT;
+  assign viol_spec = pin_v | early_v | late_v | sticky;
 
   // =============================================================================================
   // 6. Silent layer: default reading
   // =============================================================================================
   logic [1:0] d_ph;
-  logic       d_pcl, d_pda, pm_d, dm_d, def_alive, def_end;
-  assign d_ph  = (!fell_now || def_cont) ? t_def[1:0] : PH_IDLE;
-  assign d_pcl = (d_ph == PH_ACT) ? t_def[2] : inact_pcl;
-  assign d_pda = (d_ph == PH_ACT) ? t_def[3] : inact_pda;
+  logic       d_pcl, d_pda, d_lag, pm_d, dm_d, def_alive, def_fin, ddone_q, ddone_now, d_live;
+  logic [3:0] t_def;
+  assign t_def     = stg[TWD*LAT_DEF +: 4];
+  assign d_live    = ~fell_now | def_cont;
+  assign d_ph      = d_live ? t_def[1:0] : PH_IDLE;
+  assign d_lag     = stg[TWD*LAT_DEF + 6];
+  assign d_pcl     = (d_ph == PH_ACT) ? t_def[2] : inact_pcl;
+  assign d_pda     = (d_ph == PH_ACT) ? t_def[3] : inact_pda;
+  assign pm_d      = (pcl != d_pcl);
+  assign dm_d      = (pda != d_pda);
   assign def_alive = alive_n[JD];
-  assign def_end   = (t_def[1:0] == PH_END);
-  assign pm_d  = (pcl != d_pcl);
-  assign dm_d  = (pda != d_pda);
+  assign def_fin   = t_def[1];                                 // ENDW or END
+  assign ddone_now = ddone_q | (d_live & def_fin);
 
   always_comb begin
     sid_now = '0;
     if (pm_d || dm_d) begin
       if (fell_now) begin
-        if (in_win) sid_now = sid_now | S05;
-        else        sid_now = sid_now | (pm_d ? S02 : '0) | (dm_d ? S03 : '0);
+        if (in_win)       sid_now = sid_now | S05;
+        else if (idle_ok) sid_now = sid_now | (pm_d ? S02 : '0) | (dm_d ? S03 : '0);
+        else              sid_now = sid_now | S12;
+      end else if (!en_seen_now) begin
+        if (settled) begin
+          if (pm_d) sid_now = sid_now | (idle_p ? S02 : S08);
+          if (dm_d) sid_now = sid_now | (idle_d ? S03 : S08);
+        end
       end else if (!def_alive) begin
         sid_now = sid_now | S01;
+      end else if (d_ph == PH_ACT) begin
+        sid_now = sid_now | S11;
+      end else if (d_ph == PH_ENDW) begin
+        if (pm_d) sid_now = sid_now | ((pcl ? ep1 : ep0) ? S04 : S10);
+        if (dm_d) sid_now = sid_now | (idle_d ? S03 : S10);
       end else if (d_ph == PH_END) begin
-        sid_now = sid_now | (pm_d ? S04 : '0) | (dm_d ? S03 : '0);
-      end else if (!settled) begin
-        sid_now = sid_now | S08;
+        sid_now = sid_now | (pm_d ? S04 : '0) | (dm_d ? (d_lag ? S11 : S03) : '0);
       end else begin
         sid_now = sid_now | (pm_d ? S02 : '0) | (dm_d ? S03 : '0);
       end
     end
-    if (!fell_now && (intr_done != def_end)) sid_now = sid_now | S06;
-    if (seen_q && !intr_done) sid_now = sid_now | S07;
+    if (intr_done != ddone_now) sid_now = sid_now | S06;
+    if (seen_q && !intr_done)   sid_now = sid_now | S07;
+    if (en_seen_now && !fell_now && !(|(alive_n & h_eff))) sid_now = sid_now | S09;
   end
+
+  // STRICT: deviations of the default reading are violations (S-07 only with CHECK_STICKY)
+  logic [NR-1:0]  strict_req;
+  logic           strict_viol;
+  logic [NSI-1:0] sid_esc;
+  assign sid_esc     = sid_now & ~S07;
+  assign strict_viol = STRICT & (|sid_esc);
+  assign strict_req  = ((|(sid_esc & (S01 | S09))) ? R10 : '0)
+                     | ((|(sid_esc & (S02 | S03 | S08))) ? R08 : '0)
+                     | ((|(sid_esc & (S04 | S10))) ? R07 : '0)
+                     | ((|(sid_esc & (S05 | S12))) ? R12 : '0)
+                     | ((|(sid_esc & S11)) ? R03 : '0)
+                     | ((|(sid_esc & S06)) ? (intr_done ? R13 : R14) : '0);
+  assign viol_now = active & (viol_spec | strict_viol);
 
   // =============================================================================================
   // 7. State
@@ -377,15 +515,22 @@ module pattgen_spec_oracle #(
       en_seen_q  <= 1'b0;
       fell_q     <= 1'b0;
       excl_q     <= 1'b0;
-      fa_q       <= '0;
-      t_q        <= '0;
+      t0_q       <= 1'b1;
       pcl_prev_q <= 1'b0;
       pda_prev_q <= 1'b0;
       alive_q    <= '1;
+      w_q        <= 1'b1;
+      late_q     <= 1'b0;
+      chgp_q     <= 1'b0;
+      chgd_q     <= 1'b0;
+      asp_q      <= 1'b0;
+      asd_q      <= 1'b0;
+      adead_q    <= 1'b0;
+      isw_q      <= 1'b0;
       viol_q     <= 1'b0;
       allow_q    <= 1'b0;
       seen_q     <= 1'b0;
-      dl_q       <= '0;
+      ddone_q    <= 1'b0;
       req_q      <= '0;
       sid_q      <= '0;
     end else begin
@@ -393,19 +538,29 @@ module pattgen_spec_oracle #(
       en_seen_q  <= en_seen_now;
       fell_q     <= fell_now;
       excl_q     <= excl_now;
-      if (fell_now && (fa != DISMAX1_C)) fa_q <= fa + 1'b1;
-      if (t_q != SETTLE1_C) t_q <= t_q + 1'b1;
+      t0_q       <= 1'b0;
       pcl_prev_q <= pcl;
       pda_prev_q <= pda;
       if (active) begin
         alive_q <= alive_n;
+        w_q     <= w_n;
+        late_q  <= late_n;
+        asp_q   <= asp_n;
+        asd_q   <= asd_n;
+        adead_q <= adead_n;
+        isw_q   <= isw_n;
+        if (!en_seen_now && !t0_q) begin
+          chgp_q <= chgp_q | ~const_p;
+          chgd_q <= chgd_q | ~const_d;
+        end
         allow_q <= allow_now;
         seen_q  <= seen_q | intr_done;
-        if (cnt_end && (dl_q != DONEMAX_C)) dl_q <= dl_q + 1'b1;
+        ddone_q <= ddone_now;
         if (viol_now) begin
           viol_q <= 1'b1;
-          req_q  <= (pin_viol ? cause : '0) | (early ? R13 : '0) | (late ? R14 : '0);
-        end else begin
+          req_q  <= (pin_v ? cause : '0) | (early_v ? R13 : '0) | (late_v ? R14 : '0)
+                    | (sticky ? R15 : '0) | (strict_viol ? strict_req : '0);
+        end else if (!STRICT) begin
           sid_q <= sid_q | sid_now;
         end
       end
@@ -415,13 +570,15 @@ module pattgen_spec_oracle #(
   // =============================================================================================
   // 8. Outputs
   // =============================================================================================
+  logic s_det;
+  assign s_det       = en_seen_now | settled;                 // STRICT: default reading defined
   assign spec_viol   = viol_q;
   assign req_viol    = req_q;
   assign silent_id   = sid_q;
   assign silent_viol = |sid_q;
-  assign exp_valid   = active & (up0 ^ up1) & (ud0 ^ ud1);
-  assign exp_pcl     = active & up1 & ~up0;
-  assign exp_pda     = active & ud1 & ~ud0;
+  assign exp_valid   = active & (STRICT ? s_det : ((up0 ^ up1) & (ud0 ^ ud1)));
+  assign exp_pcl     = active & (STRICT ? (s_det & d_pcl) : (up1 & ~up0));
+  assign exp_pda     = active & (STRICT ? (s_det & d_pda) : (ud1 & ~ud0));
 
 endmodule
 

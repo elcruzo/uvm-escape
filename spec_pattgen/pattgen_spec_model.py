@@ -20,11 +20,13 @@ import os
 import sys
 
 VERSIONS = {"master": 0, "earlgrey": 1, "earlgrey_1.0.0": 1, 0: 0, 1: 1}
-PARAM_DEFAULT = dict(LAT_MIN=0, LAT_MAX=3, LAT_DEF=1, DIS_MAX=3, DIS_DEF=1, SETTLE=2,
-                     DONE_EARLY=1, DONE_MAX=8, PREDIV_W=8)
+PARAM_DEFAULT = dict(LAT_MIN=0, LAT_MAX=3, LAT_DEF=1, LAT_OPEN=1, DIS_DEF=1, DIS_MAX=3, SETTLE=2,
+                     END_MAX=1, PDA_LAG=1, DONE_EARLY=1, DONE_MAX=0, CHECK_STICKY=0, PREDIV_W=3,
+                     STRICT=0)
 CFG_DEFAULT = dict(prediv=0, len=0, reps=0, data=0, polarity=0, inact_pcl=0, inact_pda=0)
-NR, NSI = 14, 8
-IDLE, ACT, END = 0, 1, 2
+NR, NSI = 15, 12
+IDLE, ACT, ENDW, END = 0, 1, 2, 3
+ALL = frozenset((0, 1))
 
 
 def R(i: int) -> int:
@@ -59,6 +61,8 @@ def _params(kw: dict) -> dict:
         p[k] = int(v)
     assert p["LAT_MAX"] >= 1 and 0 <= p["LAT_MIN"] <= p["LAT_DEF"] <= p["LAT_MAX"]
     assert 0 <= p["DIS_DEF"] <= p["DIS_MAX"] and p["SETTLE"] >= 0 and p["DONE_MAX"] >= 0
+    assert p["END_MAX"] >= 0 and p["PDA_LAG"] in (0, 1)
+    p["DEPTH"] = p["LAT_MAX"] + (1 << p["PREDIV_W"])
     return p
 
 
@@ -96,27 +100,29 @@ def active_point(cfg: dict, k: int):
 
 
 class _Ref:
-    """Reference tuple x0(u) at start latency 0."""
+    """Reference tuple x0(u) at start latency 0. Keeps running after a disable."""
 
     def __init__(self, cfg: dict, en, p: dict):
         self.c, self.en, self.p = cfg, en, p
         self.E, self.F, self.X = _events(en)
         self.T = total_cycles(cfg)
+        self.n2 = 2 * (cfg["prediv"] + 1)
 
     def x0(self, u: int):
-        """(ph, pcl, pda, okd, first, wrap)"""
-        c = self.c
-        idle = (IDLE, c["polarity"], c["data"] & 1, 0, 0, 0)
+        """(ph, pcl, pda, okd, first, lag, previous-slot pda)"""
         if u < 0 or self.E is None or u < self.E:
-            return idle
-        if self.F is not None and u >= self.F + self.p["DIS_MAX"]:
-            return idle
-        k = u - self.E
+            return (IDLE, 0, 0, 0, 0, 0, 0)
+        k, p = u - self.E, self.p
         if k >= self.T:
-            return (END, c["polarity"], c["data"] & 1, 1, 0, 0)
-        pcl, pda, b, rep = active_point(c, k)
-        okd = 1 if (self.p["DONE_EARLY"] and k == self.T - 1) else 0
-        return (ACT, pcl, pda, okd, int(b == 0 and rep == 0), int(b == 0 and rep != 0))
+            ea = k - self.T
+            ph = ENDW if ea < p["END_MAX"] else END
+            return (ph, 0, 0, 1, 0, int(bool(p["PDA_LAG"]) and ph == END and ea < p["END_MAX"] + 1), 0)
+        pcl, pda, b, rep = active_point(self.c, k)
+        first = int(b == 0 and rep == 0)
+        prev = 0 if first else active_point(self.c, k - self.n2)[1]
+        lag = int(bool(p["PDA_LAG"]) and k % self.n2 == 0)
+        okd = 1 if (p["DONE_EARLY"] and k == self.T - 1) else 0
+        return (ACT, pcl, pda, okd, first, lag, prev)
 
 
 def _sets(c: dict, eg: bool):
@@ -126,40 +132,39 @@ def _sets(c: dict, eg: bool):
     return ip, idd, ep
 
 
-def _hyp(tp, pph, pcl, pda, pclp, pdap, ip, idd, ep, settled, settled2, seen):
-    """Admissible pin sets, acceptance and cause mask of one latency hypothesis."""
-    ph, e_pcl, e_pda, _okd, first, wrap = tp
-    if ph == ACT:
-        ps, ds, lvl = {e_pcl}, {e_pda}, True
-    elif ph == END:
-        ps, ds = set(ep), set(idd)
-        lvl = pcl in ps and pda in ds
-        if pph == END:
-            ps &= {pclp}
-            ds &= {pdap}
-    else:
-        lvl = pcl in ip and pda in idd
-        if not settled:
-            ps, ds = {0, 1}, {0, 1}
-        else:
-            ps, ds = set(ip), set(idd)
-            if pph == IDLE and settled2:
-                ps &= {pclp}
-                ds &= {pdap}
-    ok = pcl in ps and pda in ds
+def _hyp(tp, pp, pcl, pda, pclp, pdap, ip, idd, ep):
+    """Admissible pin sets, acceptance and cause mask of one latency hypothesis.
+
+    tp: tuple of the hypothesis in this cycle; pp: its tuple in the previous cycle.
+    """
+    ph, e_pcl, e_pda, _okd, first, lag, prev = tp
     c = 0
     if ph == ACT:
-        if pcl != e_pcl:
+        ps, ds = {e_pcl}, {e_pda}
+        if lag:                                   # A-07
+            ds |= set(idd) if first else {prev}
+        if pcl not in ps:
             c |= R(1) | R(2) | (R(10) if first else 0)
-        if pda != e_pda:
-            c |= (R(4) | R(10) | R(11)) if first else ((R(5) | R(6)) if wrap else (R(3) | R(4)))
+        if pda not in ds:
+            c |= (R(4) | R(10) | R(11)) if first else (R(3) | R(4) | R(5) | R(6))
+    elif ph == ENDW:                              # A-06
+        ps, ds = set(ALL), set(ALL)
     elif ph == END:
+        ps = set(ep)
+        lvl = pcl in ep and (lag or pda in idd)
+        if pp[0] == END:                          # REQ-09
+            ps &= {pclp}
+        if lag:
+            ds = set(ALL)
+        else:
+            ds = set(idd)
+            if pp[0] == END and not pp[5]:
+                ds &= {pdap}
         c = R(9) if lvl else R(7)
-    elif seen:
-        c = R(10) | (R(9) if lvl else 0)
-    else:
-        c = R(9) if lvl else R(8)
-    return ps, ds, ok, c
+    else:                                         # waiting: REQ-08 set, no constancy
+        ps, ds = set(ip), set(idd)
+        c = R(10)
+    return ps, ds, (pcl in ps and pda in ds), c
 
 
 @dataclasses.dataclass
@@ -170,6 +175,9 @@ class Result:
     req: list            # per cycle: req_viol mask after the cycle
     sid: list            # per cycle: silent_id mask after the cycle
     first: dict          # id -> first cycle
+    cfg_oob: bool = False
+    late: bool = False           # only the untracked reading "latency > DEPTH" is left
+    done_missing: bool = False   # REQ-14 on a finite trace: completed, intr_done never seen
 
     @property
     def req_ids(self):
@@ -192,15 +200,23 @@ def judge(cfg: dict, enable, intr_done, pcl, pda, version="master", **params) ->
     eg = bool(VERSIONS[version])
     ref = _Ref(c, enable, p)
     E, F, X = ref.E, ref.F, ref.X
-    lmin, lmax, nh = p["LAT_MIN"], p["LAT_MAX"], p["LAT_MAX"] - p["LAT_MIN"] + 1
+    lmin, depth = p["LAT_MIN"], p["DEPTH"]
+    nh = depth - lmin + 1
     jd = p["LAT_DEF"] - lmin
     ip, idd, ep = _sets(c, eg)
-    unsupp = (c["prediv"] >> p["PREDIV_W"]) != 0
+    oob = (c["prediv"] >> p["PREDIV_W"]) != 0
+    lat_eff = max(p["LAT_MAX"], c["prediv"] + 1)
+    eff = [lmin + j <= lat_eff for j in range(nh)]              # S-09 bound
+    mask = [bool(p["LAT_OPEN"]) or eff[j] for j in range(nh)]
+    strict, lat_open = bool(p["STRICT"]), bool(p["LAT_OPEN"])
     alive = [True] * nh
+    w, late = True, False
+    chg = [False, False]
+    aseen, adead, isw = [False, False], False, False
     viol, reqm, sidm = False, 0, 0
-    allow = seen = False
+    allow = seen = ddone = False
     dl = 0
-    res = Result([], [], [], [], [], {})
+    res = Result([], [], [], [], [], {}, cfg_oob=oob)
 
     def out(ev=(0, 0, 0), det=(0, 0)):
         res.exp.append(ev)
@@ -213,86 +229,175 @@ def judge(cfg: dict, enable, intr_done, pcl, pda, version="master", **params) ->
         done, pc, pd = intr_done[t], pcl[t], pda[t]
         pclp = pcl[t - 1] if t else 0
         pdap = pda[t - 1] if t else 0
-        if unsupp or (X is not None and t >= X) or viol:
+        if oob or (X is not None and t >= X) or viol:
             out()
             continue
         fell = F is not None and t >= F
-        fa = t - F if fell else 0
-        in_win = fell and fa < p["DIS_MAX"]
+        fa = min(t - F, p["DIS_MAX"]) if fell else 0
         seen_en = E is not None and t >= E
-        settled, settled2 = t >= p["SETTLE"], t >= p["SETTLE"] + 1
+        idle_p, idle_d = pc in ip, pd in idd
+        idle_ok = idle_p and idle_d
+        const_p, const_d = pc == pclp, pd == pdap
         tps = [ref.x0(t - lmin - j) for j in range(nh)]
-        alive_n = list(alive)
+        alive_m = [alive[j] and mask[j] for j in range(nh)]
+        any_q = any(alive_m)
+        alive_n, w_n, late_n = list(alive), w, late
+        aseen_n, adead_n, isw_n = list(aseen), adead, isw
         pin_viol, cause = False, 0
-        ups, uds = {0, 1}, {0, 1}
-        if not fell:
+        ups, uds = set(ALL), set(ALL)
+        hyp = None
+        if not late and seen_en:
+            hyp = [_hyp(tps[j], ref.x0(t - lmin - j - 1), pc, pd, pclp, pdap, ip, idd, ep)
+                   for j in range(nh)]
+            alive_n = [alive_m[j] and hyp[j][2] for j in range(nh)]
+        if late:
+            pass
+        elif not seen_en:
+            if t > 0:
+                ups = {pclp} if chg[0] else ({pclp} | ip)
+                uds = {pdap} if chg[1] else ({pdap} | idd)
+                if pc not in ups:
+                    pin_viol, cause = True, cause | (R(9) if chg[0] else R(8))
+                if pd not in uds:
+                    pin_viol, cause = True, cause | (R(9) if chg[1] else R(8))
+        elif not fell:
+            w_win = t <= E + depth
+            w_n = w and (idle_ok or not w_win)
+            for j in range(nh):
+                if alive_m[j]:
+                    cause |= hyp[j][3]
+            if not any(alive_n):
+                if lat_open and w_n:
+                    late_n = True
+                else:
+                    pin_viol = True
             ups, uds = set(), set()
             for j in range(nh):
-                pph = ref.x0(t - lmin - j - 1)[0]
-                ps, ds, ok, cj = _hyp(tps[j], pph, pc, pd, pclp, pdap, ip, idd, ep,
-                                      settled, settled2, seen_en)
-                if alive[j]:
-                    ups |= ps
-                    uds |= ds
-                    cause |= cj
-                alive_n[j] = alive[j] and ok
-            pin_viol = not any(alive_n)
-        elif not in_win:
-            ups, uds = set(ip), set(idd)
-            if fa >= p["DIS_MAX"] + 1:
-                ups &= {pclp}
-                uds &= {pdap}
-            pin_viol = not (pc in ups and pd in uds)
-            cause = R(9) if (pc in ip and pd in idd) else R(12)
-        det = (int(len(ups) == 1), int(len(uds) == 1))
-        ev = (det[0] & det[1], int(ups == {1}), int(uds == {1}))
+                if alive_m[j]:
+                    ups |= hyp[j][0]
+                    uds |= hyp[j][1]
+            if lat_open and w:
+                ups |= ip if w_win else ALL
+                uds |= idd if w_win else ALL
+        else:
+            isw_n = (isw and const_p and const_d) or (any_q and idle_ok)
+            if not adead:
+                if (aseen[0] and not const_p) or (aseen[1] and not const_d):
+                    adead_n = True
+                aseen_n = [aseen[0] or idle_p, aseen[1] or idle_d]
+            w_open = lat_open and w
+            pin_viol = not any(alive_n) and not isw_n and adead_n and not w_open
+            cause = R(9) if idle_ok else R(12)
+            ups, uds = set(), set()
+            for j in range(nh):
+                if alive_m[j]:
+                    ups |= hyp[j][0]
+                    uds |= hyp[j][1]
+            if w_open:
+                ups, uds = set(ALL), set(ALL)
+            if not adead:
+                ups |= {pclp} if aseen[0] else ALL
+                uds |= {pdap} if aseen[1] else ALL
+            if isw:
+                ups |= {pclp}
+                uds |= {pdap}
+            if any_q:
+                ups |= ip
+                uds |= idd
         # intr_done
         allow_now = allow or any(alive_n[j] and tps[j][3] for j in range(nh))
-        early = bool(done) and not allow_now
-        cnt_end = ref.x0(t - lmax)[0] == END and not fell
-        late = p["DONE_MAX"] > 0 and cnt_end and dl == p["DONE_MAX"] and not (seen or done)
-        viol_now = pin_viol or early or late
-        # silent layer
+        early = bool(done) and not allow_now and not fell and not late_n
+        cnt_end = tps[nh - 1][0] >= ENDW and not fell
+        late_d = p["DONE_MAX"] > 0 and cnt_end and dl == p["DONE_MAX"] and not (seen or done)
+        sticky = bool(p["CHECK_STICKY"]) and seen and not done
+        # silent layer: default reading
         td = ref.x0(t - p["LAT_DEF"])
-        d_ph = td[0] if (not fell or fa < p["DIS_DEF"]) else IDLE
+        d_live = (not fell) or fa < p["DIS_DEF"]
+        d_ph = td[0] if d_live else IDLE
         d_pcl = td[1] if d_ph == ACT else c["inact_pcl"]
         d_pda = td[2] if d_ph == ACT else c["inact_pda"]
+        ddone_now = ddone or (d_live and td[0] >= ENDW)
         pm, dm = pc != d_pcl, pd != d_pda
         s = 0
         if pm or dm:
             lv = (R(2) if pm else 0) | (R(3) if dm else 0)
             if fell:
-                s |= R(5) if in_win else lv
+                s |= R(5) if fa < p["DIS_MAX"] else (lv if idle_ok else R(12))
+            elif not seen_en:
+                if t >= p["SETTLE"]:
+                    if pm:
+                        s |= R(2) if idle_p else R(8)
+                    if dm:
+                        s |= R(3) if idle_d else R(8)
             elif not alive_n[jd]:
                 s |= R(1)
+            elif d_ph == ACT:
+                s |= R(11)
+            elif d_ph == ENDW:
+                if pm:
+                    s |= R(4) if pc in ep else R(10)
+                if dm:
+                    s |= R(3) if idle_d else R(10)
             elif d_ph == END:
-                s |= (R(4) if pm else 0) | (R(3) if dm else 0)
-            elif not settled:
-                s |= R(8)
+                s |= (R(4) if pm else 0) | ((R(11) if td[5] else R(3)) if dm else 0)
             else:
                 s |= lv
-        if not fell and bool(done) != (td[0] == END):
+        if bool(done) != ddone_now:
             s |= R(6)
         if seen and not done:
             s |= R(7)
-        # exp is visible during the cycle, verdicts after it
+        if seen_en and not fell and not any(alive_n[j] and eff[j] for j in range(nh)):
+            s |= R(9)
+        s_esc = s & ~R(7)
+        strict_viol = strict and s_esc != 0
+        strict_req = 0
+        if strict_viol:
+            strict_req = ((R(10) if s_esc & (R(1) | R(9)) else 0)
+                          | (R(8) if s_esc & (R(2) | R(3) | R(8)) else 0)
+                          | (R(7) if s_esc & (R(4) | R(10)) else 0)
+                          | (R(12) if s_esc & (R(5) | R(12)) else 0)
+                          | (R(3) if s_esc & R(11) else 0)
+                          | ((R(13) if done else R(14)) if s_esc & R(6) else 0))
+        if strict:                        # the default reading replaces the reading-set checks
+            pin_viol = early = late_d = False
+        viol_now = pin_viol or early or late_d or sticky or strict_viol
+        # outputs visible during the cycle
+        if strict:
+            sd = int(seen_en or t >= p["SETTLE"])
+            det, ev = (sd, sd), (sd, sd & d_pcl, sd & d_pda)
+        else:
+            det = (int(len(ups) == 1), int(len(uds) == 1))
+            ev = (det[0] & det[1], int(ups == {1}), int(uds == {1}))
         res.exp.append(ev)
         res.det.append(det)
-        alive, allow, seen = alive_n, allow_now, seen or bool(done)
+        # state update
+        if not seen_en and t > 0:
+            chg = [chg[0] or not const_p, chg[1] or not const_d]
+        alive, w, late = alive_n, w_n, late_n
+        aseen, adead, isw = aseen_n, adead_n, isw_n
+        allow, seen, ddone = allow_now, seen or bool(done), ddone_now
         if cnt_end and dl != p["DONE_MAX"]:
             dl += 1
         if viol_now:
             viol = True
-            reqm = (cause if pin_viol else 0) | (R(13) if early else 0) | (R(14) if late else 0)
+            reqm = ((cause if pin_viol else 0) | (R(13) if early else 0) | (R(14) if late_d else 0)
+                    | (R(15) if sticky else 0) | strict_req)
             for n in req_names(reqm):
                 res.first[n] = t
-        else:
+        elif not strict:
             for n in sid_names(s & ~sidm):
                 res.first[n] = t
             sidm |= s
         res.spec.append(int(viol))
         res.req.append(reqm)
         res.sid.append(sidm)
+    res.late = late
+    # REQ-14 on a finite trace: every tracked reading still alive has completed, no intr_done
+    if not (oob or viol or late or X is not None or F is not None) and E is not None and enable:
+        t_end = len(enable) - 1
+        live = [j for j in range(nh) if alive[j] and mask[j]]
+        res.done_missing = (not seen and bool(live)
+                            and all(ref.x0(t_end - lmin - j)[0] >= ENDW for j in live))
     return res
 
 
@@ -303,12 +408,16 @@ def judge_trace(trace, version="master", **params):
 
 
 def reading(cfg: dict, enable_seq, version="master", lat=1, idle_pcl="reg", idle_pda="reg",
-            end_pcl="reg", end_pda="reg", dis_lat=1, done_delta=0):
+            end_pcl="reg", end_pda="reg", dis_lat=1, done_delta=0, end_late=0, pda_lag=0,
+            wait_pcl=None):
     """Pins and intr_done under one fully specified reading.
 
     lat: start latency; idle_*/end_*: 'reg' (INACTIVE_LEVEL fields) or 'fsm' (pcl = polarity,
-    pda = 0); dis_lat: cycles the pattern continues after enable falls; done_delta: intr_done
-    rises done_delta cycles after the first END cycle (only if END is reached before the fall).
+    pda = 0); wait_pcl: level selector for pcl between enable and the first active cycle
+    (default: idle_pcl); dis_lat: cycles the pattern continues after enable falls; done_delta:
+    intr_done rises done_delta cycles after active cycle T (only if cycle T is reached before
+    F + dis_lat); end_late: the pattern continues for end_late cycles after active cycle T before the
+    inactive levels appear; pda_lag: pda is delayed by pda_lag cycles while enabled.
     Returns (pcl, pda, intr_done).
     """
     c = _cfg(cfg)
@@ -318,25 +427,34 @@ def reading(cfg: dict, enable_seq, version="master", lat=1, idle_pcl="reg", idle
     T = total_cycles(c)
     lv = lambda sel, reg, fsm: reg if sel == "reg" else fsm
     i_pcl = lv(idle_pcl, c["inact_pcl"], c["polarity"])
+    w_pcl = i_pcl if wait_pcl is None else lv(wait_pcl, c["inact_pcl"], c["polarity"])
     i_pda = lv(idle_pda, c["inact_pda"], 0)
     e_pcl = lv(end_pcl, c["inact_pcl"], c["polarity"])
     e_pda = lv(end_pda, c["inact_pda"], 0)
     pcl, pda, done = [], [], []
     for t in range(len(enable_seq)):
         d = 0
-        if E is None or t < E + lat or (F is not None and t >= F + dis_lat):
+        if E is None or t < E or (F is not None and t >= F + dis_lat):
             a, b = i_pcl, i_pda
+        elif t < E + lat:
+            a, b = w_pcl, i_pda
         else:
             k = t - E - lat
-            if k < T:
-                a, b = active_point(c, k)[:2]
+            if k < T + end_late:
+                a, b = active_point(c, k % T if k >= T else k)[:2]
             else:
                 a, b = e_pcl, e_pda
-        if E is not None and (F is None or E + lat + T <= F) and t >= E + lat + T + done_delta:
+        if (E is not None and (F is None or E + lat + T <= F + dis_lat - 1)
+                and t >= E + lat + T + done_delta):
             d = 1
         pcl.append(a)
         pda.append(b)
         done.append(d)
+    if pda_lag and E is not None:
+        stop = len(pda) if F is None else F + dis_lat
+        src = list(pda)
+        for t in range(E + lat, stop):
+            pda[t] = src[t - pda_lag] if t - pda_lag >= 0 else src[0]
     return pcl, pda, done
 
 
@@ -344,8 +462,8 @@ def expected(cfg: dict, enable_seq, version="master", **params) -> list:
     """Per cycle: default reading and the a-priori admissible value sets over all readings.
 
     Each entry: dict(pcl, pda, done, pcl_adm, pda_adm). pcl/pda/done are the default reading
-    (silent_defaults.md); *_adm are the sets admitted by at least one reading (before any pin
-    has been observed; REQ-09 and the hypothesis history narrow them further in judge()).
+    (silent_defaults.md); *_adm are the sets admitted by at least one tracked reading before any
+    pin has been observed (judge() narrows them with the observed history).
     """
     c, p = _cfg(cfg), _params(params)
     eg = bool(VERSIONS[version])
@@ -354,24 +472,23 @@ def expected(cfg: dict, enable_seq, version="master", **params) -> list:
     dp, dd, dn = reading(c, enable_seq, version, lat=p["LAT_DEF"], dis_lat=p["DIS_DEF"])
     out = []
     for t in range(len(enable_seq)):
+        seen_en = ref.E is not None and t >= ref.E
         fell = ref.F is not None and t >= ref.F
-        if (c["prediv"] >> p["PREDIV_W"]) or (ref.X is not None and t >= ref.X):
-            ps, ds = {0, 1}, {0, 1}
-        elif fell:
-            ps, ds = ({0, 1}, {0, 1}) if t - ref.F < p["DIS_MAX"] else (set(ip), set(idd))
+        if (c["prediv"] >> p["PREDIV_W"]) or (ref.X is not None and t >= ref.X) or fell or not seen_en:
+            ps, ds = set(ALL), set(ALL)
         else:
             ps, ds = set(), set()
-            for j in range(p["LAT_MIN"], p["LAT_MAX"] + 1):
-                ph, a, b = ref.x0(t - j)[:3]
+            for j in range(p["LAT_MIN"], p["DEPTH"] + 1):
+                ph, a, b, _o, first, lag, prev = ref.x0(t - j)
                 if ph == ACT:
                     ps |= {a}
-                    ds |= {b}
+                    ds |= {b} | ((set(idd) if first else {prev}) if lag else set())
+                elif ph == ENDW:
+                    ps |= ALL
+                    ds |= ALL
                 elif ph == END:
                     ps |= ep
-                    ds |= idd
-                elif t < p["SETTLE"]:
-                    ps |= {0, 1}
-                    ds |= {0, 1}
+                    ds |= ALL if lag else idd
                 else:
                     ps |= ip
                     ds |= idd
@@ -503,7 +620,7 @@ def _selftest() -> int:
         check((not r.spec[-1]) == want, f"D7 END levels '{sel}' accepted under {ver}; silent {r.silent_ids}")
     pc, pd, dn = reading(cfg, en, "earlgrey", lat=1, end_pcl="fsm", end_pda="fsm")
     r = judge(cfg, en, dn, pc, pd, "master")
-    check(r.spec[-1] and r.req_ids == ["REQ-07"] and r.first_viol == 3 + 1 + 4,
+    check(r.spec[-1] and r.req_ids == ["REQ-07"] and r.first_viol == 3 + 1 + 4 + 1,
           f"D7 pda = 0, pcl = POLARITY after completion violates master only: {r.req_ids} @ {r.first_viol}")
 
     # D8. Canonical trace round trip (tools/pattgen_trace.py); checker columns are preserved.

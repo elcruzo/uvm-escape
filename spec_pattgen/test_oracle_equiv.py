@@ -2,23 +2,26 @@
 """Self-check of spec_pattgen/pattgen_spec_oracle.sv (Icarus Verilog) against pattgen_spec_model.py.
 
 1. Documentation self-test (pattgen_spec_model._selftest): every waveform and numeric example.
-2. Per parameter set, documentation version and random configuration:
-   2.1 ACCEPT: a trace that follows one admissible reading drawn at random (start latency in
-       LAT_MIN..LAT_MAX, register or FSM inactive levels where the version admits both, disable
-       latency in 0..DIS_MAX, intr_done offset inside the admitted range, random pins in the
-       settle window). Required: spec_viol == 0 in SV and Python.
-   2.2 FLIP: an ACCEPT trace with one pin inverted in a cycle where the model reports that pin as
-       determined. Required: first spec_viol cycle == flipped cycle in SV and Python.
-   2.3 FLIPDC: the same with a pin that is not determined (don't-care window or several live
-       readings); the outcome is counted, SV and Python must agree.
-   2.4 DONE: intr_done forced high before any reading admits it. Required: REQ-13 at that cycle.
-       intr_done never raised after completion: required REQ-14 at the deadline (DONE_MAX > 0).
-   2.5 RANDOM / NOISE: random pins, or a legal trace with a random burst. Agreement only.
-   2.6 EXCL: enable rises a second time, or prediv exceeds PREDIV_W. Required: no verdict after.
-3. For every trace SV and Python must agree cycle by cycle on (exp_valid, exp_pcl, exp_pda),
-   spec_viol, req_viol, silent_viol and silent_id.
+2. Audit probes (spec_pattgen/AUDIT_01.md section 4, reconstructed from their descriptions):
+   each is run in SV and Python under the default parameters and under STRICT = 1, in both
+   documentation versions. Required: the outcome listed in PROBES.
+3. Per parameter set, documentation version and random configuration:
+   3.1 ACCEPT: a trace that follows one admissible reading drawn at random (start latency,
+       register or FSM inactive levels where the version admits both, level during the latency,
+       one settling change before enable, completion END_MAX cycles late, pda lag, disable
+       latency, intr_done offset). Required: spec_viol == 0. Under STRICT the default reading.
+   3.2 FLIP: an ACCEPT trace with one pin inverted in a cycle where the model reports that pin as
+       determined. Required: first spec_viol cycle == flipped cycle.
+   3.3 FLIPDC: the same with an undetermined pin; agreement only.
+   3.4 DONE: intr_done forced high before enable: REQ-13 at that cycle. With DONE_MAX > 0,
+       intr_done never raised: REQ-14 at the deadline.
+   3.5 RANDOM / NOISE / MIX: agreement only.
+   3.6 EXCL: enable rises a second time (no verdict change afterwards), or prediv exceeds
+       PREDIV_W (cfg_oob = 1, no verdict).
+4. For every trace SV and Python must agree cycle by cycle on (exp_valid, exp_pcl, exp_pda),
+   spec_viol, req_viol, silent_viol, silent_id and cfg_oob.
 
-Usage: python3 spec_pattgen/test_oracle_equiv.py [--n N] [--seed S] [--sim iverilog]
+Usage: python3 spec_pattgen/test_oracle_equiv.py [--n N] [--seed S]
 """
 from __future__ import annotations
 
@@ -35,24 +38,27 @@ sys.path.insert(0, HERE)
 import pattgen_spec_model as M  # noqa: E402
 
 SV = os.environ.get("PATTGEN_ORACLE_SV", os.path.join(HERE, "pattgen_spec_oracle.sv"))
-SV_PARAMS = ("DOC_VERSION", "LAT_MIN", "LAT_MAX", "LAT_DEF", "DIS_MAX", "DIS_DEF", "SETTLE",
-             "DONE_EARLY", "DONE_MAX", "PREDIV_W")
+INT_PARAMS = ("DOC_VERSION", "LAT_MIN", "LAT_MAX", "LAT_DEF", "DIS_DEF", "DIS_MAX", "SETTLE",
+              "END_MAX", "DONE_MAX", "PREDIV_W")
+BIT_PARAMS = ("LAT_OPEN", "PDA_LAG", "DONE_EARLY", "CHECK_STICKY", "STRICT")
 
 TB = r"""
 `timescale 1ns/1ps
 `default_nettype none
 module tb;
-  parameter int DOC_VERSION = 0, LAT_MIN = 0, LAT_MAX = 3, LAT_DEF = 1, DIS_MAX = 3, DIS_DEF = 1,
-                SETTLE = 2, DONE_MAX = 8, PREDIV_W = 8;
-  parameter bit DONE_EARLY = 1;
+  parameter int DOC_VERSION = 0, LAT_MIN = 0, LAT_MAX = 3, LAT_DEF = 1, DIS_DEF = 1, DIS_MAX = 3,
+                SETTLE = 2, END_MAX = 1, DONE_MAX = 0, PREDIV_W = 3;
+  parameter bit LAT_OPEN = 1, PDA_LAG = 1, DONE_EARLY = 1, CHECK_STICKY = 0, STRICT = 0;
   reg clk = 0, rst_n = 0;
   reg [31:0] prediv; reg [5:0] len; reg [9:0] reps; reg [63:0] data;
   reg polarity, inact_pcl, inact_pda, enable, intr_done, pcl, pda;
-  wire spec_viol, silent_viol, exp_pcl, exp_pda, exp_valid;
-  wire [13:0] req_viol; wire [7:0] silent_id;
+  wire spec_viol, silent_viol, exp_pcl, exp_pda, exp_valid, cfg_oob;
+  wire [14:0] req_viol; wire [11:0] silent_id;
   pattgen_spec_oracle #(.DOC_VERSION(DOC_VERSION), .LAT_MIN(LAT_MIN), .LAT_MAX(LAT_MAX),
-    .LAT_DEF(LAT_DEF), .DIS_MAX(DIS_MAX), .DIS_DEF(DIS_DEF), .SETTLE(SETTLE),
-    .DONE_EARLY(DONE_EARLY), .DONE_MAX(DONE_MAX), .PREDIV_W(PREDIV_W)) dut (.*);
+    .LAT_DEF(LAT_DEF), .LAT_OPEN(LAT_OPEN), .DIS_DEF(DIS_DEF), .DIS_MAX(DIS_MAX),
+    .SETTLE(SETTLE), .END_MAX(END_MAX), .PDA_LAG(PDA_LAG), .DONE_EARLY(DONE_EARLY),
+    .DONE_MAX(DONE_MAX), .CHECK_STICKY(CHECK_STICKY), .PREDIV_W(PREDIV_W), .STRICT(STRICT))
+    dut (.*);
   always #5 clk = ~clk;
   integer fd, fo, rc, ntest, i, t, n, a, b, c, d, e0, e1, e2;
   initial begin
@@ -68,8 +74,8 @@ module tb;
         enable = a[0]; intr_done = b[0]; pcl = c[0]; pda = d[0];
         #7; e0 = exp_valid; e1 = exp_pcl; e2 = exp_pda;
         @(posedge clk); #1;
-        $fdisplay(fo, "%0d %0d %0d %0d %0d %0d %0d", e0, e1, e2, spec_viol, req_viol,
-                  silent_viol, silent_id);
+        $fdisplay(fo, "%0d %0d %0d %0d %0d %0d %0d %0d", e0, e1, e2, spec_viol, req_viol,
+                  silent_viol, silent_id, cfg_oob);
       end
     end
     $fclose(fo); $finish;
@@ -80,16 +86,78 @@ endmodule
 
 PARAM_SETS = [
     dict(),
-    dict(LAT_MIN=1, LAT_MAX=1, LAT_DEF=1, DIS_MAX=1, DIS_DEF=1, SETTLE=0, DONE_EARLY=0, DONE_MAX=2),
-    dict(LAT_MIN=0, LAT_MAX=1, LAT_DEF=0, DIS_MAX=0, DIS_DEF=0, SETTLE=1, DONE_MAX=1),
-    dict(LAT_MIN=1, LAT_MAX=2, LAT_DEF=2, DIS_MAX=2, DIS_DEF=2, SETTLE=3, DONE_MAX=0),
-    dict(LAT_MIN=2, LAT_MAX=4, LAT_DEF=3, DIS_MAX=4, DIS_DEF=0, SETTLE=2, DONE_MAX=5, PREDIV_W=2),
+    dict(STRICT=1),
+    dict(LAT_OPEN=0, DONE_MAX=3, CHECK_STICKY=1, PREDIV_W=2),
+    dict(LAT_MIN=1, LAT_MAX=1, LAT_DEF=1, LAT_OPEN=0, DIS_MAX=1, DIS_DEF=1, SETTLE=0, END_MAX=0,
+         PDA_LAG=0, DONE_EARLY=0, PREDIV_W=1),
+    dict(LAT_MIN=1, LAT_MAX=2, LAT_DEF=2, DIS_MAX=4, DIS_DEF=0, SETTLE=3, END_MAX=2, PREDIV_W=2),
+    dict(STRICT=1, LAT_DEF=2, DIS_DEF=0, SETTLE=0, PREDIV_W=2),
 ]
+
+
+# ---------------------------------------------------------------------------------------------
+# Audit probes (AUDIT_01.md section 4). want = (default outcome, STRICT outcome); an outcome is
+# "clean", "viol" (spec_viol set), ("req", id) or "oob".
+# ---------------------------------------------------------------------------------------------
+def probes(ver: str):
+    out = []
+    base = dict(prediv=1, len=2, reps=1, data=0b101, polarity=0, inact_pcl=0, inact_pda=0)
+    T = M.total_cycles(base)
+    en = [0] * 4 + [1] * (T + 30)
+
+    def add(name, item, cfg, en_, tr, want):
+        pc, pd, dn = tr
+        out.append((name, item, cfg, list(en_), list(dn), list(pc), list(pd), want))
+
+    add("W6a latency 4, prediv 1", "4.1", base, en, M.reading(base, en, ver, lat=4), ("clean", "viol"))
+    c5 = dict(base, prediv=5, len=1, reps=0)
+    en5 = [0] * 4 + [1] * (M.total_cycles(c5) + 30)
+    add("W6a2 latency 6 = one half period, prediv 5", "4.1", c5, en5,
+        M.reading(c5, en5, ver, lat=6), ("clean", "viol"))
+    add("W6k first half period lengthened by 3", "4.1", base, en, M.reading(base, en, ver, lat=3),
+        ("clean", "viol"))
+    enf = [0] * 4 + [1] * 9 + [0] * 20
+    add("W6d pattern continues 4 cycles after disable", "4.2", base, enf,
+        M.reading(base, enf, ver, dis_lat=4), ("clean", "viol"))
+    add("W6d2 pattern continues 5 cycles after disable", "4.2", base, enf,
+        M.reading(base, enf, ver, dis_lat=5), ("clean", "viol"))
+    add("W6b done 12 cycles after the first END cycle", "4.3", base, en,
+        M.reading(base, en, ver, done_delta=12), ("clean", ("req", "REQ-14")))
+    cs = dict(base, inact_pcl=1, inact_pda=1)
+    ens = [0] * 6 + [1] * (T + 12)
+    pc, pd, dn = M.reading(cs, ens, ver)
+    for t in range(3):
+        pc[t], pd[t] = 0, 0
+    add("W6e pins reach the inactive levels at line 3", "4.4", cs, ens, (pc, pd, dn),
+        ("clean", ("req", "REQ-08")))
+    cc1 = dict(base, inact_pcl=1, inact_pda=1)
+    add("W6c one further cycle of pattern before the inactive levels", "4.5", cc1, en,
+        M.reading(cc1, en, ver, end_late=1), ("clean", ("req", "REQ-07")))
+    add("W6f pda one cycle after the pcl edge", "4.6", base, en, M.reading(base, en, ver, pda_lag=1),
+        ("clean", ("req", "REQ-03")))
+    cj = dict(base, polarity=1, inact_pcl=0)
+    add("W6j latency cycles show pcl = polarity", "4.7", cj, en,
+        M.reading(cj, en, ver, lat=2, wait_pcl="fsm"), ("clean", "viol"))
+    pc, pd, dn = M.reading(base, enf, ver)
+    for t in range(20, len(enf)):
+        dn[t] = 1
+    add("W6i done rises after a halted pattern", "4.8", base, enf, (pc, pd, dn),
+        ("clean", ("req", "REQ-13")))
+    add("W6g done in the last active cycle", "4.9", base, en, M.reading(base, en, ver, done_delta=-1),
+        ("clean", ("req", "REQ-13")))
+    add("W6g2 done two cycles early", "4.9", base, en, M.reading(base, en, ver, done_delta=-2),
+        (("req", "REQ-13"), ("req", "REQ-13")))
+    cl = dict(base, prediv=256)
+    rng = random.Random(5)
+    add("W6l prediv = 256", "4.10", cl, en,
+        ([rng.getrandbits(1) for _ in en], [rng.getrandbits(1) for _ in en], [0] * len(en)),
+        ("oob", "oob"))
+    return out
 
 
 def rand_cfg(rng: random.Random, pw: int) -> dict:
     while True:
-        cfg = dict(prediv=rng.choice([0, 0, 1, 1, 2, 3]),
+        cfg = dict(prediv=rng.choice([0, 0, 1, 1, 2, 3, 5, 7]),
                    len=rng.choice([0, 0, 1, 2, 3, 5, 7, 15, 31, 63, rng.randrange(64)]),
                    reps=rng.choice([0, 0, 1, 2, 3]),
                    data=rng.choice([rng.getrandbits(64), rng.getrandbits(64), 0, (1 << 64) - 1,
@@ -107,14 +175,14 @@ def rand_enable(rng: random.Random, cfg: dict, p: dict):
     tail = rng.randrange(4, 24)
     kind = rng.random()
     if kind < 0.55:                      # runs to completion, stays enabled
-        n = E + p["LAT_MAX"] + T + p["DONE_MAX"] + tail
+        n = E + p["DEPTH"] + T + p["DONE_MAX"] + p["END_MAX"] + tail
         F = None
     elif kind < 0.8:                     # disabled in mid-pattern
         F = E + 1 + rng.randrange(0, T + p["LAT_MAX"])
-        n = F + p["DIS_MAX"] + tail
+        n = F + 8 + tail
     else:                                # disabled around or after completion
         F = E + T + rng.randrange(0, p["LAT_MAX"] + p["DONE_MAX"] + 6)
-        n = F + p["DIS_MAX"] + tail
+        n = F + 8 + tail
     en = [1 if (t >= E and (F is None or t < F)) else 0 for t in range(n)]
     return en, E, F
 
@@ -122,15 +190,29 @@ def rand_enable(rng: random.Random, cfg: dict, p: dict):
 def legal(rng: random.Random, cfg: dict, en, E, F, ver: str, p: dict):
     """One admissible reading drawn at random; returns (pcl, pda, done, description)."""
     eg = ver != "master"
-    lat = rng.randrange(p["LAT_MIN"], p["LAT_MAX"] + 1)
+    if p["STRICT"]:
+        kw = dict(lat=p["LAT_DEF"], dis_lat=p["DIS_DEF"])
+        pc, pd, dn = M.reading(cfg, en, ver, **kw)
+        for t in range(min(p["SETTLE"], E)):
+            pc[t], pd[t] = rng.getrandbits(1), rng.getrandbits(1)
+        return pc, pd, dn, kw
+    lat_eff = max(p["LAT_MAX"], cfg["prediv"] + 1)
+    hi = p["DEPTH"] + 4 if p["LAT_OPEN"] else lat_eff
+    lat = rng.choice([rng.randrange(p["LAT_MIN"], min(hi, 4) + 1), rng.randrange(p["LAT_MIN"], hi + 1)])
     sel = lambda both: rng.choice(["reg", "fsm"]) if both else "reg"
     kw = dict(lat=lat, idle_pcl=sel(True), idle_pda=sel(eg), end_pcl=sel(eg), end_pda=sel(eg),
-              dis_lat=rng.randrange(0, p["DIS_MAX"] + 1))
-    hi = (p["LAT_MAX"] - lat + p["DONE_MAX"]) if p["DONE_MAX"] > 0 else rng.choice([0, 3, 10 ** 6])
-    kw["done_delta"] = rng.randrange(-p["DONE_EARLY"], hi + 1)
+              wait_pcl=sel(True), dis_lat=rng.choice([0, 1, 1, 2, 3, rng.randrange(0, 9)]),
+              end_late=rng.randrange(0, p["END_MAX"] + 1), pda_lag=rng.randrange(0, p["PDA_LAG"] + 1))
+    hi_d = (p["DEPTH"] - lat + p["DONE_MAX"]) if p["DONE_MAX"] > 0 else rng.choice([0, 3, 10 ** 6])
+    kw["done_delta"] = rng.randrange(-p["DONE_EARLY"], max(hi_d, -p["DONE_EARLY"]) + 1)
     pc, pd, dn = M.reading(cfg, en, ver, **kw)
-    for t in range(min(p["SETTLE"], E + lat, len(en))):     # settle window: unconstrained pins
-        pc[t], pd[t] = rng.getrandbits(1), rng.getrandbits(1)
+    if E > 1 and rng.random() < 0.5:                 # one settling change per pin before enable
+        for pins in (pc, pd):
+            v, s = rng.getrandbits(1), rng.randrange(0, E)
+            for t in range(s):
+                pins[t] = v
+        kw["settle"] = True
+    kw["tracked"] = lat <= p["DEPTH"]
     return pc, pd, dn, kw
 
 
@@ -165,9 +247,55 @@ def run_sim(tmp: str, exe: str, tests: list) -> list:
     return res
 
 
+def compare(r, rows):
+    """First disagreement between the Python result and the SV rows, or None."""
+    for t, row in enumerate(rows):
+        py = (*r.exp[t], r.spec[t], r.req[t], int(r.sid[t] != 0), r.sid[t], int(r.cfg_oob))
+        if row != py:
+            return f"cycle {t}: SV {row} != PY {py}"
+    return None
+
+
+def outcome_ok(r, want) -> bool:
+    if want == "clean":
+        return r.first_viol is None and not r.cfg_oob
+    if want == "viol":
+        return r.first_viol is not None
+    if want == "oob":
+        return r.cfg_oob and r.first_viol is None and not r.sid[-1] and not any(e[0] for e in r.exp)
+    return r.first_viol is not None and want[1] in r.req_ids
+
+
+def run_probes(tmp: str) -> int:
+    bad = 0
+    print("== 2. audit probes (default parameters / STRICT = 1) ==")
+    for ver in ("master", "earlgrey"):
+        pr = probes(ver)
+        res = {}
+        for strict in (0, 1):
+            pset = dict(STRICT=1) if strict else {}
+            exe = build(tmp, dict(pset, DOC_VERSION=M.VERSIONS[ver]))
+            sv = run_sim(tmp, exe, [x[2:7] for x in pr])
+            for (name, item, cfg, en, dn, pc, pd, want), rows in zip(pr, sv):
+                r = M.judge(cfg, en, dn, pc, pd, ver, **pset)
+                err = compare(r, rows)
+                ok = err is None and outcome_ok(r, want[strict])
+                res.setdefault(name, []).append((ok, r, item, err))
+        for name, lst in res.items():
+            ok = all(x[0] for x in lst)
+            bad += not ok
+            d, s = lst[0][1], lst[1][1]
+            desc = lambda r: ("cfg_oob" if r.cfg_oob else
+                              (f"{','.join(r.req_ids)}@{r.first_viol}" if r.first_viol is not None
+                               else "clean " + ",".join(r.silent_ids)))
+            print(f"{'PASS' if ok else 'FAIL'} [{ver:8s}] {lst[0][2]:5s} {name}: default {desc(d)}"
+                  f" | STRICT {desc(s)}" + ("" if ok else f"  {[x[3] for x in lst]}"))
+    return bad
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--n", type=int, default=150)
+    ap.add_argument("--n", type=int, default=120)
     ap.add_argument("--seed", type=int, default=1)
     args = ap.parse_args()
     if shutil.which("iverilog") is None:
@@ -177,14 +305,14 @@ def main() -> int:
         return 1
     rng = random.Random(args.seed)
     tmp = tempfile.mkdtemp(prefix="pattgen_equiv_")
-    bad = 0
+    bad = run_probes(tmp)
     cov_req, cov_sid = set(), set()
-    print("== 2/3. SV vs Python ==")
+    total = 0
+    print("== 3/4. SV vs Python ==")
     for pset in PARAM_SETS:
         for ver in ("master", "earlgrey"):
             p = M._params(pset)
-            svp = dict(pset, DOC_VERSION=M.VERSIONS[ver])
-            exe = build(tmp, svp)
+            exe = build(tmp, dict(pset, DOC_VERSION=M.VERSIONS[ver]))
             tests, meta = [], []
 
             def add(kind, cfg, en, dn, pc, pd, want=None):
@@ -198,27 +326,24 @@ def main() -> int:
                 n = len(en)
                 add("ACCEPT", cfg, en, dn, pc, pd, ("clean", kw))
                 r0 = M.judge(cfg, en, dn, pc, pd, ver, **pset)
-                # 2.2 / 2.3 pin flips
                 for want_det in (1, 0):
-                    cand = [(t, k) for t in range(n) for k in (0, 1) if r0.det[t][k] == want_det
-                            and not (X_cycle(en) is not None)]
-                    if cand:
+                    cand = [(t, k) for t in range(n) for k in (0, 1) if r0.det[t][k] == want_det]
+                    if cand and r0.first_viol is None:
                         t, k = rng.choice(cand)
                         pc2, pd2 = list(pc), list(pd)
                         (pc2 if k == 0 else pd2)[t] ^= 1
                         add("FLIP" if want_det else "FLIPDC", cfg, en, dn, pc2, pd2,
                             ("viol_at", t) if want_det else None)
-                # 2.4 intr_done
                 if E > 0:
                     t = rng.randrange(0, E)
                     dn2 = list(dn)
                     dn2[t] = 1
                     add("DONE_EARLY", cfg, en, dn2, pc, pd, ("req_at", "REQ-13", t))
                 T = M.total_cycles(cfg)
-                t_dead = E + p["LAT_MAX"] + T + p["DONE_MAX"]
-                if p["DONE_MAX"] > 0 and (F is None or F > t_dead) and t_dead < n:
+                t_dead = E + p["DEPTH"] + T + p["DONE_MAX"]
+                if (p["DONE_MAX"] > 0 and not p["STRICT"] and kw.get("tracked", True)
+                        and (F is None or F > t_dead) and t_dead < n):
                     add("DONE_LATE", cfg, en, [0] * n, pc, pd, ("req_at", "REQ-14", t_dead))
-                # 2.5 random and noise
                 add("RANDOM", cfg, en, [int(rng.random() < 0.1) for _ in en],
                     [rng.getrandbits(1) for _ in en], [rng.getrandbits(1) for _ in en])
                 pc2, pd2, dn2 = list(pc), list(pd), list(dn)
@@ -227,24 +352,20 @@ def main() -> int:
                     pc2[t], pd2[t] = rng.getrandbits(1), rng.getrandbits(1)
                     dn2[t] ^= int(rng.random() < 0.2)
                 add("NOISE", cfg, en, dn2, pc2, pd2)
-                # mixture of two readings
                 pcb, pdb, dnb, _ = legal(rng, cfg, en, E, F, ver, p)
                 s = rng.randrange(n)
                 add("MIX", cfg, en, dn[:s] + dnb[s:], pc[:s] + pcb[s:], pd[:s] + pdb[s:])
-                # 2.6 exclusions
                 if F is not None:
                     x = rng.randrange(F + 1, n + 1)
-                    en2 = en + [0] * (x - n) if x >= n else list(en)
-                    en2 = en2[:x] + [1] * 6
+                    en2 = (en + [0] * (x - n))[:x] + [1] * 6
                     m = len(en2)
-                    add("EXCL_REEN", cfg, en2, [rng.getrandbits(1) for _ in range(m)],
-                        (pc + [0] * m)[:x] + [rng.getrandbits(1) for _ in range(m - x)],
-                        (pd + [0] * m)[:x] + [rng.getrandbits(1) for _ in range(m - x)], ("excl", x))
+                    add("EXCL_REEN", cfg, en2, (dn + [dn[-1]] * m)[:x] + [rng.getrandbits(1) for _ in range(m - x)],
+                        (pc + [pc[-1]] * m)[:x] + [rng.getrandbits(1) for _ in range(m - x)],
+                        (pd + [pd[-1]] * m)[:x] + [rng.getrandbits(1) for _ in range(m - x)], ("excl", x))
                 if p["PREDIV_W"] < 32 and rng.random() < 0.3:
                     cfg2 = dict(cfg, prediv=cfg["prediv"] | (1 << rng.randrange(p["PREDIV_W"], 32)))
                     add("EXCL_PREDIV", cfg2, en, [rng.getrandbits(1) for _ in en],
-                        [rng.getrandbits(1) for _ in en], [rng.getrandbits(1) for _ in en],
-                        ("silent_all",))
+                        [rng.getrandbits(1) for _ in en], [rng.getrandbits(1) for _ in en], ("oob",))
 
             sv = run_sim(tmp, exe, tests)
             stat = {}
@@ -253,14 +374,10 @@ def main() -> int:
                 st = stat.setdefault(kind, [0, 0, 0])      # traces, spec violations, failures
                 st[0] += 1
                 st[1] += r.spec[-1]
+                total += 1
                 cov_req.update(r.req_ids)
                 cov_sid.update(r.silent_ids)
-                err = None
-                for t, row in enumerate(rows):
-                    py = (*r.exp[t], r.spec[t], r.req[t], int(r.sid[t] != 0), r.sid[t])
-                    if row != py:
-                        err = f"cycle {t}: SV {row} != PY {py}"
-                        break
+                err = compare(r, rows)
                 if err is None and want is not None:
                     fv = r.first_viol
                     if want[0] == "clean" and fv is not None:
@@ -273,24 +390,21 @@ def main() -> int:
                                                    or r.sid[t] != r.sid[want[1] - 1]
                                                    for t in range(want[1], len(en))):
                         err = "verdict changed after re-enable"
-                    elif want[0] == "silent_all" and (fv is not None or r.sid[-1] or any(e[0] for e in r.exp)):
+                    elif want[0] == "oob" and not outcome_ok(r, "oob"):
                         err = "verdict produced for unsupported prediv"
                 if err:
                     st[2] += 1
                     bad += 1
                     if bad <= 10:
                         print(f"  FAIL {kind} {ver} {pset} cfg={cfg} en={''.join(map(str, en))}: {err}")
-            line = ", ".join(f"{k} {v[0]} (viol {v[1]}, fail {v[2]})" for k, v in stat.items())
+            line = ", ".join(f"{k} {v[0]} (viol {v[1]}, fail {v[2]})" for k, v in sorted(stat.items()))
             print(f"[{ver:8s}] {pset or 'default'}\n    {line}")
     shutil.rmtree(tmp, ignore_errors=True)
+    print("traces:", total)
     print("REQ ids observed:   ", " ".join(sorted(cov_req)))
     print("silent ids observed:", " ".join(sorted(cov_sid)))
     print("EQUIV OK" if not bad else f"EQUIV FAILED ({bad})")
     return 1 if bad else 0
-
-
-def X_cycle(en):
-    return M._events(en)[2]
 
 
 if __name__ == "__main__":

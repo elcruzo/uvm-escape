@@ -9,7 +9,9 @@ only), data/pattgen.hjson}`.
 1.2 The same files under `artifacts/opentitan_pattgen/earlgrey_1.0.0/`, read as a `diff` against
 master plus the full earlgrey `README.md`.
 
-1.3 `harness/pattgen/INTERFACE.md`, `tools/trace.py`.
+1.3 `harness/pattgen/INTERFACE.md`; `tools/trace.py` (PWM trace reader, read as the style
+reference for `tools/pattgen_trace.py`, which is written by this deliverable and not listed as a
+source).
 
 1.4 PWM worked example, for method and structure only: `spec/requirements.md`,
 `spec/ambiguities.md`, `spec/silent_defaults.md` (opening sections), `spec/AUDIT_01.md` (full),
@@ -39,3 +41,13 @@ different IP and has no bearing on PATTGEN.
 ## 4. Accidental openings
 
 None.
+
+## 5. Revision 2
+
+5.1 Additional file read: `spec_pattgen/AUDIT_01.md` (the audit of revision 1), in full. It
+contains documentation-derived content only.
+
+5.2 The reading of the PWM deliverables under `spec/` recorded in 1.4 was permitted by the
+commissioning brief ("as a worked example") and confirmed in the revision request.
+
+5.3 No forbidden file was opened during the revision. No network access was used.
