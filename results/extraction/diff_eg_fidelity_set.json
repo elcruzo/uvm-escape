@@ -1,0 +1,250 @@
+{
+ "version": "eg",
+ "seed": 20261123,
+ "n_cfg": 110,
+ "per_cfg": 3,
+ "runs": 570,
+ "stats": {
+  "rtl": {
+   "n": 136,
+   "acc": 123,
+   "rej": 13,
+   "derived_verdict": 136,
+   "derived_full": 136,
+   "lifo_full": 136,
+   "hand_full": 136,
+   "hand_oob": 0,
+   "cov_same": 0
+  },
+  "pda_glitch": {
+   "n": 23,
+   "acc": 22,
+   "rej": 1,
+   "derived_verdict": 23,
+   "derived_full": 23,
+   "lifo_full": 23,
+   "hand_full": 23,
+   "hand_oob": 1,
+   "cov_same": 0
+  },
+  "pcl_stretch": {
+   "n": 23,
+   "acc": 23,
+   "rej": 0,
+   "derived_verdict": 23,
+   "derived_full": 23,
+   "lifo_full": 23,
+   "hand_full": 23,
+   "hand_oob": 0,
+   "cov_same": 0
+  },
+  "extra_bit": {
+   "n": 23,
+   "acc": 19,
+   "rej": 4,
+   "derived_verdict": 23,
+   "derived_full": 23,
+   "lifo_full": 23,
+   "hand_full": 23,
+   "hand_oob": 0,
+   "cov_same": 0
+  },
+  "pcl_stretch+chk_prediv [chk_prediv]": {
+   "n": 26,
+   "acc": 3,
+   "rej": 23,
+   "derived_verdict": 26,
+   "derived_full": 26,
+   "lifo_full": 26,
+   "hand_full": 3,
+   "hand_oob": 0,
+   "cov_same": 0
+  },
+  "idle_after_pda": {
+   "n": 23,
+   "acc": 18,
+   "rej": 5,
+   "derived_verdict": 23,
+   "derived_full": 23,
+   "lifo_full": 23,
+   "hand_full": 23,
+   "hand_oob": 0,
+   "cov_same": 0
+  },
+  "idle_after_pcl": {
+   "n": 23,
+   "acc": 20,
+   "rej": 3,
+   "derived_verdict": 23,
+   "derived_full": 23,
+   "lifo_full": 23,
+   "hand_full": 23,
+   "hand_oob": 0,
+   "cov_same": 0
+  },
+  "idle_before_pda": {
+   "n": 23,
+   "acc": 19,
+   "rej": 4,
+   "derived_verdict": 23,
+   "derived_full": 23,
+   "lifo_full": 23,
+   "hand_full": 23,
+   "hand_oob": 0,
+   "cov_same": 0
+  },
+  "idle_before_pcl": {
+   "n": 23,
+   "acc": 2,
+   "rej": 21,
+   "derived_verdict": 23,
+   "derived_full": 23,
+   "lifo_full": 23,
+   "hand_full": 23,
+   "hand_oob": 1,
+   "cov_same": 0
+  },
+  "last_bit_removed": {
+   "n": 23,
+   "acc": 1,
+   "rej": 22,
+   "derived_verdict": 23,
+   "derived_full": 23,
+   "lifo_full": 23,
+   "hand_full": 23,
+   "hand_oob": 0,
+   "cov_same": 0
+  },
+  "pulse_before_enable": {
+   "n": 23,
+   "acc": 4,
+   "rej": 19,
+   "derived_verdict": 23,
+   "derived_full": 23,
+   "lifo_full": 23,
+   "hand_full": 23,
+   "hand_oob": 0,
+   "cov_same": 0
+  },
+  "edge_line0": {
+   "n": 23,
+   "acc": 2,
+   "rej": 21,
+   "derived_verdict": 23,
+   "derived_full": 23,
+   "lifo_full": 23,
+   "hand_full": 23,
+   "hand_oob": 0,
+   "cov_same": 0
+  },
+  "done_never": {
+   "n": 23,
+   "acc": 23,
+   "rej": 0,
+   "derived_verdict": 23,
+   "derived_full": 23,
+   "lifo_full": 23,
+   "hand_full": 23,
+   "hand_oob": 0,
+   "cov_same": 0
+  },
+  "rand_pda": {
+   "n": 23,
+   "acc": 14,
+   "rej": 9,
+   "derived_verdict": 23,
+   "derived_full": 23,
+   "lifo_full": 23,
+   "hand_full": 23,
+   "hand_oob": 0,
+   "cov_same": 0
+  },
+  "rand_pcl": {
+   "n": 22,
+   "acc": 7,
+   "rej": 15,
+   "derived_verdict": 22,
+   "derived_full": 22,
+   "lifo_full": 22,
+   "hand_full": 22,
+   "hand_oob": 0,
+   "cov_same": 0
+  },
+  "en_drop_early": {
+   "n": 22,
+   "acc": 22,
+   "rej": 0,
+   "derived_verdict": 22,
+   "derived_full": 22,
+   "lifo_full": 22,
+   "hand_full": 22,
+   "hand_oob": 0,
+   "cov_same": 0
+  },
+  "early_done": {
+   "n": 22,
+   "acc": 20,
+   "rej": 2,
+   "derived_verdict": 22,
+   "derived_full": 22,
+   "lifo_full": 22,
+   "hand_full": 22,
+   "hand_oob": 0,
+   "cov_same": 0
+  },
+  "stale_stop": {
+   "n": 22,
+   "acc": 18,
+   "rej": 4,
+   "derived_verdict": 22,
+   "derived_full": 22,
+   "lifo_full": 22,
+   "hand_full": 22,
+   "hand_oob": 1,
+   "cov_same": 0
+  },
+  "cd0_early": {
+   "n": 22,
+   "acc": 3,
+   "rej": 19,
+   "derived_verdict": 22,
+   "derived_full": 22,
+   "lifo_full": 22,
+   "hand_full": 22,
+   "hand_oob": 0,
+   "cov_same": 0
+  },
+  "pda_flip": {
+   "n": 22,
+   "acc": 0,
+   "rej": 22,
+   "derived_verdict": 22,
+   "derived_full": 22,
+   "lifo_full": 22,
+   "hand_full": 22,
+   "hand_oob": 1,
+   "cov_same": 0
+  }
+ },
+ "total": {
+  "n": 570,
+  "acc": 363,
+  "rej": 207,
+  "derived_verdict": 570,
+  "derived_full": 570,
+  "lifo_full": 570,
+  "hand_full": 547,
+  "hand_oob": 4,
+  "cov_same": 0
+ },
+ "order_dependent": [],
+ "disagreements": [],
+ "timing": {
+  "trace_generation_s": 2.7,
+  "replay_s": 30.1,
+  "coverage_s": 0.0,
+  "derived_model_s": 12.9,
+  "runs": 570
+ },
+ "coverage_runs": false
+}

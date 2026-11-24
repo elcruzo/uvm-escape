@@ -1,0 +1,791 @@
+{
+ "version": "master",
+ "tag": "fidelity_set",
+ "runs": 570,
+ "files": {
+  "pattgen_monitor.sv": {
+   "points": 127,
+   "completed": 91,
+   "by_category": {
+    "uvm_utility_macro": {
+     "points": 5,
+     "zero": 3
+    },
+    "statement": {
+     "points": 97,
+     "zero": 22
+    },
+    "report_or_check_macro": {
+     "points": 25,
+     "zero": 11
+    }
+   },
+   "lines_with_uncompleted_points": [
+    {
+     "line": 10,
+     "source": "`uvm_component_utils(pattgen_monitor)",
+     "points": 4,
+     "zero": 3,
+     "category": "uvm_utility_macro"
+    },
+    {
+     "line": 41,
+     "source": "virtual task collect_channel_trans(uint channel);",
+     "points": 1,
+     "zero": 1,
+     "category": "statement"
+    },
+    {
+     "line": 42,
+     "source": "bit  bit_data;",
+     "points": 1,
+     "zero": 1,
+     "category": "statement"
+    },
+    {
+     "line": 43,
+     "source": "uint bit_cnt;",
+     "points": 1,
+     "zero": 1,
+     "category": "statement"
+    },
+    {
+     "line": 45,
+     "source": "pattgen_item dut_item;",
+     "points": 1,
+     "zero": 1,
+     "category": "statement"
+    },
+    {
+     "line": 51,
+     "source": "channel, bit_cnt, cfg.length[channel]), UVM_MEDIUM)",
+     "points": 3,
+     "zero": 1,
+     "category": "report_or_check_macro"
+    },
+    {
+     "line": 62,
+     "source": "UVM_HIGH)",
+     "points": 3,
+     "zero": 1,
+     "category": "report_or_check_macro"
+    },
+    {
+     "line": 70,
+     "source": "if (!reset_asserted && !cfg.error_injected[channel]) begin",
+     "points": 2,
+     "zero": 1,
+     "category": "statement"
+    },
+    {
+     "line": 74,
+     "source": "channel, dut_item.sprint()), UVM_MEDIUM)",
+     "points": 3,
+     "zero": 1,
+     "category": "report_or_check_macro"
+    },
+    {
+     "line": 90,
+     "source": "virtual task reset_thread();",
+     "points": 1,
+     "zero": 1,
+     "category": "statement"
+    },
+    {
+     "line": 91,
+     "source": "forever begin",
+     "points": 1,
+     "zero": 1,
+     "category": "statement"
+    },
+    {
+     "line": 92,
+     "source": "@(negedge cfg.vif.rst_ni);",
+     "points": 1,
+     "zero": 1,
+     "category": "statement"
+    },
+    {
+     "line": 93,
+     "source": "reset_asserted = 1'b1;",
+     "points": 1,
+     "zero": 1,
+     "category": "statement"
+    },
+    {
+     "line": 95,
+     "source": "cfg.error_injected = '{default:0};",
+     "points": 1,
+     "zero": 1,
+     "category": "statement"
+    },
+    {
+     "line": 96,
+     "source": "cfg.length         = '{default:0};",
+     "points": 1,
+     "zero": 1,
+     "category": "statement"
+    },
+    {
+     "line": 97,
+     "source": "cfg.channel_done   = '{default:0};",
+     "points": 1,
+     "zero": 1,
+     "category": "statement"
+    },
+    {
+     "line": 98,
+     "source": "@(posedge cfg.vif.rst_ni);",
+     "points": 1,
+     "zero": 1,
+     "category": "statement"
+    },
+    {
+     "line": 99,
+     "source": "reset_asserted = 1'b0;",
+     "points": 1,
+     "zero": 1,
+     "category": "statement"
+    },
+    {
+     "line": 103,
+     "source": "virtual task error_channel_process(uint channel, ref uint bit_cnt, ref pattgen_item item);",
+     "points": 1,
+     "zero": 1,
+     "category": "statement"
+    },
+    {
+     "line": 104,
+     "source": "@(posedge cfg.error_injected[channel]);",
+     "points": 1,
+     "zero": 1,
+     "category": "statement"
+    },
+    {
+     "line": 105,
+     "source": "bit_cnt = 0;",
+     "points": 1,
+     "zero": 1,
+     "category": "statement"
+    },
+    {
+     "line": 107,
+     "source": "channel, item.sprint()), UVM_DEBUG)",
+     "points": 3,
+     "zero": 3,
+     "category": "report_or_check_macro"
+    },
+    {
+     "line": 108,
+     "source": "@(negedge cfg.error_injected[channel]);",
+     "points": 1,
+     "zero": 1,
+     "category": "statement"
+    },
+    {
+     "line": 113,
+     "source": "virtual task monitor_ready_to_end();",
+     "points": 1,
+     "zero": 1,
+     "category": "statement"
+    },
+    {
+     "line": 114,
+     "source": "forever begin",
+     "points": 1,
+     "zero": 1,
+     "category": "statement"
+    },
+    {
+     "line": 115,
+     "source": "@(cfg.vif.pcl_tx, cfg.vif.pda_tx);",
+     "points": 1,
+     "zero": 1,
+     "category": "statement"
+    },
+    {
+     "line": 116,
+     "source": "ok_to_end = (cfg.vif.pcl_tx === {NUM_PATTGEN_CHANNELS{1'b0}}) &&",
+     "points": 1,
+     "zero": 1,
+     "category": "statement"
+    },
+    {
+     "line": 126,
+     "source": "`DV_CHECK_LT_FATAL(channel, NUM_PATTGEN_CHANNELS, \"invalid channel index\")",
+     "points": 5,
+     "zero": 3,
+     "category": "report_or_check_macro"
+    },
+    {
+     "line": 157,
+     "source": "`uvm_info(`gfn, $sformatf(\"monitor: start mon_pcl channel %0d\", channel), UVM_MEDIUM)",
+     "points": 3,
+     "zero": 1,
+     "category": "report_or_check_macro"
+    },
+    {
+     "line": 167,
+     "source": "`DV_CHECK_EQ(free_run_cnt, cfg.div[channel])",
+     "points": 5,
+     "zero": 1,
+     "category": "report_or_check_macro"
+    }
+   ]
+  },
+  "pattgen_scoreboard.sv": {
+   "points": 215,
+   "completed": 135,
+   "by_category": {
+    "uvm_utility_macro": {
+     "points": 4,
+     "zero": 3
+    },
+    "statement": {
+     "points": 162,
+     "zero": 50
+    },
+    "report_or_check_macro": {
+     "points": 49,
+     "zero": 27
+    }
+   },
+   "lines_with_uncompleted_points": [
+    {
+     "line": 8,
+     "source": "`uvm_component_utils(pattgen_scoreboard)",
+     "points": 4,
+     "zero": 3,
+     "category": "uvm_utility_macro"
+    },
+    {
+     "line": 62,
+     "source": "task pattgen_scoreboard::run_phase(uvm_phase phase);",
+     "points": 1,
+     "zero": 1,
+     "category": "statement"
+    },
+    {
+     "line": 63,
+     "source": "super.run_phase(phase);",
+     "points": 1,
+     "zero": 1,
+     "category": "statement"
+    },
+    {
+     "line": 64,
+     "source": "for (uint i = 0; i < NUM_PATTGEN_CHANNELS; i++) begin",
+     "points": 2,
+     "zero": 1,
+     "category": "statement"
+    },
+    {
+     "line": 70,
+     "source": "wait fork;",
+     "points": 1,
+     "zero": 1,
+     "category": "statement"
+    },
+    {
+     "line": 76,
+     "source": "`DV_EOT_PRINT_Q_CONTENTS(pattgen_item, exp_item_q[i])",
+     "points": 4,
+     "zero": 1,
+     "category": "report_or_check_macro"
+    },
+    {
+     "line": 77,
+     "source": "`DV_EOT_PRINT_TLM_FIFO_CONTENTS(pattgen_item, item_fifo[i])",
+     "points": 4,
+     "zero": 3,
+     "category": "report_or_check_macro"
+    },
+    {
+     "line": 81,
+     "source": "function void pattgen_scoreboard::report_phase(uvm_phase phase);",
+     "points": 1,
+     "zero": 1,
+     "category": "statement"
+    },
+    {
+     "line": 82,
+     "source": "string str;",
+     "points": 1,
+     "zero": 1,
+     "category": "statement"
+    },
+    {
+     "line": 83,
+     "source": "super.report_phase(phase);",
+     "points": 1,
+     "zero": 1,
+     "category": "statement"
+    },
+    {
+     "line": 84,
+     "source": "`uvm_info(`gfn, $sformatf(\"%s\", cfg.convert2string()), UVM_DEBUG)",
+     "points": 3,
+     "zero": 3,
+     "category": "report_or_check_macro"
+    },
+    {
+     "line": 85,
+     "source": "if (cfg.en_scb) begin",
+     "points": 2,
+     "zero": 2,
+     "category": "statement"
+    },
+    {
+     "line": 86,
+     "source": "str = {$sformatf(\"\\n*** SCOREBOARD CHECK\\n\")};",
+     "points": 1,
+     "zero": 1,
+     "category": "statement"
+    },
+    {
+     "line": 87,
+     "source": "`uvm_info(`gfn, $sformatf(\"%s\", str), UVM_DEBUG)",
+     "points": 3,
+     "zero": 3,
+     "category": "report_or_check_macro"
+    },
+    {
+     "line": 104,
+     "source": "if (csr == null) begin",
+     "points": 2,
+     "zero": 1,
+     "category": "statement"
+    },
+    {
+     "line": 105,
+     "source": "`uvm_fatal(`gfn, $sformatf(\"Access unexpected addr 0x%0h\", csr_addr))",
+     "points": 3,
+     "zero": 3,
+     "category": "report_or_check_macro"
+    },
+    {
+     "line": 125,
+     "source": "channel_cfg[1].len, channel_cfg[1].reps), UVM_DEBUG)",
+     "points": 3,
+     "zero": 1,
+     "category": "report_or_check_macro"
+    },
+    {
+     "line": 136,
+     "source": "\"prediv_ch1\": begin",
+     "points": 1,
+     "zero": 1,
+     "category": "statement"
+    },
+    {
+     "line": 137,
+     "source": "channel_cfg[1].prediv = ral.prediv_ch1.get_mirrored_value();",
+     "points": 1,
+     "zero": 1,
+     "category": "statement"
+    },
+    {
+     "line": 139,
+     "source": "\"data_ch1_0\": begin",
+     "points": 1,
+     "zero": 1,
+     "category": "statement"
+    },
+    {
+     "line": 140,
+     "source": "channel_cfg[1].data[31:0] = ral.data_ch1[0].get_mirrored_value();",
+     "points": 1,
+     "zero": 1,
+     "category": "statement"
+    },
+    {
+     "line": 142,
+     "source": "\"data_ch1_1\": begin",
+     "points": 1,
+     "zero": 1,
+     "category": "statement"
+    },
+    {
+     "line": 143,
+     "source": "channel_cfg[1].data[63:32] = ral.data_ch1[1].get_mirrored_value();",
+     "points": 1,
+     "zero": 1,
+     "category": "statement"
+    },
+    {
+     "line": 151,
+     "source": "`uvm_info(`gfn, $sformatf(\"\\n  scb: ctrl reg %b\", reg_value[3:0]), UVM_DEBUG);",
+     "points": 3,
+     "zero": 1,
+     "category": "report_or_check_macro"
+    },
+    {
+     "line": 156,
+     "source": "`uvm_info(`gfn, $sformatf(\"\\n  scb: channel %0d is started\", i), UVM_DEBUG)",
+     "points": 3,
+     "zero": 1,
+     "category": "report_or_check_macro"
+    },
+    {
+     "line": 162,
+     "source": "i, channel_cfg[i].convert2string()), UVM_DEBUG)",
+     "points": 3,
+     "zero": 1,
+     "category": "report_or_check_macro"
+    },
+    {
+     "line": 167,
+     "source": "\"intr_test\": begin",
+     "points": 1,
+     "zero": 1,
+     "category": "statement"
+    },
+    {
+     "line": 168,
+     "source": "bit [TL_DW-1:0] intr_en = ral.intr_enable.get_mirrored_value();",
+     "points": 1,
+     "zero": 1,
+     "category": "statement"
+    },
+    {
+     "line": 169,
+     "source": "intr_exp |= item.a_data;",
+     "points": 1,
+     "zero": 1,
+     "category": "statement"
+    },
+    {
+     "line": 170,
+     "source": "if (cfg.en_cov) begin",
+     "points": 2,
+     "zero": 2,
+     "category": "statement"
+    },
+    {
+     "line": 171,
+     "source": "pattgen_intr_e intr;",
+     "points": 1,
+     "zero": 1,
+     "category": "statement"
+    },
+    {
+     "line": 172,
+     "source": "foreach (intr_exp[i]) begin",
+     "points": 2,
+     "zero": 2,
+     "category": "statement"
+    },
+    {
+     "line": 173,
+     "source": "intr = pattgen_intr_e'(i); // cast to enum to get interrupt name",
+     "points": 1,
+     "zero": 1,
+     "category": "statement"
+    },
+    {
+     "line": 174,
+     "source": "cov.intr_test_cg.sample(intr, item.a_data[i], intr_en[i], intr_exp[i]);",
+     "points": 1,
+     "zero": 1,
+     "category": "statement"
+    },
+    {
+     "line": 189,
+     "source": "default: begin",
+     "points": 1,
+     "zero": 1,
+     "category": "statement"
+    },
+    {
+     "line": 190,
+     "source": "`uvm_fatal(`gfn, $sformatf(\"\\n  scb: write to invalid csr: %0s\", csr.get_full_name()))",
+     "points": 3,
+     "zero": 3,
+     "category": "report_or_check_macro"
+    },
+    {
+     "line": 208,
+     "source": "channel_cfg[1].stop, channel_cfg[0].stop), UVM_DEBUG)",
+     "points": 3,
+     "zero": 1,
+     "category": "report_or_check_macro"
+    },
+    {
+     "line": 214,
+     "source": "if (cfg.en_cov) begin",
+     "points": 2,
+     "zero": 1,
+     "category": "statement"
+    },
+    {
+     "line": 215,
+     "source": "cov.intr_cg.sample(intr, intr_en[intr], intr_exp[intr]);",
+     "points": 1,
+     "zero": 1,
+     "category": "statement"
+    },
+    {
+     "line": 216,
+     "source": "cov.intr_pins_cg.sample(intr, cfg.intr_vif.pins[intr]);",
+     "points": 1,
+     "zero": 1,
+     "category": "statement"
+    },
+    {
+     "line": 222,
+     "source": "\"prediv_ch1\", \"data_ch1_0\", \"data_ch1_1\", \"alert_test\": begin",
+     "points": 1,
+     "zero": 1,
+     "category": "statement"
+    },
+    {
+     "line": 225,
+     "source": "default: begin",
+     "points": 1,
+     "zero": 1,
+     "category": "statement"
+    },
+    {
+     "line": 226,
+     "source": "`uvm_fatal(`gfn, $sformatf(\"\\n  scb: read from invalid csr: %0s\", csr.get_full_name()))",
+     "points": 3,
+     "zero": 3,
+     "category": "report_or_check_macro"
+    },
+    {
+     "line": 230,
+     "source": "if (do_read_check) begin",
+     "points": 2,
+     "zero": 1,
+     "category": "statement"
+    },
+    {
+     "line": 232,
+     "source": "$sformatf(\"reg name: %0s\", csr.get_full_name()))",
+     "points": 5,
+     "zero": 5,
+     "category": "statement"
+    },
+    {
+     "line": 238,
+     "source": "task pattgen_scoreboard::compare_trans(uint channel);",
+     "points": 1,
+     "zero": 1,
+     "category": "statement"
+    },
+    {
+     "line": 239,
+     "source": "wait(cfg.clk_rst_vif.rst_n);",
+     "points": 1,
+     "zero": 1,
+     "category": "statement"
+    },
+    {
+     "line": 240,
+     "source": "fork begin : isolation_fork",
+     "points": 1,
+     "zero": 1,
+     "category": "statement"
+    },
+    {
+     "line": 241,
+     "source": "fork",
+     "points": 1,
+     "zero": 1,
+     "category": "statement"
+    },
+    {
+     "line": 242,
+     "source": "wait(!cfg.clk_rst_vif.rst_n);",
+     "points": 1,
+     "zero": 1,
+     "category": "statement"
+    },
+    {
+     "line": 243,
+     "source": "compare_trans_(channel);",
+     "points": 1,
+     "zero": 1,
+     "category": "statement"
+    },
+    {
+     "line": 245,
+     "source": "disable fork;",
+     "points": 1,
+     "zero": 1,
+     "category": "statement"
+    },
+    {
+     "line": 249,
+     "source": "task pattgen_scoreboard::compare_trans_(uint channel);",
+     "points": 1,
+     "zero": 1,
+     "category": "statement"
+    },
+    {
+     "line": 250,
+     "source": "pattgen_item exp_item;",
+     "points": 1,
+     "zero": 1,
+     "category": "statement"
+    },
+    {
+     "line": 251,
+     "source": "pattgen_item dut_item;",
+     "points": 1,
+     "zero": 1,
+     "category": "statement"
+    },
+    {
+     "line": 260,
+     "source": "channel, exp_item.sprint(), dut_item.sprint()))",
+     "points": 3,
+     "zero": 1,
+     "category": "statement"
+    },
+    {
+     "line": 263,
+     "source": "channel, exp_item.sprint(), dut_item.sprint()), UVM_DEBUG)",
+     "points": 3,
+     "zero": 1,
+     "category": "report_or_check_macro"
+    },
+    {
+     "line": 282,
+     "source": "channel, exp_item.sprint()), UVM_DEBUG)",
+     "points": 3,
+     "zero": 1,
+     "category": "report_or_check_macro"
+    },
+    {
+     "line": 284,
+     "source": "`uvm_info(`gfn, $sformatf(\"\\n--> scb: drop exp_item for channel %0d\", channel), UVM_DEBUG)",
+     "points": 3,
+     "zero": 1,
+     "category": "report_or_check_macro"
+    }
+   ]
+  },
+  "pattgen_item.sv": {
+   "points": 79,
+   "completed": 29,
+   "by_category": {
+    "uvm_utility_macro": {
+     "points": 79,
+     "zero": 50
+    }
+   },
+   "lines_with_uncompleted_points": [
+    {
+     "line": 5,
+     "source": "class pattgen_item extends uvm_sequence_item;",
+     "points": 1,
+     "zero": 1,
+     "category": "uvm_utility_macro"
+    },
+    {
+     "line": 8,
+     "source": "`uvm_object_utils_begin(pattgen_item);",
+     "points": 21,
+     "zero": 13,
+     "category": "uvm_utility_macro"
+    },
+    {
+     "line": 9,
+     "source": "`uvm_field_queue_int(data_q, UVM_DEFAULT)",
+     "points": 55,
+     "zero": 35,
+     "category": "uvm_utility_macro"
+    },
+    {
+     "line": 12,
+     "source": "`uvm_object_new",
+     "points": 2,
+     "zero": 1,
+     "category": "uvm_utility_macro"
+    }
+   ]
+  },
+  "pattgen_agent_cfg.sv": {
+   "points": 136,
+   "completed": 2,
+   "by_category": {
+    "statement": {
+     "points": 1,
+     "zero": 0
+    },
+    "uvm_utility_macro": {
+     "points": 135,
+     "zero": 134
+    }
+   },
+   "lines_with_uncompleted_points": [
+    {
+     "line": 24,
+     "source": "`uvm_object_utils_begin(pattgen_agent_cfg)",
+     "points": 21,
+     "zero": 21,
+     "category": "uvm_utility_macro"
+    },
+    {
+     "line": 25,
+     "source": "`uvm_field_int(error_injected,  UVM_DEFAULT)",
+     "points": 26,
+     "zero": 26,
+     "category": "uvm_utility_macro"
+    },
+    {
+     "line": 26,
+     "source": "`uvm_field_sarray_int(polarity, UVM_DEFAULT)",
+     "points": 43,
+     "zero": 43,
+     "category": "uvm_utility_macro"
+    },
+    {
+     "line": 27,
+     "source": "`uvm_field_sarray_int(length,   UVM_DEFAULT)",
+     "points": 43,
+     "zero": 43,
+     "category": "uvm_utility_macro"
+    },
+    {
+     "line": 30,
+     "source": "`uvm_object_new",
+     "points": 2,
+     "zero": 1,
+     "category": "uvm_utility_macro"
+    }
+   ]
+  },
+  "pattgen_channel_cfg.sv": {
+   "points": 35,
+   "completed": 27,
+   "by_category": {
+    "uvm_utility_macro": {
+     "points": 9,
+     "zero": 8
+    },
+    "statement": {
+     "points": 26,
+     "zero": 0
+    }
+   },
+   "lines_with_uncompleted_points": [
+    {
+     "line": 6,
+     "source": "`uvm_object_utils(pattgen_channel_cfg)",
+     "points": 7,
+     "zero": 7,
+     "category": "uvm_utility_macro"
+    },
+    {
+     "line": 7,
+     "source": "`uvm_object_new",
+     "points": 2,
+     "zero": 1,
+     "category": "uvm_utility_macro"
+    }
+   ]
+  }
+ }
+}

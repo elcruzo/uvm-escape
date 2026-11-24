@@ -1,0 +1,14 @@
+{
+ "model": "results/extraction/enumerated_len1_data1_fifo2.json",
+ "oracle": "hand",
+ "transition_cover_words": 56737,
+ "words_run": 56737,
+ "agree": 56737,
+ "outputs": {
+  "A": 17540,
+  "R": 39197
+ },
+ "longest_word": 17,
+ "oracle_seconds": 24.2,
+ "disagreements": []
+}

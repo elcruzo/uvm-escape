@@ -1,0 +1,14 @@
+{
+ "model": "results/extraction/enumerated_len1_data1_fifo2.json",
+ "oracle": "replay",
+ "transition_cover_words": 56737,
+ "words_run": 2000,
+ "agree": 2000,
+ "outputs": {
+  "A": 592,
+  "R": 1408
+ },
+ "longest_word": 17,
+ "oracle_seconds": 133.1,
+ "disagreements": []
+}

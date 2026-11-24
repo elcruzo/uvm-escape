@@ -1,0 +1,731 @@
+{
+ "files": {
+  "pwm": [
+   "artifacts/opentitan_pwm/master/pwm_monitor/pwm_monitor.sv",
+   "artifacts/opentitan_pwm/master/dv/env/pwm_scoreboard.sv"
+  ],
+  "pattgen": [
+   "artifacts/opentitan_pattgen/master/pattgen_agent/pattgen_monitor.sv",
+   "artifacts/opentitan_pattgen/master/dv/env/pattgen_scoreboard.sv"
+  ],
+  "spi_host": [
+   "artifacts/opentitan_spi_host/master/spi_agent/spi_monitor.sv",
+   "artifacts/opentitan_spi_host/master/dv/env/spi_host_scoreboard.sv"
+  ],
+  "csrng": [
+   "artifacts/opentitan_csrng/master/csrng_agent/csrng_monitor.sv",
+   "artifacts/opentitan_csrng/master/push_pull_agent/push_pull_monitor.sv",
+   "artifacts/opentitan_csrng/master/dv/env/csrng_scoreboard.sv"
+  ]
+ },
+ "lines": {
+  "pwm": 834,
+  "pattgen": 478,
+  "spi_host": 1260,
+  "csrng": 1034
+ },
+ "constructs": {
+  "forever loop": {
+   "pwm": {
+    "count": 4,
+    "first": "pwm_monitor.sv:121"
+   },
+   "pattgen": {
+    "count": 6,
+    "first": "pattgen_monitor.sv:46"
+   },
+   "spi_host": {
+    "count": 11,
+    "first": "spi_monitor.sv:42"
+   },
+   "csrng": {
+    "count": 13,
+    "first": "csrng_monitor.sv:46"
+   }
+  },
+  "@(posedge|negedge ...) on a signal": {
+   "pwm": {
+    "count": 0,
+    "first": null
+   },
+   "pattgen": {
+    "count": 8,
+    "first": "pattgen_monitor.sv:80"
+   },
+   "spi_host": {
+    "count": 6,
+    "first": "spi_host_scoreboard.sv:95"
+   },
+   "csrng": {
+    "count": 5,
+    "first": "csrng_monitor.sv:33"
+   }
+  },
+  "@(clocking block) / @(cb)": {
+   "pwm": {
+    "count": 2,
+    "first": "pwm_monitor.sv:133"
+   },
+   "pattgen": {
+    "count": 0,
+    "first": null
+   },
+   "spi_host": {
+    "count": 0,
+    "first": null
+   },
+   "csrng": {
+    "count": 12,
+    "first": "csrng_monitor.sv:114"
+   }
+  },
+  "@(expr) level change, other": {
+   "pwm": {
+    "count": 0,
+    "first": null
+   },
+   "pattgen": {
+    "count": 2,
+    "first": "pattgen_monitor.sv:115"
+   },
+   "spi_host": {
+    "count": 3,
+    "first": "spi_monitor.sv:420"
+   },
+   "csrng": {
+    "count": 0,
+    "first": null
+   }
+  },
+  "# delay (statement)": {
+   "pwm": {
+    "count": 0,
+    "first": null
+   },
+   "pattgen": {
+    "count": 1,
+    "first": "pattgen_monitor.sv:164"
+   },
+   "spi_host": {
+    "count": 4,
+    "first": "spi_host_scoreboard.sv:121"
+   },
+   "csrng": {
+    "count": 0,
+    "first": null
+   }
+  },
+  "fork": {
+   "pwm": {
+    "count": 1,
+    "first": "pwm_scoreboard.sv:105"
+   },
+   "pattgen": {
+    "count": 10,
+    "first": "pattgen_monitor.sv:32"
+   },
+   "spi_host": {
+    "count": 9,
+    "first": "spi_monitor.sv:68"
+   },
+   "csrng": {
+    "count": 6,
+    "first": "csrng_monitor.sv:34"
+   }
+  },
+  "join_none": {
+   "pwm": {
+    "count": 1,
+    "first": "pwm_scoreboard.sv:110"
+   },
+   "pattgen": {
+    "count": 4,
+    "first": "pattgen_monitor.sv:37"
+   },
+   "spi_host": {
+    "count": 1,
+    "first": "spi_host_scoreboard.sv:368"
+   },
+   "csrng": {
+    "count": 4,
+    "first": "csrng_monitor.sv:42"
+   }
+  },
+  "join_any": {
+   "pwm": {
+    "count": 0,
+    "first": null
+   },
+   "pattgen": {
+    "count": 3,
+    "first": "pattgen_monitor.sv:83"
+   },
+   "spi_host": {
+    "count": 3,
+    "first": "spi_monitor.sv:98"
+   },
+   "csrng": {
+    "count": 2,
+    "first": "csrng_monitor.sv:85"
+   }
+  },
+  "join (all)": {
+   "pwm": {
+    "count": 0,
+    "first": null
+   },
+   "pattgen": {
+    "count": 3,
+    "first": "pattgen_monitor.sv:86"
+   },
+   "spi_host": {
+    "count": 5,
+    "first": "spi_monitor.sv:101"
+   },
+   "csrng": {
+    "count": 0,
+    "first": null
+   }
+  },
+  "disable fork": {
+   "pwm": {
+    "count": 0,
+    "first": null
+   },
+   "pattgen": {
+    "count": 3,
+    "first": "pattgen_monitor.sv:84"
+   },
+   "spi_host": {
+    "count": 3,
+    "first": "spi_monitor.sv:99"
+   },
+   "csrng": {
+    "count": 1,
+    "first": "csrng_scoreboard.sv:156"
+   }
+  },
+  "wait fork": {
+   "pwm": {
+    "count": 0,
+    "first": null
+   },
+   "pattgen": {
+    "count": 1,
+    "first": "pattgen_scoreboard.sv:70"
+   },
+   "spi_host": {
+    "count": 0,
+    "first": null
+   },
+   "csrng": {
+    "count": 0,
+    "first": null
+   }
+  },
+  "DV_SPINWAIT / DV_SPINWAIT_EXIT / DV_WAIT": {
+   "pwm": {
+    "count": 0,
+    "first": null
+   },
+   "pattgen": {
+    "count": 0,
+    "first": null
+   },
+   "spi_host": {
+    "count": 2,
+    "first": "spi_monitor.sv:374"
+   },
+   "csrng": {
+    "count": 7,
+    "first": "csrng_monitor.sv:59"
+   }
+  },
+  "wait(cond)": {
+   "pwm": {
+    "count": 1,
+    "first": "pwm_monitor.sv:124"
+   },
+   "pattgen": {
+    "count": 8,
+    "first": "pattgen_monitor.sv:26"
+   },
+   "spi_host": {
+    "count": 17,
+    "first": "spi_monitor.sv:49"
+   },
+   "csrng": {
+    "count": 14,
+    "first": "csrng_monitor.sv:47"
+   }
+  },
+  "TLM analysis fifo declaration": {
+   "pwm": {
+    "count": 1,
+    "first": "pwm_scoreboard.sv:14"
+   },
+   "pattgen": {
+    "count": 1,
+    "first": "pattgen_scoreboard.sv:11"
+   },
+   "spi_host": {
+    "count": 1,
+    "first": "spi_host_scoreboard.sv:16"
+   },
+   "csrng": {
+    "count": 3,
+    "first": "csrng_monitor.sv:20"
+   }
+  },
+  "fifo .get / .peek / .try_get / .used": {
+   "pwm": {
+    "count": 1,
+    "first": "pwm_scoreboard.sv:343"
+   },
+   "pattgen": {
+    "count": 1,
+    "first": "pattgen_scoreboard.sv:254"
+   },
+   "spi_host": {
+    "count": 1,
+    "first": "spi_host_scoreboard.sv:201"
+   },
+   "csrng": {
+    "count": 3,
+    "first": "csrng_monitor.sv:63"
+   }
+  },
+  "analysis port .write": {
+   "pwm": {
+    "count": 1,
+    "first": "pwm_monitor.sv:113"
+   },
+   "pattgen": {
+    "count": 1,
+    "first": "pattgen_monitor.sv:72"
+   },
+   "spi_host": {
+    "count": 11,
+    "first": "spi_monitor.sv:62"
+   },
+   "csrng": {
+    "count": 7,
+    "first": "csrng_monitor.sv:93"
+   }
+  },
+  "mailbox / semaphore / named event": {
+   "pwm": {
+    "count": 0,
+    "first": null
+   },
+   "pattgen": {
+    "count": 0,
+    "first": null
+   },
+   "spi_host": {
+    "count": 2,
+    "first": "spi_host_scoreboard.sv:68"
+   },
+   "csrng": {
+    "count": 0,
+    "first": null
+   }
+  },
+  "queue declaration [$]": {
+   "pwm": {
+    "count": 0,
+    "first": null
+   },
+   "pattgen": {
+    "count": 1,
+    "first": "pattgen_scoreboard.sv:15"
+   },
+   "spi_host": {
+    "count": 7,
+    "first": "spi_monitor.sv:21"
+   },
+   "csrng": {
+    "count": 3,
+    "first": "csrng_scoreboard.sv:19"
+   }
+  },
+  "associative array declaration": {
+   "pwm": {
+    "count": 0,
+    "first": null
+   },
+   "pattgen": {
+    "count": 0,
+    "first": null
+   },
+   "spi_host": {
+    "count": 0,
+    "first": null
+   },
+   "csrng": {
+    "count": 0,
+    "first": null
+   }
+  },
+  "queue / array method (push, pop, size, delete, exists)": {
+   "pwm": {
+    "count": 0,
+    "first": null
+   },
+   "pattgen": {
+    "count": 12,
+    "first": "pattgen_monitor.sv:63"
+   },
+   "spi_host": {
+    "count": 37,
+    "first": "spi_monitor.sv:111"
+   },
+   "csrng": {
+    "count": 24,
+    "first": "csrng_monitor.sv:70"
+   }
+  },
+  "virtual interface access (vif.)": {
+   "pwm": {
+    "count": 15,
+    "first": "pwm_monitor.sv:122"
+   },
+   "pattgen": {
+    "count": 16,
+    "first": "pattgen_monitor.sv:26"
+   },
+   "spi_host": {
+    "count": 48,
+    "first": "spi_monitor.sv:50"
+   },
+   "csrng": {
+    "count": 71,
+    "first": "csrng_monitor.sv:33"
+   }
+  },
+  "uvm_config_db": {
+   "pwm": {
+    "count": 4,
+    "first": "pwm_monitor.sv:57"
+   },
+   "pattgen": {
+    "count": 0,
+    "first": null
+   },
+   "spi_host": {
+    "count": 0,
+    "first": null
+   },
+   "csrng": {
+    "count": 2,
+    "first": "csrng_scoreboard.sv:74"
+   }
+  },
+  "RAL mirror read (get_mirrored_value, `gmv, get_field_val)": {
+   "pwm": {
+    "count": 12,
+    "first": "pwm_scoreboard.sv:145"
+   },
+   "pattgen": {
+    "count": 21,
+    "first": "pattgen_scoreboard.sv:118"
+   },
+   "spi_host": {
+    "count": 57,
+    "first": "spi_host_scoreboard.sv:610"
+   },
+   "csrng": {
+    "count": 16,
+    "first": "csrng_scoreboard.sv:195"
+   }
+  },
+  "RAL predict": {
+   "pwm": {
+    "count": 2,
+    "first": "pwm_scoreboard.sv:147"
+   },
+   "pattgen": {
+    "count": 2,
+    "first": "pattgen_scoreboard.sv:111"
+   },
+   "spi_host": {
+    "count": 2,
+    "first": "spi_host_scoreboard.sv:594"
+   },
+   "csrng": {
+    "count": 5,
+    "first": "csrng_scoreboard.sv:184"
+   }
+  },
+  "RAL lookup by address / name (get_reg_by_offset, get_name)": {
+   "pwm": {
+    "count": 3,
+    "first": "pwm_scoreboard.sv:136"
+   },
+   "pattgen": {
+    "count": 3,
+    "first": "pattgen_scoreboard.sv:103"
+   },
+   "spi_host": {
+    "count": 2,
+    "first": "spi_host_scoreboard.sv:580"
+   },
+   "csrng": {
+    "count": 2,
+    "first": "csrng_scoreboard.sv:177"
+   }
+  },
+  "backdoor / uvm_hdl_read / csr_peek": {
+   "pwm": {
+    "count": 0,
+    "first": null
+   },
+   "pattgen": {
+    "count": 0,
+    "first": null
+   },
+   "spi_host": {
+    "count": 5,
+    "first": "spi_host_scoreboard.sv:404"
+   },
+   "csrng": {
+    "count": 5,
+    "first": "csrng_scoreboard.sv:151"
+   }
+  },
+  "DPI call or import": {
+   "pwm": {
+    "count": 0,
+    "first": null
+   },
+   "pattgen": {
+    "count": 0,
+    "first": null
+   },
+   "spi_host": {
+    "count": 0,
+    "first": null
+   },
+   "csrng": {
+    "count": 1,
+    "first": "csrng_scoreboard.sv:452"
+   }
+  },
+  "`uvm_error": {
+   "pwm": {
+    "count": 0,
+    "first": null
+   },
+   "pattgen": {
+    "count": 1,
+    "first": "pattgen_scoreboard.sv:259"
+   },
+   "spi_host": {
+    "count": 1,
+    "first": "spi_host_scoreboard.sv:123"
+   },
+   "csrng": {
+    "count": 0,
+    "first": null
+   }
+  },
+  "`uvm_fatal": {
+   "pwm": {
+    "count": 6,
+    "first": "pwm_monitor.sv:58"
+   },
+   "pattgen": {
+    "count": 3,
+    "first": "pattgen_scoreboard.sv:105"
+   },
+   "spi_host": {
+    "count": 14,
+    "first": "spi_monitor.sv:94"
+   },
+   "csrng": {
+    "count": 4,
+    "first": "csrng_scoreboard.sv:75"
+   }
+  },
+  "`DV_CHECK* (error or fatal)": {
+   "pwm": {
+    "count": 1,
+    "first": "pwm_scoreboard.sv:265"
+   },
+   "pattgen": {
+    "count": 3,
+    "first": "pattgen_monitor.sv:125"
+   },
+   "spi_host": {
+    "count": 12,
+    "first": "spi_monitor.sv:177"
+   },
+   "csrng": {
+    "count": 10,
+    "first": "csrng_scoreboard.sv:198"
+   }
+  },
+  "`DV_EOT_PRINT* (end-of-test queue check)": {
+   "pwm": {
+    "count": 1,
+    "first": "pwm_scoreboard.sv:118"
+   },
+   "pattgen": {
+    "count": 2,
+    "first": "pattgen_scoreboard.sv:76"
+   },
+   "spi_host": {
+    "count": 3,
+    "first": "spi_host_scoreboard.sv:824"
+   },
+   "csrng": {
+    "count": 0,
+    "first": null
+   }
+  },
+  "uvm_object compare()": {
+   "pwm": {
+    "count": 2,
+    "first": "pwm_scoreboard.sv:358"
+   },
+   "pattgen": {
+    "count": 1,
+    "first": "pattgen_scoreboard.sv:258"
+   },
+   "spi_host": {
+    "count": 0,
+    "first": null
+   },
+   "csrng": {
+    "count": 0,
+    "first": null
+   }
+  },
+  "dynamic allocation (type_id::create, new)": {
+   "pwm": {
+    "count": 4,
+    "first": "pwm_monitor.sv:91"
+   },
+   "pattgen": {
+    "count": 5,
+    "first": "pattgen_monitor.sv:21"
+   },
+   "spi_host": {
+    "count": 19,
+    "first": "spi_monitor.sv:35"
+   },
+   "csrng": {
+    "count": 21,
+    "first": "csrng_monitor.sv:28"
+   }
+  },
+  "$cast / `downcast": {
+   "pwm": {
+    "count": 0,
+    "first": null
+   },
+   "pattgen": {
+    "count": 0,
+    "first": null
+   },
+   "spi_host": {
+    "count": 5,
+    "first": "spi_monitor.sv:254"
+   },
+   "csrng": {
+    "count": 0,
+    "first": null
+   }
+  },
+  "real time ($time, $realtime, time/realtime variable)": {
+   "pwm": {
+    "count": 0,
+    "first": null
+   },
+   "pattgen": {
+    "count": 0,
+    "first": null
+   },
+   "spi_host": {
+    "count": 3,
+    "first": "spi_host_scoreboard.sv:134"
+   },
+   "csrng": {
+    "count": 0,
+    "first": null
+   }
+  },
+  "randomisation in checker ($urandom, randomize, std::randomize)": {
+   "pwm": {
+    "count": 0,
+    "first": null
+   },
+   "pattgen": {
+    "count": 0,
+    "first": null
+   },
+   "spi_host": {
+    "count": 0,
+    "first": null
+   },
+   "csrng": {
+    "count": 0,
+    "first": null
+   }
+  },
+  "coverage sample": {
+   "pwm": {
+    "count": 7,
+    "first": "pwm_scoreboard.sv:246"
+   },
+   "pattgen": {
+    "count": 3,
+    "first": "pattgen_scoreboard.sv:174"
+   },
+   "spi_host": {
+    "count": 16,
+    "first": "spi_host_scoreboard.sv:323"
+   },
+   "csrng": {
+    "count": 5,
+    "first": "push_pull_monitor.sv:119"
+   }
+  },
+  "case on CSR name (string)": {
+   "pwm": {
+    "count": 1,
+    "first": "pwm_scoreboard.sv:152"
+   },
+   "pattgen": {
+    "count": 2,
+    "first": "pattgen_scoreboard.sv:116"
+   },
+   "spi_host": {
+    "count": 0,
+    "first": null
+   },
+   "csrng": {
+    "count": 1,
+    "first": "csrng_scoreboard.sv:190"
+   }
+  },
+  "process handle / disable <label>": {
+   "pwm": {
+    "count": 0,
+    "first": null
+   },
+   "pattgen": {
+    "count": 0,
+    "first": null
+   },
+   "spi_host": {
+    "count": 0,
+    "first": null
+   },
+   "csrng": {
+    "count": 1,
+    "first": "csrng_scoreboard.sv:661"
+   }
+  }
+ }
+}

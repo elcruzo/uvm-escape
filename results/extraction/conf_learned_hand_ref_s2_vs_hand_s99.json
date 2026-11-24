@@ -1,0 +1,16 @@
+{
+ "model": "results/extraction/learned_hand_ref_s2.json",
+ "model_states": 136,
+ "oracle": "hand",
+ "words": 200000,
+ "agree": 200000,
+ "oracle_outputs": {
+  "A": 99722,
+  "R": 47655,
+  "X": 52623
+ },
+ "oracle_runs": 147377,
+ "oracle_seconds": 27.7,
+ "seed": 99,
+ "disagreements": []
+}

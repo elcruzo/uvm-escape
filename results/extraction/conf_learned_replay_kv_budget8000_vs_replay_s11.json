@@ -1,0 +1,112 @@
+{
+ "model": "results/extraction/learned_replay_kv_budget8000.json",
+ "model_states": 46,
+ "oracle": "replay",
+ "words": 1500,
+ "agree": 1481,
+ "oracle_outputs": {
+  "A": 974,
+  "R": 258,
+  "X": 268
+ },
+ "oracle_runs": 1232,
+ "oracle_seconds": 111.1,
+ "seed": 11,
+ "disagreements": [
+  {
+   "word": "00 01 DIS DONE 10 DIS 00 00 11 DONE 10 10 01 EN 11 00 01 DIS 11",
+   "model": "A",
+   "oracle": "R"
+  },
+  {
+   "word": "00 10 DONE 01 DONE 00 11 01 RD0 10 01 DONE 10 EN DONE 10 DONE 11",
+   "model": "A",
+   "oracle": "R"
+  },
+  {
+   "word": "01 11 01 DONE RD0 00 10 01 DIS 10 01 01 RD0 00 RD0 00 10 CD0 DONE 11 01 DONE",
+   "model": "A",
+   "oracle": "R"
+  },
+  {
+   "word": "10 01 CD0 11 10 00 DONE CD0 RD0 RD0 10 00 11 DONE EN 10 RD0 RD0 DONE 00 CD0 01 00 CD0",
+   "model": "A",
+   "oracle": "R"
+  },
+  {
+   "word": "10 DONE 00 RD0 RD0 01 DONE 00 DIS 01 10 CD0 DONE 01 DIS 11 10 00 01 DONE 10 11 00 DIS",
+   "model": "A",
+   "oracle": "R"
+  },
+  {
+   "word": "10 DONE DONE 01 DIS 01 11 00 RD0 DIS 01 11 10 11 01 DIS 10 RD0 00 RD0 01 RD0 01 DONE",
+   "model": "A",
+   "oracle": "R"
+  },
+  {
+   "word": "11 00 11 DIS 11 00 DONE CD0 RD0 CD0 DIS 11 00 DIS DONE 00 10 DIS 10 01 DONE DIS",
+   "model": "A",
+   "oracle": "R"
+  },
+  {
+   "word": "11 CD0 DONE 11 00 DIS 10 00 DONE EN 01 00 RD0 01 10 DIS 00 01 11 10 DONE 10 10",
+   "model": "A",
+   "oracle": "R"
+  },
+  {
+   "word": "11 CD0 EN DONE CD0 RD0 10 11 10 DIS RD0 01 00 DIS 10 00 CD0 01 11 DIS DONE DIS RD0",
+   "model": "R",
+   "oracle": "A"
+  },
+  {
+   "word": "11 DONE EN 10 00 10 DIS 01 CD0 11 RD0 00 01 DIS 10 10 DONE DONE 01 10 00",
+   "model": "A",
+   "oracle": "R"
+  },
+  {
+   "word": "11 EN 01 CD0 CD0 DIS DIS 11 DONE 11 RD0 00 DONE 01 01 10 DIS 11 01 10 11",
+   "model": "A",
+   "oracle": "R"
+  },
+  {
+   "word": "11 RD0 CD0 01 10 EN DIS DONE 11 DONE 11 11 DIS 11 00 11 01 10 10 00 CD0 00 00 DONE",
+   "model": "A",
+   "oracle": "R"
+  },
+  {
+   "word": "DIS 01 10 00 DONE 11 01 RD0 00 EN DIS 00 DIS RD0 00 11 01 00 CD0 RD0 10 DIS DONE",
+   "model": "A",
+   "oracle": "R"
+  },
+  {
+   "word": "DONE 00 DONE DIS DONE 11 DONE 10 01 RD0 01 10 00 01 10 11 DONE 00 00 10 DIS 00",
+   "model": "A",
+   "oracle": "R"
+  },
+  {
+   "word": "DONE 11 00 11 01 01 01 01 RD0 11 00 DIS 11 RD0 11 00 11 DONE DIS 00 CD0 10",
+   "model": "A",
+   "oracle": "R"
+  },
+  {
+   "word": "DONE 11 00 CD0 RD0 DONE 10 RD0 10 11 01 CD0 10 11 DIS 11 00 10 00 10 DONE 10",
+   "model": "A",
+   "oracle": "R"
+  },
+  {
+   "word": "DONE RD0 CD0 CD0 00 10 10 00 EN DIS DONE 01 11 00 11 DONE 01 DIS 10 RD0 CD0 01 01",
+   "model": "A",
+   "oracle": "R"
+  },
+  {
+   "word": "RD0 DIS 10 10 DONE EN 00 RD0 01 11 01 10 DONE 01 10 DIS 01 11 RD0 CD0 01",
+   "model": "A",
+   "oracle": "R"
+  },
+  {
+   "word": "RD0 DONE 10 10 01 10 10 RD0 DONE 00 EN 11 00 DONE DIS DONE 00 11 00",
+   "model": "A",
+   "oracle": "R"
+  }
+ ]
+}
