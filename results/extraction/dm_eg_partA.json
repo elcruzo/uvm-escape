@@ -1,0 +1,570 @@
+{
+ "version": "eg",
+ "seed": 5150002,
+ "scale": 1,
+ "orig": [
+  "20261123:110",
+  "4711001:200"
+ ],
+ "runs": 1950,
+ "models": [
+  "py",
+  "py_lifo",
+  "py_split"
+ ],
+ "stats": {
+  "A_std": {
+   "n": 120,
+   "acc": 74,
+   "py_flagged": 52,
+   "py_verdict": 120,
+   "py_full": 120,
+   "py_unflagged_full": 68,
+   "py_unflagged_bad": 0,
+   "py_lifo_flagged": 52,
+   "py_lifo_verdict": 120,
+   "py_lifo_full": 120,
+   "py_lifo_unflagged_full": 68,
+   "py_lifo_unflagged_bad": 0,
+   "py_split_flagged": 52,
+   "py_split_verdict": 120,
+   "py_split_full": 120,
+   "py_split_unflagged_full": 68,
+   "py_split_unflagged_bad": 0,
+   "rej": 46
+  },
+  "B_mon_pcl": {
+   "n": 60,
+   "rej": 48,
+   "py_flagged": 22,
+   "py_verdict": 60,
+   "py_full": 60,
+   "py_unflagged_full": 38,
+   "py_unflagged_bad": 0,
+   "py_lifo_flagged": 22,
+   "py_lifo_verdict": 60,
+   "py_lifo_full": 60,
+   "py_lifo_unflagged_full": 38,
+   "py_lifo_unflagged_bad": 0,
+   "py_split_flagged": 22,
+   "py_split_verdict": 60,
+   "py_split_full": 60,
+   "py_split_unflagged_full": 38,
+   "py_split_unflagged_bad": 0,
+   "acc": 12
+  },
+  "C_line0": {
+   "n": 50,
+   "rej": 30,
+   "py_flagged": 20,
+   "py_verdict": 50,
+   "py_full": 50,
+   "py_unflagged_full": 30,
+   "py_unflagged_bad": 0,
+   "py_lifo_flagged": 20,
+   "py_lifo_verdict": 50,
+   "py_lifo_full": 50,
+   "py_lifo_unflagged_full": 30,
+   "py_lifo_unflagged_bad": 0,
+   "py_split_flagged": 20,
+   "py_split_verdict": 50,
+   "py_split_full": 50,
+   "py_split_unflagged_full": 30,
+   "py_split_unflagged_bad": 0,
+   "acc": 20
+  },
+  "D_timing": {
+   "n": 100,
+   "rej": 59,
+   "py_flagged": 76,
+   "py_verdict": 100,
+   "py_full": 100,
+   "py_unflagged_full": 24,
+   "py_unflagged_bad": 0,
+   "py_lifo_flagged": 76,
+   "py_lifo_verdict": 100,
+   "py_lifo_full": 100,
+   "py_lifo_unflagged_full": 24,
+   "py_lifo_unflagged_bad": 0,
+   "py_split_flagged": 76,
+   "py_split_verdict": 100,
+   "py_split_full": 100,
+   "py_split_unflagged_full": 24,
+   "py_split_unflagged_bad": 0,
+   "acc": 41
+  },
+  "E_randpins": {
+   "n": 50,
+   "rej": 42,
+   "py_flagged": 18,
+   "py_verdict": 50,
+   "py_full": 50,
+   "py_unflagged_full": 32,
+   "py_unflagged_bad": 0,
+   "py_lifo_flagged": 18,
+   "py_lifo_verdict": 50,
+   "py_lifo_full": 50,
+   "py_lifo_unflagged_full": 32,
+   "py_lifo_unflagged_bad": 0,
+   "py_split_flagged": 18,
+   "py_split_verdict": 50,
+   "py_split_full": 50,
+   "py_split_unflagged_full": 32,
+   "py_split_unflagged_bad": 0,
+   "acc": 8
+  },
+  "F_oob": {
+   "n": 70,
+   "acc": 40,
+   "py_flagged": 54,
+   "py_verdict": 70,
+   "py_full": 70,
+   "py_unflagged_full": 16,
+   "py_unflagged_bad": 0,
+   "py_lifo_flagged": 54,
+   "py_lifo_verdict": 70,
+   "py_lifo_full": 70,
+   "py_lifo_unflagged_full": 16,
+   "py_lifo_unflagged_bad": 0,
+   "py_split_flagged": 54,
+   "py_split_verdict": 60,
+   "py_split_full": 60,
+   "py_split_unflagged_full": 16,
+   "py_split_unflagged_bad": 0,
+   "rej": 30,
+   "py_split_accepts_rejected": 10
+  },
+  "orig_20261123": {
+   "n": 570,
+   "acc": 363,
+   "py_flagged": 231,
+   "py_verdict": 570,
+   "py_full": 570,
+   "py_unflagged_full": 339,
+   "py_unflagged_bad": 0,
+   "py_lifo_flagged": 231,
+   "py_lifo_verdict": 570,
+   "py_lifo_full": 570,
+   "py_lifo_unflagged_full": 339,
+   "py_lifo_unflagged_bad": 0,
+   "py_split_flagged": 231,
+   "py_split_verdict": 570,
+   "py_split_full": 570,
+   "py_split_unflagged_full": 339,
+   "py_split_unflagged_bad": 0,
+   "rej": 207
+  },
+  "orig_4711001": {
+   "n": 930,
+   "acc": 612,
+   "py_flagged": 371,
+   "py_verdict": 930,
+   "py_full": 930,
+   "py_unflagged_full": 559,
+   "py_unflagged_bad": 0,
+   "py_lifo_flagged": 371,
+   "py_lifo_verdict": 930,
+   "py_lifo_full": 930,
+   "py_lifo_unflagged_full": 559,
+   "py_lifo_unflagged_bad": 0,
+   "py_split_flagged": 371,
+   "py_split_verdict": 930,
+   "py_split_full": 930,
+   "py_split_unflagged_full": 559,
+   "py_split_unflagged_bad": 0,
+   "rej": 318
+  }
+ },
+ "total": {
+  "n": 1950,
+  "acc": 1170,
+  "py_flagged": 844,
+  "py_verdict": 1950,
+  "py_full": 1950,
+  "py_unflagged_full": 1106,
+  "py_unflagged_bad": 0,
+  "py_lifo_flagged": 844,
+  "py_lifo_verdict": 1950,
+  "py_lifo_full": 1950,
+  "py_lifo_unflagged_full": 1106,
+  "py_lifo_unflagged_bad": 0,
+  "py_split_flagged": 844,
+  "py_split_verdict": 1940,
+  "py_split_full": 1940,
+  "py_split_unflagged_full": 1106,
+  "py_split_unflagged_bad": 0,
+  "rej": 780,
+  "py_split_accepts_rejected": 10
+ },
+ "disagreements": [
+  {
+   "i": 383,
+   "model": "py_split",
+   "cls": "oob_N2_rd1_cd0",
+   "grp": "F_oob",
+   "chk_prediv": false,
+   "plan": {
+    "at": {
+     "rd1": 25,
+     "cd0": 25
+    }
+   },
+   "flags": [
+    "coincident",
+    "order"
+   ],
+   "replay": {
+    "verdict": "REJECT",
+    "n_items": 0,
+    "n_compared": 0,
+    "n_ignored": 0,
+    "first_err": 44
+   },
+   "replay_files": [
+    "pattgen_scoreboard.sv:249"
+   ],
+   "model_out": {
+    "verdict": "ACCEPT",
+    "n_items": 1,
+    "n_compared": 1,
+    "n_ignored": 0,
+    "first_err": null
+   },
+   "error": null,
+   "items_equal": false
+  },
+  {
+   "i": 390,
+   "model": "py_split",
+   "cls": "oob_N2_rd1_cd0",
+   "grp": "F_oob",
+   "chk_prediv": false,
+   "plan": {
+    "at": {
+     "rd1": 23,
+     "cd0": 23
+    }
+   },
+   "flags": [
+    "coincident",
+    "order"
+   ],
+   "replay": {
+    "verdict": "REJECT",
+    "n_items": 0,
+    "n_compared": 0,
+    "n_ignored": 0,
+    "first_err": 45
+   },
+   "replay_files": [
+    "pattgen_scoreboard.sv:249"
+   ],
+   "model_out": {
+    "verdict": "ACCEPT",
+    "n_items": 1,
+    "n_compared": 1,
+    "n_ignored": 0,
+    "first_err": null
+   },
+   "error": null,
+   "items_equal": false
+  },
+  {
+   "i": 397,
+   "model": "py_split",
+   "cls": "oob_N2_rd1_cd0",
+   "grp": "F_oob",
+   "chk_prediv": false,
+   "plan": {
+    "at": {
+     "rd1": 43,
+     "cd0": 43
+    }
+   },
+   "flags": [
+    "coincident",
+    "order"
+   ],
+   "replay": {
+    "verdict": "REJECT",
+    "n_items": 0,
+    "n_compared": 0,
+    "n_ignored": 0,
+    "first_err": 66
+   },
+   "replay_files": [
+    "pattgen_scoreboard.sv:249"
+   ],
+   "model_out": {
+    "verdict": "ACCEPT",
+    "n_items": 1,
+    "n_compared": 1,
+    "n_ignored": 0,
+    "first_err": null
+   },
+   "error": null,
+   "items_equal": false
+  },
+  {
+   "i": 404,
+   "model": "py_split",
+   "cls": "oob_N2_rd1_cd0",
+   "grp": "F_oob",
+   "chk_prediv": false,
+   "plan": {
+    "at": {
+     "rd1": 23,
+     "cd0": 23
+    }
+   },
+   "flags": [
+    "coincident",
+    "order"
+   ],
+   "replay": {
+    "verdict": "REJECT",
+    "n_items": 0,
+    "n_compared": 0,
+    "n_ignored": 0,
+    "first_err": 39
+   },
+   "replay_files": [
+    "pattgen_scoreboard.sv:249"
+   ],
+   "model_out": {
+    "verdict": "ACCEPT",
+    "n_items": 1,
+    "n_compared": 1,
+    "n_ignored": 0,
+    "first_err": null
+   },
+   "error": null,
+   "items_equal": false
+  },
+  {
+   "i": 411,
+   "model": "py_split",
+   "cls": "oob_N2_rd1_cd0",
+   "grp": "F_oob",
+   "chk_prediv": false,
+   "plan": {
+    "at": {
+     "rd1": 37,
+     "cd0": 37
+    }
+   },
+   "flags": [
+    "coincident",
+    "order"
+   ],
+   "replay": {
+    "verdict": "REJECT",
+    "n_items": 0,
+    "n_compared": 0,
+    "n_ignored": 0,
+    "first_err": 57
+   },
+   "replay_files": [
+    "pattgen_scoreboard.sv:249"
+   ],
+   "model_out": {
+    "verdict": "ACCEPT",
+    "n_items": 1,
+    "n_compared": 1,
+    "n_ignored": 0,
+    "first_err": null
+   },
+   "error": null,
+   "items_equal": false
+  },
+  {
+   "i": 418,
+   "model": "py_split",
+   "cls": "oob_N2_rd1_cd0",
+   "grp": "F_oob",
+   "chk_prediv": false,
+   "plan": {
+    "at": {
+     "rd1": 27,
+     "cd0": 27
+    }
+   },
+   "flags": [
+    "coincident",
+    "order"
+   ],
+   "replay": {
+    "verdict": "REJECT",
+    "n_items": 0,
+    "n_compared": 0,
+    "n_ignored": 0,
+    "first_err": 47
+   },
+   "replay_files": [
+    "pattgen_scoreboard.sv:249"
+   ],
+   "model_out": {
+    "verdict": "ACCEPT",
+    "n_items": 1,
+    "n_compared": 1,
+    "n_ignored": 0,
+    "first_err": null
+   },
+   "error": null,
+   "items_equal": false
+  },
+  {
+   "i": 425,
+   "model": "py_split",
+   "cls": "oob_N2_rd1_cd0",
+   "grp": "F_oob",
+   "chk_prediv": false,
+   "plan": {
+    "at": {
+     "rd1": 51,
+     "cd0": 51
+    }
+   },
+   "flags": [
+    "coincident",
+    "order"
+   ],
+   "replay": {
+    "verdict": "REJECT",
+    "n_items": 0,
+    "n_compared": 0,
+    "n_ignored": 0,
+    "first_err": 68
+   },
+   "replay_files": [
+    "pattgen_scoreboard.sv:249"
+   ],
+   "model_out": {
+    "verdict": "ACCEPT",
+    "n_items": 1,
+    "n_compared": 1,
+    "n_ignored": 0,
+    "first_err": null
+   },
+   "error": null,
+   "items_equal": false
+  },
+  {
+   "i": 432,
+   "model": "py_split",
+   "cls": "oob_N2_rd1_cd0",
+   "grp": "F_oob",
+   "chk_prediv": false,
+   "plan": {
+    "at": {
+     "rd1": 31,
+     "cd0": 31
+    }
+   },
+   "flags": [
+    "coincident",
+    "order"
+   ],
+   "replay": {
+    "verdict": "REJECT",
+    "n_items": 0,
+    "n_compared": 0,
+    "n_ignored": 0,
+    "first_err": 51
+   },
+   "replay_files": [
+    "pattgen_scoreboard.sv:249"
+   ],
+   "model_out": {
+    "verdict": "ACCEPT",
+    "n_items": 1,
+    "n_compared": 1,
+    "n_ignored": 0,
+    "first_err": null
+   },
+   "error": null,
+   "items_equal": false
+  },
+  {
+   "i": 439,
+   "model": "py_split",
+   "cls": "oob_N2_rd1_cd0",
+   "grp": "F_oob",
+   "chk_prediv": false,
+   "plan": {
+    "at": {
+     "rd1": 38,
+     "cd0": 38
+    }
+   },
+   "flags": [
+    "coincident",
+    "order"
+   ],
+   "replay": {
+    "verdict": "REJECT",
+    "n_items": 0,
+    "n_compared": 0,
+    "n_ignored": 0,
+    "first_err": 57
+   },
+   "replay_files": [
+    "pattgen_scoreboard.sv:249"
+   ],
+   "model_out": {
+    "verdict": "ACCEPT",
+    "n_items": 1,
+    "n_compared": 1,
+    "n_ignored": 0,
+    "first_err": null
+   },
+   "error": null,
+   "items_equal": false
+  },
+  {
+   "i": 446,
+   "model": "py_split",
+   "cls": "oob_N2_rd1_cd0",
+   "grp": "F_oob",
+   "chk_prediv": false,
+   "plan": {
+    "at": {
+     "rd1": 32,
+     "cd0": 32
+    }
+   },
+   "flags": [
+    "coincident",
+    "order"
+   ],
+   "replay": {
+    "verdict": "REJECT",
+    "n_items": 0,
+    "n_compared": 0,
+    "n_ignored": 0,
+    "first_err": 49
+   },
+   "replay_files": [
+    "pattgen_scoreboard.sv:249"
+   ],
+   "model_out": {
+    "verdict": "ACCEPT",
+    "n_items": 1,
+    "n_compared": 1,
+    "n_ignored": 0,
+    "first_err": null
+   },
+   "error": null,
+   "items_equal": false
+  }
+ ],
+ "n_disagreements": 10,
+ "replay_seconds": 227.0,
+ "sv_flag_sets": {},
+ "sv_flag_classes": {},
+ "model_seconds": {
+  "py": 37.8,
+  "py_lifo": 37.7,
+  "py_split": 38.9
+ }
+}

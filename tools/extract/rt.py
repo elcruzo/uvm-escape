@@ -20,7 +20,7 @@ restricted to what the four checkers use:
 The order of K2 is one admissible order of the standard, not the order of any simulator.
 Running a trace under both orders and comparing verdicts detects order dependence.
 """
-import collections, heapq, inspect
+import collections, heapq, inspect, sys
 
 # ------------------------------------------------------------------------------------------------
 # Part 1: values
@@ -28,8 +28,15 @@ import collections, heapq, inspect
 PKG = {}
 
 
+CUR_SLOT = "env"       # slot identifier of the running process (set by the kernel)
+
+
 class Frame:
-    pass
+    """Activation record of a translated task or fork scope.  _fn names it by the process slot
+    and the function that created it; the lowering (lower.py) uses the name for state variables."""
+
+    def __init__(self):
+        self._fn = f"{CUR_SLOT}|{sys._getframe(1).f_code.co_name}"
 
 
 class Ref:
@@ -47,7 +54,20 @@ class Fatal(Exception):
 
 
 def s(v, w):
+    if hasattr(v, "sv_signed"):
+        return v.sv_signed(w)
+    if type(v).__name__ == "Signed":
+        return v
     return v - (1 << w) if (v >> (w - 1)) & 1 else v
+
+
+def b2i(x):
+    """Truth value as 0/1; a symbolic value of the lowering passes through."""
+    return x if hasattr(x, "sv_sym") else int(x)
+
+
+def lnot(x):
+    return x.sv_lnot() if hasattr(x, "sv_sym") else int(not x)
 
 
 def sext(v, wa, wn):
@@ -90,7 +110,7 @@ def sformatf(fmt, *args):
     return "".join(out)
 
 
-def cm_size(q): return len(q)
+def cm_size(q): return q.sv_size() if hasattr(q, "sv_size") else len(q)
 def cm_push_back(q, v): q.append(v)
 def cm_push_front(q, v): q.insert(0, v)
 def cm_pop_front(q): return q.pop(0)
@@ -162,10 +182,18 @@ class WaitFork:
 
 
 class Proc:
-    __slots__ = ("pid", "gen", "parent", "children", "state", "cmd", "prev", "group", "name")
+    __slots__ = ("pid", "gen", "parent", "children", "state", "cmd", "prev", "group", "name", "slot")
 
-    def __init__(self, pid, gen, parent, name=""):
+    def __init__(self, pid, gen, parent, name="", branch=0):
         self.pid, self.gen, self.parent, self.name = pid, gen, parent, name
+        # Slot: the static identity of the process (root name, or parent slot / fork location .
+        # branch index, with #k for the k-th simultaneously live instance of one branch).
+        if parent is None:
+            self.slot = name
+        else:
+            base = f"{parent.slot}/{name}.{branch}"
+            k = sum(1 for c in parent.children if c.state not in ("done", "killed") and c.slot.split("#")[0] == base)
+            self.slot = base + (f"#{k}" if k else "")
         self.children, self.state, self.cmd, self.prev, self.group = [], "ready", None, None, None
 
 
@@ -181,10 +209,11 @@ class Sim:
         self.multi_wake = 0        # examinations in which more than one process became ready
         self.ignored_calls = collections.Counter()
         self.max_slices = 200000
+        self.n_slices = 0          # process slices run so far (the binding reads it per phase)
 
     # process creation and termination
-    def spawn(self, gen, parent=None, name=""):
-        p = Proc(len(self.procs), gen, parent, name)
+    def spawn(self, gen, parent=None, name="", branch=0):
+        p = Proc(len(self.procs), gen, parent, name, branch)
         self.procs.append(p)
         if parent is not None:
             parent.children.append(p)
@@ -212,7 +241,9 @@ class Sim:
 
     def _slice(self, p):
         """Run p until it suspends or ends (K1)."""
-        self.cur = p
+        global CUR_SLOT
+        self.cur, CUR_SLOT = p, p.slot
+        self.n_slices += 1
         while True:
             try:
                 cmd = next(p.gen)
@@ -237,7 +268,7 @@ class Sim:
                 heapq.heappush(self.delays, (self.time_ps + cmd.ps, self.seq, p))
                 break
             if isinstance(cmd, Fork):
-                group = [self.spawn(g, p, cmd.loc) for g in cmd.gens]
+                group = [self.spawn(g, p, cmd.loc, bi) for bi, g in enumerate(cmd.gens)]
                 if cmd.kind == "JOIN_NONE" or not group:
                     continue
                 p.state, p.group = "join", group
@@ -248,7 +279,7 @@ class Sim:
                 p.state = "waitfork"
                 break
             raise RuntimeError(f"unknown kernel command {cmd!r}")
-        self.cur = None
+        self.cur, CUR_SLOT = None, "env"
 
     def _examine(self):
         """K2: wake suspended processes whose condition holds."""
@@ -398,7 +429,8 @@ class UvmObject(SvObject):
         The field list of each class is derived by sv2py.py from the macro expansion."""
         for c in type(self).__mro__:
             for f in (c.__dict__.get("_sv_fields") or []):
-                if getattr(self, f) != getattr(rhs, f):
+                a, b = getattr(self, f), getattr(rhs, f)
+                if (a.sv_ne(b) if hasattr(a, "sv_ne") else b.sv_ne(a) if hasattr(b, "sv_ne") else a != b):
                     return 0
         return 1
 
@@ -466,12 +498,12 @@ class TlmAnalysisFifo(UvmComponent):
         self.q.append(t)
 
     def get(self, t=None):
-        if not self.q:
-            yield Wait(lambda: bool(self.q), "uvm_tlm_fifo::get")
+        if b2i(cm_size(self.q) == 0):
+            yield Wait(lambda: b2i(cm_size(self.q) > 0), "uvm_tlm_fifo::get")
         t.set(self.q.pop(0))
 
     def try_get(self, t=None):
-        if not self.q:
+        if b2i(cm_size(self.q) == 0):
             return 0
         t.set(self.q.pop(0))
         return 1
@@ -542,7 +574,10 @@ class Reg(Tolerant, UvmObject):
         return f"{self._blk.get_full_name()}.{self._name}" if self._blk is not None else self._name
 
     def get_mirrored_value(self, fname="", lineno=0):
-        return sum(f.mirror << f.lsb for f in self._fields)
+        v = 0
+        for f in self._fields:          # the fields of a register do not overlap
+            v = v | (f.mirror << f.lsb)
+        return v
 
     def predict(self, value=0, be=-1, kind=0, **k):
         for f in self._fields:

@@ -241,10 +241,10 @@ class Translator:
             m = f" & {(1 << w) - 1:#x}" if w else ""
             return f"(({self.E(n['lhsp'][0])} {BIN[t]} {self.E(n['rhsp'][0])}){m})"
         if t in CMP:
-            return f"int({self.E(n['lhsp'][0])} {CMP[t]} {self.E(n['rhsp'][0])})"
+            return f"rt.b2i({self.E(n['lhsp'][0])} {CMP[t]} {self.E(n['rhsp'][0])})"
         if t in SCMP:
             wa, wb = self.width(n["lhsp"][0]) or 32, self.width(n["rhsp"][0]) or 32
-            return f"int(rt.s({self.E(n['lhsp'][0])}, {wa}) {SCMP[t]} rt.s({self.E(n['rhsp'][0])}, {wb}))"
+            return f"rt.b2i(rt.s({self.E(n['lhsp'][0])}, {wa}) {SCMP[t]} rt.s({self.E(n['rhsp'][0])}, {wb}))"
         raise Unsupported(f"expression {t} at {self.A.loc(n)}")
 
     def e_CONST(self, n):
@@ -302,16 +302,16 @@ class Translator:
         return f"(-{self.E(n['lhsp'][0])} & {(1 << w) - 1:#x})"
 
     def e_LOGNOT(self, n):
-        return f"int(not {self.E(n['lhsp'][0])})"
+        return f"rt.lnot({self.E(n['lhsp'][0])})"
 
     def e_REDOR(self, n):
-        return f"int({self.E(n['lhsp'][0])} != 0)"
+        return f"rt.b2i({self.E(n['lhsp'][0])} != 0)"
 
     def e_LOGAND(self, n):
-        return f"int(bool({self.E(n['lhsp'][0])}) and bool({self.E(n['rhsp'][0])}))"
+        return f"rt.b2i(bool({self.E(n['lhsp'][0])}) and bool({self.E(n['rhsp'][0])}))"
 
     def e_LOGOR(self, n):
-        return f"int(bool({self.E(n['lhsp'][0])}) or bool({self.E(n['rhsp'][0])}))"
+        return f"rt.b2i(bool({self.E(n['lhsp'][0])}) or bool({self.E(n['rhsp'][0])}))"
 
     def e_SHIFTL(self, n):
         w = self.width(n) or 64

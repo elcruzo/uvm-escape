@@ -1,0 +1,433 @@
+{
+ "version": "eg",
+ "max_len": 3,
+ "max_reps": 3,
+ "rounds": 4,
+ "slots": 32,
+ "pcs": 76,
+ "paths": 301,
+ "env_paths": {
+  "clk1": 1,
+  "pins": 1,
+  "act_ie": 1,
+  "act_size": 1,
+  "act_prediv": 1,
+  "act_data0": 1,
+  "act_data1": 1,
+  "act_agent": 2,
+  "act_ctrl": 24,
+  "act_en": 24,
+  "act_rd0": 4,
+  "act_rd1": 98,
+  "act_cd1": 1,
+  "act_clr": 1,
+  "act_dis": 24,
+  "act_cd0": 1,
+  "clk0": 1,
+  "eot": 49
+ },
+ "state_bits": 613,
+ "live_variables": 39,
+ "constant_variables": 40,
+ "dead_variables": 43,
+ "variables": {
+  "ac.channel_done": {
+   "sv": "v0",
+   "width": 2,
+   "reset": 0
+  },
+  "ac.chk_prediv": {
+   "sv": "v1",
+   "width": 2,
+   "reset": 0
+  },
+  "ac.div[0]": {
+   "sv": "v2",
+   "width": 32,
+   "reset": 0
+  },
+  "ac.length[0]": {
+   "sv": "v3",
+   "width": 32,
+   "reset": 0
+  },
+  "ac.polarity": {
+   "sv": "v4",
+   "width": 2,
+   "reset": 0
+  },
+  "clk.clk": {
+   "sv": "v5",
+   "width": 1,
+   "reset": 0
+  },
+  "env/pattgen_scoreboard.sv:141.0|wait_clks._C_clk_rst_if__Vrepeat0__SAPY_": {
+   "sv": "v6",
+   "width": 32,
+   "reset": 0
+  },
+  "mon.reset_asserted": {
+   "sv": "v7",
+   "width": 1,
+   "reset": 0
+  },
+  "monitor.run_phase/pattgen_monitor.sv:32.0#1/pattgen_monitor.sv:52.0/pattgen_monitor.sv:54.0|get_pattgen_bit.stop_thread__OTAB_": {
+   "sv": "v8",
+   "width": 1,
+   "reset": 0
+  },
+  "monitor.run_phase/pattgen_monitor.sv:32.0#1|collect_channel_trans.dut_item__RCAB_.data_q.len": {
+   "sv": "v9",
+   "width": 5,
+   "reset": 0
+  },
+  "monitor.run_phase/pattgen_monitor.sv:32.0/pattgen_monitor.sv:52.0/pattgen_monitor.sv:54.0|get_pattgen_bit.bit_v__PTAB_": {
+   "sv": "v10",
+   "width": 1,
+   "reset": 0
+  },
+  "monitor.run_phase/pattgen_monitor.sv:32.0/pattgen_monitor.sv:52.0/pattgen_monitor.sv:54.0|get_pattgen_bit.stop_thread__OTAB_": {
+   "sv": "v11",
+   "width": 1,
+   "reset": 0
+  },
+  "monitor.run_phase/pattgen_monitor.sv:32.0|collect_channel_trans.bit_cnt__PCAB_": {
+   "sv": "v12",
+   "width": 32,
+   "reset": 0
+  },
+  "monitor.run_phase/pattgen_monitor.sv:32.0|collect_channel_trans.dut_item__RCAB_.data_q.bits": {
+   "sv": "v13",
+   "width": 16,
+   "reset": 0
+  },
+  "monitor.run_phase/pattgen_monitor.sv:32.0|collect_channel_trans.dut_item__RCAB_.data_q.len": {
+   "sv": "v14",
+   "width": 5,
+   "reset": 0
+  },
+  "monitor.run_phase/pattgen_monitor.sv:32.2#1|mon_pcl.free_run_cnt__AXAB_": {
+   "sv": "v15",
+   "width": 32,
+   "reset": 0
+  },
+  "monitor.run_phase/pattgen_monitor.sv:32.2|mon_pcl.free_run_cnt__AXAB_": {
+   "sv": "v16",
+   "width": 32,
+   "reset": 0
+  },
+  "pif.clk_i": {
+   "sv": "v17",
+   "width": 1,
+   "reset": 0
+  },
+  "pif.pcl_tx": {
+   "sv": "v18",
+   "width": 2,
+   "reset": 0
+  },
+  "pif.pda_tx": {
+   "sv": "v19",
+   "width": 2,
+   "reset": 0
+  },
+  "scb.channel_cfg[0].data": {
+   "sv": "v20",
+   "width": 64,
+   "reset": 0
+  },
+  "scb.channel_cfg[0].len": {
+   "sv": "v21",
+   "width": 6,
+   "reset": 0
+  },
+  "scb.channel_cfg[0].reps": {
+   "sv": "v22",
+   "width": 10,
+   "reset": 0
+  },
+  "scb.channel_cfg[0].start": {
+   "sv": "v23",
+   "width": 1,
+   "reset": 0
+  },
+  "scb.channel_cfg[0].stop": {
+   "sv": "v24",
+   "width": 1,
+   "reset": 0
+  },
+  "scb.channel_cfg[1].start": {
+   "sv": "v25",
+   "width": 1,
+   "reset": 0
+  },
+  "scb.exp_item_q[0].len": {
+   "sv": "v26",
+   "width": 2,
+   "reset": 0
+  },
+  "scb.exp_item_q[0].s0.data_q.bits": {
+   "sv": "v27",
+   "width": 16,
+   "reset": 0
+  },
+  "scb.exp_item_q[0].s0.data_q.len": {
+   "sv": "v28",
+   "width": 5,
+   "reset": 0
+  },
+  "scb.exp_item_q[0].s1.data_q.bits": {
+   "sv": "v29",
+   "width": 16,
+   "reset": 0
+  },
+  "scb.exp_item_q[0].s1.data_q.len": {
+   "sv": "v30",
+   "width": 5,
+   "reset": 0
+  },
+  "scb.item_fifo[0].q.len": {
+   "sv": "v31",
+   "width": 2,
+   "reset": 0
+  },
+  "scb.item_fifo[0].q.s0.data_q.bits": {
+   "sv": "v32",
+   "width": 16,
+   "reset": 0
+  },
+  "scb.item_fifo[0].q.s0.data_q.len": {
+   "sv": "v33",
+   "width": 5,
+   "reset": 0
+  },
+  "scb.item_fifo[0].q.s1.data_q.bits": {
+   "sv": "v34",
+   "width": 16,
+   "reset": 0
+  },
+  "scb.item_fifo[0].q.s1.data_q.len": {
+   "sv": "v35",
+   "width": 5,
+   "reset": 0
+  },
+  "scb.item_fifo[0].q.s2.data_q.bits": {
+   "sv": "v36",
+   "width": 16,
+   "reset": 0
+  },
+  "scb.item_fifo[0].q.s2.data_q.len": {
+   "sv": "v37",
+   "width": 5,
+   "reset": 0
+  },
+  "scb.item_fifo[1].q.len": {
+   "sv": "v38",
+   "width": 2,
+   "reset": 0
+  }
+ },
+ "slot_list": [
+  {
+   "index": 0,
+   "slot": "scoreboard.run_phase",
+   "pcs": 1
+  },
+  {
+   "index": 1,
+   "slot": "scoreboard.run_phase/dv_base_scoreboard.sv:26.0",
+   "pcs": 1
+  },
+  {
+   "index": 2,
+   "slot": "scoreboard.run_phase/pattgen_scoreboard.sv:44.0",
+   "pcs": 2
+  },
+  {
+   "index": 3,
+   "slot": "scoreboard.run_phase/pattgen_scoreboard.sv:44.0/pattgen_scoreboard.sv:44.0",
+   "pcs": 2
+  },
+  {
+   "index": 4,
+   "slot": "scoreboard.run_phase/pattgen_scoreboard.sv:44.0/pattgen_scoreboard.sv:44.1",
+   "pcs": 2
+  },
+  {
+   "index": 5,
+   "slot": "scoreboard.run_phase/pattgen_scoreboard.sv:44.0/pattgen_scoreboard.sv:44.0/pattgen_scoreboard.sv:44.0",
+   "pcs": 9
+  },
+  {
+   "index": 6,
+   "slot": "scoreboard.run_phase/pattgen_scoreboard.sv:44.0/pattgen_scoreboard.sv:44.0/pattgen_scoreboard.sv:44.0#1",
+   "pcs": 2
+  },
+  {
+   "index": 7,
+   "slot": "monitor.run_phase/pattgen_monitor.sv:32.0",
+   "pcs": 1
+  },
+  {
+   "index": 8,
+   "slot": "monitor.run_phase/pattgen_monitor.sv:32.1",
+   "pcs": 2
+  },
+  {
+   "index": 9,
+   "slot": "monitor.run_phase/pattgen_monitor.sv:32.2",
+   "pcs": 3
+  },
+  {
+   "index": 10,
+   "slot": "monitor.run_phase/pattgen_monitor.sv:32.0#1",
+   "pcs": 1
+  },
+  {
+   "index": 11,
+   "slot": "monitor.run_phase/pattgen_monitor.sv:32.1#1",
+   "pcs": 2
+  },
+  {
+   "index": 12,
+   "slot": "monitor.run_phase/pattgen_monitor.sv:32.2#1",
+   "pcs": 2
+  },
+  {
+   "index": 13,
+   "slot": "monitor.run_phase/pattgen_monitor.sv:32.0/pattgen_monitor.sv:52.0",
+   "pcs": 2
+  },
+  {
+   "index": 14,
+   "slot": "monitor.run_phase/pattgen_monitor.sv:32.0#1/pattgen_monitor.sv:52.0",
+   "pcs": 2
+  },
+  {
+   "index": 15,
+   "slot": "monitor.run_phase/pattgen_monitor.sv:32.0/pattgen_monitor.sv:52.0/pattgen_monitor.sv:54.0",
+   "pcs": 3
+  },
+  {
+   "index": 16,
+   "slot": "monitor.run_phase/pattgen_monitor.sv:32.0/pattgen_monitor.sv:52.0/pattgen_monitor.sv:54.1",
+   "pcs": 2
+  },
+  {
+   "index": 17,
+   "slot": "monitor.run_phase/pattgen_monitor.sv:32.0/pattgen_monitor.sv:52.0/pattgen_monitor.sv:54.2",
+   "pcs": 3
+  },
+  {
+   "index": 18,
+   "slot": "monitor.run_phase/pattgen_monitor.sv:32.0#1/pattgen_monitor.sv:52.0/pattgen_monitor.sv:54.0",
+   "pcs": 3
+  },
+  {
+   "index": 19,
+   "slot": "monitor.run_phase/pattgen_monitor.sv:32.0#1/pattgen_monitor.sv:52.0/pattgen_monitor.sv:54.1",
+   "pcs": 2
+  },
+  {
+   "index": 20,
+   "slot": "monitor.run_phase/pattgen_monitor.sv:32.0#1/pattgen_monitor.sv:52.0/pattgen_monitor.sv:54.2",
+   "pcs": 3
+  },
+  {
+   "index": 21,
+   "slot": "monitor.run_phase/pattgen_monitor.sv:32.0/pattgen_monitor.sv:52.0/pattgen_monitor.sv:54.0/pattgen_monitor.sv:128.0",
+   "pcs": 2
+  },
+  {
+   "index": 22,
+   "slot": "monitor.run_phase/pattgen_monitor.sv:32.0#1/pattgen_monitor.sv:52.0/pattgen_monitor.sv:54.0/pattgen_monitor.sv:128.0",
+   "pcs": 2
+  },
+  {
+   "index": 23,
+   "slot": "monitor.run_phase/pattgen_monitor.sv:32.0/pattgen_monitor.sv:52.0/pattgen_monitor.sv:54.0/pattgen_monitor.sv:128.0/pattgen_monitor.sv:130.0",
+   "pcs": 3
+  },
+  {
+   "index": 24,
+   "slot": "monitor.run_phase/pattgen_monitor.sv:32.0/pattgen_monitor.sv:52.0/pattgen_monitor.sv:54.0/pattgen_monitor.sv:128.0/pattgen_monitor.sv:130.1",
+   "pcs": 2
+  },
+  {
+   "index": 25,
+   "slot": "monitor.run_phase/pattgen_monitor.sv:32.0#1/pattgen_monitor.sv:52.0/pattgen_monitor.sv:54.0/pattgen_monitor.sv:128.0/pattgen_monitor.sv:130.0",
+   "pcs": 2
+  },
+  {
+   "index": 26,
+   "slot": "monitor.run_phase/pattgen_monitor.sv:32.0#1/pattgen_monitor.sv:52.0/pattgen_monitor.sv:54.0/pattgen_monitor.sv:128.0/pattgen_monitor.sv:130.1",
+   "pcs": 2
+  },
+  {
+   "index": 27,
+   "slot": "env/pattgen_scoreboard.sv:141.0",
+   "pcs": 2
+  },
+  {
+   "index": 28,
+   "slot": "monitor.run_phase/pattgen_monitor.sv:32.2/pattgen_monitor.sv:159.0",
+   "pcs": 2
+  },
+  {
+   "index": 29,
+   "slot": "monitor.run_phase/pattgen_monitor.sv:32.2/pattgen_monitor.sv:159.1",
+   "pcs": 4
+  },
+  {
+   "index": 30,
+   "slot": "monitor.run_phase/pattgen_monitor.sv:32.2#1/pattgen_monitor.sv:159.0",
+   "pcs": 2
+  },
+  {
+   "index": 31,
+   "slot": "monitor.run_phase/pattgen_monitor.sv:32.2#1/pattgen_monitor.sv:159.1",
+   "pcs": 3
+  }
+ ],
+ "micro_steps": {
+  "A": 4,
+  "B": 18,
+  "C": 20,
+  "D": 4,
+  "E": 2,
+  "F": 2
+ },
+ "generated_lines": 13489,
+ "template_lines": 132,
+ "sv_lines": 13648,
+ "unmodelled_paths": {
+  "env: IndexError: pop from empty list": 1,
+  "scoreboard.run_phase/pattgen_scoreboard.sv:44.0/pattgen_scoreboard.sv:44.0/pattgen_scoreboard.sv:44.0: IndexError: pop from empty list": 23,
+  "scoreboard.run_phase/pattgen_scoreboard.sv:44.0/pattgen_scoreboard.sv:44.0/pattgen_scoreboard.sv:44.0#1: IndexError: pop from empty list": 2,
+  "scoreboard.run_phase/pattgen_scoreboard.sv:44.0/pattgen_scoreboard.sv:44.0: Unmodelled: second live instance of fork branch scoreboard.run_phase/pattgen_scoreboard.sv:44.0/pattgen_scoreboard.sv:44.0/pattgen_s": 24
+ },
+ "action_order": [
+  "ie",
+  "size",
+  "prediv",
+  "data0",
+  "data1",
+  "agent",
+  "ctrl",
+  "en",
+  "rd0",
+  "rd1",
+  "cd1",
+  "clr",
+  "dis",
+  "cd0"
+ ],
+ "wake_kinds": {
+  "join": 10,
+  "ev": 26,
+  "waitfork": 1,
+  "wait": 14,
+  "entry": 23,
+  "delay": 2
+ }
+}

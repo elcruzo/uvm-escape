@@ -23,6 +23,8 @@ import replay    # noqa: E402  (plan(): the action schedule of the replay engine
 _GEN = {}
 NS = 1000
 RESET_CYCLES, POST_RESET_IDLE = 4, 4     # replay_tb.sv localparams
+PHASE_MAX = {}                           # measured slices per phase (for the bounds of the lowering)
+SPLIT_ACTIONS = False                    # True: the faulty per-action settle of the first version
 
 
 def gen(version):
@@ -35,6 +37,12 @@ def gen(version):
         spec.loader.exec_module(m)
         _GEN[version] = m
     return _GEN[version]
+
+
+class PattgenIf:
+    """Instance of the interface pattgen_if (variables only; the lowering reads their declared
+    widths from the syntax tree by this name)."""
+    _sv_name = "pattgen_if"
 
 
 class Logger:
@@ -55,7 +63,7 @@ class Bench:
         # interfaces (replay_tb.sv: clk_rst_if, pattgen_if and the four continuous assignments)
         self.clk_rst = G.C_clk_rst_if()
         self.clk_rst.clk, self.clk_rst.rst_n = 0, 0
-        self.pif = rt.Frame()
+        self.pif = PattgenIf()
         self.pif.clk_i, self.pif.rst_ni, self.pif.pcl_tx, self.pif.pda_tx = 0, 0, 0, 0
         # replay_test::build_phase
         self.ral = ral = G.C_pattgen_reg_block("ral")
@@ -87,19 +95,45 @@ class Bench:
         sim.settle()
         self.k = 0     # index of the next rising clock edge (edge k at 5 ns + 10 ns * k)
 
-    def _clk(self, v):
+    def set_clk(self, v):
         self.clk_rst.clk = v
         self.pif.clk_i = v
+
+    def _clk(self, v):
+        self.set_clk(v)
         self.sim.settle()
+
+    def startup(self):
+        """Reset and idle cycles of replay_tb.sv up to, not including, the edge after which the
+        actions of "line -1" run: four edges under reset, release 1 ns after the fourth, three
+        idle cycles.  The state reached here is the reset state of the lowered model."""
+        for k in range(RESET_CYCLES):
+            t = self.posedge()
+            self.after_actions(t)
+            if k == RESET_CYCLES - 1:       # "#1 rst_n = 1'b1" after the fourth edge
+                self.clk_rst.rst_n, self.pif.rst_ni = 1, 1
+                self.sim.settle()
+            self.negedge(t)
+        for _ in range(POST_RESET_IDLE - 1):
+            t = self.posedge()
+            self.after_actions(t)
+            self.negedge(t)
+
+    def _phase(self, name, n0):
+        """Slices run in one phase of the within-cycle schedule (maximum per phase: PHASE_MAX)."""
+        PHASE_MAX[name] = max(PHASE_MAX.get(name, 0), self.sim.n_slices - n0)
+        return self.sim.n_slices
 
     def posedge(self, pins=None):
         t = (5 + 10 * self.k) * NS
+        n = self.sim.n_slices
         self.sim.advance(t)
         self._clk(1)                       # active region: processes waiting for the clock
+        n = self._phase("A", n)
         if pins is not None:               # NBA region: the two pin flops
-            self.pif.pcl_tx = rt.ins(self.pif.pcl_tx, 0, 1, pins[0])
-            self.pif.pda_tx = rt.ins(self.pif.pda_tx, 0, 1, pins[1])
+            self.set_pins(pins[0], pins[1])
             self.sim.settle()
+            n = self._phase("B", n)
         # "#1" of drive_trace.  A "#1" issued by a checker process after the pin update of this
         # edge expires at the same time; the testbench process was suspended first and resumes
         # first (time-wheel order of the replay), so the caller performs the actions of the line
@@ -109,11 +143,21 @@ class Bench:
         return t
 
     def after_actions(self, t):
+        n = self.sim.n_slices
         self.sim.advance(t + 1 * NS)
+        self._phase("D", n)
+
+    def set_pins(self, pcl, pda):
+        # replay_tb.sv: pcl_tx_o[0] / pda_tx_o[0] from the trace; the channel-1 pins are constant 0
+        self.pif.pcl_tx = pcl
+        self.pif.pda_tx = pda
 
     def negedge(self, t):
+        n = self.sim.n_slices
         self.sim.advance(t + 5 * NS)
+        n = self._phase("E", n)
         self._clk(0)
+        self._phase("F", n)
 
     def ctrl_value(self, enable):
         c, r = self.cfg, self.ral.ctrl
@@ -121,47 +165,114 @@ class Bench:
                (c["inact_pcl"] << r.inactive_level_pcl_ch0.get_lsb_pos()) | \
                (c["inact_pda"] << r.inactive_level_pda_ch0.get_lsb_pos())
 
-    def action(self, name):
-        c, ral, scb, sim, rn, ac = self.cfg, self.ral, self.scb, self.sim, self.rn, self.agent_cfg
+    def action_gen(self, name):
+        """One sequence-side action as a task (replay_tb.sv do_action).  It consumes no time."""
+        c, ral, scb, rn, ac = self.cfg, self.ral, self.scb, self.rn, self.agent_cfg
         done = 1 << ral.intr_state.done_ch0.get_lsb_pos()
-        wr = lambda reg, v: sim.call(scb.tl_write(rn, reg.get_address(), v))   # noqa: E731
-        rd = lambda reg, v: sim.call(scb.tl_read(rn, reg.get_address(), v))    # noqa: E731
+        wr = lambda reg, v: rt.ycall(scb.tl_write(rn, reg.get_address(), v))   # noqa: E731
+        rd = lambda reg, v: rt.ycall(scb.tl_read(rn, reg.get_address(), v))    # noqa: E731
         if name == "ie":
-            wr(ral.intr_enable, 0xffffffff)
+            yield from wr(ral.intr_enable, 0xffffffff)
         elif name == "size":
-            wr(ral.size, ((c["len"] & 0x3f) << ral.size.len_ch0.get_lsb_pos()) |
-               ((c["reps"] & 0x3ff) << ral.size.reps_ch0.get_lsb_pos()))
+            yield from wr(ral.size, ((c["len"] & 0x3f) << ral.size.len_ch0.get_lsb_pos()) |
+                          ((c["reps"] & 0x3ff) << ral.size.reps_ch0.get_lsb_pos()))
         elif name == "prediv":
-            wr(ral.prediv_ch0, c["prediv"] & 0xffffffff)
+            yield from wr(ral.prediv_ch0, c["prediv"] & 0xffffffff)
         elif name == "data0":
-            wr(ral.data_ch0[0], c["data"] & 0xffffffff)
+            yield from wr(ral.data_ch0[0], c["data"] & 0xffffffff)
         elif name == "data1":
-            wr(ral.data_ch0[1], (c["data"] >> 32) & 0xffffffff)
+            yield from wr(ral.data_ch0[1], (c["data"] >> 32) & 0xffffffff)
         elif name in ("ctrl", "dis"):
-            wr(ral.ctrl, self.ctrl_value(0))
+            yield from wr(ral.ctrl, self.ctrl_value(0))
         elif name == "agent":               # pattgen_base_vseq::update_pattgen_agent_cfg
             ac.polarity = rt.ins(ac.polarity, 0, 1, c["polarity"])
             ac.length[0] = ((c["len"] + 1) * (c["reps"] + 1)) & 0xffffffff
             if self.chk_prediv:
                 ac.div[0] = 2 * (c["prediv"] + 1)
                 ac.chk_prediv = rt.ins(ac.chk_prediv, 0, 1, 1)
-            sim.settle()
         elif name == "en":
-            wr(ral.ctrl, self.ctrl_value(1))
+            yield from wr(ral.ctrl, self.ctrl_value(1))
         elif name == "rd1":
-            rd(ral.intr_state, done)
+            yield from rd(ral.intr_state, done)
         elif name == "cd1":
             ac.channel_done = 0b01
-            sim.settle()
         elif name == "clr":
-            wr(ral.intr_state, done)
+            yield from wr(ral.intr_state, done)
         elif name == "cd0":
             ac.channel_done = 0b00
-            sim.settle()
         elif name == "rd0":
-            rd(ral.intr_state, 0)
+            yield from rd(ral.intr_state, 0)
         else:
             raise ValueError(name)
+
+    def line_actions(self, names):
+        """All actions of one trace line.  replay_tb.sv:300-305 executes them in ONE loop of ONE
+        process, and none consumes time, so no checker process runs between two actions of a line.
+        Correction of 2026-11-24 (docs/AUDIT_EXTRACTION.md Section 4.1): the first version of this
+        binding ran every action as a process of its own and settled after each; the monitor then
+        observed channel_done = 1 between `cd1` and `cd0` of one line.  SPLIT_ACTIONS = True
+        restores that faulty behaviour for the before/after measurement only."""
+        if not names:
+            return
+        if SPLIT_ACTIONS:
+            for a in names:
+                self.sim.call(self.action_gen(a))
+            return
+
+        def proc():
+            for a in names:
+                yield from self.action_gen(a)
+        n = self.sim.n_slices
+        self.sim.call(proc(), "env.line")
+        self._phase("C", n - 1)             # the action process itself is not a checker slice
+
+
+CHECKER = ("env.scoreboard", "env.m_pattgen_agent")
+
+
+def classify_report(sev, who, rid, msg):
+    """Events that the verdict and the counters of replay_tb.sv's verdict_catcher derive from one
+    report: err (an error or fatal of the checker), cmp (one execution of compare()), drop (an
+    expectation dropped), harness (an error outside the checker)."""
+    out = []
+    if sev in ("ERROR", "FATAL"):
+        out.append("err" if any(s in who or s in rid for s in CHECKER) else "harness")
+        if "env.scoreboard" in who and "item mismatch!" in msg:
+            out.append("cmp")
+    elif sev == "INFO" and "env.scoreboard" in who:
+        if "item match!" in msg:
+            out.append("cmp")
+        if "drop exp_item" in msg:
+            out.append("drop")
+    return out
+
+
+def scenario_flags(actions, version):
+    """Out-of-scenario flag of the derived model (as cfg_oob / scn_oob of the hand ports).
+    The binding reproduces the REPLAY testbench for any plan; a flagged run is one that the
+    regression's sequences cannot produce, for which agreement with the replay says nothing about
+    the real bench.  Reasons:
+      order       replay.order_warnings: the actions depart from the statement order of
+                  pattgen_base_vseq (also raised when a configuration action is absent)
+      coincident  more than one register access or channel_done assignment on one line besides the
+                  pair rd1+cd1 (FIDELITY.md Section 6.2, N1 and N2: the sequence separates them by
+                  at least one bus access)
+      repeated    the same action more than once on one line"""
+    flags = set()
+    if replay.order_warnings(actions, version):
+        flags.add("order")
+    by_line = {}
+    for line, name in actions:
+        by_line.setdefault(line, []).append(name)
+    for line, names in by_line.items():
+        if line < 0:
+            continue
+        if len(set(names)) != len(names):
+            flags.add("repeated")
+        rest = [n for n in names if n != "cd1"] if "rd1" in names else list(names)
+        if len(rest) > 1:
+            flags.add("coincident")
+    return sorted(flags)
 
 
 def run(version, trace, plan_kw=None, chk_prediv=False, order="fifo", full=False, snapshot=None):
@@ -172,28 +283,16 @@ def run(version, trace, plan_kw=None, chk_prediv=False, order="fifo", full=False
     for line, name in actions:
         by_line.setdefault(line, []).append(name)
     try:
-        for k in range(RESET_CYCLES):
-            t = b.posedge()
-            b.after_actions(t)
-            if k == RESET_CYCLES - 1:       # "#1 rst_n = 1'b1" after the fourth edge
-                b.clk_rst.rst_n, b.pif.rst_ni = 1, 1
-                sim.settle()
-            b.negedge(t)
-        t = None
-        for _ in range(POST_RESET_IDLE):
-            t = b.posedge()
-            last = _ == POST_RESET_IDLE - 1
-            if last:
-                for a in by_line.get(-1, []):
-                    b.action(a)
-            b.after_actions(t)
-            b.negedge(t)
+        b.startup()
+        t = b.posedge()                      # the fourth idle edge; actions of line -1 follow it
+        b.line_actions(by_line.get(-1, []))
+        b.after_actions(t)
+        b.negedge(t)
         for i in range(n):
             c = trace.cycles[i]
             t = b.posedge((c[replay.T.PCL], c[replay.T.PDA]))
             sim.stamp = i
-            for a in by_line.get(i, []):
-                b.action(a)
+            b.line_actions(by_line.get(i, []))
             b.after_actions(t)
             b.negedge(t)
         if snapshot is not None:              # state after the last line, before the end of test
@@ -212,7 +311,8 @@ def run(version, trace, plan_kw=None, chk_prediv=False, order="fifo", full=False
                n_items=len(b.logger.items), n_compared=n_matched + n_mismatch, n_matched=n_matched,
                n_ignored=sum("drop exp_item" in r["msg"] for r in scb_msgs if r["sev"] == "INFO"),
                first_err=min((r["stamp"] for r in chk), default=None), items=list(b.logger.items),
-               files=sorted({r["file"] for r in chk}), multi_wake=sim.multi_wake)
+               files=sorted({r["file"] for r in chk}), multi_wake=sim.multi_wake,
+               oos=scenario_flags(actions, version))
     if full:
         res["reports"] = [r for r in sim.reports if r["sev"] != "INFO"]
         res["sim"] = sim

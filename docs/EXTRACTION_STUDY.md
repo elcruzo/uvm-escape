@@ -1,6 +1,6 @@
 # EXTRACTION_STUDY: deriving the checker model from the UVM source
 
-Date: 2026-11-24. Status: design study with a working spike; not audited (`AGENTS.md`
+Date: 2026-11-24. Status: design study with a working spike; examined by `docs/AUDIT_EXTRACTION.md`; the corrections that the audit requires are applied in place and listed in Section 9 (`AGENTS.md`
 Section 3.4, rule 1: an independent examination is outstanding). Scope of the spike: OpenTitan
 PATTGEN, `master` (d19cc6e4), channel 0, with one differential run on `earlgrey_1.0.0`. Evidence labels follow `AGENTS.md` Section 3.1; a
 statement followed by a command or a `file:line` is *verified*, statements about external work
@@ -18,6 +18,8 @@ written.
 5. Spike results
 6. Recommendation
 7. Open questions
+8. Lowering to a transition system: design of stage 1
+9. Corrections after the independent audit
 
 ## 1. Question and method
 
@@ -126,7 +128,7 @@ elaborated numbers for PATTGEN.
 | `$cast` / `` `downcast `` | 0 | 0 | 5 (`spi_monitor.sv:254`) | 0 |
 | Randomisation inside the checker | 0 | 0 | 0 | 0 |
 | Coverage `sample` | 7 | 3 | 16 | 5 |
-| `process::` handle, `disable <label>` | 0 | 0 | 0 | 1 (`csrng_scoreboard.sv:661`) |
+| `process::` handle, `disable <label>` | 0 | 0 | 0 | 0 (corrected 2026-11-24, Section 9, C8: the earlier count of 1 at `csrng_scoreboard.sv:661` was a message string containing "disable during") |
 
 Bounds of the dynamic containers, as chosen by the hand ports (the checker sources state no
 bound):
@@ -198,29 +200,29 @@ contains several.
 | Backdoor read, `uvm_hdl_read` | Additional free input, tied to the design signal in `conf_rtl` or to a trace column. | The binding of each path to a signal. | Derivation from the checker source alone. |
 | DPI call (CSRNG AES) | Uninterpreted function or a tag abstraction. | The abstraction and its soundness argument. | Yes: the function body. |
 | `` `uvm_error ``, `` `DV_CHECK ``, `` `uvm_fatal `` | `chk_err` output; a fatal is an absorbing state. | Whether the bench stops at the first error (SPI Host P4). | None. |
-| Inputs written by the sequence (`cfg.channel_done`, `cfg.length`), TL-UL access times | Free inputs with scenario assumptions. This is the environment binding. | Yes, per IP (Section 5.2: 230 lines for PATTGEN). | Derivation from the checker classes; the sequence is other source. |
+| Inputs written by the sequence (`cfg.channel_done`, `cfg.length`), TL-UL access times | Free inputs with scenario assumptions. This is the environment binding. | Yes, per IP (Section 5.2.4: 318 hand-written lines specific to PATTGEN, beside 523 hand-written lines of scheduler model and library stubs) (corrected 2026-11-24, Section 9, C2). | Derivation from the checker classes; the sequence is other source. |
 
-**Guarantee.** The model is the image of the unmodified source under a translator and a
-scheduler model, both shared by all IPs. The per-IP trusted base shrinks from "one person's
-reading of the checker" to the environment binding and the annotations. Statement for a paper:
-"The checker model is generated from the elaborated syntax tree of the original classes; *n*
-statements are translated and none is written by hand; the translator and the scheduler model
-are validated by replay of *m* traces on the original classes." This is a tested translation,
-not a verified one.
+**Guarantee.** The statements of the checker classes are the image of the unmodified source
+under a translator. The model additionally consists of a hand-written scheduler model, hand-written
+library stubs and a hand-written environment binding (line counts: Section 5.2.4). The trusted
+base does not shrink to "the binding and the annotations": it is the kernel, the stubs, the
+binding and the replay testbench that the binding transcribes (corrected 2026-11-24, Section 9, C3; the earlier text
+said that the per-IP trusted base shrinks to the binding and the annotations). Statement for a
+paper: Section 9.3. This is a tested translation, not a verified one.
 
-**Effort per new IP.** HYPOTHESIS (test: stage 2 of Section 6.3): one day or less for binding,
-annotations and new library stubs, against days for a hand port.
+**Effort per new IP.** Not established. The earlier figure "one day or less" had no supporting
+evidence and is withdrawn (corrected 2026-11-24, Section 9, C4); measured costs: Section 6.3.
 
 **Fault classes.**
 
 | Class | Effect of route A |
 |---|---|
-| F-a | Eliminated for base classes inside the translation boundary: their code is translated and executed (measured: `dv_base_scoreboard::monitor_reset` and `pattgen_scoreboard::reset` ran in the derived model). Left: sequence-side behaviour (`csr_update` skips), which belongs to the binding. |
-| F-b | Not eliminated. Made explicit: the order is a parameter of the scheduler model, and a trace whose verdict changes with the order is detected by running both (measured: 0 of 2,070). One fault of this class occurred in the spike's binding (Section 5.2.6, row 3). |
-| F-c | Becomes an explicit parameter (initial pin values); cannot be forgotten silently. |
-| F-d | Delays are kept as delays against the stated time base (measured: the `#1` period check of `mon_pcl`, which the hand port does not model, agreed on all runs). Left: the choice of the time base. |
+| F-a | Relocated, not removed (corrected 2026-11-24, Section 9, C3; earlier: "Eliminated for base classes inside the translation boundary"). The code of the base classes inside the boundary is translated and executed (`dv_base_scoreboard::monitor_reset`, `pattgen_scoreboard::reset`), but its inputs (clock, reset, pin values at time 0, `en_monitor`, the monitor's `cfg` handle) are set by the hand-written binding. |
+| F-b | Not eliminated; it lies in the hand-written kernel and binding. The comparison of two wake-up orders permutes wake-ups, not slice boundaries, and did not detect the binding fault of Section 9.1 (corrected 2026-11-24, Section 9, C1, C3). Two faults of this class occurred in the binding (Section 5.2.6, row 3; Section 9.1). |
+| F-c | Relocated: the pin values before line 0 are a hand-written line of the binding (corrected 2026-11-24, Section 9, C3). |
+| F-d | Delays are kept as delays against the stated time base (measured: the `#1` period check of `mon_pcl`, which the hand port does not model, agreed on all runs). The time base and the order of coinciding `#1` resumptions are hand-written in the binding (corrected 2026-11-24, Section 9, C3). |
 | F-e | Left. DPI bodies and unbounded data need an abstraction that a person designs. |
-| F-f | Reduced. Every bound introduced by the lowering has a mechanical overflow flag. Left: scenario assumptions of the binding. |
+| F-f | Not reduced in the executable model: it carried no scenario flag when the audit examined it (corrected 2026-11-24, Section 9, C5; earlier: "Reduced"). A flag was added (Section 9.1, item 5); the lowered model raises a flag at every bound (Section 8). |
 
 **Scalability limit.** The UVM library boundary: PATTGEN needs stubs for 57 distinct library
 call targets (measured). SPI Host and CSRNG add clocking blocks, named events, `DV_SPINWAIT`
@@ -262,7 +264,7 @@ Measured in Section 5.3 on the smallest possible scenario (2-bit pattern, one co
 | What the user supplies | The input alphabet; a bound that makes the language regular (measured: without "at most one enable write" the expectation queue is unbounded); one automaton per configuration value. Data (pattern bits, lengths) needs register automata; the available theories are equalities on scalars (Section 4, item 18). |
 | Effort per new IP | Alphabet and oracle wrapper: about a day. Machine time: hours per scenario at replay speed, and it grows with the alphabet times the square of the state count. |
 | Fault classes | None is introduced by a reader, but none is excluded either: a missed state is an unflagged error of the same kind as F-f. |
-| Scalability limit | Reached at the first scenario (Section 5.3). |
+| Scalability limit | No correct model was obtained with random-walk equivalence testing at up to 7.8 x 10^5 queries on the smallest scenario (Section 5.3). An equivalence test with a completeness bound (W-method) was not tried (corrected 2026-11-24, Section 9, C7; earlier: "Reached at the first scenario"). |
 | Main risk | A wrong model that passes every test applied to it. |
 
 ### 3.4 Route D: written port with mechanical validation (today's process)
@@ -425,7 +427,7 @@ Written by hand for PATTGEN:
 
 | Item | Size | Content |
 |---|---|---|
-| `tools/extract/derived_pattgen.py` | 232 lines | The environment binding: object construction and connection (what `replay_env` and `replay_test` do), clock, reset, the two pin flops, the fourteen sequence-side actions of `replay_tb.sv`. The action schedule is `replay.plan` of the replay engine, imported. |
+| `tools/extract/derived_pattgen.py` | 232 lines when the audit counted; with the 77 lines it imports from `harness/replay_pattgen/replay.py` (`CODE`, `ORDER`, `WRAP_LINES`, `plan`) and the 9 entry-point lines of `sv2py.py`: **318 hand-written lines specific to PATTGEN** (corrected 2026-11-24, Section 9, C2) | The environment binding: object construction and connection (what `replay_env` and `replay_test` do), clock, reset, the two pin flops, the fourteen sequence-side actions of `replay_tb.sv`. The action schedule is `replay.plan` of the replay engine, imported. |
 | `ROOTS`, `BOUNDARY` | 16 entries; one pattern | Entry points and translation boundary. |
 | Annotations | 4 | Pin values before line 0 (0); clock period and action phase (10 ns, +1 ns); order of two `#1` resumptions that fall on the same time (Section 5.2.6); `get_predicted_mask` = 0. |
 
@@ -474,6 +476,8 @@ line stamp of the first checker report, and every item (line, length, bits).
 3. No run depends on the kernel's wake-up order (`fifo` against `lifo`: 0 of 2,070 differ).
 4. Speed: 44 to 46 runs per second in one Python process (13.0 s for 570 runs, 20.0 s for 930),
    against 13 to 15 runs per second for the replay with two workers (37.2 s, 72.7 s).
+   **Corrected 2026-11-24 (Section 9.1, C1):** items 1 and 3 hold for this stimulus only. On the
+   examiner's 900 fresh runs the model as delivered agreed on 875; the cause was the binding.
 5. Scope of the statement: it is a statement about the monitor and scoreboard classes under the
    replay bench (`harness/replay_pattgen/README.md` Section 2), with the action lines as inputs.
    It inherits every limit of that bench: one channel, one pattern per trace, no reset after
@@ -483,14 +487,14 @@ line stamp of the first checker report, and every item (line, length, bits).
 
 | # | Fault | How it showed | Class |
 |---|---|---|---|
-| 1 | Nine translator and stub gaps: node types `EQWILD`, `CASTDYNAMIC`, `CEXPR`; `super.new`; factory `create` passing three arguments to a one-argument constructor; data members of library base classes without a value; associative-array traversal; queue `clear`; a keyword clash in the stub dispatcher | Each as an exception at translation or at the first run. None produced a wrong verdict. | Tool defect, loud |
+| 1 | Nine translator and stub gaps: node types `EQWILD`, `CASTDYNAMIC`, `CEXPR`; `super.new`; factory `create` passing three arguments to a one-argument constructor; data members of library base classes without a value; associative-array traversal; queue `clear`; a keyword clash in the stub dispatcher | Each as an exception at translation or at the first run. None produced a wrong verdict. | Tool defect, loud. Not every gap is loud: the `Tolerant` stubs ignore any undefined method silently (18 distinct calls in one PATTGEN run; audit Section 2.3, item 9) (corrected 2026-11-24, Section 9, C6) |
 | 2 | The monitor's `cfg` handle was not set | Exception at the first run. In the real bench `dv_base_agent::build_phase` sets it; the binding does it by hand. | Binding |
 | 3 | First-report line stamp one line early in the 23 `chk_prediv` rejections of the first smoke run (146 runs, 123 in full agreement, all verdicts equal) | Differential test. `mon_pcl` resumes from `#1` at the same time at which the testbench resumes from its own `#1`; the replay runs the testbench first. The binding now performs the actions of a line before it releases checker delays of that time. | F-b, in the binding |
 | 4 | Order of generated classes differed between runs (iteration over a set) | Byte comparison of two translator outputs. Corrected; the output is now deterministic. | Tool defect |
 | 5 | Earlgrey did not pass without edits: the first run translated 48 functions, left 11 untranslated and failed on all 570 runs with an exception | Two forms absent from the master tree (`TOSTRINGN`; Verilator's `__Vrandmode` set-up of `rand` members) and three library items the earlgrey scoreboard uses and the master one does not (`dv_base_reg_block::csr_addrs`, `inside` on a queue, `uvm_tlm_fifo::is_empty`). After these five additions: 64 functions, 849 statements, 0 untranslated, 570 of 570. | Tool and stub gaps, loud |
 
 Observation: the one silent disagreement was of class F-b and lay in the hand-written binding.
-No disagreement was traced to a translated statement. A second version of the same checker
+No disagreement was traced to a translated statement. A second silent fault of class F-b in the binding was found by the audit (Section 9.1). A second version of the same checker
 needed five additions to the shared tool; a new IP will need more (Section 3.1, scalability).
 
 #### 5.2.7 Not done, and limits
@@ -663,6 +667,15 @@ check. The audit records reset handling and error injection as not executable in
 the read check are additions of this measurement. Section 5.6, item 4, gives a 16-line trace
 that reaches the FIFO end-of-test report.
 
+Stated limit (corrected 2026-11-24, Section 9, C9; audit Section 5.2): reset handling, error injection, the monitor's drop
+path, channel 1 and the scoreboard's register read check have no execution evidence in any
+PATTGEN validation, neither for the hand port nor for the derived models. Every validation set
+of the project for PATTGEN is a set of traces of the replay engine, which has no action that
+reaches these statements. A statement that a model "reproduces the checker" excludes them, and
+a formal search with either model cannot find an escape or a false alarm through them. The
+examiner's set reached the FIFO end-of-test report (`pattgen_scoreboard.sv:77`), which the
+study's sets did not.
+
 ### 5.5 Direct route: inspection of the generated C++
 
 Nothing was executed (Section 3.2). Measured input of a prospective tool
@@ -730,11 +743,11 @@ Reasons, each from evidence of this document:
    the transcription of its statements. Derivation removes the statements from the trusted base
    and turns the boundary into named items: entry points, translation boundary, kernel rules,
    binding, annotations.
-2. The spike translated 784 statements in 66 functions (master; 849 in 64 for earlgrey) with
-   none written by hand and agreed with the real classes on 2,070 of 2,070 runs in every
-   compared quantity, including a check that the hand port omits (Section 5.2.5), and on a
+2. The spike translated 784 statements in 66 functions (master; 849 in 64 for earlgrey); "none
+   by hand" applies to these statements only (hand-written: 523 lines of kernel and stubs, 318 lines specific to PATTGEN). Agreement: Section 9.1 (corrected 2026-11-24, Section 9, C1, C2); it covers
+   a check that the hand port omits (Section 5.2.5) and a
    transition cover of a bounded scenario (Section 5.6).
-3. Learning does not converge on the smallest scenario and gives no sign of its own failure
+3. Learning with random-walk equivalence testing returned only wrong models on the smallest scenario and gives no sign of its own failure (corrected 2026-11-24, Section 9, C7)
    (Section 5.3).
 4. Model checking of the Verilated C++ has no feasibility evidence (Sections 3.2, 5.5).
 
@@ -756,16 +769,16 @@ Against today's process, G2 is of the same kind and G1 is new.
 
 ### 6.3 Staged plan
 
-Effort figures are HYPOTHESES (test: the stage itself), in agent-days of the kind spent on the
-hand ports.
+No effort figure is given (corrected 2026-11-24, Section 9, C4; the earlier table carried "4 to 6", "5 to 8", "4 to 6 each" and "1 or less" agent-days without evidence). Measured: the spike of Section 5 took one session of about 1.3 hours of wall-clock time; the corrections of Section 9 about 0.3 hours; stage 1 up to test T2 on both versions about 1.2 hours and test T3 one further hour (`docs/RESULTS_E10.md`). No effort of any
+hand port is recorded in the repository, so no ratio to the hand ports can be stated.
 
 | Stage | Content | Effort | Exit test |
 |---|---|---|---|
 | 0 | Spike of this document: translator to an executable model, kernel, PATTGEN binding, differential test, coverage. | Done (one session). | Section 5.2.5. |
-| 1 | **Lowering for PATTGEN.** From the same tree: an explicit process-slot form (one program counter per textual fork branch, static process tree), bounded containers with overflow flags, a step function per clock cycle with a bounded number of micro-steps; emitted as Python (state as a plain record) and as synthesizable 2-state SystemVerilog with the port list of `harness/pattgen/INTERFACE.md` plus the checker-side inputs. Master and earlgrey. | 4 to 6 | **Go/no-go, below.** |
-| 2 | SPI Host: computed `#` delays and `$time` (time base finer than the clock), named event, backdoor read as bound input, `DV_SPINWAIT`. | 5 to 8 | Full agreement on the in-scenario traces of `checker_models/spi_host/xcheck/replay_diff.py`; the traces whose verdict changes with the kernel order are a superset of the traces the hand port flags with `race_id`. |
-| 3 | CSRNG (clocking blocks; the AES DPI call behind an annotated tag abstraction) and PWM (clocking block; clock ratio). | 4 to 6 each | The corresponding `replay_diff` sets. |
-| 4 | A fifth IP without a hand port. | Target: 1 or less | Measured effort; differential and coverage record. |
+| 1 | **Lowering for PATTGEN.** From the same tree: an explicit process-slot form (one program counter per textual fork branch, static process tree), bounded containers with overflow flags, a step function per clock cycle with a bounded number of micro-steps; emitted as Python (state as a plain record) and as synthesizable 2-state SystemVerilog with the port list of `harness/pattgen/INTERFACE.md` plus the checker-side inputs. Master and earlgrey. | Measured: `docs/RESULTS_E10.md` | **Go/no-go, below.** |
+| 2 | SPI Host: computed `#` delays and `$time` (time base finer than the clock), named event, backdoor read as bound input, `DV_SPINWAIT`. | Not estimated | Full agreement on the in-scenario traces of `checker_models/spi_host/xcheck/replay_diff.py`; the traces whose verdict changes with the kernel order are a superset of the traces the hand port flags with `race_id`. |
+| 3 | CSRNG (clocking blocks; the AES DPI call behind an annotated tag abstraction) and PWM (clocking block; clock ratio). | Not estimated | The corresponding `replay_diff` sets. |
+| 4 | A fifth IP without a hand port. | Not estimated | Measured effort; differential and coverage record. |
 
 Available at once and independent of stage 1 (hybrid E2): the derived PATTGEN model as a second,
 independently obtained reference in the differential test of the hand ports.
@@ -775,10 +788,10 @@ independently obtained reference in the differential test of the hand ports.
 | # | Test | Pass criterion |
 |---|---|---|
 | T1 | `yosys -p "read_verilog -sv -formal <derived>.sv; prep -top <top>; check -assert"` | 0 problems, no latch, no undriven wire (rule L2). |
-| T2 | The derived SystemVerilog, simulated, against the replay on the 1,500 runs of Section 5.2.5 | Verdict and `n_compared` equal on every run that raises no overflow flag; the flagged runs are listed and number fewer than 5 %. |
-| T3 | SymbiYosys BMC, depth 40, of the miter "derived model against `checker_models/pattgen/pattgen_checker_master.sv`" under `!cfg_oob && !scn_oob` and no overflow flag | Terminates within one hour with z3 or with a solver of the container image; every counterexample is replayed on the real classes and attributed to the hand port, the lowering or the binding. |
+| T2 | The derived SystemVerilog, simulated, against the replay of the real classes on at least 1,500 FRESH runs per version: the stimulus classes of the audit (perturbations, `chk_prediv`, first-line events, per-event action lines, several actions per line, random pins, out-of-scenario traces) (corrected 2026-11-24, Section 9, C10; earlier: the 1,500 runs on which the binding was developed) | Every run on which the model raises no flag agrees in verdict, item count, compare count, drop count, first-error line and items; every run outside what the model covers carries a flag; the unflagged share is reported. |
+| T3 | SymbiYosys BMC, depth 40, of the miter "derived model against `checker_models/pattgen/pattgen_checker_master.sv`" under `!cfg_oob && !scn_oob` and with the derived model's flags low | Terminates within one hour; every counterexample is replayed on the real classes and attributed to the hand port, the lowering or the binding (corrected 2026-11-24, Section 9, C10). T3 measures tractability; because the hand port has no `chk_prediv` input and its scenario constraints exclude coinciding actions, it adds no fidelity evidence beyond the hand port's own. |
 | T4 | Earlgrey | Same translator, kernel and stubs without an edit; only the tree is dumped again. Status of the spike: failed once (five additions, Section 5.2.6); to be repeated on the lowered form. |
-| T5 | Hand-written input specific to PATTGEN | 300 lines or fewer, annotations included. |
+| T5 | ALL hand-written lines of the model: binding, scheduler (kernel and schedule), library stubs (corrected 2026-11-24, Section 9, C10; earlier: "hand-written input specific to PATTGEN, 300 lines or fewer", a limit that was already exceeded at 318) | Reported by part; budget and justification in `docs/RESULTS_E10.md`. |
 
 No-go consequences: if T3 does not terminate after the bounds have been tightened to those of
 the hand port, or if T1/T2 require more than two kernel rules beyond K1 to K5 for PATTGEN, the
@@ -823,3 +836,202 @@ Not updated by this work (outside its directories): `README.md` Section 4, `MEMO
 | 10 | Are the stubs of the UVM library (Part 3 of `rt.py`) right beyond what PATTGEN exercises (`predict` for the access types other than RW and W1C, `compare` with nested objects)? | Unit comparison of each stub against the real library through a small Verilator bench. |
 | 11 | Independent examination of this study and of `tools/extract/` (`AGENTS.md` Section 3.5, L6). | Outstanding. |
 | 12 | The entries of Section 4 are not in `docs/LANDSCAPE.md`. | The lead's decision. |
+
+## 8. Lowering to a transition system: design of stage 1 (2026-11-24)
+
+Added after the audit. This section records the design that was fixed before the back end was
+coded; the outcome of the tests is in `docs/RESULTS_E10.md`. Code: `tools/extract/sym.py`
+(symbolic values), `lower.py` (extraction), `emit.py` (SystemVerilog), `sv/pgd_port.sv` (adapter).
+
+### 8.1 Principle
+
+The second back end does not translate the syntax tree a second time. It executes the
+generated coroutines of the first back end (`gen_<version>.py`, unchanged) on symbolic state,
+one process slice at a time, and prints what each slice does as a guarded update. The source of
+every transition is therefore the same translated statement that the executable model runs.
+
+| Step | Content |
+|---|---|
+| 1. Reset state | The executable model is run concretely through the reset sequence of the binding (`Bench.startup`: four clock edges under reset, release, three idle cycles). The set of live processes, their suspension points and every variable value at that moment are the reset values of the transition system. Start-up behaviour of the base classes is thereby evaluated, not modelled. |
+| 2. Slice extraction | For each reachable pair (process slot, program counter) every state variable is replaced by a symbol and the coroutine is resumed until it suspends again. A branch on a symbolic value forks the exploration: the slice is re-executed with a forced decision prefix until all paths are enumerated. A path yields a path condition, new values of state variables, effects (report, item, spawn, kill) and the next program counter with its wake-up condition. |
+| 3. Environment steps | The steps of the binding are extracted in the same way from the binding's own Python code: clock rising, pin update, each of the fourteen sequence-side actions, clock falling, end-of-test check. |
+| 4. Emission | Each (slot, pc) becomes one `case` arm of a micro-step module; each environment step becomes a module; a hand-written top module fixes the order of the phases of one clock cycle. |
+
+### 8.2 Processes become state machines
+
+| Question | Decision |
+|---|---|
+| Identity of a process | A *slot*: the root name, or the parent slot, the source location of the `fork` and the branch index (`rt.py`, `Proc.slot`). The slot tree is static because no checker task is recursive. PATTGEN master: 35 slots; earlgrey: 32. |
+| Program counter | One per slot. A value is a suspension point: the stack of resume offsets of the slot's coroutine frames (tasks called by the process are thereby inlined by execution), together with the shape of its frames (which handles are null; values of locals that are never assigned after initialisation, such as `channel`). Codes 0 (not alive) and 1 (ended) are reserved. PATTGEN master: 75 program-counter values in total, at most 8 per slot. |
+| Bound on live instances | One instance per slot. The two loops that fork per channel at time 0 give two slots each (suffix `#1`). A `fork` executed again while its previous instance is alive (possible for `pattgen_scoreboard.sv:183`, one process per `INTR_STATE` write) raises the flag `flag_slot`. |
+| `join`, `join_any`, `wait fork` | Wake-up condition on the program counters of the child slots (all not alive or ended; any ended). |
+| `disable fork` | The program counters of all descendant slots are set to 0. |
+| Event controls, `wait` | The wake-up expression is evaluated symbolically from the suspended coroutine's own closure; for an event control the previously seen value is a state variable per slot (rule K2). |
+| `#` delay | Only `#1` (1 ns) is supported; any other delay stops the generation. A delayed slot carries the time point of the cycle at which it is due (Section 8.3). |
+
+### 8.3 The within-cycle schedule (hand-written: `emit.py`, `TOP_TEMPLATE`, 133 lines)
+
+One clock cycle is one trace line. The phases reproduce `replay_tb.sv`:
+
+| Phase | Content | Micro-steps provided (measured maximum of slices on 1,640 traces) |
+|---|---|---|
+| A | Rising clock edge: delays due at the edge are released; processes waiting for the clock run. | 4 (2) |
+| B | The two pin flops take the values of the line (NBA region); woken processes run. | 18 (14) |
+| C | 1 ns later: all actions of the line in the statement order of the sequence, as one slice (the correction of Section 9.1); then the processes they woke. | 20 (15) |
+| D | `#1` delays issued in A or B are released, after the actions (the testbench resumes first). | 4 (1) |
+| X | End of test, if `eot`: `check_phase`. | - |
+| E, F | Delays issued in C or D; falling clock edge. | 2 (0), 2 (0) |
+
+Where the standard fixes the order, the schedule follows it: statements of one process are
+sequential; children of `join_none` start after the parent suspends; pin updates follow the
+processes of the active region; a delay expires in time order. Where the standard leaves the
+order open (several processes ready at once), the micro-step module runs the first ready slot in
+a fixed priority order: slot creation order. This is a choice. The same module with the reverse
+priority (`REV = 1`) is a second admissible order; instantiating both and comparing the outputs
+gives the flag `order_dep`, the counterpart of `race_id` and `order_dep` of the hand ports. The
+flag detects a dependence on these two orders only.
+
+One micro-step = examine all suspended slots (wake-up conditions; update of the remembered event
+values), select, run one slice. A phase that still runs a slice in its last micro-step raises
+`flag_sched`. The micro-step module is instantiated 50 times per clock cycle; the model is
+combinational within a cycle and has one register stage.
+
+### 8.4 Data
+
+| Item | Decision |
+|---|---|
+| State variables | Every SystemVerilog variable reachable from the bench objects or from the frames of live coroutines, by its path (`scb.channel_cfg[0].len`, `<slot>|get_pattgen_bit.bit_v`). Members of library classes behind the boundary are not state; a translated statement that assigned one would go unnoticed (none does in PATTGEN, by reading). |
+| Widths | From the declared type of the variable in the syntax tree. The translated code already masks every operation to the width Verilator computed; the lowering adds no width of its own. |
+| Constants and dead variables | A variable that no transition writes is replaced by its reset value; a variable that no guard, wake-up condition, effect or live update reads is removed. PATTGEN master: 39 live data variables, 40 constant, 43 dead; 621 state bits including program counters and observers. |
+| Range invariants | For variables of the bench objects the lowering iterates an upper bound of every written value to a fixed point (needed for loops whose bound is state: `for (l = 0; l <= channel_cfg.len; l++)`). The bound is an invariant by construction of the iteration; it is not checked by a solver. |
+| Queues of bits (`data_q`) | Length and a bit vector of the annotated capacity (16). |
+| Queues of objects (`exp_item_q`, the TLM FIFO) | Annotated capacity (2; 3) and element class; the length is case-split when a slice first touches the queue; items have value semantics (copied on `push_back` and `write`). The element type is an annotation because the JSON tree does not carry it. |
+| Object handles | Static objects (bench, register model) are resolved at step 1 of Section 8.1 by concrete execution of the build phase. Item handles held in task locals are part of the shape of the program counter (null or not) and their fields are state variables under the holder's path. An alias between two holders that is written through one and read through the other is not detected (none in PATTGEN, by reading). |
+| Inputs with assumed bounds | `len` <= 3 and `reps` <= 3 (16 bits per item at most). Outside them `flag_unmod` is raised. |
+| Strings | Register names and report texts are evaluated concretely during extraction; a report becomes one of four effects by `derived_pattgen.classify_report` (error, compare, drop, harness error). |
+
+### 8.5 Flags
+
+| Flag | Raised when | Meaning |
+|---|---|---|
+| `flag_unmod` | A program counter or path was not derived (the path ended in an exception during extraction, or no path condition holds); `len` or `reps` exceed the bounds; the adapter sees `err_inj` | The result is void. |
+| `flag_ovf` | A queue or bit vector would exceed its capacity | Void. |
+| `flag_sched` | A phase needed more micro-steps than provided | Void. |
+| `flag_slot` | A second live instance of a slot was requested | Void. |
+| `order_dep` (testbench) | The two priority orders give different outputs | The result depends on an order the standard leaves open. |
+
+### 8.6 What is hand-written in the lowered model
+
+| Part | Lines | Content |
+|---|---|---|
+| Binding (PATTGEN) | 507 | `derived_pattgen.py` (332: construction, reset sequence, pins, the fourteen actions, report classification, scenario flag, and the driver of the executable model); the imported plan and order tables of `replay.py` (77); entry points (9); container and input annotations of `lower.py` (11); adapter to the hand port's port list `sv/pgd_port.sv` (78). |
+| Scheduler | 372 | The kernel of the executable model (`rt.py` Part 2, 239) and the within-cycle schedule of the lowered model (`emit.py`, `TOP_TEMPLATE`, 133). |
+| Library stubs | 299 | `rt.py` Part 3. |
+| Generic tools (no PATTGEN identifier) | 2,585 | `sv2py.py` (813), `astlib.py` (85), `rt.py` Part 1 (128), `sym.py` (331), `lower.py` (738), `emit.py` (490). The examine-and-select logic of the micro-step module is printed by `emit.py`. |
+| Generated | 13,655 (master) | `build/extract_sv/pg_derived_master.sv` without the template. |
+
+## 9. Corrections after the independent audit (2026-11-24)
+
+Source: `docs/AUDIT_EXTRACTION.md` (same date). Each correction is applied in place where the
+statement stood, marked "(corrected 2026-11-24, Section 9, C*n*)", and recorded here with the
+earlier wording. Nothing was removed without a record.
+
+### 9.1 C1: the agreement claim, and the fault in the binding
+
+1. Earlier claim (Section 5.2.5, item 1; final report R2): the derived model agrees with the
+   real classes on 1,500 of 1,500 master runs and 570 of 570 earlgrey runs.
+2. Audit result (audit Sections 3.2, 4.1): the counts are confirmed for that stimulus. As a
+   general statement about the model the claim is **refuted**: on 450 fresh runs per version of
+   the examiner the model agreed in all quantities on 438 (master) and 437 (earlgrey). All 25
+   disagreements have one cause, and in 21 of them the model accepts a trace that the real
+   classes reject.
+3. Cause: `tools/extract/derived_pattgen.py` ran each sequence-side action as a process of its
+   own and settled the kernel after it. `replay_tb.sv:300-305` runs all actions of a line in one
+   loop of one process, so no checker process runs between them. With `channel_done = 1` and
+   `channel_done = 0` on one line the model's monitor observed the 1 and published an item that
+   the real monitor never publishes. Class F-b, silent, in the hand-written binding; not
+   detectable by the study's stimulus (no trace placed the two assignments on one line) and not
+   by the comparison of two wake-up orders.
+4. Correction: `Bench.line_actions` runs the actions of a line as one process slice.
+   `SPLIT_ACTIONS = True` restores the faulty behaviour for measurement only.
+5. An out-of-scenario flag was added to the executable model (`scenario_flags`, key `oos` of the
+   result): `order` (the plan departs from the statement order of the sequence,
+   `replay.order_warnings`), `coincident` (more than one register access or `channel_done`
+   assignment on a line besides the pair done read and `channel_done = 1`), `repeated`. A
+   flagged run is one that the regression's sequences cannot produce; agreement with the replay
+   on such a run says nothing about the real bench.
+6. Measurement after the correction. Command, per version:
+   `.venv/bin/python tools/extract/diff_models.py --version <v> --seed <s> --orig 20261123:110
+   --orig 4711001:200 --tag partA` (seeds 5150001 master, 5150002 earlgrey; stimulus classes A
+   to F of the audit from `tools/extract/stimulus.py`, with the author's seeds, plus the two
+   original sets of Section 5.2.5). Output: `results/extraction/dm_<v>_partA.json`.
+
+   | Version | Runs (450 fresh of the audit's classes + 570 + 930 original) | Faulty binding: all quantities agree | Of the disagreements: model accepts, real classes reject | Corrected binding, order `fifo` | Corrected, `lifo` | Runs carrying a scenario flag |
+   |---|---|---|---|---|---|---|
+   | master | 1,950 | 1,940 | 10 of 10 (class "done read and `channel_done = 0` on one line") | 1,950 | 1,950 | 869 |
+   | earlgrey | 1,950 | 1,940 | 10 of 10 (same class) | 1,950 | 1,950 | 844 |
+
+   On the original 1,500 runs per version both bindings agree on every run: that stimulus could
+   not separate them.
+7. Restated claim R2 (agreement): with the corrected binding the executable model agrees with
+   the real classes, in verdict, item count, compare count, drop count, first-error line and
+   every item, on 3,900 runs (1,950 per version) that include 900 fresh runs of the audit's
+   classes; with the binding as first delivered it agreed on 3,880 of them and, on the audit's
+   own 900 runs, on 875. The statement is a statement about this stimulus. The classes of
+   Section 5.4 (reset after line 0, error injection, channel 1, register reads) are in no
+   stimulus.
+
+### 9.2 C2: line counts and what remains hand-written
+
+Earlier wording: "232-line binding"; "none written by hand". Corrected numbers (audit Section
+2.2, at the state the audit examined):
+
+| Quantity | Lines |
+|---|---|
+| Hand-written, specific to PATTGEN | **318**: the binding `derived_pattgen.py` (232), the plan and order tables it imports from `harness/replay_pattgen/replay.py` (77), the entry points in `sv2py.py` (9) |
+| Hand-written semantic models | **523**: scheduler kernel (228), UVM library stubs (295) |
+| Hand-written translator and helpers (no PATTGEN identifier) | 1,006: `sv2py.py`, `astlib.py`, value helpers |
+| Translated, none by hand | 784 statements in 66 functions (master); 849 in 64 (earlgrey) |
+
+"None by hand" applies to the translated statements only. Hand-written, and therefore in the
+trusted base, per audit Section 2.4: the start-up state (clock, reset and pin values at time 0,
+`en_monitor`, the monitor's `cfg` handle, the reset and idle cycles); the scheduling within a
+time step (kernel rules K1 to K5, the order clock waiters, pin flops, actions, `#1`
+resumptions); the pin values before the first line; the resolution of the `pcl`/`pda` race (both
+flops updated before any process runs); all fourteen sequence-side actions and the lines on
+which they run; the call of `check_phase` at the end of test; the verdict and the counters
+(derived from report texts); the time base. The translated `tl_write` and `tl_read` are those of
+the replay engine's stub of `cip_base_scoreboard`, itself hand-written. Line counts after the
+lowering of Section 8: Section 8.6.
+
+### 9.3 C3 to C8
+
+| # | Earlier statement | Correction | Basis |
+|---|---|---|---|
+| C3 | Section 3.1: fault classes F-a, F-c "eliminated" or "explicit"; the per-IP trusted base "shrinks to the binding and the annotations". | The classes are relocated into the kernel, the stubs and the binding, all hand-written. Both silent faults found so far lie there. | Audit Sections 2.1, 2.4, 7.2 |
+| C4 | Section 6.3: stage efforts "4 to 6", "5 to 8" agent-days, "1 or less" per new IP; Section 3.1 "one day or less". | Withdrawn: no evidence. Replaced in Section 6.3 by measured wall-clock times of this work; no effort of a hand port is recorded anywhere in the repository, so no ratio can be stated. | Audit Section 7.2, item 3 |
+| C5 | Section 3.1: F-f "Reduced". | The executable model had no flag. Flag added (Section 9.1, item 5); the lowered model has four flags (Section 8.5). | Audit Section 4.2 |
+| C6 | Section 5.2.6: tool and stub gaps are loud. | Not for the `Tolerant` stubs, which ignore undefined methods silently (18 distinct calls per PATTGEN run), nor for the cases 2 to 8, 10, 11, 14 of audit Section 2.3. | Audit Section 2.3 |
+| C7 | Sections 3.3, 5.3.4, 6.1: learning "does not converge"; scalability limit "reached at the first scenario". | What was shown: no correct model was obtained with L* or KV and random-walk equivalence testing at up to 7.8 x 10^5 queries. An equivalence test with a completeness bound was not tried. The rejection of route C stands on the other ground given: the guarantee is that of the equivalence test, and data needs one automaton per configuration. | Audit Section 6.1 |
+| C8 | Section 2: one `process::` or `disable <label>` in CSRNG (`csrng_scoreboard.sv:661`). | False positive of the regular expression (a message string). Count 0. Section 2 remains a text count; it understates five constructs outside the kernel's rules (computed delays, `$time`, named events, 4-state comparisons, clocking-block sampling). | Audit Sections 8, 9 |
+| C9 | Section 5.4.3 and final report R5: five groups of statements never executed by the differential. | Extended as a stated limit: reset handling, error injection, the monitor's drop path, channel 1 and the scoreboard's register read check have no execution evidence in ANY PATTGEN validation, for the hand port and for the derived models alike, because the replay engine has no action that reaches them. A statement that either model "reproduces the checker" excludes them. | Audit Section 5.2 |
+| C10 | Section 6.3: tests T2, T3, T5. | T2 uses fresh stimulus with the audit's classes and out-of-scenario traces, with a flag for anything unmodelled; T3 requires every counterexample replayed; T5 counts all hand-written lines (binding, scheduler, stubs). Amended in place. | Audit Section 7.3 |
+
+### 9.4 Outcome of stage 1 (`docs/RESULTS_E10.md`)
+
+| Test | Outcome |
+|---|---|
+| T1 | Pass, both versions: Yosys 0.71 reports 0 problems and no latch. |
+| T2 | Pass, both versions: on 1,800 fresh runs each, every unflagged run (1,565 master, 1,546 earlgrey) agrees with the real classes in all compared quantities; the other runs carry a flag. |
+| T3 | **Fail.** The miter against the hand port completed 4 of 40 steps in one hour (yices). No counterexample up to that depth. |
+| T4 | Pass: earlgrey with the unchanged generator. |
+| T5 | 1,178 hand-written lines (binding 507, scheduler 372, stubs 299) against a budget of 1,250 (the hand ports of both versions): within the budget, without a saving for PATTGEN alone. |
+
+Consequence for Section 6. The no-go rule of Section 6.3 applies: the lowering as designed in
+Section 8 (the scheduler unrolled inside the transition relation) is stopped; the generated model
+is not usable in the project's bounded model checking flow. Hybrid E2 stands with a stronger
+instrument than before: the generated SystemVerilog model, simulated, is a reference for the hand
+ports within its bounds and flags. The change of design that T3 calls for (evaluation of the
+scheduler at generation time, one guarded update per phase) is described in
+`docs/RESULTS_E10.md` Section 3.5 and is not started.
+
