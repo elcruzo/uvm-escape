@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>PWM Simulation Results</title>
+<style type="text/css">.results tr:hover {background-color:#f2f2f2 !important}
+.results tbody tr:nth-child(even) {background:#f2f2f2 !important}</style></head>
+<body>
+<div class="results" style='font-family:"Trebuchet MS", Arial, Helvetica, sans-serif; margin:0 auto; max-width:960px; padding-left:40px; padding-right:40px; padding-top:15px; position:relative; width:80%' width="80%">
+<h2 style="padding-bottom:15px; text-align:center" align="center">PWM Simulation Results</h2>
+<h3 style="padding-bottom:15px; text-align:center" align="center">Saturday February 08 2025 05:05:54 UTC</h3>
+<h3 style="padding-bottom:15px; text-align:center" align="center">GitHub Revision: <a href="https://github.com/lowrisc/opentitan/tree/9f20940d494a223cc950a5b98f748fb28109d458"><code>9f20940d49</code></a></h3>
+<h3 style="padding-bottom:15px; text-align:center" align="center">Branch: os_regression</h3>
+<h3 style="padding-bottom:15px; text-align:center" align="center"><a href="https://opentitan.org/book/hw/ip/pwm/data/pwm_testplan.html">Testplan</a></h3>
+<h3 style="padding-bottom:15px; text-align:center" align="center">Simulator: XCELIUM</h3>
+<h3 style="padding-bottom:15px; text-align:center" align="center">Build randomization enabled with --build-seed 88344288495849993302635329522992994622996067932062874150778031027723701018040</h3>
+<h3 style="padding-bottom:15px; text-align:center" align="center">Test Results</h3>
+<table style="border:1px solid #f2f2f2; border-collapse:collapse; display:table; margin:2% auto; table-layout:auto; text-align:center; vertical-align:middle; width:90%" align="center" valign="middle" width="90%">
+<thead>
+<tr>
+<th align="center" style="background-color:#3D1067; color:white; padding-bottom:12px; padding-top:12px; text-transform:uppercase; border:1px solid #f2f2f2; padding:8px" bgcolor="#3D1067">Stage</th>
+<th align="center" style="background-color:#3D1067; color:white; padding-bottom:12px; padding-top:12px; text-transform:uppercase; border:1px solid #f2f2f2; padding:8px" bgcolor="#3D1067">Name</th>
+<th align="left" style="background-color:#3D1067; color:white; padding-bottom:12px; padding-top:12px; text-transform:uppercase; border:1px solid #f2f2f2; padding:8px" bgcolor="#3D1067">Tests</th>
+<th align="center" style="background-color:#3D1067; color:white; padding-bottom:12px; padding-top:12px; text-transform:uppercase; border:1px solid #f2f2f2; padding:8px" bgcolor="#3D1067">Max Job Runtime</th>
+<th align="center" style="background-color:#3D1067; color:white; padding-bottom:12px; padding-top:12px; text-transform:uppercase; border:1px solid #f2f2f2; padding:8px" bgcolor="#3D1067">Simulated Time</th>
+<th align="center" style="background-color:#3D1067; color:white; padding-bottom:12px; padding-top:12px; text-transform:uppercase; border:1px solid #f2f2f2; padding:8px" bgcolor="#3D1067">Passing</th>
+<th align="center" style="background-color:#3D1067; color:white; padding-bottom:12px; padding-top:12px; text-transform:uppercase; border:1px solid #f2f2f2; padding:8px" bgcolor="#3D1067">Total</th>
+<th align="center" style="background-color:#3D1067; color:white; padding-bottom:12px; padding-top:12px; text-transform:uppercase; border:1px solid #f2f2f2; padding:8px" bgcolor="#3D1067">Pass Rate</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="center" style="border:1px solid #f2f2f2; padding:8px">V1</td>
+<td align="center" style="border:1px solid #f2f2f2; padding:8px">smoke</td>
+<td align="left" style="border:1px solid #f2f2f2; padding:8px">pwm_smoke</td>
+<td align="center" style="border:1px solid #f2f2f2; padding:8px">9.000s</td>
+<td align="center" style="border:1px solid #f2f2f2; padding:8px">4.241ms</td>
+<td align="center" style="border:1px solid #f2f2f2; padding:8px">50</td>
+<td align="center" style="border:1px solid #f2f2f2; padding:8px">50</td>
+<td class="c10" align="center" style="background-color:#57EF57; color:#000; border:1px solid #f2f2f2; padding:8px" bgcolor="#57EF57">100.00</td>
+</tr>
+<tr>
+<td align="center" style="border:1px solid #f2f2f2; padding:8px">V1</td>
+<td align="center" style="border:1px solid #f2f2f2; padding:8px">csr_hw_reset</td>
+<td align="left" style="border:1px solid #f2f2f2; padding:8px">pwm_csr_hw_reset</td>
+<td align="center" style="border:1px solid #f2f2f2; padding:8px">3.000s</td>
+<td align="center" style="border:1px solid #f2f2f2; padding:8px">17.655us</td>
+<td align="center" style="border:1px solid #f2f2f2; padding:8px">5</td>
+<td align="center" style="border:1px solid #f2f2f2; padding:8px">5</td>
+<td class="c10" align="center" style="background-color:#57EF57; color:#000; border:1px solid #f2f2f2; padding:8px" bgcolor="#57EF57">100.00</td>
+</tr>
+<tr>
+<td align="center" style="border:1px solid #f2f2f2; padding:8px">V1</td>
+<td align="center" style="border:1px solid #f2f2f2; padding:8px">csr_rw</td>
+<td align="left" style="border:1px solid #f2f2f2; padding:8px">pwm_csr_rw</td>
+<td align="center" style="border:1px solid #f2f2f2; padding:8px">3.000s</td>
+<td align="center" style="border:1px solid #f2f2f2; padding:8px">14.953us</td>
+<td align="center" style="border:1px solid #f2f2f2; padding:8px">20</td>
+<td align="center" style="border:1px solid #f2f2f2; padding:8px">20</td>
+<td class="c10" align="center" style="background-color:#57EF57; color:#000; border:1px solid #f2f2f2; padding:8px" bgcolor="#57EF57">100.00</td>
+</tr>
+<tr>
+<td align="center" style="border:1px solid #f2f2f2; padding:8px">V1</td>
+<td align="center" style="border:1px solid #f2f2f2; padding:8px">csr_bit_bash</td>
+<td align="left" style="border:1px solid #f2f2f2; padding:8px">pwm_csr_bit_bash</td>
+<td align="center" style="border:1px solid #f2f2f2; padding:8px">9.000s</td>
+<td align="center" style="border:1px solid #f2f2f2; padding:8px">644.550us</td>
+<td align="center" style="border:1px solid #f2f2f2; padding:8px">5</td>
+<td align="center" style="border:1px solid #f2f2f2; padding:8px">5</td>
+<td class="c10" align="center" style="background-color:#57EF57; color:#000; border:1px solid #f2f2f2; padding:8px" bgcolor="#57EF57">100.00</td>
+</tr>
+<tr>
+<td align="center" style="border:1px solid #f2f2f2; padding:8px">V1</td>
+<td align="center" style="border:1px solid #f2f2f2; padding:8px">csr_aliasing</td>
+<td align="left" style="border:1px solid #f2f2f2; padding:8px">pwm_csr_aliasing</td>
+<td align="center" style="border:1px solid #f2f2f2; padding:8px">5.000s</td>
+<td align="center" style="border:1px solid #f2f2f2; padding:8px">102.666us</td>
+<td align="center" style="border:1px solid #f2f2f2; padding:8px">5</td>
+<td align="center" style="border:1px solid #f2f2f2; padding:8px">5</td>
+<td class="c10" align="center" style="background-color:#57EF57; color:#000; border:1px solid #f2f2f2; padding:8px" bgcolor="#57EF57">100.00</td>
+</tr>
+<tr>
+<td align="center" style="border:1px solid #f2f2f2; padding:8px">V1</td>
+<td align="center" style="border:1px solid #f2f2f2; padding:8px">csr_mem_rw_with_rand_reset</td>
+<td align="left" style="border:1px solid #f2f2f2; padding:8px">pwm_csr_mem_rw_with_rand_reset</td>
+<td align="center" style="border:1px solid #f2f2f2; padding:8px">4.000s</td>
+<td align="center" style="border:1px solid #f2f2f2; padding:8px">74.302us</td>
+<td align="center" style="border:1px solid #f2f2f2; padding:8px">20</td>
+<td align="center" style="border:1px solid #f2f2f2; padding:8px">20</td>
+<td class="c10" align="center" style="background-color:#57EF57; color:#000; border:1px solid #f2f2f2; padding:8px" bgcolor="#57EF57">100.00</td>
+</tr>
+<tr>
+<td align="center" style="border:1px solid #f2f2f2; padding:8px">V1</td>
+<td align="center" style="border:1px solid #f2f2f2; padding:8px">regwen_csr_and_corresponding_lockable_csr</td>
+<td align="left" style="border:1px solid #f2f2f2; padding:8px">pwm_csr_rw</td>
+<td align="center" style="border:1px solid #f2f2f2; padding:8px">3.000s</td>
+<td align="center" style="border:1px solid #f2f2f2; padding:8px">14.953us</td>
+<td align="center" style="border:1px solid #f2f2f2; padding:8px">20</td>
+<td align="center" style="border:1px solid #f2f2f2; padding:8px">20</td>
+<td class="c10" align="center" style="background-color:#57EF57; color:#000; border:1px solid #f2f2f2; padding:8px" bgcolor="#57EF57">100.00</td>
+</tr>
+<tr>
+<td align="center" style="border:1px solid #f2f2f2; padding:8px"></td>
+<td align="center" style="border:1px solid #f2f2f2; padding:8px"></td>
+<td align="left" style="border:1px solid #f2f2f2; padding:8px">pwm_csr_aliasing</td>
+<td align="center" style="border:1px solid #f2f2f2; padding:8px">5.000s</td>
+<td align="center" style="border:1px solid #f2f2f2; padding:8px">102.666us</td>
+<td align="center" style="border:1px solid #f2f2f2; padding:8px">5</td>
+<td align="center" style="border:1px solid #f2f2f2; padding:8px">5</td>
+<td class="c10" align="center" style="background-color:#57EF57; color:#000; border:1px solid #f2f2f2; padding:8px" bgcolor="#57EF57">100.00</td>
+</tr>
+<tr>
+<td align="center" style="border:1px solid #f2f2f2; padding:8px">V1</td>
+<td align="center" style="border:1px solid #f2f2f2; padding:8px"></td>
+<td align="left" style="border:1px solid #f2f2f2; padding:8px"><strong>TOTAL</strong></td>
+<td align="center" style="border:1px solid #f2f2f2; padding:8px"></td>
+<td align="center" style="border:1px solid #f2f2f2; padding:8px"></td>
+<td align="center" style="border:1px solid #f2f2f2; padding:8px">105</td>
+<td align="center" style="border:1px solid #f2f2f2; padding:8px">105</td>
+<td class="c10" align="center" style="background-color:#57EF57; color:#000; border:1px solid #f2f2f2; padding:8px" bgcolor="#57EF57">100.00</td>
+</tr>
+<tr>
+<td align="center" style="border:1px solid #f2f2f2; padding:8px">V2</td>
+<td align="center" style="border:1px solid #f2f2f2; padding:8px">dutycycle</td>
+<td align="left" style="border:1px solid #f2f2f2; padding:8px">pwm_rand_output</td>
+<td align="center" style="border:1px solid #f2f2f2; padding:8px">3.117m</td>
+<td align="center" style="border:1px solid #f2f2f2; padding:8px">21.878ms</td>
+<td align="center" style="border:1px solid #f2f2f2; padding:8px">49</td>
+<td align="center" style="border:1px solid #f2f2f2; padding:8px">50</td>
+<td class="c9" align="center" style="background-color:#C0EF57; color:#000; border:1px solid #f2f2f2; padding:8px" bgcolor="#C0EF57">98.00</td>
+</tr>
+<tr>
+<td align="center" style="border:1px solid #f2f2f2; padding:8px">V2</td>
+<td align="center" style="border:1px solid #f2f2f2; padding:8px">pulse</td>
+<td align="left" style="border:1px solid #f2f2f2; padding:8px">pwm_rand_output</td>
+<td align="center" style="border:1px solid #f2f2f2; padding:8px">3.117m</td>
+<td align="center" style="border:1px solid #f2f2f2; padding:8px">21.878ms</td>
+<td align="center" style="border:1px solid #f2f2f2; padding:8px">49</td>
+<td align="center" style="border:1px solid #f2f2f2; padding:8px">50</td>
+<td class="c9" align="center" style="background-color:#C0EF57; color:#000; border:1px solid #f2f2f2; padding:8px" bgcolor="#C0EF57">98.00</td>
+</tr>
+<tr>
+<td align="center" style="border:1px solid #f2f2f2; padding:8px">V2</td>
+<td align="center" style="border:1px solid #f2f2f2; padding:8px">blink</td>
+<td align="left" style="border:1px solid #f2f2f2; padding:8px">pwm_rand_output</td>
+<td align="center" style="border:1px solid #f2f2f2; padding:8px">3.117m</td>
+<td align="center" style="border:1px solid #f2f2f2; padding:8px">21.878ms</td>
+<td align="center" style="border:1px solid #f2f2f2; padding:8px">49</td>
+<td align="center" style="border:1px solid #f2f2f2; padding:8px">50</td>
+<td class="c9" align="center" style="background-color:#C0EF57; color:#000; border:1px solid #f2f2f2; padding:8px" bgcolor="#C0EF57">98.00</td>
+</tr>
+<tr>
+<td align="center" style="border:1px solid #f2f2f2; padding:8px">V2</td>
+<td align="center" style="border:1px solid #f2f2f2; padding:8px">heartbeat</td>
+<td align="left" style="border:1px solid #f2f2f2; padding:8px">pwm_rand_output</td>
+<td align="center" style="border:1px solid #f2f2f2; padding:8px">3.117m</td>
+<td align="center" style="border:1px solid #f2f2f2; padding:8px">21.878ms</td>
+<td align="center" style="border:1px solid #f2f2f2; padding:8px">49</td>
+<td align="center" style="border:1px solid #f2f2f2; padding:8px">50</td>
+<td class="c9" align="center" style="background-color:#C0EF57; color:#000; border:1px solid #f2f2f2; padding:8px" bgcolor="#C0EF57">98.00</td>
+</tr>
+<tr>
+<td align="center" style="border:1px solid #f2f2f2; padding:8px">V2</td>
+<td align="center" style="border:1px solid #f2f2f2; padding:8px">resolution</td>
+<td align="left" style="border:1px solid #f2f2f2; padding:8px">pwm_rand_output</td>
+<td align="center" style="border:1px solid #f2f2f2; padding:8px">3.117m</td>
+<td align="center" style="border:1px solid #f2f2f2; padding:8px">21.878ms</td>
+<td align="center" style="border:1px solid #f2f2f2; padding:8px">49</td>
+<td align="center" style="border:1px solid #f2f2f2; padding:8px">50</td>
+<td class="c9" align="center" style="background-color:#C0EF57; color:#000; border:1px solid #f2f2f2; padding:8px" bgcolor="#C0EF57">98.00</td>
+</tr>
+<tr>
+<td align="center" style="border:1px solid #f2f2f2; padding:8px">V2</td>
+<td align="center" style="border:1px solid #f2f2f2; padding:8px">multi_channel</td>
+<td align="left" style="border:1px solid #f2f2f2; padding:8px">pwm_rand_output</td>
+<td align="center" style="border:1px solid #f2f2f2; padding:8px">3.117m</td>
+<td align="center" style="border:1px solid #f2f2f2; padding:8px">21.878ms</td>
+<td align="center" style="border:1px solid #f2f2f2; padding:8px">49</td>
+<td align="center" style="border:1px solid #f2f2f2; padding:8px">50</td>
+<td class="c9" align="center" style="background-color:#C0EF57; color:#000; border:1px solid #f2f2f2; padding:8px" bgcolor="#C0EF57">98.00</td>
+</tr>
+<tr>
+<td align="center" style="border:1px solid #f2f2f2; padding:8px">V2</td>
+<td align="center" style="border:1px solid #f2f2f2; padding:8px">polarity</td>
+<td align="left" style="border:1px solid #f2f2f2; padding:8px">pwm_rand_output</td>
+<td align="center" style="border:1px solid #f2f2f2; padding:8px">3.117m</td>
+<td align="center" style="border:1px solid #f2f2f2; padding:8px">21.878ms</td>
+<td align="center" style="border:1px solid #f2f2f2; padding:8px">49</td>
+<td align="center" style="border:1px solid #f2f2f2; padding:8px">50</td>
+<td class="c9" align="center" style="background-color:#C0EF57; color:#000; border:1px solid #f2f2f2; padding:8px" bgcolor="#C0EF57">98.00</td>
+</tr>
+<tr>
+<td align="center" style="border:1px solid #f2f2f2; padding:8px">V2</td>
+<td align="center" style="border:1px solid #f2f2f2; padding:8px">phase</td>
+<td align="left" style="border:1px solid #f2f2f2; padding:8px">pwm_rand_output</td>
+<td align="center" style="border:1px solid #f2f2f2; padding:8px">3.117m</td>
+<td align="center" style="border:1px solid #f2f2f2; padding:8px">21.878ms</td>
+<td align="center" style="border:1px solid #f2f2f2; padding:8px">49</td>
+<td align="center" style="border:1px solid #f2f2f2; padding:8px">50</td>
+<td class="c9" align="center" style="background-color:#C0EF57; color:#000; border:1px solid #f2f2f2; padding:8px" bgcolor="#C0EF57">98.00</td>
+</tr>
+<tr>
+<td align="center" style="border:1px solid #f2f2f2; padding:8px">V2</td>
+<td align="center" style="border:1px solid #f2f2f2; padding:8px">lowpower</td>
+<td align="left" style="border:1px solid #f2f2f2; padding:8px">pwm_rand_output</td>
+<td align="center" style="border:1px solid #f2f2f2; padding:8px">3.117m</td>
+<td align="center" style="border:1px solid #f2f2f2; padding:8px">21.878ms</td>
+<td align="center" style="border:1px solid #f2f2f2; padding:8px">49</td>
+<td align="center" style="border:1px solid #f2f2f2; padding:8px">50</td>
+<td class="c9" align="center" style="background-color:#C0EF57; color:#000; border:1px solid #f2f2f2; padding:8px" bgcolor="#C0EF57">98.00</td>
+</tr>
+<tr>
+<td align="center" style="border:1px solid #f2f2f2; padding:8px">V2</td>
+<td align="center" style="border:1px solid #f2f2f2; padding:8px">perf</td>
+<td align="left" style="border:1px solid #f2f2f2; padding:8px">pwm_perf</td>
+<td align="center" style="border:1px solid #f2f2f2; padding:8px">1.717m</td>
+<td align="center" style="border:1px solid #f2f2f2; padding:8px">36.206ms</td>
+<td align="center" style="border:1px solid #f2f2f2; padding:8px">49</td>
+<td align="center" style="border:1px solid #f2f2f2; padding:8px">50</td>
+<td class="c9" align="center" style="background-color:#C0EF57; color:#000; border:1px solid #f2f2f2; padding:8px" bgcolor="#C0EF57">98.00</td>
+</tr>
+<tr>
+<td align="center" style="border:1px solid #f2f2f2; padding:8px">V2</td>
+<td align="center" style="border:1px solid #f2f2f2; padding:8px">stress_all</td>
+<td align="left" style="border:1px solid #f2f2f2; padding:8px">pwm_stress_all</td>
+<td align="center" style="border:1px solid #f2f2f2; padding:8px">6.267m</td>
+<td align="center" style="border:1px solid #f2f2f2; padding:8px">87.503ms</td>
+<td align="center" style="border:1px solid #f2f2f2; padding:8px">49</td>
+<td align="center" style="border:1px solid #f2f2f2; padding:8px">50</td>
+<td class="c9" align="center" style="background-color:#C0EF57; color:#000; border:1px solid #f2f2f2; padding:8px" bgcolor="#C0EF57">98.00</td>
+</tr>
+<tr>
+<td align="center" style="border:1px solid #f2f2f2; padding:8px">V2</td>
+<td align="center" style="border:1px solid #f2f2f2; padding:8px">alert_test</td>
+<td align="left" style="border:1px solid #f2f2f2; padding:8px">pwm_alert_test</td>
+<td align="center" style="border:1px solid #f2f2f2; padding:8px">4.000s</td>
+<td align="center" style="border:1px solid #f2f2f2; padding:8px">12.065us</td>
+<td align="center" style="border:1px solid #f2f2f2; padding:8px">50</td>
+<td align="center" style="border:1px solid #f2f2f2; padding:8px">50</td>
+<td class="c10" align="center" style="background-color:#57EF57; color:#000; border:1px solid #f2f2f2; padding:8px" bgcolor="#57EF57">100.00</td>
+</tr>
+<tr>
+<td align="center" style="border:1px solid #f2f2f2; padding:8px">V2</td>
+<td align="center" style="border:1px solid #f2f2f2; padding:8px">intr_test</td>
+<td align="left" style="border:1px solid #f2f2f2; padding:8px">pwm_intr_test</td>
+<td align="center" style="border:1px solid #f2f2f2; padding:8px">3.000s</td>
+<td align="center" style="border:1px solid #f2f2f2; padding:8px">34.312us</td>
+<td align="center" style="border:1px solid #f2f2f2; padding:8px">50</td>
+<td align="center" style="border:1px solid #f2f2f2; padding:8px">50</td>
+<td class="c10" align="center" style="background-color:#57EF57; color:#000; border:1px solid #f2f2f2; padding:8px" bgcolor="#57EF57">100.00</td>
+</tr>
+<tr>
+<td align="center" style="border:1px solid #f2f2f2; padding:8px">V2</td>
+<td align="center" style="border:1px solid #f2f2f2; padding:8px">tl_d_oob_addr_access</td>
+<td align="left" style="border:1px solid #f2f2f2; padding:8px">pwm_tl_errors</td>
+<td align="center" style="border:1px solid #f2f2f2; padding:8px">6.000s</td>
+<td align="center" style="border:1px solid #f2f2f2; padding:8px">442.173us</td>
+<td align="center" style="border:1px solid #f2f2f2; padding:8px">20</td>
+<td align="center" style="border:1px solid #f2f2f2; padding:8px">20</td>
+<td class="c10" align="center" style="background-color:#57EF57; color:#000; border:1px solid #f2f2f2; padding:8px" bgcolor="#57EF57">100.00</td>
+</tr>
+<tr>
+<td align="center" style="border:1px solid #f2f2f2; padding:8px">V2</td>
+<td align="center" style="border:1px solid #f2f2f2; padding:8px">tl_d_illegal_access</td>
+<td align="left" style="border:1px solid #f2f2f2; padding:8px">pwm_tl_errors</td>
+<td align="center" style="border:1px solid #f2f2f2; padding:8px">6.000s</td>
+<td align="center" style="border:1px solid #f2f2f2; padding:8px">442.173us</td>
+<td align="center" style="border:1px solid #f2f2f2; padding:8px">20</td>
+<td align="center" style="border:1px solid #f2f2f2; padding:8px">20</td>
+<td class="c10" align="center" style="background-color:#57EF57; color:#000; border:1px solid #f2f2f2; padding:8px" bgcolor="#57EF57">100.00</td>
+</tr>
+<tr>
+<td align="center" style="border:1px solid #f2f2f2; padding:8px">V2</td>
+<td align="center" style="border:1px solid #f2f2f2; padding:8px">tl_d_outstanding_access</td>
+<td align="left" style="border:1px solid #f2f2f2; padding:8px">pwm_csr_hw_reset</td>
+<td align="center" style="border:1px solid #f2f2f2; padding:8px">3.000s</td>
+<td align="center" style="border:1px solid #f2f2f2; padding:8px">17.655us</td>
+<td align="center" style="border:1px solid #f2f2f2; padding:8px">5</td>
+<td align="center" style="border:1px solid #f2f2f2; padding:8px">5</td>
+<td class="c10" align="center" style="background-color:#57EF57; color:#000; border:1px solid #f2f2f2; padding:8px" bgcolor="#57EF57">100.00</td>
+</tr>
+<tr>
+<td align="center" style="border:1px solid #f2f2f2; padding:8px"></td>
+<td align="center" style="border:1px solid #f2f2f2; padding:8px"></td>
+<td align="left" style="border:1px solid #f2f2f2; padding:8px">pwm_csr_rw</td>
+<td align="center" style="border:1px solid #f2f2f2; padding:8px">3.000s</td>
+<td align="center" style="border:1px solid #f2f2f2; padding:8px">14.953us</td>
+<td align="center" style="border:1px solid #f2f2f2; padding:8px">20</td>
+<td align="center" style="border:1px solid #f2f2f2; padding:8px">20</td>
+<td class="c10" align="center" style="background-color:#57EF57; color:#000; border:1px solid #f2f2f2; padding:8px" bgcolor="#57EF57">100.00</td>
+</tr>
+<tr>
+<td align="center" style="border:1px solid #f2f2f2; padding:8px"></td>
+<td align="center" style="border:1px solid #f2f2f2; padding:8px"></td>
+<td align="left" style="border:1px solid #f2f2f2; padding:8px">pwm_csr_aliasing</td>
+<td align="center" style="border:1px solid #f2f2f2; padding:8px">5.000s</td>
+<td align="center" style="border:1px solid #f2f2f2; padding:8px">102.666us</td>
+<td align="center" style="border:1px solid #f2f2f2; padding:8px">5</td>
+<td align="center" style="border:1px solid #f2f2f2; padding:8px">5</td>
+<td class="c10" align="center" style="background-color:#57EF57; color:#000; border:1px solid #f2f2f2; padding:8px" bgcolor="#57EF57">100.00</td>
+</tr>
+<tr>
+<td align="center" style="border:1px solid #f2f2f2; padding:8px"></td>
+<td align="center" style="border:1px solid #f2f2f2; padding:8px"></td>
+<td align="left" style="border:1px solid #f2f2f2; padding:8px">pwm_same_csr_outstanding</td>
+<td align="center" style="border:1px solid #f2f2f2; padding:8px">4.000s</td>
+<td align="center" style="border:1px solid #f2f2f2; padding:8px">134.822us</td>
+<td align="center" style="border:1px solid #f2f2f2; padding:8px">20</td>
+<td align="center" style="border:1px solid #f2f2f2; padding:8px">20</td>
+<td class="c10" align="center" style="background-color:#57EF57; color:#000; border:1px solid #f2f2f2; padding:8px" bgcolor="#57EF57">100.00</td>
+</tr>
+<tr>
+<td align="center" style="border:1px solid #f2f2f2; padding:8px">V2</td>
+<td align="center" style="border:1px solid #f2f2f2; padding:8px">tl_d_partial_access</td>
+<td align="left" style="border:1px solid #f2f2f2; padding:8px">pwm_csr_hw_reset</td>
+<td align="center" style="border:1px solid #f2f2f2; padding:8px">3.000s</td>
+<td align="center" style="border:1px solid #f2f2f2; padding:8px">17.655us</td>
+<td align="center" style="border:1px solid #f2f2f2; padding:8px">5</td>
+<td align="center" style="border:1px solid #f2f2f2; padding:8px">5</td>
+<td class="c10" align="center" style="background-color:#57EF57; color:#000; border:1px solid #f2f2f2; padding:8px" bgcolor="#57EF57">100.00</td>
+</tr>
+<tr>
+<td align="center" style="border:1px solid #f2f2f2; padding:8px"></td>
+<td align="center" style="border:1px solid #f2f2f2; padding:8px"></td>
+<td align="left" style="border:1px solid #f2f2f2; padding:8px">pwm_csr_rw</td>
+<td align="center" style="border:1px solid #f2f2f2; padding:8px">3.000s</td>
+<td align="center" style="border:1px solid #f2f2f2; padding:8px">14.953us</td>
+<td align="center" style="border:1px solid #f2f2f2; padding:8px">20</td>
+<td align="center" style="border:1px solid #f2f2f2; padding:8px">20</td>
+<td class="c10" align="center" style="background-color:#57EF57; color:#000; border:1px solid #f2f2f2; padding:8px" bgcolor="#57EF57">100.00</td>
+</tr>
+<tr>
+<td align="center" style="border:1px solid #f2f2f2; padding:8px"></td>
+<td align="center" style="border:1px solid #f2f2f2; padding:8px"></td>
+<td align="left" style="border:1px solid #f2f2f2; padding:8px">pwm_csr_aliasing</td>
+<td align="center" style="border:1px solid #f2f2f2; padding:8px">5.000s</td>
+<td align="center" style="border:1px solid #f2f2f2; padding:8px">102.666us</td>
+<td align="center" style="border:1px solid #f2f2f2; padding:8px">5</td>
+<td align="center" style="border:1px solid #f2f2f2; padding:8px">5</td>
+<td class="c10" align="center" style="background-color:#57EF57; color:#000; border:1px solid #f2f2f2; padding:8px" bgcolor="#57EF57">100.00</td>
+</tr>
+<tr>
+<td align="center" style="border:1px solid #f2f2f2; padding:8px"></td>
+<td align="center" style="border:1px solid #f2f2f2; padding:8px"></td>
+<td align="left" style="border:1px solid #f2f2f2; padding:8px">pwm_same_csr_outstanding</td>
+<td align="center" style="border:1px solid #f2f2f2; padding:8px">4.000s</td>
+<td align="center" style="border:1px solid #f2f2f2; padding:8px">134.822us</td>
+<td align="center" style="border:1px solid #f2f2f2; padding:8px">20</td>
+<td align="center" style="border:1px solid #f2f2f2; padding:8px">20</td>
+<td class="c10" align="center" style="background-color:#57EF57; color:#000; border:1px solid #f2f2f2; padding:8px" bgcolor="#57EF57">100.00</td>
+</tr>
+<tr>
+<td align="center" style="border:1px solid #f2f2f2; padding:8px">V2</td>
+<td align="center" style="border:1px solid #f2f2f2; padding:8px"></td>
+<td align="left" style="border:1px solid #f2f2f2; padding:8px"><strong>TOTAL</strong></td>
+<td align="center" style="border:1px solid #f2f2f2; padding:8px"></td>
+<td align="center" style="border:1px solid #f2f2f2; padding:8px"></td>
+<td align="center" style="border:1px solid #f2f2f2; padding:8px">287</td>
+<td align="center" style="border:1px solid #f2f2f2; padding:8px">290</td>
+<td class="c9" align="center" style="background-color:#C0EF57; color:#000; border:1px solid #f2f2f2; padding:8px" bgcolor="#C0EF57">98.97</td>
+</tr>
+<tr>
+<td align="center" style="border:1px solid #f2f2f2; padding:8px">V2S</td>
+<td align="center" style="border:1px solid #f2f2f2; padding:8px">tl_intg_err</td>
+<td align="left" style="border:1px solid #f2f2f2; padding:8px">pwm_tl_intg_err</td>
+<td align="center" style="border:1px solid #f2f2f2; padding:8px">4.000s</td>
+<td align="center" style="border:1px solid #f2f2f2; padding:8px">175.438us</td>
+<td align="center" style="border:1px solid #f2f2f2; padding:8px">20</td>
+<td align="center" style="border:1px solid #f2f2f2; padding:8px">20</td>
+<td class="c10" align="center" style="background-color:#57EF57; color:#000; border:1px solid #f2f2f2; padding:8px" bgcolor="#57EF57">100.00</td>
+</tr>
+<tr>
+<td align="center" style="border:1px solid #f2f2f2; padding:8px"></td>
+<td align="center" style="border:1px solid #f2f2f2; padding:8px"></td>
+<td align="left" style="border:1px solid #f2f2f2; padding:8px">pwm_sec_cm</td>
+<td align="center" style="border:1px solid #f2f2f2; padding:8px">4.000s</td>
+<td align="center" style="border:1px solid #f2f2f2; padding:8px">198.491us</td>
+<td align="center" style="border:1px solid #f2f2f2; padding:8px">5</td>
+<td align="center" style="border:1px solid #f2f2f2; padding:8px">5</td>
+<td class="c10" align="center" style="background-color:#57EF57; color:#000; border:1px solid #f2f2f2; padding:8px" bgcolor="#57EF57">100.00</td>
+</tr>
+<tr>
+<td align="center" style="border:1px solid #f2f2f2; padding:8px">V2S</td>
+<td align="center" style="border:1px solid #f2f2f2; padding:8px">sec_cm_bus_integrity</td>
+<td align="left" style="border:1px solid #f2f2f2; padding:8px">pwm_tl_intg_err</td>
+<td align="center" style="border:1px solid #f2f2f2; padding:8px">4.000s</td>
+<td align="center" style="border:1px solid #f2f2f2; padding:8px">175.438us</td>
+<td align="center" style="border:1px solid #f2f2f2; padding:8px">20</td>
+<td align="center" style="border:1px solid #f2f2f2; padding:8px">20</td>
+<td class="c10" align="center" style="background-color:#57EF57; color:#000; border:1px solid #f2f2f2; padding:8px" bgcolor="#57EF57">100.00</td>
+</tr>
+<tr>
+<td align="center" style="border:1px solid #f2f2f2; padding:8px">V2S</td>
+<td align="center" style="border:1px solid #f2f2f2; padding:8px"></td>
+<td align="left" style="border:1px solid #f2f2f2; padding:8px"><strong>TOTAL</strong></td>
+<td align="center" style="border:1px solid #f2f2f2; padding:8px"></td>
+<td align="center" style="border:1px solid #f2f2f2; padding:8px"></td>
+<td align="center" style="border:1px solid #f2f2f2; padding:8px">25</td>
+<td align="center" style="border:1px solid #f2f2f2; padding:8px">25</td>
+<td class="c10" align="center" style="background-color:#57EF57; color:#000; border:1px solid #f2f2f2; padding:8px" bgcolor="#57EF57">100.00</td>
+</tr>
+<tr>
+<td align="center" style="border:1px solid #f2f2f2; padding:8px">V3</td>
+<td align="center" style="border:1px solid #f2f2f2; padding:8px"></td>
+<td align="left" style="border:1px solid #f2f2f2; padding:8px"><strong>TOTAL</strong></td>
+<td align="center" style="border:1px solid #f2f2f2; padding:8px"></td>
+<td align="center" style="border:1px solid #f2f2f2; padding:8px"></td>
+<td align="center" style="border:1px solid #f2f2f2; padding:8px">0</td>
+<td align="center" style="border:1px solid #f2f2f2; padding:8px">0</td>
+<td class="cna" align="center" style="background-color:#f8f8f8; color:#000; border:1px solid #f2f2f2; padding:8px" bgcolor="#f8f8f8">--</td>
+</tr>
+<tr>
+<td align="center" style="border:1px solid #f2f2f2; padding:8px"></td>
+<td align="center" style="border:1px solid #f2f2f2; padding:8px"></td>
+<td align="left" style="border:1px solid #f2f2f2; padding:8px"><strong>TOTAL</strong></td>
+<td align="center" style="border:1px solid #f2f2f2; padding:8px"></td>
+<td align="center" style="border:1px solid #f2f2f2; padding:8px"></td>
+<td align="center" style="border:1px solid #f2f2f2; padding:8px">417</td>
+<td align="center" style="border:1px solid #f2f2f2; padding:8px">420</td>
+<td class="c9" align="center" style="background-color:#C0EF57; color:#000; border:1px solid #f2f2f2; padding:8px" bgcolor="#C0EF57">99.29</td>
+</tr>
+</tbody>
+</table>
+<h3 style="padding-bottom:15px; text-align:center" align="center">Testplan Progress</h3>
+<table style="border:1px solid #f2f2f2; border-collapse:collapse; display:table; margin:2% auto; table-layout:auto; text-align:center; vertical-align:middle; width:90%" align="center" valign="middle" width="90%">
+<thead>
+<tr>
+<th align="center" style="background-color:#3D1067; color:white; padding-bottom:12px; padding-top:12px; text-transform:uppercase; border:1px solid #f2f2f2; padding:8px" bgcolor="#3D1067">Items</th>
+<th align="center" style="background-color:#3D1067; color:white; padding-bottom:12px; padding-top:12px; text-transform:uppercase; border:1px solid #f2f2f2; padding:8px" bgcolor="#3D1067">Total</th>
+<th align="center" style="background-color:#3D1067; color:white; padding-bottom:12px; padding-top:12px; text-transform:uppercase; border:1px solid #f2f2f2; padding:8px" bgcolor="#3D1067">Written</th>
+<th align="center" style="background-color:#3D1067; color:white; padding-bottom:12px; padding-top:12px; text-transform:uppercase; border:1px solid #f2f2f2; padding:8px" bgcolor="#3D1067">Passing</th>
+<th align="center" style="background-color:#3D1067; color:white; padding-bottom:12px; padding-top:12px; text-transform:uppercase; border:1px solid #f2f2f2; padding:8px" bgcolor="#3D1067">Progress</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="center" style="border:1px solid #f2f2f2; padding:8px">V1</td>
+<td align="center" style="border:1px solid #f2f2f2; padding:8px">6</td>
+<td align="center" style="border:1px solid #f2f2f2; padding:8px">6</td>
+<td align="center" style="border:1px solid #f2f2f2; padding:8px">6</td>
+<td class="c10" align="center" style="background-color:#57EF57; color:#000; border:1px solid #f2f2f2; padding:8px" bgcolor="#57EF57">100.00</td>
+</tr>
+<tr>
+<td align="center" style="border:1px solid #f2f2f2; padding:8px">V2</td>
+<td align="center" style="border:1px solid #f2f2f2; padding:8px">7</td>
+<td align="center" style="border:1px solid #f2f2f2; padding:8px">7</td>
+<td align="center" style="border:1px solid #f2f2f2; padding:8px">4</td>
+<td class="c5" align="center" style="background-color:#EFC557; color:#000; border:1px solid #f2f2f2; padding:8px" bgcolor="#EFC557">57.14</td>
+</tr>
+<tr>
+<td align="center" style="border:1px solid #f2f2f2; padding:8px">V2S</td>
+<td align="center" style="border:1px solid #f2f2f2; padding:8px">2</td>
+<td align="center" style="border:1px solid #f2f2f2; padding:8px">2</td>
+<td align="center" style="border:1px solid #f2f2f2; padding:8px">2</td>
+<td class="c10" align="center" style="background-color:#57EF57; color:#000; border:1px solid #f2f2f2; padding:8px" bgcolor="#57EF57">100.00</td>
+</tr>
+</tbody>
+</table>
+<h2 style="padding-bottom:15px; text-align:center" align="center">Coverage Results</h2>
+<h3 style="padding-bottom:15px; text-align:center" align="center"><a href="cov_report/index.html">Coverage Dashboard</a></h3>
+<table style="border:1px solid #f2f2f2; border-collapse:collapse; display:table; margin:2% auto; table-layout:auto; text-align:center; vertical-align:middle; width:90%" align="center" valign="middle" width="90%">
+<thead>
+<tr>
+<th align="center" style="background-color:#3D1067; color:white; padding-bottom:12px; padding-top:12px; text-transform:uppercase; border:1px solid #f2f2f2; padding:8px" bgcolor="#3D1067">Score</th>
+<th align="center" style="background-color:#3D1067; color:white; padding-bottom:12px; padding-top:12px; text-transform:uppercase; border:1px solid #f2f2f2; padding:8px" bgcolor="#3D1067">Block</th>
+<th align="center" style="background-color:#3D1067; color:white; padding-bottom:12px; padding-top:12px; text-transform:uppercase; border:1px solid #f2f2f2; padding:8px" bgcolor="#3D1067">Branch</th>
+<th align="center" style="background-color:#3D1067; color:white; padding-bottom:12px; padding-top:12px; text-transform:uppercase; border:1px solid #f2f2f2; padding:8px" bgcolor="#3D1067">Statement</th>
+<th align="center" style="background-color:#3D1067; color:white; padding-bottom:12px; padding-top:12px; text-transform:uppercase; border:1px solid #f2f2f2; padding:8px" bgcolor="#3D1067">Expression</th>
+<th align="center" style="background-color:#3D1067; color:white; padding-bottom:12px; padding-top:12px; text-transform:uppercase; border:1px solid #f2f2f2; padding:8px" bgcolor="#3D1067">Toggle</th>
+<th align="center" style="background-color:#3D1067; color:white; padding-bottom:12px; padding-top:12px; text-transform:uppercase; border:1px solid #f2f2f2; padding:8px" bgcolor="#3D1067">Fsm</th>
+<th align="center" style="background-color:#3D1067; color:white; padding-bottom:12px; padding-top:12px; text-transform:uppercase; border:1px solid #f2f2f2; padding:8px" bgcolor="#3D1067">Assertion</th>
+<th align="center" style="background-color:#3D1067; color:white; padding-bottom:12px; padding-top:12px; text-transform:uppercase; border:1px solid #f2f2f2; padding:8px" bgcolor="#3D1067">CoverGroup</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="c9" align="center" style="background-color:#C0EF57; color:#000; border:1px solid #f2f2f2; padding:8px" bgcolor="#C0EF57">98.66</td>
+<td class="c9" align="center" style="background-color:#C0EF57; color:#000; border:1px solid #f2f2f2; padding:8px" bgcolor="#C0EF57">99.66</td>
+<td class="c9" align="center" style="background-color:#C0EF57; color:#000; border:1px solid #f2f2f2; padding:8px" bgcolor="#C0EF57">99.38</td>
+<td class="c10" align="center" style="background-color:#57EF57; color:#000; border:1px solid #f2f2f2; padding:8px" bgcolor="#57EF57">100.00</td>
+<td class="c9" align="center" style="background-color:#C0EF57; color:#000; border:1px solid #f2f2f2; padding:8px" bgcolor="#C0EF57">95.27</td>
+<td class="c9" align="center" style="background-color:#C0EF57; color:#000; border:1px solid #f2f2f2; padding:8px" bgcolor="#C0EF57">94.92</td>
+<td class="cna" align="center" style="background-color:#f8f8f8; color:#000; border:1px solid #f2f2f2; padding:8px" bgcolor="#f8f8f8">--</td>
+<td class="c10" align="center" style="background-color:#57EF57; color:#000; border:1px solid #f2f2f2; padding:8px" bgcolor="#57EF57">100.00</td>
+<td class="c9" align="center" style="background-color:#C0EF57; color:#000; border:1px solid #f2f2f2; padding:8px" bgcolor="#C0EF57">99.01</td>
+</tr>
+</tbody>
+</table>
+<h2 style="padding-bottom:15px; text-align:center" align="center">Failure Buckets</h2>
+<ul>
+<li>
+<p style="text-align:justify" align="justify"><code>UVM_FATAL (uvm_phase.svh:1521) [PH_TIMEOUT] Explicit timeout of * ps hit, indicating a probable testbench issue</code> has 2 failures:</p>
+<ul>
+<li>
+<p style="text-align:justify" align="justify">Test pwm_rand_output has 1 failures.</p>
+<ul>
+<li>
+<p style="text-align:justify" align="justify">25.pwm_rand_output.112525107507239468054767635972989478906074364524259728913228026403639978374243<br>
+Line 212, in log /workspaces/repo/scratch/os_regression/pwm-sim-xcelium/25.pwm_rand_output/latest/run.log</p>
+<pre style="overflow-x:auto; white-space:pre-wrap"><code>  UVM_FATAL @ 200000000000 ps: (uvm_phase.svh:1521) [PH_TIMEOUT] Explicit timeout of 200000000000 ps hit, indicating a probable testbench issue
+  UVM_INFO @ 200000000000 ps: (uvm_report_catcher.svh:705) [UVM/REPORT/CATCHER]
+  --- UVM Report catcher Summary ---
+</code></pre>
+</li>
+</ul>
+</li>
+<li>
+<p style="text-align:justify" align="justify">Test pwm_perf has 1 failures.</p>
+<ul>
+<li>
+<p style="text-align:justify" align="justify">48.pwm_perf.49094867459129570423978438177566697965216669317809914798764906965898030062938<br>
+Line 142, in log /workspaces/repo/scratch/os_regression/pwm-sim-xcelium/48.pwm_perf/latest/run.log</p>
+<pre style="overflow-x:auto; white-space:pre-wrap"><code>  UVM_FATAL @ 200000000000 ps: (uvm_phase.svh:1521) [PH_TIMEOUT] Explicit timeout of 200000000000 ps hit, indicating a probable testbench issue
+  UVM_INFO @ 200000000000 ps: (uvm_report_catcher.svh:705) [UVM/REPORT/CATCHER]
+  --- UVM Report catcher Summary ---
+</code></pre>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>
+<p style="text-align:justify" align="justify"><code>UVM_ERROR (pwm_scoreboard.sv:251) scoreboard [scoreboard]</code> has 1 failures:</p>
+<ul>
+<li>Test pwm_stress_all has 1 failures.
+<ul>
+<li>
+<p style="text-align:justify" align="justify">7.pwm_stress_all.82113294536957204433747663436641099205942489035330915306374179423360160819458<br>
+Line 355913, in log /workspaces/repo/scratch/os_regression/pwm-sim-xcelium/7.pwm_stress_all/latest/run.log</p>
+<pre style="overflow-x:auto; white-space:pre-wrap"><code>  UVM_ERROR @ 70078937790 ps: (pwm_scoreboard.sv:251) uvm_test_top.env.scoreboard [uvm_test_top.env.scoreboard]
+   PWM :: Channel = [1] did not MATCH
+  UVM_INFO @ 70078937790 ps: (uvm_report_catcher.svh:705) [UVM/REPORT/CATCHER]
+  --- UVM Report catcher Summary ---
+</code></pre>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<h2 style="padding-bottom:15px; text-align:center" align="center">Past Results</h2>
+<ul>
+<li><a href="../latest/report.html">Latest</a></li>
+<li><a href="../2024.10.16_00.39.00/report.html">2024.10.16_00.39.00</a></li>
+<li><a href="../2024.10.13_03.40.59/report.html">2024.10.13_03.40.59</a></li>
+<li><a href="../2024.10.10_10.17.19/report.html">2024.10.10_10.17.19</a></li>
+<li><a href="../2024.10.04_00.44.10/report.html">2024.10.04_00.44.10</a></li>
+<li><a href="../2024.09.25_11.03.11/report.html">2024.09.25_11.03.11</a></li>
+<li><a href="../2024.09.19_09.06.55/report.html">2024.09.19_09.06.55</a></li>
+<li><a href="../2024.09.12_10.18.31/report.html">2024.09.12_10.18.31</a></li>
+</ul>
+</div>
+</body>
+</html>
