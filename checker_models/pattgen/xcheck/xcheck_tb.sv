@@ -18,7 +18,7 @@ module xcheck_tb;
   logic [9:0]  reps;
   logic [63:0] data;
   logic        polarity;
-  logic [8:0]  v;   // {pcl, pda, done_seen, eot, en_tl, dis_tl, cfg_upd, done_clr, err_inj}
+  logic [9:0]  v;   // {pcl, pda, done_seen, eot, en_tl, dis_tl, cfg_upd, done_clr, err_inj, rd0_seen}
 
   wire         chk_err   [N];
   wire [31:0]  n_cmp     [N];
@@ -38,8 +38,8 @@ module xcheck_tb;
   `define PORTS(k) ( \
       .clk(clk), .rst_n(rst_n), .prediv(32'd0), .len(len), .reps(reps), .data(data), \
       .polarity(polarity), .inact_pcl(1'b0), .inact_pda(1'b0), .enable(1'b0), .intr_done(1'b0), \
-      .pcl(v[8]), .pda(v[7]), .done_seen(v[6]), .eot(v[5]), .en_tl(v[4]), .dis_tl(v[3]), \
-      .cfg_upd(v[2]), .done_clr(v[1]), .err_inj(v[0]), \
+      .pcl(v[9]), .pda(v[8]), .done_seen(v[7]), .eot(v[6]), .en_tl(v[5]), .dis_tl(v[4]), \
+      .cfg_upd(v[3]), .done_clr(v[2]), .err_inj(v[1]), .rd0_seen(v[0]), \
       .chk_err(chk_err[k]), .n_compared(n_cmp[k]), .n_ignored(n_ign[k]), \
       .item_valid(item_valid[k]), .item_len(item_len[k]), .item_bits(item_bits[k]), \
       .item_match(item_match[k]), .exp_len(exp_len[k]), .exp_pat(exp_pat[k]), \
@@ -63,7 +63,7 @@ module xcheck_tb;
   always #5 clk = ~clk;
 
   integer fi, fo, r, id, ncyc, cyc, k;
-  integer i_len, i_reps, i_pol;
+  integer i_len, i_reps, i_pol, i_pre;
   reg [63:0] i_data;
   reg [N-1:0] p_err, p_cfg, p_scn;
   string fin, fout;
@@ -73,10 +73,10 @@ module xcheck_tb;
     if (!$value$plusargs("out=%s",  fout)) fout = "out.txt";
     fi = $fopen(fin, "r");
     fo = $fopen(fout, "w");
-    v = 9'd0; len = 0; reps = 0; data = 0; polarity = 0;
-    while ($fscanf(fi, "T %d %d %d %h %d %d\n", id, i_len, i_reps, i_data, i_pol, ncyc) == 6) begin
-      // reset for two clocks
-      rst_n = 1'b0; v = 9'd0;
+    v = 10'd0; len = 0; reps = 0; data = 0; polarity = 0;
+    while ($fscanf(fi, "T %d %d %d %h %d %d %d\n", id, i_len, i_reps, i_data, i_pol, i_pre, ncyc) == 7) begin
+      // reset for two clocks; cfg_upd high during reset = update_pattgen_agent_cfg before line 0
+      rst_n = 1'b0; v = 10'd0; v[3] = i_pre[0];
       len = i_len[5:0]; reps = i_reps[9:0]; data = i_data; polarity = i_pol[0];
       @(posedge clk); @(posedge clk); #1;
       rst_n = 1'b1;

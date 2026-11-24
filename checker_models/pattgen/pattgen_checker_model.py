@@ -18,9 +18,10 @@ API
     read_trace(path) / write_trace(path, trace) / expand(trace, **derive_options)
 
 Canonical trace (harness/pattgen/INTERFACE.md Section 4), one line per cycle after reset release:
-    <enable> <intr_done> <pcl> <pda> [<done_seen> <eot> [<en_tl> <dis_tl> <cfg_upd> <done_clr> <err_inj>]]
-Columns 7..11 are an extension local to checker_models/pattgen (FIDELITY.md Section 3).  Columns
-that are absent are derived by expand() with the stated defaults.  4- and 6-column files are read
+    <enable> <intr_done> <pcl> <pda> [<done_seen> <eot>
+                                      [<en_tl> <dis_tl> <cfg_upd> <done_clr> <err_inj> [<rd0_seen>]]]
+Columns 7..12 are an extension local to checker_models/pattgen (FIDELITY.md Section 3).  Columns
+that are absent are derived by expand() with the plan of harness/replay_pattgen/replay.py.  4- and 6-column files are read
 and written with tools/pattgen_trace.py.
 """
 from __future__ import annotations
@@ -32,7 +33,7 @@ import sys
 VERSIONS = ("master", "eg")
 CFG_KEYS = ["prediv", "len", "reps", "data", "polarity", "inact_pcl", "inact_pda"]
 CFG_DEFAULT = dict(prediv=0, len=0, reps=0, data=0, polarity=0, inact_pcl=0, inact_pda=0)
-EVENT_COLS = ["done_seen", "eot", "en_tl", "dis_tl", "cfg_upd", "done_clr", "err_inj"]
+EVENT_COLS = ["done_seen", "eot", "en_tl", "dis_tl", "cfg_upd", "done_clr", "err_inj", "rd0_seen"]
 
 # Queue bounds of the SystemVerilog ports (FIDELITY.md Section 6).  The Python port has unbounded
 # queues; it raises cfg_oob in the cycle in which the SV port would overflow.
@@ -43,7 +44,7 @@ EXP_Q_DEPTH = 15  # exp_item_q entries
 # ------------------------------------------------------------------------------------------------
 # Trace reader / writer
 #   4- and 6-column traces: tools/pattgen_trace.py (the canonical reader/writer).
-#   11-column traces (extension of this directory): the local parser below, because the canonical
+#   11- and 12-column traces (extension of this directory): the local parser below, because the canonical
 #   reader rejects any width other than 4 or 6.
 # ------------------------------------------------------------------------------------------------
 _TOOLS = pathlib.Path(__file__).resolve().parents[2] / "tools"
@@ -58,7 +59,7 @@ except ImportError:                      # stand-alone use of this file
 @dataclasses.dataclass
 class Trace:
     cfg: dict
-    cycles: list  # tuples of 4, 6 or 11 ints
+    cycles: list  # tuples of 4, 6, 11 or 12 ints
 
     def copy(self):
         return Trace(dict(self.cfg), [tuple(c) for c in self.cycles])
@@ -77,8 +78,8 @@ def _parse_local(text) -> Trace:
             cfg[k.strip()] = int(v, 0)
         else:
             row = tuple(int(x) for x in line.split())
-            if len(row) not in (4, 6, 11):
-                raise ValueError(f"trace line must have 4, 6 or 11 columns: {line!r}")
+            if len(row) not in (4, 6, 11, 12):
+                raise ValueError(f"trace line must have 4, 6, 11 or 12 columns: {line!r}")
             cycles.append(row)
     return Trace(cfg, cycles)
 
@@ -90,7 +91,7 @@ def read_trace(path) -> Trace:
             t = _PT.parse(text)
             return Trace(dict(t.cfg), list(t.cycles))
         except ValueError:
-            pass                         # 11-column extension
+            pass                         # 11/12-column extension
     return _parse_local(text)
 
 
@@ -107,59 +108,74 @@ def write_trace(path, tr):
     pathlib.Path(path).write_text("\n".join(lines) + "\n")
 
 
-def expand(tr: Trace, done_lag=0, en_lead=0, dis_lead=0, cfg_upd_line=0, clr_lag=0, err_lead=2):
-    """Return one dict per cycle with every checker input.  Derivation of absent columns:
+def expand(tr, done_lag=2, en_lead=0, dis_lead=0, cfg_upd_line=-1, clr_lag=1, poll_at=()):
+    """Return (rows, cfg_pre): one dict per cycle with every checker input, and a flag saying that
+    update_pattgen_agent_cfg ran before line 0.  Absent columns are derived with the plan of
+    harness/replay_pattgen/replay.py (binding: harness/pattgen/INTERFACE_CHECKER.md, "Settled by
+    execution"):
 
-    done_seen : first line with intr_done=1, plus done_lag                 (4-column traces)
+    done_seen : first line with intr_done=1, plus done_lag (default 2)     (4-column traces)
     eot       : last line                                                  (4-column traces)
-    en_tl     : first line with enable=1, minus en_lead (clipped at 0)     (4/6-column traces)
+    en_tl     : first line with enable=1, minus en_lead (default 0)        (4/6-column traces)
     dis_tl    : first line with enable=0 after enable=1, minus dis_lead    (4/6-column traces)
-    cfg_upd   : line cfg_upd_line                                          (4/6-column traces)
-    done_clr  : the enable-fall line plus clr_lag                          (4/6-column traces)
-    err_inj   : 1 on lines [dis_tl line - err_lead, enable-fall line] when no done_seen precedes
-                the dis_tl line (the error-injection flow of V:284-294), else 0
-    These defaults are assumptions about the regression sequences, not checker behaviour.
+    cfg_upd   : before line 0 (cfg_upd_line = -1), or on line cfg_upd_line (4/6-column traces)
+    done_clr  : the enable-fall line plus clr_lag (default 1)              (4/6-column traces)
+    err_inj   : 0                                                          (4/6-column traces)
+    rd0_seen  : the lines of poll_at                                       (4/6/11-column traces)
+    Lines after the first line with eot=1 are dropped, as replay.py does.
+    An 11- or 12-column trace carries its own events; cfg_pre is then False.
     """
-    n = len(tr.cycles)
+    cycles = list(tr.cycles)
+    width = len(cycles[0]) if cycles else 4
+    if width >= 6:
+        e = next((i for i, c in enumerate(cycles) if c[5]), None)
+        if e is not None:
+            cycles = cycles[:e + 1]
+    n = len(cycles)
     rows = []
-    width = len(tr.cycles[0]) if n else 4
-    en = [c[0] for c in tr.cycles]
+    en = [c[0] for c in cycles]
     rise = next((i for i in range(n) if en[i]), None)
     fall = None
     if rise is not None:
         fall = next((i for i in range(rise + 1, n) if not en[i]), None)
     if width >= 6:
-        done = [c[4] for c in tr.cycles]
-        eot = [c[5] for c in tr.cycles]
+        done = [c[4] for c in cycles]
+        eot = [c[5] for c in cycles]
     else:
         done, eot = [0] * n, [0] * n
-        first = next((i for i in range(n) if tr.cycles[i][1]), None)
+        first = next((i for i in range(n) if cycles[i][1]), None)
         if first is not None and first + done_lag < n:
             done[first + done_lag] = 1
-        if n:
-            eot[n - 1] = 1
+    if n and not any(eot):
+        eot[n - 1] = 1
+    cfg_pre = False
+    rd0 = [0] * n
+    for p in poll_at:
+        if 0 <= p < n:
+            rd0[p] = 1
     if width >= 11:
-        ext = [tuple(c[6:11]) for c in tr.cycles]
+        ext = [tuple(c[6:11]) for c in cycles]
+        if width >= 12:
+            rd0 = [c[11] for c in cycles]
     else:
         en_tl, dis_tl, cfg_upd, done_clr, err = ([0] * n for _ in range(5))
-        if rise is not None:
-            en_tl[max(0, rise - en_lead)] = 1
-        if 0 <= cfg_upd_line < n:
+        if rise is not None and rise - en_lead >= 0:
+            en_tl[rise - en_lead] = 1
+        if cfg_upd_line < 0:
+            cfg_pre = True
+        elif cfg_upd_line < n:
             cfg_upd[cfg_upd_line] = 1
         if fall is not None:
-            dl = max(0, fall - dis_lead)
-            dis_tl[dl] = 1
+            if fall - dis_lead >= 0:
+                dis_tl[fall - dis_lead] = 1
             if fall + clr_lag < n:
                 done_clr[fall + clr_lag] = 1
-            if not any(done[:dl]):
-                for i in range(max(0, dl - err_lead), fall + 1):
-                    err[i] = 1
         ext = list(zip(en_tl, dis_tl, cfg_upd, done_clr, err))
-    for i, c in enumerate(tr.cycles):
+    for i, c in enumerate(cycles):
         rows.append(dict(enable=c[0], intr_done=c[1], pcl=c[2], pda=c[3], done_seen=done[i],
                          eot=eot[i], en_tl=ext[i][0], dis_tl=ext[i][1], cfg_upd=ext[i][2],
-                         done_clr=ext[i][3], err_inj=ext[i][4]))
-    return rows
+                         done_clr=ext[i][3], err_inj=ext[i][4], rd0_seen=rd0[i]))
+    return rows, cfg_pre
 
 
 # ------------------------------------------------------------------------------------------------
@@ -169,7 +185,7 @@ class PattgenChecker:
     """One instance = pattgen_monitor (channel 0) + pattgen_scoreboard (channel 0) after the first
     reset release.  step() consumes one trace line."""
 
-    def __init__(self, version, cfg, pda_prev=0, seq_first=0, en_scb=1):
+    def __init__(self, version, cfg, pda_prev=0, seq_first=0, en_scb=1, cfg_pre=False):
         assert version in VERSIONS
         self.version = version
         self.cfg = dict(CFG_DEFAULT, **cfg)
@@ -188,8 +204,15 @@ class PattgenChecker:
         self.bit_cnt = 0             # M:49
         self.waiting = False         # blocked in wait(cfg.channel_done)   M:68
         self.errp_pos = False        # error_channel_process passed M:104
-        self.pcl_prev = None
+        # Pin values before line 0: the reset value of the output flops (binding:
+        # harness/replay_pattgen/SAMPLING.md Section 2, pcl[-1] = 0).  M:26, M:176: the monitor
+        # waits for an edge from the release of reset; there is no first-line exemption.
+        self.pcl_prev = 0
         self.pda_prev = 0
+        if cfg_pre and en_scb:
+            # update_pattgen_agent_cfg before line 0 (the default position of the replay plan)
+            self.cfg_polarity = self.cfg["polarity"]
+            self.cfg_length = (self.cfg["len"] + 1) * (self.cfg["reps"] + 1)
         # ---- scoreboard --------------------------------------------------------------------
         self.start = 0               # channel_cfg[0].start       (pattgen_channel_cfg.sv:9)
         self.stop = 0                # channel_cfg[0].stop
@@ -199,6 +222,13 @@ class PattgenChecker:
         # ---- verdict -----------------------------------------------------------------------
         self.chk_err = False
         self.first_err = None
+        # Line stamp that harness/replay_pattgen/common/replay_tb.sv prints for the same event:
+        # its line counter advances 1 ns after the clock edge, so an event caused by a pin edge
+        # of line i carries the stamp i-1, and an event caused by a sequence-side action of
+        # line i carries i.  Used by xcheck/replay_diff.py only.
+        self.first_err_stamp = None
+        self._in_pin = False
+        self._cmp_in_step = 0
         self.n_compared = 0
         self.n_ignored = 0           # scoreboard "drop exp_item" events, S:284
         self.n_mon_dropped = 0       # monitor iterations ended without item_port.write
@@ -213,6 +243,7 @@ class PattgenChecker:
         self.chk_err = True
         if self.first_err is None:
             self.first_err = self.cycle
+            self.first_err_stamp = self.cycle - (1 if self._in_pin else 0)
         self.log.append(f"[{self.cycle}] ERROR {msg}")
 
     def _new_iteration(self):
@@ -229,13 +260,15 @@ class PattgenChecker:
             if not self.error_injected:          # reset_asserted is 0 after the first reset
                 item = list(self.data_q)
                 exp = self._exp_bits()
-                rec = dict(cycle=self.cycle, len=len(item),
+                rec = dict(cycle=self.cycle, stamp=self.cycle - (1 if self._in_pin else 0),
+                           len=len(item),
                            bits=sum(b << k for k, b in enumerate(item[:64])),
                            match=int(item == exp))
                 self.items.append(rec)
                 self.ev["item"] = rec
                 self.item_fifo.append(item)      # item_port.write -> analysis fifo   M:72
-                if len(self.item_fifo) + (self.held is not None) > DUT_Q_DEPTH:
+                # the SV port compares once at the end of the step: count this step's compares
+                if len(self.item_fifo) + (self.held is not None) + self._cmp_in_step > DUT_Q_DEPTH:
                     self.cfg_oob = True
                 self.channel_done = 0            # M:76
                 self.log.append(f"[{self.cycle}] monitor: item published, {len(item)} bits")
@@ -255,7 +288,7 @@ class PattgenChecker:
 
     # ---- sub-steps -------------------------------------------------------------------------
     def _pin_step(self, pcl, pda):
-        if self.en_scb and self.pcl_prev is not None and not self.waiting:
+        if self.en_scb and not self.waiting:
             # M:172-178 get_pcl_edge, M:131-132
             if self.cfg_polarity:
                 edge = self.pcl_prev == 1 and pcl == 0
@@ -289,30 +322,35 @@ class PattgenChecker:
                 self.log.append(f"[{self.cycle}] monitor: item dropped (error_channel_process)")
                 self._new_iteration()
         self.error_injected = r["err_inj"]
-        if (r["done_seen"] + r["en_tl"] + r["dis_tl"] > 1) or (r["done_seen"] and r["done_clr"]) \
-                or (r["done_seen"] and not self.start):
+        rd0 = r.get("rd0_seen", 0)
+        if (r["done_seen"] + rd0 + r["en_tl"] + r["dis_tl"] > 1) or \
+                (r["done_seen"] and r["done_clr"]):
             self.scn_oob = True
+        # TL accesses in the order of the sequence: CTRL(enable 1), INTR_STATE reads,
+        # CTRL(enable 0); then the sequence's channel_done = 0.
+        if r["en_tl"]:                            # S:145-157, CTRL write with enable_ch0 = 1
+            if not self.start and not self.stop:
+                self.start = 1
+        if rd0:                                   # S:205 with done_ch0 = 0; S:210 does nothing
+            self.stop = 0
         if r["done_seen"]:
             self.channel_done = 1                 # V:303
             self.stop = 1                         # S:205
             self._generate_exp_items(error_injected=0)    # S:210
         self._resolve()
-        if r["done_clr"]:
-            self.channel_done = 0                 # V:343
-        if r["en_tl"]:                            # S:145-157, CTRL write with enable_ch0 = 1
-            if not self.start and not self.stop:
-                self.start = 1
         if r["dis_tl"]:                           # S:158-164, CTRL write with enable_ch0 = 0
             if self.start and not self.stop:
                 self.stop = 1
                 self._generate_exp_items(error_injected=1)
+        if r["done_clr"]:
+            self.channel_done = 0                 # V:343
 
     def _generate_exp_items(self, error_injected):
         # S:268-288 / eS:215-235
         if self.start and self.stop:
             if not error_injected:
                 self.exp_item_q.append(self._exp_bits())
-                if len(self.exp_item_q) > EXP_Q_DEPTH:
+                if len(self.exp_item_q) + self._cmp_in_step > EXP_Q_DEPTH:
                     self.cfg_oob = True
                 self.log.append(f"[{self.cycle}] scb: exp_item generated")
             else:
@@ -332,6 +370,7 @@ class PattgenChecker:
                 return
             exp = self.exp_item_q.pop(0)                  # S:256
             self.n_compared += 1
+            self._cmp_in_step += 1
             ok = self.held == exp                         # S:258 uvm compare(): data_q only
             self.ev["cmp"] = int(ok)
             if not ok:
@@ -355,17 +394,27 @@ class PattgenChecker:
     def step(self, r):
         self.cycle += 1
         self.ev = {}
+        self._cmp_in_step = 0
         if not self.ended:
             c = self.cfg
             if c["len"] > 63 or c["reps"] > 1023:
                 self.cfg_oob = True
+            # The compare path runs in zero time (A5); it is evaluated after each sub-step so
+            # that the cause of a report (pin edge or sequence-side action) is known.
             if self.seq_first:
                 self._seq_step(r)
+                self._compare()
+                self._in_pin = True
                 self._pin_step(r["pcl"], r["pda"])
+                self._compare()
+                self._in_pin = False
             else:
+                self._in_pin = True
                 self._pin_step(r["pcl"], r["pda"])
+                self._compare()
+                self._in_pin = False
                 self._seq_step(r)
-            self._compare()
+                self._compare()
             if r["eot"]:
                 self._eot()
             self.pcl_prev = r["pcl"]
@@ -377,12 +426,16 @@ class PattgenChecker:
         return self.ev
 
 
-def run(version, trace, pda_prev=0, seq_first=0, en_scb=1, full=False, **derive):
+def run(version, trace, pda_prev=0, seq_first=0, en_scb=1, full=False, cfg_pre=None, **derive):
     """Run one trace.  Returns (rejected, items, log); with full=True returns the checker object."""
     if not hasattr(trace, "cycles"):
         trace = read_trace(trace)
-    chk = PattgenChecker(version, trace.cfg, pda_prev=pda_prev, seq_first=seq_first, en_scb=en_scb)
-    for r in expand(trace, **derive):
+    rows, pre = expand(trace, **derive)
+    if cfg_pre is not None:
+        pre = cfg_pre
+    chk = PattgenChecker(version, trace.cfg, pda_prev=pda_prev, seq_first=seq_first, en_scb=en_scb,
+                         cfg_pre=pre)
+    for r in rows:
         chk.step(r)
     if full:
         return chk

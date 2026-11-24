@@ -19,7 +19,8 @@ Stimulus classes:
             moved/removed/duplicated events, early disable with error injection, cfg changes)
   random  : every column random
   derived : ideal/mutant pins written as 4- and 6-column canonical traces to a file, read back,
-            and expanded with the default derivation of expand() (exercises the reader)
+            and expanded with expand() (replay plan; exercises the reader and the pre-line-0
+            position of cfg_upd)
 
 LIMIT OF THIS CHECK: both ports were written by one author from one reading of the UVM sources.
 Agreement shows that the streamed SV abstraction equals the literal Python queues; it cannot
@@ -36,7 +37,7 @@ HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))
 import pattgen_checker_model as PM  # noqa: E402
 
-COLS = ["pcl", "pda", "done_seen", "eot", "en_tl", "dis_tl", "cfg_upd", "done_clr", "err_inj"]
+COLS = ["pcl", "pda", "done_seen", "eot", "en_tl", "dis_tl", "cfg_upd", "done_clr", "err_inj", "rd0_seen"]
 # instance k -> (version, pda_prev, seq_first, en_scb, debug)
 INST = [("master", k & 1, (k >> 1) & 1, 1, 1) for k in range(4)] + \
        [("eg", k & 1, (k >> 1) & 1, 1, 1) for k in range(4)] + \
@@ -45,7 +46,7 @@ INST = [("master", k & 1, (k >> 1) & 1, 1, 1) for k in range(4)] + \
 
 def blank(**kw):
     r = dict(enable=0, intr_done=0, pcl=0, pda=0, done_seen=0, eot=0, en_tl=0, dis_tl=0,
-             cfg_upd=0, done_clr=0, err_inj=0)
+             cfg_upd=0, done_clr=0, err_inj=0, rd0_seen=0)
     r.update(kw)
     return r
 
@@ -96,7 +97,7 @@ def mutate(rng, cfg, rows):
     rows = [dict(r) for r in rows]
     n = len(rows)
     for _ in range(rng.randint(1, 3)):
-        m = rng.randrange(16)
+        m = rng.randrange(18)
         i = rng.randrange(len(rows))
         if m == 0:
             for _ in range(rng.randint(1, 3)):
@@ -152,6 +153,11 @@ def mutate(rng, cfg, rows):
             cfg["reps"] = max(0, min(1023, cfg["reps"] + rng.choice([-1, 1])))
         elif m == 15:
             cfg["polarity"] ^= 1
+        elif m == 16:   # INTR_STATE read returning 0
+            rows[i]["rd0_seen"] = 1
+        elif m == 17:   # activity on line 0
+            rows[0]["pcl"] ^= 1
+            rows[0]["pda"] = rng.randint(0, 1)
     return cfg, rows
 
 
@@ -171,15 +177,17 @@ def rand_trace(rng):
         rows.append(blank(pcl=pcl, pda=rng.randint(0, 1), done_seen=int(rng.random() < p_done),
                           eot=int(rng.random() < 0.004), en_tl=int(rng.random() < p_en),
                           dis_tl=int(rng.random() < 0.03), cfg_upd=int(rng.random() < 0.06),
-                          done_clr=int(rng.random() < 0.04), err_inj=err))
+                          done_clr=int(rng.random() < 0.04), err_inj=err,
+                          rd0_seen=int(rng.random() < 0.05)))
     if rng.random() < 0.9:
         rows[-1]["eot"] = 1
     return cfg, rows
 
 
-def py_lines(cfg, rows, inst):
+def py_lines(cfg, rows, inst, pre=False):
     version, pda_prev, seq_first, en_scb, debug = inst
-    chk = PM.PattgenChecker(version, cfg, pda_prev=pda_prev, seq_first=seq_first, en_scb=en_scb)
+    chk = PM.PattgenChecker(version, cfg, pda_prev=pda_prev, seq_first=seq_first, en_scb=en_scb,
+                            cfg_pre=pre)
     exp_len = (cfg["len"] + 1) * (cfg["reps"] + 1) if debug else 0
     exp_pat = cfg["data"] & ((2 << cfg["len"]) - 1) if debug else 0
     out, prev = [], (0, 0, 0)
@@ -225,12 +233,12 @@ def main():
     n_ideal_ok = 0
     for _ in range(a.n):
         cfg, rows = ideal(rng)
-        traces.append(("ideal", cfg, rows))
+        traces.append(("ideal", cfg, rows, False))
     for _ in range(a.n):
         cfg, rows = mutate(rng, *ideal(rng))
-        traces.append(("mutant", cfg, rows))
+        traces.append(("mutant", cfg, rows, rng.random() < 0.3))
     for _ in range(a.n):
-        traces.append(("random",) + rand_trace(rng))
+        traces.append(("random",) + rand_trace(rng) + (rng.random() < 0.3,))
     for j in range(a.n // 3):
         cfg, rows = ideal(rng)
         if j % 2:
@@ -243,13 +251,14 @@ def main():
         tr = PM.read_trace(p)
         assert tr.cfg == cfg and tr.cycles == cyc
         opts = dict(done_lag=rng.randint(0, 3), en_lead=rng.randint(0, 2), dis_lead=rng.randint(0, 2),
-                    cfg_upd_line=rng.randint(0, 2), clr_lag=rng.randint(0, 2), err_lead=rng.randint(0, 3))
-        traces.append(("derived", cfg, PM.expand(tr, **opts)))
+                    cfg_upd_line=rng.randint(-1, 2), clr_lag=rng.randint(0, 2),
+                    poll_at=[rng.randint(0, 20)] if rng.random() < 0.3 else [])
+        traces.append(("derived", cfg) + PM.expand(tr, **opts))
 
     stim = work / "stim.txt"
     with open(stim, "w") as f:
-        for tid, (_cls, cfg, rows) in enumerate(traces):
-            f.write(f"T {tid} {cfg['len']} {cfg['reps']} {cfg['data']:x} {cfg['polarity']} {len(rows)}\n")
+        for tid, (_cls, cfg, rows, pre) in enumerate(traces):
+            f.write(f"T {tid} {cfg['len']} {cfg['reps']} {cfg['data']:x} {cfg['polarity']} {int(pre)} {len(rows)}\n")
             for r in rows:
                 f.write("".join(str(r[c]) for c in COLS) + "\n")
     cmd = build(a.sim, work)
@@ -267,9 +276,9 @@ def main():
 
     stats = {}
     bad = []
-    for tid, (cls, cfg, rows) in enumerate(traces):
+    for tid, (cls, cfg, rows, pre) in enumerate(traces):
         for k, inst in enumerate(INST):
-            pl, chk = py_lines(cfg, rows, inst)
+            pl, chk = py_lines(cfg, rows, inst, pre)
             sl = sv.get((tid, k), [])
             # truncate after the first cfg_oob line
             cut = next((j for j, x in enumerate(pl) if x[11]), None)
@@ -313,10 +322,10 @@ def main():
                 break
         else:
             print(f"  line counts differ: py {len(pl)} sv {len(sl)}")
-        _cls, cfg, rows = traces[tid]
+        _cls, cfg, rows, _pre = traces[tid]
         PM.write_trace(work / f"bad_{tid}.trace", PM.Trace(cfg, [
             (r["enable"], r["intr_done"], r["pcl"], r["pda"], r["done_seen"], r["eot"], r["en_tl"],
-             r["dis_tl"], r["cfg_upd"], r["done_clr"], r["err_inj"]) for r in rows]))
+             r["dis_tl"], r["cfg_upd"], r["done_clr"], r["err_inj"], r["rd0_seen"]) for r in rows]))
     if bad or a.keep:
         print(f"work directory kept: {work}")
     else:

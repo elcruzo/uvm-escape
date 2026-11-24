@@ -24,7 +24,12 @@
 // Timing convention (harness/pattgen/INTERFACE.md Section 3): every always_ff fires on the posedge
 // that ENDS the current step; the inputs of step i are trace line i.  All outputs are
 // combinational "after processing this step" values.  A pcl edge "on line i" is
-// pcl[i-1] != pcl[i]; no edge is detected on the first line after reset.
+// pcl[i-1] != pcl[i], with pcl[-1] = 0 (binding: harness/replay_pattgen/SAMPLING.md Section 2).
+// The monitor waits for an edge from the release of reset (M:26, M:176); a pin that is 1 on
+// line 0 has risen.  At an edge on line i the monitor reads pda of line i (settled by execution).
+//
+// cfg_upd sampled while rst_n = 0 presets the agent cfg: update_pattgen_agent_cfg has run
+// before line 0 (the default position of the replay plan).
 //
 // Inputs not read by the checker: prediv, inact_pcl, inact_pda, enable, intr_done.  They are
 // ports only so that every model shares the INTERFACE.md port list.
@@ -41,12 +46,12 @@ module pattgen_checker_eg #(
   // cfg.en_scb.  0: the monitor is blocked at M:47 (cfg.en_monitor = cfg.en_scb, V:63) and
   // process_tl_access is never called (cip_base_scoreboard.sv:187,208 at 5f6c2406); the checker is inert.
   parameter bit EN_SCB    = 1'b1,
-  // Open question Q1 (FIDELITY.md Section 9): which trace line `bit_o = cfg.vif.pda_tx` (M:132)
-  // reads at a pcl edge on line i.  0: line i.  1: line i-1.
+  // Q1 (FIDELITY.md Section 9), settled by execution: `bit_o = cfg.vif.pda_tx` (M:132) reads
+  // line i at a pcl edge on line i.  0: line i (binding).  1: line i-1 (sensitivity runs only).
   parameter bit PDA_PREV  = 1'b0,
   // Open question Q2: order, within one step, of the monitor's pin-edge processing and of the
-  // sequence-side events (cfg_upd, err_inj, done_seen, done_clr, en_tl, dis_tl).
-  // 0: pin edge first.  1: sequence-side events first.
+  // sequence-side events.  0: pin edge first (the convention of the replay engine and of
+  // SAMPLING.md Section 2).  1: sequence-side events first (sensitivity runs only).
   parameter bit SEQ_FIRST = 1'b0,
   // 1: drive the debug-only outputs item_len/item_bits/exp_len/exp_pat; 0: tie them to 0.
   parameter bit DEBUG     = 1'b1
@@ -76,6 +81,8 @@ module pattgen_checker_eg #(
   input  wire logic        cfg_upd,      // sequence runs update_pattgen_agent_cfg (V:387-392)
   input  wire logic        done_clr,     // sequence writes cfg.channel_done = 0 (V:256)
   input  wire logic        err_inj,      // level of cfg.error_injected[0] (V:213, V:225)
+  input  wire logic        rd0_seen,     // INTR_STATE read returned done_ch0 = 0: scoreboard S:163
+                                         //   clears channel_cfg[0].stop
 
   output logic        chk_err,
   output logic [31:0] n_compared,   // executions of dut_item.compare(exp_item), S:205
@@ -111,7 +118,7 @@ module pattgen_checker_eg #(
   // State
   // ------------------------------------------------------------------------------------------
   logic        ended_q;                 // eot processed; the simulation is over
-  logic        pcl_prev_v_q, pcl_prev_q, pda_prev_q;
+  logic        pcl_prev_q, pda_prev_q;     // pin values of the previous line; 0 before line 0
   // agent cfg written by the sequence (A:11-15)
   logic        cfg_len_set_q;           // cfg.length[0] == (len+1)*(reps+1); otherwise 0
   logic        cfg_pol_q;               // cfg.polarity[0]
@@ -176,7 +183,7 @@ module pattgen_checker_eg #(
 
   // Monitor pin step: get_pcl_edge (M:172-178), sample (M:132), push (M:63-64), loop test (M:65).
 `define PG_PIN_STEP \
-    edge_sel = pcl_prev_v_q && (cfg_pol_n ? (pcl_prev_q && !pcl) : (!pcl_prev_q && pcl)); \
+    edge_sel = cfg_pol_n ? (pcl_prev_q && !pcl) : (!pcl_prev_q && pcl); \
     if (edge_sel && !mon_wait_n) begin \
       sbit = PDA_PREV ? pda_prev_q : pda; \
       mon_bit_valid = 1'b1; \
@@ -192,8 +199,8 @@ module pattgen_checker_eg #(
     end \
     `PG_RESOLVE
 
-  // Sequence-side and TL-side events of this step, in the fixed order
-  // cfg_upd, err_inj edge, done_seen, done_clr, en_tl, dis_tl.
+  // Sequence-side and TL-side events of this step, in the fixed order of the sequence:
+  // cfg_upd, err_inj edge, en_tl, rd0_seen, done_seen, dis_tl, done_clr.
 `define PG_SEQ_STEP \
     if (cfg_upd) begin cfg_len_set_n = 1'b1; cfg_pol_n = polarity; end   /* V:387-392 */ \
     if (err_inj && !err_n) begin                                          /* V:213 -> M:104-105 */ \
@@ -207,7 +214,10 @@ module pattgen_checker_eg #(
     end \
     err_n = err_inj; \
     if ((done_seen && en_tl) || (done_seen && dis_tl) || (en_tl && dis_tl) || \
-        (done_seen && done_clr) || (done_seen && !start_n)) scn_oob_n = 1'b1; \
+        (rd0_seen && (done_seen || en_tl || dis_tl)) || \
+        (done_seen && done_clr)) scn_oob_n = 1'b1; \
+    if (en_tl && !start_n && !stop_n) start_n = 1'b1;                     /* S:112-113 */ \
+    if (rd0_seen) stop_n = 1'b0;                                          /* S:163, done_ch0 = 0 */ \
     if (done_seen) begin \
       chan_done_n = 1'b1;                                                 /* V:222 */ \
       stop_n = 1'b1;                                                      /* S:163 */ \
@@ -218,12 +228,11 @@ module pattgen_checker_eg #(
       end \
     end \
     `PG_RESOLVE \
-    if (done_clr) chan_done_n = 1'b0;                                     /* V:256 */ \
-    if (en_tl && !start_n && !stop_n) start_n = 1'b1;                     /* S:112-113 */ \
     if (dis_tl && start_n && !stop_n) begin                               /* S:117-121, S:230-233 */ \
       n_ign_n = n_ign_n + 32'd1; \
       start_n = 1'b0; stop_n = 1'b0; \
-    end
+    end \
+    if (done_clr) chan_done_n = 1'b0;                                     /* V:256 */
 
   always_comb begin
     ended_n       = ended_q;
@@ -288,11 +297,12 @@ module pattgen_checker_eg #(
     if (!rst_n) begin
       // Time-0 state.  Declaration values: A:11-15 (agent cfg), C:9-11 (start/stop), M:49.
       ended_q        <= 1'b0;
-      pcl_prev_v_q   <= 1'b0;
+      // Pins before line 0: reset value of the output flops (SAMPLING.md Section 2).
       pcl_prev_q     <= 1'b0;
       pda_prev_q     <= 1'b0;
-      cfg_len_set_q  <= 1'b0;
-      cfg_pol_q      <= 1'b0;
+      // cfg_upd during reset: update_pattgen_agent_cfg before line 0.
+      cfg_len_set_q  <= EN_SCB & cfg_upd;
+      cfg_pol_q      <= EN_SCB & cfg_upd & polarity;
       chan_done_q    <= 1'b0;
       err_q          <= 1'b0;
       mon_wait_q     <= 1'b0;
@@ -318,7 +328,6 @@ module pattgen_checker_eg #(
     end else begin
       ended_q        <= ended_n;
       if (!ended_q) begin
-        pcl_prev_v_q <= 1'b1;
         pcl_prev_q   <= pcl;
         pda_prev_q   <= pda;
       end
