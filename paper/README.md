@@ -1,8 +1,9 @@
-# paper/: fourth draft of the project paper
+# paper/: fourth draft of the project paper, revised after `AUDIT_03.md`
 
 Date: 2026-11-24. Status: fourth draft. It applies the corrections of `paper/AUDIT_02.md` (audit
 of the third draft: ready after listed corrections) and states E09 at the ceiling of
-`docs/AUDIT_E09.md`. The fourth draft is not audited. Not submitted anywhere. Author: Ayomide
+`docs/AUDIT_E09.md`. `paper/AUDIT_03.md` checked the fourth draft (84 of 92 rows fixed; 14 corrections
+and findings N1 to N6 required); this revision applies them and is not itself checked. Not submitted anywhere. Author: Ayomide
 Caleb Adekoya, Tapeout Labs.
 
 ## 1. Files
@@ -12,8 +13,8 @@ Caleb Adekoya, Tapeout Labs.
 | `main.tex`, `main.pdf` | The full paper: main text, bibliography, seven appendices. |
 | `main_conf.tex`, `main_conf.pdf` | Conference-length version after the cut plan of `AUDIT_02.md`, Section 6.4. Its body is written separately; its appendices are the sections of `main.tex` (method, setup, results per target, audits, preliminary work, threats, related work, planned versus done) and the appendices of `main.tex`, copied by script. Every number of its body occurs in `main.tex` (checked mechanically on numeric tokens). After an edit of `main.tex` the appendix part must be regenerated. |
 | `refs.bib` | Sixteen entries; unchanged in this draft. |
-| `AUDIT_01.md`, `AUDIT_02.md` | Audits of the first and third drafts. Not edited here. |
-| `check_quotes.py` | Checks every `\pquote` against `docs/PRIOR_ART_VERIFIED.md`, `docs/NOVELTY_SEARCH.md` and `docs/AUDIT_NOVELTY_SEARCH.md`; lists every marked gap; counts `\qual`. Changed in this draft: optional file argument; the docstring no longer announces a check the code does not make. It does not test attribution or plain-quoted strings. |
+| `AUDIT_01.md`, `AUDIT_02.md`, `AUDIT_03.md` | Audits of the first and third drafts and the check of the fourth. Not edited here. |
+| `check_quotes.py` | Checks every `\pquote` against `docs/PRIOR_ART_VERIFIED.md`, `docs/NOVELTY_SEARCH.md` and `docs/AUDIT_NOVELTY_SEARCH.md`; lists every marked gap; counts `\qual`. Changed in this draft: optional file argument; the docstring no longer announces a check the code does not make; for each quotation it prints the records that contain it and the citation keys near it, and it lists plain-quoted strings of four words or more found verbatim in no record of `docs/`, `upstream/`, `bench/` (aids for reading; the exit status depends on `\\pquote` only). |
 
 ## 2. Build
 
@@ -27,8 +28,21 @@ Build status on 2026-11-24, tectonic 0.16.9, no undefined reference, no overfull
 
 | File | Pages | Main text | References | Appendices | `check_quotes.py` |
 |---|---|---|---|---|---|
-| `main.pdf` | 72 | 1 to 32 | 33 | 34 to 72 (39 pages) | 17 of 17 quotations, exit 0; 35 marked gaps |
-| `main_conf.pdf` | 75 | 1 to 10 | 11 | 12 to 75 (64 pages) | 16 of 16 quotations, exit 0; 33 marked gaps |
+| `main.pdf` | 72 | 1 to 32 | 33 | 34 to 72 (39 pages) | 17 of 17 quotations, exit 0; 38 marked gaps |
+| `main_conf.pdf` | 75 | 1 to 11 (the body ends on page 11, where the references begin; about ten and a half pages) | 11 | 12 to 75 (64 pages) | 16 of 16 quotations, exit 0; 36 marked gaps |
+
+Each numeric token of the conference body occurs in `main.tex` (script, 2026-11-24).
+
+## 2b. Corrections of `paper/AUDIT_03.md`, Section 7: state
+
+Applied: items 1 to 14 and N1 to N6. N1 was verified against `docs/AUDIT_E07.md` before writing
+(confirmed rows K3 master, K8b master and the late launch are not escapes; D2, D3, D5 are
+confirmed dead checks: six of nine). N2: the benchmark is stated as audited twice and not fit
+(`bench/AUDIT_02.md`: 21 false accepts in 199 auditor submissions), with no instance count as a
+result. E10: a committed, unaudited results document; no number. U1, U2, U3 and U5 are kept as
+marked gaps (three `\todo` added). The measures are stated at commit `90c8c33`. Not done: the
+remarks of `AUDIT_03.md`, Section 3.5, on never-referenced labels, on the definition given three
+times and on the letter "R" in Appendix E; the title.
 
 ## 2a. Corrections of `paper/AUDIT_02.md`, Section 9: state
 
@@ -83,14 +97,15 @@ File counts and bytes of `results/` are no longer printed (`AUDIT_02.md`, Sectio
 
 ## 6. Marked gaps
 
-`python3 check_quotes.py`: 35 `\todo` entries in `main.tex` (33 in `main_conf.tex`). By subject:
+`python3 check_quotes.py`: 38 `\todo` entries in `main.tex` (36 in `main_conf.tex`). By subject:
 full-bench (dvsim) reproduction; re-audit of second revisions and of the oracle revisions in
 use; corrected E09 with a pre-registered grid; synthesizable back end (E10); rerun of the corpus
-pilot; audit of the expanded benchmark; agent evaluation; human baseline; human expert review;
+pilot; re-audit of the benchmark after its corrections; agent evaluation; human baseline; human expert review;
 mutation baseline; large-scale campaign; maintainers' response upstream; PWM blink and heartbeat
 queries over all gaps; E01 (stored triage output; rerun on oracle revision 2); records and
 reproducibility (sv2v in the image; SymbiYosys commit for E03 and E08; cost and memory; setup
-script; archived release).
+script; archived release; stored outputs of the sv2v check and of the branch check; comparison
+of the stored upstream texts with the live issue and gist).
 
 ## 7. Claims of the results documents that the paper does not carry
 

@@ -9,7 +9,7 @@
 3. Prints the number of occurrences of \\qual and \\qualshort (a count only; that each sentence
    stating the late-enable finding carries one is checked by hand).
 An optional argument names another file of paper/ (python3 paper/check_quotes.py main_conf.tex).
-The script tests that a quoted string occurs in one of the three records, not its attribution.
+For each \\pquote the script prints the records that contain it and the citation keys near it, and it\nlists plain-quoted strings of four words or more that occur verbatim in no record searched; both\nare aids for reading and do not affect the exit status.
 Exit status 1 if a quotation is not found.
 """
 import pathlib, re, sys
@@ -43,7 +43,20 @@ for q in args("pquote"):
     plain = re.sub(r"\s+", " ", q.replace("\\%", "%").replace("\\_", "_")).strip()
     ok = plain in ref
     bad += not ok
-    print(("OK       " if ok else "NOT FOUND") + " | " + plain[:110])
+    # Attribution aid: the records in which the string occurs, and the \\cite keys within 400 characters before it.
+    where = [p.split("/")[-1] for p in SOURCES if plain in re.sub(r"\s+", " ", (HERE.parent / p).read_text())]
+    at = tex.find(q); near = sorted(set(re.findall(r"\\cite\{([^}]*)\}", tex[max(0, at - 400):at])))
+    print(("OK       " if ok else "NOT FOUND") + " | " + plain[:80] + " | in: " + ", ".join(where) + " | cited nearby: " + "; ".join(near))
+# Plain-quoted strings (``...'') of four words or more: reported if they occur in no document of the
+# repository records searched (docs/, upstream/, bench/ top level). Not an error: for manual reading.
+corpus = " ".join(re.sub(r"\s+", " ", f.read_text(errors="replace")) for d in ("docs", "upstream", "bench")
+                  for f in sorted((HERE.parent / d).glob("*.md")))
+notext = [l for l in tex.split("\n") if not l.lstrip().startswith("%")]
+plainq = set(re.sub(r"\s+", " ", m) for m in re.findall(r"``([^`']{15,300})''", "\n".join(notext)))
+missing = sorted(m for m in plainq if len(m.split()) >= 4 and m.replace("\\%", "%") not in corpus)
+print(f"\n{len(plainq)} plain-quoted strings; {len(missing)} of four words or more not found verbatim in docs/, upstream/, bench/:")
+for m in missing:
+    print("  ? " + m[:110])
 todos = [re.sub(r"\s+", " ", t) for t in args("todo") if t != "#1"]
 print(f"\n{len(todos)} marked gaps (\\todo):")
 for n, t in enumerate(todos, 1):
