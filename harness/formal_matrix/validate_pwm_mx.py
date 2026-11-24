@@ -55,6 +55,57 @@ def top_values(vcd, names=("msel", "dc_resn2", "phase_delay2", "dc_a2", "invert2
     return vals
 
 
+def series(vcd, names):
+    """Per-sample values (one per solver step with rst_n = 1, same sampling as tools/vcd2trace.py:
+    the values while clk = 1) of the named top-level one-bit signals."""
+    import re
+    ids, vals, depth, out, started = {}, {}, 0, [], False
+
+    def flush():
+        if vals.get("clk") == 1:
+            out.append(dict(vals)); vals["clk"] = None
+    body = False
+    for ln in pathlib.Path(vcd).read_text().splitlines():
+        ln = ln.strip()
+        if not body:
+            if ln.startswith("$scope"): depth += 1
+            elif ln.startswith("$upscope"): depth -= 1
+            m = re.match(r"\$var\s+\S+\s+\d+\s+(\S+)\s+(\S+)", ln)
+            if m and depth == 1 and m.group(2) in tuple(names) + ("clk", "rst_n"):
+                ids.setdefault(m.group(1), []).append(m.group(2))
+            if "$enddefinitions" in ln: body = True
+            continue
+        if not ln: continue
+        if ln[0] == "#":
+            if started: flush()
+            started = True
+        elif ln[0] == "b" and " " in ln:               # smtbmc writes one-bit signals as "b1 <id>"
+            val, k = ln[1:].split()
+            for n in ids.get(k, ()): vals[n] = int(val.replace("x", "0").replace("z", "0"), 2)
+        elif ln[0] in "01" and ln[1:] in ids:
+            for n in ids[ln[1:]]: vals[n] = int(ln[0])
+    flush()
+    return [x for x in out if x.get("rst_n", 1)]
+
+
+def horizon_index(vcd, n_samples):
+    """Index (among the samples with rst_n = 1) of the horizon line of a witness, or None."""
+    ser = series(vcd, ("opp_now", "opp", "clean_now_d"))
+    if len(ser) == n_samples + 1 and ser[-1] == ser[-2]:
+        ser.pop()                # smtbmc repeats the last step; tools/vcd2trace.py drops the repetition
+    if len(ser) != n_samples:
+        return None
+    idx = [i for i, x in enumerate(ser) if x.get("opp_now")]
+    if idx:
+        return idx[-1]
+    # c_clean has no named combinational event: its registered flag clean_now_d holds one step later
+    idx = [i for i, x in enumerate(ser) if x.get("clean_now_d")]
+    if idx and idx[-1] == len(ser) - 2:
+        return idx[-1] - 1
+    idx = [i for i, x in enumerate(ser) if x.get("opp")]
+    return idx[-1] - 1 if idx and idx[-1] == len(ser) - 2 else None
+
+
 def twin(tr, last):
     k = last.get("msel", 0)
     if k not in MUT:
@@ -85,13 +136,16 @@ def main(d, out=None, quiet=False):
         name = pathlib.Path(vcd).name
         tr, s = V.convert(vcd)
         consts = top_values(vcd)
-        # opp is registered from opp_now (horizon step h) and the covers are clocked: the cover
-        # condition holds on step h + 1 and SBY reports it on step h + 2.  The VCD therefore holds TWO
-        # samples after the horizon line; no latched verdict of the machine covers either of them.
-        # The witness is the trace up to and including the horizon line (docs/AUDIT_E09.md Section 10:
-        # revision 1 of this validator cut one sample and judged a line the solver chooses freely).
-        tr = T.Trace(dict(tr.cfg), list(tr.cycles)[:-2])
-        last = dict(s[-3]); last.update(consts)
+        # The witness ends on the horizon line: the sample on which opp_now holds (covers of the tier
+        # cells and c_cmp0) or clean_now holds (c_clean).  The cut is taken at that EVENT in the VCD,
+        # not by position (docs/AUDIT_E09_02.md Section 8.1 item 2).  For the covers of pwm_matrix.sv,
+        # which are registered once and clocked, the event is the third sample from the end (verified on
+        # the 21 witnesses of the revision 3 stage); a witness without the event is refused.
+        h = horizon_index(vcd, len(s))
+        if h is None:
+            raise SystemExit(f"{name}: no horizon event (opp_now, or the registered clean flag) in the witness")
+        tr = T.Trace(dict(tr.cfg), list(tr.cycles)[:h + 1])
+        last = dict(s[h]); last.update(consts)
         cn = [c for c, _ in cov.get(name, [])]
         f = d / "engine_0" / name.replace(".vcd", ".txt")
         T.write(f, tr)

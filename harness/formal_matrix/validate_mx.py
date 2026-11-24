@@ -84,10 +84,23 @@ def twin_judge(last, cfg, tr4, version):
             for i in range(max(0, e - d), e):
                 en2[i] = 1
     done2 = [0] * len(en2) if k == 9 else list(tr4.intr_done)
-    r = L.S.judge(c2, en2, done2, tr4.pcl, tr4.pda, L.DOC[version], LAT_OPEN=0)
+    # The twin of the machine: bounded latency and SETTLE = 0 (docs/AUDIT_E09_02.md Section 3.3, D2:
+    # revision 1 and 2 of this validator called the Python twin with the default SETTLE = 2).
+    r = L.S.judge(c2, en2, done2, tr4.pcl, tr4.pda, L.DOC[version], LAT_OPEN=0, SETTLE=0)
     changed = {key: (cfg[key], c2[key]) for key in c2 if c2[key] != cfg[key]}
-    return dict(parameter=MUT[k], changed=changed, early_d=d, spec=r.req_ids, first=r.first_viol,
+    e2 = next((i for i, v in enumerate(en2) if v), len(en2))
+    quiet = all(tr4.pcl[i] == c2["inact_pcl"] and tr4.pda[i] == c2["inact_pda"] for i in range(e2))
+    return dict(parameter=MUT[k], changed=changed, early_d=d, spec=r.req_ids, first=r.first_viol, quiet=quiet,
                 silent=[x for x in r.silent_ids if x not in ("S-06", "S-07")])
+
+
+def level_ok(cn, tw):
+    """The Python twin satisfies the level of every tier P cover of the witness: quiet before the
+    enable for a PQ cover, silent layer clean (S-06, S-07 excepted) and quiet for a PD cover."""
+    if tw is None or tw["spec"]:
+        return False
+    lv = {mm.group(2) for mm in (re.match(r"[ev]_(N[01]{3}_)?(PD|PQ|P)_", c) for c in cn) if mm}
+    return not ("PQ" in lv and not tw["quiet"]) and not ("PD" in lv and (tw["silent"] or not tw["quiet"]))
 
 
 def one(meta, name, covers, s, has_eot, version, checker=None):
@@ -139,13 +152,13 @@ def one(meta, name, covers, s, has_eot, version, checker=None):
         if rep["verdict"] != "ACCEPT": why.append(f"real classes: {rep['verdict']}")
         if not rep.get("sequence_order_ok"): why.append("sequence order")
         if rec["race_dependent"]: why.append("race-dependent")
-        if is_p and (tw is None or tw["spec"]): why.append("python twin not clean")
+        if is_p and not level_ok(cn, tw): why.append("python twin not clean at the level of the cover")
         kind = "CONFIRMED ESCAPE" if not why else "NOT CONFIRMED"
     elif is_v:
         if not viol: why.append("python oracle: no violation before the eot line")
         if not port["rejects"]: why.append("python port accepts")
         if rep["verdict"] != "REJECT": why.append(f"real classes: {rep['verdict']}")
-        if is_p and (tw is None or tw["spec"]): why.append("python twin not clean")
+        if is_p and not level_ok(cn, tw): why.append("python twin not clean at the level of the cover")
         kind = "DETECTED" if not why else "NOT CONFIRMED"
     else:
         kind = "OTHER"

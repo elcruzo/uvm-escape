@@ -357,7 +357,8 @@
       "noscn": "unreached"
      },
      "bound_adequacy": true,
-     "verdict": "SOUND"
+     "verdict": "SOUND",
+     "registered_verdict": "SOUND"
     },
     "N000_PD_DATA": {
      "e": null,
@@ -377,7 +378,8 @@
       "noscn": "unreached"
      },
      "bound_adequacy": true,
-     "verdict": "SOUND"
+     "verdict": "SOUND",
+     "registered_verdict": "SOUND"
     },
     "N000_P_LEN": {
      "e": 12,
@@ -558,7 +560,8 @@
       "noscn": "unreached"
      },
      "bound_adequacy": true,
-     "verdict": "SOUND"
+     "verdict": "SOUND",
+     "registered_verdict": "SOUND"
     },
     "N000_PD_LEN_gt": {
      "e": 15,
@@ -762,7 +765,8 @@
       "noscn": "unreached"
      },
      "bound_adequacy": true,
-     "verdict": "SOUND"
+     "verdict": "SOUND",
+     "registered_verdict": "SOUND"
     },
     "N000_PD_REPS_gt": {
      "e": 15,
@@ -1560,7 +1564,8 @@
       "noscn": "unreached"
      },
      "bound_adequacy": true,
-     "verdict": "SOUND"
+     "verdict": "SOUND",
+     "registered_verdict": "SOUND"
     },
     "N001_PD_DATA": {
      "e": null,
@@ -1580,7 +1585,8 @@
       "noscn": "unreached"
      },
      "bound_adequacy": true,
-     "verdict": "SOUND"
+     "verdict": "SOUND",
+     "registered_verdict": "SOUND"
     },
     "N001_P_LEN": {
      "e": 12,
@@ -1761,7 +1767,8 @@
       "noscn": "unreached"
      },
      "bound_adequacy": true,
-     "verdict": "SOUND"
+     "verdict": "SOUND",
+     "registered_verdict": "SOUND"
     },
     "N001_PD_LEN_gt": {
      "e": 15,
@@ -1965,7 +1972,8 @@
       "noscn": "unreached"
      },
      "bound_adequacy": true,
-     "verdict": "SOUND"
+     "verdict": "SOUND",
+     "registered_verdict": "SOUND"
     },
     "N001_PD_REPS_gt": {
      "e": 15,
@@ -3080,7 +3088,8 @@
       "noscn": "unreached"
      },
      "bound_adequacy": true,
-     "verdict": "SOUND"
+     "verdict": "LEGAL-REJECTED",
+     "registered_verdict": "SOUND"
     },
     "N010_PD_REPS": {
      "e": 13,
@@ -3146,7 +3155,8 @@
       "noscn": "unreached"
      },
      "bound_adequacy": true,
-     "verdict": "SOUND"
+     "verdict": "LEGAL-REJECTED",
+     "registered_verdict": "SOUND"
     },
     "N010_P_IPCL": {
      "e": 12,
@@ -4603,7 +4613,8 @@
       "noscn": "unreached"
      },
      "bound_adequacy": true,
-     "verdict": "SOUND"
+     "verdict": "SOUND",
+     "registered_verdict": "SOUND"
     },
     "N100_P_LEN": {
      "e": 12,
@@ -4784,7 +4795,8 @@
       "noscn": "unreached"
      },
      "bound_adequacy": true,
-     "verdict": "SOUND"
+     "verdict": "SOUND",
+     "registered_verdict": "SOUND"
     },
     "N100_PD_LEN_gt": {
      "e": 19,
@@ -4988,7 +5000,8 @@
       "noscn": "unreached"
      },
      "bound_adequacy": true,
-     "verdict": "SOUND"
+     "verdict": "SOUND",
+     "registered_verdict": "SOUND"
     },
     "N100_PD_REPS_gt": {
      "e": 19,
@@ -5778,7 +5791,8 @@
       "noscn": "unreached"
      },
      "bound_adequacy": true,
-     "verdict": "SOUND"
+     "verdict": "SOUND",
+     "registered_verdict": "SOUND"
     },
     "N101_P_LEN": {
      "e": 12,
@@ -5959,7 +5973,8 @@
       "noscn": "unreached"
      },
      "bound_adequacy": true,
-     "verdict": "SOUND"
+     "verdict": "SOUND",
+     "registered_verdict": "SOUND"
     },
     "N101_PD_LEN_gt": {
      "e": 19,
@@ -6163,7 +6178,8 @@
       "noscn": "unreached"
      },
      "bound_adequacy": true,
-     "verdict": "SOUND"
+     "verdict": "SOUND",
+     "registered_verdict": "SOUND"
     },
     "N101_PD_REPS_gt": {
      "e": 19,
@@ -6931,7 +6947,8 @@
       "noscn": "unreached"
      },
      "bound_adequacy": true,
-     "verdict": "SOUND"
+     "verdict": "SOUND",
+     "registered_verdict": "SOUND"
     },
     "N110_PQ_DATA": {
      "e": null,
@@ -6951,7 +6968,8 @@
       "noscn": "unreached"
      },
      "bound_adequacy": true,
-     "verdict": "SOUND"
+     "verdict": "SOUND",
+     "registered_verdict": "SOUND"
     },
     "N110_PD_DATA": {
      "e": null,
@@ -6971,7 +6989,8 @@
       "noscn": "unreached"
      },
      "bound_adequacy": true,
-     "verdict": "SOUND"
+     "verdict": "SOUND",
+     "registered_verdict": "SOUND"
     },
     "N110_P_LEN": {
      "e": 12,
@@ -7152,7 +7171,8 @@
       "noscn": "unreached"
      },
      "bound_adequacy": true,
-     "verdict": "SOUND"
+     "verdict": "SOUND",
+     "registered_verdict": "SOUND"
     },
     "N110_PD_LEN_gt": {
      "e": 15,
@@ -7356,7 +7376,8 @@
       "noscn": "unreached"
      },
      "bound_adequacy": true,
-     "verdict": "SOUND"
+     "verdict": "SOUND",
+     "registered_verdict": "SOUND"
     },
     "N110_PD_REPS_gt": {
      "e": 15,
@@ -8120,7 +8141,8 @@
       "noscn": "unreached"
      },
      "bound_adequacy": true,
-     "verdict": "SOUND"
+     "verdict": "SOUND",
+     "registered_verdict": "SOUND"
     },
     "N111_PQ_DATA": {
      "e": null,
@@ -8140,7 +8162,8 @@
       "noscn": "unreached"
      },
      "bound_adequacy": true,
-     "verdict": "SOUND"
+     "verdict": "SOUND",
+     "registered_verdict": "SOUND"
     },
     "N111_PD_DATA": {
      "e": null,
@@ -8160,7 +8183,8 @@
       "noscn": "unreached"
      },
      "bound_adequacy": true,
-     "verdict": "SOUND"
+     "verdict": "SOUND",
+     "registered_verdict": "SOUND"
     },
     "N111_P_LEN": {
      "e": 12,
@@ -8341,7 +8365,8 @@
       "noscn": "unreached"
      },
      "bound_adequacy": true,
-     "verdict": "SOUND"
+     "verdict": "SOUND",
+     "registered_verdict": "SOUND"
     },
     "N111_PD_LEN_gt": {
      "e": 15,
@@ -8545,7 +8570,8 @@
       "noscn": "unreached"
      },
      "bound_adequacy": true,
-     "verdict": "SOUND"
+     "verdict": "SOUND",
+     "registered_verdict": "SOUND"
     },
     "N111_PD_REPS_gt": {
      "e": 15,
@@ -9353,7 +9379,8 @@
       "noscn": "unreached"
      },
      "bound_adequacy": true,
-     "verdict": "SOUND"
+     "verdict": "SOUND",
+     "registered_verdict": "SOUND"
     },
     "N000_PD_DATA": {
      "e": null,
@@ -9373,7 +9400,8 @@
       "noscn": "unreached"
      },
      "bound_adequacy": true,
-     "verdict": "SOUND"
+     "verdict": "SOUND",
+     "registered_verdict": "SOUND"
     },
     "N000_P_LEN": {
      "e": 12,
@@ -9554,7 +9582,8 @@
       "noscn": "unreached"
      },
      "bound_adequacy": true,
-     "verdict": "SOUND"
+     "verdict": "SOUND",
+     "registered_verdict": "SOUND"
     },
     "N000_PD_LEN_gt": {
      "e": 15,
@@ -9758,7 +9787,8 @@
       "noscn": "unreached"
      },
      "bound_adequacy": true,
-     "verdict": "SOUND"
+     "verdict": "SOUND",
+     "registered_verdict": "SOUND"
     },
     "N000_PD_REPS_gt": {
      "e": 15,
@@ -10553,7 +10583,8 @@
       "noscn": "unreached"
      },
      "bound_adequacy": true,
-     "verdict": "SOUND"
+     "verdict": "SOUND",
+     "registered_verdict": "SOUND"
     },
     "N001_PD_DATA": {
      "e": null,
@@ -10573,7 +10604,8 @@
       "noscn": "unreached"
      },
      "bound_adequacy": true,
-     "verdict": "SOUND"
+     "verdict": "SOUND",
+     "registered_verdict": "SOUND"
     },
     "N001_P_LEN": {
      "e": 12,
@@ -10754,7 +10786,8 @@
       "noscn": "unreached"
      },
      "bound_adequacy": true,
-     "verdict": "SOUND"
+     "verdict": "SOUND",
+     "registered_verdict": "SOUND"
     },
     "N001_PD_LEN_gt": {
      "e": 15,
@@ -10958,7 +10991,8 @@
       "noscn": "unreached"
      },
      "bound_adequacy": true,
-     "verdict": "SOUND"
+     "verdict": "SOUND",
+     "registered_verdict": "SOUND"
     },
     "N001_PD_REPS_gt": {
      "e": 15,
@@ -12063,7 +12097,8 @@
       "noscn": "unreached"
      },
      "bound_adequacy": true,
-     "verdict": "SOUND"
+     "verdict": "LEGAL-REJECTED",
+     "registered_verdict": "SOUND"
     },
     "N010_PD_REPS": {
      "e": 13,
@@ -12129,7 +12164,8 @@
       "noscn": "unreached"
      },
      "bound_adequacy": true,
-     "verdict": "SOUND"
+     "verdict": "LEGAL-REJECTED",
+     "registered_verdict": "SOUND"
     },
     "N010_P_IPCL": {
      "e": 12,
@@ -13430,7 +13466,8 @@
       "noscn": "unreached"
      },
      "bound_adequacy": true,
-     "verdict": "SOUND"
+     "verdict": "SOUND",
+     "registered_verdict": "SOUND"
     },
     "N100_P_LEN": {
      "e": 12,
@@ -13611,7 +13648,8 @@
       "noscn": "unreached"
      },
      "bound_adequacy": true,
-     "verdict": "SOUND"
+     "verdict": "SOUND",
+     "registered_verdict": "SOUND"
     },
     "N100_PD_LEN_gt": {
      "e": 19,
@@ -13815,7 +13853,8 @@
       "noscn": "unreached"
      },
      "bound_adequacy": true,
-     "verdict": "SOUND"
+     "verdict": "SOUND",
+     "registered_verdict": "SOUND"
     },
     "N100_PD_REPS_gt": {
      "e": 19,
@@ -14581,7 +14620,8 @@
       "noscn": "unreached"
      },
      "bound_adequacy": true,
-     "verdict": "SOUND"
+     "verdict": "SOUND",
+     "registered_verdict": "SOUND"
     },
     "N101_P_LEN": {
      "e": 12,
@@ -14740,7 +14780,8 @@
       "noscn": "unreached"
      },
      "bound_adequacy": true,
-     "verdict": "SOUND"
+     "verdict": "ORACLE-THINNED",
+     "registered_verdict": "SOUND"
     },
     "N101_PD_LEN_lt": {
      "e": null,
@@ -14760,7 +14801,8 @@
       "noscn": "unreached"
      },
      "bound_adequacy": true,
-     "verdict": "SOUND"
+     "verdict": "SOUND",
+     "registered_verdict": "SOUND"
     },
     "N101_PD_LEN_gt": {
      "e": null,
@@ -14780,7 +14822,8 @@
       "noscn": "unreached"
      },
      "bound_adequacy": true,
-     "verdict": "SOUND"
+     "verdict": "ORACLE-THINNED",
+     "registered_verdict": "SOUND"
     },
     "N101_P_REPS": {
      "e": 12,
@@ -14902,7 +14945,8 @@
       "noscn": "unreached"
      },
      "bound_adequacy": true,
-     "verdict": "SOUND"
+     "verdict": "ORACLE-THINNED",
+     "registered_verdict": "SOUND"
     },
     "N101_PD_REPS_lt": {
      "e": null,
@@ -14922,7 +14966,8 @@
       "noscn": "unreached"
      },
      "bound_adequacy": true,
-     "verdict": "SOUND"
+     "verdict": "SOUND",
+     "registered_verdict": "SOUND"
     },
     "N101_PD_REPS_gt": {
      "e": null,
@@ -15550,7 +15595,8 @@
       "noscn": "unreached"
      },
      "bound_adequacy": true,
-     "verdict": "SOUND"
+     "verdict": "SOUND",
+     "registered_verdict": "SOUND"
     },
     "N110_PQ_DATA": {
      "e": null,
@@ -15570,7 +15616,8 @@
       "noscn": "unreached"
      },
      "bound_adequacy": true,
-     "verdict": "SOUND"
+     "verdict": "SOUND",
+     "registered_verdict": "SOUND"
     },
     "N110_PD_DATA": {
      "e": null,
@@ -15590,7 +15637,8 @@
       "noscn": "unreached"
      },
      "bound_adequacy": true,
-     "verdict": "SOUND"
+     "verdict": "SOUND",
+     "registered_verdict": "SOUND"
     },
     "N110_P_LEN": {
      "e": 12,
@@ -15771,7 +15819,8 @@
       "noscn": "unreached"
      },
      "bound_adequacy": true,
-     "verdict": "SOUND"
+     "verdict": "SOUND",
+     "registered_verdict": "SOUND"
     },
     "N110_PD_LEN_gt": {
      "e": 15,
@@ -15975,7 +16024,8 @@
       "noscn": "unreached"
      },
      "bound_adequacy": true,
-     "verdict": "SOUND"
+     "verdict": "SOUND",
+     "registered_verdict": "SOUND"
     },
     "N110_PD_REPS_gt": {
      "e": 15,
@@ -16738,7 +16788,8 @@
       "noscn": "unreached"
      },
      "bound_adequacy": true,
-     "verdict": "SOUND"
+     "verdict": "SOUND",
+     "registered_verdict": "SOUND"
     },
     "N111_PQ_DATA": {
      "e": null,
@@ -16758,7 +16809,8 @@
       "noscn": "unreached"
      },
      "bound_adequacy": true,
-     "verdict": "SOUND"
+     "verdict": "SOUND",
+     "registered_verdict": "SOUND"
     },
     "N111_PD_DATA": {
      "e": null,
@@ -16778,7 +16830,8 @@
       "noscn": "unreached"
      },
      "bound_adequacy": true,
-     "verdict": "SOUND"
+     "verdict": "SOUND",
+     "registered_verdict": "SOUND"
     },
     "N111_P_LEN": {
      "e": 12,
@@ -16959,7 +17012,8 @@
       "noscn": "unreached"
      },
      "bound_adequacy": true,
-     "verdict": "SOUND"
+     "verdict": "SOUND",
+     "registered_verdict": "SOUND"
     },
     "N111_PD_LEN_gt": {
      "e": 15,
@@ -17163,7 +17217,8 @@
       "noscn": "unreached"
      },
      "bound_adequacy": true,
-     "verdict": "SOUND"
+     "verdict": "SOUND",
+     "registered_verdict": "SOUND"
     },
     "N111_PD_REPS_gt": {
      "e": 15,

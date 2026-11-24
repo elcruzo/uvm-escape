@@ -1,7 +1,8 @@
 # Design: the requirement-by-requirement soundness matrix
 
-Date: 2026-11-24; revision 2 of the same date, after the adversarial audit `docs/AUDIT_E09.md`
-(its Section 12, items 1, 4 and 6, are applied here; Section 13 lists the changes). Author: agent
+Date: 2026-11-24; revision 3 of the same date, after the adversarial audits `docs/AUDIT_E09.md`
+(its Section 12, items 1, 4 and 6) and `docs/AUDIT_E09_02.md` (its Section 10, items 3, 5 and 10);
+Sections 13 and 14 list the changes. Author: agent
 (experiment E09). Status: design, with one implemented
 instantiation (PATTGEN, `harness/formal_matrix/pg_matrix.sv`) whose results are in
 `docs/RESULTS_E09.md`, and one prototype (PWM, Section 12.2). Revision 1 audited
@@ -23,6 +24,7 @@ this document that is not a definition is labelled.
 11. Recipe for a new target
 12. Instantiations
 13. Changes in revision 2
+14. Changes in revision 3
 
 ## 1. Purpose
 
@@ -74,7 +76,7 @@ any signal of `K`.
 | Rule | Statement |
 |---|---|
 | C1 | A cell is a specification-side predicate. It reads no checker signal: no monitor state, no item, no compare count. |
-| C2 | The cells, their sub-cells and the configuration sub-spaces are listed in a registration file before the run, with the documentation sentence or field each rests on; the hash of the file is recorded with every stage; every listed element is reported whatever its verdict. **This rule was not followed in revision 1 of E09**: the level `PQ`, the direction sub-cells and the sub-spaces `reg` and `reg_p0` were introduced after three exploratory stages had shown the unrestricted space to be ESCAPE throughout, `reg_p0` and `PQ` as the complements of the mechanisms of individual witnesses (`docs/AUDIT_E09.md`, Section 3.1). The exploratory stages were not kept. Revision 2 follows the rule with the grid of `results/e09/PREREG_GRID.md`. |
+| C2 | The cells, their sub-cells and the configuration sub-spaces are listed in a registration file before the run, with the documentation sentence or field each rests on; the file is **committed and pushed before the first run of the machine it registers** (local file time is not evidence of precedence; the grid of E09 has no other evidence, `docs/AUDIT_E09_02.md`, Section 3.2); the driver that executes the decision rule is committed with it and is not edited between the registration and the report, or each edit is recorded; the hash of the file is recorded with every stage; every listed element is reported whatever its verdict. **This rule was not followed in revision 1 of E09**: the level `PQ`, the direction sub-cells and the sub-spaces `reg` and `reg_p0` were introduced after three exploratory stages had shown the unrestricted space to be ESCAPE throughout, `reg_p0` and `PQ` as the complements of the mechanisms of individual witnesses (`docs/AUDIT_E09.md`, Section 3.1). The exploratory stages were not kept. Revision 2 follows the rule with the grid of `results/e09/PREREG_GRID.md`. |
 | C2a | A refinement that turns an ESCAPE cell into a SOUND cell removes the mechanism of the witness one level up. A SOUND refined cell is therefore reported with (i) the mechanism its refinement removes, (ii) the size of the class that remains, (iii) its ESCAPE parent in the same table. Where the pins of the refined cell are determined by the configuration (level `PD`), the cell is a finite list of nominal waveforms, and the report says so. |
 | C3 | Cells may overlap. No statement is derived from the union or the complement of cells; each cell is decided by its own pair of covers. |
 | C4 | A cell is never removed from the space by an assumption. |
@@ -205,13 +207,15 @@ There is no final check. `opp` is defined by a specification-side horizon:
    `docs/AUDIT_E04.md`, Section 4.4). This cover reads a checker signal; it is a control, not a
    cell condition.
 
-Status of 5.3: prototyped (Section 12.2). Three defects of the first implementation, each now a
+Status of 5.3: prototyped (Section 12.2). Five defects of the first implementation, each now a
 requirement on an implementation:
 
 | # | Defect | Requirement |
 |---|---|---|
 | 1 | The covers read the checker's combinational verdict in the horizon step. | The covers read registered verdicts one step after the horizon step, so that every verdict covers the same lines. |
-| 2 | The validator cut the witness by position and removed one sample where the registered, clocked cover leaves two after the horizon line; it judged a line the solver chooses freely (7 of 21 witnesses disagreed; `docs/AUDIT_E09.md`, Section 10). | The witness ends on the horizon line. The cut is derived from the machine (two samples for a registered `opp` in a clocked cover) or taken at the step on which `opp_now` holds. |
+| 2 | The validator cut the witness by position and removed one sample where the registered, clocked cover leaves two after the horizon line; it judged a line the solver chooses freely (7 of 21 witnesses disagreed; `docs/AUDIT_E09.md`, Section 10). | The witness ends on the horizon line, found as the step on which `opp_now` holds in the witness (implemented in revision 3, `validate_pwm_mx.py`, `horizon_index`). |
+| 4 | A horizon states rejection within `H` pulse cycles; it presupposes a test at least that long. The scoreboard ignores the first 4 items, so a shorter test accepts the wrong waveform with nothing compared. | Every SOUND sentence of a horizon target states the minimum test length. |
+| 5 | Cells, bounds, `H` and the base were fixed without a registration, and the base was moved after results had been seen. | Rule C2 applies to a horizon target as to any other. |
 | 3 | The horizon was counted from the scoreboard-side `PWM_EN` write, which leads the core-domain enable by 3 to 4 cycles and may precede the counter start: an accepted trace with no compared item existed at `H` = 7 (`c_cmp0` reached). | The base is the later of the violating line and the core-domain enable (item 1). |
 
 ## 6. (b) Oracle layers, admissible readings, violations in scope
@@ -331,10 +335,25 @@ The compare count of the replay is reported.
 |---|---|---|---|
 | reached | reached | witness confirmed (8.5) | ESCAPE |
 | reached | reached | witness not confirmed | NOT DECIDED (candidate) |
-| unreached, run DONE | reached | 8.1 to 8.4 all pass | SOUND within bounds |
+| unreached, run DONE | reached | 8.1 to 8.4 and 8.7 all pass | SOUND within bounds |
+| unreached, run DONE | reached | 8.1 to 8.4 pass, 8.7 fails | NOT A SOUNDNESS STATEMENT: reported as "unreached, legal traces rejected" or "unreached, class thinned by the oracle", outside every count of SOUND cells |
 | unreached, run DONE | reached | a control fails or is missing | NOT DECIDED |
 | unreached | unreached | n/a | EMPTY |
 | run TIMEOUT or VOID | n/a | n/a | NOT DECIDED |
+
+### 8.7 Legal traces and the oracle's share (added in revision 3)
+
+An unreached escape cover with a reached vacuity cover does not show that the checker examines
+the deviation of the cell. Two further conditions are part of the SOUND verdict
+(`docs/AUDIT_E09_02.md`, Sections 3.3, 5.5, 5.6):
+
+| # | Condition | What its failure means | Case in E09 |
+|---|---|---|---|
+| 1 | Legal default traces of the cell's configuration region (the unmodified RTL in the programmed configuration) are accepted by the real classes. | The checker rejects the correct design in that region; a rejection of the cell's traces is a false alarm, not detection. | PATTGEN node `INACTIVE_LEVEL_PCL` = 1, `POLARITY` = 0: 22 of 32 legal traces rejected; the cells of a doubled `REPS` were unreached there. |
+| 2 | The report gives, per SOUND cell, the share of the twin's default waveforms that the oracle judges a violation. A cell from which the oracle removes most of the twin's waveforms is reported as thinned, with the accepted waveforms the oracle omits. | The cell is small because the oracle is silent, not because the checker detects. | PATTGEN earlgrey, one node: the classes accept 24 of 32 longer-`LEN` and 24 of 24 doubled-`REPS` default waveforms on which the oracle reports nothing. |
+
+The registered rule of the E09 grid did not contain these conditions; five cells that were SOUND
+by that rule are reported outside the SOUND count (`docs/RESULTS_E09.md`, Section 3.5.2).
 
 ## 9. (e) What the matrix does not show
 
@@ -395,8 +414,11 @@ The compare count of the replay is reported.
    stage that ends by its time limit decides no unreached cover. For every reached `e_C`: validate
    the witness (8.5). For every unreached `e_C` with reached `v_C`: replay the vacuity witness,
    run the planted-defect copies and the stages without each checker-derived assumption, read
-   `c_long`. The validator cuts a witness at a sequence-side or machine event, never by position
-   (`docs/AUDIT_E09.md`, Section 10).
+   `c_long`, replay legal traces of every node that holds a SOUND candidate (8.7). The validator
+   cuts a witness at a sequence-side or machine event, never by position
+   (`docs/AUDIT_E09.md`, Section 10), judges the twin with the parameters of the machine and at
+   the level of the cover, and writes every record under a revision-specific name so that no
+   stored result is overwritten (`AGENTS.md`, L13).
 8. Report in the form of Section 10, with the limits of Section 9.
 
 ## 12. Instantiations
@@ -435,3 +457,12 @@ The compare count of the replay is reported.
 | 4 | 10 | The summary metric and the term "partly sound" withdrawn; reporting form defined. | same, item 4 |
 | 5 | 5.3, 12.2 | Horizon base, validator cut. | same, item 9 |
 | 6 | 11 | Recipe: registration, completion of every stage, cut by event. | same, items 3 and 9 |
+
+## 14. Changes in revision 3
+
+| # | Section | Change | Source |
+|---|---|---|---|
+| 1 | 4.1, rule C2 | A registration and its driver are committed and pushed before the first run. | `docs/AUDIT_E09_02.md`, Sections 3.2, 3.3 (D4), 10 (item 5) |
+| 2 | 8.6, 8.7 | The SOUND verdict requires accepted legal traces and a stated oracle share; two verdicts outside the SOUND count. | same, Sections 5.5, 5.6, 10 (items 1, 3) |
+| 3 | 5.3 | Witness cut at the `opp_now` event; minimum test length; registration for a horizon target. | same, Sections 8.1, 8.2, 8.5 |
+| 4 | 11 | Recipe: legal-trace replay; twin judged at the level of the cover; revision-specific result names. | same, Sections 3.3 (D2), 8.3 |

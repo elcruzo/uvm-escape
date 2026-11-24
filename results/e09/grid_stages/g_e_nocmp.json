@@ -16,7 +16,7 @@
   "MSEL_MIN=3",
   "MSEL_MAX=5"
  ],
- "checker_dir": "/Users/elcruzo/Desktop/tapeout-invention/build/formal_matrix/ctl_nocmp",
+ "checker_dir": "build/formal_matrix/ctl_nocmp",
  "wall_s": 247.8,
  "covers": {
   "v_N111_P_LEN": 12,

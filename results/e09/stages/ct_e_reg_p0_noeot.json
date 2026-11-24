@@ -18,7 +18,7 @@
   "MSEL_MIN=0",
   "MSEL_MAX=10"
  ],
- "checker_dir": "/Users/elcruzo/Desktop/tapeout-invention/build/formal_matrix/ctl_noeot",
+ "checker_dir": "build/formal_matrix/ctl_noeot",
  "wall_s": 807.5,
  "covers": {
   "c_nocmp": 10,

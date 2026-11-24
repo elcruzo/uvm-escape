@@ -17,7 +17,11 @@ Registration: `results/e09/PREREG_GRID.md`, SHA-256 `eedbd09c8fc2fc06e9641a85ccd
 | `g_m_noscn` | DONE | 434.9 | NOSCN | MSEL_MIN=3 MSEL_MAX=5 | 290 | 584 | None | None |
 | `g_m_race` | DONE | 1036.4 | RACE | MSEL_MIN=3 MSEL_MAX=5 | 316 | 558 | None | None |
 
-## 2a. Map, master (S = SOUND, E = ESCAPE, 0 = EMPTY, ? = NOT DECIDED; node = POLARITY, INACTIVE_LEVEL_PCL, INACTIVE_LEVEL_PDA)
+## 2a. Map, master (S = SOUND, E = ESCAPE, 0 = EMPTY, ? = NOT DECIDED, L = unreached and legal traces of the node rejected, T = unreached and class thinned by the oracle; L and T are SOUND by the registered rule and are not soundness statements, docs/AUDIT_E09_02.md Sections 5.5, 5.6; node = POLARITY, INACTIVE_LEVEL_PCL, INACTIVE_LEVEL_PDA)
+
+Legal traces of each node on the real classes, accepted / rejected (docs/AUDIT_E09_02.md Section 5.3, secondhand): N000 8 / 0, N001 8 / 0, N010 10 / 22, N011 4 / 4, N100 64 / 0, N101 120 / 0, N110 8 / 0, N111 8 / 0.
+
+Verdict counts: EMPTY 62, ESCAPE 344, LEGAL-REJECTED 2, SOUND 24.
 
 Witness kinds of the main stage: {'CONFIRMED ESCAPE': 228, 'DETECTED': 91, 'OTHER': 8}. c_max per node: {'N000': 24, 'N001': 24, 'N010': 23, 'N011': 23, 'N100': 23, 'N101': 23, 'N110': 24, 'N111': 24}.
 
@@ -52,10 +56,10 @@ Witness kinds of the main stage: {'CONFIRMED ESCAPE': 228, 'DETECTED': 91, 'OTHE
 | `P_REPS_gt` | E | E | E | E | E | E | E | E |
 | `PQ_REPS` | E | E | E | 0 | E | E | E | E |
 | `PQ_REPS_lt` | E | E | E | 0 | E | E | E | E |
-| `PQ_REPS_gt` | E | E | S | 0 | E | E | E | E |
+| `PQ_REPS_gt` | E | E | L | 0 | E | E | E | E |
 | `PD_REPS` | E | E | E | 0 | E | E | E | E |
 | `PD_REPS_lt` | S | S | E | 0 | S | S | S | S |
-| `PD_REPS_gt` | E | E | S | 0 | E | E | E | E |
+| `PD_REPS_gt` | E | E | L | 0 | E | E | E | E |
 | `P_IPCL` | E | E | E | E | E | E | E | E |
 | `PQ_IPCL` | E | 0 | E | E | E | E | E | E |
 | `PD_IPCL` | E | 0 | E | E | E | E | E | E |
@@ -78,7 +82,7 @@ Witness kinds of the main stage: {'CONFIRMED ESCAPE': 228, 'DETECTED': 91, 'OTHE
 | `PQ_NODIS` | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | `PD_NODIS` | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 
-### SOUND node cells, master
+### Node cells with unreached escape cover and reached vacuity cover, master
 
 | Node cell | Vacuity step | Vacuity witness on the real classes | Planted defect that opens it (step) | Control stage status (nocmp / noeot) | Without NORACE | Without the coincidence assumption | Bound adequacy |
 |---|---|---|---|---|---|---|---|
@@ -90,8 +94,8 @@ Witness kinds of the main stage: {'CONFIRMED ESCAPE': 228, 'DETECTED': 91, 'OTHE
 | `N001_PD_DATA`  | 13 | REJECT (`g_m_main_trace206.txt`) | nocmp (13) | DONE / DONE | unreached | unreached | True |
 | `N001_PD_LEN_lt`  | 13 | REJECT (`g_m_main_trace207.txt`) | noeot (13) | DONE / DONE | unreached | unreached | True |
 | `N001_PD_REPS_lt`  | 13 | REJECT (`g_m_main_trace208.txt`) | noeot (13) | DONE / DONE | unreached | unreached | True |
-| `N010_PQ_REPS_gt`  | 14 | REJECT (`g_m_main_trace254.txt`) | nocmp (14) | DONE / DONE | unreached | unreached | True |
-| `N010_PD_REPS_gt`  | 19 | REJECT (`g_m_main_trace313.txt`) | nocmp (19) | DONE / DONE | unreached | unreached | True |
+| `N010_PQ_REPS_gt` (LEGAL-REJECTED) | 14 | REJECT (`g_m_main_trace254.txt`) | nocmp (14) | DONE / DONE | unreached | unreached | True |
+| `N010_PD_REPS_gt` (LEGAL-REJECTED) | 19 | REJECT (`g_m_main_trace313.txt`) | nocmp (19) | DONE / DONE | unreached | unreached | True |
 | `N100_PD_DATA`  | 13 | REJECT (`g_m_main_trace229.txt`) | nocmp (13) | DONE / DONE | unreached | unreached | True |
 | `N100_PD_LEN_lt`  | 13 | REJECT (`g_m_main_trace222.txt`) | noeot (13) | DONE / DONE | unreached | unreached | True |
 | `N100_PD_REPS_lt`  | 13 | REJECT (`g_m_main_trace230.txt`) | noeot (13) | DONE / DONE | unreached | unreached | True |
@@ -111,7 +115,11 @@ Witness kinds of the main stage: {'CONFIRMED ESCAPE': 228, 'DETECTED': 91, 'OTHE
 
 NOT DECIDED node cells, master: 0 []
 
-## 2b. Map, eg (S = SOUND, E = ESCAPE, 0 = EMPTY, ? = NOT DECIDED; node = POLARITY, INACTIVE_LEVEL_PCL, INACTIVE_LEVEL_PDA)
+## 2b. Map, eg (S = SOUND, E = ESCAPE, 0 = EMPTY, ? = NOT DECIDED, L = unreached and legal traces of the node rejected, T = unreached and class thinned by the oracle; L and T are SOUND by the registered rule and are not soundness statements, docs/AUDIT_E09_02.md Sections 5.5, 5.6; node = POLARITY, INACTIVE_LEVEL_PCL, INACTIVE_LEVEL_PDA)
+
+Legal traces of each node on the real classes, accepted / rejected (docs/AUDIT_E09_02.md Section 5.3, secondhand): N000 8 / 0, N001 8 / 0, N010 10 / 22, N011 4 / 4, N100 64 / 0, N101 120 / 0, N110 8 / 0, N111 8 / 0.
+
+Verdict counts: EMPTY 82, ESCAPE 321, LEGAL-REJECTED 2, ORACLE-THINNED 3, SOUND 24.
 
 Witness kinds of the main stage: {'CONFIRMED ESCAPE': 213, 'DETECTED': 94, 'OTHER': 8}. c_max per node: {'N000': 24, 'N001': 24, 'N010': 23, 'N011': 23, 'N100': 23, 'N101': 23, 'N110': 24, 'N111': 24}.
 
@@ -138,18 +146,18 @@ Witness kinds of the main stage: {'CONFIRMED ESCAPE': 213, 'DETECTED': 94, 'OTHE
 | `PQ_LEN` | E | E | E | 0 | E | E | E | E |
 | `PQ_LEN_lt` | E | E | E | 0 | E | E | E | E |
 | `PQ_LEN_gt` | E | E | E | 0 | E | E | E | E |
-| `PD_LEN` | E | E | E | 0 | E | S | E | E |
+| `PD_LEN` | E | E | E | 0 | E | T | E | E |
 | `PD_LEN_lt` | S | S | E | 0 | S | S | S | S |
-| `PD_LEN_gt` | E | E | E | 0 | E | S | E | E |
+| `PD_LEN_gt` | E | E | E | 0 | E | T | E | E |
 | `P_REPS` | E | E | E | E | E | E | E | E |
 | `P_REPS_lt` | E | E | E | E | E | E | E | E |
 | `P_REPS_gt` | E | E | E | 0 | E | 0 | E | E |
 | `PQ_REPS` | E | E | E | 0 | E | E | E | E |
 | `PQ_REPS_lt` | E | E | E | 0 | E | E | E | E |
-| `PQ_REPS_gt` | E | E | S | 0 | E | 0 | E | E |
-| `PD_REPS` | E | E | E | 0 | E | S | E | E |
+| `PQ_REPS_gt` | E | E | L | 0 | E | 0 | E | E |
+| `PD_REPS` | E | E | E | 0 | E | T | E | E |
 | `PD_REPS_lt` | S | S | E | 0 | S | S | S | S |
-| `PD_REPS_gt` | E | E | S | 0 | E | 0 | E | E |
+| `PD_REPS_gt` | E | E | L | 0 | E | 0 | E | E |
 | `P_IPCL` | E | E | E | 0 | E | 0 | E | E |
 | `PQ_IPCL` | E | 0 | E | 0 | E | 0 | E | E |
 | `PD_IPCL` | E | 0 | 0 | 0 | 0 | 0 | E | E |
@@ -172,7 +180,7 @@ Witness kinds of the main stage: {'CONFIRMED ESCAPE': 213, 'DETECTED': 94, 'OTHE
 | `PQ_NODIS` | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | `PD_NODIS` | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 
-### SOUND node cells, eg
+### Node cells with unreached escape cover and reached vacuity cover, eg
 
 | Node cell | Vacuity step | Vacuity witness on the real classes | Planted defect that opens it (step) | Control stage status (nocmp / noeot) | Without NORACE | Without the coincidence assumption | Bound adequacy |
 |---|---|---|---|---|---|---|---|
@@ -184,16 +192,16 @@ Witness kinds of the main stage: {'CONFIRMED ESCAPE': 213, 'DETECTED': 94, 'OTHE
 | `N001_PD_DATA`  | 13 | REJECT (`g_e_main_trace203.txt`) | nocmp (13) | DONE / DONE | unreached | unreached | True |
 | `N001_PD_LEN_lt`  | 13 | REJECT (`g_e_main_trace210.txt`) | noeot (13) | DONE / DONE | unreached | unreached | True |
 | `N001_PD_REPS_lt`  | 13 | REJECT (`g_e_main_trace212.txt`) | noeot (13) | DONE / DONE | unreached | unreached | True |
-| `N010_PQ_REPS_gt`  | 14 | REJECT (`g_e_main_trace251.txt`) | nocmp (14) | DONE / DONE | unreached | unreached | True |
-| `N010_PD_REPS_gt`  | 19 | REJECT (`g_e_main_trace297.txt`) | nocmp (19) | DONE / DONE | unreached | unreached | True |
+| `N010_PQ_REPS_gt` (LEGAL-REJECTED) | 14 | REJECT (`g_e_main_trace251.txt`) | nocmp (14) | DONE / DONE | unreached | unreached | True |
+| `N010_PD_REPS_gt` (LEGAL-REJECTED) | 19 | REJECT (`g_e_main_trace297.txt`) | nocmp (19) | DONE / DONE | unreached | unreached | True |
 | `N100_PD_DATA`  | 13 | REJECT (`g_e_main_trace229.txt`) | nocmp (13) | DONE / DONE | unreached | unreached | True |
 | `N100_PD_LEN_lt`  | 13 | REJECT (`g_e_main_trace189.txt`) | noeot (13) | DONE / DONE | unreached | unreached | True |
 | `N100_PD_REPS_lt`  | 13 | REJECT (`g_e_main_trace216.txt`) | noeot (13) | DONE / DONE | unreached | unreached | True |
 | `N101_PD_DATA`  | 13 | REJECT (`g_e_main_trace230.txt`) | nocmp (13) | DONE / DONE | unreached | unreached | True |
-| `N101_PD_LEN`  | 13 | REJECT (`g_e_main_trace227.txt`) | nocmp (19), noeot (13) | DONE / DONE | unreached | unreached | True |
+| `N101_PD_LEN` (ORACLE-THINNED) | 13 | REJECT (`g_e_main_trace227.txt`) | nocmp (19), noeot (13) | DONE / DONE | unreached | unreached | True |
 | `N101_PD_LEN_lt`  | 13 | REJECT (`g_e_main_trace227.txt`) | noeot (13) | DONE / DONE | unreached | unreached | True |
-| `N101_PD_LEN_gt`  | 19 | REJECT (`g_e_main_trace301.txt`) | nocmp (19) | DONE / DONE | unreached | unreached | True |
-| `N101_PD_REPS`  | 13 | REJECT (`g_e_main_trace217.txt`) | noeot (13) | DONE / DONE | unreached | unreached | True |
+| `N101_PD_LEN_gt` (ORACLE-THINNED) | 19 | REJECT (`g_e_main_trace301.txt`) | nocmp (19) | DONE / DONE | unreached | unreached | True |
+| `N101_PD_REPS` (ORACLE-THINNED) | 13 | REJECT (`g_e_main_trace217.txt`) | noeot (13) | DONE / DONE | unreached | unreached | True |
 | `N101_PD_REPS_lt`  | 13 | REJECT (`g_e_main_trace217.txt`) | noeot (13) | DONE / DONE | unreached | unreached | True |
 | `N110_P_DATA`  | 12 | REJECT (`g_e_main_trace89.txt`) | nocmp (12) | DONE / DONE | unreached | unreached | True |
 | `N110_PQ_DATA`  | 12 | REJECT (`g_e_main_trace89.txt`) | nocmp (12) | DONE / DONE | unreached | unreached | True |

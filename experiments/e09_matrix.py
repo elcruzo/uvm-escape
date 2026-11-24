@@ -92,7 +92,7 @@ def control_stages(only_needed=True):
                 ks.append("both")
             for k in ks:
                 st.append(dict(name=f"ct_{s}_{sp}_{k}", version=VER[s], space=sp, defines=d, params=x["params"],
-                               depth=x["depth"], checker_dir=str(SCR / f"ctl_{k}"), timeout=CTL_TIMEOUT, control=k))
+                               depth=x["depth"], checker_dir=f"build/formal_matrix/ctl_{k}", timeout=CTL_TIMEOUT, control=k))
     return st
 
 
@@ -123,7 +123,8 @@ def run_stage(st, solver, force):
     if not force and res and all(res.get(k) == v for k, v in sig.items()) and res.get("status") in ("DONE", "TIMEOUT"):
         print(f"[{st['name']}] stored result kept", flush=True)
         return res
-    res = RM.run(st["name"], st["depth"], "pg_matrix", st["checker_dir"], solver, st["timeout"], st["defines"], st["params"])
+    res = RM.run(st["name"], st["depth"], "pg_matrix", st["checker_dir"] and str(ROOT / st["checker_dir"]), solver,
+                 st["timeout"], st["defines"], st["params"])
     if res["status"] == "VOID":
         raise SystemExit(f"{st['name']}: VOID run (undriven or implicit wire): {res['void_reason']}")
     res.update(sig, version=st["version"], space=st["space"], control=st["control"])
