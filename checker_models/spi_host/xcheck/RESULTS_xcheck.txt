@@ -1,0 +1,13 @@
+# xcheck.py n=24000 seed=20261124 chunk=1000: 24000 traces, 3039924 lines, 151 s
+traces per class: ideal 5200, multi 1953, mutant 11508, random 3629, wide 1710
+instance                     agree  disagree  accept  reject  (of these scn_oob)  cfg_oob  ideal_ok  ideal_fail
+0 master reg_only=0 intended=0 en_scb=1     24000      0   10841   10985      8245         2174     5200        0
+1 master reg_only=1 intended=0 en_scb=1     24000      0   10841   10985     19918         2174     5200        0
+2 master reg_only=0 intended=3 en_scb=1     24000      0     556   21275      8250         2169        0        0
+3 master reg_only=0 intended=0 en_scb=0     24000      0   21843       0      8262         2157        0        0
+4 eg reg_only=0 intended=0 en_scb=1         24000      0   12360    9459      8238         2181     5200        0
+5 eg reg_only=1 intended=0 en_scb=1         24000      0   12360    9459     19911         2181     5200        0
+6 eg reg_only=0 intended=3 en_scb=1         24000      0    3600   18219      8238         2181        0        0
+7 eg reg_only=0 intended=0 en_scb=0         24000      0   21843       0      8262         2157        0        0
+TOTAL disagreements 0, ideal expectation failures 0
+exit 0
