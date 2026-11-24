@@ -1,0 +1,83 @@
+# Results E03 — Formal search finds the late-enable false alarm unguided
+
+Date: 2026-11-23. Status: **confirmed by four independent checks.**
+
+## 1. Objective
+
+Determine whether bounded model checking, given only the checker model, the real design and the
+oracle, finds a rejection of the unmodified RTL without being told where to look. Experiment 02
+established such a rejection by directed simulation; this experiment tests the search itself.
+
+## 2. Method
+
+Product machine `harness/formal/conf_rtl.sv` (scenario v2):
+
+| Component | Source |
+|---|---|
+| Design | `pwm_core` + `pwm_chan` (master), unmodified, translated to Verilog by sv2v 0.0.13 |
+| Checker | `checker_models/pwm_checker_master.sv` (audited port) |
+| Oracle | `spec/pwm_spec_oracle.sv` (revision 2, two verdict layers) |
+| Solver | SymbiYosys cover mode, Yosys 0.71, Z3 |
+
+Free variables: all channel configuration (constant), the cycle of `CFG.CNTR_EN` (6 to 12), the
+cycle of `PWM_EN` (after `CNTR_EN`), and the scoreboard's lead over each register write (0 to 2
+cycles). Restrictions of this run: plain mode (`BLINK_EN = 0`), `CLK_DIV = 0`, `DC_RESN = 0`
+(pulse period 2), depth 40.
+
+Queries: `c_reject` (the checker rejects the real design) and `c_reject_clean` (in addition the
+oracle reports neither layer for 6 further cycles).
+
+Commands:
+
+```
+python3 rtl_harness/check_sv2v.py --n 200          # translation check
+TOP=conf_rtl PARAMS="MAX_DC_RESN=0" harness/formal/run_conf.sh rtl_m 40 live CHECKER_MASTER PLAIN_ONLY
+python3 harness/formal/validate_rtl_witness.py build/formal/rtl_m master
+```
+
+## 3. Results
+
+| Quantity | Value |
+|---|---|
+| `c_reject` reached | step 22 |
+| `c_reject_clean` reached | step 28 |
+| Solver wall time | 3 min 55 s |
+| sv2v translation check | 200 of 200 random configurations identical to the original RTL on all four trace columns over 400 cycles |
+
+Validation of each witness (`results/e03/rtl_m_witnesses.json`):
+
+| Check | Witness 0 | Witness 1 |
+|---|---|---|
+| Re-simulation of the original SystemVerilog RTL reproduces the witness pin and `start_cntr` | Identical | Identical |
+| Python checker port | Rejects | Rejects |
+| Oracle, specification layer | No violation | No violation |
+| Oracle, silent-default layer | No deviation | No deviation |
+| Real UVM classes (`harness/replay`) | `uvm_fatal` "did not MATCH" at cycle 20 | `uvm_fatal` "did not MATCH" at cycle 20 |
+| Classification | Confirmed false alarm | Confirmed false alarm |
+
+Both witnesses have `CNTR_EN` at cycle 6 and `PWM_EN` at cycle 20: a gap of 14 core cycles at pulse
+period 2, which satisfies the trigger condition of Experiment 02 (`G >= 5P + 3 + skew`). The solver
+reached the class of Experiment 02 without guidance.
+
+## 4. Corrections to earlier claims
+
+A first run of this experiment produced two witnesses that were artefacts: the wrapper obtains
+`start_cntr` through a hierarchical reference that Yosys does not resolve, so the signal was
+undriven and chosen by the solver. Those witnesses are discarded. `start_cntr` is now expressed at
+the wrapper boundary for formal use (equivalence covered by `rtl_harness/check_sv2v.py`), and
+`run_conf.sh` aborts on any undriven or implicitly declared wire.
+
+## 5. Scope
+
+1. The scoreboard lead in these witnesses is 0 and 1 cycles; the realistic range is 3 to 4
+   (`harness/replay/AUDIT_01.md`). A run restricted to that range is in progress.
+2. The run covers plain mode at pulse period 2 only.
+3. The bound is 40 cycles.
+
+## 6. Next steps
+
+1. Repeat with the scoreboard lead restricted to 3 to 4 cycles.
+2. Exclude the late-enable class (`X_LATE_EN`) and search again. A reached cover is a second,
+   distinct class; an unreached cover is a bounded guarantee for the stated configuration space.
+3. Widen to blink and heartbeat modes and to larger periods, using the additional solvers in the
+   Docker image.

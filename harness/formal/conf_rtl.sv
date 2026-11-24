@@ -23,6 +23,9 @@
 `ifndef P_MAX_SKEW
  `define P_MAX_SKEW 2
 `endif
+`ifndef P_MIN_SKEW
+ `define P_MIN_SKEW 0
+`endif
 `ifndef P_ERR_SETTLE
  `define P_ERR_SETTLE 6
 `endif
@@ -59,6 +62,7 @@ module conf_rtl (
     assume (cntr_at >= 8'd6 && cntr_at <= 8'd12);
     assume (en_wr_at > cntr_at);                          // regression order: PWM_EN after CNTR_EN
     assume (skew_c <= `P_MAX_SKEW && skew_e <= `P_MAX_SKEW);
+    assume (skew_c >= `P_MIN_SKEW && skew_e >= `P_MIN_SKEW);   // real register CDC: 3 to 4 (replay AUDIT_01)
     assume (en_wr_at - skew_e > cntr_at - skew_c);        // the scoreboard sees CFG before PWM_EN
     assume (en_wr_at - cntr_at <= `P_MAX_IDLE);
 `ifdef PLAIN_ONLY
