@@ -25,12 +25,13 @@
   "REQ=23"
  ],
  "status": "FAIL",
+ "frames_done": null,
  "sha256_16": {
   "csrng_spec_oracle.sv": "c05cfe7f7c4c9e34",
-  "csrng_checker_master.sv": "55c61bfbca16bced",
-  "cs_conf_free.sv": "81587850a9610efa"
+  "csrng_checker_master.sv": "270e03de170f87f2",
+  "cs_conf_free.sv": "51ca558cbc2a57e4"
  },
- "wall_s": 157.7,
+ "wall_s": 27.7,
  "engine": "abc bmc3",
  "max_lines": 17,
  "checker_dir": "live",
@@ -40,12 +41,12 @@
     "REQ-23"
    ],
    "silent": [
-    "S-12",
-    "S-16"
+    "S-01",
+    "S-20"
    ],
    "first": {
-    "S-12": 1,
-    "S-16": 2,
+    "S-01": 1,
+    "S-20": 1,
     "REQ-23": 3
    }
   },
@@ -54,12 +55,12 @@
     "REQ-23"
    ],
    "silent": [
-    "S-12",
-    "S-16"
+    "S-01",
+    "S-20"
    ],
    "first": {
-    "S-12": 1,
-    "S-16": 2,
+    "S-01": 1,
+    "S-20": 1,
     "REQ-23": 3
    }
   },
@@ -99,7 +100,7 @@
    "last_is_uni": false
   },
   "replay": {
-   "verdict": "TIMEOUT",
+   "verdict": "ACCEPT",
    "n_items": 3,
    "n_compared": 3,
    "n_status_compared": 3,
@@ -111,11 +112,11 @@
     0
    ],
    "sva_err": [
-    "line 2: entropy ReqHighUntilAck_A"
+    "line 4: entropy ReqHighUntilAck_A"
    ],
    "seq_err": [
-    "line 1: csrng_rsp_sts = 4 at the acknowledgement the sequence waits for",
-    "line 3: csrng_rsp_sts = 4 at the acknowledgement the sequence waits for"
+    "line 1: csrng_rsp_sts = 1 at the acknowledgement the sequence waits for",
+    "line 3: csrng_rsp_sts = 2 at the acknowledgement the sequence waits for"
    ],
    "seq_pending": false,
    "sequence_order_ok": true,
@@ -152,10 +153,10 @@
     "S-01"
    ],
    "completed": true,
-   "lines": 192
+   "lines": 188
   },
   "would_time_out": false,
-  "escape": false,
+  "escape": true,
   "bench_silent": false,
   "kind": "SCOREBOARD ESCAPE; L3 FLAGS"
  },

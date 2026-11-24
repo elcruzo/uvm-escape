@@ -33,19 +33,21 @@
   "FIPS_CONST": 1
  },
  "status": "FAIL",
+ "frames_done": null,
  "sha256_16": {
   "csrng_spec_oracle.sv": "c05cfe7f7c4c9e34",
-  "csrng_checker_master.sv": "5c50dc8df9cdf23e",
-  "cs_conf_free.sv": "49698bfe62ffe912"
+  "csrng_checker_master.sv": "270e03de170f87f2",
+  "cs_conf_free.sv": "51ca558cbc2a57e4"
  },
- "wall_s": 47.9,
+ "wall_s": 28.1,
  "engine": "abc bmc3",
  "max_lines": 17,
  "checker_dir": "live",
  "witness": {
   "oracle": {
    "spec": [
-    "REQ-17",
+    "REQ-05",
+    "REQ-18",
     "REQ-22"
    ],
    "silent": [
@@ -56,31 +58,29 @@
     "S-23": 0,
     "S-01": 1,
     "REQ-22": 2,
-    "REQ-17": 5
+    "REQ-05": 2,
+    "REQ-18": 5
    }
   },
   "oracle_default": {
    "spec": [
-    "REQ-17"
+    "REQ-05",
+    "REQ-18"
    ],
    "silent": [
     "S-01",
-    "S-03",
-    "S-07",
-    "S-23",
-    "S-24"
+    "S-23"
    ],
    "first": {
     "S-23": 0,
     "S-01": 1,
-    "S-03": 2,
-    "S-24": 2,
-    "S-07": 2,
-    "REQ-17": 5
+    "REQ-05": 2,
+    "REQ-18": 5
    }
   },
   "viol_line": 2,
   "first_req": [
+   "REQ-05",
    "REQ-22"
   ],
   "port": {
@@ -105,9 +105,11 @@
    "l3": [],
    "taken": [
     1,
+    2
+   ],
+   "stray_acks": [
     5
    ],
-   "stray_acks": [],
    "last_is_uni": false
   },
   "replay": {

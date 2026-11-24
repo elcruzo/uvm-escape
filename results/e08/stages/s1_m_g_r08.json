@@ -25,12 +25,13 @@
   "REQ=8"
  ],
  "status": "PASS",
+ "frames_done": null,
  "sha256_16": {
   "csrng_spec_oracle.sv": "c05cfe7f7c4c9e34",
-  "csrng_checker_master.sv": "55c61bfbca16bced",
-  "cs_conf_free.sv": "81587850a9610efa"
+  "csrng_checker_master.sv": "270e03de170f87f2",
+  "cs_conf_free.sv": "51ca558cbc2a57e4"
  },
- "wall_s": 357.5,
+ "wall_s": 21.0,
  "engine": "abc bmc3",
  "max_lines": 17,
  "checker_dir": "live"

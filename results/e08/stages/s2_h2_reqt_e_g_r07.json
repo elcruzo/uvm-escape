@@ -1,0 +1,42 @@
+{
+ "name": "s2_h2_reqt_e_g_r07",
+ "stage": "s2",
+ "version": "eg",
+ "gram": "g",
+ "req": 7,
+ "query": "Q_REQT",
+ "depth": 26,
+ "defines": [
+  "Q_REQT",
+  "A_ARB",
+  "A_SEQ",
+  "A_DONE",
+  "A_ESLAT",
+  "A_SEEDWIN",
+  "A_NORACE",
+  "A_NOB",
+  "A_GRAM",
+  "A_STSREG",
+  "A_NOSTRAY"
+ ],
+ "values": [
+  "NC=4",
+  "GL=2",
+  "CLEN=1",
+  "NS=2",
+  "REQ=7"
+ ],
+ "guar": "h2",
+ "timeout": 700,
+ "status": "TIMEOUT",
+ "frames_done": 17,
+ "sha256_16": {
+  "csrng_spec_oracle.sv": "c05cfe7f7c4c9e34",
+  "csrng_checker_eg.sv": "019b609fcc2fd550",
+  "cs_conf_free.sv": "51ca558cbc2a57e4"
+ },
+ "wall_s": 702.2,
+ "engine": "abc bmc3",
+ "max_lines": 23,
+ "checker_dir": "live"
+}

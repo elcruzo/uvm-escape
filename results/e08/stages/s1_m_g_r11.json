@@ -25,12 +25,13 @@
   "REQ=11"
  ],
  "status": "FAIL",
+ "frames_done": null,
  "sha256_16": {
   "csrng_spec_oracle.sv": "c05cfe7f7c4c9e34",
-  "csrng_checker_master.sv": "55c61bfbca16bced",
-  "cs_conf_free.sv": "81587850a9610efa"
+  "csrng_checker_master.sv": "270e03de170f87f2",
+  "cs_conf_free.sv": "51ca558cbc2a57e4"
  },
- "wall_s": 617.1,
+ "wall_s": 32.1,
  "engine": "abc bmc3",
  "max_lines": 17,
  "checker_dir": "live",
@@ -41,10 +42,12 @@
     "REQ-11"
    ],
    "silent": [
-    "S-01"
+    "S-01",
+    "S-16"
    ],
    "first": {
     "S-01": 1,
+    "S-16": 1,
     "REQ-05": 4,
     "REQ-11": 4
    }
@@ -55,10 +58,12 @@
     "REQ-11"
    ],
    "silent": [
-    "S-01"
+    "S-01",
+    "S-16"
    ],
    "first": {
     "S-01": 1,
+    "S-16": 1,
     "REQ-05": 4,
     "REQ-11": 4
    }
@@ -112,7 +117,9 @@
     0,
     0
    ],
-   "sva_err": [],
+   "sva_err": [
+    "line 1: entropy ReqHighUntilAck_A"
+   ],
    "seq_err": [
     "line 4: csrng_rsp_sts = 4 at the acknowledgement the sequence waits for"
    ],
@@ -156,7 +163,7 @@
   "would_time_out": false,
   "escape": false,
   "bench_silent": false,
-  "kind": "ACCEPTED; NO COMPARISON AT OR AFTER THE VIOLATION"
+  "kind": "WOULD TIME OUT (replay verdict TIMEOUT: sequence pending or seed wait)"
  },
  "lines": 6
 }

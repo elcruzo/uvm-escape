@@ -25,12 +25,13 @@
   "REQ=16"
  ],
  "status": "FAIL",
+ "frames_done": null,
  "sha256_16": {
   "csrng_spec_oracle.sv": "c05cfe7f7c4c9e34",
-  "csrng_checker_eg.sv": "3b350394557bfacb",
-  "cs_conf_free.sv": "81587850a9610efa"
+  "csrng_checker_eg.sv": "019b609fcc2fd550",
+  "cs_conf_free.sv": "51ca558cbc2a57e4"
  },
- "wall_s": 136.0,
+ "wall_s": 62.8,
  "engine": "abc bmc3",
  "max_lines": 17,
  "checker_dir": "live",
@@ -41,12 +42,10 @@
     "REQ-16"
    ],
    "silent": [
-    "S-01",
     "S-20"
    ],
    "first": {
     "S-20": 0,
-    "S-01": 1,
     "REQ-05": 2,
     "REQ-16": 2
    }
@@ -57,12 +56,10 @@
     "REQ-16"
    ],
    "silent": [
-    "S-01",
     "S-20"
    ],
    "first": {
     "S-20": 0,
-    "S-01": 1,
     "REQ-05": 2,
     "REQ-16": 2
    }
@@ -114,6 +111,7 @@
     0
    ],
    "sva_err": [
+    "line 2: entropy ReqHighUntilAck_A",
     "line 4: genbits ValidHighUntilReady_A"
    ],
    "seq_err": [],

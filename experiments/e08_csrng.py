@@ -148,8 +148,9 @@ def classify(val, gram):
 
 def run_stage(job, params=None, checker_dir=None, query_kind="esc"):
     import run_cs, validate_cs as V
-    r = run_cs.run(job["name"], job["depth"], job["version"], job["defines"], job["values"], checker_dir=checker_dir)
-    rec = dict(job, status=r["status"], sha256_16=r.get("sha256_16"), wall_s=r["wall_s"], engine=r["engine"], max_lines=r["max_lines"], checker_dir=r["checker_dir"])
+    r = run_cs.run(job["name"], job["depth"], job["version"], job["defines"], job["values"], checker_dir=checker_dir,
+                   timeout=job.get("timeout"))
+    rec = dict(job, status=r["status"], frames_done=r.get("frames_done"), sha256_16=r.get("sha256_16"), wall_s=r["wall_s"], engine=r["engine"], max_lines=r["max_lines"], checker_dir=r["checker_dir"])
     if r["status"] == "VOID":
         rec["void_reason"] = r.get("void_reason")
     if r["status"] == "FAIL" and r.get("vcd"):
@@ -500,6 +501,8 @@ def cmd_guar(a):
                     j["guar"] = g; j["control"] = cname
                     jobs.append(j)
     import concurrent.futures as cf
+    for j in jobs:
+        j["timeout"] = a.timeout
     def one(j):
         if "control" in j:
             return run_stage(j, checker_dir=ctl[j["control"]])
@@ -662,6 +665,111 @@ def cmd_tables(a):
     print(f"wrote {L.RES / 'tables.md'} ({len(o)} lines)")
 
 
+# ================================================================================================
+# Report assembly: docs/RESULTS_E08.md = harness/formal_csrng/report_template.txt + tables from JSON
+# ================================================================================================
+CUR_PORT = {"master": "270e03de170f87f2", "eg": "019b609fcc2fd550"}
+
+
+def cmd_report(a):
+    import glob, hashlib
+    cmd_tables(a)
+    t = (L.RES / "tables.md").read_text()
+
+    def sec(tag):
+        i = t.index("## " + tag)
+        j = t.find("\n## ", i + 4)
+        body = t[i:j if j > 0 else len(t)].split("\n", 2)[2]
+        return body.strip()
+    recs = {pathlib.Path(f).stem: json.loads(pathlib.Path(f).read_text()) for f in sorted(glob.glob(str(L.RES / "stages/*.json")))}
+    cur = {v: hashlib.sha256((L.ROOT / f"checker_models/csrng/csrng_checker_{v}.sv").read_bytes()).hexdigest()[:16] for v in L.VERSIONS}
+
+    def on_cur(r):
+        h = r.get("sha256_16") or {}
+        k = [x for x in h if "checker" in x]
+        return bool(k) and h[k[0]] == cur[r["version"]]
+
+    def cell(r):
+        if r is None:
+            return "not run"
+        if r["status"] == "PASS":
+            return f"PASS ({r['wall_s']:.0f} s)"
+        if r["status"] in ("TIMEOUT", "STOPPED"):
+            fd = r.get("frames_done")
+            return f"{r['status']} after {r['wall_s']:.0f} s: no witness in solver steps 0 to {fd - 1} (traces of at most {fd - 3} lines); deeper steps not decided" if fd else r["status"]
+        if r["status"] != "FAIL":
+            return r["status"]
+        w = r.get("witness", {})
+        rp = w.get("replay", {})
+        return f"FAIL: {w.get('kind', 'witness')}; first {','.join(w.get('first_req', []))}; replay {rp.get('verdict', '-')}, n_compared {rp.get('n_compared', '-')}"
+    # ---- cells
+    o = ["| REQ | master, in-grammar | earlgrey, in-grammar | master, out-of-grammar | earlgrey, out-of-grammar |", "|---|---|---|---|---|"]
+    for k in SPEC_REQS:
+        row = [cell(recs.get(f"s1_{v}_{g}_r{k:02d}")) for g in ("g", "o") for v in ("m", "e")]
+        o.append(f"| {k:02d} | " + " | ".join(row) + " |")
+    stale = sorted(n for n, r in recs.items() if n.startswith(("s1_m_", "s1_e_")) and not on_cur(r))
+    o.append("")
+    o.append(f"Cells run on a port older than the current files: {', '.join('`' + n + '`' for n in stale) if stale else 'none'}.")
+    cells = "\n".join(o)
+    # ---- guarantees
+    o = ["| ID | Version | Stage: `NC` / `GL` / `CLEN`, depth (lines) | `Q_REQT` | Wall (s) | Control (check removed) | `Q_REJ` at `s1` | `Q_CLEAN` at `s1` |", "|---|---|---|---|---|---|---|---|"]
+    for g, (req, xd, cname) in GUAR_F.items():
+        for v in ("m", "e"):
+            for st in ("s1", "s2", "s3"):
+                b = BOUNDS[st]
+                q = recs.get(f"{st}_{g}_reqt_{v}_g_r{req:02d}")
+                c = recs.get(f"{st}_{g}_ctl_{v}_g_r{req:02d}")
+                rj = recs.get(f"s1_{g}_rej_{v}_g_r{req:02d}")
+                cl = recs.get(f"s1_{g}_clean_{v}_g_r{req:02d}")
+                vals = " / ".join(x.split("=")[1] for x in b["V"][:3])
+                def wv(r):
+                    return "not run" if r is None else (r["status"] + (f" (replay {r.get('witness', {}).get('replay', {}).get('verdict', '-')})" if r["status"] == "FAIL" and "witness" in r else ""))
+                o.append(f"| {g.upper()} | {'master' if v == 'm' else 'earlgrey'} | `{st}`: {vals}, {b['depth']} ({b['depth'] - 3}) | {cell(q) if q else 'not completed'} | {q['wall_s'] if q else ''} | "
+                         f"{(c['status'] + ' (' + c['control'] + ')') if c else 'not run'} | {wv(rj)} | {wv(cl)} |")
+    hs = [r for n, r in recs.items() if "_h" in n and n[3] == "h"]
+    o.append("")
+    o.append(f"All {len(hs)} runs of this table used the current port files: {all(on_cur(r) or r.get('control') for r in hs)}. "
+             "PASS = no such trace within the depth; FAIL = witness.")
+    guar = "\n".join(o)
+    # ---- stage summary
+    groups = collections.OrderedDict()
+    def grp(n, r):
+        if "_h" in n and n[3] == "h": return "guarantee queries, final form (H1 to H3): `Q_REQT`, `Q_REJ`, `Q_CLEAN`, controls"
+        if "_g1_" in n or "_g2_" in n or "_g3_" in n: return "guarantee queries, first and strict forms (record only)"
+        if any(x in n for x in ("_clean_", "_fa_", "_sil_", "_fc_", "_et0_", "_iso_", "_arb_")): return "vacuity, free-pin rejections, silent-layer cells, stricter readings"
+        return "per-REQ cells (`Q_REQ`), " + ("in-grammar" if r["gram"] == "g" else "out-of-grammar")
+    for n, r in recs.items():
+        x = groups.setdefault((grp(n, r), r["stage"]), collections.Counter())
+        x["n"] += 1; x[r["status"]] += 1; x["wall"] += r["wall_s"]; x["cur"] += bool(on_cur(r) or r.get("control"))
+        x["maxwall"] = max(x["maxwall"], r["wall_s"])
+    o = ["| Group | Stage | Depth | Runs | PASS | FAIL (witness) | TIMEOUT or STOPPED / ERROR / VOID | Total wall (s) | Longest run (s) | Runs on the current port |", "|---|---|---|---|---|---|---|---|---|---|"]
+    for (gname, st), x in groups.items():
+        o.append(f"| {gname} | `{st}` | {BOUNDS[st]['depth']} | {x['n']} | {x['PASS']} | {x['FAIL']} | {x['TIMEOUT'] + x['STOPPED']} / {x['ERROR']} / {x['VOID']} | {x['wall']:.0f} | {x['maxwall']:.0f} | {x['cur']} |")
+    stages = "\n".join(o)
+    # ---- versions
+    o = ["| Runs | Port files used | Repeated on the current port? | Can the result differ? |", "|---|---|---|---|",
+         "| Calibration, perturbation, mutants, arbiter index (Sections 3.1, 3.2, 3.3.2, 3.5, 3.6) | none for the verdicts (oracle and real classes); the Python port only for row A7 | calibration and arbiter index were repeated after the replay engine became final; perturbation and mutants ran on the final replay engine | A7 was computed with the Python port present at the time of the rerun |",
+         f"| Guarantee queries H1 to H3 with controls, `Q_REJ`, `Q_CLEAN` | current (`{cur['master']}`, `{cur['eg']}`) | yes: all run on the current files | n/a |"]
+    ncur = collections.Counter(grp(n, r) for n, r in recs.items() if on_cur(r) and "final form" not in grp(n, r))
+    for k, c in ncur.items():
+        o.append(f"| {k}: {c} runs | current | yes: repeated on 2026-11-24 after 06:34 (the earlier runs on the 05:26 port are overwritten) | n/a |")
+    old_cells = sorted(n for n, r in recs.items() if not (on_cur(r) or r.get("control")))
+    kinds = collections.Counter(grp(n, recs[n]) + " `" + recs[n]["stage"] + "`" for n in old_cells)
+    for k, c in kinds.items():
+        o.append(f"| {k}: {c} runs | older than the current files | no | The two fixes after the 05:26 revision concern the `order_dep` case (acknowledgement on the `glen`-th rising edge) and the retraction of sticky flags after an arbiter-index-3 rollback. `A_NORACE` excludes every `order_dep` line and `A_ARB` excludes index 3 (the `arb` rows excepted), so on the assumed space the two port versions compute the same outputs; each FAIL witness is in addition judged by the real classes, not by the port. |")
+    vers = "\n".join(o)
+    arb = _ld("arb.json") or {}
+    body = (L.ROOT / "harness/formal_csrng/report_template.txt").read_text()
+    rep = {"@@T1@@": sec("T1"), "@@T2@@": sec("T2"), "@@T3@@": sec("T3"), "@@T4@@": sec("T4"), "@@T7@@": sec("T7"),
+           "@@ARB@@": sec("T8") if "## T8" in t else "not run", "@@ARBN@@": str(next(iter(arb.values()))["n"]) if arb else "?",
+           "@@CELLS@@": cells, "@@G@@": guar, "@@STAGES@@": stages, "@@VERS@@": vers}
+    for k, v in rep.items():
+        assert k in body, k
+        body = body.replace(k, v)
+    (L.ROOT / "docs/RESULTS_E08.md").write_text(body)
+    print("wrote docs/RESULTS_E08.md", len(body.splitlines()), "lines")
+
+
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -676,9 +784,9 @@ if __name__ == "__main__":
     p = sub.add_parser("arb"); p.add_argument("--n", type=int, default=40); p.add_argument("--seed", type=int, default=8)
     p.add_argument("--versions", nargs="+", default=list(L.VERSIONS))
     p = sub.add_parser("guar"); p.add_argument("--stages", nargs="+", default=["s1"]); p.add_argument("--versions", nargs="+", default=list(L.VERSIONS))
-    p.add_argument("--only", nargs="+"); p.add_argument("--par", type=int, default=3); p.add_argument("--strict", action="store_true"); p.add_argument("--final", action="store_true")
+    p.add_argument("--only", nargs="+"); p.add_argument("--par", type=int, default=3); p.add_argument("--strict", action="store_true"); p.add_argument("--final", action="store_true"); p.add_argument("--timeout", type=int)
     p = sub.add_parser("extra"); p.add_argument("--stages", nargs="+", default=["s1"]); p.add_argument("--versions", nargs="+", default=list(L.VERSIONS))
     p.add_argument("--only", nargs="+"); p.add_argument("--par", type=int, default=3)
-    p = sub.add_parser("tables")
+    p = sub.add_parser("tables"); p = sub.add_parser("report")
     a = ap.parse_args()
-    {"tables": cmd_tables, "calib": cmd_calib, "formal": cmd_formal, "mutants": cmd_mutants, "perturb": cmd_perturb, "arb": cmd_arb, "guar": cmd_guar, "extra": cmd_extra}[a.cmd](a)
+    {"tables": cmd_tables, "report": cmd_report, "calib": cmd_calib, "formal": cmd_formal, "mutants": cmd_mutants, "perturb": cmd_perturb, "arb": cmd_arb, "guar": cmd_guar, "extra": cmd_extra}[a.cmd](a)

@@ -25,12 +25,13 @@
   "REQ=12"
  ],
  "status": "FAIL",
+ "frames_done": null,
  "sha256_16": {
   "csrng_spec_oracle.sv": "c05cfe7f7c4c9e34",
-  "csrng_checker_master.sv": "5c50dc8df9cdf23e",
-  "cs_conf_free.sv": "49698bfe62ffe912"
+  "csrng_checker_master.sv": "270e03de170f87f2",
+  "cs_conf_free.sv": "51ca558cbc2a57e4"
  },
- "wall_s": 58.4,
+ "wall_s": 39.9,
  "engine": "abc bmc3",
  "max_lines": 17,
  "checker_dir": "live",
@@ -40,8 +41,13 @@
     "REQ-05",
     "REQ-12"
    ],
-   "silent": [],
+   "silent": [
+    "S-20",
+    "S-23"
+   ],
    "first": {
+    "S-20": 0,
+    "S-23": 0,
     "REQ-05": 2,
     "REQ-12": 2
    }
@@ -51,8 +57,13 @@
     "REQ-05",
     "REQ-12"
    ],
-   "silent": [],
+   "silent": [
+    "S-20",
+    "S-23"
+   ],
    "first": {
+    "S-20": 0,
+    "S-23": 0,
     "REQ-05": 2,
     "REQ-12": 2
    }
@@ -103,7 +114,11 @@
     0,
     0
    ],
-   "sva_err": [],
+   "sva_err": [
+    "line 1: genbits H_DataStableWhenValidAndNotReady_A",
+    "line 2: genbits H_DataStableWhenValidAndNotReady_A",
+    "line 3: genbits H_DataStableWhenValidAndNotReady_A"
+   ],
    "seq_err": [],
    "seq_pending": false,
    "sequence_order_ok": true,
@@ -138,8 +153,8 @@
   },
   "would_time_out": false,
   "escape": true,
-  "bench_silent": true,
-  "kind": "ESCAPE; L2 AND L3 SILENT"
+  "bench_silent": false,
+  "kind": "SCOREBOARD ESCAPE; L2 FLAGS"
  },
  "lines": 4
 }

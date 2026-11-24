@@ -25,36 +25,33 @@
   "REQ=18"
  ],
  "status": "FAIL",
+ "frames_done": null,
  "sha256_16": {
   "csrng_spec_oracle.sv": "c05cfe7f7c4c9e34",
-  "csrng_checker_eg.sv": "3b350394557bfacb",
-  "cs_conf_free.sv": "81587850a9610efa"
+  "csrng_checker_eg.sv": "019b609fcc2fd550",
+  "cs_conf_free.sv": "51ca558cbc2a57e4"
  },
- "wall_s": 80.0,
+ "wall_s": 42.7,
  "engine": "abc bmc3",
  "max_lines": 17,
  "checker_dir": "live",
  "witness": {
   "oracle": {
    "spec": [
-    "REQ-05",
     "REQ-18"
    ],
    "silent": [],
    "first": {
-    "REQ-18": 0,
-    "REQ-05": 2
+    "REQ-18": 0
    }
   },
   "oracle_default": {
    "spec": [
-    "REQ-05",
     "REQ-18"
    ],
    "silent": [],
    "first": {
-    "REQ-18": 0,
-    "REQ-05": 2
+    "REQ-18": 0
    }
   },
   "viol_line": 0,
@@ -82,11 +79,9 @@
    "pending": false,
    "l3": [],
    "taken": [
-    1
-   ],
-   "stray_acks": [
     2
    ],
+   "stray_acks": [],
    "last_is_uni": false
   },
   "replay": {
@@ -126,7 +121,7 @@
     "S-01"
    ],
    "completed": true,
-   "lines": 74
+   "lines": 76
   },
   "would_time_out": false,
   "escape": true,

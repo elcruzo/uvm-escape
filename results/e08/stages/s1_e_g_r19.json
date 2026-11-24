@@ -25,12 +25,13 @@
   "REQ=19"
  ],
  "status": "FAIL",
+ "frames_done": null,
  "sha256_16": {
   "csrng_spec_oracle.sv": "c05cfe7f7c4c9e34",
-  "csrng_checker_eg.sv": "3b350394557bfacb",
-  "cs_conf_free.sv": "81587850a9610efa"
+  "csrng_checker_eg.sv": "019b609fcc2fd550",
+  "cs_conf_free.sv": "51ca558cbc2a57e4"
  },
- "wall_s": 64.7,
+ "wall_s": 43.3,
  "engine": "abc bmc3",
  "max_lines": 17,
  "checker_dir": "live",
@@ -43,12 +44,12 @@
    "silent": [
     "S-01",
     "S-10",
-    "S-12"
+    "S-20"
    ],
    "first": {
     "S-10": 0,
     "S-01": 1,
-    "S-12": 1,
+    "S-20": 1,
     "REQ-05": 2,
     "REQ-19": 2
    }
@@ -61,12 +62,12 @@
    "silent": [
     "S-01",
     "S-10",
-    "S-12"
+    "S-20"
    ],
    "first": {
     "S-10": 0,
     "S-01": 1,
-    "S-12": 1,
+    "S-20": 1,
     "REQ-05": 2,
     "REQ-19": 2
    }
@@ -123,7 +124,8 @@
    "sva_err": [
     "line 1: genbits H_DataStableWhenValidAndNotReady_A",
     "line 2: genbits H_DataStableWhenValidAndNotReady_A",
-    "line 5: genbits ValidHighUntilReady_A"
+    "line 3: entropy ReqHighUntilAck_A",
+    "line 5: genbits H_DataStableWhenValidAndNotReady_A"
    ],
    "seq_err": [
     "line 1: csrng_rsp_sts = 1 at the acknowledgement the sequence waits for",
@@ -158,7 +160,7 @@
     "S-01"
    ],
    "completed": true,
-   "lines": 165
+   "lines": 163
   },
   "would_time_out": false,
   "escape": true,

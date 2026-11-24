@@ -1,0 +1,45 @@
+{
+ "name": "s2_h3_reqt_m_g_r22",
+ "stage": "s2",
+ "version": "master",
+ "gram": "g",
+ "req": 22,
+ "query": "Q_REQT",
+ "depth": 26,
+ "defines": [
+  "Q_REQT",
+  "A_ARB",
+  "A_SEQ",
+  "A_DONE",
+  "A_ESLAT",
+  "A_SEEDWIN",
+  "A_NORACE",
+  "A_NOB",
+  "A_GRAM",
+  "A_FORCE",
+  "A_NOWAIT",
+  "A_NOSTRAY",
+  "A_GBLATE2",
+  "A_GBGAP"
+ ],
+ "values": [
+  "NC=4",
+  "GL=2",
+  "CLEN=1",
+  "NS=2",
+  "REQ=22"
+ ],
+ "guar": "h3",
+ "status": "STOPPED",
+ "frames_done": 21,
+ "sha256_16": {
+  "csrng_spec_oracle.sv": "c05cfe7f7c4c9e34",
+  "csrng_checker_master.sv": "270e03de170f87f2",
+  "cs_conf_free.sv": "51ca558cbc2a57e4"
+ },
+ "wall_s": 555.3,
+ "engine": "abc bmc3",
+ "max_lines": 23,
+ "checker_dir": "live",
+ "note": "stopped by hand (2026-11-24 06:22) to release the solver slots; wall_s is the solver time at the last completed step; cs_conf_free.sv unchanged since the run started (05:45)"
+}

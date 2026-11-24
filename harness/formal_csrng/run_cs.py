@@ -64,6 +64,7 @@ def run(name, depth, version="master", defines=(), values=(), engine="abc bmc3",
         res.update(status="VOID", void_reason=bad[:5])
     elif "DONE (TIMEOUT" in log:
         res["status"] = "TIMEOUT"
+        res["frames_done"] = frames_done(B / name)
     elif re.search(r"DONE \(FAIL", log):
         res["status"] = "FAIL"      # the queried trace exists
         vcd = B / name / "engine_0/trace.vcd"
@@ -74,6 +75,16 @@ def run(name, depth, version="master", defines=(), values=(), engine="abc bmc3",
         res.update(status="ERROR", tail=log[-1500:])
     (B / f"{name}.json").write_text(json.dumps(res, indent=1))
     return res
+
+
+def frames_done(d):
+    """Number of solver steps for which abc bmc3 completed the check without a counterexample
+    (lines "<k> + : Var = ..." of the engine log; step k is 0-based)."""
+    f = pathlib.Path(d) / "engine_0/logfile.txt"
+    if not f.exists():
+        return None
+    ks = [int(m.group(1)) for m in re.finditer(r"^\s*(?:\S+ \S+ \[\S+\] engine_0: )?\s*(\d+) \+ : Var", f.read_text().replace("\r", "\n"), re.M)]
+    return (max(ks) + 1) if ks else 0
 
 
 def parse_vcd(path):

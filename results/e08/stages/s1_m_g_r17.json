@@ -25,58 +25,51 @@
   "REQ=17"
  ],
  "status": "FAIL",
+ "frames_done": null,
  "sha256_16": {
   "csrng_spec_oracle.sv": "c05cfe7f7c4c9e34",
-  "csrng_checker_master.sv": "55c61bfbca16bced",
-  "cs_conf_free.sv": "81587850a9610efa"
+  "csrng_checker_master.sv": "270e03de170f87f2",
+  "cs_conf_free.sv": "51ca558cbc2a57e4"
  },
- "wall_s": 204.3,
+ "wall_s": 32.2,
  "engine": "abc bmc3",
  "max_lines": 17,
  "checker_dir": "live",
  "witness": {
   "oracle": {
    "spec": [
-    "REQ-17"
+    "REQ-17",
+    "REQ-19"
    ],
    "silent": [
-    "S-01",
     "S-03",
-    "S-16",
-    "S-20",
-    "S-22",
-    "S-23"
+    "S-12",
+    "S-22"
    ],
    "first": {
-    "S-20": 0,
-    "S-23": 0,
-    "S-01": 1,
-    "S-16": 2,
+    "S-12": 1,
+    "S-22": 2,
     "S-03": 2,
-    "S-22": 3,
-    "REQ-17": 4
+    "REQ-17": 4,
+    "REQ-19": 5
    }
   },
   "oracle_default": {
    "spec": [
-    "REQ-17"
+    "REQ-17",
+    "REQ-19"
    ],
    "silent": [
-    "S-01",
     "S-03",
-    "S-16",
-    "S-20",
-    "S-22",
-    "S-23"
+    "S-12",
+    "S-22"
    ],
    "first": {
-    "S-20": 0,
-    "S-23": 0,
-    "S-01": 1,
-    "S-16": 2,
+    "S-12": 1,
+    "S-22": 2,
     "S-03": 2,
-    "S-22": 3,
-    "REQ-17": 4
+    "REQ-17": 4,
+    "REQ-19": 5
    }
   },
   "viol_line": 4,
@@ -102,7 +95,10 @@
    "producible": true,
    "why": [],
    "pending": false,
-   "l3": [],
+   "l3": [
+    1,
+    5
+   ],
    "taken": [
     1,
     5
@@ -122,13 +118,11 @@
     0,
     0
    ],
-   "sva_err": [
-    "line 1: genbits H_DataStableWhenValidAndNotReady_A",
-    "line 2: entropy ReqHighUntilAck_A",
-    "line 2: genbits H_DataStableWhenValidAndNotReady_A",
-    "line 5: entropy ReqHighUntilAck_A"
+   "sva_err": [],
+   "seq_err": [
+    "line 1: csrng_rsp_sts = 4 at the acknowledgement the sequence waits for",
+    "line 5: csrng_rsp_sts = 4 at the acknowledgement the sequence waits for"
    ],
-   "seq_err": [],
    "seq_pending": false,
    "sequence_order_ok": true,
    "race": false,
@@ -158,12 +152,12 @@
     "S-01"
    ],
    "completed": true,
-   "lines": 146
+   "lines": 148
   },
   "would_time_out": false,
   "escape": true,
   "bench_silent": false,
-  "kind": "SCOREBOARD ESCAPE; L2 FLAGS"
+  "kind": "SCOREBOARD ESCAPE; L3 FLAGS"
  },
  "lines": 6
 }

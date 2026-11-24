@@ -25,12 +25,13 @@
   "REQ=10"
  ],
  "status": "FAIL",
+ "frames_done": null,
  "sha256_16": {
   "csrng_spec_oracle.sv": "c05cfe7f7c4c9e34",
-  "csrng_checker_master.sv": "5c50dc8df9cdf23e",
-  "cs_conf_free.sv": "49698bfe62ffe912"
+  "csrng_checker_master.sv": "270e03de170f87f2",
+  "cs_conf_free.sv": "51ca558cbc2a57e4"
  },
- "wall_s": 52.4,
+ "wall_s": 36.3,
  "engine": "abc bmc3",
  "max_lines": 17,
  "checker_dir": "live",
@@ -100,7 +101,7 @@
    "seq_err": [],
    "seq_pending": false,
    "sequence_order_ok": true,
-   "race": false,
+   "race": true,
    "reports": []
   },
   "order_dependent": [],
@@ -132,7 +133,7 @@
   "would_time_out": false,
   "escape": false,
   "bench_silent": false,
-  "kind": "INVALID REPLAY (no evidence)"
+  "kind": "WOULD TIME OUT (replay verdict TIMEOUT: sequence pending or seed wait)"
  },
  "lines": 4
 }

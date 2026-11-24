@@ -4,10 +4,10 @@
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
 | master | gram | 400 | 400 | 1785 | 4023 | 0 | {'S-01': 400} | 0 / 0 / 0 | 400 / 0 / 0 / 0 | [1, 65] | 0 | 0 |
 | master | oog6 | 6 | 4 | 23 | 4 | 0 | {'S-01': 6, 'S-02': 2} | 0 / 0 / 0 | 0 / 6 / 0 / 0 | [1, 5] | 0 | 0 |
-| master | oogv | 60 | 43 | 329 | 89 | 0 | {'S-01': 51, 'S-02': 17, 'S-08': 6} | 0 / 0 / 0 | 16 / 44 / 0 / 0 | [0, 12] | 0 | 0 |
+| master | oogv | 60 | 43 | 329 | 89 | 0 | {'S-01': 51, 'S-02': 17, 'S-08': 6} | 0 / 0 / 0 | 10 / 44 / 6 / 0 | [0, 12] | 0 | 0 |
 | eg | gram | 400 | 400 | 1811 | 4405 | 0 | {'S-01': 400} | 0 / 0 / 0 | 400 / 0 / 0 / 0 | [1, 66] | 0 | 0 |
-| eg | oog6 | 6 | 6 | 23 | 6 | 0 | {'S-01': 6, 'S-11': 1} | 0 / 0 / 0 | 2 / 4 / 0 / 0 | [1, 5] | 0 | 0 |
-| eg | oogv | 60 | 60 | 329 | 134 | 0 | {'S-01': 60, 'S-08': 6, 'S-11': 6} | 0 / 0 / 0 | 19 / 41 / 0 / 0 | [1, 12] | 0 | 0 |
+| eg | oog6 | 6 | 6 | 23 | 6 | 0 | {'S-01': 6, 'S-11': 1} | 0 / 0 / 0 | 1 / 4 / 1 / 0 | [1, 5] | 0 | 0 |
+| eg | oogv | 60 | 60 | 329 | 134 | 0 | {'S-01': 60, 'S-08': 6, 'S-11': 6} | 0 / 0 / 0 | 8 / 41 / 11 / 0 | [1, 12] | 0 | 0 |
 
 ## T2 The six out-of-grammar streams
 
@@ -20,7 +20,7 @@
 | master | invalid_acmd | [[62, 0], [66, 1], [144, 0], [152, 0]] | True | [] | ['S-01'] | REJECT | 5 | :643 Check failed cs_item[app].status == cmd_sts[app] (0 [0x0] vs 1 [0x1]) | 1 | [1, 0, 0] |
 | master | glen_0 | [[62, 0], [66, 2], [144, 0], [152, 0]] | True | [] | ['S-01'] | REJECT | 5 | :643 Check failed cs_item[app].status == cmd_sts[app] (0 [0x0] vs 2 [0x2]) | 1 | [1, 0, 0] |
 | eg | gen_first | [[4, 3], [72, 0], [161, 0], [228, 0]] | True | [] | ['S-01'] | REJECT | 1 | :629 Check failed cs_item[app].status == cmd_sts[app] (3 [0x3] vs 0 [0x0]) | 1 | [1, 0, 0] |
-| eg | second_ins | [[68, 0], [72, 3], [161, 0]] | True | [] | ['S-01'] | ACCEPT | 2 | - | 1 | [1, 0, 0] |
+| eg | second_ins | [[68, 0], [72, 3], [161, 0]] | True | [] | ['S-01'] | TIMEOUT | 2 | - | 1 | [1, 0, 0] |
 | eg | cmd_after_uni | [[68, 0], [134, 0], [138, 3], [206, 0]] | True | [] | ['S-01'] | ACCEPT | 4 | - | 1 | [1, 0, 0] |
 | eg | reseed_interval_1 | [[68, 0], [157, 0], [161, 4], [228, 0]] | True | [] | ['S-01'] | REJECT | 4 | :629 Check failed cs_item[app].status == cmd_sts[app] (4 [0x4] vs 0 [0x0]) | 1 | [0, 0, 1] |
 | eg | invalid_acmd | [[68, 0], [72, 1], [161, 0], [228, 0]] | True | [] | ['S-01'] | REJECT | 5 | :629 Check failed cs_item[app].status == cmd_sts[app] (0 [0x0] vs 1 [0x1]) | 1 | [1, 0, 0] |
@@ -37,27 +37,27 @@
 | master | invalid_acmd (six) | 1 | 1 | 1 | 0 | 0 | 0 | {} |
 | master | glen_0 (six) | 1 | 1 | 1 | 0 | 0 | 0 | {} |
 | master | gen_first | 6 | 2 | 2 | 4 | 0 | 4 | {'S-02': 4} |
-| master | res_first | 6 | 3 | 0 | 3 | 0 | 3 | {'S-02': 3} |
+| master | res_first | 6 | 3 | 0 | 0 | 3 | 3 | {'S-02': 3} |
 | master | upd_first | 6 | 6 | 4 | 0 | 0 | 2 | {'S-02': 2} |
 | master | uni_first | 6 | 0 | 0 | 6 | 0 | 0 | {'S-08': 6} |
 | master | second_ins | 6 | 6 | 0 | 0 | 0 | 6 | {'S-02': 6} |
-| master | cmd_after_uni | 6 | 3 | 1 | 3 | 0 | 2 | {'S-02': 2} |
+| master | cmd_after_uni | 6 | 3 | 1 | 0 | 3 | 2 | {'S-02': 2} |
 | master | ri_small | 6 | 6 | 6 | 0 | 0 | 0 | {} |
 | master | invalid_acmd | 6 | 6 | 6 | 0 | 0 | 0 | {} |
 | master | glen_0 | 6 | 6 | 6 | 0 | 0 | 0 | {} |
 | master | second_ins_clen0 | 6 | 6 | 6 | 0 | 0 | 0 | {} |
 | eg | gen_first (six) | 1 | 1 | 1 | 0 | 0 | 0 | {} |
-| eg | second_ins (six) | 1 | 0 | 0 | 1 | 0 | 0 | {} |
+| eg | second_ins (six) | 1 | 0 | 0 | 0 | 1 | 0 | {} |
 | eg | cmd_after_uni (six) | 1 | 0 | 0 | 1 | 0 | 0 | {} |
 | eg | reseed_interval_1 (six) | 1 | 1 | 1 | 0 | 0 | 0 | {} |
 | eg | invalid_acmd (six) | 1 | 1 | 1 | 0 | 0 | 0 | {} |
 | eg | glen_0 (six) | 1 | 1 | 0 | 0 | 0 | 0 | {'S-11': 1} |
 | eg | gen_first | 6 | 6 | 6 | 0 | 0 | 0 | {} |
-| eg | res_first | 6 | 1 | 1 | 5 | 0 | 0 | {} |
+| eg | res_first | 6 | 1 | 1 | 0 | 5 | 0 | {} |
 | eg | upd_first | 6 | 6 | 6 | 0 | 0 | 0 | {} |
 | eg | uni_first | 6 | 0 | 0 | 6 | 0 | 0 | {'S-08': 6} |
-| eg | second_ins | 6 | 3 | 3 | 3 | 0 | 0 | {} |
-| eg | cmd_after_uni | 6 | 3 | 3 | 3 | 0 | 0 | {} |
+| eg | second_ins | 6 | 3 | 3 | 0 | 3 | 0 | {} |
+| eg | cmd_after_uni | 6 | 3 | 3 | 0 | 3 | 0 | {} |
 | eg | ri_small | 6 | 6 | 6 | 0 | 0 | 0 | {} |
 | eg | invalid_acmd | 6 | 6 | 6 | 0 | 0 | 0 | {} |
 | eg | glen_0 | 6 | 4 | 0 | 2 | 0 | 0 | {'S-11': 6} |
@@ -137,76 +137,76 @@
 
 | Version | Trace family | n | spec_viol | ACCEPT | REJECT | TIMEOUT | INVALID | n_compared range | n_ignored range |
 |---|---|---|---|---|---|---|---|---|---|
-| master | rtl | 40 | 0 | 40 | 0 | 0 | 0 | [4, 39] | [0, 0] |
-| master | rtl_arb1 | 40 | 0 | 40 | 0 | 0 | 0 | [1, 32] | [0, 7] |
-| master | rtl_arb2 | 40 | 0 | 40 | 0 | 0 | 0 | [1, 32] | [0, 7] |
-| master | rtl_arb3 | 40 | 0 | 0 | 40 | 0 | 0 | [1, 32] | [0, 0] |
-| master | word_missing | 39 | 39 | 0 | 39 | 0 | 0 | [5, 12] | [0, 0] |
-| master | word_missing_arb1 | 39 | 39 | 35 | 4 | 0 | 0 | [1, 11] | [0, 7] |
-| master | sts_wrong_held | 38 | 38 | 0 | 38 | 0 | 0 | [3, 38] | [0, 0] |
-| master | sts_wrong_held_arb1 | 38 | 38 | 36 | 2 | 0 | 0 | [1, 23] | [0, 7] |
-| master | fips_wrong | 40 | 5 | 0 | 40 | 0 | 0 | [3, 33] | [0, 0] |
-| master | fips_wrong_arb1 | 40 | 5 | 38 | 2 | 0 | 0 | [1, 28] | [0, 7] |
-| master | bit_flip | 40 | 0 | 0 | 40 | 0 | 0 | [3, 37] | [0, 0] |
-| master | bit_flip_arb1 | 40 | 0 | 38 | 2 | 0 | 0 | [1, 31] | [0, 7] |
-| eg | rtl | 40 | 0 | 40 | 0 | 0 | 0 | [4, 51] | [0, 0] |
-| eg | rtl_arb1 | 40 | 0 | 40 | 0 | 0 | 0 | [1, 29] | [0, 7] |
-| eg | rtl_arb2 | 40 | 0 | 40 | 0 | 0 | 0 | [1, 29] | [0, 7] |
-| eg | rtl_arb3 | 40 | 0 | 0 | 40 | 0 | 0 | [1, 29] | [0, 0] |
-| eg | word_missing | 36 | 36 | 0 | 36 | 0 | 0 | [4, 18] | [0, 0] |
-| eg | word_missing_arb1 | 36 | 36 | 31 | 5 | 0 | 0 | [1, 11] | [0, 7] |
-| eg | sts_wrong_held | 40 | 37 | 0 | 40 | 0 | 0 | [4, 42] | [0, 0] |
-| eg | sts_wrong_held_arb1 | 40 | 37 | 36 | 4 | 0 | 0 | [1, 22] | [0, 7] |
-| eg | fips_wrong | 40 | 7 | 0 | 40 | 0 | 0 | [3, 45] | [0, 0] |
-| eg | fips_wrong_arb1 | 40 | 7 | 36 | 4 | 0 | 0 | [1, 23] | [0, 7] |
-| eg | bit_flip | 40 | 0 | 0 | 40 | 0 | 0 | [3, 51] | [0, 0] |
-| eg | bit_flip_arb1 | 40 | 0 | 36 | 4 | 0 | 0 | [1, 28] | [0, 7] |
+| master | rtl | 20 | 0 | 20 | 0 | 0 | 0 | [4, 37] | [0, 0] |
+| master | rtl_arb1 | 20 | 0 | 0 | 0 | 20 | 0 | [1, 32] | [0, 7] |
+| master | rtl_arb2 | 20 | 0 | 0 | 0 | 20 | 0 | [1, 32] | [0, 7] |
+| master | rtl_arb3 | 20 | 0 | 0 | 20 | 0 | 0 | [1, 32] | [0, 0] |
+| master | word_missing | 19 | 19 | 0 | 19 | 0 | 0 | [5, 11] | [0, 0] |
+| master | word_missing_arb1 | 19 | 19 | 0 | 3 | 16 | 0 | [1, 11] | [0, 7] |
+| master | sts_wrong_held | 19 | 19 | 0 | 19 | 0 | 0 | [4, 23] | [0, 0] |
+| master | sts_wrong_held_arb1 | 19 | 19 | 0 | 1 | 18 | 0 | [1, 23] | [0, 7] |
+| master | fips_wrong | 20 | 2 | 0 | 20 | 0 | 0 | [3, 33] | [0, 0] |
+| master | fips_wrong_arb1 | 20 | 2 | 0 | 1 | 19 | 0 | [1, 28] | [0, 7] |
+| master | bit_flip | 20 | 0 | 0 | 20 | 0 | 0 | [3, 37] | [0, 0] |
+| master | bit_flip_arb1 | 20 | 0 | 0 | 1 | 19 | 0 | [1, 31] | [0, 7] |
+| eg | rtl | 20 | 0 | 20 | 0 | 0 | 0 | [4, 47] | [0, 0] |
+| eg | rtl_arb1 | 20 | 0 | 0 | 0 | 20 | 0 | [1, 2] | [2, 6] |
+| eg | rtl_arb2 | 20 | 0 | 0 | 0 | 20 | 0 | [1, 2] | [2, 6] |
+| eg | rtl_arb3 | 20 | 0 | 0 | 20 | 0 | 0 | [1, 2] | [0, 0] |
+| eg | word_missing | 17 | 17 | 0 | 17 | 0 | 0 | [4, 18] | [0, 0] |
+| eg | word_missing_arb1 | 17 | 17 | 0 | 0 | 17 | 0 | [1, 2] | [2, 6] |
+| eg | sts_wrong_held | 20 | 18 | 0 | 20 | 0 | 0 | [4, 42] | [0, 0] |
+| eg | sts_wrong_held_arb1 | 20 | 18 | 0 | 0 | 20 | 0 | [1, 2] | [2, 6] |
+| eg | fips_wrong | 20 | 5 | 0 | 20 | 0 | 0 | [3, 43] | [0, 0] |
+| eg | fips_wrong_arb1 | 20 | 5 | 0 | 0 | 20 | 0 | [1, 2] | [2, 6] |
+| eg | bit_flip | 20 | 0 | 0 | 20 | 0 | 0 | [3, 47] | [0, 0] |
+| eg | bit_flip_arb1 | 20 | 0 | 0 | 0 | 20 | 0 | [1, 2] | [2, 6] |
 
 ## T9 Formal stages (cs_conf_free; SymbiYosys mode bmc; one assertion per run)
 
 | Stage | Version | Query | REQ/id | Assumptions | Values | Depth (lines) | Engine | Status | Wall (s) | Witness lines | Witness kind | First REQ ids | Silent ids | Real classes | n_compared | Baseline RTL spec |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| `s1_clean_e_g_r01` | eg | Q_CLEAN | 1 | A_ARB A_SEQ A_DONE A_ESLAT A_SEEDWIN A_NORACE A_NOB A_GRAM | NC=3 GL=1 CLEN=0 NS=2 MINCMP=4 | 20 (17) | abc bmc3 | FAIL | 48.4 | 7 | VACUITY | [] | [] | ACCEPT | 4 |  |
-| `s1_clean_e_o_r01` | eg | Q_CLEAN | 1 | A_ARB A_SEQ A_DONE A_ESLAT A_SEEDWIN A_NORACE A_NOB A_RI_SMALL | NC=3 GL=1 CLEN=0 NS=2 MINCMP=4 | 20 (17) | abc bmc3 | FAIL | 46.3 | 7 | VACUITY | [] | [] | ACCEPT | 4 |  |
-| `s1_clean_m_g_r01` | master | Q_CLEAN | 1 | A_ARB A_SEQ A_DONE A_ESLAT A_SEEDWIN A_NORACE A_NOB A_GRAM | NC=3 GL=1 CLEN=0 NS=2 MINCMP=4 | 20 (17) | abc bmc3 | FAIL | 56.4 | 7 | VACUITY | [] | [] | ACCEPT | 4 |  |
-| `s1_clean_m_o_r01` | master | Q_CLEAN | 1 | A_ARB A_SEQ A_DONE A_ESLAT A_SEEDWIN A_NORACE A_NOB A_RI_SMALL | NC=3 GL=1 CLEN=0 NS=2 MINCMP=4 | 20 (17) | abc bmc3 | FAIL | 54.8 | 7 | VACUITY | [] | [] | ACCEPT | 4 |  |
-| `s1_e_g_r03` | eg | Q_REQ | 3 | A_ARB A_SEQ A_DONE A_ESLAT A_SEEDWIN A_NORACE A_NOB A_GRAM | NC=3 GL=1 CLEN=0 NS=2 | 20 (17) | abc bmc3 | PASS | 84.0 |  |  |  |  |  |  |  |
-| `s1_e_g_r04` | eg | Q_REQ | 4 | A_ARB A_SEQ A_DONE A_ESLAT A_SEEDWIN A_NORACE A_NOB A_GRAM | NC=3 GL=1 CLEN=0 NS=2 | 20 (17) | abc bmc3 | PASS | 80.2 |  |  |  |  |  |  |  |
-| `s1_e_g_r05` | eg | Q_REQ | 5 | A_ARB A_SEQ A_DONE A_ESLAT A_SEEDWIN A_NORACE A_NOB A_GRAM | NC=3 GL=1 CLEN=0 NS=2 | 20 (17) | abc bmc3 | FAIL | 112.4 | 4 | ESCAPE; L2 AND L3 SILENT | ['REQ-05'] | ['S-20'] | ACCEPT | 2 | [] |
-| `s1_e_g_r06` | eg | Q_REQ | 6 | A_ARB A_SEQ A_DONE A_ESLAT A_SEEDWIN A_NORACE A_NOB A_GRAM | NC=3 GL=1 CLEN=0 NS=2 | 20 (17) | abc bmc3 | PASS | 79.9 |  |  |  |  |  |  |  |
-| `s1_e_g_r07` | eg | Q_REQ | 7 | A_ARB A_SEQ A_DONE A_ESLAT A_SEEDWIN A_NORACE A_NOB A_GRAM | NC=3 GL=1 CLEN=0 NS=2 | 20 (17) | abc bmc3 | FAIL | 111.8 | 4 | SCOREBOARD ESCAPE; L3 FLAGS | ['REQ-07'] | [] | ACCEPT | 2 | [] |
-| `s1_e_g_r08` | eg | Q_REQ | 8 | A_ARB A_SEQ A_DONE A_ESLAT A_SEEDWIN A_NORACE A_NOB A_GRAM | NC=3 GL=1 CLEN=0 NS=2 | 20 (17) | abc bmc3 | PASS | 89.5 |  |  |  |  |  |  |  |
-| `s1_e_g_r09` | eg | Q_REQ | 9 | A_ARB A_SEQ A_DONE A_ESLAT A_SEEDWIN A_NORACE A_NOB A_GRAM | NC=3 GL=1 CLEN=0 NS=2 | 20 (17) | abc bmc3 | PASS | 129.3 |  |  |  |  |  |  |  |
-| `s1_e_g_r10` | eg | Q_REQ | 10 | A_ARB A_SEQ A_DONE A_ESLAT A_SEEDWIN A_NORACE A_NOB A_GRAM | NC=3 GL=1 CLEN=0 NS=2 | 20 (17) | abc bmc3 | PASS | 91.8 |  |  |  |  |  |  |  |
-| `s1_e_g_r11` | eg | Q_REQ | 11 | A_ARB A_SEQ A_DONE A_ESLAT A_SEEDWIN A_NORACE A_NOB A_GRAM | NC=3 GL=1 CLEN=0 NS=2 | 20 (17) | abc bmc3 | FAIL | 110.1 | 6 | ACCEPTED; NO COMPARISON AT OR AFTER THE VIOLATION | ['REQ-05', 'REQ-11'] | ['S-01'] | TIMEOUT | 2 | [] |
-| `s1_e_g_r12` | eg | Q_REQ | 12 | A_ARB A_SEQ A_DONE A_ESLAT A_SEEDWIN A_NORACE A_NOB A_GRAM | NC=3 GL=1 CLEN=0 NS=2 | 20 (17) | abc bmc3 | PASS | 73.7 |  |  |  |  |  |  |  |
-| `s1_e_g_r13` | eg | Q_REQ | 13 | A_ARB A_SEQ A_DONE A_ESLAT A_SEEDWIN A_NORACE A_NOB A_GRAM | NC=3 GL=1 CLEN=0 NS=2 | 20 (17) | abc bmc3 | FAIL | 111.3 | 5 | SCOREBOARD ESCAPE; L3 FLAGS | ['REQ-05', 'REQ-13'] | ['S-01', 'S-20'] | ACCEPT | 3 | [] |
-| `s1_e_g_r14` | eg | Q_REQ | 14 | A_ARB A_SEQ A_DONE A_ESLAT A_SEEDWIN A_NORACE A_NOB A_GRAM | NC=3 GL=1 CLEN=0 NS=2 | 20 (17) | abc bmc3 | PASS | 206.8 |  |  |  |  |  |  |  |
-| `s1_e_g_r16` | eg | Q_REQ | 16 | A_ARB A_SEQ A_DONE A_ESLAT A_SEEDWIN A_NORACE A_NOB A_GRAM | NC=3 GL=1 CLEN=0 NS=2 | 20 (17) | abc bmc3 | FAIL | 136.0 | 5 | SCOREBOARD ESCAPE; L2 FLAGS | ['REQ-05', 'REQ-16'] | ['S-01', 'S-20'] | ACCEPT | 3 | [] |
-| `s1_e_g_r17` | eg | Q_REQ | 17 | A_ARB A_SEQ A_DONE A_ESLAT A_SEEDWIN A_NORACE A_NOB A_GRAM | NC=3 GL=1 CLEN=0 NS=2 | 20 (17) | abc bmc3 | FAIL | 123.8 | 6 | ESCAPE; L2 AND L3 SILENT | ['REQ-17'] | ['S-03'] | ACCEPT | 3 | [] |
-| `s1_e_g_r18` | eg | Q_REQ | 18 | A_ARB A_SEQ A_DONE A_ESLAT A_SEEDWIN A_NORACE A_NOB A_GRAM | NC=3 GL=1 CLEN=0 NS=2 | 20 (17) | abc bmc3 | FAIL | 80.0 | 3 | ESCAPE; L2 AND L3 SILENT | ['REQ-18'] | [] | ACCEPT | 1 | [] |
-| `s1_e_g_r19` | eg | Q_REQ | 19 | A_ARB A_SEQ A_DONE A_ESLAT A_SEEDWIN A_NORACE A_NOB A_GRAM | NC=3 GL=1 CLEN=0 NS=2 | 20 (17) | abc bmc3 | FAIL | 64.7 | 6 | SCOREBOARD ESCAPE; L3 FLAGS | ['REQ-05', 'REQ-19'] | ['S-01', 'S-10', 'S-12'] | ACCEPT | 3 | [] |
-| `s1_e_g_r22` | eg | Q_REQ | 22 | A_ARB A_SEQ A_DONE A_ESLAT A_SEEDWIN A_NORACE A_NOB A_GRAM | NC=3 GL=1 CLEN=0 NS=2 | 20 (17) | abc bmc3 | FAIL | 62.2 | 6 | SCOREBOARD ESCAPE; L2 FLAGS | ['REQ-05', 'REQ-22'] | ['S-01', 'S-10', 'S-20'] | ACCEPT | 3 | [] |
-| `s1_e_g_r23` | eg | Q_REQ | 23 | A_ARB A_SEQ A_DONE A_ESLAT A_SEEDWIN A_NORACE A_NOB A_GRAM | NC=3 GL=1 CLEN=0 NS=2 | 20 (17) | abc bmc3 | FAIL | 54.5 | 6 | SCOREBOARD ESCAPE; L3 FLAGS | ['REQ-23'] | ['S-01', 'S-10', 'S-12'] | ACCEPT | 3 | [] |
-| `s1_e_g_r24` | eg | Q_REQ | 24 | A_ARB A_SEQ A_DONE A_ESLAT A_SEEDWIN A_NORACE A_NOB A_GRAM | NC=3 GL=1 CLEN=0 NS=2 | 20 (17) | abc bmc3 | PASS | 32.0 |  |  |  |  |  |  |  |
-| `s1_e_g_r25` | eg | Q_REQ | 25 | A_ARB A_SEQ A_DONE A_ESLAT A_SEEDWIN A_NORACE A_NOB A_GRAM | NC=3 GL=1 CLEN=0 NS=2 | 20 (17) | abc bmc3 | FAIL | 39.9 | 2 | ESCAPE; L2 AND L3 SILENT | ['REQ-25'] | [] | TIMEOUT | 1 | [] |
-| `s1_e_o_r07` | eg | Q_REQ | 7 | A_ARB A_SEQ A_DONE A_ESLAT A_SEEDWIN A_NORACE A_NOB A_RI_SMALL | NC=3 GL=1 CLEN=0 NS=2 | 20 (17) | abc bmc3 | FAIL | 55.3 | 4 | SCOREBOARD ESCAPE; L3 FLAGS | ['REQ-05', 'REQ-07'] | ['S-20'] | ACCEPT | 2 | [] |
-| `s1_e_o_r09` | eg | Q_REQ | 9 | A_ARB A_SEQ A_DONE A_ESLAT A_SEEDWIN A_NORACE A_NOB A_RI_SMALL | NC=3 GL=1 CLEN=0 NS=2 | 20 (17) | abc bmc3 | FAIL | 52.9 | 2 | ESCAPE; L2 AND L3 SILENT | ['REQ-09'] | [] | ACCEPT | 1 | [] |
-| `s1_e_o_r10` | eg | Q_REQ | 10 | A_ARB A_SEQ A_DONE A_ESLAT A_SEEDWIN A_NORACE A_NOB A_RI_SMALL | NC=3 GL=1 CLEN=0 NS=2 | 20 (17) | abc bmc3 | FAIL | 46.0 | 4 | INVALID REPLAY (no evidence) | ['REQ-10'] | [] | TIMEOUT | 2 | [] |
-| `s1_e_o_r12` | eg | Q_REQ | 12 | A_ARB A_SEQ A_DONE A_ESLAT A_SEEDWIN A_NORACE A_NOB A_RI_SMALL | NC=3 GL=1 CLEN=0 NS=2 | 20 (17) | abc bmc3 | PASS | 34.7 |  |  |  |  |  |  |  |
-| `s1_e_o_r13` | eg | Q_REQ | 13 | A_ARB A_SEQ A_DONE A_ESLAT A_SEEDWIN A_NORACE A_NOB A_RI_SMALL | NC=3 GL=1 CLEN=0 NS=2 | 20 (17) | abc bmc3 | FAIL | 46.9 | 5 | SCOREBOARD ESCAPE; L3 FLAGS | ['REQ-05', 'REQ-13'] | ['S-01', 'S-20'] | ACCEPT | 3 | [] |
-| `s1_e_o_r14` | eg | Q_REQ | 14 | A_ARB A_SEQ A_DONE A_ESLAT A_SEEDWIN A_NORACE A_NOB A_RI_SMALL | NC=3 GL=1 CLEN=0 NS=2 | 20 (17) | abc bmc3 | FAIL | 30.6 | 4 | SCOREBOARD ESCAPE; L3 FLAGS | ['REQ-14'] | [] | ACCEPT | 2 | [] |
-| `s1_e_o_r19` | eg | Q_REQ | 19 | A_ARB A_SEQ A_DONE A_ESLAT A_SEEDWIN A_NORACE A_NOB A_RI_SMALL | NC=3 GL=1 CLEN=0 NS=2 | 20 (17) | abc bmc3 | FAIL | 26.7 | 6 | SCOREBOARD ESCAPE; L3 FLAGS | ['REQ-05', 'REQ-07', 'REQ-19'] | ['S-10', 'S-20'] | ACCEPT | 3 | [] |
-| `s1_fa_e_g_r01` | eg | Q_FA | 1 | A_ARB A_SEQ A_DONE A_ESLAT A_SEEDWIN A_NORACE A_NOB A_GRAM | NC=3 GL=1 CLEN=0 NS=2 | 20 (17) | abc bmc3 | FAIL | 41.6 | 2 | FREE-PIN REJECTION | [] | [] | REJECT | 1 |  |
-| `s1_fa_e_g_r02` | eg | Q_FA | 2 | A_ARB A_SEQ A_DONE A_ESLAT A_SEEDWIN A_NORACE A_NOB A_GRAM | NC=3 GL=1 CLEN=0 NS=2 | 20 (17) | abc bmc3 | FAIL | 45.7 | 5 | FREE-PIN REJECTION | [] | [] | REJECT | 3 |  |
-| `s1_fa_e_g_r03` | eg | Q_FA | 3 | A_ARB A_SEQ A_DONE A_ESLAT A_SEEDWIN A_NORACE A_NOB A_GRAM | NC=3 GL=1 CLEN=0 NS=2 | 20 (17) | abc bmc3 | PASS | 440.2 |  |  |  |  |  |  |  |
-| `s1_fa_e_g_r04` | eg | Q_FA | 4 | A_SEQ A_DONE A_ESLAT A_SEEDWIN A_NORACE A_NOB A_GRAM | NC=3 GL=1 CLEN=0 NS=2 | 20 (17) | abc bmc3 | FAIL | 43.6 | 2 | FREE-PIN REJECTION | [] | [] | REJECT | 1 |  |
-| `s1_fa_m_g_r01` | master | Q_FA | 1 | A_ARB A_SEQ A_DONE A_ESLAT A_SEEDWIN A_NORACE A_NOB A_GRAM | NC=3 GL=1 CLEN=0 NS=2 | 20 (17) | abc bmc3 | FAIL | 50.6 | 2 | FREE-PIN REJECTION | [] | [] | REJECT | 1 |  |
-| `s1_fa_m_g_r02` | master | Q_FA | 2 | A_ARB A_SEQ A_DONE A_ESLAT A_SEEDWIN A_NORACE A_NOB A_GRAM | NC=3 GL=1 CLEN=0 NS=2 | 20 (17) | abc bmc3 | FAIL | 45.2 | 5 | FREE-PIN REJECTION | [] | [] | REJECT | 3 |  |
-| `s1_fa_m_g_r03` | master | Q_FA | 3 | A_ARB A_SEQ A_DONE A_ESLAT A_SEEDWIN A_NORACE A_NOB A_GRAM | NC=3 GL=1 CLEN=0 NS=2 | 20 (17) | abc bmc3 | PASS | 482.9 |  |  |  |  |  |  |  |
-| `s1_fa_m_g_r04` | master | Q_FA | 4 | A_SEQ A_DONE A_ESLAT A_SEEDWIN A_NORACE A_NOB A_GRAM | NC=3 GL=1 CLEN=0 NS=2 | 20 (17) | abc bmc3 | FAIL | 41.0 | 2 | FREE-PIN REJECTION | [] | [] | REJECT | 1 |  |
-| `s1_fc_e_g_r22` | eg | Q_REQ | 22 | A_ARB A_SEQ A_DONE A_ESLAT A_SEEDWIN A_NORACE A_NOB A_GRAM A_NOFORCE A_L2 A_L3 | NC=3 GL=1 CLEN=0 NS=2 FIPS_CONST=1 | 20 (17) | abc bmc3 | FAIL | 53.3 | 8 | ESCAPE; L2 AND L3 SILENT | ['REQ-22'] | ['S-04', 'S-07', 'S-14', 'S-22'] | ACCEPT | 5 | [] |
-| `s1_fc_m_g_r22` | master | Q_REQ | 22 | A_ARB A_SEQ A_DONE A_ESLAT A_SEEDWIN A_NORACE A_NOB A_GRAM A_NOFORCE A_L2 A_L3 | NC=3 GL=1 CLEN=0 NS=2 FIPS_CONST=1 | 20 (17) | abc bmc3 | FAIL | 47.9 | 6 | SCOREBOARD ESCAPE; L2 FLAGS | ['REQ-22'] | ['S-01', 'S-23'] | ACCEPT | 3 | [] |
+| `s1_clean_e_g_r01` | eg | Q_CLEAN | 1 | A_ARB A_SEQ A_DONE A_ESLAT A_SEEDWIN A_NORACE A_NOB A_GRAM | NC=3 GL=1 CLEN=0 NS=2 MINCMP=4 | 20 (17) | abc bmc3 | FAIL | 29.3 | 7 | VACUITY | [] | [] | ACCEPT | 4 |  |
+| `s1_clean_e_o_r01` | eg | Q_CLEAN | 1 | A_ARB A_SEQ A_DONE A_ESLAT A_SEEDWIN A_NORACE A_NOB A_RI_SMALL | NC=3 GL=1 CLEN=0 NS=2 MINCMP=4 | 20 (17) | abc bmc3 | FAIL | 35.2 | 7 | VACUITY | [] | [] | ACCEPT | 4 |  |
+| `s1_clean_m_g_r01` | master | Q_CLEAN | 1 | A_ARB A_SEQ A_DONE A_ESLAT A_SEEDWIN A_NORACE A_NOB A_GRAM | NC=3 GL=1 CLEN=0 NS=2 MINCMP=4 | 20 (17) | abc bmc3 | FAIL | 53.5 | 7 | VACUITY | [] | [] | ACCEPT | 4 |  |
+| `s1_clean_m_o_r01` | master | Q_CLEAN | 1 | A_ARB A_SEQ A_DONE A_ESLAT A_SEEDWIN A_NORACE A_NOB A_RI_SMALL | NC=3 GL=1 CLEN=0 NS=2 MINCMP=4 | 20 (17) | abc bmc3 | FAIL | 55.0 | 7 | VACUITY | [] | [] | ACCEPT | 4 |  |
+| `s1_e_g_r03` | eg | Q_REQ | 3 | A_ARB A_SEQ A_DONE A_ESLAT A_SEEDWIN A_NORACE A_NOB A_GRAM | NC=3 GL=1 CLEN=0 NS=2 | 20 (17) | abc bmc3 | PASS | 22.8 |  |  |  |  |  |  |  |
+| `s1_e_g_r04` | eg | Q_REQ | 4 | A_ARB A_SEQ A_DONE A_ESLAT A_SEEDWIN A_NORACE A_NOB A_GRAM | NC=3 GL=1 CLEN=0 NS=2 | 20 (17) | abc bmc3 | PASS | 28.8 |  |  |  |  |  |  |  |
+| `s1_e_g_r05` | eg | Q_REQ | 5 | A_ARB A_SEQ A_DONE A_ESLAT A_SEEDWIN A_NORACE A_NOB A_GRAM | NC=3 GL=1 CLEN=0 NS=2 | 20 (17) | abc bmc3 | FAIL | 42.9 | 4 | SCOREBOARD ESCAPE; L3 FLAGS | ['REQ-05'] | ['S-01', 'S-20'] | ACCEPT | 2 | [] |
+| `s1_e_g_r06` | eg | Q_REQ | 6 | A_ARB A_SEQ A_DONE A_ESLAT A_SEEDWIN A_NORACE A_NOB A_GRAM | NC=3 GL=1 CLEN=0 NS=2 | 20 (17) | abc bmc3 | PASS | 30.6 |  |  |  |  |  |  |  |
+| `s1_e_g_r07` | eg | Q_REQ | 7 | A_ARB A_SEQ A_DONE A_ESLAT A_SEEDWIN A_NORACE A_NOB A_GRAM | NC=3 GL=1 CLEN=0 NS=2 | 20 (17) | abc bmc3 | FAIL | 40.2 | 4 | WOULD TIME OUT (replay verdict TIMEOUT: sequence pending or seed wait) | ['REQ-07'] | [] | TIMEOUT | 2 | [] |
+| `s1_e_g_r08` | eg | Q_REQ | 8 | A_ARB A_SEQ A_DONE A_ESLAT A_SEEDWIN A_NORACE A_NOB A_GRAM | NC=3 GL=1 CLEN=0 NS=2 | 20 (17) | abc bmc3 | PASS | 29.7 |  |  |  |  |  |  |  |
+| `s1_e_g_r09` | eg | Q_REQ | 9 | A_ARB A_SEQ A_DONE A_ESLAT A_SEEDWIN A_NORACE A_NOB A_GRAM | NC=3 GL=1 CLEN=0 NS=2 | 20 (17) | abc bmc3 | PASS | 39.8 |  |  |  |  |  |  |  |
+| `s1_e_g_r10` | eg | Q_REQ | 10 | A_ARB A_SEQ A_DONE A_ESLAT A_SEEDWIN A_NORACE A_NOB A_GRAM | NC=3 GL=1 CLEN=0 NS=2 | 20 (17) | abc bmc3 | PASS | 29.7 |  |  |  |  |  |  |  |
+| `s1_e_g_r11` | eg | Q_REQ | 11 | A_ARB A_SEQ A_DONE A_ESLAT A_SEEDWIN A_NORACE A_NOB A_GRAM | NC=3 GL=1 CLEN=0 NS=2 | 20 (17) | abc bmc3 | FAIL | 46.1 | 6 | WOULD TIME OUT (replay verdict TIMEOUT: sequence pending or seed wait) | ['REQ-05', 'REQ-11'] | ['S-01'] | TIMEOUT | 2 | [] |
+| `s1_e_g_r12` | eg | Q_REQ | 12 | A_ARB A_SEQ A_DONE A_ESLAT A_SEEDWIN A_NORACE A_NOB A_GRAM | NC=3 GL=1 CLEN=0 NS=2 | 20 (17) | abc bmc3 | PASS | 30.8 |  |  |  |  |  |  |  |
+| `s1_e_g_r13` | eg | Q_REQ | 13 | A_ARB A_SEQ A_DONE A_ESLAT A_SEEDWIN A_NORACE A_NOB A_GRAM | NC=3 GL=1 CLEN=0 NS=2 | 20 (17) | abc bmc3 | FAIL | 44.1 | 5 | SCOREBOARD ESCAPE; L3 FLAGS | ['REQ-05', 'REQ-13'] | [] | ACCEPT | 3 | [] |
+| `s1_e_g_r14` | eg | Q_REQ | 14 | A_ARB A_SEQ A_DONE A_ESLAT A_SEEDWIN A_NORACE A_NOB A_GRAM | NC=3 GL=1 CLEN=0 NS=2 | 20 (17) | abc bmc3 | PASS | 70.2 |  |  |  |  |  |  |  |
+| `s1_e_g_r16` | eg | Q_REQ | 16 | A_ARB A_SEQ A_DONE A_ESLAT A_SEEDWIN A_NORACE A_NOB A_GRAM | NC=3 GL=1 CLEN=0 NS=2 | 20 (17) | abc bmc3 | FAIL | 62.8 | 5 | SCOREBOARD ESCAPE; L2 FLAGS | ['REQ-05', 'REQ-16'] | ['S-20'] | ACCEPT | 3 | [] |
+| `s1_e_g_r17` | eg | Q_REQ | 17 | A_ARB A_SEQ A_DONE A_ESLAT A_SEEDWIN A_NORACE A_NOB A_GRAM | NC=3 GL=1 CLEN=0 NS=2 | 20 (17) | abc bmc3 | FAIL | 70.4 | 6 | SCOREBOARD ESCAPE; L3 FLAGS | ['REQ-17'] | ['S-01', 'S-03', 'S-10', 'S-16', 'S-20', 'S-22'] | ACCEPT | 3 | [] |
+| `s1_e_g_r18` | eg | Q_REQ | 18 | A_ARB A_SEQ A_DONE A_ESLAT A_SEEDWIN A_NORACE A_NOB A_GRAM | NC=3 GL=1 CLEN=0 NS=2 | 20 (17) | abc bmc3 | FAIL | 42.7 | 3 | ESCAPE; L2 AND L3 SILENT | ['REQ-18'] | [] | ACCEPT | 1 | [] |
+| `s1_e_g_r19` | eg | Q_REQ | 19 | A_ARB A_SEQ A_DONE A_ESLAT A_SEEDWIN A_NORACE A_NOB A_GRAM | NC=3 GL=1 CLEN=0 NS=2 | 20 (17) | abc bmc3 | FAIL | 43.3 | 6 | SCOREBOARD ESCAPE; L3 FLAGS | ['REQ-05', 'REQ-19'] | ['S-01', 'S-10', 'S-20'] | ACCEPT | 3 | [] |
+| `s1_e_g_r22` | eg | Q_REQ | 22 | A_ARB A_SEQ A_DONE A_ESLAT A_SEEDWIN A_NORACE A_NOB A_GRAM | NC=3 GL=1 CLEN=0 NS=2 | 20 (17) | abc bmc3 | FAIL | 41.0 | 6 | SCOREBOARD ESCAPE; L2 FLAGS | ['REQ-22'] | ['S-01', 'S-20'] | ACCEPT | 3 | [] |
+| `s1_e_g_r23` | eg | Q_REQ | 23 | A_ARB A_SEQ A_DONE A_ESLAT A_SEEDWIN A_NORACE A_NOB A_GRAM | NC=3 GL=1 CLEN=0 NS=2 | 20 (17) | abc bmc3 | FAIL | 35.7 | 6 | SCOREBOARD ESCAPE; L3 FLAGS | ['REQ-23'] | ['S-12'] | ACCEPT | 3 | [] |
+| `s1_e_g_r24` | eg | Q_REQ | 24 | A_ARB A_SEQ A_DONE A_ESLAT A_SEEDWIN A_NORACE A_NOB A_GRAM | NC=3 GL=1 CLEN=0 NS=2 | 20 (17) | abc bmc3 | PASS | 23.7 |  |  |  |  |  |  |  |
+| `s1_e_g_r25` | eg | Q_REQ | 25 | A_ARB A_SEQ A_DONE A_ESLAT A_SEEDWIN A_NORACE A_NOB A_GRAM | NC=3 GL=1 CLEN=0 NS=2 | 20 (17) | abc bmc3 | FAIL | 30.5 | 2 | WOULD TIME OUT (replay verdict TIMEOUT: sequence pending or seed wait) | ['REQ-25'] | [] | TIMEOUT | 1 | [] |
+| `s1_e_o_r07` | eg | Q_REQ | 7 | A_ARB A_SEQ A_DONE A_ESLAT A_SEEDWIN A_NORACE A_NOB A_RI_SMALL | NC=3 GL=1 CLEN=0 NS=2 | 20 (17) | abc bmc3 | FAIL | 35.0 | 4 | WOULD TIME OUT (replay verdict TIMEOUT: sequence pending or seed wait) | ['REQ-05', 'REQ-07'] | ['S-11'] | TIMEOUT | 2 | [] |
+| `s1_e_o_r09` | eg | Q_REQ | 9 | A_ARB A_SEQ A_DONE A_ESLAT A_SEEDWIN A_NORACE A_NOB A_RI_SMALL | NC=3 GL=1 CLEN=0 NS=2 | 20 (17) | abc bmc3 | FAIL | 32.9 | 2 | ESCAPE; L2 AND L3 SILENT | ['REQ-09'] | [] | ACCEPT | 1 | [] |
+| `s1_e_o_r10` | eg | Q_REQ | 10 | A_ARB A_SEQ A_DONE A_ESLAT A_SEEDWIN A_NORACE A_NOB A_RI_SMALL | NC=3 GL=1 CLEN=0 NS=2 | 20 (17) | abc bmc3 | FAIL | 38.4 | 4 | WOULD TIME OUT (replay verdict TIMEOUT: sequence pending or seed wait) | ['REQ-10'] | [] | TIMEOUT | 2 | [] |
+| `s1_e_o_r12` | eg | Q_REQ | 12 | A_ARB A_SEQ A_DONE A_ESLAT A_SEEDWIN A_NORACE A_NOB A_RI_SMALL | NC=3 GL=1 CLEN=0 NS=2 | 20 (17) | abc bmc3 | PASS | 27.4 |  |  |  |  |  |  |  |
+| `s1_e_o_r13` | eg | Q_REQ | 13 | A_ARB A_SEQ A_DONE A_ESLAT A_SEEDWIN A_NORACE A_NOB A_RI_SMALL | NC=3 GL=1 CLEN=0 NS=2 | 20 (17) | abc bmc3 | FAIL | 39.3 | 5 | SCOREBOARD ESCAPE; L3 FLAGS | ['REQ-05', 'REQ-13'] | [] | ACCEPT | 3 | [] |
+| `s1_e_o_r14` | eg | Q_REQ | 14 | A_ARB A_SEQ A_DONE A_ESLAT A_SEEDWIN A_NORACE A_NOB A_RI_SMALL | NC=3 GL=1 CLEN=0 NS=2 | 20 (17) | abc bmc3 | FAIL | 35.6 | 4 | SCOREBOARD ESCAPE; L3 FLAGS | ['REQ-14'] | [] | ACCEPT | 2 | [] |
+| `s1_e_o_r19` | eg | Q_REQ | 19 | A_ARB A_SEQ A_DONE A_ESLAT A_SEEDWIN A_NORACE A_NOB A_RI_SMALL | NC=3 GL=1 CLEN=0 NS=2 | 20 (17) | abc bmc3 | FAIL | 35.7 | 6 | WOULD TIME OUT (replay verdict TIMEOUT: sequence pending or seed wait) | ['REQ-19'] | ['S-01', 'S-10', 'S-12'] | TIMEOUT | 2 | [] |
+| `s1_fa_e_g_r01` | eg | Q_FA | 1 | A_ARB A_SEQ A_DONE A_ESLAT A_SEEDWIN A_NORACE A_NOB A_GRAM | NC=3 GL=1 CLEN=0 NS=2 | 20 (17) | abc bmc3 | FAIL | 29.2 | 2 | FREE-PIN REJECTION | [] | [] | REJECT | 1 |  |
+| `s1_fa_e_g_r02` | eg | Q_FA | 2 | A_ARB A_SEQ A_DONE A_ESLAT A_SEEDWIN A_NORACE A_NOB A_GRAM | NC=3 GL=1 CLEN=0 NS=2 | 20 (17) | abc bmc3 | FAIL | 30.0 | 5 | FREE-PIN REJECTION | [] | [] | REJECT | 3 |  |
+| `s1_fa_e_g_r03` | eg | Q_FA | 3 | A_ARB A_SEQ A_DONE A_ESLAT A_SEEDWIN A_NORACE A_NOB A_GRAM | NC=3 GL=1 CLEN=0 NS=2 | 20 (17) | abc bmc3 | PASS | 362.1 |  |  |  |  |  |  |  |
+| `s1_fa_e_g_r04` | eg | Q_FA | 4 | A_SEQ A_DONE A_ESLAT A_SEEDWIN A_NORACE A_NOB A_GRAM | NC=3 GL=1 CLEN=0 NS=2 | 20 (17) | abc bmc3 | FAIL | 26.0 | 2 | FREE-PIN REJECTION | [] | [] | REJECT | 1 |  |
+| `s1_fa_m_g_r01` | master | Q_FA | 1 | A_ARB A_SEQ A_DONE A_ESLAT A_SEEDWIN A_NORACE A_NOB A_GRAM | NC=3 GL=1 CLEN=0 NS=2 | 20 (17) | abc bmc3 | FAIL | 47.7 | 2 | FREE-PIN REJECTION | [] | [] | REJECT | 1 |  |
+| `s1_fa_m_g_r02` | master | Q_FA | 2 | A_ARB A_SEQ A_DONE A_ESLAT A_SEEDWIN A_NORACE A_NOB A_GRAM | NC=3 GL=1 CLEN=0 NS=2 | 20 (17) | abc bmc3 | FAIL | 63.5 | 5 | FREE-PIN REJECTION | [] | [] | REJECT | 3 |  |
+| `s1_fa_m_g_r03` | master | Q_FA | 3 | A_ARB A_SEQ A_DONE A_ESLAT A_SEEDWIN A_NORACE A_NOB A_GRAM | NC=3 GL=1 CLEN=0 NS=2 | 20 (17) | abc bmc3 | PASS | 345.9 |  |  |  |  |  |  |  |
+| `s1_fa_m_g_r04` | master | Q_FA | 4 | A_SEQ A_DONE A_ESLAT A_SEEDWIN A_NORACE A_NOB A_GRAM | NC=3 GL=1 CLEN=0 NS=2 | 20 (17) | abc bmc3 | FAIL | 54.9 | 2 | FREE-PIN REJECTION | [] | [] | REJECT | 1 |  |
+| `s1_fc_e_g_r22` | eg | Q_REQ | 22 | A_ARB A_SEQ A_DONE A_ESLAT A_SEEDWIN A_NORACE A_NOB A_GRAM A_NOFORCE A_L2 A_L3 | NC=3 GL=1 CLEN=0 NS=2 FIPS_CONST=1 | 20 (17) | abc bmc3 | FAIL | 31.1 | 8 | ESCAPE; L2 AND L3 SILENT | ['REQ-22'] | ['S-04', 'S-07', 'S-14'] | ACCEPT | 5 | [] |
+| `s1_fc_m_g_r22` | master | Q_REQ | 22 | A_ARB A_SEQ A_DONE A_ESLAT A_SEEDWIN A_NORACE A_NOB A_GRAM A_NOFORCE A_L2 A_L3 | NC=3 GL=1 CLEN=0 NS=2 FIPS_CONST=1 | 20 (17) | abc bmc3 | FAIL | 28.1 | 6 | SCOREBOARD ESCAPE; L2 FLAGS | ['REQ-05', 'REQ-22'] | ['S-01', 'S-23'] | ACCEPT | 3 | [] |
 | `s1_g1_clean_e_g_r16` | eg | Q_CLEAN | 16 | A_ARB A_SEQ A_DONE A_ESLAT A_SEEDWIN A_NORACE A_NOB A_GRAM A_NOWAIT A_NOSTRAY A_GBLATE | NC=3 GL=1 CLEN=0 NS=2 MINCMP=4 | 20 (17) | abc bmc3 | FAIL | 69.0 | 7 | Q_CLEAN | [] | [] | ACCEPT | 4 |  |
 | `s1_g1_clean_m_g_r16` | master | Q_CLEAN | 16 | A_ARB A_SEQ A_DONE A_ESLAT A_SEEDWIN A_NORACE A_NOB A_GRAM A_NOWAIT A_NOSTRAY A_GBLATE | NC=3 GL=1 CLEN=0 NS=2 MINCMP=4 | 20 (17) | abc bmc3 | FAIL | 42.9 | 7 | Q_CLEAN | [] | [] | ACCEPT | 4 |  |
 | `s1_g1_ctl_e_g_r16` | eg | Q_REQ ctl:nodata | 16 | A_ARB A_SEQ A_DONE A_ESLAT A_SEEDWIN A_NORACE A_NOB A_GRAM A_NOWAIT A_NOSTRAY A_GBLATE | NC=3 GL=1 CLEN=0 NS=2 | 20 (17) | abc bmc3 | FAIL | 71.5 | 4 |  |  |  |  |  |  |
@@ -249,41 +249,77 @@
 | `s1_g3_req_m_g_r22` | master | Q_REQ | 22 | A_ARB A_SEQ A_DONE A_ESLAT A_SEEDWIN A_NORACE A_NOB A_GRAM A_FORCE A_NOWAIT A_NOSTRAY A_GBLATE | NC=3 GL=1 CLEN=0 NS=2 | 20 (17) | abc bmc3 | PASS | 167.4 |  |  |  |  |  |  |  |
 | `s1_g3_reqs_e_g_r22` | eg | Q_REQS | 22 | A_ARB A_SEQ A_DONE A_ESLAT A_SEEDWIN A_NORACE A_NOB A_GRAM A_FORCE A_NOWAIT A_NOSTRAY A_GBLATE2 | NC=3 GL=1 CLEN=0 NS=2 | 20 (17) | abc bmc3 | PASS | 71.7 |  |  |  |  |  |  |  |
 | `s1_g3_reqs_m_g_r22` | master | Q_REQS | 22 | A_ARB A_SEQ A_DONE A_ESLAT A_SEEDWIN A_NORACE A_NOB A_GRAM A_FORCE A_NOWAIT A_NOSTRAY A_GBLATE2 | NC=3 GL=1 CLEN=0 NS=2 | 20 (17) | abc bmc3 | PASS | 69.1 |  |  |  |  |  |  |  |
-| `s1_m_g_r03` | master | Q_REQ | 3 | A_ARB A_SEQ A_DONE A_ESLAT A_SEEDWIN A_NORACE A_NOB A_GRAM | NC=3 GL=1 CLEN=0 NS=2 | 20 (17) | abc bmc3 | PASS | 135.8 |  |  |  |  |  |  |  |
-| `s1_m_g_r04` | master | Q_REQ | 4 | A_ARB A_SEQ A_DONE A_ESLAT A_SEEDWIN A_NORACE A_NOB A_GRAM | NC=3 GL=1 CLEN=0 NS=2 | 20 (17) | abc bmc3 | PASS | 111.3 |  |  |  |  |  |  |  |
-| `s1_m_g_r05` | master | Q_REQ | 5 | A_ARB A_SEQ A_DONE A_ESLAT A_SEEDWIN A_NORACE A_NOB A_GRAM | NC=3 GL=1 CLEN=0 NS=2 | 20 (17) | abc bmc3 | FAIL | 189.5 | 4 | SCOREBOARD ESCAPE; L3 FLAGS | ['REQ-05'] | ['S-01', 'S-12'] | ACCEPT | 2 | [] |
-| `s1_m_g_r06` | master | Q_REQ | 6 | A_ARB A_SEQ A_DONE A_ESLAT A_SEEDWIN A_NORACE A_NOB A_GRAM | NC=3 GL=1 CLEN=0 NS=2 | 20 (17) | abc bmc3 | PASS | 174.3 |  |  |  |  |  |  |  |
-| `s1_m_g_r07` | master | Q_REQ | 7 | A_ARB A_SEQ A_DONE A_ESLAT A_SEEDWIN A_NORACE A_NOB A_GRAM | NC=3 GL=1 CLEN=0 NS=2 | 20 (17) | abc bmc3 | FAIL | 615.6 | 4 | SCOREBOARD ESCAPE; L3 FLAGS | ['REQ-07'] | [] | ACCEPT | 2 | [] |
-| `s1_m_g_r08` | master | Q_REQ | 8 | A_ARB A_SEQ A_DONE A_ESLAT A_SEEDWIN A_NORACE A_NOB A_GRAM | NC=3 GL=1 CLEN=0 NS=2 | 20 (17) | abc bmc3 | PASS | 357.5 |  |  |  |  |  |  |  |
-| `s1_m_g_r09` | master | Q_REQ | 9 | A_ARB A_SEQ A_DONE A_ESLAT A_SEEDWIN A_NORACE A_NOB A_GRAM | NC=3 GL=1 CLEN=0 NS=2 | 20 (17) | abc bmc3 | PASS | 505.7 |  |  |  |  |  |  |  |
-| `s1_m_g_r10` | master | Q_REQ | 10 | A_ARB A_SEQ A_DONE A_ESLAT A_SEEDWIN A_NORACE A_NOB A_GRAM | NC=3 GL=1 CLEN=0 NS=2 | 20 (17) | abc bmc3 | PASS | 650.7 |  |  |  |  |  |  |  |
-| `s1_m_g_r11` | master | Q_REQ | 11 | A_ARB A_SEQ A_DONE A_ESLAT A_SEEDWIN A_NORACE A_NOB A_GRAM | NC=3 GL=1 CLEN=0 NS=2 | 20 (17) | abc bmc3 | FAIL | 617.1 | 6 | ACCEPTED; NO COMPARISON AT OR AFTER THE VIOLATION | ['REQ-05', 'REQ-11'] | ['S-01'] | TIMEOUT | 2 | [] |
-| `s1_m_g_r12` | master | Q_REQ | 12 | A_ARB A_SEQ A_DONE A_ESLAT A_SEEDWIN A_NORACE A_NOB A_GRAM | NC=3 GL=1 CLEN=0 NS=2 | 20 (17) | abc bmc3 | PASS | 538.2 |  |  |  |  |  |  |  |
-| `s1_m_g_r13` | master | Q_REQ | 13 | A_ARB A_SEQ A_DONE A_ESLAT A_SEEDWIN A_NORACE A_NOB A_GRAM | NC=3 GL=1 CLEN=0 NS=2 | 20 (17) | abc bmc3 | FAIL | 269.4 | 5 | SCOREBOARD ESCAPE; L3 FLAGS | ['REQ-05', 'REQ-13'] | [] | ACCEPT | 3 | [] |
-| `s1_m_g_r14` | master | Q_REQ | 14 | A_ARB A_SEQ A_DONE A_ESLAT A_SEEDWIN A_NORACE A_NOB A_GRAM | NC=3 GL=1 CLEN=0 NS=2 | 20 (17) | abc bmc3 | PASS | 245.0 |  |  |  |  |  |  |  |
-| `s1_m_g_r16` | master | Q_REQ | 16 | A_ARB A_SEQ A_DONE A_ESLAT A_SEEDWIN A_NORACE A_NOB A_GRAM | NC=3 GL=1 CLEN=0 NS=2 | 20 (17) | abc bmc3 | FAIL | 181.7 | 5 | SCOREBOARD ESCAPE; L2 FLAGS | ['REQ-05', 'REQ-16'] | ['S-01', 'S-20'] | ACCEPT | 3 | [] |
-| `s1_m_g_r17` | master | Q_REQ | 17 | A_ARB A_SEQ A_DONE A_ESLAT A_SEEDWIN A_NORACE A_NOB A_GRAM | NC=3 GL=1 CLEN=0 NS=2 | 20 (17) | abc bmc3 | FAIL | 204.3 | 6 | SCOREBOARD ESCAPE; L2 FLAGS | ['REQ-17'] | ['S-01', 'S-03', 'S-16', 'S-20', 'S-22', 'S-23'] | ACCEPT | 3 | [] |
-| `s1_m_g_r18` | master | Q_REQ | 18 | A_ARB A_SEQ A_DONE A_ESLAT A_SEEDWIN A_NORACE A_NOB A_GRAM | NC=3 GL=1 CLEN=0 NS=2 | 20 (17) | abc bmc3 | FAIL | 178.0 | 2 | ESCAPE; L2 AND L3 SILENT | ['REQ-18'] | [] | ACCEPT | 1 | [] |
-| `s1_m_g_r19` | master | Q_REQ | 19 | A_ARB A_SEQ A_DONE A_ESLAT A_SEEDWIN A_NORACE A_NOB A_GRAM | NC=3 GL=1 CLEN=0 NS=2 | 20 (17) | abc bmc3 | FAIL | 210.8 | 6 | ACCEPTED; NO COMPARISON AT OR AFTER THE VIOLATION | ['REQ-05', 'REQ-19'] | ['S-01', 'S-12', 'S-18', 'S-23'] | TIMEOUT | 2 | [] |
-| `s1_m_g_r22` | master | Q_REQ | 22 | A_ARB A_SEQ A_DONE A_ESLAT A_SEEDWIN A_NORACE A_NOB A_GRAM | NC=3 GL=1 CLEN=0 NS=2 | 20 (17) | abc bmc3 | FAIL | 175.6 | 6 | SCOREBOARD ESCAPE; L2 FLAGS | ['REQ-22'] | ['S-01', 'S-20', 'S-23'] | ACCEPT | 3 | [] |
-| `s1_m_g_r23` | master | Q_REQ | 23 | A_ARB A_SEQ A_DONE A_ESLAT A_SEEDWIN A_NORACE A_NOB A_GRAM | NC=3 GL=1 CLEN=0 NS=2 | 20 (17) | abc bmc3 | FAIL | 157.7 | 6 | SCOREBOARD ESCAPE; L3 FLAGS | ['REQ-23'] | ['S-12', 'S-16'] | TIMEOUT | 3 | [] |
-| `s1_m_g_r24` | master | Q_REQ | 24 | A_ARB A_SEQ A_DONE A_ESLAT A_SEEDWIN A_NORACE A_NOB A_GRAM | NC=3 GL=1 CLEN=0 NS=2 | 20 (17) | abc bmc3 | FAIL | 133.2 | 4 | SCOREBOARD ESCAPE; L2 FLAGS | ['REQ-24', 'REQ-25'] | [] | TIMEOUT | 2 | [] |
-| `s1_m_g_r25` | master | Q_REQ | 25 | A_ARB A_SEQ A_DONE A_ESLAT A_SEEDWIN A_NORACE A_NOB A_GRAM | NC=3 GL=1 CLEN=0 NS=2 | 20 (17) | abc bmc3 | FAIL | 117.5 | 2 | ESCAPE; L2 AND L3 SILENT | ['REQ-25'] | [] | TIMEOUT | 1 | [] |
-| `s1_m_o_r07` | master | Q_REQ | 7 | A_ARB A_SEQ A_DONE A_ESLAT A_SEEDWIN A_NORACE A_NOB A_RI_SMALL | NC=3 GL=1 CLEN=0 NS=2 | 20 (17) | abc bmc3 | FAIL | 53.8 | 4 | SCOREBOARD ESCAPE; L3 FLAGS | ['REQ-07'] | [] | ACCEPT | 2 | [] |
-| `s1_m_o_r09` | master | Q_REQ | 9 | A_ARB A_SEQ A_DONE A_ESLAT A_SEEDWIN A_NORACE A_NOB A_RI_SMALL | NC=3 GL=1 CLEN=0 NS=2 | 20 (17) | abc bmc3 | FAIL | 51.0 | 2 | ESCAPE; L2 AND L3 SILENT | ['REQ-09'] | [] | ACCEPT | 1 | [] |
-| `s1_m_o_r10` | master | Q_REQ | 10 | A_ARB A_SEQ A_DONE A_ESLAT A_SEEDWIN A_NORACE A_NOB A_RI_SMALL | NC=3 GL=1 CLEN=0 NS=2 | 20 (17) | abc bmc3 | FAIL | 52.4 | 4 | INVALID REPLAY (no evidence) | ['REQ-10'] | [] | TIMEOUT | 2 | [] |
-| `s1_m_o_r12` | master | Q_REQ | 12 | A_ARB A_SEQ A_DONE A_ESLAT A_SEEDWIN A_NORACE A_NOB A_RI_SMALL | NC=3 GL=1 CLEN=0 NS=2 | 20 (17) | abc bmc3 | FAIL | 58.4 | 4 | ESCAPE; L2 AND L3 SILENT | ['REQ-05', 'REQ-12'] | [] | ACCEPT | 2 | [] |
-| `s1_m_o_r13` | master | Q_REQ | 13 | A_ARB A_SEQ A_DONE A_ESLAT A_SEEDWIN A_NORACE A_NOB A_RI_SMALL | NC=3 GL=1 CLEN=0 NS=2 | 20 (17) | abc bmc3 | FAIL | 59.6 | 4 | SCOREBOARD ESCAPE; L3 FLAGS | ['REQ-13'] | ['S-22'] | ACCEPT | 2 | [] |
-| `s1_m_o_r14` | master | Q_REQ | 14 | A_ARB A_SEQ A_DONE A_ESLAT A_SEEDWIN A_NORACE A_NOB A_RI_SMALL | NC=3 GL=1 CLEN=0 NS=2 | 20 (17) | abc bmc3 | FAIL | 58.7 | 4 | SCOREBOARD ESCAPE; L3 FLAGS | ['REQ-14'] | [] | ACCEPT | 2 | [] |
-| `s1_m_o_r19` | master | Q_REQ | 19 | A_ARB A_SEQ A_DONE A_ESLAT A_SEEDWIN A_NORACE A_NOB A_RI_SMALL | NC=3 GL=1 CLEN=0 NS=2 | 20 (17) | abc bmc3 | FAIL | 55.3 | 2 | SCOREBOARD ESCAPE; L3 FLAGS | ['REQ-19'] | [] | ACCEPT | 1 | [] |
-| `s1_sil_e_g_r05` | eg | Q_SILENT_ESC | 5 | A_ARB A_SEQ A_DONE A_ESLAT A_SEEDWIN A_NORACE A_NOB A_GRAM A_L2 A_L3 | NC=3 GL=1 CLEN=0 NS=2 | 20 (17) | abc bmc3 | PASS | 31.8 |  |  |  |  |  |  |  |
-| `s1_sil_e_g_r07` | eg | Q_SILENT_ESC | 7 | A_ARB A_SEQ A_DONE A_ESLAT A_SEEDWIN A_NORACE A_NOB A_GRAM A_L2 A_L3 | NC=3 GL=1 CLEN=0 NS=2 | 20 (17) | abc bmc3 | FAIL | 43.0 | 2 | SILENT-LAYER OBSERVATION | [] | ['S-10'] | ACCEPT | 1 |  |
-| `s1_sil_e_g_r23` | eg | Q_SILENT_ESC | 23 | A_ARB A_SEQ A_DONE A_ESLAT A_SEEDWIN A_NORACE A_NOB A_GRAM A_L2 A_L3 | NC=3 GL=1 CLEN=0 NS=2 | 20 (17) | abc bmc3 | FAIL | 48.4 | 2 | SILENT-LAYER OBSERVATION | [] | [] | ACCEPT | 1 |  |
-| `s1_sil_e_g_r24` | eg | Q_SILENT_ESC | 24 | A_ARB A_SEQ A_DONE A_ESLAT A_SEEDWIN A_NORACE A_NOB A_GRAM A_L2 A_L3 | NC=3 GL=1 CLEN=0 NS=2 | 20 (17) | abc bmc3 | FAIL | 52.1 | 4 | SILENT-LAYER OBSERVATION | [] | ['S-03', 'S-04', 'S-10'] | TIMEOUT | 1 |  |
-| `s1_sil_m_g_r05` | master | Q_SILENT_ESC | 5 | A_ARB A_SEQ A_DONE A_ESLAT A_SEEDWIN A_NORACE A_NOB A_GRAM A_L2 A_L3 | NC=3 GL=1 CLEN=0 NS=2 | 20 (17) | abc bmc3 | PASS | 31.8 |  |  |  |  |  |  |  |
-| `s1_sil_m_g_r07` | master | Q_SILENT_ESC | 7 | A_ARB A_SEQ A_DONE A_ESLAT A_SEEDWIN A_NORACE A_NOB A_GRAM A_L2 A_L3 | NC=3 GL=1 CLEN=0 NS=2 | 20 (17) | abc bmc3 | FAIL | 42.8 | 2 | SILENT-LAYER OBSERVATION | [] | ['S-23'] | ACCEPT | 1 |  |
-| `s1_sil_m_g_r23` | master | Q_SILENT_ESC | 23 | A_ARB A_SEQ A_DONE A_ESLAT A_SEEDWIN A_NORACE A_NOB A_GRAM A_L2 A_L3 | NC=3 GL=1 CLEN=0 NS=2 | 20 (17) | abc bmc3 | FAIL | 49.2 | 2 | SILENT-LAYER OBSERVATION | [] | [] | ACCEPT | 1 |  |
-| `s1_sil_m_g_r24` | master | Q_SILENT_ESC | 24 | A_ARB A_SEQ A_DONE A_ESLAT A_SEEDWIN A_NORACE A_NOB A_GRAM A_L2 A_L3 | NC=3 GL=1 CLEN=0 NS=2 | 20 (17) | abc bmc3 | FAIL | 47.3 | 2 | SILENT-LAYER OBSERVATION | [] | [] | ACCEPT | 1 |  |
+| `s1_h1_clean_e_g_r16` | eg | Q_CLEAN | 16 | A_ARB A_SEQ A_DONE A_ESLAT A_SEEDWIN A_NORACE A_NOB A_GRAM A_NOWAIT A_NOSTRAY A_GBLATE2 A_GBGAP | NC=3 GL=1 CLEN=0 NS=2 MINCMP=4 | 20 (17) | abc bmc3 | FAIL | 26.3 | 7 | Q_CLEAN | [] | [] | TIMEOUT | 4 |  |
+| `s1_h1_clean_m_g_r16` | master | Q_CLEAN | 16 | A_ARB A_SEQ A_DONE A_ESLAT A_SEEDWIN A_NORACE A_NOB A_GRAM A_NOWAIT A_NOSTRAY A_GBLATE2 A_GBGAP | NC=3 GL=1 CLEN=0 NS=2 MINCMP=4 | 20 (17) | abc bmc3 | FAIL | 30.5 | 7 | Q_CLEAN | [] | [] | ACCEPT | 4 |  |
+| `s1_h1_ctl_e_g_r16` | eg | Q_REQT ctl:nodata | 16 | A_ARB A_SEQ A_DONE A_ESLAT A_SEEDWIN A_NORACE A_NOB A_GRAM A_NOWAIT A_NOSTRAY A_GBLATE2 A_GBGAP | NC=3 GL=1 CLEN=0 NS=2 | 20 (17) | abc bmc3 | FAIL | 23.8 | 6 |  |  |  |  |  |  |
+| `s1_h1_ctl_m_g_r16` | master | Q_REQT ctl:nodata | 16 | A_ARB A_SEQ A_DONE A_ESLAT A_SEEDWIN A_NORACE A_NOB A_GRAM A_NOWAIT A_NOSTRAY A_GBLATE2 A_GBGAP | NC=3 GL=1 CLEN=0 NS=2 | 20 (17) | abc bmc3 | FAIL | 29.4 | 6 |  |  |  |  |  |  |
+| `s1_h1_rej_e_g_r16` | eg | Q_REJ | 16 | A_ARB A_SEQ A_DONE A_ESLAT A_SEEDWIN A_NORACE A_NOB A_GRAM A_NOWAIT A_NOSTRAY A_GBLATE2 A_GBGAP | NC=3 GL=1 CLEN=0 NS=2 | 20 (17) | abc bmc3 | FAIL | 30.2 | 4 | Q_REJ | ['REQ-16'] | [] | REJECT | 3 |  |
+| `s1_h1_rej_m_g_r16` | master | Q_REJ | 16 | A_ARB A_SEQ A_DONE A_ESLAT A_SEEDWIN A_NORACE A_NOB A_GRAM A_NOWAIT A_NOSTRAY A_GBLATE2 A_GBGAP | NC=3 GL=1 CLEN=0 NS=2 | 20 (17) | abc bmc3 | FAIL | 26.1 | 4 | Q_REJ | ['REQ-16'] | [] | REJECT | 1 |  |
+| `s1_h1_reqt_e_g_r16` | eg | Q_REQT | 16 | A_ARB A_SEQ A_DONE A_ESLAT A_SEEDWIN A_NORACE A_NOB A_GRAM A_NOWAIT A_NOSTRAY A_GBLATE2 A_GBGAP | NC=3 GL=1 CLEN=0 NS=2 | 20 (17) | abc bmc3 | PASS | 52.4 |  |  |  |  |  |  |  |
+| `s1_h1_reqt_m_g_r16` | master | Q_REQT | 16 | A_ARB A_SEQ A_DONE A_ESLAT A_SEEDWIN A_NORACE A_NOB A_GRAM A_NOWAIT A_NOSTRAY A_GBLATE2 A_GBGAP | NC=3 GL=1 CLEN=0 NS=2 | 20 (17) | abc bmc3 | PASS | 45.9 |  |  |  |  |  |  |  |
+| `s1_h2_clean_e_g_r07` | eg | Q_CLEAN | 7 | A_ARB A_SEQ A_DONE A_ESLAT A_SEEDWIN A_NORACE A_NOB A_GRAM A_STSREG A_NOSTRAY | NC=3 GL=1 CLEN=0 NS=2 MINCMP=4 | 20 (17) | abc bmc3 | FAIL | 43.3 | 7 | Q_CLEAN | [] | [] | ACCEPT | 4 |  |
+| `s1_h2_clean_m_g_r07` | master | Q_CLEAN | 7 | A_ARB A_SEQ A_DONE A_ESLAT A_SEEDWIN A_NORACE A_NOB A_GRAM A_STSREG A_NOSTRAY | NC=3 GL=1 CLEN=0 NS=2 MINCMP=4 | 20 (17) | abc bmc3 | FAIL | 23.7 | 7 | Q_CLEAN | [] | [] | ACCEPT | 4 |  |
+| `s1_h2_ctl_e_g_r07` | eg | Q_REQT ctl:nosts | 7 | A_ARB A_SEQ A_DONE A_ESLAT A_SEEDWIN A_NORACE A_NOB A_GRAM A_STSREG A_NOSTRAY | NC=3 GL=1 CLEN=0 NS=2 | 20 (17) | abc bmc3 | FAIL | 29.6 | 4 |  |  |  |  |  |  |
+| `s1_h2_ctl_m_g_r07` | master | Q_REQT ctl:nosts | 7 | A_ARB A_SEQ A_DONE A_ESLAT A_SEEDWIN A_NORACE A_NOB A_GRAM A_STSREG A_NOSTRAY | NC=3 GL=1 CLEN=0 NS=2 | 20 (17) | abc bmc3 | FAIL | 21.1 | 4 |  |  |  |  |  |  |
+| `s1_h2_rej_e_g_r07` | eg | Q_REJ | 7 | A_ARB A_SEQ A_DONE A_ESLAT A_SEEDWIN A_NORACE A_NOB A_GRAM A_STSREG A_NOSTRAY | NC=3 GL=1 CLEN=0 NS=2 | 20 (17) | abc bmc3 | FAIL | 28.6 | 4 | Q_REJ | ['REQ-07'] | [] | REJECT | 3 |  |
+| `s1_h2_rej_m_g_r07` | master | Q_REJ | 7 | A_ARB A_SEQ A_DONE A_ESLAT A_SEEDWIN A_NORACE A_NOB A_GRAM A_STSREG A_NOSTRAY | NC=3 GL=1 CLEN=0 NS=2 | 20 (17) | abc bmc3 | FAIL | 25.1 | 4 | Q_REJ | ['REQ-07'] | [] | REJECT | 2 |  |
+| `s1_h2_reqt_e_g_r07` | eg | Q_REQT | 7 | A_ARB A_SEQ A_DONE A_ESLAT A_SEEDWIN A_NORACE A_NOB A_GRAM A_STSREG A_NOSTRAY | NC=3 GL=1 CLEN=0 NS=2 | 20 (17) | abc bmc3 | PASS | 431.9 |  |  |  |  |  |  |  |
+| `s1_h2_reqt_m_g_r07` | master | Q_REQT | 7 | A_ARB A_SEQ A_DONE A_ESLAT A_SEEDWIN A_NORACE A_NOB A_GRAM A_STSREG A_NOSTRAY | NC=3 GL=1 CLEN=0 NS=2 | 20 (17) | abc bmc3 | PASS | 257.7 |  |  |  |  |  |  |  |
+| `s1_h3_clean_e_g_r22` | eg | Q_CLEAN | 22 | A_ARB A_SEQ A_DONE A_ESLAT A_SEEDWIN A_NORACE A_NOB A_GRAM A_FORCE A_NOWAIT A_NOSTRAY A_GBLATE2 A_GBGAP | NC=3 GL=1 CLEN=0 NS=2 MINCMP=4 | 20 (17) | abc bmc3 | FAIL | 33.6 | 7 | Q_CLEAN | [] | [] | ACCEPT | 4 |  |
+| `s1_h3_clean_m_g_r22` | master | Q_CLEAN | 22 | A_ARB A_SEQ A_DONE A_ESLAT A_SEEDWIN A_NORACE A_NOB A_GRAM A_FORCE A_NOWAIT A_NOSTRAY A_GBLATE2 A_GBGAP | NC=3 GL=1 CLEN=0 NS=2 MINCMP=4 | 20 (17) | abc bmc3 | FAIL | 26.3 | 7 | Q_CLEAN | [] | [] | ACCEPT | 4 |  |
+| `s1_h3_ctl_e_g_r22` | eg | Q_REQT ctl:nofips | 22 | A_ARB A_SEQ A_DONE A_ESLAT A_SEEDWIN A_NORACE A_NOB A_GRAM A_FORCE A_NOWAIT A_NOSTRAY A_GBLATE2 A_GBGAP | NC=3 GL=1 CLEN=0 NS=2 | 20 (17) | abc bmc3 | FAIL | 107.4 | 7 |  |  |  |  |  |  |
+| `s1_h3_ctl_m_g_r22` | master | Q_REQT ctl:nofips | 22 | A_ARB A_SEQ A_DONE A_ESLAT A_SEEDWIN A_NORACE A_NOB A_GRAM A_FORCE A_NOWAIT A_NOSTRAY A_GBLATE2 A_GBGAP | NC=3 GL=1 CLEN=0 NS=2 | 20 (17) | abc bmc3 | FAIL | 26.5 | 7 |  |  |  |  |  |  |
+| `s1_h3_rej_e_g_r22` | eg | Q_REJ | 22 | A_ARB A_SEQ A_DONE A_ESLAT A_SEEDWIN A_NORACE A_NOB A_GRAM A_FORCE A_NOWAIT A_NOSTRAY A_GBLATE2 A_GBGAP | NC=3 GL=1 CLEN=0 NS=2 | 20 (17) | abc bmc3 | FAIL | 39.4 | 5 | Q_REJ | ['REQ-22'] | ['S-01'] | REJECT | 2 |  |
+| `s1_h3_rej_m_g_r22` | master | Q_REJ | 22 | A_ARB A_SEQ A_DONE A_ESLAT A_SEEDWIN A_NORACE A_NOB A_GRAM A_FORCE A_NOWAIT A_NOSTRAY A_GBLATE2 A_GBGAP | NC=3 GL=1 CLEN=0 NS=2 | 20 (17) | abc bmc3 | FAIL | 23.9 | 5 | Q_REJ | ['REQ-22'] | ['S-16', 'S-20'] | REJECT | 3 |  |
+| `s1_h3_reqt_e_g_r22` | eg | Q_REQT | 22 | A_ARB A_SEQ A_DONE A_ESLAT A_SEEDWIN A_NORACE A_NOB A_GRAM A_FORCE A_NOWAIT A_NOSTRAY A_GBLATE2 A_GBGAP | NC=3 GL=1 CLEN=0 NS=2 | 20 (17) | abc bmc3 | PASS | 92.6 |  |  |  |  |  |  |  |
+| `s1_h3_reqt_m_g_r22` | master | Q_REQT | 22 | A_ARB A_SEQ A_DONE A_ESLAT A_SEEDWIN A_NORACE A_NOB A_GRAM A_FORCE A_NOWAIT A_NOSTRAY A_GBLATE2 A_GBGAP | NC=3 GL=1 CLEN=0 NS=2 | 20 (17) | abc bmc3 | PASS | 46.3 |  |  |  |  |  |  |  |
+| `s1_m_g_r03` | master | Q_REQ | 3 | A_ARB A_SEQ A_DONE A_ESLAT A_SEEDWIN A_NORACE A_NOB A_GRAM | NC=3 GL=1 CLEN=0 NS=2 | 20 (17) | abc bmc3 | PASS | 27.5 |  |  |  |  |  |  |  |
+| `s1_m_g_r04` | master | Q_REQ | 4 | A_ARB A_SEQ A_DONE A_ESLAT A_SEEDWIN A_NORACE A_NOB A_GRAM | NC=3 GL=1 CLEN=0 NS=2 | 20 (17) | abc bmc3 | PASS | 26.8 |  |  |  |  |  |  |  |
+| `s1_m_g_r05` | master | Q_REQ | 5 | A_ARB A_SEQ A_DONE A_ESLAT A_SEEDWIN A_NORACE A_NOB A_GRAM | NC=3 GL=1 CLEN=0 NS=2 | 20 (17) | abc bmc3 | FAIL | 32.8 | 4 | ESCAPE; L2 AND L3 SILENT | ['REQ-05'] | [] | ACCEPT | 2 | [] |
+| `s1_m_g_r06` | master | Q_REQ | 6 | A_ARB A_SEQ A_DONE A_ESLAT A_SEEDWIN A_NORACE A_NOB A_GRAM | NC=3 GL=1 CLEN=0 NS=2 | 20 (17) | abc bmc3 | PASS | 19.8 |  |  |  |  |  |  |  |
+| `s1_m_g_r07` | master | Q_REQ | 7 | A_ARB A_SEQ A_DONE A_ESLAT A_SEEDWIN A_NORACE A_NOB A_GRAM | NC=3 GL=1 CLEN=0 NS=2 | 20 (17) | abc bmc3 | FAIL | 26.8 | 4 | SCOREBOARD ESCAPE; L3 FLAGS | ['REQ-07'] | [] | ACCEPT | 2 | [] |
+| `s1_m_g_r08` | master | Q_REQ | 8 | A_ARB A_SEQ A_DONE A_ESLAT A_SEEDWIN A_NORACE A_NOB A_GRAM | NC=3 GL=1 CLEN=0 NS=2 | 20 (17) | abc bmc3 | PASS | 21.0 |  |  |  |  |  |  |  |
+| `s1_m_g_r09` | master | Q_REQ | 9 | A_ARB A_SEQ A_DONE A_ESLAT A_SEEDWIN A_NORACE A_NOB A_GRAM | NC=3 GL=1 CLEN=0 NS=2 | 20 (17) | abc bmc3 | PASS | 26.2 |  |  |  |  |  |  |  |
+| `s1_m_g_r10` | master | Q_REQ | 10 | A_ARB A_SEQ A_DONE A_ESLAT A_SEEDWIN A_NORACE A_NOB A_GRAM | NC=3 GL=1 CLEN=0 NS=2 | 20 (17) | abc bmc3 | PASS | 25.4 |  |  |  |  |  |  |  |
+| `s1_m_g_r11` | master | Q_REQ | 11 | A_ARB A_SEQ A_DONE A_ESLAT A_SEEDWIN A_NORACE A_NOB A_GRAM | NC=3 GL=1 CLEN=0 NS=2 | 20 (17) | abc bmc3 | FAIL | 32.1 | 6 | WOULD TIME OUT (replay verdict TIMEOUT: sequence pending or seed wait) | ['REQ-05', 'REQ-11'] | ['S-01', 'S-16'] | TIMEOUT | 2 | [] |
+| `s1_m_g_r12` | master | Q_REQ | 12 | A_ARB A_SEQ A_DONE A_ESLAT A_SEEDWIN A_NORACE A_NOB A_GRAM | NC=3 GL=1 CLEN=0 NS=2 | 20 (17) | abc bmc3 | PASS | 23.4 |  |  |  |  |  |  |  |
+| `s1_m_g_r13` | master | Q_REQ | 13 | A_ARB A_SEQ A_DONE A_ESLAT A_SEEDWIN A_NORACE A_NOB A_GRAM | NC=3 GL=1 CLEN=0 NS=2 | 20 (17) | abc bmc3 | FAIL | 32.0 | 5 | SCOREBOARD ESCAPE; L3 FLAGS | ['REQ-05', 'REQ-13'] | [] | ACCEPT | 3 | [] |
+| `s1_m_g_r14` | master | Q_REQ | 14 | A_ARB A_SEQ A_DONE A_ESLAT A_SEEDWIN A_NORACE A_NOB A_GRAM | NC=3 GL=1 CLEN=0 NS=2 | 20 (17) | abc bmc3 | PASS | 41.0 |  |  |  |  |  |  |  |
+| `s1_m_g_r16` | master | Q_REQ | 16 | A_ARB A_SEQ A_DONE A_ESLAT A_SEEDWIN A_NORACE A_NOB A_GRAM | NC=3 GL=1 CLEN=0 NS=2 | 20 (17) | abc bmc3 | FAIL | 36.6 | 5 | SCOREBOARD ESCAPE; L3 FLAGS | ['REQ-05', 'REQ-16'] | ['S-01', 'S-20'] | ACCEPT | 3 | [] |
+| `s1_m_g_r17` | master | Q_REQ | 17 | A_ARB A_SEQ A_DONE A_ESLAT A_SEEDWIN A_NORACE A_NOB A_GRAM | NC=3 GL=1 CLEN=0 NS=2 | 20 (17) | abc bmc3 | FAIL | 32.2 | 6 | SCOREBOARD ESCAPE; L3 FLAGS | ['REQ-17'] | ['S-03', 'S-12', 'S-22'] | ACCEPT | 3 | [] |
+| `s1_m_g_r18` | master | Q_REQ | 18 | A_ARB A_SEQ A_DONE A_ESLAT A_SEEDWIN A_NORACE A_NOB A_GRAM | NC=3 GL=1 CLEN=0 NS=2 | 20 (17) | abc bmc3 | FAIL | 25.1 | 2 | ESCAPE; L2 AND L3 SILENT | ['REQ-18'] | [] | ACCEPT | 1 | [] |
+| `s1_m_g_r19` | master | Q_REQ | 19 | A_ARB A_SEQ A_DONE A_ESLAT A_SEEDWIN A_NORACE A_NOB A_GRAM | NC=3 GL=1 CLEN=0 NS=2 | 20 (17) | abc bmc3 | FAIL | 28.8 | 6 | WOULD TIME OUT (replay verdict TIMEOUT: sequence pending or seed wait) | ['REQ-05', 'REQ-19'] | ['S-01', 'S-12', 'S-18', 'S-23'] | TIMEOUT | 2 | [] |
+| `s1_m_g_r22` | master | Q_REQ | 22 | A_ARB A_SEQ A_DONE A_ESLAT A_SEEDWIN A_NORACE A_NOB A_GRAM | NC=3 GL=1 CLEN=0 NS=2 | 20 (17) | abc bmc3 | FAIL | 29.9 | 6 | SCOREBOARD ESCAPE; L2 FLAGS | ['REQ-22'] | ['S-01', 'S-20', 'S-23'] | ACCEPT | 3 | [] |
+| `s1_m_g_r23` | master | Q_REQ | 23 | A_ARB A_SEQ A_DONE A_ESLAT A_SEEDWIN A_NORACE A_NOB A_GRAM | NC=3 GL=1 CLEN=0 NS=2 | 20 (17) | abc bmc3 | FAIL | 27.7 | 6 | SCOREBOARD ESCAPE; L3 FLAGS | ['REQ-23'] | ['S-01', 'S-20'] | ACCEPT | 3 | [] |
+| `s1_m_g_r24` | master | Q_REQ | 24 | A_ARB A_SEQ A_DONE A_ESLAT A_SEEDWIN A_NORACE A_NOB A_GRAM | NC=3 GL=1 CLEN=0 NS=2 | 20 (17) | abc bmc3 | FAIL | 25.3 | 4 | WOULD TIME OUT (replay verdict TIMEOUT: sequence pending or seed wait) | ['REQ-07', 'REQ-24'] | [] | TIMEOUT | 2 | [] |
+| `s1_m_g_r25` | master | Q_REQ | 25 | A_ARB A_SEQ A_DONE A_ESLAT A_SEEDWIN A_NORACE A_NOB A_GRAM | NC=3 GL=1 CLEN=0 NS=2 | 20 (17) | abc bmc3 | FAIL | 29.0 | 2 | WOULD TIME OUT (replay verdict TIMEOUT: sequence pending or seed wait) | ['REQ-25'] | [] | TIMEOUT | 1 | [] |
+| `s1_m_o_r07` | master | Q_REQ | 7 | A_ARB A_SEQ A_DONE A_ESLAT A_SEEDWIN A_NORACE A_NOB A_RI_SMALL | NC=3 GL=1 CLEN=0 NS=2 | 20 (17) | abc bmc3 | FAIL | 38.0 | 4 | SCOREBOARD ESCAPE; L3 FLAGS | ['REQ-07'] | [] | ACCEPT | 2 | [] |
+| `s1_m_o_r09` | master | Q_REQ | 9 | A_ARB A_SEQ A_DONE A_ESLAT A_SEEDWIN A_NORACE A_NOB A_RI_SMALL | NC=3 GL=1 CLEN=0 NS=2 | 20 (17) | abc bmc3 | FAIL | 34.4 | 2 | ESCAPE; L2 AND L3 SILENT | ['REQ-09'] | [] | ACCEPT | 1 | [] |
+| `s1_m_o_r10` | master | Q_REQ | 10 | A_ARB A_SEQ A_DONE A_ESLAT A_SEEDWIN A_NORACE A_NOB A_RI_SMALL | NC=3 GL=1 CLEN=0 NS=2 | 20 (17) | abc bmc3 | FAIL | 36.3 | 4 | WOULD TIME OUT (replay verdict TIMEOUT: sequence pending or seed wait) | ['REQ-10'] | [] | TIMEOUT | 2 | [] |
+| `s1_m_o_r12` | master | Q_REQ | 12 | A_ARB A_SEQ A_DONE A_ESLAT A_SEEDWIN A_NORACE A_NOB A_RI_SMALL | NC=3 GL=1 CLEN=0 NS=2 | 20 (17) | abc bmc3 | FAIL | 39.9 | 4 | SCOREBOARD ESCAPE; L2 FLAGS | ['REQ-05', 'REQ-12'] | ['S-20', 'S-23'] | ACCEPT | 2 | [] |
+| `s1_m_o_r13` | master | Q_REQ | 13 | A_ARB A_SEQ A_DONE A_ESLAT A_SEEDWIN A_NORACE A_NOB A_RI_SMALL | NC=3 GL=1 CLEN=0 NS=2 | 20 (17) | abc bmc3 | FAIL | 39.7 | 4 | WOULD TIME OUT (replay verdict TIMEOUT: sequence pending or seed wait) | ['REQ-13'] | ['S-22', 'S-23'] | TIMEOUT | 2 | [] |
+| `s1_m_o_r14` | master | Q_REQ | 14 | A_ARB A_SEQ A_DONE A_ESLAT A_SEEDWIN A_NORACE A_NOB A_RI_SMALL | NC=3 GL=1 CLEN=0 NS=2 | 20 (17) | abc bmc3 | FAIL | 39.3 | 4 | WOULD TIME OUT (replay verdict TIMEOUT: sequence pending or seed wait) | ['REQ-14'] | ['S-22'] | TIMEOUT | 2 | [] |
+| `s1_m_o_r19` | master | Q_REQ | 19 | A_ARB A_SEQ A_DONE A_ESLAT A_SEEDWIN A_NORACE A_NOB A_RI_SMALL | NC=3 GL=1 CLEN=0 NS=2 | 20 (17) | abc bmc3 | FAIL | 34.0 | 2 | ESCAPE; L2 AND L3 SILENT | ['REQ-19'] | [] | ACCEPT | 1 | [] |
+| `s1_sil_e_g_r02` | eg | Q_SILENT_ESC | 2 | A_ARB A_SEQ A_DONE A_ESLAT A_SEEDWIN A_NORACE A_NOB A_GRAM A_L2 A_L3 | NC=3 GL=1 CLEN=0 NS=2 | 20 (17) | abc bmc3 | FAIL | 26.2 | 3 | SILENT-LAYER OBSERVATION | [] | [] | ACCEPT | 1 |  |
+| `s1_sil_e_g_r04` | eg | Q_SILENT_ESC | 4 | A_ARB A_SEQ A_DONE A_ESLAT A_SEEDWIN A_NORACE A_NOB A_GRAM A_L2 A_L3 | NC=3 GL=1 CLEN=0 NS=2 | 20 (17) | abc bmc3 | FAIL | 26.7 | 3 | SILENT-LAYER OBSERVATION | [] | ['S-10', 'S-23'] | ACCEPT | 1 |  |
+| `s1_sil_e_g_r05` | eg | Q_SILENT_ESC | 5 | A_ARB A_SEQ A_DONE A_ESLAT A_SEEDWIN A_NORACE A_NOB A_GRAM A_L2 A_L3 | NC=3 GL=1 CLEN=0 NS=2 | 20 (17) | abc bmc3 | PASS | 23.1 |  |  |  |  |  |  |  |
+| `s1_sil_e_g_r06` | eg | Q_SILENT_ESC | 6 | A_ARB A_SEQ A_DONE A_ESLAT A_SEEDWIN A_NORACE A_NOB A_GRAM A_L2 A_L3 | NC=3 GL=1 CLEN=0 NS=2 | 20 (17) | abc bmc3 | FAIL | 29.9 | 2 | SILENT-LAYER OBSERVATION | [] | [] | ACCEPT | 1 |  |
+| `s1_sil_e_g_r07` | eg | Q_SILENT_ESC | 7 | A_ARB A_SEQ A_DONE A_ESLAT A_SEEDWIN A_NORACE A_NOB A_GRAM A_L2 A_L3 | NC=3 GL=1 CLEN=0 NS=2 | 20 (17) | abc bmc3 | FAIL | 30.7 | 2 | SILENT-LAYER OBSERVATION | [] | ['S-10'] | ACCEPT | 1 |  |
+| `s1_sil_e_g_r15` | eg | Q_SILENT_ESC | 15 | A_ARB A_SEQ A_DONE A_ESLAT A_SEEDWIN A_NORACE A_NOB A_GRAM A_L2 A_L3 | NC=3 GL=1 CLEN=0 NS=2 | 20 (17) | abc bmc3 | FAIL | 34.4 | 3 | SILENT-LAYER OBSERVATION | [] | ['S-15', 'S-22'] | ACCEPT | 1 |  |
+| `s1_sil_e_g_r21` | eg | Q_SILENT_ESC | 21 | A_ARB A_SEQ A_DONE A_ESLAT A_SEEDWIN A_NORACE A_NOB A_GRAM A_L2 A_L3 | NC=3 GL=1 CLEN=0 NS=2 | 20 (17) | abc bmc3 | FAIL | 31.8 | 2 | SILENT-LAYER OBSERVATION | [] | [] | ACCEPT | 1 |  |
+| `s1_sil_e_g_r22` | eg | Q_SILENT_ESC | 22 | A_ARB A_SEQ A_DONE A_ESLAT A_SEEDWIN A_NORACE A_NOB A_GRAM A_L2 A_L3 | NC=3 GL=1 CLEN=0 NS=2 | 20 (17) | abc bmc3 | FAIL | 28.4 | 2 | SILENT-LAYER OBSERVATION | [] | [] | ACCEPT | 1 |  |
+| `s1_sil_e_g_r23` | eg | Q_SILENT_ESC | 23 | A_ARB A_SEQ A_DONE A_ESLAT A_SEEDWIN A_NORACE A_NOB A_GRAM A_L2 A_L3 | NC=3 GL=1 CLEN=0 NS=2 | 20 (17) | abc bmc3 | FAIL | 25.8 | 2 | SILENT-LAYER OBSERVATION | [] | [] | ACCEPT | 1 |  |
+| `s1_sil_e_g_r24` | eg | Q_SILENT_ESC | 24 | A_ARB A_SEQ A_DONE A_ESLAT A_SEEDWIN A_NORACE A_NOB A_GRAM A_L2 A_L3 | NC=3 GL=1 CLEN=0 NS=2 | 20 (17) | abc bmc3 | FAIL | 29.7 | 4 | SILENT-LAYER OBSERVATION | [] | ['S-03', 'S-04', 'S-10'] | TIMEOUT | 1 |  |
+| `s1_sil_m_g_r02` | master | Q_SILENT_ESC | 2 | A_ARB A_SEQ A_DONE A_ESLAT A_SEEDWIN A_NORACE A_NOB A_GRAM A_L2 A_L3 | NC=3 GL=1 CLEN=0 NS=2 | 20 (17) | abc bmc3 | FAIL | 40.5 | 3 | SILENT-LAYER OBSERVATION | [] | [] | ACCEPT | 1 |  |
+| `s1_sil_m_g_r04` | master | Q_SILENT_ESC | 4 | A_ARB A_SEQ A_DONE A_ESLAT A_SEEDWIN A_NORACE A_NOB A_GRAM A_L2 A_L3 | NC=3 GL=1 CLEN=0 NS=2 | 20 (17) | abc bmc3 | FAIL | 40.8 | 3 | SILENT-LAYER OBSERVATION | [] | ['S-23'] | ACCEPT | 1 |  |
+| `s1_sil_m_g_r05` | master | Q_SILENT_ESC | 5 | A_ARB A_SEQ A_DONE A_ESLAT A_SEEDWIN A_NORACE A_NOB A_GRAM A_L2 A_L3 | NC=3 GL=1 CLEN=0 NS=2 | 20 (17) | abc bmc3 | PASS | 24.6 |  |  |  |  |  |  |  |
+| `s1_sil_m_g_r06` | master | Q_SILENT_ESC | 6 | A_ARB A_SEQ A_DONE A_ESLAT A_SEEDWIN A_NORACE A_NOB A_GRAM A_L2 A_L3 | NC=3 GL=1 CLEN=0 NS=2 | 20 (17) | abc bmc3 | FAIL | 32.2 | 2 | SILENT-LAYER OBSERVATION | [] | [] | ACCEPT | 1 |  |
+| `s1_sil_m_g_r07` | master | Q_SILENT_ESC | 7 | A_ARB A_SEQ A_DONE A_ESLAT A_SEEDWIN A_NORACE A_NOB A_GRAM A_L2 A_L3 | NC=3 GL=1 CLEN=0 NS=2 | 20 (17) | abc bmc3 | FAIL | 32.8 | 2 | SILENT-LAYER OBSERVATION | [] | [] | ACCEPT | 1 |  |
+| `s1_sil_m_g_r15` | master | Q_SILENT_ESC | 15 | A_ARB A_SEQ A_DONE A_ESLAT A_SEEDWIN A_NORACE A_NOB A_GRAM A_L2 A_L3 | NC=3 GL=1 CLEN=0 NS=2 | 20 (17) | abc bmc3 | FAIL | 33.5 | 3 | SILENT-LAYER OBSERVATION | [] | ['S-15', 'S-20', 'S-22'] | ACCEPT | 1 |  |
+| `s1_sil_m_g_r21` | master | Q_SILENT_ESC | 21 | A_ARB A_SEQ A_DONE A_ESLAT A_SEEDWIN A_NORACE A_NOB A_GRAM A_L2 A_L3 | NC=3 GL=1 CLEN=0 NS=2 | 20 (17) | abc bmc3 | FAIL | 30.1 | 2 | SILENT-LAYER OBSERVATION | [] | [] | ACCEPT | 1 |  |
+| `s1_sil_m_g_r22` | master | Q_SILENT_ESC | 22 | A_ARB A_SEQ A_DONE A_ESLAT A_SEEDWIN A_NORACE A_NOB A_GRAM A_L2 A_L3 | NC=3 GL=1 CLEN=0 NS=2 | 20 (17) | abc bmc3 | FAIL | 30.4 | 2 | SILENT-LAYER OBSERVATION | [] | ['S-20'] | ACCEPT | 1 |  |
+| `s1_sil_m_g_r23` | master | Q_SILENT_ESC | 23 | A_ARB A_SEQ A_DONE A_ESLAT A_SEEDWIN A_NORACE A_NOB A_GRAM A_L2 A_L3 | NC=3 GL=1 CLEN=0 NS=2 | 20 (17) | abc bmc3 | FAIL | 28.9 | 2 | SILENT-LAYER OBSERVATION | [] | [] | ACCEPT | 1 |  |
+| `s1_sil_m_g_r24` | master | Q_SILENT_ESC | 24 | A_ARB A_SEQ A_DONE A_ESLAT A_SEEDWIN A_NORACE A_NOB A_GRAM A_L2 A_L3 | NC=3 GL=1 CLEN=0 NS=2 | 20 (17) | abc bmc3 | FAIL | 26.6 | 2 | SILENT-LAYER OBSERVATION | [] | [] | ACCEPT | 1 |  |
 | `s2_g1_req_e_g_r16` | eg | Q_REQ | 16 | A_ARB A_SEQ A_DONE A_ESLAT A_SEEDWIN A_NORACE A_NOB A_GRAM A_NOWAIT A_NOSTRAY A_GBLATE | NC=4 GL=2 CLEN=1 NS=2 | 26 (23) | abc bmc3 | FAIL | 81.9 | 8 | ACCEPTED; NO COMPARISON AT OR AFTER THE VIOLATION | ['REQ-16'] | ['S-01', 'S-12', 'S-18'] | TIMEOUT | 2 | [] |
 | `s2_g1_req_m_g_r16` | master | Q_REQ | 16 | A_ARB A_SEQ A_DONE A_ESLAT A_SEEDWIN A_NORACE A_NOB A_GRAM A_NOWAIT A_NOSTRAY A_GBLATE | NC=4 GL=2 CLEN=1 NS=2 | 26 (23) | abc bmc3 | FAIL | 77.2 | 8 | ACCEPTED; NO COMPARISON AT OR AFTER THE VIOLATION | ['REQ-16'] | ['S-01', 'S-12', 'S-18'] | TIMEOUT | 2 | [] |
 | `s2_g1_reqs_e_g_r16` | eg | Q_REQS | 16 | A_ARB A_SEQ A_DONE A_ESLAT A_SEEDWIN A_NORACE A_NOB A_GRAM A_NOWAIT A_NOSTRAY A_GBLATE2 | NC=4 GL=2 CLEN=1 NS=2 | 26 (23) | abc bmc3 | FAIL | 61.2 | 8 | INVALID REPLAY (no evidence) | ['REQ-16'] | ['S-01', 'S-12', 'S-18'] | TIMEOUT | 2 | [] |
@@ -296,6 +332,17 @@
 | `s2_g3_req_m_g_r22` | master | Q_REQ | 22 | A_ARB A_SEQ A_DONE A_ESLAT A_SEEDWIN A_NORACE A_NOB A_GRAM A_FORCE A_NOWAIT A_NOSTRAY A_GBLATE | NC=4 GL=2 CLEN=1 NS=2 | 26 (23) | abc bmc3 | FAIL | 59.8 | 7 | ESCAPE; L2 AND L3 SILENT | ['REQ-22'] | ['S-20'] | ACCEPT | 3 | [] |
 | `s2_g3_reqs_e_g_r22` | eg | Q_REQS | 22 | A_ARB A_SEQ A_DONE A_ESLAT A_SEEDWIN A_NORACE A_NOB A_GRAM A_FORCE A_NOWAIT A_NOSTRAY A_GBLATE2 | NC=4 GL=2 CLEN=1 NS=2 | 26 (23) | abc bmc3 | FAIL | 59.1 | 8 | SCOREBOARD ESCAPE; L2 FLAGS | ['REQ-22'] | ['S-01', 'S-16', 'S-20', 'S-22'] | ACCEPT | 4 | [] |
 | `s2_g3_reqs_m_g_r22` | master | Q_REQS | 22 | A_ARB A_SEQ A_DONE A_ESLAT A_SEEDWIN A_NORACE A_NOB A_GRAM A_FORCE A_NOWAIT A_NOSTRAY A_GBLATE2 | NC=4 GL=2 CLEN=1 NS=2 | 26 (23) | abc bmc3 | FAIL | 68.8 | 8 | SCOREBOARD ESCAPE; L2 FLAGS | ['REQ-22'] | ['S-01', 'S-16', 'S-20'] | ACCEPT | 4 | [] |
+| `s2_h1_ctl_e_g_r16` | eg | Q_REQT ctl:nodata | 16 | A_ARB A_SEQ A_DONE A_ESLAT A_SEEDWIN A_NORACE A_NOB A_GRAM A_NOWAIT A_NOSTRAY A_GBLATE2 A_GBGAP | NC=4 GL=2 CLEN=1 NS=2 | 26 (23) | abc bmc3 | FAIL | 39.1 | 6 |  |  |  |  |  |  |
+| `s2_h1_ctl_m_g_r16` | master | Q_REQT ctl:nodata | 16 | A_ARB A_SEQ A_DONE A_ESLAT A_SEEDWIN A_NORACE A_NOB A_GRAM A_NOWAIT A_NOSTRAY A_GBLATE2 A_GBGAP | NC=4 GL=2 CLEN=1 NS=2 | 26 (23) | abc bmc3 | FAIL | 101.7 | 6 |  |  |  |  |  |  |
+| `s2_h1_reqt_e_g_r16` | eg | Q_REQT | 16 | A_ARB A_SEQ A_DONE A_ESLAT A_SEEDWIN A_NORACE A_NOB A_GRAM A_NOWAIT A_NOSTRAY A_GBLATE2 A_GBGAP | NC=4 GL=2 CLEN=1 NS=2 | 26 (23) | abc bmc3 | TIMEOUT | 702.2 |  |  |  |  |  |  |  |
+| `s2_h1_reqt_m_g_r16` | master | Q_REQT | 16 | A_ARB A_SEQ A_DONE A_ESLAT A_SEEDWIN A_NORACE A_NOB A_GRAM A_NOWAIT A_NOSTRAY A_GBLATE2 A_GBGAP | NC=4 GL=2 CLEN=1 NS=2 | 26 (23) | abc bmc3 | STOPPED | 759.0 |  |  |  |  |  |  |  |
+| `s2_h2_ctl_e_g_r07` | eg | Q_REQT ctl:nosts | 7 | A_ARB A_SEQ A_DONE A_ESLAT A_SEEDWIN A_NORACE A_NOB A_GRAM A_STSREG A_NOSTRAY | NC=4 GL=2 CLEN=1 NS=2 | 26 (23) | abc bmc3 | FAIL | 32.3 | 4 |  |  |  |  |  |  |
+| `s2_h2_ctl_m_g_r07` | master | Q_REQT ctl:nosts | 7 | A_ARB A_SEQ A_DONE A_ESLAT A_SEEDWIN A_NORACE A_NOB A_GRAM A_STSREG A_NOSTRAY | NC=4 GL=2 CLEN=1 NS=2 | 26 (23) | abc bmc3 | FAIL | 106.3 | 4 |  |  |  |  |  |  |
+| `s2_h2_reqt_e_g_r07` | eg | Q_REQT | 7 | A_ARB A_SEQ A_DONE A_ESLAT A_SEEDWIN A_NORACE A_NOB A_GRAM A_STSREG A_NOSTRAY | NC=4 GL=2 CLEN=1 NS=2 | 26 (23) | abc bmc3 | TIMEOUT | 702.2 |  |  |  |  |  |  |  |
+| `s2_h2_reqt_m_g_r07` | master | Q_REQT | 7 | A_ARB A_SEQ A_DONE A_ESLAT A_SEEDWIN A_NORACE A_NOB A_GRAM A_STSREG A_NOSTRAY | NC=4 GL=2 CLEN=1 NS=2 | 26 (23) | abc bmc3 | STOPPED | 632.9 |  |  |  |  |  |  |  |
+| `s2_h3_ctl_e_g_r22` | eg | Q_REQT ctl:nofips | 22 | A_ARB A_SEQ A_DONE A_ESLAT A_SEEDWIN A_NORACE A_NOB A_GRAM A_FORCE A_NOWAIT A_NOSTRAY A_GBLATE2 A_GBGAP | NC=4 GL=2 CLEN=1 NS=2 | 26 (23) | abc bmc3 | FAIL | 39.3 | 7 |  |  |  |  |  |  |
+| `s2_h3_reqt_e_g_r22` | eg | Q_REQT | 22 | A_ARB A_SEQ A_DONE A_ESLAT A_SEEDWIN A_NORACE A_NOB A_GRAM A_FORCE A_NOWAIT A_NOSTRAY A_GBLATE2 A_GBGAP | NC=4 GL=2 CLEN=1 NS=2 | 26 (23) | abc bmc3 | TIMEOUT | 701.9 |  |  |  |  |  |  |  |
+| `s2_h3_reqt_m_g_r22` | master | Q_REQT | 22 | A_ARB A_SEQ A_DONE A_ESLAT A_SEEDWIN A_NORACE A_NOB A_GRAM A_FORCE A_NOWAIT A_NOSTRAY A_GBLATE2 A_GBGAP | NC=4 GL=2 CLEN=1 NS=2 | 26 (23) | abc bmc3 | STOPPED | 555.3 |  |  |  |  |  |  |  |
 | `s3_g1_reqs_e_g_r16` | eg | Q_REQS | 16 | A_ARB A_SEQ A_DONE A_ESLAT A_SEEDWIN A_NORACE A_NOB A_GRAM A_NOWAIT A_NOSTRAY A_GBLATE2 | NC=5 GL=3 CLEN=1 NS=2 | 34 (31) | abc bmc3 | FAIL | 101.6 | 8 | INVALID REPLAY (no evidence) | ['REQ-16'] | ['S-01'] | TIMEOUT | 2 | [] |
 | `s3_g1_reqs_m_g_r16` | master | Q_REQS | 16 | A_ARB A_SEQ A_DONE A_ESLAT A_SEEDWIN A_NORACE A_NOB A_GRAM A_NOWAIT A_NOSTRAY A_GBLATE2 | NC=5 GL=3 CLEN=1 NS=2 | 34 (31) | abc bmc3 | FAIL | 88.4 | 8 | INVALID REPLAY (no evidence) | ['REQ-16'] | ['S-01', 'S-12', 'S-18'] | TIMEOUT | 2 | [] |
 | `s3_g2_reqs_e_g_r07` | eg | Q_REQS | 7 | A_ARB A_SEQ A_DONE A_ESLAT A_SEEDWIN A_NORACE A_NOB A_GRAM A_STSREG A_NOSTRAY | NC=5 GL=3 CLEN=1 NS=2 | 34 (31) | abc bmc3 | FAIL | 80.2 | 5 | INVALID REPLAY (no evidence) | ['REQ-07'] | ['S-01'] | TIMEOUT | 2 | [] |
@@ -303,4 +350,4 @@
 | `s3_g3_reqs_e_g_r22` | eg | Q_REQS | 22 | A_ARB A_SEQ A_DONE A_ESLAT A_SEEDWIN A_NORACE A_NOB A_GRAM A_FORCE A_NOWAIT A_NOSTRAY A_GBLATE2 | NC=5 GL=3 CLEN=1 NS=2 | 34 (31) | abc bmc3 | FAIL | 82.7 | 8 | SCOREBOARD ESCAPE; L2 FLAGS | ['REQ-22'] | ['S-01', 'S-20', 'S-22'] | ACCEPT | 4 | [] |
 | `s3_g3_reqs_m_g_r22` | master | Q_REQS | 22 | A_ARB A_SEQ A_DONE A_ESLAT A_SEEDWIN A_NORACE A_NOB A_GRAM A_FORCE A_NOWAIT A_NOSTRAY A_GBLATE2 | NC=5 GL=3 CLEN=1 NS=2 | 34 (31) | abc bmc3 | FAIL | 97.1 | 8 | ESCAPE; L2 AND L3 SILENT | ['REQ-22'] | ['S-01', 'S-20', 'S-22'] | ACCEPT | 4 | [] |
 
-VOID runs: none.  Runs: 136; total wall 14354 s.
+VOID runs: none.  Runs: 183; total wall 13758 s.

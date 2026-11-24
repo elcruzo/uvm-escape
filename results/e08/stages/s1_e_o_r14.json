@@ -25,32 +25,37 @@
   "REQ=14"
  ],
  "status": "FAIL",
+ "frames_done": null,
  "sha256_16": {
   "csrng_spec_oracle.sv": "c05cfe7f7c4c9e34",
-  "csrng_checker_eg.sv": "a25698b3d1347b6a",
-  "cs_conf_free.sv": "49698bfe62ffe912"
+  "csrng_checker_eg.sv": "019b609fcc2fd550",
+  "cs_conf_free.sv": "51ca558cbc2a57e4"
  },
- "wall_s": 30.6,
+ "wall_s": 35.6,
  "engine": "abc bmc3",
  "max_lines": 17,
  "checker_dir": "live",
  "witness": {
   "oracle": {
    "spec": [
+    "REQ-05",
     "REQ-14"
    ],
    "silent": [],
    "first": {
-    "REQ-14": 1
+    "REQ-14": 1,
+    "REQ-05": 2
    }
   },
   "oracle_default": {
    "spec": [
+    "REQ-05",
     "REQ-14"
    ],
    "silent": [],
    "first": {
-    "REQ-14": 1
+    "REQ-14": 1,
+    "REQ-05": 2
    }
   },
   "viol_line": 1,
@@ -77,13 +82,16 @@
    "why": [],
    "pending": false,
    "l3": [
-    1
+    1,
+    2
    ],
    "taken": [
     1,
+    2
+   ],
+   "stray_acks": [
     3
    ],
-   "stray_acks": [],
    "last_is_uni": false
   },
   "replay": {
@@ -100,7 +108,8 @@
    ],
    "sva_err": [],
    "seq_err": [
-    "line 1: csrng_rsp_sts = 1 at the acknowledgement the sequence waits for"
+    "line 1: csrng_rsp_sts = 4 at the acknowledgement the sequence waits for",
+    "line 2: csrng_rsp_sts = 1 at the acknowledgement the sequence waits for"
    ],
    "seq_pending": false,
    "sequence_order_ok": true,
@@ -114,14 +123,14 @@
   "items": [
    [
     0,
-    2,
+    0,
     0,
     0
    ],
    [
     2,
-    1,
     3,
+    1,
     0
    ]
   ],
@@ -131,7 +140,7 @@
     "S-01"
    ],
    "completed": true,
-   "lines": 78
+   "lines": 16
   },
   "would_time_out": false,
   "escape": true,

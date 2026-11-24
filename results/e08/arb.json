@@ -1,16 +1,17 @@
 {
  "master": {
-  "n": 40,
+  "n": 20,
   "agg": {
    "rtl": {
-    "n": 40,
-    "accept": 40,
+    "n": 20,
+    "accept": 20,
     "reject": 0,
+    "timeout": 0,
     "invalid": 0,
     "spec_viol": 0,
     "n_compared": [
      4,
-     39
+     37
     ],
     "n_ignored": [
      0,
@@ -18,9 +19,10 @@
     ]
    },
    "rtl_arb1": {
-    "n": 40,
-    "accept": 40,
+    "n": 20,
+    "accept": 0,
     "reject": 0,
+    "timeout": 20,
     "invalid": 0,
     "spec_viol": 0,
     "n_compared": [
@@ -33,9 +35,10 @@
     ]
    },
    "rtl_arb2": {
-    "n": 40,
-    "accept": 40,
+    "n": 20,
+    "accept": 0,
     "reject": 0,
+    "timeout": 20,
     "invalid": 0,
     "spec_viol": 0,
     "n_compared": [
@@ -48,9 +51,10 @@
     ]
    },
    "rtl_arb3": {
-    "n": 40,
+    "n": 20,
     "accept": 0,
-    "reject": 40,
+    "reject": 20,
+    "timeout": 0,
     "invalid": 0,
     "spec_viol": 0,
     "n_compared": [
@@ -63,14 +67,15 @@
     ]
    },
    "word_missing": {
-    "n": 39,
+    "n": 19,
     "accept": 0,
-    "reject": 39,
+    "reject": 19,
+    "timeout": 0,
     "invalid": 0,
-    "spec_viol": 39,
+    "spec_viol": 19,
     "n_compared": [
      5,
-     12
+     11
     ],
     "n_ignored": [
      0,
@@ -78,11 +83,12 @@
     ]
    },
    "word_missing_arb1": {
-    "n": 39,
-    "accept": 35,
-    "reject": 4,
+    "n": 19,
+    "accept": 0,
+    "reject": 3,
+    "timeout": 16,
     "invalid": 0,
-    "spec_viol": 39,
+    "spec_viol": 19,
     "n_compared": [
      1,
      11
@@ -93,14 +99,15 @@
     ]
    },
    "sts_wrong_held": {
-    "n": 38,
+    "n": 19,
     "accept": 0,
-    "reject": 38,
+    "reject": 19,
+    "timeout": 0,
     "invalid": 0,
-    "spec_viol": 38,
+    "spec_viol": 19,
     "n_compared": [
-     3,
-     38
+     4,
+     23
     ],
     "n_ignored": [
      0,
@@ -108,11 +115,12 @@
     ]
    },
    "sts_wrong_held_arb1": {
-    "n": 38,
-    "accept": 36,
-    "reject": 2,
+    "n": 19,
+    "accept": 0,
+    "reject": 1,
+    "timeout": 18,
     "invalid": 0,
-    "spec_viol": 38,
+    "spec_viol": 19,
     "n_compared": [
      1,
      23
@@ -123,11 +131,12 @@
     ]
    },
    "fips_wrong": {
-    "n": 40,
+    "n": 20,
     "accept": 0,
-    "reject": 40,
+    "reject": 20,
+    "timeout": 0,
     "invalid": 0,
-    "spec_viol": 5,
+    "spec_viol": 2,
     "n_compared": [
      3,
      33
@@ -138,11 +147,12 @@
     ]
    },
    "fips_wrong_arb1": {
-    "n": 40,
-    "accept": 38,
-    "reject": 2,
+    "n": 20,
+    "accept": 0,
+    "reject": 1,
+    "timeout": 19,
     "invalid": 0,
-    "spec_viol": 5,
+    "spec_viol": 2,
     "n_compared": [
      1,
      28
@@ -153,9 +163,10 @@
     ]
    },
    "bit_flip": {
-    "n": 40,
+    "n": 20,
     "accept": 0,
-    "reject": 40,
+    "reject": 20,
+    "timeout": 0,
     "invalid": 0,
     "spec_viol": 0,
     "n_compared": [
@@ -168,9 +179,10 @@
     ]
    },
    "bit_flip_arb1": {
-    "n": 40,
-    "accept": 38,
-    "reject": 2,
+    "n": 20,
+    "accept": 0,
+    "reject": 1,
+    "timeout": 19,
     "invalid": 0,
     "spec_viol": 0,
     "n_compared": [
@@ -196,7 +208,7 @@
      "report": ""
     },
     "rtl_arb1": {
-     "verdict": "ACCEPT",
+     "verdict": "TIMEOUT",
      "n_compared": 1,
      "n_ignored": 5,
      "n_items": 6,
@@ -204,7 +216,7 @@
      "report": ""
     },
     "rtl_arb2": {
-     "verdict": "ACCEPT",
+     "verdict": "TIMEOUT",
      "n_compared": 1,
      "n_ignored": 5,
      "n_items": 6,
@@ -230,7 +242,7 @@
      "report": "board file=csrng_scoreboard.sv:682 orig_line=678 msg=Check failed cs_item[app].genbits_q[i] == prd_genbits_q[app][i] (0 [0x0] vs 85093382704"
     },
     "word_missing_arb1": {
-     "verdict": "ACCEPT",
+     "verdict": "TIMEOUT",
      "n_compared": 1,
      "n_ignored": 5,
      "n_items": 6,
@@ -250,7 +262,7 @@
      "report": "board file=csrng_scoreboard.sv:647 orig_line=643 msg=Check failed cs_item[app].status == cmd_sts[app] (1 [0x1] vs 0 [0x0])  "
     },
     "sts_wrong_held_arb1": {
-     "verdict": "ACCEPT",
+     "verdict": "TIMEOUT",
      "n_compared": 1,
      "n_ignored": 5,
      "n_items": 6,
@@ -268,7 +280,7 @@
      "report": "board file=csrng_scoreboard.sv:684 orig_line=680 msg=Check failed cs_item[app].fips_q[i] == cfg.compliance[app] (0 [0x0] vs 1 [0x1])  "
     },
     "fips_wrong_arb1": {
-     "verdict": "ACCEPT",
+     "verdict": "TIMEOUT",
      "n_compared": 1,
      "n_ignored": 5,
      "n_items": 6,
@@ -284,7 +296,7 @@
      "report": "board file=csrng_scoreboard.sv:682 orig_line=678 msg=Check failed cs_item[app].genbits_q[i] == prd_genbits_q[app][i] (2171502470621859530060"
     },
     "bit_flip_arb1": {
-     "verdict": "ACCEPT",
+     "verdict": "TIMEOUT",
      "n_compared": 1,
      "n_ignored": 5,
      "n_items": 6,
@@ -304,7 +316,7 @@
      "report": ""
     },
     "rtl_arb1": {
-     "verdict": "ACCEPT",
+     "verdict": "TIMEOUT",
      "n_compared": 1,
      "n_ignored": 7,
      "n_items": 8,
@@ -312,7 +324,7 @@
      "report": ""
     },
     "rtl_arb2": {
-     "verdict": "ACCEPT",
+     "verdict": "TIMEOUT",
      "n_compared": 1,
      "n_ignored": 7,
      "n_items": 8,
@@ -338,7 +350,7 @@
      "report": "board file=csrng_scoreboard.sv:682 orig_line=678 msg=Check failed cs_item[app].genbits_q[i] == prd_genbits_q[app][i] (0 [0x0] vs 21145328784"
     },
     "word_missing_arb1": {
-     "verdict": "ACCEPT",
+     "verdict": "TIMEOUT",
      "n_compared": 1,
      "n_ignored": 7,
      "n_items": 8,
@@ -359,7 +371,7 @@
      "report": "board file=csrng_scoreboard.sv:647 orig_line=643 msg=Check failed cs_item[app].status == cmd_sts[app] (1 [0x1] vs 0 [0x0])  "
     },
     "sts_wrong_held_arb1": {
-     "verdict": "ACCEPT",
+     "verdict": "TIMEOUT",
      "n_compared": 1,
      "n_ignored": 7,
      "n_items": 8,
@@ -378,7 +390,7 @@
      "report": "board file=csrng_scoreboard.sv:684 orig_line=680 msg=Check failed cs_item[app].fips_q[i] == cfg.compliance[app] (1 [0x1] vs 0 [0x0])  "
     },
     "fips_wrong_arb1": {
-     "verdict": "ACCEPT",
+     "verdict": "TIMEOUT",
      "n_compared": 1,
      "n_ignored": 7,
      "n_items": 8,
@@ -394,7 +406,7 @@
      "report": "board file=csrng_scoreboard.sv:682 orig_line=678 msg=Check failed cs_item[app].genbits_q[i] == prd_genbits_q[app][i] (2558048885261715149000"
     },
     "bit_flip_arb1": {
-     "verdict": "ACCEPT",
+     "verdict": "TIMEOUT",
      "n_compared": 1,
      "n_ignored": 7,
      "n_items": 8,
@@ -414,7 +426,7 @@
      "report": ""
     },
     "rtl_arb1": {
-     "verdict": "ACCEPT",
+     "verdict": "TIMEOUT",
      "n_compared": 1,
      "n_ignored": 7,
      "n_items": 8,
@@ -422,7 +434,7 @@
      "report": ""
     },
     "rtl_arb2": {
-     "verdict": "ACCEPT",
+     "verdict": "TIMEOUT",
      "n_compared": 1,
      "n_ignored": 7,
      "n_items": 8,
@@ -448,7 +460,7 @@
      "report": "board file=csrng_scoreboard.sv:682 orig_line=678 msg=Check failed cs_item[app].genbits_q[i] == prd_genbits_q[app][i] (0 [0x0] vs 18052916737"
     },
     "word_missing_arb1": {
-     "verdict": "ACCEPT",
+     "verdict": "TIMEOUT",
      "n_compared": 1,
      "n_ignored": 7,
      "n_items": 8,
@@ -469,7 +481,7 @@
      "report": "board file=csrng_scoreboard.sv:647 orig_line=643 msg=Check failed cs_item[app].status == cmd_sts[app] (1 [0x1] vs 0 [0x0])  "
     },
     "sts_wrong_held_arb1": {
-     "verdict": "ACCEPT",
+     "verdict": "TIMEOUT",
      "n_compared": 1,
      "n_ignored": 7,
      "n_items": 8,
@@ -488,7 +500,7 @@
      "report": "eboard file=csrng_scoreboard.sv:684 orig_line=680 msg=Check failed cs_item[app].fips_q[i] == cfg.compliance[app] (0 [0x0] vs 1 [0x1])  "
     },
     "fips_wrong_arb1": {
-     "verdict": "ACCEPT",
+     "verdict": "TIMEOUT",
      "n_compared": 1,
      "n_ignored": 7,
      "n_items": 8,
@@ -504,7 +516,7 @@
      "report": "eboard file=csrng_scoreboard.sv:682 orig_line=678 msg=Check failed cs_item[app].genbits_q[i] == prd_genbits_q[app][i] (132785886000157432435"
     },
     "bit_flip_arb1": {
-     "verdict": "ACCEPT",
+     "verdict": "TIMEOUT",
      "n_compared": 1,
      "n_ignored": 7,
      "n_items": 8,
@@ -524,7 +536,7 @@
      "report": ""
     },
     "rtl_arb1": {
-     "verdict": "ACCEPT",
+     "verdict": "TIMEOUT",
      "n_compared": 1,
      "n_ignored": 2,
      "n_items": 3,
@@ -532,7 +544,7 @@
      "report": ""
     },
     "rtl_arb2": {
-     "verdict": "ACCEPT",
+     "verdict": "TIMEOUT",
      "n_compared": 1,
      "n_ignored": 2,
      "n_items": 3,
@@ -558,7 +570,7 @@
      "report": "board file=csrng_scoreboard.sv:682 orig_line=678 msg=Check failed cs_item[app].genbits_q[i] == prd_genbits_q[app][i] (0 [0x0] vs 26161707372"
     },
     "word_missing_arb1": {
-     "verdict": "ACCEPT",
+     "verdict": "TIMEOUT",
      "n_compared": 1,
      "n_ignored": 2,
      "n_items": 3,
@@ -579,7 +591,7 @@
      "report": "board file=csrng_scoreboard.sv:647 orig_line=643 msg=Check failed cs_item[app].status == cmd_sts[app] (1 [0x1] vs 0 [0x0])  "
     },
     "sts_wrong_held_arb1": {
-     "verdict": "ACCEPT",
+     "verdict": "TIMEOUT",
      "n_compared": 1,
      "n_ignored": 2,
      "n_items": 3,
@@ -600,7 +612,7 @@
      "report": "board file=csrng_scoreboard.sv:684 orig_line=680 msg=Check failed cs_item[app].fips_q[i] == cfg.compliance[app] (0 [0x0] vs 1 [0x1])  "
     },
     "fips_wrong_arb1": {
-     "verdict": "ACCEPT",
+     "verdict": "TIMEOUT",
      "n_compared": 1,
      "n_ignored": 2,
      "n_items": 3,
@@ -618,7 +630,7 @@
      "report": "board file=csrng_scoreboard.sv:682 orig_line=678 msg=Check failed cs_item[app].genbits_q[i] == prd_genbits_q[app][i] (2616170737292578260561"
     },
     "bit_flip_arb1": {
-     "verdict": "ACCEPT",
+     "verdict": "TIMEOUT",
      "n_compared": 1,
      "n_ignored": 2,
      "n_items": 3,
@@ -638,7 +650,7 @@
      "report": ""
     },
     "rtl_arb1": {
-     "verdict": "ACCEPT",
+     "verdict": "TIMEOUT",
      "n_compared": 1,
      "n_ignored": 6,
      "n_items": 7,
@@ -646,7 +658,7 @@
      "report": ""
     },
     "rtl_arb2": {
-     "verdict": "ACCEPT",
+     "verdict": "TIMEOUT",
      "n_compared": 1,
      "n_ignored": 6,
      "n_items": 7,
@@ -672,7 +684,7 @@
      "report": "board file=csrng_scoreboard.sv:682 orig_line=678 msg=Check failed cs_item[app].genbits_q[i] == prd_genbits_q[app][i] (0 [0x0] vs 29330809729"
     },
     "word_missing_arb1": {
-     "verdict": "ACCEPT",
+     "verdict": "TIMEOUT",
      "n_compared": 1,
      "n_ignored": 6,
      "n_items": 7,
@@ -692,7 +704,7 @@
      "report": "board file=csrng_scoreboard.sv:647 orig_line=643 msg=Check failed cs_item[app].status == cmd_sts[app] (1 [0x1] vs 0 [0x0])  "
     },
     "sts_wrong_held_arb1": {
-     "verdict": "ACCEPT",
+     "verdict": "TIMEOUT",
      "n_compared": 1,
      "n_ignored": 6,
      "n_items": 7,
@@ -710,7 +722,7 @@
      "report": "board file=csrng_scoreboard.sv:684 orig_line=680 msg=Check failed cs_item[app].fips_q[i] == cfg.compliance[app] (0 [0x0] vs 1 [0x1])  "
     },
     "fips_wrong_arb1": {
-     "verdict": "ACCEPT",
+     "verdict": "TIMEOUT",
      "n_compared": 1,
      "n_ignored": 6,
      "n_items": 7,
@@ -726,7 +738,7 @@
      "report": "board file=csrng_scoreboard.sv:682 orig_line=678 msg=Check failed cs_item[app].genbits_q[i] == prd_genbits_q[app][i] (1389858446874877102212"
     },
     "bit_flip_arb1": {
-     "verdict": "ACCEPT",
+     "verdict": "TIMEOUT",
      "n_compared": 1,
      "n_ignored": 6,
      "n_items": 7,
@@ -746,7 +758,7 @@
      "report": ""
     },
     "rtl_arb1": {
-     "verdict": "ACCEPT",
+     "verdict": "TIMEOUT",
      "n_compared": 1,
      "n_ignored": 1,
      "n_items": 2,
@@ -754,7 +766,7 @@
      "report": ""
     },
     "rtl_arb2": {
-     "verdict": "ACCEPT",
+     "verdict": "TIMEOUT",
      "n_compared": 1,
      "n_ignored": 1,
      "n_items": 2,
@@ -780,7 +792,7 @@
      "report": "board file=csrng_scoreboard.sv:682 orig_line=678 msg=Check failed cs_item[app].genbits_q[i] == prd_genbits_q[app][i] (0 [0x0] vs 36840861458"
     },
     "word_missing_arb1": {
-     "verdict": "ACCEPT",
+     "verdict": "TIMEOUT",
      "n_compared": 1,
      "n_ignored": 1,
      "n_items": 2,
@@ -798,7 +810,7 @@
      "report": "board file=csrng_scoreboard.sv:684 orig_line=680 msg=Check failed cs_item[app].fips_q[i] == cfg.compliance[app] (0 [0x0] vs 1 [0x1])  "
     },
     "fips_wrong_arb1": {
-     "verdict": "ACCEPT",
+     "verdict": "TIMEOUT",
      "n_compared": 1,
      "n_ignored": 1,
      "n_items": 2,
@@ -814,7 +826,7 @@
      "report": "board file=csrng_scoreboard.sv:682 orig_line=678 msg=Check failed cs_item[app].genbits_q[i] == prd_genbits_q[app][i] (3684086145879279099630"
     },
     "bit_flip_arb1": {
-     "verdict": "ACCEPT",
+     "verdict": "TIMEOUT",
      "n_compared": 1,
      "n_ignored": 1,
      "n_items": 2,
@@ -834,7 +846,7 @@
      "report": ""
     },
     "rtl_arb1": {
-     "verdict": "ACCEPT",
+     "verdict": "TIMEOUT",
      "n_compared": 1,
      "n_ignored": 4,
      "n_items": 5,
@@ -842,7 +854,7 @@
      "report": ""
     },
     "rtl_arb2": {
-     "verdict": "ACCEPT",
+     "verdict": "TIMEOUT",
      "n_compared": 1,
      "n_ignored": 4,
      "n_items": 5,
@@ -868,7 +880,7 @@
      "report": "board file=csrng_scoreboard.sv:682 orig_line=678 msg=Check failed cs_item[app].genbits_q[i] == prd_genbits_q[app][i] (0 [0x0] vs 15451753405"
     },
     "word_missing_arb1": {
-     "verdict": "ACCEPT",
+     "verdict": "TIMEOUT",
      "n_compared": 1,
      "n_ignored": 4,
      "n_items": 5,
@@ -889,7 +901,7 @@
      "report": "board file=csrng_scoreboard.sv:647 orig_line=643 msg=Check failed cs_item[app].status == cmd_sts[app] (1 [0x1] vs 0 [0x0])  "
     },
     "sts_wrong_held_arb1": {
-     "verdict": "ACCEPT",
+     "verdict": "TIMEOUT",
      "n_compared": 1,
      "n_ignored": 4,
      "n_items": 5,
@@ -908,7 +920,7 @@
      "report": "board file=csrng_scoreboard.sv:684 orig_line=680 msg=Check failed cs_item[app].fips_q[i] == cfg.compliance[app] (1 [0x1] vs 0 [0x0])  "
     },
     "fips_wrong_arb1": {
-     "verdict": "ACCEPT",
+     "verdict": "TIMEOUT",
      "n_compared": 1,
      "n_ignored": 4,
      "n_items": 5,
@@ -924,7 +936,7 @@
      "report": "board file=csrng_scoreboard.sv:682 orig_line=678 msg=Check failed cs_item[app].genbits_q[i] == prd_genbits_q[app][i] (1545175340550347687211"
     },
     "bit_flip_arb1": {
-     "verdict": "ACCEPT",
+     "verdict": "TIMEOUT",
      "n_compared": 1,
      "n_ignored": 4,
      "n_items": 5,
@@ -944,7 +956,7 @@
      "report": ""
     },
     "rtl_arb1": {
-     "verdict": "ACCEPT",
+     "verdict": "TIMEOUT",
      "n_compared": 1,
      "n_ignored": 5,
      "n_items": 6,
@@ -952,7 +964,7 @@
      "report": ""
     },
     "rtl_arb2": {
-     "verdict": "ACCEPT",
+     "verdict": "TIMEOUT",
      "n_compared": 1,
      "n_ignored": 5,
      "n_items": 6,
@@ -978,7 +990,7 @@
      "report": "board file=csrng_scoreboard.sv:682 orig_line=678 msg=Check failed cs_item[app].genbits_q[i] == prd_genbits_q[app][i] (0 [0x0] vs 17728358834"
     },
     "word_missing_arb1": {
-     "verdict": "ACCEPT",
+     "verdict": "TIMEOUT",
      "n_compared": 1,
      "n_ignored": 5,
      "n_items": 6,
@@ -999,7 +1011,7 @@
      "report": "board file=csrng_scoreboard.sv:647 orig_line=643 msg=Check failed cs_item[app].status == cmd_sts[app] (1 [0x1] vs 0 [0x0])  "
     },
     "sts_wrong_held_arb1": {
-     "verdict": "ACCEPT",
+     "verdict": "TIMEOUT",
      "n_compared": 1,
      "n_ignored": 5,
      "n_items": 6,
@@ -1018,7 +1030,7 @@
      "report": "board file=csrng_scoreboard.sv:684 orig_line=680 msg=Check failed cs_item[app].fips_q[i] == cfg.compliance[app] (1 [0x1] vs 0 [0x0])  "
     },
     "fips_wrong_arb1": {
-     "verdict": "ACCEPT",
+     "verdict": "TIMEOUT",
      "n_compared": 1,
      "n_ignored": 5,
      "n_items": 6,
@@ -1034,7 +1046,7 @@
      "report": "board file=csrng_scoreboard.sv:682 orig_line=678 msg=Check failed cs_item[app].genbits_q[i] == prd_genbits_q[app][i] (2084669924981741966592"
     },
     "bit_flip_arb1": {
-     "verdict": "ACCEPT",
+     "verdict": "TIMEOUT",
      "n_compared": 1,
      "n_ignored": 5,
      "n_items": 6,
@@ -1054,7 +1066,7 @@
      "report": ""
     },
     "rtl_arb1": {
-     "verdict": "ACCEPT",
+     "verdict": "TIMEOUT",
      "n_compared": 12,
      "n_ignored": 2,
      "n_items": 6,
@@ -1062,7 +1074,7 @@
      "report": ""
     },
     "rtl_arb2": {
-     "verdict": "ACCEPT",
+     "verdict": "TIMEOUT",
      "n_compared": 12,
      "n_ignored": 2,
      "n_items": 6,
@@ -1108,7 +1120,7 @@
      "report": "board file=csrng_scoreboard.sv:647 orig_line=643 msg=Check failed cs_item[app].status == cmd_sts[app] (1 [0x1] vs 0 [0x0])  "
     },
     "sts_wrong_held_arb1": {
-     "verdict": "ACCEPT",
+     "verdict": "TIMEOUT",
      "n_compared": 12,
      "n_ignored": 2,
      "n_items": 6,
@@ -1126,7 +1138,7 @@
      "report": "board file=csrng_scoreboard.sv:684 orig_line=680 msg=Check failed cs_item[app].fips_q[i] == cfg.compliance[app] (0 [0x0] vs 1 [0x1])  "
     },
     "fips_wrong_arb1": {
-     "verdict": "ACCEPT",
+     "verdict": "TIMEOUT",
      "n_compared": 12,
      "n_ignored": 2,
      "n_items": 6,
@@ -1142,7 +1154,7 @@
      "report": "board file=csrng_scoreboard.sv:682 orig_line=678 msg=Check failed cs_item[app].genbits_q[i] == prd_genbits_q[app][i] (3363723510075519107742"
     },
     "bit_flip_arb1": {
-     "verdict": "ACCEPT",
+     "verdict": "TIMEOUT",
      "n_compared": 12,
      "n_ignored": 2,
      "n_items": 6,
@@ -1162,7 +1174,7 @@
      "report": ""
     },
     "rtl_arb1": {
-     "verdict": "ACCEPT",
+     "verdict": "TIMEOUT",
      "n_compared": 1,
      "n_ignored": 5,
      "n_items": 6,
@@ -1170,7 +1182,7 @@
      "report": ""
     },
     "rtl_arb2": {
-     "verdict": "ACCEPT",
+     "verdict": "TIMEOUT",
      "n_compared": 1,
      "n_ignored": 5,
      "n_items": 6,
@@ -1196,7 +1208,7 @@
      "report": "board file=csrng_scoreboard.sv:682 orig_line=678 msg=Check failed cs_item[app].genbits_q[i] == prd_genbits_q[app][i] (0 [0x0] vs 33681222051"
     },
     "word_missing_arb1": {
-     "verdict": "ACCEPT",
+     "verdict": "TIMEOUT",
      "n_compared": 1,
      "n_ignored": 5,
      "n_items": 6,
@@ -1216,7 +1228,7 @@
      "report": "board file=csrng_scoreboard.sv:647 orig_line=643 msg=Check failed cs_item[app].status == cmd_sts[app] (1 [0x1] vs 0 [0x0])  "
     },
     "sts_wrong_held_arb1": {
-     "verdict": "ACCEPT",
+     "verdict": "TIMEOUT",
      "n_compared": 1,
      "n_ignored": 5,
      "n_items": 6,
@@ -1234,7 +1246,7 @@
      "report": "board file=csrng_scoreboard.sv:684 orig_line=680 msg=Check failed cs_item[app].fips_q[i] == cfg.compliance[app] (1 [0x1] vs 0 [0x0])  "
     },
     "fips_wrong_arb1": {
-     "verdict": "ACCEPT",
+     "verdict": "TIMEOUT",
      "n_compared": 1,
      "n_ignored": 5,
      "n_items": 6,
@@ -1250,7 +1262,7 @@
      "report": "board file=csrng_scoreboard.sv:682 orig_line=678 msg=Check failed cs_item[app].genbits_q[i] == prd_genbits_q[app][i] (1062018771727240926799"
     },
     "bit_flip_arb1": {
-     "verdict": "ACCEPT",
+     "verdict": "TIMEOUT",
      "n_compared": 1,
      "n_ignored": 5,
      "n_items": 6,
@@ -1270,7 +1282,7 @@
      "report": ""
     },
     "rtl_arb1": {
-     "verdict": "ACCEPT",
+     "verdict": "TIMEOUT",
      "n_compared": 1,
      "n_ignored": 4,
      "n_items": 5,
@@ -1278,7 +1290,7 @@
      "report": ""
     },
     "rtl_arb2": {
-     "verdict": "ACCEPT",
+     "verdict": "TIMEOUT",
      "n_compared": 1,
      "n_ignored": 4,
      "n_items": 5,
@@ -1304,7 +1316,7 @@
      "report": "board file=csrng_scoreboard.sv:682 orig_line=678 msg=Check failed cs_item[app].genbits_q[i] == prd_genbits_q[app][i] (0 [0x0] vs 81546610317"
     },
     "word_missing_arb1": {
-     "verdict": "ACCEPT",
+     "verdict": "TIMEOUT",
      "n_compared": 1,
      "n_ignored": 4,
      "n_items": 5,
@@ -1324,7 +1336,7 @@
      "report": "board file=csrng_scoreboard.sv:647 orig_line=643 msg=Check failed cs_item[app].status == cmd_sts[app] (1 [0x1] vs 0 [0x0])  "
     },
     "sts_wrong_held_arb1": {
-     "verdict": "ACCEPT",
+     "verdict": "TIMEOUT",
      "n_compared": 1,
      "n_ignored": 4,
      "n_items": 5,
@@ -1342,7 +1354,7 @@
      "report": "board file=csrng_scoreboard.sv:684 orig_line=680 msg=Check failed cs_item[app].fips_q[i] == cfg.compliance[app] (0 [0x0] vs 1 [0x1])  "
     },
     "fips_wrong_arb1": {
-     "verdict": "ACCEPT",
+     "verdict": "TIMEOUT",
      "n_compared": 1,
      "n_ignored": 4,
      "n_items": 5,
@@ -1358,7 +1370,7 @@
      "report": "board file=csrng_scoreboard.sv:682 orig_line=678 msg=Check failed cs_item[app].genbits_q[i] == prd_genbits_q[app][i] (8154661031793877429313"
     },
     "bit_flip_arb1": {
-     "verdict": "ACCEPT",
+     "verdict": "TIMEOUT",
      "n_compared": 1,
      "n_ignored": 4,
      "n_items": 5,
@@ -1378,7 +1390,7 @@
      "report": ""
     },
     "rtl_arb1": {
-     "verdict": "ACCEPT",
+     "verdict": "TIMEOUT",
      "n_compared": 1,
      "n_ignored": 5,
      "n_items": 6,
@@ -1386,7 +1398,7 @@
      "report": ""
     },
     "rtl_arb2": {
-     "verdict": "ACCEPT",
+     "verdict": "TIMEOUT",
      "n_compared": 1,
      "n_ignored": 5,
      "n_items": 6,
@@ -1412,7 +1424,7 @@
      "report": "board file=csrng_scoreboard.sv:682 orig_line=678 msg=Check failed cs_item[app].genbits_q[i] == prd_genbits_q[app][i] (0 [0x0] vs 57197643164"
     },
     "word_missing_arb1": {
-     "verdict": "ACCEPT",
+     "verdict": "TIMEOUT",
      "n_compared": 1,
      "n_ignored": 5,
      "n_items": 6,
@@ -1432,7 +1444,7 @@
      "report": "board file=csrng_scoreboard.sv:647 orig_line=643 msg=Check failed cs_item[app].status == cmd_sts[app] (1 [0x1] vs 0 [0x0])  "
     },
     "sts_wrong_held_arb1": {
-     "verdict": "ACCEPT",
+     "verdict": "TIMEOUT",
      "n_compared": 1,
      "n_ignored": 5,
      "n_items": 6,
@@ -1450,7 +1462,7 @@
      "report": "board file=csrng_scoreboard.sv:684 orig_line=680 msg=Check failed cs_item[app].fips_q[i] == cfg.compliance[app] (0 [0x0] vs 1 [0x1])  "
     },
     "fips_wrong_arb1": {
-     "verdict": "ACCEPT",
+     "verdict": "TIMEOUT",
      "n_compared": 1,
      "n_ignored": 5,
      "n_items": 6,
@@ -1466,7 +1478,7 @@
      "report": "board file=csrng_scoreboard.sv:682 orig_line=678 msg=Check failed cs_item[app].genbits_q[i] == prd_genbits_q[app][i] (3352549873888121886442"
     },
     "bit_flip_arb1": {
-     "verdict": "ACCEPT",
+     "verdict": "TIMEOUT",
      "n_compared": 1,
      "n_ignored": 5,
      "n_items": 6,
@@ -1486,7 +1498,7 @@
      "report": ""
     },
     "rtl_arb1": {
-     "verdict": "ACCEPT",
+     "verdict": "TIMEOUT",
      "n_compared": 1,
      "n_ignored": 6,
      "n_items": 7,
@@ -1494,7 +1506,7 @@
      "report": ""
     },
     "rtl_arb2": {
-     "verdict": "ACCEPT",
+     "verdict": "TIMEOUT",
      "n_compared": 1,
      "n_ignored": 6,
      "n_items": 7,
@@ -1520,7 +1532,7 @@
      "report": "board file=csrng_scoreboard.sv:682 orig_line=678 msg=Check failed cs_item[app].genbits_q[i] == prd_genbits_q[app][i] (0 [0x0] vs 29649797630"
     },
     "word_missing_arb1": {
-     "verdict": "ACCEPT",
+     "verdict": "TIMEOUT",
      "n_compared": 1,
      "n_ignored": 6,
      "n_items": 7,
@@ -1540,7 +1552,7 @@
      "report": "eboard file=csrng_scoreboard.sv:647 orig_line=643 msg=Check failed cs_item[app].status == cmd_sts[app] (1 [0x1] vs 0 [0x0])  "
     },
     "sts_wrong_held_arb1": {
-     "verdict": "ACCEPT",
+     "verdict": "TIMEOUT",
      "n_compared": 1,
      "n_ignored": 6,
      "n_items": 7,
@@ -1558,7 +1570,7 @@
      "report": "eboard file=csrng_scoreboard.sv:684 orig_line=680 msg=Check failed cs_item[app].fips_q[i] == cfg.compliance[app] (1 [0x1] vs 0 [0x0])  "
     },
     "fips_wrong_arb1": {
-     "verdict": "ACCEPT",
+     "verdict": "TIMEOUT",
      "n_compared": 1,
      "n_ignored": 6,
      "n_items": 7,
@@ -1574,7 +1586,7 @@
      "report": "eboard file=csrng_scoreboard.sv:682 orig_line=678 msg=Check failed cs_item[app].genbits_q[i] == prd_genbits_q[app][i] (226702269029848783771"
     },
     "bit_flip_arb1": {
-     "verdict": "ACCEPT",
+     "verdict": "TIMEOUT",
      "n_compared": 1,
      "n_ignored": 6,
      "n_items": 7,
@@ -1594,7 +1606,7 @@
      "report": ""
     },
     "rtl_arb1": {
-     "verdict": "ACCEPT",
+     "verdict": "TIMEOUT",
      "n_compared": 2,
      "n_ignored": 3,
      "n_items": 5,
@@ -1602,7 +1614,7 @@
      "report": ""
     },
     "rtl_arb2": {
-     "verdict": "ACCEPT",
+     "verdict": "TIMEOUT",
      "n_compared": 2,
      "n_ignored": 3,
      "n_items": 5,
@@ -1628,7 +1640,7 @@
      "report": "board file=csrng_scoreboard.sv:682 orig_line=678 msg=Check failed cs_item[app].genbits_q[i] == prd_genbits_q[app][i] (0 [0x0] vs 16125173263"
     },
     "word_missing_arb1": {
-     "verdict": "ACCEPT",
+     "verdict": "TIMEOUT",
      "n_compared": 2,
      "n_ignored": 3,
      "n_items": 5,
@@ -1648,7 +1660,7 @@
      "report": "board file=csrng_scoreboard.sv:647 orig_line=643 msg=Check failed cs_item[app].status == cmd_sts[app] (1 [0x1] vs 0 [0x0])  "
     },
     "sts_wrong_held_arb1": {
-     "verdict": "ACCEPT",
+     "verdict": "TIMEOUT",
      "n_compared": 2,
      "n_ignored": 3,
      "n_items": 5,
@@ -1666,7 +1678,7 @@
      "report": "board file=csrng_scoreboard.sv:684 orig_line=680 msg=Check failed cs_item[app].fips_q[i] == cfg.compliance[app] (0 [0x0] vs 1 [0x1])  "
     },
     "fips_wrong_arb1": {
-     "verdict": "ACCEPT",
+     "verdict": "TIMEOUT",
      "n_compared": 2,
      "n_ignored": 3,
      "n_items": 5,
@@ -1682,7 +1694,7 @@
      "report": "board file=csrng_scoreboard.sv:682 orig_line=678 msg=Check failed cs_item[app].genbits_q[i] == prd_genbits_q[app][i] (7442492381729684796618"
     },
     "bit_flip_arb1": {
-     "verdict": "ACCEPT",
+     "verdict": "TIMEOUT",
      "n_compared": 2,
      "n_ignored": 3,
      "n_items": 5,
@@ -1702,7 +1714,7 @@
      "report": ""
     },
     "rtl_arb1": {
-     "verdict": "ACCEPT",
+     "verdict": "TIMEOUT",
      "n_compared": 1,
      "n_ignored": 2,
      "n_items": 3,
@@ -1710,7 +1722,7 @@
      "report": ""
     },
     "rtl_arb2": {
-     "verdict": "ACCEPT",
+     "verdict": "TIMEOUT",
      "n_compared": 1,
      "n_ignored": 2,
      "n_items": 3,
@@ -1737,7 +1749,7 @@
      "report": "board file=csrng_scoreboard.sv:647 orig_line=643 msg=Check failed cs_item[app].status == cmd_sts[app] (1 [0x1] vs 0 [0x0])  "
     },
     "sts_wrong_held_arb1": {
-     "verdict": "ACCEPT",
+     "verdict": "TIMEOUT",
      "n_compared": 1,
      "n_ignored": 2,
      "n_items": 3,
@@ -1756,7 +1768,7 @@
      "report": "oard file=csrng_scoreboard.sv:684 orig_line=680 msg=Check failed cs_item[app].fips_q[i] == cfg.compliance[app] (1 [0x1] vs 0 [0x0])  "
     },
     "fips_wrong_arb1": {
-     "verdict": "ACCEPT",
+     "verdict": "TIMEOUT",
      "n_compared": 1,
      "n_ignored": 2,
      "n_items": 3,
@@ -1772,7 +1784,7 @@
      "report": "oard file=csrng_scoreboard.sv:682 orig_line=678 msg=Check failed cs_item[app].genbits_q[i] == prd_genbits_q[app][i] (25167949528757736914591"
     },
     "bit_flip_arb1": {
-     "verdict": "ACCEPT",
+     "verdict": "TIMEOUT",
      "n_compared": 1,
      "n_ignored": 2,
      "n_items": 3,
@@ -1792,7 +1804,7 @@
      "report": ""
     },
     "rtl_arb1": {
-     "verdict": "ACCEPT",
+     "verdict": "TIMEOUT",
      "n_compared": 9,
      "n_ignored": 4,
      "n_items": 7,
@@ -1800,7 +1812,7 @@
      "report": ""
     },
     "rtl_arb2": {
-     "verdict": "ACCEPT",
+     "verdict": "TIMEOUT",
      "n_compared": 9,
      "n_ignored": 4,
      "n_items": 7,
@@ -1847,7 +1859,7 @@
      "report": "board file=csrng_scoreboard.sv:647 orig_line=643 msg=Check failed cs_item[app].status == cmd_sts[app] (1 [0x1] vs 0 [0x0])  "
     },
     "sts_wrong_held_arb1": {
-     "verdict": "ACCEPT",
+     "verdict": "TIMEOUT",
      "n_compared": 9,
      "n_ignored": 4,
      "n_items": 7,
@@ -1866,7 +1878,7 @@
      "report": "board file=csrng_scoreboard.sv:684 orig_line=680 msg=Check failed cs_item[app].fips_q[i] == cfg.compliance[app] (0 [0x0] vs 1 [0x1])  "
     },
     "fips_wrong_arb1": {
-     "verdict": "ACCEPT",
+     "verdict": "TIMEOUT",
      "n_compared": 9,
      "n_ignored": 4,
      "n_items": 7,
@@ -1882,7 +1894,7 @@
      "report": "board file=csrng_scoreboard.sv:682 orig_line=678 msg=Check failed cs_item[app].genbits_q[i] == prd_genbits_q[app][i] (2202321405805405667741"
     },
     "bit_flip_arb1": {
-     "verdict": "ACCEPT",
+     "verdict": "TIMEOUT",
      "n_compared": 9,
      "n_ignored": 4,
      "n_items": 7,
@@ -1902,7 +1914,7 @@
      "report": ""
     },
     "rtl_arb1": {
-     "verdict": "ACCEPT",
+     "verdict": "TIMEOUT",
      "n_compared": 32,
      "n_ignored": 0,
      "n_items": 7,
@@ -1910,7 +1922,7 @@
      "report": ""
     },
     "rtl_arb2": {
-     "verdict": "ACCEPT",
+     "verdict": "TIMEOUT",
      "n_compared": 32,
      "n_ignored": 0,
      "n_items": 7,
@@ -2012,7 +2024,7 @@
      "report": ""
     },
     "rtl_arb1": {
-     "verdict": "ACCEPT",
+     "verdict": "TIMEOUT",
      "n_compared": 1,
      "n_ignored": 5,
      "n_items": 6,
@@ -2020,7 +2032,7 @@
      "report": ""
     },
     "rtl_arb2": {
-     "verdict": "ACCEPT",
+     "verdict": "TIMEOUT",
      "n_compared": 1,
      "n_ignored": 5,
      "n_items": 6,
@@ -2046,7 +2058,7 @@
      "report": "board file=csrng_scoreboard.sv:682 orig_line=678 msg=Check failed cs_item[app].genbits_q[i] == prd_genbits_q[app][i] (0 [0x0] vs 19523899839"
     },
     "word_missing_arb1": {
-     "verdict": "ACCEPT",
+     "verdict": "TIMEOUT",
      "n_compared": 1,
      "n_ignored": 5,
      "n_items": 6,
@@ -2067,7 +2079,7 @@
      "report": "board file=csrng_scoreboard.sv:647 orig_line=643 msg=Check failed cs_item[app].status == cmd_sts[app] (1 [0x1] vs 0 [0x0])  "
     },
     "sts_wrong_held_arb1": {
-     "verdict": "ACCEPT",
+     "verdict": "TIMEOUT",
      "n_compared": 1,
      "n_ignored": 5,
      "n_items": 6,
@@ -2088,7 +2100,7 @@
      "report": "board file=csrng_scoreboard.sv:684 orig_line=680 msg=Check failed cs_item[app].fips_q[i] == cfg.compliance[app] (0 [0x0] vs 1 [0x1])  "
     },
     "fips_wrong_arb1": {
-     "verdict": "ACCEPT",
+     "verdict": "TIMEOUT",
      "n_compared": 1,
      "n_ignored": 5,
      "n_items": 6,
@@ -2106,7 +2118,7 @@
      "report": "board file=csrng_scoreboard.sv:682 orig_line=678 msg=Check failed cs_item[app].genbits_q[i] == prd_genbits_q[app][i] (1950623902910267784047"
     },
     "bit_flip_arb1": {
-     "verdict": "ACCEPT",
+     "verdict": "TIMEOUT",
      "n_compared": 1,
      "n_ignored": 5,
      "n_items": 6,
@@ -2126,7 +2138,7 @@
      "report": ""
     },
     "rtl_arb1": {
-     "verdict": "ACCEPT",
+     "verdict": "TIMEOUT",
      "n_compared": 1,
      "n_ignored": 3,
      "n_items": 4,
@@ -2134,7 +2146,7 @@
      "report": ""
     },
     "rtl_arb2": {
-     "verdict": "ACCEPT",
+     "verdict": "TIMEOUT",
      "n_compared": 1,
      "n_ignored": 3,
      "n_items": 4,
@@ -2160,7 +2172,7 @@
      "report": "board file=csrng_scoreboard.sv:682 orig_line=678 msg=Check failed cs_item[app].genbits_q[i] == prd_genbits_q[app][i] (0 [0x0] vs 27323897269"
     },
     "word_missing_arb1": {
-     "verdict": "ACCEPT",
+     "verdict": "TIMEOUT",
      "n_compared": 1,
      "n_ignored": 3,
      "n_items": 4,
@@ -2181,7 +2193,7 @@
      "report": "eboard file=csrng_scoreboard.sv:647 orig_line=643 msg=Check failed cs_item[app].status == cmd_sts[app] (1 [0x1] vs 0 [0x0])  "
     },
     "sts_wrong_held_arb1": {
-     "verdict": "ACCEPT",
+     "verdict": "TIMEOUT",
      "n_compared": 1,
      "n_ignored": 3,
      "n_items": 4,
@@ -2200,7 +2212,7 @@
      "report": "board file=csrng_scoreboard.sv:684 orig_line=680 msg=Check failed cs_item[app].fips_q[i] == cfg.compliance[app] (0 [0x0] vs 1 [0x1])  "
     },
     "fips_wrong_arb1": {
-     "verdict": "ACCEPT",
+     "verdict": "TIMEOUT",
      "n_compared": 1,
      "n_ignored": 3,
      "n_items": 4,
@@ -2216,7 +2228,7 @@
      "report": "board file=csrng_scoreboard.sv:682 orig_line=678 msg=Check failed cs_item[app].genbits_q[i] == prd_genbits_q[app][i] (1241581506186275021497"
     },
     "bit_flip_arb1": {
-     "verdict": "ACCEPT",
+     "verdict": "TIMEOUT",
      "n_compared": 1,
      "n_ignored": 3,
      "n_items": 4,
@@ -2236,7 +2248,7 @@
      "report": ""
     },
     "rtl_arb1": {
-     "verdict": "ACCEPT",
+     "verdict": "TIMEOUT",
      "n_compared": 1,
      "n_ignored": 6,
      "n_items": 7,
@@ -2244,7 +2256,7 @@
      "report": ""
     },
     "rtl_arb2": {
-     "verdict": "ACCEPT",
+     "verdict": "TIMEOUT",
      "n_compared": 1,
      "n_ignored": 6,
      "n_items": 7,
@@ -2270,7 +2282,7 @@
      "report": "board file=csrng_scoreboard.sv:682 orig_line=678 msg=Check failed cs_item[app].genbits_q[i] == prd_genbits_q[app][i] (0 [0x0] vs 37376586333"
     },
     "word_missing_arb1": {
-     "verdict": "ACCEPT",
+     "verdict": "TIMEOUT",
      "n_compared": 1,
      "n_ignored": 6,
      "n_items": 7,
@@ -2291,7 +2303,7 @@
      "report": "board file=csrng_scoreboard.sv:647 orig_line=643 msg=Check failed cs_item[app].status == cmd_sts[app] (1 [0x1] vs 0 [0x0])  "
     },
     "sts_wrong_held_arb1": {
-     "verdict": "ACCEPT",
+     "verdict": "TIMEOUT",
      "n_compared": 1,
      "n_ignored": 6,
      "n_items": 7,
@@ -2310,7 +2322,7 @@
      "report": "board file=csrng_scoreboard.sv:684 orig_line=680 msg=Check failed cs_item[app].fips_q[i] == cfg.compliance[app] (0 [0x0] vs 1 [0x1])  "
     },
     "fips_wrong_arb1": {
-     "verdict": "ACCEPT",
+     "verdict": "TIMEOUT",
      "n_compared": 1,
      "n_ignored": 6,
      "n_items": 7,
@@ -2326,2190 +2338,10 @@
      "report": "board file=csrng_scoreboard.sv:682 orig_line=678 msg=Check failed cs_item[app].genbits_q[i] == prd_genbits_q[app][i] (5963973998825602342618"
     },
     "bit_flip_arb1": {
-     "verdict": "ACCEPT",
+     "verdict": "TIMEOUT",
      "n_compared": 1,
      "n_ignored": 6,
      "n_items": 7,
-     "spec": [],
-     "report": ""
-    }
-   },
-   {
-    "name": "rand_master_8_38",
-    "arb_nonzero_in_rtl": 0,
-    "rtl": {
-     "verdict": "ACCEPT",
-     "n_compared": 15,
-     "n_ignored": 0,
-     "n_items": 4,
-     "spec": [],
-     "report": ""
-    },
-    "rtl_arb1": {
-     "verdict": "ACCEPT",
-     "n_compared": 1,
-     "n_ignored": 3,
-     "n_items": 4,
-     "spec": [],
-     "report": ""
-    },
-    "rtl_arb2": {
-     "verdict": "ACCEPT",
-     "n_compared": 1,
-     "n_ignored": 3,
-     "n_items": 4,
-     "spec": [],
-     "report": ""
-    },
-    "rtl_arb3": {
-     "verdict": "REJECT",
-     "n_compared": 1,
-     "n_ignored": 0,
-     "n_items": 1,
-     "spec": [],
-     "report": "oard file=csrng_scoreboard.sv:623 orig_line=621 msg=Invalid entropy source arb idx: 3"
-    },
-    "word_missing": {
-     "verdict": "REJECT",
-     "n_compared": 10,
-     "n_ignored": 0,
-     "n_items": 3,
-     "spec": [
-      "REQ-16"
-     ],
-     "report": "board file=csrng_scoreboard.sv:682 orig_line=678 msg=Check failed cs_item[app].genbits_q[i] == prd_genbits_q[app][i] (0 [0x0] vs 19355675970"
-    },
-    "word_missing_arb1": {
-     "verdict": "ACCEPT",
-     "n_compared": 1,
-     "n_ignored": 3,
-     "n_items": 4,
-     "spec": [
-      "REQ-16"
-     ],
-     "report": ""
-    },
-    "sts_wrong_held": {
-     "verdict": "REJECT",
-     "n_compared": 11,
-     "n_ignored": 0,
-     "n_items": 4,
-     "spec": [
-      "REQ-07",
-      "REQ-19"
-     ],
-     "report": "board file=csrng_scoreboard.sv:647 orig_line=643 msg=Check failed cs_item[app].status == cmd_sts[app] (1 [0x1] vs 0 [0x0])  "
-    },
-    "sts_wrong_held_arb1": {
-     "verdict": "ACCEPT",
-     "n_compared": 1,
-     "n_ignored": 3,
-     "n_items": 4,
-     "spec": [
-      "REQ-07",
-      "REQ-19"
-     ],
-     "report": ""
-    },
-    "fips_wrong": {
-     "verdict": "REJECT",
-     "n_compared": 12,
-     "n_ignored": 0,
-     "n_items": 4,
-     "spec": [
-      "REQ-22"
-     ],
-     "report": "board file=csrng_scoreboard.sv:684 orig_line=680 msg=Check failed cs_item[app].fips_q[i] == cfg.compliance[app] (0 [0x0] vs 1 [0x1])  "
-    },
-    "fips_wrong_arb1": {
-     "verdict": "ACCEPT",
-     "n_compared": 1,
-     "n_ignored": 3,
-     "n_items": 4,
-     "spec": [
-      "REQ-22"
-     ],
-     "report": ""
-    },
-    "bit_flip": {
-     "verdict": "REJECT",
-     "n_compared": 15,
-     "n_ignored": 0,
-     "n_items": 4,
-     "spec": [],
-     "report": "board file=csrng_scoreboard.sv:682 orig_line=678 msg=Check failed cs_item[app].genbits_q[i] == prd_genbits_q[app][i] (1074599141006196709181"
-    },
-    "bit_flip_arb1": {
-     "verdict": "ACCEPT",
-     "n_compared": 1,
-     "n_ignored": 3,
-     "n_items": 4,
-     "spec": [],
-     "report": ""
-    }
-   },
-   {
-    "name": "rand_master_8_41",
-    "arb_nonzero_in_rtl": 0,
-    "rtl": {
-     "verdict": "ACCEPT",
-     "n_compared": 16,
-     "n_ignored": 0,
-     "n_items": 6,
-     "spec": [],
-     "report": ""
-    },
-    "rtl_arb1": {
-     "verdict": "ACCEPT",
-     "n_compared": 16,
-     "n_ignored": 0,
-     "n_items": 6,
-     "spec": [],
-     "report": ""
-    },
-    "rtl_arb2": {
-     "verdict": "ACCEPT",
-     "n_compared": 16,
-     "n_ignored": 0,
-     "n_items": 6,
-     "spec": [],
-     "report": ""
-    },
-    "rtl_arb3": {
-     "verdict": "REJECT",
-     "n_compared": 16,
-     "n_ignored": 0,
-     "n_items": 6,
-     "spec": [],
-     "report": "board file=csrng_scoreboard.sv:623 orig_line=621 msg=Invalid entropy source arb idx: 3"
-    },
-    "word_missing": {
-     "verdict": "REJECT",
-     "n_compared": 11,
-     "n_ignored": 0,
-     "n_items": 3,
-     "spec": [
-      "REQ-16"
-     ],
-     "report": "board file=csrng_scoreboard.sv:682 orig_line=678 msg=Check failed cs_item[app].genbits_q[i] == prd_genbits_q[app][i] (0 [0x0] vs 80733644198"
-    },
-    "word_missing_arb1": {
-     "verdict": "REJECT",
-     "n_compared": 11,
-     "n_ignored": 0,
-     "n_items": 3,
-     "spec": [
-      "REQ-16"
-     ],
-     "report": "board file=csrng_scoreboard.sv:682 orig_line=678 msg=Check failed cs_item[app].genbits_q[i] == prd_genbits_q[app][i] (0 [0x0] vs 80733644198"
-    },
-    "sts_wrong_held": {
-     "verdict": "REJECT",
-     "n_compared": 15,
-     "n_ignored": 0,
-     "n_items": 5,
-     "spec": [
-      "REQ-07",
-      "REQ-19"
-     ],
-     "report": "board file=csrng_scoreboard.sv:647 orig_line=643 msg=Check failed cs_item[app].status == cmd_sts[app] (1 [0x1] vs 0 [0x0])  "
-    },
-    "sts_wrong_held_arb1": {
-     "verdict": "REJECT",
-     "n_compared": 15,
-     "n_ignored": 0,
-     "n_items": 5,
-     "spec": [
-      "REQ-07",
-      "REQ-19"
-     ],
-     "report": "board file=csrng_scoreboard.sv:647 orig_line=643 msg=Check failed cs_item[app].status == cmd_sts[app] (1 [0x1] vs 0 [0x0])  "
-    },
-    "fips_wrong": {
-     "verdict": "REJECT",
-     "n_compared": 13,
-     "n_ignored": 0,
-     "n_items": 4,
-     "spec": [],
-     "report": "board file=csrng_scoreboard.sv:684 orig_line=680 msg=Check failed cs_item[app].fips_q[i] == cfg.compliance[app] (1 [0x1] vs 0 [0x0])  "
-    },
-    "fips_wrong_arb1": {
-     "verdict": "REJECT",
-     "n_compared": 13,
-     "n_ignored": 0,
-     "n_items": 4,
-     "spec": [],
-     "report": "board file=csrng_scoreboard.sv:684 orig_line=680 msg=Check failed cs_item[app].fips_q[i] == cfg.compliance[app] (1 [0x1] vs 0 [0x0])  "
-    },
-    "bit_flip": {
-     "verdict": "REJECT",
-     "n_compared": 14,
-     "n_ignored": 0,
-     "n_items": 4,
-     "spec": [],
-     "report": "board file=csrng_scoreboard.sv:682 orig_line=678 msg=Check failed cs_item[app].genbits_q[i] == prd_genbits_q[app][i] (4822561927241923312222"
-    },
-    "bit_flip_arb1": {
-     "verdict": "REJECT",
-     "n_compared": 14,
-     "n_ignored": 0,
-     "n_items": 4,
-     "spec": [],
-     "report": "board file=csrng_scoreboard.sv:682 orig_line=678 msg=Check failed cs_item[app].genbits_q[i] == prd_genbits_q[app][i] (4822561927241923312222"
-    }
-   },
-   {
-    "name": "rand_master_8_44",
-    "arb_nonzero_in_rtl": 0,
-    "rtl": {
-     "verdict": "ACCEPT",
-     "n_compared": 37,
-     "n_ignored": 0,
-     "n_items": 7,
-     "spec": [],
-     "report": ""
-    },
-    "rtl_arb1": {
-     "verdict": "ACCEPT",
-     "n_compared": 1,
-     "n_ignored": 6,
-     "n_items": 7,
-     "spec": [],
-     "report": ""
-    },
-    "rtl_arb2": {
-     "verdict": "ACCEPT",
-     "n_compared": 1,
-     "n_ignored": 6,
-     "n_items": 7,
-     "spec": [],
-     "report": ""
-    },
-    "rtl_arb3": {
-     "verdict": "REJECT",
-     "n_compared": 1,
-     "n_ignored": 0,
-     "n_items": 1,
-     "spec": [],
-     "report": "oard file=csrng_scoreboard.sv:623 orig_line=621 msg=Invalid entropy source arb idx: 3"
-    },
-    "word_missing": {
-     "verdict": "REJECT",
-     "n_compared": 8,
-     "n_ignored": 0,
-     "n_items": 2,
-     "spec": [
-      "REQ-16"
-     ],
-     "report": "board file=csrng_scoreboard.sv:682 orig_line=678 msg=Check failed cs_item[app].genbits_q[i] == prd_genbits_q[app][i] (0 [0x0] vs 16198525259"
-    },
-    "word_missing_arb1": {
-     "verdict": "ACCEPT",
-     "n_compared": 1,
-     "n_ignored": 6,
-     "n_items": 7,
-     "spec": [
-      "REQ-16"
-     ],
-     "report": ""
-    },
-    "sts_wrong_held": {
-     "verdict": "REJECT",
-     "n_compared": 14,
-     "n_ignored": 0,
-     "n_items": 5,
-     "spec": [
-      "REQ-07",
-      "REQ-19"
-     ],
-     "report": "eboard file=csrng_scoreboard.sv:647 orig_line=643 msg=Check failed cs_item[app].status == cmd_sts[app] (1 [0x1] vs 0 [0x0])  "
-    },
-    "sts_wrong_held_arb1": {
-     "verdict": "ACCEPT",
-     "n_compared": 1,
-     "n_ignored": 6,
-     "n_items": 7,
-     "spec": [
-      "REQ-07",
-      "REQ-19"
-     ],
-     "report": ""
-    },
-    "fips_wrong": {
-     "verdict": "REJECT",
-     "n_compared": 15,
-     "n_ignored": 0,
-     "n_items": 5,
-     "spec": [
-      "REQ-22"
-     ],
-     "report": "eboard file=csrng_scoreboard.sv:684 orig_line=680 msg=Check failed cs_item[app].fips_q[i] == cfg.compliance[app] (0 [0x0] vs 1 [0x1])  "
-    },
-    "fips_wrong_arb1": {
-     "verdict": "ACCEPT",
-     "n_compared": 1,
-     "n_ignored": 6,
-     "n_items": 7,
-     "spec": [
-      "REQ-22"
-     ],
-     "report": ""
-    },
-    "bit_flip": {
-     "verdict": "REJECT",
-     "n_compared": 35,
-     "n_ignored": 0,
-     "n_items": 5,
-     "spec": [],
-     "report": "eboard file=csrng_scoreboard.sv:682 orig_line=678 msg=Check failed cs_item[app].genbits_q[i] == prd_genbits_q[app][i] (318319153912544950972"
-    },
-    "bit_flip_arb1": {
-     "verdict": "ACCEPT",
-     "n_compared": 1,
-     "n_ignored": 6,
-     "n_items": 7,
-     "spec": [],
-     "report": ""
-    }
-   },
-   {
-    "name": "rand_master_8_45",
-    "arb_nonzero_in_rtl": 0,
-    "rtl": {
-     "verdict": "ACCEPT",
-     "n_compared": 17,
-     "n_ignored": 0,
-     "n_items": 5,
-     "spec": [],
-     "report": ""
-    },
-    "rtl_arb1": {
-     "verdict": "ACCEPT",
-     "n_compared": 1,
-     "n_ignored": 4,
-     "n_items": 5,
-     "spec": [],
-     "report": ""
-    },
-    "rtl_arb2": {
-     "verdict": "ACCEPT",
-     "n_compared": 1,
-     "n_ignored": 4,
-     "n_items": 5,
-     "spec": [],
-     "report": ""
-    },
-    "rtl_arb3": {
-     "verdict": "REJECT",
-     "n_compared": 1,
-     "n_ignored": 0,
-     "n_items": 1,
-     "spec": [],
-     "report": "oard file=csrng_scoreboard.sv:623 orig_line=621 msg=Invalid entropy source arb idx: 3"
-    },
-    "word_missing": {
-     "verdict": "REJECT",
-     "n_compared": 8,
-     "n_ignored": 0,
-     "n_items": 2,
-     "spec": [
-      "REQ-16"
-     ],
-     "report": "board file=csrng_scoreboard.sv:682 orig_line=678 msg=Check failed cs_item[app].genbits_q[i] == prd_genbits_q[app][i] (0 [0x0] vs 46811414179"
-    },
-    "word_missing_arb1": {
-     "verdict": "ACCEPT",
-     "n_compared": 1,
-     "n_ignored": 4,
-     "n_items": 5,
-     "spec": [
-      "REQ-16"
-     ],
-     "report": ""
-    },
-    "sts_wrong_held": {
-     "verdict": "REJECT",
-     "n_compared": 16,
-     "n_ignored": 0,
-     "n_items": 4,
-     "spec": [
-      "REQ-07",
-      "REQ-19"
-     ],
-     "report": "board file=csrng_scoreboard.sv:647 orig_line=643 msg=Check failed cs_item[app].status == cmd_sts[app] (1 [0x1] vs 0 [0x0])  "
-    },
-    "sts_wrong_held_arb1": {
-     "verdict": "ACCEPT",
-     "n_compared": 1,
-     "n_ignored": 4,
-     "n_items": 5,
-     "spec": [
-      "REQ-07",
-      "REQ-19"
-     ],
-     "report": ""
-    },
-    "fips_wrong": {
-     "verdict": "REJECT",
-     "n_compared": 10,
-     "n_ignored": 0,
-     "n_items": 3,
-     "spec": [],
-     "report": "board file=csrng_scoreboard.sv:684 orig_line=680 msg=Check failed cs_item[app].fips_q[i] == cfg.compliance[app] (0 [0x0] vs 1 [0x1])  "
-    },
-    "fips_wrong_arb1": {
-     "verdict": "ACCEPT",
-     "n_compared": 1,
-     "n_ignored": 4,
-     "n_items": 5,
-     "spec": [],
-     "report": ""
-    },
-    "bit_flip": {
-     "verdict": "REJECT",
-     "n_compared": 15,
-     "n_ignored": 0,
-     "n_items": 3,
-     "spec": [],
-     "report": "board file=csrng_scoreboard.sv:682 orig_line=678 msg=Check failed cs_item[app].genbits_q[i] == prd_genbits_q[app][i] (2012025198455038912254"
-    },
-    "bit_flip_arb1": {
-     "verdict": "ACCEPT",
-     "n_compared": 1,
-     "n_ignored": 4,
-     "n_items": 5,
-     "spec": [],
-     "report": ""
-    }
-   },
-   {
-    "name": "rand_master_8_52",
-    "arb_nonzero_in_rtl": 0,
-    "rtl": {
-     "verdict": "ACCEPT",
-     "n_compared": 15,
-     "n_ignored": 0,
-     "n_items": 6,
-     "spec": [],
-     "report": ""
-    },
-    "rtl_arb1": {
-     "verdict": "ACCEPT",
-     "n_compared": 1,
-     "n_ignored": 5,
-     "n_items": 6,
-     "spec": [],
-     "report": ""
-    },
-    "rtl_arb2": {
-     "verdict": "ACCEPT",
-     "n_compared": 1,
-     "n_ignored": 5,
-     "n_items": 6,
-     "spec": [],
-     "report": ""
-    },
-    "rtl_arb3": {
-     "verdict": "REJECT",
-     "n_compared": 1,
-     "n_ignored": 0,
-     "n_items": 1,
-     "spec": [],
-     "report": "oard file=csrng_scoreboard.sv:623 orig_line=621 msg=Invalid entropy source arb idx: 3"
-    },
-    "word_missing": {
-     "verdict": "REJECT",
-     "n_compared": 9,
-     "n_ignored": 0,
-     "n_items": 2,
-     "spec": [
-      "REQ-16"
-     ],
-     "report": "board file=csrng_scoreboard.sv:682 orig_line=678 msg=Check failed cs_item[app].genbits_q[i] == prd_genbits_q[app][i] (0 [0x0] vs 30436755151"
-    },
-    "word_missing_arb1": {
-     "verdict": "ACCEPT",
-     "n_compared": 1,
-     "n_ignored": 5,
-     "n_items": 6,
-     "spec": [
-      "REQ-16"
-     ],
-     "report": ""
-    },
-    "sts_wrong_held": {
-     "verdict": "REJECT",
-     "n_compared": 14,
-     "n_ignored": 0,
-     "n_items": 5,
-     "spec": [
-      "REQ-07",
-      "REQ-19"
-     ],
-     "report": "board file=csrng_scoreboard.sv:647 orig_line=643 msg=Check failed cs_item[app].status == cmd_sts[app] (1 [0x1] vs 0 [0x0])  "
-    },
-    "sts_wrong_held_arb1": {
-     "verdict": "ACCEPT",
-     "n_compared": 1,
-     "n_ignored": 5,
-     "n_items": 6,
-     "spec": [
-      "REQ-07",
-      "REQ-19"
-     ],
-     "report": ""
-    },
-    "fips_wrong": {
-     "verdict": "REJECT",
-     "n_compared": 13,
-     "n_ignored": 0,
-     "n_items": 4,
-     "spec": [],
-     "report": "board file=csrng_scoreboard.sv:684 orig_line=680 msg=Check failed cs_item[app].fips_q[i] == cfg.compliance[app] (1 [0x1] vs 0 [0x0])  "
-    },
-    "fips_wrong_arb1": {
-     "verdict": "ACCEPT",
-     "n_compared": 1,
-     "n_ignored": 5,
-     "n_items": 6,
-     "spec": [],
-     "report": ""
-    },
-    "bit_flip": {
-     "verdict": "REJECT",
-     "n_compared": 13,
-     "n_ignored": 0,
-     "n_items": 4,
-     "spec": [],
-     "report": "board file=csrng_scoreboard.sv:682 orig_line=678 msg=Check failed cs_item[app].genbits_q[i] == prd_genbits_q[app][i] (2847319880122545873074"
-    },
-    "bit_flip_arb1": {
-     "verdict": "ACCEPT",
-     "n_compared": 1,
-     "n_ignored": 5,
-     "n_items": 6,
-     "spec": [],
-     "report": ""
-    }
-   },
-   {
-    "name": "rand_master_8_55",
-    "arb_nonzero_in_rtl": 0,
-    "rtl": {
-     "verdict": "ACCEPT",
-     "n_compared": 11,
-     "n_ignored": 0,
-     "n_items": 4,
-     "spec": [],
-     "report": ""
-    },
-    "rtl_arb1": {
-     "verdict": "ACCEPT",
-     "n_compared": 1,
-     "n_ignored": 3,
-     "n_items": 4,
-     "spec": [],
-     "report": ""
-    },
-    "rtl_arb2": {
-     "verdict": "ACCEPT",
-     "n_compared": 1,
-     "n_ignored": 3,
-     "n_items": 4,
-     "spec": [],
-     "report": ""
-    },
-    "rtl_arb3": {
-     "verdict": "REJECT",
-     "n_compared": 1,
-     "n_ignored": 0,
-     "n_items": 1,
-     "spec": [],
-     "report": "oard file=csrng_scoreboard.sv:623 orig_line=621 msg=Invalid entropy source arb idx: 3"
-    },
-    "word_missing": {
-     "verdict": "REJECT",
-     "n_compared": 10,
-     "n_ignored": 0,
-     "n_items": 3,
-     "spec": [
-      "REQ-16"
-     ],
-     "report": "board file=csrng_scoreboard.sv:682 orig_line=678 msg=Check failed cs_item[app].genbits_q[i] == prd_genbits_q[app][i] (0 [0x0] vs 16695405048"
-    },
-    "word_missing_arb1": {
-     "verdict": "ACCEPT",
-     "n_compared": 1,
-     "n_ignored": 3,
-     "n_items": 4,
-     "spec": [
-      "REQ-16"
-     ],
-     "report": ""
-    },
-    "sts_wrong_held": {
-     "verdict": "REJECT",
-     "n_compared": 11,
-     "n_ignored": 0,
-     "n_items": 4,
-     "spec": [
-      "REQ-07",
-      "REQ-19"
-     ],
-     "report": "board file=csrng_scoreboard.sv:647 orig_line=643 msg=Check failed cs_item[app].status == cmd_sts[app] (1 [0x1] vs 0 [0x0])  "
-    },
-    "sts_wrong_held_arb1": {
-     "verdict": "ACCEPT",
-     "n_compared": 1,
-     "n_ignored": 3,
-     "n_items": 4,
-     "spec": [
-      "REQ-07",
-      "REQ-19"
-     ],
-     "report": ""
-    },
-    "fips_wrong": {
-     "verdict": "REJECT",
-     "n_compared": 4,
-     "n_ignored": 0,
-     "n_items": 3,
-     "spec": [],
-     "report": "board file=csrng_scoreboard.sv:684 orig_line=680 msg=Check failed cs_item[app].fips_q[i] == cfg.compliance[app] (1 [0x1] vs 0 [0x0])  "
-    },
-    "fips_wrong_arb1": {
-     "verdict": "ACCEPT",
-     "n_compared": 1,
-     "n_ignored": 3,
-     "n_items": 4,
-     "spec": [],
-     "report": ""
-    },
-    "bit_flip": {
-     "verdict": "REJECT",
-     "n_compared": 10,
-     "n_ignored": 0,
-     "n_items": 3,
-     "spec": [],
-     "report": "board file=csrng_scoreboard.sv:682 orig_line=678 msg=Check failed cs_item[app].genbits_q[i] == prd_genbits_q[app][i] (1669540504824232300805"
-    },
-    "bit_flip_arb1": {
-     "verdict": "ACCEPT",
-     "n_compared": 1,
-     "n_ignored": 3,
-     "n_items": 4,
-     "spec": [],
-     "report": ""
-    }
-   },
-   {
-    "name": "rand_master_8_57",
-    "arb_nonzero_in_rtl": 0,
-    "rtl": {
-     "verdict": "ACCEPT",
-     "n_compared": 12,
-     "n_ignored": 0,
-     "n_items": 6,
-     "spec": [],
-     "report": ""
-    },
-    "rtl_arb1": {
-     "verdict": "ACCEPT",
-     "n_compared": 1,
-     "n_ignored": 5,
-     "n_items": 6,
-     "spec": [],
-     "report": ""
-    },
-    "rtl_arb2": {
-     "verdict": "ACCEPT",
-     "n_compared": 1,
-     "n_ignored": 5,
-     "n_items": 6,
-     "spec": [],
-     "report": ""
-    },
-    "rtl_arb3": {
-     "verdict": "REJECT",
-     "n_compared": 1,
-     "n_ignored": 0,
-     "n_items": 1,
-     "spec": [],
-     "report": "ard file=csrng_scoreboard.sv:623 orig_line=621 msg=Invalid entropy source arb idx: 3"
-    },
-    "word_missing": {
-     "verdict": "REJECT",
-     "n_compared": 8,
-     "n_ignored": 0,
-     "n_items": 2,
-     "spec": [
-      "REQ-16"
-     ],
-     "report": "board file=csrng_scoreboard.sv:682 orig_line=678 msg=Check failed cs_item[app].genbits_q[i] == prd_genbits_q[app][i] (0 [0x0] vs 16202066965"
-    },
-    "word_missing_arb1": {
-     "verdict": "ACCEPT",
-     "n_compared": 1,
-     "n_ignored": 5,
-     "n_items": 6,
-     "spec": [
-      "REQ-16"
-     ],
-     "report": ""
-    },
-    "sts_wrong_held": {
-     "verdict": "REJECT",
-     "n_compared": 11,
-     "n_ignored": 0,
-     "n_items": 5,
-     "spec": [
-      "REQ-07"
-     ],
-     "report": "board file=csrng_scoreboard.sv:647 orig_line=643 msg=Check failed cs_item[app].status == cmd_sts[app] (1 [0x1] vs 0 [0x0])  "
-    },
-    "sts_wrong_held_arb1": {
-     "verdict": "ACCEPT",
-     "n_compared": 1,
-     "n_ignored": 5,
-     "n_items": 6,
-     "spec": [
-      "REQ-07"
-     ],
-     "report": ""
-    },
-    "fips_wrong": {
-     "verdict": "REJECT",
-     "n_compared": 3,
-     "n_ignored": 0,
-     "n_items": 2,
-     "spec": [],
-     "report": "board file=csrng_scoreboard.sv:684 orig_line=680 msg=Check failed cs_item[app].fips_q[i] == cfg.compliance[app] (1 [0x1] vs 0 [0x0])  "
-    },
-    "fips_wrong_arb1": {
-     "verdict": "ACCEPT",
-     "n_compared": 1,
-     "n_ignored": 5,
-     "n_items": 6,
-     "spec": [],
-     "report": ""
-    },
-    "bit_flip": {
-     "verdict": "REJECT",
-     "n_compared": 8,
-     "n_ignored": 0,
-     "n_items": 2,
-     "spec": [],
-     "report": "board file=csrng_scoreboard.sv:682 orig_line=678 msg=Check failed cs_item[app].genbits_q[i] == prd_genbits_q[app][i] (1620206696512453177496"
-    },
-    "bit_flip_arb1": {
-     "verdict": "ACCEPT",
-     "n_compared": 1,
-     "n_ignored": 5,
-     "n_items": 6,
-     "spec": [],
-     "report": ""
-    }
-   },
-   {
-    "name": "rand_master_8_58",
-    "arb_nonzero_in_rtl": 0,
-    "rtl": {
-     "verdict": "ACCEPT",
-     "n_compared": 12,
-     "n_ignored": 0,
-     "n_items": 4,
-     "spec": [],
-     "report": ""
-    },
-    "rtl_arb1": {
-     "verdict": "ACCEPT",
-     "n_compared": 4,
-     "n_ignored": 1,
-     "n_items": 4,
-     "spec": [],
-     "report": ""
-    },
-    "rtl_arb2": {
-     "verdict": "ACCEPT",
-     "n_compared": 4,
-     "n_ignored": 1,
-     "n_items": 4,
-     "spec": [],
-     "report": ""
-    },
-    "rtl_arb3": {
-     "verdict": "REJECT",
-     "n_compared": 4,
-     "n_ignored": 0,
-     "n_items": 3,
-     "spec": [],
-     "report": "board file=csrng_scoreboard.sv:623 orig_line=621 msg=Invalid entropy source arb idx: 3"
-    },
-    "word_missing": {
-     "verdict": "REJECT",
-     "n_compared": 12,
-     "n_ignored": 0,
-     "n_items": 4,
-     "spec": [
-      "REQ-16"
-     ],
-     "report": "board file=csrng_scoreboard.sv:682 orig_line=678 msg=Check failed cs_item[app].genbits_q[i] == prd_genbits_q[app][i] (0 [0x0] vs 22497563431"
-    },
-    "word_missing_arb1": {
-     "verdict": "ACCEPT",
-     "n_compared": 4,
-     "n_ignored": 1,
-     "n_items": 4,
-     "spec": [
-      "REQ-16"
-     ],
-     "report": ""
-    },
-    "sts_wrong_held": {
-     "verdict": "REJECT",
-     "n_compared": 5,
-     "n_ignored": 0,
-     "n_items": 4,
-     "spec": [
-      "REQ-07"
-     ],
-     "report": "board file=csrng_scoreboard.sv:647 orig_line=643 msg=Check failed cs_item[app].status == cmd_sts[app] (1 [0x1] vs 0 [0x0])  "
-    },
-    "sts_wrong_held_arb1": {
-     "verdict": "ACCEPT",
-     "n_compared": 4,
-     "n_ignored": 1,
-     "n_items": 4,
-     "spec": [
-      "REQ-07"
-     ],
-     "report": ""
-    },
-    "fips_wrong": {
-     "verdict": "REJECT",
-     "n_compared": 6,
-     "n_ignored": 0,
-     "n_items": 4,
-     "spec": [],
-     "report": "board file=csrng_scoreboard.sv:684 orig_line=680 msg=Check failed cs_item[app].fips_q[i] == cfg.compliance[app] (0 [0x0] vs 1 [0x1])  "
-    },
-    "fips_wrong_arb1": {
-     "verdict": "ACCEPT",
-     "n_compared": 4,
-     "n_ignored": 1,
-     "n_items": 4,
-     "spec": [],
-     "report": ""
-    },
-    "bit_flip": {
-     "verdict": "REJECT",
-     "n_compared": 12,
-     "n_ignored": 0,
-     "n_items": 4,
-     "spec": [],
-     "report": "board file=csrng_scoreboard.sv:682 orig_line=678 msg=Check failed cs_item[app].genbits_q[i] == prd_genbits_q[app][i] (2249756343144659793335"
-    },
-    "bit_flip_arb1": {
-     "verdict": "ACCEPT",
-     "n_compared": 4,
-     "n_ignored": 1,
-     "n_items": 4,
-     "spec": [],
-     "report": ""
-    }
-   },
-   {
-    "name": "rand_master_8_59",
-    "arb_nonzero_in_rtl": 0,
-    "rtl": {
-     "verdict": "ACCEPT",
-     "n_compared": 39,
-     "n_ignored": 0,
-     "n_items": 6,
-     "spec": [],
-     "report": ""
-    },
-    "rtl_arb1": {
-     "verdict": "ACCEPT",
-     "n_compared": 1,
-     "n_ignored": 5,
-     "n_items": 6,
-     "spec": [],
-     "report": ""
-    },
-    "rtl_arb2": {
-     "verdict": "ACCEPT",
-     "n_compared": 1,
-     "n_ignored": 5,
-     "n_items": 6,
-     "spec": [],
-     "report": ""
-    },
-    "rtl_arb3": {
-     "verdict": "REJECT",
-     "n_compared": 1,
-     "n_ignored": 0,
-     "n_items": 1,
-     "spec": [],
-     "report": "oard file=csrng_scoreboard.sv:623 orig_line=621 msg=Invalid entropy source arb idx: 3"
-    },
-    "word_missing": {
-     "verdict": "REJECT",
-     "n_compared": 8,
-     "n_ignored": 0,
-     "n_items": 2,
-     "spec": [
-      "REQ-16"
-     ],
-     "report": "board file=csrng_scoreboard.sv:682 orig_line=678 msg=Check failed cs_item[app].genbits_q[i] == prd_genbits_q[app][i] (0 [0x0] vs 32214487266"
-    },
-    "word_missing_arb1": {
-     "verdict": "ACCEPT",
-     "n_compared": 1,
-     "n_ignored": 5,
-     "n_items": 6,
-     "spec": [
-      "REQ-16"
-     ],
-     "report": ""
-    },
-    "sts_wrong_held": {
-     "verdict": "REJECT",
-     "n_compared": 38,
-     "n_ignored": 0,
-     "n_items": 5,
-     "spec": [
-      "REQ-07",
-      "REQ-19"
-     ],
-     "report": "eboard file=csrng_scoreboard.sv:647 orig_line=643 msg=Check failed cs_item[app].status == cmd_sts[app] (1 [0x1] vs 0 [0x0])  "
-    },
-    "sts_wrong_held_arb1": {
-     "verdict": "ACCEPT",
-     "n_compared": 1,
-     "n_ignored": 5,
-     "n_items": 6,
-     "spec": [
-      "REQ-07",
-      "REQ-19"
-     ],
-     "report": ""
-    },
-    "fips_wrong": {
-     "verdict": "REJECT",
-     "n_compared": 33,
-     "n_ignored": 0,
-     "n_items": 4,
-     "spec": [
-      "REQ-22"
-     ],
-     "report": "eboard file=csrng_scoreboard.sv:684 orig_line=680 msg=Check failed cs_item[app].fips_q[i] == cfg.compliance[app] (0 [0x0] vs 1 [0x1])  "
-    },
-    "fips_wrong_arb1": {
-     "verdict": "ACCEPT",
-     "n_compared": 1,
-     "n_ignored": 5,
-     "n_items": 6,
-     "spec": [
-      "REQ-22"
-     ],
-     "report": ""
-    },
-    "bit_flip": {
-     "verdict": "REJECT",
-     "n_compared": 37,
-     "n_ignored": 0,
-     "n_items": 4,
-     "spec": [],
-     "report": "eboard file=csrng_scoreboard.sv:682 orig_line=678 msg=Check failed cs_item[app].genbits_q[i] == prd_genbits_q[app][i] (150873512018727052707"
-    },
-    "bit_flip_arb1": {
-     "verdict": "ACCEPT",
-     "n_compared": 1,
-     "n_ignored": 5,
-     "n_items": 6,
-     "spec": [],
-     "report": ""
-    }
-   },
-   {
-    "name": "rand_master_8_61",
-    "arb_nonzero_in_rtl": 0,
-    "rtl": {
-     "verdict": "ACCEPT",
-     "n_compared": 10,
-     "n_ignored": 0,
-     "n_items": 4,
-     "spec": [],
-     "report": ""
-    },
-    "rtl_arb1": {
-     "verdict": "ACCEPT",
-     "n_compared": 1,
-     "n_ignored": 3,
-     "n_items": 4,
-     "spec": [],
-     "report": ""
-    },
-    "rtl_arb2": {
-     "verdict": "ACCEPT",
-     "n_compared": 1,
-     "n_ignored": 3,
-     "n_items": 4,
-     "spec": [],
-     "report": ""
-    },
-    "rtl_arb3": {
-     "verdict": "REJECT",
-     "n_compared": 1,
-     "n_ignored": 0,
-     "n_items": 1,
-     "spec": [],
-     "report": "oard file=csrng_scoreboard.sv:623 orig_line=621 msg=Invalid entropy source arb idx: 3"
-    },
-    "word_missing": {
-     "verdict": "REJECT",
-     "n_compared": 9,
-     "n_ignored": 0,
-     "n_items": 3,
-     "spec": [
-      "REQ-16"
-     ],
-     "report": "board file=csrng_scoreboard.sv:682 orig_line=678 msg=Check failed cs_item[app].genbits_q[i] == prd_genbits_q[app][i] (0 [0x0] vs 35787773337"
-    },
-    "word_missing_arb1": {
-     "verdict": "ACCEPT",
-     "n_compared": 1,
-     "n_ignored": 3,
-     "n_items": 4,
-     "spec": [
-      "REQ-16"
-     ],
-     "report": ""
-    },
-    "sts_wrong_held": {
-     "verdict": "REJECT",
-     "n_compared": 10,
-     "n_ignored": 0,
-     "n_items": 4,
-     "spec": [
-      "REQ-07",
-      "REQ-19"
-     ],
-     "report": "board file=csrng_scoreboard.sv:647 orig_line=643 msg=Check failed cs_item[app].status == cmd_sts[app] (1 [0x1] vs 0 [0x0])  "
-    },
-    "sts_wrong_held_arb1": {
-     "verdict": "ACCEPT",
-     "n_compared": 1,
-     "n_ignored": 3,
-     "n_items": 4,
-     "spec": [
-      "REQ-07",
-      "REQ-19"
-     ],
-     "report": ""
-    },
-    "fips_wrong": {
-     "verdict": "REJECT",
-     "n_compared": 4,
-     "n_ignored": 0,
-     "n_items": 3,
-     "spec": [],
-     "report": "board file=csrng_scoreboard.sv:684 orig_line=680 msg=Check failed cs_item[app].fips_q[i] == cfg.compliance[app] (1 [0x1] vs 0 [0x0])  "
-    },
-    "fips_wrong_arb1": {
-     "verdict": "ACCEPT",
-     "n_compared": 1,
-     "n_ignored": 3,
-     "n_items": 4,
-     "spec": [],
-     "report": ""
-    },
-    "bit_flip": {
-     "verdict": "REJECT",
-     "n_compared": 9,
-     "n_ignored": 0,
-     "n_items": 3,
-     "spec": [],
-     "report": "board file=csrng_scoreboard.sv:682 orig_line=678 msg=Check failed cs_item[app].genbits_q[i] == prd_genbits_q[app][i] (3578777333714578180224"
-    },
-    "bit_flip_arb1": {
-     "verdict": "ACCEPT",
-     "n_compared": 1,
-     "n_ignored": 3,
-     "n_items": 4,
-     "spec": [],
-     "report": ""
-    }
-   },
-   {
-    "name": "rand_master_8_64",
-    "arb_nonzero_in_rtl": 0,
-    "rtl": {
-     "verdict": "ACCEPT",
-     "n_compared": 28,
-     "n_ignored": 0,
-     "n_items": 5,
-     "spec": [],
-     "report": ""
-    },
-    "rtl_arb1": {
-     "verdict": "ACCEPT",
-     "n_compared": 1,
-     "n_ignored": 4,
-     "n_items": 5,
-     "spec": [],
-     "report": ""
-    },
-    "rtl_arb2": {
-     "verdict": "ACCEPT",
-     "n_compared": 1,
-     "n_ignored": 4,
-     "n_items": 5,
-     "spec": [],
-     "report": ""
-    },
-    "rtl_arb3": {
-     "verdict": "REJECT",
-     "n_compared": 1,
-     "n_ignored": 0,
-     "n_items": 1,
-     "spec": [],
-     "report": "oard file=csrng_scoreboard.sv:623 orig_line=621 msg=Invalid entropy source arb idx: 3"
-    },
-    "word_missing": {
-     "verdict": "REJECT",
-     "n_compared": 10,
-     "n_ignored": 0,
-     "n_items": 2,
-     "spec": [
-      "REQ-16"
-     ],
-     "report": "board file=csrng_scoreboard.sv:682 orig_line=678 msg=Check failed cs_item[app].genbits_q[i] == prd_genbits_q[app][i] (0 [0x0] vs 20650938622"
-    },
-    "word_missing_arb1": {
-     "verdict": "ACCEPT",
-     "n_compared": 1,
-     "n_ignored": 4,
-     "n_items": 5,
-     "spec": [
-      "REQ-16"
-     ],
-     "report": ""
-    },
-    "sts_wrong_held": {
-     "verdict": "REJECT",
-     "n_compared": 20,
-     "n_ignored": 0,
-     "n_items": 4,
-     "spec": [
-      "REQ-07",
-      "REQ-19"
-     ],
-     "report": "board file=csrng_scoreboard.sv:647 orig_line=643 msg=Check failed cs_item[app].status == cmd_sts[app] (1 [0x1] vs 0 [0x0])  "
-    },
-    "sts_wrong_held_arb1": {
-     "verdict": "ACCEPT",
-     "n_compared": 1,
-     "n_ignored": 4,
-     "n_items": 5,
-     "spec": [
-      "REQ-07",
-      "REQ-19"
-     ],
-     "report": ""
-    },
-    "fips_wrong": {
-     "verdict": "REJECT",
-     "n_compared": 24,
-     "n_ignored": 0,
-     "n_items": 5,
-     "spec": [],
-     "report": "eboard file=csrng_scoreboard.sv:684 orig_line=680 msg=Check failed cs_item[app].fips_q[i] == cfg.compliance[app] (1 [0x1] vs 0 [0x0])  "
-    },
-    "fips_wrong_arb1": {
-     "verdict": "ACCEPT",
-     "n_compared": 1,
-     "n_ignored": 4,
-     "n_items": 5,
-     "spec": [],
-     "report": ""
-    },
-    "bit_flip": {
-     "verdict": "REJECT",
-     "n_compared": 28,
-     "n_ignored": 0,
-     "n_items": 5,
-     "spec": [],
-     "report": "eboard file=csrng_scoreboard.sv:682 orig_line=678 msg=Check failed cs_item[app].genbits_q[i] == prd_genbits_q[app][i] (195509385179037990487"
-    },
-    "bit_flip_arb1": {
-     "verdict": "ACCEPT",
-     "n_compared": 1,
-     "n_ignored": 4,
-     "n_items": 5,
-     "spec": [],
-     "report": ""
-    }
-   },
-   {
-    "name": "rand_master_8_66",
-    "arb_nonzero_in_rtl": 0,
-    "rtl": {
-     "verdict": "ACCEPT",
-     "n_compared": 7,
-     "n_ignored": 0,
-     "n_items": 3,
-     "spec": [],
-     "report": ""
-    },
-    "rtl_arb1": {
-     "verdict": "ACCEPT",
-     "n_compared": 1,
-     "n_ignored": 2,
-     "n_items": 3,
-     "spec": [],
-     "report": ""
-    },
-    "rtl_arb2": {
-     "verdict": "ACCEPT",
-     "n_compared": 1,
-     "n_ignored": 2,
-     "n_items": 3,
-     "spec": [],
-     "report": ""
-    },
-    "rtl_arb3": {
-     "verdict": "REJECT",
-     "n_compared": 1,
-     "n_ignored": 0,
-     "n_items": 1,
-     "spec": [],
-     "report": "oard file=csrng_scoreboard.sv:623 orig_line=621 msg=Invalid entropy source arb idx: 3"
-    },
-    "word_missing": {
-     "verdict": "REJECT",
-     "n_compared": 7,
-     "n_ignored": 0,
-     "n_items": 3,
-     "spec": [
-      "REQ-16"
-     ],
-     "report": "board file=csrng_scoreboard.sv:682 orig_line=678 msg=Check failed cs_item[app].genbits_q[i] == prd_genbits_q[app][i] (0 [0x0] vs 27125628064"
-    },
-    "word_missing_arb1": {
-     "verdict": "ACCEPT",
-     "n_compared": 1,
-     "n_ignored": 2,
-     "n_items": 3,
-     "spec": [
-      "REQ-16"
-     ],
-     "report": ""
-    },
-    "sts_wrong_held": {
-     "verdict": "REJECT",
-     "n_compared": 3,
-     "n_ignored": 0,
-     "n_items": 3,
-     "spec": [
-      "REQ-07"
-     ],
-     "report": "board file=csrng_scoreboard.sv:647 orig_line=643 msg=Check failed cs_item[app].status == cmd_sts[app] (1 [0x1] vs 0 [0x0])  "
-    },
-    "sts_wrong_held_arb1": {
-     "verdict": "ACCEPT",
-     "n_compared": 1,
-     "n_ignored": 2,
-     "n_items": 3,
-     "spec": [
-      "REQ-07"
-     ],
-     "report": ""
-    },
-    "fips_wrong": {
-     "verdict": "REJECT",
-     "n_compared": 4,
-     "n_ignored": 0,
-     "n_items": 3,
-     "spec": [],
-     "report": "board file=csrng_scoreboard.sv:684 orig_line=680 msg=Check failed cs_item[app].fips_q[i] == cfg.compliance[app] (0 [0x0] vs 1 [0x1])  "
-    },
-    "fips_wrong_arb1": {
-     "verdict": "ACCEPT",
-     "n_compared": 1,
-     "n_ignored": 2,
-     "n_items": 3,
-     "spec": [],
-     "report": ""
-    },
-    "bit_flip": {
-     "verdict": "REJECT",
-     "n_compared": 7,
-     "n_ignored": 0,
-     "n_items": 3,
-     "spec": [],
-     "report": "board file=csrng_scoreboard.sv:682 orig_line=678 msg=Check failed cs_item[app].genbits_q[i] == prd_genbits_q[app][i] (2712562806488033162854"
-    },
-    "bit_flip_arb1": {
-     "verdict": "ACCEPT",
-     "n_compared": 1,
-     "n_ignored": 2,
-     "n_items": 3,
-     "spec": [],
-     "report": ""
-    }
-   },
-   {
-    "name": "rand_master_8_70",
-    "arb_nonzero_in_rtl": 0,
-    "rtl": {
-     "verdict": "ACCEPT",
-     "n_compared": 34,
-     "n_ignored": 0,
-     "n_items": 5,
-     "spec": [],
-     "report": ""
-    },
-    "rtl_arb1": {
-     "verdict": "ACCEPT",
-     "n_compared": 1,
-     "n_ignored": 4,
-     "n_items": 5,
-     "spec": [],
-     "report": ""
-    },
-    "rtl_arb2": {
-     "verdict": "ACCEPT",
-     "n_compared": 1,
-     "n_ignored": 4,
-     "n_items": 5,
-     "spec": [],
-     "report": ""
-    },
-    "rtl_arb3": {
-     "verdict": "REJECT",
-     "n_compared": 1,
-     "n_ignored": 0,
-     "n_items": 1,
-     "spec": [],
-     "report": "oard file=csrng_scoreboard.sv:623 orig_line=621 msg=Invalid entropy source arb idx: 3"
-    },
-    "word_missing": {
-     "verdict": "REJECT",
-     "n_compared": 9,
-     "n_ignored": 0,
-     "n_items": 2,
-     "spec": [
-      "REQ-16"
-     ],
-     "report": "board file=csrng_scoreboard.sv:682 orig_line=678 msg=Check failed cs_item[app].genbits_q[i] == prd_genbits_q[app][i] (0 [0x0] vs 21275537567"
-    },
-    "word_missing_arb1": {
-     "verdict": "ACCEPT",
-     "n_compared": 1,
-     "n_ignored": 4,
-     "n_items": 5,
-     "spec": [
-      "REQ-16"
-     ],
-     "report": ""
-    },
-    "sts_wrong_held": {
-     "verdict": "REJECT",
-     "n_compared": 19,
-     "n_ignored": 0,
-     "n_items": 4,
-     "spec": [
-      "REQ-07",
-      "REQ-19"
-     ],
-     "report": "board file=csrng_scoreboard.sv:647 orig_line=643 msg=Check failed cs_item[app].status == cmd_sts[app] (1 [0x1] vs 0 [0x0])  "
-    },
-    "sts_wrong_held_arb1": {
-     "verdict": "ACCEPT",
-     "n_compared": 1,
-     "n_ignored": 4,
-     "n_items": 5,
-     "spec": [
-      "REQ-07",
-      "REQ-19"
-     ],
-     "report": ""
-    },
-    "fips_wrong": {
-     "verdict": "REJECT",
-     "n_compared": 21,
-     "n_ignored": 0,
-     "n_items": 5,
-     "spec": [],
-     "report": "eboard file=csrng_scoreboard.sv:684 orig_line=680 msg=Check failed cs_item[app].fips_q[i] == cfg.compliance[app] (0 [0x0] vs 1 [0x1])  "
-    },
-    "fips_wrong_arb1": {
-     "verdict": "ACCEPT",
-     "n_compared": 1,
-     "n_ignored": 4,
-     "n_items": 5,
-     "spec": [],
-     "report": ""
-    },
-    "bit_flip": {
-     "verdict": "REJECT",
-     "n_compared": 34,
-     "n_ignored": 0,
-     "n_items": 5,
-     "spec": [],
-     "report": "eboard file=csrng_scoreboard.sv:682 orig_line=678 msg=Check failed cs_item[app].genbits_q[i] == prd_genbits_q[app][i] (149653408922309844034"
-    },
-    "bit_flip_arb1": {
-     "verdict": "ACCEPT",
-     "n_compared": 1,
-     "n_ignored": 4,
-     "n_items": 5,
-     "spec": [],
-     "report": ""
-    }
-   },
-   {
-    "name": "rand_master_8_71",
-    "arb_nonzero_in_rtl": 0,
-    "rtl": {
-     "verdict": "ACCEPT",
-     "n_compared": 13,
-     "n_ignored": 0,
-     "n_items": 7,
-     "spec": [],
-     "report": ""
-    },
-    "rtl_arb1": {
-     "verdict": "ACCEPT",
-     "n_compared": 1,
-     "n_ignored": 6,
-     "n_items": 7,
-     "spec": [],
-     "report": ""
-    },
-    "rtl_arb2": {
-     "verdict": "ACCEPT",
-     "n_compared": 1,
-     "n_ignored": 6,
-     "n_items": 7,
-     "spec": [],
-     "report": ""
-    },
-    "rtl_arb3": {
-     "verdict": "REJECT",
-     "n_compared": 1,
-     "n_ignored": 0,
-     "n_items": 1,
-     "spec": [],
-     "report": "oard file=csrng_scoreboard.sv:623 orig_line=621 msg=Invalid entropy source arb idx: 3"
-    },
-    "word_missing": {
-     "verdict": "REJECT",
-     "n_compared": 12,
-     "n_ignored": 0,
-     "n_items": 6,
-     "spec": [
-      "REQ-16"
-     ],
-     "report": "board file=csrng_scoreboard.sv:682 orig_line=678 msg=Check failed cs_item[app].genbits_q[i] == prd_genbits_q[app][i] (0 [0x0] vs 27264107524"
-    },
-    "word_missing_arb1": {
-     "verdict": "ACCEPT",
-     "n_compared": 1,
-     "n_ignored": 6,
-     "n_items": 7,
-     "spec": [
-      "REQ-16"
-     ],
-     "report": ""
-    },
-    "sts_wrong_held": {
-     "verdict": "REJECT",
-     "n_compared": 6,
-     "n_ignored": 0,
-     "n_items": 5,
-     "spec": [
-      "REQ-07",
-      "REQ-19"
-     ],
-     "report": "board file=csrng_scoreboard.sv:647 orig_line=643 msg=Check failed cs_item[app].status == cmd_sts[app] (1 [0x1] vs 0 [0x0])  "
-    },
-    "sts_wrong_held_arb1": {
-     "verdict": "ACCEPT",
-     "n_compared": 1,
-     "n_ignored": 6,
-     "n_items": 7,
-     "spec": [
-      "REQ-07",
-      "REQ-19"
-     ],
-     "report": ""
-    },
-    "fips_wrong": {
-     "verdict": "REJECT",
-     "n_compared": 9,
-     "n_ignored": 0,
-     "n_items": 6,
-     "spec": [],
-     "report": "board file=csrng_scoreboard.sv:684 orig_line=680 msg=Check failed cs_item[app].fips_q[i] == cfg.compliance[app] (1 [0x1] vs 0 [0x0])  "
-    },
-    "fips_wrong_arb1": {
-     "verdict": "ACCEPT",
-     "n_compared": 1,
-     "n_ignored": 6,
-     "n_items": 7,
-     "spec": [],
-     "report": ""
-    },
-    "bit_flip": {
-     "verdict": "REJECT",
-     "n_compared": 12,
-     "n_ignored": 0,
-     "n_items": 6,
-     "spec": [],
-     "report": "board file=csrng_scoreboard.sv:682 orig_line=678 msg=Check failed cs_item[app].genbits_q[i] == prd_genbits_q[app][i] (2726410752453146471737"
-    },
-    "bit_flip_arb1": {
-     "verdict": "ACCEPT",
-     "n_compared": 1,
-     "n_ignored": 6,
-     "n_items": 7,
-     "spec": [],
-     "report": ""
-    }
-   },
-   {
-    "name": "rand_master_8_74",
-    "arb_nonzero_in_rtl": 0,
-    "rtl": {
-     "verdict": "ACCEPT",
-     "n_compared": 26,
-     "n_ignored": 0,
-     "n_items": 7,
-     "spec": [],
-     "report": ""
-    },
-    "rtl_arb1": {
-     "verdict": "ACCEPT",
-     "n_compared": 1,
-     "n_ignored": 6,
-     "n_items": 7,
-     "spec": [],
-     "report": ""
-    },
-    "rtl_arb2": {
-     "verdict": "ACCEPT",
-     "n_compared": 1,
-     "n_ignored": 6,
-     "n_items": 7,
-     "spec": [],
-     "report": ""
-    },
-    "rtl_arb3": {
-     "verdict": "REJECT",
-     "n_compared": 1,
-     "n_ignored": 0,
-     "n_items": 1,
-     "spec": [],
-     "report": "oard file=csrng_scoreboard.sv:623 orig_line=621 msg=Invalid entropy source arb idx: 3"
-    },
-    "word_missing": {
-     "verdict": "REJECT",
-     "n_compared": 6,
-     "n_ignored": 0,
-     "n_items": 2,
-     "spec": [
-      "REQ-16"
-     ],
-     "report": "board file=csrng_scoreboard.sv:682 orig_line=678 msg=Check failed cs_item[app].genbits_q[i] == prd_genbits_q[app][i] (0 [0x0] vs 17036305907"
-    },
-    "word_missing_arb1": {
-     "verdict": "ACCEPT",
-     "n_compared": 1,
-     "n_ignored": 6,
-     "n_items": 7,
-     "spec": [
-      "REQ-16"
-     ],
-     "report": ""
-    },
-    "sts_wrong_held": {
-     "verdict": "REJECT",
-     "n_compared": 12,
-     "n_ignored": 0,
-     "n_items": 5,
-     "spec": [
-      "REQ-07",
-      "REQ-19"
-     ],
-     "report": "board file=csrng_scoreboard.sv:647 orig_line=643 msg=Check failed cs_item[app].status == cmd_sts[app] (1 [0x1] vs 0 [0x0])  "
-    },
-    "sts_wrong_held_arb1": {
-     "verdict": "ACCEPT",
-     "n_compared": 1,
-     "n_ignored": 6,
-     "n_items": 7,
-     "spec": [
-      "REQ-07",
-      "REQ-19"
-     ],
-     "report": ""
-    },
-    "fips_wrong": {
-     "verdict": "REJECT",
-     "n_compared": 21,
-     "n_ignored": 0,
-     "n_items": 6,
-     "spec": [],
-     "report": "board file=csrng_scoreboard.sv:684 orig_line=680 msg=Check failed cs_item[app].fips_q[i] == cfg.compliance[app] (0 [0x0] vs 1 [0x1])  "
-    },
-    "fips_wrong_arb1": {
-     "verdict": "ACCEPT",
-     "n_compared": 1,
-     "n_ignored": 6,
-     "n_items": 7,
-     "spec": [],
-     "report": ""
-    },
-    "bit_flip": {
-     "verdict": "REJECT",
-     "n_compared": 25,
-     "n_ignored": 0,
-     "n_items": 6,
-     "spec": [],
-     "report": "board file=csrng_scoreboard.sv:682 orig_line=678 msg=Check failed cs_item[app].genbits_q[i] == prd_genbits_q[app][i] (9873722199044095236745"
-    },
-    "bit_flip_arb1": {
-     "verdict": "ACCEPT",
-     "n_compared": 1,
-     "n_ignored": 6,
-     "n_items": 7,
-     "spec": [],
-     "report": ""
-    }
-   },
-   {
-    "name": "rand_master_8_81",
-    "arb_nonzero_in_rtl": 0,
-    "rtl": {
-     "verdict": "ACCEPT",
-     "n_compared": 25,
-     "n_ignored": 0,
-     "n_items": 7,
-     "spec": [],
-     "report": ""
-    },
-    "rtl_arb1": {
-     "verdict": "ACCEPT",
-     "n_compared": 1,
-     "n_ignored": 6,
-     "n_items": 7,
-     "spec": [],
-     "report": ""
-    },
-    "rtl_arb2": {
-     "verdict": "ACCEPT",
-     "n_compared": 1,
-     "n_ignored": 6,
-     "n_items": 7,
-     "spec": [],
-     "report": ""
-    },
-    "rtl_arb3": {
-     "verdict": "REJECT",
-     "n_compared": 1,
-     "n_ignored": 0,
-     "n_items": 1,
-     "spec": [],
-     "report": "ard file=csrng_scoreboard.sv:623 orig_line=621 msg=Invalid entropy source arb idx: 3"
-    },
-    "word_missing": {
-     "verdict": "REJECT",
-     "n_compared": 10,
-     "n_ignored": 0,
-     "n_items": 3,
-     "spec": [
-      "REQ-16"
-     ],
-     "report": "board file=csrng_scoreboard.sv:682 orig_line=678 msg=Check failed cs_item[app].genbits_q[i] == prd_genbits_q[app][i] (0 [0x0] vs 71041276470"
-    },
-    "word_missing_arb1": {
-     "verdict": "ACCEPT",
-     "n_compared": 1,
-     "n_ignored": 6,
-     "n_items": 7,
-     "spec": [
-      "REQ-16"
-     ],
-     "report": ""
-    },
-    "sts_wrong_held": {
-     "verdict": "REJECT",
-     "n_compared": 19,
-     "n_ignored": 0,
-     "n_items": 5,
-     "spec": [
-      "REQ-07",
-      "REQ-19"
-     ],
-     "report": "board file=csrng_scoreboard.sv:647 orig_line=643 msg=Check failed cs_item[app].status == cmd_sts[app] (1 [0x1] vs 0 [0x0])  "
-    },
-    "sts_wrong_held_arb1": {
-     "verdict": "ACCEPT",
-     "n_compared": 1,
-     "n_ignored": 6,
-     "n_items": 7,
-     "spec": [
-      "REQ-07",
-      "REQ-19"
-     ],
-     "report": ""
-    },
-    "fips_wrong": {
-     "verdict": "REJECT",
-     "n_compared": 23,
-     "n_ignored": 0,
-     "n_items": 7,
-     "spec": [],
-     "report": "eboard file=csrng_scoreboard.sv:684 orig_line=680 msg=Check failed cs_item[app].fips_q[i] == cfg.compliance[app] (0 [0x0] vs 1 [0x1])  "
-    },
-    "fips_wrong_arb1": {
-     "verdict": "ACCEPT",
-     "n_compared": 1,
-     "n_ignored": 6,
-     "n_items": 7,
-     "spec": [],
-     "report": ""
-    },
-    "bit_flip": {
-     "verdict": "REJECT",
-     "n_compared": 25,
-     "n_ignored": 0,
-     "n_items": 7,
-     "spec": [],
-     "report": "eboard file=csrng_scoreboard.sv:682 orig_line=678 msg=Check failed cs_item[app].genbits_q[i] == prd_genbits_q[app][i] (267248959690078565523"
-    },
-    "bit_flip_arb1": {
-     "verdict": "ACCEPT",
-     "n_compared": 1,
-     "n_ignored": 6,
-     "n_items": 7,
-     "spec": [],
-     "report": ""
-    }
-   },
-   {
-    "name": "rand_master_8_82",
-    "arb_nonzero_in_rtl": 0,
-    "rtl": {
-     "verdict": "ACCEPT",
-     "n_compared": 6,
-     "n_ignored": 0,
-     "n_items": 2,
-     "spec": [],
-     "report": ""
-    },
-    "rtl_arb1": {
-     "verdict": "ACCEPT",
-     "n_compared": 1,
-     "n_ignored": 1,
-     "n_items": 2,
-     "spec": [],
-     "report": ""
-    },
-    "rtl_arb2": {
-     "verdict": "ACCEPT",
-     "n_compared": 1,
-     "n_ignored": 1,
-     "n_items": 2,
-     "spec": [],
-     "report": ""
-    },
-    "rtl_arb3": {
-     "verdict": "REJECT",
-     "n_compared": 1,
-     "n_ignored": 0,
-     "n_items": 1,
-     "spec": [],
-     "report": "oard file=csrng_scoreboard.sv:623 orig_line=621 msg=Invalid entropy source arb idx: 3"
-    },
-    "word_missing": {
-     "verdict": "REJECT",
-     "n_compared": 6,
-     "n_ignored": 0,
-     "n_items": 2,
-     "spec": [
-      "REQ-16"
-     ],
-     "report": "board file=csrng_scoreboard.sv:682 orig_line=678 msg=Check failed cs_item[app].genbits_q[i] == prd_genbits_q[app][i] (0 [0x0] vs 14183919342"
-    },
-    "word_missing_arb1": {
-     "verdict": "ACCEPT",
-     "n_compared": 1,
-     "n_ignored": 1,
-     "n_items": 2,
-     "spec": [
-      "REQ-16"
-     ],
-     "report": ""
-    },
-    "fips_wrong": {
-     "verdict": "REJECT",
-     "n_compared": 3,
-     "n_ignored": 0,
-     "n_items": 2,
-     "spec": [],
-     "report": "board file=csrng_scoreboard.sv:684 orig_line=680 msg=Check failed cs_item[app].fips_q[i] == cfg.compliance[app] (1 [0x1] vs 0 [0x0])  "
-    },
-    "fips_wrong_arb1": {
-     "verdict": "ACCEPT",
-     "n_compared": 1,
-     "n_ignored": 1,
-     "n_items": 2,
-     "spec": [],
-     "report": ""
-    },
-    "bit_flip": {
-     "verdict": "REJECT",
-     "n_compared": 6,
-     "n_ignored": 0,
-     "n_items": 2,
-     "spec": [],
-     "report": "board file=csrng_scoreboard.sv:682 orig_line=678 msg=Check failed cs_item[app].genbits_q[i] == prd_genbits_q[app][i] (1418391934213799656695"
-    },
-    "bit_flip_arb1": {
-     "verdict": "ACCEPT",
-     "n_compared": 1,
-     "n_ignored": 1,
-     "n_items": 2,
-     "spec": [],
-     "report": ""
-    }
-   },
-   {
-    "name": "rand_master_8_86",
-    "arb_nonzero_in_rtl": 0,
-    "rtl": {
-     "verdict": "ACCEPT",
-     "n_compared": 9,
-     "n_ignored": 0,
-     "n_items": 3,
-     "spec": [],
-     "report": ""
-    },
-    "rtl_arb1": {
-     "verdict": "ACCEPT",
-     "n_compared": 1,
-     "n_ignored": 2,
-     "n_items": 3,
-     "spec": [],
-     "report": ""
-    },
-    "rtl_arb2": {
-     "verdict": "ACCEPT",
-     "n_compared": 1,
-     "n_ignored": 2,
-     "n_items": 3,
-     "spec": [],
-     "report": ""
-    },
-    "rtl_arb3": {
-     "verdict": "REJECT",
-     "n_compared": 1,
-     "n_ignored": 0,
-     "n_items": 1,
-     "spec": [],
-     "report": "oard file=csrng_scoreboard.sv:623 orig_line=621 msg=Invalid entropy source arb idx: 3"
-    },
-    "word_missing": {
-     "verdict": "REJECT",
-     "n_compared": 9,
-     "n_ignored": 0,
-     "n_items": 3,
-     "spec": [
-      "REQ-16"
-     ],
-     "report": "board file=csrng_scoreboard.sv:682 orig_line=678 msg=Check failed cs_item[app].genbits_q[i] == prd_genbits_q[app][i] (0 [0x0] vs 25422836496"
-    },
-    "word_missing_arb1": {
-     "verdict": "ACCEPT",
-     "n_compared": 1,
-     "n_ignored": 2,
-     "n_items": 3,
-     "spec": [
-      "REQ-16"
-     ],
-     "report": ""
-    },
-    "sts_wrong_held": {
-     "verdict": "REJECT",
-     "n_compared": 3,
-     "n_ignored": 0,
-     "n_items": 3,
-     "spec": [
-      "REQ-07"
-     ],
-     "report": "board file=csrng_scoreboard.sv:647 orig_line=643 msg=Check failed cs_item[app].status == cmd_sts[app] (1 [0x1] vs 0 [0x0])  "
-    },
-    "sts_wrong_held_arb1": {
-     "verdict": "ACCEPT",
-     "n_compared": 1,
-     "n_ignored": 2,
-     "n_items": 3,
-     "spec": [
-      "REQ-07"
-     ],
-     "report": ""
-    },
-    "fips_wrong": {
-     "verdict": "REJECT",
-     "n_compared": 4,
-     "n_ignored": 0,
-     "n_items": 3,
-     "spec": [],
-     "report": "board file=csrng_scoreboard.sv:684 orig_line=680 msg=Check failed cs_item[app].fips_q[i] == cfg.compliance[app] (0 [0x0] vs 1 [0x1])  "
-    },
-    "fips_wrong_arb1": {
-     "verdict": "ACCEPT",
-     "n_compared": 1,
-     "n_ignored": 2,
-     "n_items": 3,
-     "spec": [],
-     "report": ""
-    },
-    "bit_flip": {
-     "verdict": "REJECT",
-     "n_compared": 9,
-     "n_ignored": 0,
-     "n_items": 3,
-     "spec": [],
-     "report": "board file=csrng_scoreboard.sv:682 orig_line=678 msg=Check failed cs_item[app].genbits_q[i] == prd_genbits_q[app][i] (2542283649621320355486"
-    },
-    "bit_flip_arb1": {
-     "verdict": "ACCEPT",
-     "n_compared": 1,
-     "n_ignored": 2,
-     "n_items": 3,
-     "spec": [],
-     "report": ""
-    }
-   },
-   {
-    "name": "rand_master_8_87",
-    "arb_nonzero_in_rtl": 0,
-    "rtl": {
-     "verdict": "ACCEPT",
-     "n_compared": 12,
-     "n_ignored": 0,
-     "n_items": 3,
-     "spec": [],
-     "report": ""
-    },
-    "rtl_arb1": {
-     "verdict": "ACCEPT",
-     "n_compared": 1,
-     "n_ignored": 2,
-     "n_items": 3,
-     "spec": [],
-     "report": ""
-    },
-    "rtl_arb2": {
-     "verdict": "ACCEPT",
-     "n_compared": 1,
-     "n_ignored": 2,
-     "n_items": 3,
-     "spec": [],
-     "report": ""
-    },
-    "rtl_arb3": {
-     "verdict": "REJECT",
-     "n_compared": 1,
-     "n_ignored": 0,
-     "n_items": 1,
-     "spec": [],
-     "report": "ard file=csrng_scoreboard.sv:623 orig_line=621 msg=Invalid entropy source arb idx: 3"
-    },
-    "word_missing": {
-     "verdict": "REJECT",
-     "n_compared": 7,
-     "n_ignored": 0,
-     "n_items": 2,
-     "spec": [
-      "REQ-16"
-     ],
-     "report": "board file=csrng_scoreboard.sv:682 orig_line=678 msg=Check failed cs_item[app].genbits_q[i] == prd_genbits_q[app][i] (0 [0x0] vs 92641278090"
-    },
-    "word_missing_arb1": {
-     "verdict": "ACCEPT",
-     "n_compared": 1,
-     "n_ignored": 2,
-     "n_items": 3,
-     "spec": [
-      "REQ-16"
-     ],
-     "report": ""
-    },
-    "sts_wrong_held": {
-     "verdict": "REJECT",
-     "n_compared": 8,
-     "n_ignored": 0,
-     "n_items": 3,
-     "spec": [
-      "REQ-07",
-      "REQ-19"
-     ],
-     "report": "board file=csrng_scoreboard.sv:647 orig_line=643 msg=Check failed cs_item[app].status == cmd_sts[app] (1 [0x1] vs 0 [0x0])  "
-    },
-    "sts_wrong_held_arb1": {
-     "verdict": "ACCEPT",
-     "n_compared": 1,
-     "n_ignored": 2,
-     "n_items": 3,
-     "spec": [
-      "REQ-07",
-      "REQ-19"
-     ],
-     "report": ""
-    },
-    "fips_wrong": {
-     "verdict": "REJECT",
-     "n_compared": 9,
-     "n_ignored": 0,
-     "n_items": 3,
-     "spec": [],
-     "report": "board file=csrng_scoreboard.sv:684 orig_line=680 msg=Check failed cs_item[app].fips_q[i] == cfg.compliance[app] (1 [0x1] vs 0 [0x0])  "
-    },
-    "fips_wrong_arb1": {
-     "verdict": "ACCEPT",
-     "n_compared": 1,
-     "n_ignored": 2,
-     "n_items": 3,
-     "spec": [],
-     "report": ""
-    },
-    "bit_flip": {
-     "verdict": "REJECT",
-     "n_compared": 12,
-     "n_ignored": 0,
-     "n_items": 3,
-     "spec": [],
-     "report": "board file=csrng_scoreboard.sv:682 orig_line=678 msg=Check failed cs_item[app].genbits_q[i] == prd_genbits_q[app][i] (3241048599595627549788"
-    },
-    "bit_flip_arb1": {
-     "verdict": "ACCEPT",
-     "n_compared": 1,
-     "n_ignored": 2,
-     "n_items": 3,
-     "spec": [],
-     "report": ""
-    }
-   },
-   {
-    "name": "rand_master_8_91",
-    "arb_nonzero_in_rtl": 0,
-    "rtl": {
-     "verdict": "ACCEPT",
-     "n_compared": 16,
-     "n_ignored": 0,
-     "n_items": 6,
-     "spec": [],
-     "report": ""
-    },
-    "rtl_arb1": {
-     "verdict": "ACCEPT",
-     "n_compared": 2,
-     "n_ignored": 4,
-     "n_items": 6,
-     "spec": [],
-     "report": ""
-    },
-    "rtl_arb2": {
-     "verdict": "ACCEPT",
-     "n_compared": 2,
-     "n_ignored": 4,
-     "n_items": 6,
-     "spec": [],
-     "report": ""
-    },
-    "rtl_arb3": {
-     "verdict": "REJECT",
-     "n_compared": 2,
-     "n_ignored": 0,
-     "n_items": 2,
-     "spec": [],
-     "report": "oard file=csrng_scoreboard.sv:623 orig_line=621 msg=Invalid entropy source arb idx: 3"
-    },
-    "word_missing": {
-     "verdict": "REJECT",
-     "n_compared": 8,
-     "n_ignored": 0,
-     "n_items": 3,
-     "spec": [
-      "REQ-16"
-     ],
-     "report": "board file=csrng_scoreboard.sv:682 orig_line=678 msg=Check failed cs_item[app].genbits_q[i] == prd_genbits_q[app][i] (0 [0x0] vs 17775347372"
-    },
-    "word_missing_arb1": {
-     "verdict": "ACCEPT",
-     "n_compared": 2,
-     "n_ignored": 4,
-     "n_items": 6,
-     "spec": [
-      "REQ-16"
-     ],
-     "report": ""
-    },
-    "sts_wrong_held": {
-     "verdict": "REJECT",
-     "n_compared": 10,
-     "n_ignored": 0,
-     "n_items": 5,
-     "spec": [
-      "REQ-07"
-     ],
-     "report": "board file=csrng_scoreboard.sv:647 orig_line=643 msg=Check failed cs_item[app].status == cmd_sts[app] (1 [0x1] vs 0 [0x0])  "
-    },
-    "sts_wrong_held_arb1": {
-     "verdict": "ACCEPT",
-     "n_compared": 2,
-     "n_ignored": 4,
-     "n_items": 6,
-     "spec": [
-      "REQ-07"
-     ],
-     "report": ""
-    },
-    "fips_wrong": {
-     "verdict": "REJECT",
-     "n_compared": 11,
-     "n_ignored": 0,
-     "n_items": 5,
-     "spec": [],
-     "report": "board file=csrng_scoreboard.sv:684 orig_line=680 msg=Check failed cs_item[app].fips_q[i] == cfg.compliance[app] (1 [0x1] vs 0 [0x0])  "
-    },
-    "fips_wrong_arb1": {
-     "verdict": "ACCEPT",
-     "n_compared": 2,
-     "n_ignored": 4,
-     "n_items": 6,
-     "spec": [],
-     "report": ""
-    },
-    "bit_flip": {
-     "verdict": "REJECT",
-     "n_compared": 15,
-     "n_ignored": 0,
-     "n_items": 5,
-     "spec": [],
-     "report": "board file=csrng_scoreboard.sv:682 orig_line=678 msg=Check failed cs_item[app].genbits_q[i] == prd_genbits_q[app][i] (8665201601186587923507"
-    },
-    "bit_flip_arb1": {
-     "verdict": "ACCEPT",
-     "n_compared": 2,
-     "n_ignored": 4,
-     "n_items": 6,
      "spec": [],
      "report": ""
     }
@@ -4517,17 +2349,18 @@
   ]
  },
  "eg": {
-  "n": 40,
+  "n": 20,
   "agg": {
    "rtl": {
-    "n": 40,
-    "accept": 40,
+    "n": 20,
+    "accept": 20,
     "reject": 0,
+    "timeout": 0,
     "invalid": 0,
     "spec_viol": 0,
     "n_compared": [
      4,
-     51
+     47
     ],
     "n_ignored": [
      0,
@@ -4535,44 +2368,47 @@
     ]
    },
    "rtl_arb1": {
-    "n": 40,
-    "accept": 40,
+    "n": 20,
+    "accept": 0,
     "reject": 0,
+    "timeout": 20,
     "invalid": 0,
     "spec_viol": 0,
     "n_compared": [
      1,
-     29
+     2
     ],
     "n_ignored": [
-     0,
-     7
+     2,
+     6
     ]
    },
    "rtl_arb2": {
-    "n": 40,
-    "accept": 40,
+    "n": 20,
+    "accept": 0,
     "reject": 0,
+    "timeout": 20,
     "invalid": 0,
     "spec_viol": 0,
     "n_compared": [
      1,
-     29
+     2
     ],
     "n_ignored": [
-     0,
-     7
+     2,
+     6
     ]
    },
    "rtl_arb3": {
-    "n": 40,
+    "n": 20,
     "accept": 0,
-    "reject": 40,
+    "reject": 20,
+    "timeout": 0,
     "invalid": 0,
     "spec_viol": 0,
     "n_compared": [
      1,
-     29
+     2
     ],
     "n_ignored": [
      0,
@@ -4580,11 +2416,12 @@
     ]
    },
    "word_missing": {
-    "n": 36,
+    "n": 17,
     "accept": 0,
-    "reject": 36,
+    "reject": 17,
+    "timeout": 0,
     "invalid": 0,
-    "spec_viol": 36,
+    "spec_viol": 17,
     "n_compared": [
      4,
      18
@@ -4595,26 +2432,28 @@
     ]
    },
    "word_missing_arb1": {
-    "n": 36,
-    "accept": 31,
-    "reject": 5,
+    "n": 17,
+    "accept": 0,
+    "reject": 0,
+    "timeout": 17,
     "invalid": 0,
-    "spec_viol": 36,
+    "spec_viol": 17,
     "n_compared": [
      1,
-     11
+     2
     ],
     "n_ignored": [
-     0,
-     7
+     2,
+     6
     ]
    },
    "sts_wrong_held": {
-    "n": 40,
+    "n": 20,
     "accept": 0,
-    "reject": 40,
+    "reject": 20,
+    "timeout": 0,
     "invalid": 0,
-    "spec_viol": 37,
+    "spec_viol": 18,
     "n_compared": [
      4,
      42
@@ -4625,29 +2464,31 @@
     ]
    },
    "sts_wrong_held_arb1": {
-    "n": 40,
-    "accept": 36,
-    "reject": 4,
+    "n": 20,
+    "accept": 0,
+    "reject": 0,
+    "timeout": 20,
     "invalid": 0,
-    "spec_viol": 37,
+    "spec_viol": 18,
     "n_compared": [
      1,
-     22
+     2
     ],
     "n_ignored": [
-     0,
-     7
+     2,
+     6
     ]
    },
    "fips_wrong": {
-    "n": 40,
+    "n": 20,
     "accept": 0,
-    "reject": 40,
+    "reject": 20,
+    "timeout": 0,
     "invalid": 0,
-    "spec_viol": 7,
+    "spec_viol": 5,
     "n_compared": [
      3,
-     45
+     43
     ],
     "n_ignored": [
      0,
@@ -4655,29 +2496,31 @@
     ]
    },
    "fips_wrong_arb1": {
-    "n": 40,
-    "accept": 36,
-    "reject": 4,
+    "n": 20,
+    "accept": 0,
+    "reject": 0,
+    "timeout": 20,
     "invalid": 0,
-    "spec_viol": 7,
+    "spec_viol": 5,
     "n_compared": [
      1,
-     23
+     2
     ],
     "n_ignored": [
-     0,
-     7
+     2,
+     6
     ]
    },
    "bit_flip": {
-    "n": 40,
+    "n": 20,
     "accept": 0,
-    "reject": 40,
+    "reject": 20,
+    "timeout": 0,
     "invalid": 0,
     "spec_viol": 0,
     "n_compared": [
      3,
-     51
+     47
     ],
     "n_ignored": [
      0,
@@ -4685,18 +2528,19 @@
     ]
    },
    "bit_flip_arb1": {
-    "n": 40,
-    "accept": 36,
-    "reject": 4,
+    "n": 20,
+    "accept": 0,
+    "reject": 0,
+    "timeout": 20,
     "invalid": 0,
     "spec_viol": 0,
     "n_compared": [
      1,
-     28
+     2
     ],
     "n_ignored": [
-     0,
-     7
+     2,
+     6
     ]
    }
   },
@@ -4713,7 +2557,7 @@
      "report": ""
     },
     "rtl_arb1": {
-     "verdict": "ACCEPT",
+     "verdict": "TIMEOUT",
      "n_compared": 1,
      "n_ignored": 4,
      "n_items": 5,
@@ -4721,7 +2565,7 @@
      "report": ""
     },
     "rtl_arb2": {
-     "verdict": "ACCEPT",
+     "verdict": "TIMEOUT",
      "n_compared": 1,
      "n_ignored": 4,
      "n_items": 5,
@@ -4747,7 +2591,7 @@
      "report": "board file=csrng_scoreboard.sv:662 orig_line=660 msg=Check failed cs_item[app].genbits_q[i] == prd_genbits_q[app][i] (0 [0x0] vs 39954516969"
     },
     "word_missing_arb1": {
-     "verdict": "ACCEPT",
+     "verdict": "TIMEOUT",
      "n_compared": 1,
      "n_ignored": 4,
      "n_items": 5,
@@ -4768,7 +2612,7 @@
      "report": "eboard file=csrng_scoreboard.sv:631 orig_line=629 msg=Check failed cs_item[app].status == cmd_sts[app] (1 [0x1] vs 0 [0x0])  "
     },
     "sts_wrong_held_arb1": {
-     "verdict": "ACCEPT",
+     "verdict": "TIMEOUT",
      "n_compared": 1,
      "n_ignored": 4,
      "n_items": 5,
@@ -4787,7 +2631,7 @@
      "report": "eboard file=csrng_scoreboard.sv:664 orig_line=662 msg=Check failed cs_item[app].fips_q[i] == cfg.compliance[app] (1 [0x1] vs 0 [0x0])  "
     },
     "fips_wrong_arb1": {
-     "verdict": "ACCEPT",
+     "verdict": "TIMEOUT",
      "n_compared": 1,
      "n_ignored": 4,
      "n_items": 5,
@@ -4803,7 +2647,7 @@
      "report": "eboard file=csrng_scoreboard.sv:662 orig_line=660 msg=Check failed cs_item[app].genbits_q[i] == prd_genbits_q[app][i] (150549088126753691081"
     },
     "bit_flip_arb1": {
-     "verdict": "ACCEPT",
+     "verdict": "TIMEOUT",
      "n_compared": 1,
      "n_ignored": 4,
      "n_items": 5,
@@ -4823,7 +2667,7 @@
      "report": ""
     },
     "rtl_arb1": {
-     "verdict": "ACCEPT",
+     "verdict": "TIMEOUT",
      "n_compared": 1,
      "n_ignored": 2,
      "n_items": 3,
@@ -4831,7 +2675,7 @@
      "report": ""
     },
     "rtl_arb2": {
-     "verdict": "ACCEPT",
+     "verdict": "TIMEOUT",
      "n_compared": 1,
      "n_ignored": 2,
      "n_items": 3,
@@ -4858,7 +2702,7 @@
      "report": "board file=csrng_scoreboard.sv:631 orig_line=629 msg=Check failed cs_item[app].status == cmd_sts[app] (1 [0x1] vs 0 [0x0])  "
     },
     "sts_wrong_held_arb1": {
-     "verdict": "ACCEPT",
+     "verdict": "TIMEOUT",
      "n_compared": 1,
      "n_ignored": 2,
      "n_items": 3,
@@ -4877,7 +2721,7 @@
      "report": "board file=csrng_scoreboard.sv:664 orig_line=662 msg=Check failed cs_item[app].fips_q[i] == cfg.compliance[app] (0 [0x0] vs 1 [0x1])  "
     },
     "fips_wrong_arb1": {
-     "verdict": "ACCEPT",
+     "verdict": "TIMEOUT",
      "n_compared": 1,
      "n_ignored": 2,
      "n_items": 3,
@@ -4893,7 +2737,7 @@
      "report": "board file=csrng_scoreboard.sv:662 orig_line=660 msg=Check failed cs_item[app].genbits_q[i] == prd_genbits_q[app][i] (2866139720267527029013"
     },
     "bit_flip_arb1": {
-     "verdict": "ACCEPT",
+     "verdict": "TIMEOUT",
      "n_compared": 1,
      "n_ignored": 2,
      "n_items": 3,
@@ -4913,7 +2757,7 @@
      "report": ""
     },
     "rtl_arb1": {
-     "verdict": "ACCEPT",
+     "verdict": "TIMEOUT",
      "n_compared": 1,
      "n_ignored": 6,
      "n_items": 7,
@@ -4921,7 +2765,7 @@
      "report": ""
     },
     "rtl_arb2": {
-     "verdict": "ACCEPT",
+     "verdict": "TIMEOUT",
      "n_compared": 1,
      "n_ignored": 6,
      "n_items": 7,
@@ -4947,7 +2791,7 @@
      "report": "board file=csrng_scoreboard.sv:662 orig_line=660 msg=Check failed cs_item[app].genbits_q[i] == prd_genbits_q[app][i] (0 [0x0] vs 94955173073"
     },
     "word_missing_arb1": {
-     "verdict": "ACCEPT",
+     "verdict": "TIMEOUT",
      "n_compared": 1,
      "n_ignored": 6,
      "n_items": 7,
@@ -4968,7 +2812,7 @@
      "report": "eboard file=csrng_scoreboard.sv:631 orig_line=629 msg=Check failed cs_item[app].status == cmd_sts[app] (1 [0x1] vs 0 [0x0])  "
     },
     "sts_wrong_held_arb1": {
-     "verdict": "ACCEPT",
+     "verdict": "TIMEOUT",
      "n_compared": 1,
      "n_ignored": 6,
      "n_items": 7,
@@ -4987,7 +2831,7 @@
      "report": "eboard file=csrng_scoreboard.sv:664 orig_line=662 msg=Check failed cs_item[app].fips_q[i] == cfg.compliance[app] (0 [0x0] vs 1 [0x1])  "
     },
     "fips_wrong_arb1": {
-     "verdict": "ACCEPT",
+     "verdict": "TIMEOUT",
      "n_compared": 1,
      "n_ignored": 6,
      "n_items": 7,
@@ -5003,7 +2847,7 @@
      "report": "eboard file=csrng_scoreboard.sv:662 orig_line=660 msg=Check failed cs_item[app].genbits_q[i] == prd_genbits_q[app][i] (178231539596706271962"
     },
     "bit_flip_arb1": {
-     "verdict": "ACCEPT",
+     "verdict": "TIMEOUT",
      "n_compared": 1,
      "n_ignored": 6,
      "n_items": 7,
@@ -5023,7 +2867,7 @@
      "report": ""
     },
     "rtl_arb1": {
-     "verdict": "ACCEPT",
+     "verdict": "TIMEOUT",
      "n_compared": 1,
      "n_ignored": 3,
      "n_items": 4,
@@ -5031,7 +2875,7 @@
      "report": ""
     },
     "rtl_arb2": {
-     "verdict": "ACCEPT",
+     "verdict": "TIMEOUT",
      "n_compared": 1,
      "n_ignored": 3,
      "n_items": 4,
@@ -5057,7 +2901,7 @@
      "report": "board file=csrng_scoreboard.sv:662 orig_line=660 msg=Check failed cs_item[app].genbits_q[i] == prd_genbits_q[app][i] (0 [0x0] vs 16228475741"
     },
     "word_missing_arb1": {
-     "verdict": "ACCEPT",
+     "verdict": "TIMEOUT",
      "n_compared": 1,
      "n_ignored": 3,
      "n_items": 4,
@@ -5078,7 +2922,7 @@
      "report": "board file=csrng_scoreboard.sv:631 orig_line=629 msg=Check failed cs_item[app].status == cmd_sts[app] (1 [0x1] vs 0 [0x0])  "
     },
     "sts_wrong_held_arb1": {
-     "verdict": "ACCEPT",
+     "verdict": "TIMEOUT",
      "n_compared": 1,
      "n_ignored": 3,
      "n_items": 4,
@@ -5097,7 +2941,7 @@
      "report": "board file=csrng_scoreboard.sv:664 orig_line=662 msg=Check failed cs_item[app].fips_q[i] == cfg.compliance[app] (1 [0x1] vs 0 [0x0])  "
     },
     "fips_wrong_arb1": {
-     "verdict": "ACCEPT",
+     "verdict": "TIMEOUT",
      "n_compared": 1,
      "n_ignored": 3,
      "n_items": 4,
@@ -5113,7 +2957,7 @@
      "report": "board file=csrng_scoreboard.sv:662 orig_line=660 msg=Check failed cs_item[app].genbits_q[i] == prd_genbits_q[app][i] (2860582066616898804133"
     },
     "bit_flip_arb1": {
-     "verdict": "ACCEPT",
+     "verdict": "TIMEOUT",
      "n_compared": 1,
      "n_ignored": 3,
      "n_items": 4,
@@ -5133,7 +2977,7 @@
      "report": ""
     },
     "rtl_arb1": {
-     "verdict": "ACCEPT",
+     "verdict": "TIMEOUT",
      "n_compared": 1,
      "n_ignored": 3,
      "n_items": 4,
@@ -5141,7 +2985,7 @@
      "report": ""
     },
     "rtl_arb2": {
-     "verdict": "ACCEPT",
+     "verdict": "TIMEOUT",
      "n_compared": 1,
      "n_ignored": 3,
      "n_items": 4,
@@ -5165,7 +3009,7 @@
      "report": "board file=csrng_scoreboard.sv:631 orig_line=629 msg=Check failed cs_item[app].status == cmd_sts[app] (1 [0x1] vs 0 [0x0])  "
     },
     "sts_wrong_held_arb1": {
-     "verdict": "ACCEPT",
+     "verdict": "TIMEOUT",
      "n_compared": 1,
      "n_ignored": 3,
      "n_items": 4,
@@ -5181,7 +3025,7 @@
      "report": "board file=csrng_scoreboard.sv:664 orig_line=662 msg=Check failed cs_item[app].fips_q[i] == cfg.compliance[app] (1 [0x1] vs 0 [0x0])  "
     },
     "fips_wrong_arb1": {
-     "verdict": "ACCEPT",
+     "verdict": "TIMEOUT",
      "n_compared": 1,
      "n_ignored": 3,
      "n_items": 4,
@@ -5197,7 +3041,7 @@
      "report": "board file=csrng_scoreboard.sv:662 orig_line=660 msg=Check failed cs_item[app].genbits_q[i] == prd_genbits_q[app][i] (1708850150331619307131"
     },
     "bit_flip_arb1": {
-     "verdict": "ACCEPT",
+     "verdict": "TIMEOUT",
      "n_compared": 1,
      "n_ignored": 3,
      "n_items": 4,
@@ -5217,7 +3061,7 @@
      "report": ""
     },
     "rtl_arb1": {
-     "verdict": "ACCEPT",
+     "verdict": "TIMEOUT",
      "n_compared": 1,
      "n_ignored": 3,
      "n_items": 4,
@@ -5225,7 +3069,7 @@
      "report": ""
     },
     "rtl_arb2": {
-     "verdict": "ACCEPT",
+     "verdict": "TIMEOUT",
      "n_compared": 1,
      "n_ignored": 3,
      "n_items": 4,
@@ -5251,7 +3095,7 @@
      "report": "board file=csrng_scoreboard.sv:662 orig_line=660 msg=Check failed cs_item[app].genbits_q[i] == prd_genbits_q[app][i] (0 [0x0] vs 22008615840"
     },
     "word_missing_arb1": {
-     "verdict": "ACCEPT",
+     "verdict": "TIMEOUT",
      "n_compared": 1,
      "n_ignored": 3,
      "n_items": 4,
@@ -5271,7 +3115,7 @@
      "report": "board file=csrng_scoreboard.sv:631 orig_line=629 msg=Check failed cs_item[app].status == cmd_sts[app] (1 [0x1] vs 0 [0x0])  "
     },
     "sts_wrong_held_arb1": {
-     "verdict": "ACCEPT",
+     "verdict": "TIMEOUT",
      "n_compared": 1,
      "n_ignored": 3,
      "n_items": 4,
@@ -5289,7 +3133,7 @@
      "report": "board file=csrng_scoreboard.sv:664 orig_line=662 msg=Check failed cs_item[app].fips_q[i] == cfg.compliance[app] (0 [0x0] vs 1 [0x1])  "
     },
     "fips_wrong_arb1": {
-     "verdict": "ACCEPT",
+     "verdict": "TIMEOUT",
      "n_compared": 1,
      "n_ignored": 3,
      "n_items": 4,
@@ -5305,7 +3149,7 @@
      "report": "board file=csrng_scoreboard.sv:662 orig_line=660 msg=Check failed cs_item[app].genbits_q[i] == prd_genbits_q[app][i] (2200861584016997801033"
     },
     "bit_flip_arb1": {
-     "verdict": "ACCEPT",
+     "verdict": "TIMEOUT",
      "n_compared": 1,
      "n_ignored": 3,
      "n_items": 4,
@@ -5325,7 +3169,7 @@
      "report": ""
     },
     "rtl_arb1": {
-     "verdict": "ACCEPT",
+     "verdict": "TIMEOUT",
      "n_compared": 1,
      "n_ignored": 5,
      "n_items": 6,
@@ -5333,7 +3177,7 @@
      "report": ""
     },
     "rtl_arb2": {
-     "verdict": "ACCEPT",
+     "verdict": "TIMEOUT",
      "n_compared": 1,
      "n_ignored": 5,
      "n_items": 6,
@@ -5359,7 +3203,7 @@
      "report": "board file=csrng_scoreboard.sv:662 orig_line=660 msg=Check failed cs_item[app].genbits_q[i] == prd_genbits_q[app][i] (0 [0x0] vs 13249151943"
     },
     "word_missing_arb1": {
-     "verdict": "ACCEPT",
+     "verdict": "TIMEOUT",
      "n_compared": 1,
      "n_ignored": 5,
      "n_items": 6,
@@ -5380,7 +3224,7 @@
      "report": "board file=csrng_scoreboard.sv:631 orig_line=629 msg=Check failed cs_item[app].status == cmd_sts[app] (1 [0x1] vs 0 [0x0])  "
     },
     "sts_wrong_held_arb1": {
-     "verdict": "ACCEPT",
+     "verdict": "TIMEOUT",
      "n_compared": 1,
      "n_ignored": 5,
      "n_items": 6,
@@ -5401,7 +3245,7 @@
      "report": "eboard file=csrng_scoreboard.sv:664 orig_line=662 msg=Check failed cs_item[app].fips_q[i] == cfg.compliance[app] (0 [0x0] vs 1 [0x1])  "
     },
     "fips_wrong_arb1": {
-     "verdict": "ACCEPT",
+     "verdict": "TIMEOUT",
      "n_compared": 1,
      "n_ignored": 5,
      "n_items": 6,
@@ -5419,7 +3263,7 @@
      "report": "eboard file=csrng_scoreboard.sv:662 orig_line=660 msg=Check failed cs_item[app].genbits_q[i] == prd_genbits_q[app][i] (170069726549721440536"
     },
     "bit_flip_arb1": {
-     "verdict": "ACCEPT",
+     "verdict": "TIMEOUT",
      "n_compared": 1,
      "n_ignored": 5,
      "n_items": 6,
@@ -5439,7 +3283,7 @@
      "report": ""
     },
     "rtl_arb1": {
-     "verdict": "ACCEPT",
+     "verdict": "TIMEOUT",
      "n_compared": 1,
      "n_ignored": 3,
      "n_items": 4,
@@ -5447,7 +3291,7 @@
      "report": ""
     },
     "rtl_arb2": {
-     "verdict": "ACCEPT",
+     "verdict": "TIMEOUT",
      "n_compared": 1,
      "n_ignored": 3,
      "n_items": 4,
@@ -5473,7 +3317,7 @@
      "report": "board file=csrng_scoreboard.sv:662 orig_line=660 msg=Check failed cs_item[app].genbits_q[i] == prd_genbits_q[app][i] (0 [0x0] vs 26192864581"
     },
     "word_missing_arb1": {
-     "verdict": "ACCEPT",
+     "verdict": "TIMEOUT",
      "n_compared": 1,
      "n_ignored": 3,
      "n_items": 4,
@@ -5494,7 +3338,7 @@
      "report": "eboard file=csrng_scoreboard.sv:631 orig_line=629 msg=Check failed cs_item[app].status == cmd_sts[app] (1 [0x1] vs 0 [0x0])  "
     },
     "sts_wrong_held_arb1": {
-     "verdict": "ACCEPT",
+     "verdict": "TIMEOUT",
      "n_compared": 1,
      "n_ignored": 3,
      "n_items": 4,
@@ -5513,7 +3357,7 @@
      "report": "eboard file=csrng_scoreboard.sv:664 orig_line=662 msg=Check failed cs_item[app].fips_q[i] == cfg.compliance[app] (1 [0x1] vs 0 [0x0])  "
     },
     "fips_wrong_arb1": {
-     "verdict": "ACCEPT",
+     "verdict": "TIMEOUT",
      "n_compared": 1,
      "n_ignored": 3,
      "n_items": 4,
@@ -5529,7 +3373,7 @@
      "report": "eboard file=csrng_scoreboard.sv:662 orig_line=660 msg=Check failed cs_item[app].genbits_q[i] == prd_genbits_q[app][i] (885061252040301266299"
     },
     "bit_flip_arb1": {
-     "verdict": "ACCEPT",
+     "verdict": "TIMEOUT",
      "n_compared": 1,
      "n_ignored": 3,
      "n_items": 4,
@@ -5549,7 +3393,7 @@
      "report": ""
     },
     "rtl_arb1": {
-     "verdict": "ACCEPT",
+     "verdict": "TIMEOUT",
      "n_compared": 1,
      "n_ignored": 2,
      "n_items": 3,
@@ -5557,7 +3401,7 @@
      "report": ""
     },
     "rtl_arb2": {
-     "verdict": "ACCEPT",
+     "verdict": "TIMEOUT",
      "n_compared": 1,
      "n_ignored": 2,
      "n_items": 3,
@@ -5583,7 +3427,7 @@
      "report": "board file=csrng_scoreboard.sv:662 orig_line=660 msg=Check failed cs_item[app].genbits_q[i] == prd_genbits_q[app][i] (0 [0x0] vs 10972456346"
     },
     "word_missing_arb1": {
-     "verdict": "ACCEPT",
+     "verdict": "TIMEOUT",
      "n_compared": 1,
      "n_ignored": 2,
      "n_items": 3,
@@ -5604,7 +3448,7 @@
      "report": "board file=csrng_scoreboard.sv:631 orig_line=629 msg=Check failed cs_item[app].status == cmd_sts[app] (1 [0x1] vs 0 [0x0])  "
     },
     "sts_wrong_held_arb1": {
-     "verdict": "ACCEPT",
+     "verdict": "TIMEOUT",
      "n_compared": 1,
      "n_ignored": 2,
      "n_items": 3,
@@ -5623,7 +3467,7 @@
      "report": "board file=csrng_scoreboard.sv:664 orig_line=662 msg=Check failed cs_item[app].fips_q[i] == cfg.compliance[app] (1 [0x1] vs 0 [0x0])  "
     },
     "fips_wrong_arb1": {
-     "verdict": "ACCEPT",
+     "verdict": "TIMEOUT",
      "n_compared": 1,
      "n_ignored": 2,
      "n_items": 3,
@@ -5639,7 +3483,7 @@
      "report": "board file=csrng_scoreboard.sv:662 orig_line=660 msg=Check failed cs_item[app].genbits_q[i] == prd_genbits_q[app][i] (1003186311109044555036"
     },
     "bit_flip_arb1": {
-     "verdict": "ACCEPT",
+     "verdict": "TIMEOUT",
      "n_compared": 1,
      "n_ignored": 2,
      "n_items": 3,
@@ -5659,7 +3503,7 @@
      "report": ""
     },
     "rtl_arb1": {
-     "verdict": "ACCEPT",
+     "verdict": "TIMEOUT",
      "n_compared": 1,
      "n_ignored": 2,
      "n_items": 3,
@@ -5667,7 +3511,7 @@
      "report": ""
     },
     "rtl_arb2": {
-     "verdict": "ACCEPT",
+     "verdict": "TIMEOUT",
      "n_compared": 1,
      "n_ignored": 2,
      "n_items": 3,
@@ -5693,7 +3537,7 @@
      "report": "board file=csrng_scoreboard.sv:662 orig_line=660 msg=Check failed cs_item[app].genbits_q[i] == prd_genbits_q[app][i] (0 [0x0] vs 16821697847"
     },
     "word_missing_arb1": {
-     "verdict": "ACCEPT",
+     "verdict": "TIMEOUT",
      "n_compared": 1,
      "n_ignored": 2,
      "n_items": 3,
@@ -5714,7 +3558,7 @@
      "report": "board file=csrng_scoreboard.sv:631 orig_line=629 msg=Check failed cs_item[app].status == cmd_sts[app] (1 [0x1] vs 0 [0x0])  "
     },
     "sts_wrong_held_arb1": {
-     "verdict": "ACCEPT",
+     "verdict": "TIMEOUT",
      "n_compared": 1,
      "n_ignored": 2,
      "n_items": 3,
@@ -5733,7 +3577,7 @@
      "report": "board file=csrng_scoreboard.sv:664 orig_line=662 msg=Check failed cs_item[app].fips_q[i] == cfg.compliance[app] (1 [0x1] vs 0 [0x0])  "
     },
     "fips_wrong_arb1": {
-     "verdict": "ACCEPT",
+     "verdict": "TIMEOUT",
      "n_compared": 1,
      "n_ignored": 2,
      "n_items": 3,
@@ -5749,7 +3593,7 @@
      "report": "board file=csrng_scoreboard.sv:662 orig_line=660 msg=Check failed cs_item[app].genbits_q[i] == prd_genbits_q[app][i] (1682169784758790364989"
     },
     "bit_flip_arb1": {
-     "verdict": "ACCEPT",
+     "verdict": "TIMEOUT",
      "n_compared": 1,
      "n_ignored": 2,
      "n_items": 3,
@@ -5769,7 +3613,7 @@
      "report": ""
     },
     "rtl_arb1": {
-     "verdict": "ACCEPT",
+     "verdict": "TIMEOUT",
      "n_compared": 1,
      "n_ignored": 3,
      "n_items": 4,
@@ -5777,7 +3621,7 @@
      "report": ""
     },
     "rtl_arb2": {
-     "verdict": "ACCEPT",
+     "verdict": "TIMEOUT",
      "n_compared": 1,
      "n_ignored": 3,
      "n_items": 4,
@@ -5803,7 +3647,7 @@
      "report": "board file=csrng_scoreboard.sv:631 orig_line=629 msg=Check failed cs_item[app].status == cmd_sts[app] (1 [0x1] vs 0 [0x0])  "
     },
     "sts_wrong_held_arb1": {
-     "verdict": "ACCEPT",
+     "verdict": "TIMEOUT",
      "n_compared": 1,
      "n_ignored": 3,
      "n_items": 4,
@@ -5821,7 +3665,7 @@
      "report": "board file=csrng_scoreboard.sv:664 orig_line=662 msg=Check failed cs_item[app].fips_q[i] == cfg.compliance[app] (1 [0x1] vs 0 [0x0])  "
     },
     "fips_wrong_arb1": {
-     "verdict": "ACCEPT",
+     "verdict": "TIMEOUT",
      "n_compared": 1,
      "n_ignored": 3,
      "n_items": 4,
@@ -5837,7 +3681,7 @@
      "report": "board file=csrng_scoreboard.sv:662 orig_line=660 msg=Check failed cs_item[app].genbits_q[i] == prd_genbits_q[app][i] (1462527023009059410565"
     },
     "bit_flip_arb1": {
-     "verdict": "ACCEPT",
+     "verdict": "TIMEOUT",
      "n_compared": 1,
      "n_ignored": 3,
      "n_items": 4,
@@ -5857,7 +3701,7 @@
      "report": ""
     },
     "rtl_arb1": {
-     "verdict": "ACCEPT",
+     "verdict": "TIMEOUT",
      "n_compared": 1,
      "n_ignored": 5,
      "n_items": 6,
@@ -5865,7 +3709,7 @@
      "report": ""
     },
     "rtl_arb2": {
-     "verdict": "ACCEPT",
+     "verdict": "TIMEOUT",
      "n_compared": 1,
      "n_ignored": 5,
      "n_items": 6,
@@ -5891,7 +3735,7 @@
      "report": "board file=csrng_scoreboard.sv:662 orig_line=660 msg=Check failed cs_item[app].genbits_q[i] == prd_genbits_q[app][i] (0 [0x0] vs 23780181352"
     },
     "word_missing_arb1": {
-     "verdict": "ACCEPT",
+     "verdict": "TIMEOUT",
      "n_compared": 1,
      "n_ignored": 5,
      "n_items": 6,
@@ -5909,7 +3753,7 @@
      "report": "board file=csrng_scoreboard.sv:631 orig_line=629 msg=Check failed cs_item[app].status == cmd_sts[app] (1 [0x1] vs 0 [0x0])  "
     },
     "sts_wrong_held_arb1": {
-     "verdict": "ACCEPT",
+     "verdict": "TIMEOUT",
      "n_compared": 1,
      "n_ignored": 5,
      "n_items": 6,
@@ -5925,7 +3769,7 @@
      "report": "board file=csrng_scoreboard.sv:664 orig_line=662 msg=Check failed cs_item[app].fips_q[i] == cfg.compliance[app] (1 [0x1] vs 0 [0x0])  "
     },
     "fips_wrong_arb1": {
-     "verdict": "ACCEPT",
+     "verdict": "TIMEOUT",
      "n_compared": 1,
      "n_ignored": 5,
      "n_items": 6,
@@ -5941,7 +3785,7 @@
      "report": "board file=csrng_scoreboard.sv:662 orig_line=660 msg=Check failed cs_item[app].genbits_q[i] == prd_genbits_q[app][i] (8575597813508512985879"
     },
     "bit_flip_arb1": {
-     "verdict": "ACCEPT",
+     "verdict": "TIMEOUT",
      "n_compared": 1,
      "n_ignored": 5,
      "n_items": 6,
@@ -5961,7 +3805,7 @@
      "report": ""
     },
     "rtl_arb1": {
-     "verdict": "ACCEPT",
+     "verdict": "TIMEOUT",
      "n_compared": 1,
      "n_ignored": 2,
      "n_items": 3,
@@ -5969,7 +3813,7 @@
      "report": ""
     },
     "rtl_arb2": {
-     "verdict": "ACCEPT",
+     "verdict": "TIMEOUT",
      "n_compared": 1,
      "n_ignored": 2,
      "n_items": 3,
@@ -5995,7 +3839,7 @@
      "report": "board file=csrng_scoreboard.sv:662 orig_line=660 msg=Check failed cs_item[app].genbits_q[i] == prd_genbits_q[app][i] (0 [0x0] vs 22465746671"
     },
     "word_missing_arb1": {
-     "verdict": "ACCEPT",
+     "verdict": "TIMEOUT",
      "n_compared": 1,
      "n_ignored": 2,
      "n_items": 3,
@@ -6016,7 +3860,7 @@
      "report": "board file=csrng_scoreboard.sv:631 orig_line=629 msg=Check failed cs_item[app].status == cmd_sts[app] (1 [0x1] vs 0 [0x0])  "
     },
     "sts_wrong_held_arb1": {
-     "verdict": "ACCEPT",
+     "verdict": "TIMEOUT",
      "n_compared": 1,
      "n_ignored": 2,
      "n_items": 3,
@@ -6035,7 +3879,7 @@
      "report": "board file=csrng_scoreboard.sv:664 orig_line=662 msg=Check failed cs_item[app].fips_q[i] == cfg.compliance[app] (1 [0x1] vs 0 [0x0])  "
     },
     "fips_wrong_arb1": {
-     "verdict": "ACCEPT",
+     "verdict": "TIMEOUT",
      "n_compared": 1,
      "n_ignored": 2,
      "n_items": 3,
@@ -6051,7 +3895,7 @@
      "report": "board file=csrng_scoreboard.sv:662 orig_line=660 msg=Check failed cs_item[app].genbits_q[i] == prd_genbits_q[app][i] (2229750482264391753543"
     },
     "bit_flip_arb1": {
-     "verdict": "ACCEPT",
+     "verdict": "TIMEOUT",
      "n_compared": 1,
      "n_ignored": 2,
      "n_items": 3,
@@ -6071,7 +3915,7 @@
      "report": ""
     },
     "rtl_arb1": {
-     "verdict": "ACCEPT",
+     "verdict": "TIMEOUT",
      "n_compared": 2,
      "n_ignored": 4,
      "n_items": 6,
@@ -6079,7 +3923,7 @@
      "report": ""
     },
     "rtl_arb2": {
-     "verdict": "ACCEPT",
+     "verdict": "TIMEOUT",
      "n_compared": 2,
      "n_ignored": 4,
      "n_items": 6,
@@ -6105,7 +3949,7 @@
      "report": "board file=csrng_scoreboard.sv:662 orig_line=660 msg=Check failed cs_item[app].genbits_q[i] == prd_genbits_q[app][i] (0 [0x0] vs 30268237823"
     },
     "word_missing_arb1": {
-     "verdict": "ACCEPT",
+     "verdict": "TIMEOUT",
      "n_compared": 2,
      "n_ignored": 4,
      "n_items": 6,
@@ -6126,7 +3970,7 @@
      "report": "eboard file=csrng_scoreboard.sv:631 orig_line=629 msg=Check failed cs_item[app].status == cmd_sts[app] (1 [0x1] vs 0 [0x0])  "
     },
     "sts_wrong_held_arb1": {
-     "verdict": "ACCEPT",
+     "verdict": "TIMEOUT",
      "n_compared": 2,
      "n_ignored": 4,
      "n_items": 6,
@@ -6145,7 +3989,7 @@
      "report": "eboard file=csrng_scoreboard.sv:664 orig_line=662 msg=Check failed cs_item[app].fips_q[i] == cfg.compliance[app] (0 [0x0] vs 1 [0x1])  "
     },
     "fips_wrong_arb1": {
-     "verdict": "ACCEPT",
+     "verdict": "TIMEOUT",
      "n_compared": 2,
      "n_ignored": 4,
      "n_items": 6,
@@ -6161,7 +4005,7 @@
      "report": "eboard file=csrng_scoreboard.sv:662 orig_line=660 msg=Check failed cs_item[app].genbits_q[i] == prd_genbits_q[app][i] (169881697311747142569"
     },
     "bit_flip_arb1": {
-     "verdict": "ACCEPT",
+     "verdict": "TIMEOUT",
      "n_compared": 2,
      "n_ignored": 4,
      "n_items": 6,
@@ -6181,7 +4025,7 @@
      "report": ""
     },
     "rtl_arb1": {
-     "verdict": "ACCEPT",
+     "verdict": "TIMEOUT",
      "n_compared": 1,
      "n_ignored": 2,
      "n_items": 3,
@@ -6189,7 +4033,7 @@
      "report": ""
     },
     "rtl_arb2": {
-     "verdict": "ACCEPT",
+     "verdict": "TIMEOUT",
      "n_compared": 1,
      "n_ignored": 2,
      "n_items": 3,
@@ -6215,7 +4059,7 @@
      "report": "board file=csrng_scoreboard.sv:662 orig_line=660 msg=Check failed cs_item[app].genbits_q[i] == prd_genbits_q[app][i] (0 [0x0] vs 20087279905"
     },
     "word_missing_arb1": {
-     "verdict": "ACCEPT",
+     "verdict": "TIMEOUT",
      "n_compared": 1,
      "n_ignored": 2,
      "n_items": 3,
@@ -6236,7 +4080,7 @@
      "report": "board file=csrng_scoreboard.sv:631 orig_line=629 msg=Check failed cs_item[app].status == cmd_sts[app] (1 [0x1] vs 0 [0x0])  "
     },
     "sts_wrong_held_arb1": {
-     "verdict": "ACCEPT",
+     "verdict": "TIMEOUT",
      "n_compared": 1,
      "n_ignored": 2,
      "n_items": 3,
@@ -6257,7 +4101,7 @@
      "report": "board file=csrng_scoreboard.sv:664 orig_line=662 msg=Check failed cs_item[app].fips_q[i] == cfg.compliance[app] (0 [0x0] vs 1 [0x1])  "
     },
     "fips_wrong_arb1": {
-     "verdict": "ACCEPT",
+     "verdict": "TIMEOUT",
      "n_compared": 1,
      "n_ignored": 2,
      "n_items": 3,
@@ -6275,7 +4119,7 @@
      "report": "board file=csrng_scoreboard.sv:662 orig_line=660 msg=Check failed cs_item[app].genbits_q[i] == prd_genbits_q[app][i] (2008727990598860081092"
     },
     "bit_flip_arb1": {
-     "verdict": "ACCEPT",
+     "verdict": "TIMEOUT",
      "n_compared": 1,
      "n_ignored": 2,
      "n_items": 3,
@@ -6295,7 +4139,7 @@
      "report": ""
     },
     "rtl_arb1": {
-     "verdict": "ACCEPT",
+     "verdict": "TIMEOUT",
      "n_compared": 1,
      "n_ignored": 6,
      "n_items": 7,
@@ -6303,7 +4147,7 @@
      "report": ""
     },
     "rtl_arb2": {
-     "verdict": "ACCEPT",
+     "verdict": "TIMEOUT",
      "n_compared": 1,
      "n_ignored": 6,
      "n_items": 7,
@@ -6329,7 +4173,7 @@
      "report": "board file=csrng_scoreboard.sv:662 orig_line=660 msg=Check failed cs_item[app].genbits_q[i] == prd_genbits_q[app][i] (0 [0x0] vs 14475886308"
     },
     "word_missing_arb1": {
-     "verdict": "ACCEPT",
+     "verdict": "TIMEOUT",
      "n_compared": 1,
      "n_ignored": 6,
      "n_items": 7,
@@ -6350,7 +4194,7 @@
      "report": "board file=csrng_scoreboard.sv:631 orig_line=629 msg=Check failed cs_item[app].status == cmd_sts[app] (1 [0x1] vs 0 [0x0])  "
     },
     "sts_wrong_held_arb1": {
-     "verdict": "ACCEPT",
+     "verdict": "TIMEOUT",
      "n_compared": 1,
      "n_ignored": 6,
      "n_items": 7,
@@ -6371,7 +4215,7 @@
      "report": "board file=csrng_scoreboard.sv:664 orig_line=662 msg=Check failed cs_item[app].fips_q[i] == cfg.compliance[app] (0 [0x0] vs 1 [0x1])  "
     },
     "fips_wrong_arb1": {
-     "verdict": "ACCEPT",
+     "verdict": "TIMEOUT",
      "n_compared": 1,
      "n_ignored": 6,
      "n_items": 7,
@@ -6389,7 +4233,7 @@
      "report": "board file=csrng_scoreboard.sv:662 orig_line=660 msg=Check failed cs_item[app].genbits_q[i] == prd_genbits_q[app][i] (2465433823806659826556"
     },
     "bit_flip_arb1": {
-     "verdict": "ACCEPT",
+     "verdict": "TIMEOUT",
      "n_compared": 1,
      "n_ignored": 6,
      "n_items": 7,
@@ -6409,7 +4253,7 @@
      "report": ""
     },
     "rtl_arb1": {
-     "verdict": "ACCEPT",
+     "verdict": "TIMEOUT",
      "n_compared": 1,
      "n_ignored": 2,
      "n_items": 3,
@@ -6417,7 +4261,7 @@
      "report": ""
     },
     "rtl_arb2": {
-     "verdict": "ACCEPT",
+     "verdict": "TIMEOUT",
      "n_compared": 1,
      "n_ignored": 2,
      "n_items": 3,
@@ -6443,7 +4287,7 @@
      "report": "board file=csrng_scoreboard.sv:662 orig_line=660 msg=Check failed cs_item[app].genbits_q[i] == prd_genbits_q[app][i] (0 [0x0] vs 18719229392"
     },
     "word_missing_arb1": {
-     "verdict": "ACCEPT",
+     "verdict": "TIMEOUT",
      "n_compared": 1,
      "n_ignored": 2,
      "n_items": 3,
@@ -6464,7 +4308,7 @@
      "report": "board file=csrng_scoreboard.sv:631 orig_line=629 msg=Check failed cs_item[app].status == cmd_sts[app] (1 [0x1] vs 0 [0x0])  "
     },
     "sts_wrong_held_arb1": {
-     "verdict": "ACCEPT",
+     "verdict": "TIMEOUT",
      "n_compared": 1,
      "n_ignored": 2,
      "n_items": 3,
@@ -6485,7 +4329,7 @@
      "report": "board file=csrng_scoreboard.sv:664 orig_line=662 msg=Check failed cs_item[app].fips_q[i] == cfg.compliance[app] (0 [0x0] vs 1 [0x1])  "
     },
     "fips_wrong_arb1": {
-     "verdict": "ACCEPT",
+     "verdict": "TIMEOUT",
      "n_compared": 1,
      "n_ignored": 2,
      "n_items": 3,
@@ -6503,7 +4347,7 @@
      "report": "board file=csrng_scoreboard.sv:662 orig_line=660 msg=Check failed cs_item[app].genbits_q[i] == prd_genbits_q[app][i] (1871922939201558944390"
     },
     "bit_flip_arb1": {
-     "verdict": "ACCEPT",
+     "verdict": "TIMEOUT",
      "n_compared": 1,
      "n_ignored": 2,
      "n_items": 3,
@@ -6523,7 +4367,7 @@
      "report": ""
     },
     "rtl_arb1": {
-     "verdict": "ACCEPT",
+     "verdict": "TIMEOUT",
      "n_compared": 1,
      "n_ignored": 4,
      "n_items": 5,
@@ -6531,7 +4375,7 @@
      "report": ""
     },
     "rtl_arb2": {
-     "verdict": "ACCEPT",
+     "verdict": "TIMEOUT",
      "n_compared": 1,
      "n_ignored": 4,
      "n_items": 5,
@@ -6557,7 +4401,7 @@
      "report": "board file=csrng_scoreboard.sv:662 orig_line=660 msg=Check failed cs_item[app].genbits_q[i] == prd_genbits_q[app][i] (0 [0x0] vs 33728270654"
     },
     "word_missing_arb1": {
-     "verdict": "ACCEPT",
+     "verdict": "TIMEOUT",
      "n_compared": 1,
      "n_ignored": 4,
      "n_items": 5,
@@ -6577,7 +4421,7 @@
      "report": "eboard file=csrng_scoreboard.sv:631 orig_line=629 msg=Check failed cs_item[app].status == cmd_sts[app] (1 [0x1] vs 0 [0x0])  "
     },
     "sts_wrong_held_arb1": {
-     "verdict": "ACCEPT",
+     "verdict": "TIMEOUT",
      "n_compared": 1,
      "n_ignored": 4,
      "n_items": 5,
@@ -6597,7 +4441,7 @@
      "report": "eboard file=csrng_scoreboard.sv:664 orig_line=662 msg=Check failed cs_item[app].fips_q[i] == cfg.compliance[app] (0 [0x0] vs 1 [0x1])  "
     },
     "fips_wrong_arb1": {
-     "verdict": "ACCEPT",
+     "verdict": "TIMEOUT",
      "n_compared": 1,
      "n_ignored": 4,
      "n_items": 5,
@@ -6615,7 +4459,7 @@
      "report": "eboard file=csrng_scoreboard.sv:662 orig_line=660 msg=Check failed cs_item[app].genbits_q[i] == prd_genbits_q[app][i] (152842986915923200500"
     },
     "bit_flip_arb1": {
-     "verdict": "ACCEPT",
+     "verdict": "TIMEOUT",
      "n_compared": 1,
      "n_ignored": 4,
      "n_items": 5,
@@ -6635,7 +4479,7 @@
      "report": ""
     },
     "rtl_arb1": {
-     "verdict": "ACCEPT",
+     "verdict": "TIMEOUT",
      "n_compared": 1,
      "n_ignored": 4,
      "n_items": 5,
@@ -6643,7 +4487,7 @@
      "report": ""
     },
     "rtl_arb2": {
-     "verdict": "ACCEPT",
+     "verdict": "TIMEOUT",
      "n_compared": 1,
      "n_ignored": 4,
      "n_items": 5,
@@ -6669,7 +4513,7 @@
      "report": "board file=csrng_scoreboard.sv:662 orig_line=660 msg=Check failed cs_item[app].genbits_q[i] == prd_genbits_q[app][i] (0 [0x0] vs 21064426707"
     },
     "word_missing_arb1": {
-     "verdict": "ACCEPT",
+     "verdict": "TIMEOUT",
      "n_compared": 1,
      "n_ignored": 4,
      "n_items": 5,
@@ -6689,7 +4533,7 @@
      "report": "board file=csrng_scoreboard.sv:631 orig_line=629 msg=Check failed cs_item[app].status == cmd_sts[app] (1 [0x1] vs 0 [0x0])  "
     },
     "sts_wrong_held_arb1": {
-     "verdict": "ACCEPT",
+     "verdict": "TIMEOUT",
      "n_compared": 1,
      "n_ignored": 4,
      "n_items": 5,
@@ -6707,7 +4551,7 @@
      "report": "board file=csrng_scoreboard.sv:664 orig_line=662 msg=Check failed cs_item[app].fips_q[i] == cfg.compliance[app] (0 [0x0] vs 1 [0x1])  "
     },
     "fips_wrong_arb1": {
-     "verdict": "ACCEPT",
+     "verdict": "TIMEOUT",
      "n_compared": 1,
      "n_ignored": 4,
      "n_items": 5,
@@ -6723,7 +4567,7 @@
      "report": "board file=csrng_scoreboard.sv:662 orig_line=660 msg=Check failed cs_item[app].genbits_q[i] == prd_genbits_q[app][i] (2593313938423820164603"
     },
     "bit_flip_arb1": {
-     "verdict": "ACCEPT",
+     "verdict": "TIMEOUT",
      "n_compared": 1,
      "n_ignored": 4,
      "n_items": 5,
@@ -6743,7 +4587,7 @@
      "report": ""
     },
     "rtl_arb1": {
-     "verdict": "ACCEPT",
+     "verdict": "TIMEOUT",
      "n_compared": 1,
      "n_ignored": 6,
      "n_items": 7,
@@ -6751,7 +4595,7 @@
      "report": ""
     },
     "rtl_arb2": {
-     "verdict": "ACCEPT",
+     "verdict": "TIMEOUT",
      "n_compared": 1,
      "n_ignored": 6,
      "n_items": 7,
@@ -6777,7 +4621,7 @@
      "report": "board file=csrng_scoreboard.sv:662 orig_line=660 msg=Check failed cs_item[app].genbits_q[i] == prd_genbits_q[app][i] (0 [0x0] vs 10075273180"
     },
     "word_missing_arb1": {
-     "verdict": "ACCEPT",
+     "verdict": "TIMEOUT",
      "n_compared": 1,
      "n_ignored": 6,
      "n_items": 7,
@@ -6798,7 +4642,7 @@
      "report": "board file=csrng_scoreboard.sv:631 orig_line=629 msg=Check failed cs_item[app].status == cmd_sts[app] (1 [0x1] vs 0 [0x0])  "
     },
     "sts_wrong_held_arb1": {
-     "verdict": "ACCEPT",
+     "verdict": "TIMEOUT",
      "n_compared": 1,
      "n_ignored": 6,
      "n_items": 7,
@@ -6817,7 +4661,7 @@
      "report": "board file=csrng_scoreboard.sv:664 orig_line=662 msg=Check failed cs_item[app].fips_q[i] == cfg.compliance[app] (1 [0x1] vs 0 [0x0])  "
     },
     "fips_wrong_arb1": {
-     "verdict": "ACCEPT",
+     "verdict": "TIMEOUT",
      "n_compared": 1,
      "n_ignored": 6,
      "n_items": 7,
@@ -6833,2182 +4677,10 @@
      "report": "board file=csrng_scoreboard.sv:662 orig_line=660 msg=Check failed cs_item[app].genbits_q[i] == prd_genbits_q[app][i] (2464910542166076961406"
     },
     "bit_flip_arb1": {
-     "verdict": "ACCEPT",
+     "verdict": "TIMEOUT",
      "n_compared": 1,
      "n_ignored": 6,
      "n_items": 7,
-     "spec": [],
-     "report": ""
-    }
-   },
-   {
-    "name": "rand_eg_8_49",
-    "arb_nonzero_in_rtl": 0,
-    "rtl": {
-     "verdict": "ACCEPT",
-     "n_compared": 25,
-     "n_ignored": 0,
-     "n_items": 4,
-     "spec": [],
-     "report": ""
-    },
-    "rtl_arb1": {
-     "verdict": "ACCEPT",
-     "n_compared": 1,
-     "n_ignored": 3,
-     "n_items": 4,
-     "spec": [],
-     "report": ""
-    },
-    "rtl_arb2": {
-     "verdict": "ACCEPT",
-     "n_compared": 1,
-     "n_ignored": 3,
-     "n_items": 4,
-     "spec": [],
-     "report": ""
-    },
-    "rtl_arb3": {
-     "verdict": "REJECT",
-     "n_compared": 1,
-     "n_ignored": 0,
-     "n_items": 1,
-     "spec": [],
-     "report": "oard file=csrng_scoreboard.sv:611 orig_line=609 msg=Invalid APP: 3"
-    },
-    "word_missing": {
-     "verdict": "REJECT",
-     "n_compared": 17,
-     "n_ignored": 0,
-     "n_items": 2,
-     "spec": [
-      "REQ-16"
-     ],
-     "report": "board file=csrng_scoreboard.sv:662 orig_line=660 msg=Check failed cs_item[app].genbits_q[i] == prd_genbits_q[app][i] (0 [0x0] vs 12229911509"
-    },
-    "word_missing_arb1": {
-     "verdict": "ACCEPT",
-     "n_compared": 1,
-     "n_ignored": 3,
-     "n_items": 4,
-     "spec": [
-      "REQ-16"
-     ],
-     "report": ""
-    },
-    "sts_wrong_held": {
-     "verdict": "REJECT",
-     "n_compared": 19,
-     "n_ignored": 0,
-     "n_items": 4,
-     "spec": [
-      "REQ-07"
-     ],
-     "report": "eboard file=csrng_scoreboard.sv:631 orig_line=629 msg=Check failed cs_item[app].status == cmd_sts[app] (1 [0x1] vs 0 [0x0])  "
-    },
-    "sts_wrong_held_arb1": {
-     "verdict": "ACCEPT",
-     "n_compared": 1,
-     "n_ignored": 3,
-     "n_items": 4,
-     "spec": [
-      "REQ-07"
-     ],
-     "report": ""
-    },
-    "fips_wrong": {
-     "verdict": "REJECT",
-     "n_compared": 20,
-     "n_ignored": 0,
-     "n_items": 4,
-     "spec": [],
-     "report": "eboard file=csrng_scoreboard.sv:664 orig_line=662 msg=Check failed cs_item[app].fips_q[i] == cfg.compliance[app] (1 [0x1] vs 0 [0x0])  "
-    },
-    "fips_wrong_arb1": {
-     "verdict": "ACCEPT",
-     "n_compared": 1,
-     "n_ignored": 3,
-     "n_items": 4,
-     "spec": [],
-     "report": ""
-    },
-    "bit_flip": {
-     "verdict": "REJECT",
-     "n_compared": 25,
-     "n_ignored": 0,
-     "n_items": 4,
-     "spec": [],
-     "report": "eboard file=csrng_scoreboard.sv:662 orig_line=660 msg=Check failed cs_item[app].genbits_q[i] == prd_genbits_q[app][i] (883080165925807992340"
-    },
-    "bit_flip_arb1": {
-     "verdict": "ACCEPT",
-     "n_compared": 1,
-     "n_ignored": 3,
-     "n_items": 4,
-     "spec": [],
-     "report": ""
-    }
-   },
-   {
-    "name": "rand_eg_8_50",
-    "arb_nonzero_in_rtl": 0,
-    "rtl": {
-     "verdict": "ACCEPT",
-     "n_compared": 20,
-     "n_ignored": 0,
-     "n_items": 5,
-     "spec": [],
-     "report": ""
-    },
-    "rtl_arb1": {
-     "verdict": "ACCEPT",
-     "n_compared": 1,
-     "n_ignored": 4,
-     "n_items": 5,
-     "spec": [],
-     "report": ""
-    },
-    "rtl_arb2": {
-     "verdict": "ACCEPT",
-     "n_compared": 1,
-     "n_ignored": 4,
-     "n_items": 5,
-     "spec": [],
-     "report": ""
-    },
-    "rtl_arb3": {
-     "verdict": "REJECT",
-     "n_compared": 1,
-     "n_ignored": 0,
-     "n_items": 1,
-     "spec": [],
-     "report": "oard file=csrng_scoreboard.sv:611 orig_line=609 msg=Invalid APP: 3"
-    },
-    "word_missing": {
-     "verdict": "REJECT",
-     "n_compared": 8,
-     "n_ignored": 0,
-     "n_items": 3,
-     "spec": [
-      "REQ-16"
-     ],
-     "report": "board file=csrng_scoreboard.sv:662 orig_line=660 msg=Check failed cs_item[app].genbits_q[i] == prd_genbits_q[app][i] (0 [0x0] vs 16998577739"
-    },
-    "word_missing_arb1": {
-     "verdict": "ACCEPT",
-     "n_compared": 1,
-     "n_ignored": 4,
-     "n_items": 5,
-     "spec": [
-      "REQ-16"
-     ],
-     "report": ""
-    },
-    "sts_wrong_held": {
-     "verdict": "REJECT",
-     "n_compared": 9,
-     "n_ignored": 0,
-     "n_items": 4,
-     "spec": [
-      "REQ-07",
-      "REQ-19"
-     ],
-     "report": "board file=csrng_scoreboard.sv:631 orig_line=629 msg=Check failed cs_item[app].status == cmd_sts[app] (1 [0x1] vs 0 [0x0])  "
-    },
-    "sts_wrong_held_arb1": {
-     "verdict": "ACCEPT",
-     "n_compared": 1,
-     "n_ignored": 4,
-     "n_items": 5,
-     "spec": [
-      "REQ-07",
-      "REQ-19"
-     ],
-     "report": ""
-    },
-    "fips_wrong": {
-     "verdict": "REJECT",
-     "n_compared": 13,
-     "n_ignored": 0,
-     "n_items": 5,
-     "spec": [],
-     "report": "board file=csrng_scoreboard.sv:664 orig_line=662 msg=Check failed cs_item[app].fips_q[i] == cfg.compliance[app] (1 [0x1] vs 0 [0x0])  "
-    },
-    "fips_wrong_arb1": {
-     "verdict": "ACCEPT",
-     "n_compared": 1,
-     "n_ignored": 4,
-     "n_items": 5,
-     "spec": [],
-     "report": ""
-    },
-    "bit_flip": {
-     "verdict": "REJECT",
-     "n_compared": 20,
-     "n_ignored": 0,
-     "n_items": 5,
-     "spec": [],
-     "report": "board file=csrng_scoreboard.sv:662 orig_line=660 msg=Check failed cs_item[app].genbits_q[i] == prd_genbits_q[app][i] (2181409867552512870358"
-    },
-    "bit_flip_arb1": {
-     "verdict": "ACCEPT",
-     "n_compared": 1,
-     "n_ignored": 4,
-     "n_items": 5,
-     "spec": [],
-     "report": ""
-    }
-   },
-   {
-    "name": "rand_eg_8_52",
-    "arb_nonzero_in_rtl": 0,
-    "rtl": {
-     "verdict": "ACCEPT",
-     "n_compared": 12,
-     "n_ignored": 0,
-     "n_items": 5,
-     "spec": [],
-     "report": ""
-    },
-    "rtl_arb1": {
-     "verdict": "ACCEPT",
-     "n_compared": 11,
-     "n_ignored": 1,
-     "n_items": 5,
-     "spec": [],
-     "report": ""
-    },
-    "rtl_arb2": {
-     "verdict": "ACCEPT",
-     "n_compared": 11,
-     "n_ignored": 1,
-     "n_items": 5,
-     "spec": [],
-     "report": ""
-    },
-    "rtl_arb3": {
-     "verdict": "REJECT",
-     "n_compared": 11,
-     "n_ignored": 0,
-     "n_items": 4,
-     "spec": [],
-     "report": "board file=csrng_scoreboard.sv:611 orig_line=609 msg=Invalid APP: 3"
-    },
-    "word_missing": {
-     "verdict": "REJECT",
-     "n_compared": 10,
-     "n_ignored": 0,
-     "n_items": 3,
-     "spec": [
-      "REQ-16"
-     ],
-     "report": "board file=csrng_scoreboard.sv:662 orig_line=660 msg=Check failed cs_item[app].genbits_q[i] == prd_genbits_q[app][i] (0 [0x0] vs 69911038614"
-    },
-    "word_missing_arb1": {
-     "verdict": "REJECT",
-     "n_compared": 10,
-     "n_ignored": 0,
-     "n_items": 3,
-     "spec": [
-      "REQ-16"
-     ],
-     "report": "board file=csrng_scoreboard.sv:662 orig_line=660 msg=Check failed cs_item[app].genbits_q[i] == prd_genbits_q[app][i] (0 [0x0] vs 69911038614"
-    },
-    "sts_wrong_held": {
-     "verdict": "REJECT",
-     "n_compared": 11,
-     "n_ignored": 0,
-     "n_items": 4,
-     "spec": [
-      "REQ-07",
-      "REQ-19"
-     ],
-     "report": "board file=csrng_scoreboard.sv:631 orig_line=629 msg=Check failed cs_item[app].status == cmd_sts[app] (1 [0x1] vs 0 [0x0])  "
-    },
-    "sts_wrong_held_arb1": {
-     "verdict": "REJECT",
-     "n_compared": 11,
-     "n_ignored": 0,
-     "n_items": 4,
-     "spec": [
-      "REQ-07",
-      "REQ-19"
-     ],
-     "report": "board file=csrng_scoreboard.sv:631 orig_line=629 msg=Check failed cs_item[app].status == cmd_sts[app] (1 [0x1] vs 0 [0x0])  "
-    },
-    "fips_wrong": {
-     "verdict": "REJECT",
-     "n_compared": 4,
-     "n_ignored": 0,
-     "n_items": 3,
-     "spec": [],
-     "report": "board file=csrng_scoreboard.sv:664 orig_line=662 msg=Check failed cs_item[app].fips_q[i] == cfg.compliance[app] (0 [0x0] vs 1 [0x1])  "
-    },
-    "fips_wrong_arb1": {
-     "verdict": "REJECT",
-     "n_compared": 4,
-     "n_ignored": 0,
-     "n_items": 3,
-     "spec": [],
-     "report": "board file=csrng_scoreboard.sv:664 orig_line=662 msg=Check failed cs_item[app].fips_q[i] == cfg.compliance[app] (0 [0x0] vs 1 [0x1])  "
-    },
-    "bit_flip": {
-     "verdict": "REJECT",
-     "n_compared": 10,
-     "n_ignored": 0,
-     "n_items": 3,
-     "spec": [],
-     "report": "board file=csrng_scoreboard.sv:662 orig_line=660 msg=Check failed cs_item[app].genbits_q[i] == prd_genbits_q[app][i] (6991103861429532410646"
-    },
-    "bit_flip_arb1": {
-     "verdict": "REJECT",
-     "n_compared": 10,
-     "n_ignored": 0,
-     "n_items": 3,
-     "spec": [],
-     "report": "board file=csrng_scoreboard.sv:662 orig_line=660 msg=Check failed cs_item[app].genbits_q[i] == prd_genbits_q[app][i] (6991103861429532410646"
-    }
-   },
-   {
-    "name": "rand_eg_8_54",
-    "arb_nonzero_in_rtl": 0,
-    "rtl": {
-     "verdict": "ACCEPT",
-     "n_compared": 26,
-     "n_ignored": 0,
-     "n_items": 6,
-     "spec": [],
-     "report": ""
-    },
-    "rtl_arb1": {
-     "verdict": "ACCEPT",
-     "n_compared": 26,
-     "n_ignored": 0,
-     "n_items": 6,
-     "spec": [],
-     "report": ""
-    },
-    "rtl_arb2": {
-     "verdict": "ACCEPT",
-     "n_compared": 26,
-     "n_ignored": 0,
-     "n_items": 6,
-     "spec": [],
-     "report": ""
-    },
-    "rtl_arb3": {
-     "verdict": "REJECT",
-     "n_compared": 26,
-     "n_ignored": 0,
-     "n_items": 6,
-     "spec": [],
-     "report": "eboard file=csrng_scoreboard.sv:611 orig_line=609 msg=Invalid APP: 3"
-    },
-    "word_missing": {
-     "verdict": "REJECT",
-     "n_compared": 4,
-     "n_ignored": 0,
-     "n_items": 2,
-     "spec": [
-      "REQ-16"
-     ],
-     "report": "board file=csrng_scoreboard.sv:662 orig_line=660 msg=Check failed cs_item[app].genbits_q[i] == prd_genbits_q[app][i] (0 [0x0] vs 17254374312"
-    },
-    "word_missing_arb1": {
-     "verdict": "REJECT",
-     "n_compared": 4,
-     "n_ignored": 0,
-     "n_items": 2,
-     "spec": [
-      "REQ-16"
-     ],
-     "report": "board file=csrng_scoreboard.sv:662 orig_line=660 msg=Check failed cs_item[app].genbits_q[i] == prd_genbits_q[app][i] (0 [0x0] vs 17254374312"
-    },
-    "sts_wrong_held": {
-     "verdict": "REJECT",
-     "n_compared": 22,
-     "n_ignored": 0,
-     "n_items": 5,
-     "spec": [
-      "REQ-07",
-      "REQ-19"
-     ],
-     "report": "eboard file=csrng_scoreboard.sv:631 orig_line=629 msg=Check failed cs_item[app].status == cmd_sts[app] (1 [0x1] vs 0 [0x0])  "
-    },
-    "sts_wrong_held_arb1": {
-     "verdict": "REJECT",
-     "n_compared": 22,
-     "n_ignored": 0,
-     "n_items": 5,
-     "spec": [
-      "REQ-07",
-      "REQ-19"
-     ],
-     "report": "eboard file=csrng_scoreboard.sv:631 orig_line=629 msg=Check failed cs_item[app].status == cmd_sts[app] (1 [0x1] vs 0 [0x0])  "
-    },
-    "fips_wrong": {
-     "verdict": "REJECT",
-     "n_compared": 23,
-     "n_ignored": 0,
-     "n_items": 5,
-     "spec": [],
-     "report": "eboard file=csrng_scoreboard.sv:664 orig_line=662 msg=Check failed cs_item[app].fips_q[i] == cfg.compliance[app] (1 [0x1] vs 0 [0x0])  "
-    },
-    "fips_wrong_arb1": {
-     "verdict": "REJECT",
-     "n_compared": 23,
-     "n_ignored": 0,
-     "n_items": 5,
-     "spec": [],
-     "report": "eboard file=csrng_scoreboard.sv:664 orig_line=662 msg=Check failed cs_item[app].fips_q[i] == cfg.compliance[app] (1 [0x1] vs 0 [0x0])  "
-    },
-    "bit_flip": {
-     "verdict": "REJECT",
-     "n_compared": 25,
-     "n_ignored": 0,
-     "n_items": 5,
-     "spec": [],
-     "report": "eboard file=csrng_scoreboard.sv:662 orig_line=660 msg=Check failed cs_item[app].genbits_q[i] == prd_genbits_q[app][i] (316957978665709120679"
-    },
-    "bit_flip_arb1": {
-     "verdict": "REJECT",
-     "n_compared": 25,
-     "n_ignored": 0,
-     "n_items": 5,
-     "spec": [],
-     "report": "eboard file=csrng_scoreboard.sv:662 orig_line=660 msg=Check failed cs_item[app].genbits_q[i] == prd_genbits_q[app][i] (316957978665709120679"
-    }
-   },
-   {
-    "name": "rand_eg_8_62",
-    "arb_nonzero_in_rtl": 0,
-    "rtl": {
-     "verdict": "ACCEPT",
-     "n_compared": 15,
-     "n_ignored": 0,
-     "n_items": 6,
-     "spec": [],
-     "report": ""
-    },
-    "rtl_arb1": {
-     "verdict": "ACCEPT",
-     "n_compared": 7,
-     "n_ignored": 2,
-     "n_items": 6,
-     "spec": [],
-     "report": ""
-    },
-    "rtl_arb2": {
-     "verdict": "ACCEPT",
-     "n_compared": 7,
-     "n_ignored": 2,
-     "n_items": 6,
-     "spec": [],
-     "report": ""
-    },
-    "rtl_arb3": {
-     "verdict": "REJECT",
-     "n_compared": 7,
-     "n_ignored": 0,
-     "n_items": 4,
-     "spec": [],
-     "report": "board file=csrng_scoreboard.sv:611 orig_line=609 msg=Invalid APP: 3"
-    },
-    "word_missing": {
-     "verdict": "REJECT",
-     "n_compared": 6,
-     "n_ignored": 0,
-     "n_items": 3,
-     "spec": [
-      "REQ-16"
-     ],
-     "report": "board file=csrng_scoreboard.sv:662 orig_line=660 msg=Check failed cs_item[app].genbits_q[i] == prd_genbits_q[app][i] (0 [0x0] vs 83954141793"
-    },
-    "word_missing_arb1": {
-     "verdict": "REJECT",
-     "n_compared": 6,
-     "n_ignored": 0,
-     "n_items": 3,
-     "spec": [
-      "REQ-16"
-     ],
-     "report": "board file=csrng_scoreboard.sv:662 orig_line=660 msg=Check failed cs_item[app].genbits_q[i] == prd_genbits_q[app][i] (0 [0x0] vs 83954141793"
-    },
-    "sts_wrong_held": {
-     "verdict": "REJECT",
-     "n_compared": 8,
-     "n_ignored": 0,
-     "n_items": 5,
-     "spec": [
-      "REQ-07"
-     ],
-     "report": "board file=csrng_scoreboard.sv:631 orig_line=629 msg=Check failed cs_item[app].status == cmd_sts[app] (1 [0x1] vs 0 [0x0])  "
-    },
-    "sts_wrong_held_arb1": {
-     "verdict": "ACCEPT",
-     "n_compared": 7,
-     "n_ignored": 2,
-     "n_items": 6,
-     "spec": [
-      "REQ-07"
-     ],
-     "report": ""
-    },
-    "fips_wrong": {
-     "verdict": "REJECT",
-     "n_compared": 11,
-     "n_ignored": 0,
-     "n_items": 6,
-     "spec": [],
-     "report": "board file=csrng_scoreboard.sv:664 orig_line=662 msg=Check failed cs_item[app].fips_q[i] == cfg.compliance[app] (1 [0x1] vs 0 [0x0])  "
-    },
-    "fips_wrong_arb1": {
-     "verdict": "ACCEPT",
-     "n_compared": 7,
-     "n_ignored": 2,
-     "n_items": 6,
-     "spec": [],
-     "report": ""
-    },
-    "bit_flip": {
-     "verdict": "REJECT",
-     "n_compared": 15,
-     "n_ignored": 0,
-     "n_items": 6,
-     "spec": [],
-     "report": "board file=csrng_scoreboard.sv:662 orig_line=660 msg=Check failed cs_item[app].genbits_q[i] == prd_genbits_q[app][i] (1362571912041133310895"
-    },
-    "bit_flip_arb1": {
-     "verdict": "ACCEPT",
-     "n_compared": 7,
-     "n_ignored": 2,
-     "n_items": 6,
-     "spec": [],
-     "report": ""
-    }
-   },
-   {
-    "name": "rand_eg_8_63",
-    "arb_nonzero_in_rtl": 0,
-    "rtl": {
-     "verdict": "ACCEPT",
-     "n_compared": 17,
-     "n_ignored": 0,
-     "n_items": 8,
-     "spec": [],
-     "report": ""
-    },
-    "rtl_arb1": {
-     "verdict": "ACCEPT",
-     "n_compared": 1,
-     "n_ignored": 7,
-     "n_items": 8,
-     "spec": [],
-     "report": ""
-    },
-    "rtl_arb2": {
-     "verdict": "ACCEPT",
-     "n_compared": 1,
-     "n_ignored": 7,
-     "n_items": 8,
-     "spec": [],
-     "report": ""
-    },
-    "rtl_arb3": {
-     "verdict": "REJECT",
-     "n_compared": 1,
-     "n_ignored": 0,
-     "n_items": 1,
-     "spec": [],
-     "report": "oard file=csrng_scoreboard.sv:611 orig_line=609 msg=Invalid APP: 3"
-    },
-    "word_missing": {
-     "verdict": "REJECT",
-     "n_compared": 8,
-     "n_ignored": 0,
-     "n_items": 4,
-     "spec": [
-      "REQ-16"
-     ],
-     "report": "board file=csrng_scoreboard.sv:662 orig_line=660 msg=Check failed cs_item[app].genbits_q[i] == prd_genbits_q[app][i] (0 [0x0] vs 10756809654"
-    },
-    "word_missing_arb1": {
-     "verdict": "ACCEPT",
-     "n_compared": 1,
-     "n_ignored": 7,
-     "n_items": 8,
-     "spec": [
-      "REQ-16"
-     ],
-     "report": ""
-    },
-    "sts_wrong_held": {
-     "verdict": "REJECT",
-     "n_compared": 15,
-     "n_ignored": 0,
-     "n_items": 6,
-     "spec": [
-      "REQ-07",
-      "REQ-19"
-     ],
-     "report": "board file=csrng_scoreboard.sv:631 orig_line=629 msg=Check failed cs_item[app].status == cmd_sts[app] (1 [0x1] vs 0 [0x0])  "
-    },
-    "sts_wrong_held_arb1": {
-     "verdict": "ACCEPT",
-     "n_compared": 1,
-     "n_ignored": 7,
-     "n_items": 8,
-     "spec": [
-      "REQ-07",
-      "REQ-19"
-     ],
-     "report": ""
-    },
-    "fips_wrong": {
-     "verdict": "REJECT",
-     "n_compared": 10,
-     "n_ignored": 0,
-     "n_items": 5,
-     "spec": [],
-     "report": "board file=csrng_scoreboard.sv:664 orig_line=662 msg=Check failed cs_item[app].fips_q[i] == cfg.compliance[app] (1 [0x1] vs 0 [0x0])  "
-    },
-    "fips_wrong_arb1": {
-     "verdict": "ACCEPT",
-     "n_compared": 1,
-     "n_ignored": 7,
-     "n_items": 8,
-     "spec": [],
-     "report": ""
-    },
-    "bit_flip": {
-     "verdict": "REJECT",
-     "n_compared": 14,
-     "n_ignored": 0,
-     "n_items": 5,
-     "spec": [],
-     "report": "board file=csrng_scoreboard.sv:662 orig_line=660 msg=Check failed cs_item[app].genbits_q[i] == prd_genbits_q[app][i] (3196956980532203040048"
-    },
-    "bit_flip_arb1": {
-     "verdict": "ACCEPT",
-     "n_compared": 1,
-     "n_ignored": 7,
-     "n_items": 8,
-     "spec": [],
-     "report": ""
-    }
-   },
-   {
-    "name": "rand_eg_8_64",
-    "arb_nonzero_in_rtl": 0,
-    "rtl": {
-     "verdict": "ACCEPT",
-     "n_compared": 11,
-     "n_ignored": 0,
-     "n_items": 5,
-     "spec": [],
-     "report": ""
-    },
-    "rtl_arb1": {
-     "verdict": "ACCEPT",
-     "n_compared": 1,
-     "n_ignored": 4,
-     "n_items": 5,
-     "spec": [],
-     "report": ""
-    },
-    "rtl_arb2": {
-     "verdict": "ACCEPT",
-     "n_compared": 1,
-     "n_ignored": 4,
-     "n_items": 5,
-     "spec": [],
-     "report": ""
-    },
-    "rtl_arb3": {
-     "verdict": "REJECT",
-     "n_compared": 1,
-     "n_ignored": 0,
-     "n_items": 1,
-     "spec": [],
-     "report": "oard file=csrng_scoreboard.sv:611 orig_line=609 msg=Invalid APP: 3"
-    },
-    "word_missing": {
-     "verdict": "REJECT",
-     "n_compared": 8,
-     "n_ignored": 0,
-     "n_items": 2,
-     "spec": [
-      "REQ-16"
-     ],
-     "report": "board file=csrng_scoreboard.sv:662 orig_line=660 msg=Check failed cs_item[app].genbits_q[i] == prd_genbits_q[app][i] (0 [0x0] vs 28200352359"
-    },
-    "word_missing_arb1": {
-     "verdict": "ACCEPT",
-     "n_compared": 1,
-     "n_ignored": 4,
-     "n_items": 5,
-     "spec": [
-      "REQ-16"
-     ],
-     "report": ""
-    },
-    "sts_wrong_held": {
-     "verdict": "REJECT",
-     "n_compared": 10,
-     "n_ignored": 0,
-     "n_items": 4,
-     "spec": [
-      "REQ-07"
-     ],
-     "report": "board file=csrng_scoreboard.sv:631 orig_line=629 msg=Check failed cs_item[app].status == cmd_sts[app] (1 [0x1] vs 0 [0x0])  "
-    },
-    "sts_wrong_held_arb1": {
-     "verdict": "ACCEPT",
-     "n_compared": 1,
-     "n_ignored": 4,
-     "n_items": 5,
-     "spec": [
-      "REQ-07"
-     ],
-     "report": ""
-    },
-    "fips_wrong": {
-     "verdict": "REJECT",
-     "n_compared": 3,
-     "n_ignored": 0,
-     "n_items": 2,
-     "spec": [],
-     "report": "board file=csrng_scoreboard.sv:664 orig_line=662 msg=Check failed cs_item[app].fips_q[i] == cfg.compliance[app] (1 [0x1] vs 0 [0x0])  "
-    },
-    "fips_wrong_arb1": {
-     "verdict": "ACCEPT",
-     "n_compared": 1,
-     "n_ignored": 4,
-     "n_items": 5,
-     "spec": [],
-     "report": ""
-    },
-    "bit_flip": {
-     "verdict": "REJECT",
-     "n_compared": 8,
-     "n_ignored": 0,
-     "n_items": 2,
-     "spec": [],
-     "report": "board file=csrng_scoreboard.sv:662 orig_line=660 msg=Check failed cs_item[app].genbits_q[i] == prd_genbits_q[app][i] (2820035235957395027265"
-    },
-    "bit_flip_arb1": {
-     "verdict": "ACCEPT",
-     "n_compared": 1,
-     "n_ignored": 4,
-     "n_items": 5,
-     "spec": [],
-     "report": ""
-    }
-   },
-   {
-    "name": "rand_eg_8_65",
-    "arb_nonzero_in_rtl": 0,
-    "rtl": {
-     "verdict": "ACCEPT",
-     "n_compared": 30,
-     "n_ignored": 0,
-     "n_items": 8,
-     "spec": [],
-     "report": ""
-    },
-    "rtl_arb1": {
-     "verdict": "ACCEPT",
-     "n_compared": 29,
-     "n_ignored": 1,
-     "n_items": 8,
-     "spec": [],
-     "report": ""
-    },
-    "rtl_arb2": {
-     "verdict": "ACCEPT",
-     "n_compared": 29,
-     "n_ignored": 1,
-     "n_items": 8,
-     "spec": [],
-     "report": ""
-    },
-    "rtl_arb3": {
-     "verdict": "REJECT",
-     "n_compared": 29,
-     "n_ignored": 0,
-     "n_items": 7,
-     "spec": [],
-     "report": "eboard file=csrng_scoreboard.sv:611 orig_line=609 msg=Invalid APP: 3"
-    },
-    "word_missing": {
-     "verdict": "REJECT",
-     "n_compared": 11,
-     "n_ignored": 0,
-     "n_items": 3,
-     "spec": [
-      "REQ-16"
-     ],
-     "report": "board file=csrng_scoreboard.sv:662 orig_line=660 msg=Check failed cs_item[app].genbits_q[i] == prd_genbits_q[app][i] (0 [0x0] vs 22781001979"
-    },
-    "word_missing_arb1": {
-     "verdict": "REJECT",
-     "n_compared": 11,
-     "n_ignored": 0,
-     "n_items": 3,
-     "spec": [
-      "REQ-16"
-     ],
-     "report": "board file=csrng_scoreboard.sv:662 orig_line=660 msg=Check failed cs_item[app].genbits_q[i] == prd_genbits_q[app][i] (0 [0x0] vs 22781001979"
-    },
-    "sts_wrong_held": {
-     "verdict": "REJECT",
-     "n_compared": 20,
-     "n_ignored": 0,
-     "n_items": 6,
-     "spec": [
-      "REQ-07"
-     ],
-     "report": "eboard file=csrng_scoreboard.sv:631 orig_line=629 msg=Check failed cs_item[app].status == cmd_sts[app] (1 [0x1] vs 0 [0x0])  "
-    },
-    "sts_wrong_held_arb1": {
-     "verdict": "REJECT",
-     "n_compared": 20,
-     "n_ignored": 0,
-     "n_items": 6,
-     "spec": [
-      "REQ-07"
-     ],
-     "report": "eboard file=csrng_scoreboard.sv:631 orig_line=629 msg=Check failed cs_item[app].status == cmd_sts[app] (1 [0x1] vs 0 [0x0])  "
-    },
-    "fips_wrong": {
-     "verdict": "REJECT",
-     "n_compared": 21,
-     "n_ignored": 0,
-     "n_items": 6,
-     "spec": [],
-     "report": "eboard file=csrng_scoreboard.sv:664 orig_line=662 msg=Check failed cs_item[app].fips_q[i] == cfg.compliance[app] (1 [0x1] vs 0 [0x0])  "
-    },
-    "fips_wrong_arb1": {
-     "verdict": "REJECT",
-     "n_compared": 21,
-     "n_ignored": 0,
-     "n_items": 6,
-     "spec": [],
-     "report": "eboard file=csrng_scoreboard.sv:664 orig_line=662 msg=Check failed cs_item[app].fips_q[i] == cfg.compliance[app] (1 [0x1] vs 0 [0x0])  "
-    },
-    "bit_flip": {
-     "verdict": "REJECT",
-     "n_compared": 28,
-     "n_ignored": 0,
-     "n_items": 6,
-     "spec": [],
-     "report": "eboard file=csrng_scoreboard.sv:662 orig_line=660 msg=Check failed cs_item[app].genbits_q[i] == prd_genbits_q[app][i] (243224423951218149789"
-    },
-    "bit_flip_arb1": {
-     "verdict": "REJECT",
-     "n_compared": 28,
-     "n_ignored": 0,
-     "n_items": 6,
-     "spec": [],
-     "report": "eboard file=csrng_scoreboard.sv:662 orig_line=660 msg=Check failed cs_item[app].genbits_q[i] == prd_genbits_q[app][i] (243224423951218149789"
-    }
-   },
-   {
-    "name": "rand_eg_8_68",
-    "arb_nonzero_in_rtl": 0,
-    "rtl": {
-     "verdict": "ACCEPT",
-     "n_compared": 51,
-     "n_ignored": 0,
-     "n_items": 6,
-     "spec": [],
-     "report": ""
-    },
-    "rtl_arb1": {
-     "verdict": "ACCEPT",
-     "n_compared": 1,
-     "n_ignored": 5,
-     "n_items": 6,
-     "spec": [],
-     "report": ""
-    },
-    "rtl_arb2": {
-     "verdict": "ACCEPT",
-     "n_compared": 1,
-     "n_ignored": 5,
-     "n_items": 6,
-     "spec": [],
-     "report": ""
-    },
-    "rtl_arb3": {
-     "verdict": "REJECT",
-     "n_compared": 1,
-     "n_ignored": 0,
-     "n_items": 1,
-     "spec": [],
-     "report": "oard file=csrng_scoreboard.sv:611 orig_line=609 msg=Invalid APP: 3"
-    },
-    "word_missing": {
-     "verdict": "REJECT",
-     "n_compared": 10,
-     "n_ignored": 0,
-     "n_items": 2,
-     "spec": [
-      "REQ-16"
-     ],
-     "report": "board file=csrng_scoreboard.sv:662 orig_line=660 msg=Check failed cs_item[app].genbits_q[i] == prd_genbits_q[app][i] (0 [0x0] vs 15510757025"
-    },
-    "word_missing_arb1": {
-     "verdict": "ACCEPT",
-     "n_compared": 1,
-     "n_ignored": 5,
-     "n_items": 6,
-     "spec": [
-      "REQ-16"
-     ],
-     "report": ""
-    },
-    "sts_wrong_held": {
-     "verdict": "REJECT",
-     "n_compared": 32,
-     "n_ignored": 0,
-     "n_items": 5,
-     "spec": [
-      "REQ-07",
-      "REQ-19"
-     ],
-     "report": "eboard file=csrng_scoreboard.sv:631 orig_line=629 msg=Check failed cs_item[app].status == cmd_sts[app] (1 [0x1] vs 0 [0x0])  "
-    },
-    "sts_wrong_held_arb1": {
-     "verdict": "ACCEPT",
-     "n_compared": 1,
-     "n_ignored": 5,
-     "n_items": 6,
-     "spec": [
-      "REQ-07",
-      "REQ-19"
-     ],
-     "report": ""
-    },
-    "fips_wrong": {
-     "verdict": "REJECT",
-     "n_compared": 45,
-     "n_ignored": 0,
-     "n_items": 6,
-     "spec": [],
-     "report": "eboard file=csrng_scoreboard.sv:664 orig_line=662 msg=Check failed cs_item[app].fips_q[i] == cfg.compliance[app] (1 [0x1] vs 0 [0x0])  "
-    },
-    "fips_wrong_arb1": {
-     "verdict": "ACCEPT",
-     "n_compared": 1,
-     "n_ignored": 5,
-     "n_items": 6,
-     "spec": [],
-     "report": ""
-    },
-    "bit_flip": {
-     "verdict": "REJECT",
-     "n_compared": 51,
-     "n_ignored": 0,
-     "n_items": 6,
-     "spec": [],
-     "report": "eboard file=csrng_scoreboard.sv:662 orig_line=660 msg=Check failed cs_item[app].genbits_q[i] == prd_genbits_q[app][i] (144183419896034527588"
-    },
-    "bit_flip_arb1": {
-     "verdict": "ACCEPT",
-     "n_compared": 1,
-     "n_ignored": 5,
-     "n_items": 6,
-     "spec": [],
-     "report": ""
-    }
-   },
-   {
-    "name": "rand_eg_8_69",
-    "arb_nonzero_in_rtl": 0,
-    "rtl": {
-     "verdict": "ACCEPT",
-     "n_compared": 29,
-     "n_ignored": 0,
-     "n_items": 8,
-     "spec": [],
-     "report": ""
-    },
-    "rtl_arb1": {
-     "verdict": "ACCEPT",
-     "n_compared": 1,
-     "n_ignored": 7,
-     "n_items": 8,
-     "spec": [],
-     "report": ""
-    },
-    "rtl_arb2": {
-     "verdict": "ACCEPT",
-     "n_compared": 1,
-     "n_ignored": 7,
-     "n_items": 8,
-     "spec": [],
-     "report": ""
-    },
-    "rtl_arb3": {
-     "verdict": "REJECT",
-     "n_compared": 1,
-     "n_ignored": 0,
-     "n_items": 1,
-     "spec": [],
-     "report": "ard file=csrng_scoreboard.sv:611 orig_line=609 msg=Invalid APP: 3"
-    },
-    "word_missing": {
-     "verdict": "REJECT",
-     "n_compared": 6,
-     "n_ignored": 0,
-     "n_items": 2,
-     "spec": [
-      "REQ-16"
-     ],
-     "report": "board file=csrng_scoreboard.sv:662 orig_line=660 msg=Check failed cs_item[app].genbits_q[i] == prd_genbits_q[app][i] (0 [0x0] vs 30647397728"
-    },
-    "word_missing_arb1": {
-     "verdict": "ACCEPT",
-     "n_compared": 1,
-     "n_ignored": 7,
-     "n_items": 8,
-     "spec": [
-      "REQ-16"
-     ],
-     "report": ""
-    },
-    "sts_wrong_held": {
-     "verdict": "REJECT",
-     "n_compared": 22,
-     "n_ignored": 0,
-     "n_items": 6,
-     "spec": [
-      "REQ-07",
-      "REQ-19"
-     ],
-     "report": "eboard file=csrng_scoreboard.sv:631 orig_line=629 msg=Check failed cs_item[app].status == cmd_sts[app] (1 [0x1] vs 0 [0x0])  "
-    },
-    "sts_wrong_held_arb1": {
-     "verdict": "ACCEPT",
-     "n_compared": 1,
-     "n_ignored": 7,
-     "n_items": 8,
-     "spec": [
-      "REQ-07",
-      "REQ-19"
-     ],
-     "report": ""
-    },
-    "fips_wrong": {
-     "verdict": "REJECT",
-     "n_compared": 28,
-     "n_ignored": 0,
-     "n_items": 7,
-     "spec": [
-      "REQ-22"
-     ],
-     "report": "eboard file=csrng_scoreboard.sv:664 orig_line=662 msg=Check failed cs_item[app].fips_q[i] == cfg.compliance[app] (0 [0x0] vs 1 [0x1])  "
-    },
-    "fips_wrong_arb1": {
-     "verdict": "ACCEPT",
-     "n_compared": 1,
-     "n_ignored": 7,
-     "n_items": 8,
-     "spec": [
-      "REQ-22"
-     ],
-     "report": ""
-    },
-    "bit_flip": {
-     "verdict": "REJECT",
-     "n_compared": 28,
-     "n_ignored": 0,
-     "n_items": 7,
-     "spec": [],
-     "report": "eboard file=csrng_scoreboard.sv:662 orig_line=660 msg=Check failed cs_item[app].genbits_q[i] == prd_genbits_q[app][i] (256496768660292336966"
-    },
-    "bit_flip_arb1": {
-     "verdict": "ACCEPT",
-     "n_compared": 1,
-     "n_ignored": 7,
-     "n_items": 8,
-     "spec": [],
-     "report": ""
-    }
-   },
-   {
-    "name": "rand_eg_8_72",
-    "arb_nonzero_in_rtl": 0,
-    "rtl": {
-     "verdict": "ACCEPT",
-     "n_compared": 20,
-     "n_ignored": 0,
-     "n_items": 7,
-     "spec": [],
-     "report": ""
-    },
-    "rtl_arb1": {
-     "verdict": "ACCEPT",
-     "n_compared": 1,
-     "n_ignored": 6,
-     "n_items": 7,
-     "spec": [],
-     "report": ""
-    },
-    "rtl_arb2": {
-     "verdict": "ACCEPT",
-     "n_compared": 1,
-     "n_ignored": 6,
-     "n_items": 7,
-     "spec": [],
-     "report": ""
-    },
-    "rtl_arb3": {
-     "verdict": "REJECT",
-     "n_compared": 1,
-     "n_ignored": 0,
-     "n_items": 1,
-     "spec": [],
-     "report": "oard file=csrng_scoreboard.sv:611 orig_line=609 msg=Invalid APP: 3"
-    },
-    "word_missing": {
-     "verdict": "REJECT",
-     "n_compared": 12,
-     "n_ignored": 0,
-     "n_items": 4,
-     "spec": [
-      "REQ-16"
-     ],
-     "report": "board file=csrng_scoreboard.sv:662 orig_line=660 msg=Check failed cs_item[app].genbits_q[i] == prd_genbits_q[app][i] (0 [0x0] vs 33720171697"
-    },
-    "word_missing_arb1": {
-     "verdict": "ACCEPT",
-     "n_compared": 1,
-     "n_ignored": 6,
-     "n_items": 7,
-     "spec": [
-      "REQ-16"
-     ],
-     "report": ""
-    },
-    "sts_wrong_held": {
-     "verdict": "REJECT",
-     "n_compared": 13,
-     "n_ignored": 0,
-     "n_items": 5,
-     "spec": [
-      "REQ-07",
-      "REQ-19"
-     ],
-     "report": "board file=csrng_scoreboard.sv:631 orig_line=629 msg=Check failed cs_item[app].status == cmd_sts[app] (1 [0x1] vs 0 [0x0])  "
-    },
-    "sts_wrong_held_arb1": {
-     "verdict": "ACCEPT",
-     "n_compared": 1,
-     "n_ignored": 6,
-     "n_items": 7,
-     "spec": [
-      "REQ-07",
-      "REQ-19"
-     ],
-     "report": ""
-    },
-    "fips_wrong": {
-     "verdict": "REJECT",
-     "n_compared": 15,
-     "n_ignored": 0,
-     "n_items": 6,
-     "spec": [],
-     "report": "eboard file=csrng_scoreboard.sv:664 orig_line=662 msg=Check failed cs_item[app].fips_q[i] == cfg.compliance[app] (0 [0x0] vs 1 [0x1])  "
-    },
-    "fips_wrong_arb1": {
-     "verdict": "ACCEPT",
-     "n_compared": 1,
-     "n_ignored": 6,
-     "n_items": 7,
-     "spec": [],
-     "report": ""
-    },
-    "bit_flip": {
-     "verdict": "REJECT",
-     "n_compared": 19,
-     "n_ignored": 0,
-     "n_items": 6,
-     "spec": [],
-     "report": "eboard file=csrng_scoreboard.sv:662 orig_line=660 msg=Check failed cs_item[app].genbits_q[i] == prd_genbits_q[app][i] (126353513822063385791"
-    },
-    "bit_flip_arb1": {
-     "verdict": "ACCEPT",
-     "n_compared": 1,
-     "n_ignored": 6,
-     "n_items": 7,
-     "spec": [],
-     "report": ""
-    }
-   },
-   {
-    "name": "rand_eg_8_73",
-    "arb_nonzero_in_rtl": 0,
-    "rtl": {
-     "verdict": "ACCEPT",
-     "n_compared": 19,
-     "n_ignored": 0,
-     "n_items": 7,
-     "spec": [],
-     "report": ""
-    },
-    "rtl_arb1": {
-     "verdict": "ACCEPT",
-     "n_compared": 17,
-     "n_ignored": 2,
-     "n_items": 7,
-     "spec": [],
-     "report": ""
-    },
-    "rtl_arb2": {
-     "verdict": "ACCEPT",
-     "n_compared": 17,
-     "n_ignored": 2,
-     "n_items": 7,
-     "spec": [],
-     "report": ""
-    },
-    "rtl_arb3": {
-     "verdict": "REJECT",
-     "n_compared": 17,
-     "n_ignored": 0,
-     "n_items": 5,
-     "spec": [],
-     "report": "board file=csrng_scoreboard.sv:611 orig_line=609 msg=Invalid APP: 3"
-    },
-    "word_missing": {
-     "verdict": "REJECT",
-     "n_compared": 7,
-     "n_ignored": 0,
-     "n_items": 2,
-     "spec": [
-      "REQ-16"
-     ],
-     "report": "board file=csrng_scoreboard.sv:662 orig_line=660 msg=Check failed cs_item[app].genbits_q[i] == prd_genbits_q[app][i] (0 [0x0] vs 18655165144"
-    },
-    "word_missing_arb1": {
-     "verdict": "REJECT",
-     "n_compared": 7,
-     "n_ignored": 0,
-     "n_items": 2,
-     "spec": [
-      "REQ-16"
-     ],
-     "report": "board file=csrng_scoreboard.sv:662 orig_line=660 msg=Check failed cs_item[app].genbits_q[i] == prd_genbits_q[app][i] (0 [0x0] vs 18655165144"
-    },
-    "sts_wrong_held": {
-     "verdict": "REJECT",
-     "n_compared": 17,
-     "n_ignored": 0,
-     "n_items": 5,
-     "spec": [
-      "REQ-07"
-     ],
-     "report": "board file=csrng_scoreboard.sv:631 orig_line=629 msg=Check failed cs_item[app].status == cmd_sts[app] (1 [0x1] vs 0 [0x0])  "
-    },
-    "sts_wrong_held_arb1": {
-     "verdict": "REJECT",
-     "n_compared": 17,
-     "n_ignored": 0,
-     "n_items": 5,
-     "spec": [
-      "REQ-07"
-     ],
-     "report": "board file=csrng_scoreboard.sv:631 orig_line=629 msg=Check failed cs_item[app].status == cmd_sts[app] (1 [0x1] vs 0 [0x0])  "
-    },
-    "fips_wrong": {
-     "verdict": "REJECT",
-     "n_compared": 9,
-     "n_ignored": 0,
-     "n_items": 3,
-     "spec": [],
-     "report": "board file=csrng_scoreboard.sv:664 orig_line=662 msg=Check failed cs_item[app].fips_q[i] == cfg.compliance[app] (1 [0x1] vs 0 [0x0])  "
-    },
-    "fips_wrong_arb1": {
-     "verdict": "REJECT",
-     "n_compared": 9,
-     "n_ignored": 0,
-     "n_items": 3,
-     "spec": [],
-     "report": "board file=csrng_scoreboard.sv:664 orig_line=662 msg=Check failed cs_item[app].fips_q[i] == cfg.compliance[app] (1 [0x1] vs 0 [0x0])  "
-    },
-    "bit_flip": {
-     "verdict": "REJECT",
-     "n_compared": 15,
-     "n_ignored": 0,
-     "n_items": 3,
-     "spec": [],
-     "report": "board file=csrng_scoreboard.sv:662 orig_line=660 msg=Check failed cs_item[app].genbits_q[i] == prd_genbits_q[app][i] (2166947438364674845521"
-    },
-    "bit_flip_arb1": {
-     "verdict": "REJECT",
-     "n_compared": 15,
-     "n_ignored": 0,
-     "n_items": 3,
-     "spec": [],
-     "report": "board file=csrng_scoreboard.sv:662 orig_line=660 msg=Check failed cs_item[app].genbits_q[i] == prd_genbits_q[app][i] (2166947438364674845521"
-    }
-   },
-   {
-    "name": "rand_eg_8_74",
-    "arb_nonzero_in_rtl": 0,
-    "rtl": {
-     "verdict": "ACCEPT",
-     "n_compared": 5,
-     "n_ignored": 0,
-     "n_items": 4,
-     "spec": [],
-     "report": ""
-    },
-    "rtl_arb1": {
-     "verdict": "ACCEPT",
-     "n_compared": 1,
-     "n_ignored": 3,
-     "n_items": 4,
-     "spec": [],
-     "report": ""
-    },
-    "rtl_arb2": {
-     "verdict": "ACCEPT",
-     "n_compared": 1,
-     "n_ignored": 3,
-     "n_items": 4,
-     "spec": [],
-     "report": ""
-    },
-    "rtl_arb3": {
-     "verdict": "REJECT",
-     "n_compared": 1,
-     "n_ignored": 0,
-     "n_items": 1,
-     "spec": [],
-     "report": "oard file=csrng_scoreboard.sv:611 orig_line=609 msg=Invalid APP: 3"
-    },
-    "sts_wrong_held": {
-     "verdict": "REJECT",
-     "n_compared": 5,
-     "n_ignored": 0,
-     "n_items": 4,
-     "spec": [
-      "REQ-07",
-      "REQ-19"
-     ],
-     "report": "board file=csrng_scoreboard.sv:631 orig_line=629 msg=Check failed cs_item[app].status == cmd_sts[app] (1 [0x1] vs 0 [0x0])  "
-    },
-    "sts_wrong_held_arb1": {
-     "verdict": "ACCEPT",
-     "n_compared": 1,
-     "n_ignored": 3,
-     "n_items": 4,
-     "spec": [
-      "REQ-07",
-      "REQ-19"
-     ],
-     "report": ""
-    },
-    "fips_wrong": {
-     "verdict": "REJECT",
-     "n_compared": 4,
-     "n_ignored": 0,
-     "n_items": 3,
-     "spec": [],
-     "report": "board file=csrng_scoreboard.sv:664 orig_line=662 msg=Check failed cs_item[app].fips_q[i] == cfg.compliance[app] (1 [0x1] vs 0 [0x0])  "
-    },
-    "fips_wrong_arb1": {
-     "verdict": "ACCEPT",
-     "n_compared": 1,
-     "n_ignored": 3,
-     "n_items": 4,
-     "spec": [],
-     "report": ""
-    },
-    "bit_flip": {
-     "verdict": "REJECT",
-     "n_compared": 4,
-     "n_ignored": 0,
-     "n_items": 3,
-     "spec": [],
-     "report": "board file=csrng_scoreboard.sv:662 orig_line=660 msg=Check failed cs_item[app].genbits_q[i] == prd_genbits_q[app][i] (2586649970473453607146"
-    },
-    "bit_flip_arb1": {
-     "verdict": "ACCEPT",
-     "n_compared": 1,
-     "n_ignored": 3,
-     "n_items": 4,
-     "spec": [],
-     "report": ""
-    }
-   },
-   {
-    "name": "rand_eg_8_78",
-    "arb_nonzero_in_rtl": 0,
-    "rtl": {
-     "verdict": "ACCEPT",
-     "n_compared": 16,
-     "n_ignored": 0,
-     "n_items": 4,
-     "spec": [],
-     "report": ""
-    },
-    "rtl_arb1": {
-     "verdict": "ACCEPT",
-     "n_compared": 1,
-     "n_ignored": 3,
-     "n_items": 4,
-     "spec": [],
-     "report": ""
-    },
-    "rtl_arb2": {
-     "verdict": "ACCEPT",
-     "n_compared": 1,
-     "n_ignored": 3,
-     "n_items": 4,
-     "spec": [],
-     "report": ""
-    },
-    "rtl_arb3": {
-     "verdict": "REJECT",
-     "n_compared": 1,
-     "n_ignored": 0,
-     "n_items": 1,
-     "spec": [],
-     "report": "ard file=csrng_scoreboard.sv:611 orig_line=609 msg=Invalid APP: 3"
-    },
-    "word_missing": {
-     "verdict": "REJECT",
-     "n_compared": 9,
-     "n_ignored": 0,
-     "n_items": 2,
-     "spec": [
-      "REQ-16"
-     ],
-     "report": "board file=csrng_scoreboard.sv:662 orig_line=660 msg=Check failed cs_item[app].genbits_q[i] == prd_genbits_q[app][i] (0 [0x0] vs 68921023062"
-    },
-    "word_missing_arb1": {
-     "verdict": "ACCEPT",
-     "n_compared": 1,
-     "n_ignored": 3,
-     "n_items": 4,
-     "spec": [
-      "REQ-16"
-     ],
-     "report": ""
-    },
-    "sts_wrong_held": {
-     "verdict": "REJECT",
-     "n_compared": 16,
-     "n_ignored": 0,
-     "n_items": 4,
-     "spec": [
-      "REQ-07",
-      "REQ-19"
-     ],
-     "report": "board file=csrng_scoreboard.sv:631 orig_line=629 msg=Check failed cs_item[app].status == cmd_sts[app] (1 [0x1] vs 0 [0x0])  "
-    },
-    "sts_wrong_held_arb1": {
-     "verdict": "ACCEPT",
-     "n_compared": 1,
-     "n_ignored": 3,
-     "n_items": 4,
-     "spec": [
-      "REQ-07",
-      "REQ-19"
-     ],
-     "report": ""
-    },
-    "fips_wrong": {
-     "verdict": "REJECT",
-     "n_compared": 11,
-     "n_ignored": 0,
-     "n_items": 3,
-     "spec": [
-      "REQ-22"
-     ],
-     "report": "board file=csrng_scoreboard.sv:664 orig_line=662 msg=Check failed cs_item[app].fips_q[i] == cfg.compliance[app] (0 [0x0] vs 1 [0x1])  "
-    },
-    "fips_wrong_arb1": {
-     "verdict": "ACCEPT",
-     "n_compared": 1,
-     "n_ignored": 3,
-     "n_items": 4,
-     "spec": [
-      "REQ-22"
-     ],
-     "report": ""
-    },
-    "bit_flip": {
-     "verdict": "REJECT",
-     "n_compared": 15,
-     "n_ignored": 0,
-     "n_items": 3,
-     "spec": [],
-     "report": "board file=csrng_scoreboard.sv:662 orig_line=660 msg=Check failed cs_item[app].genbits_q[i] == prd_genbits_q[app][i] (2684115806365191434438"
-    },
-    "bit_flip_arb1": {
-     "verdict": "ACCEPT",
-     "n_compared": 1,
-     "n_ignored": 3,
-     "n_items": 4,
-     "spec": [],
-     "report": ""
-    }
-   },
-   {
-    "name": "rand_eg_8_79",
-    "arb_nonzero_in_rtl": 0,
-    "rtl": {
-     "verdict": "ACCEPT",
-     "n_compared": 7,
-     "n_ignored": 0,
-     "n_items": 3,
-     "spec": [],
-     "report": ""
-    },
-    "rtl_arb1": {
-     "verdict": "ACCEPT",
-     "n_compared": 1,
-     "n_ignored": 2,
-     "n_items": 3,
-     "spec": [],
-     "report": ""
-    },
-    "rtl_arb2": {
-     "verdict": "ACCEPT",
-     "n_compared": 1,
-     "n_ignored": 2,
-     "n_items": 3,
-     "spec": [],
-     "report": ""
-    },
-    "rtl_arb3": {
-     "verdict": "REJECT",
-     "n_compared": 1,
-     "n_ignored": 0,
-     "n_items": 1,
-     "spec": [],
-     "report": "oard file=csrng_scoreboard.sv:611 orig_line=609 msg=Invalid APP: 3"
-    },
-    "word_missing": {
-     "verdict": "REJECT",
-     "n_compared": 6,
-     "n_ignored": 0,
-     "n_items": 2,
-     "spec": [
-      "REQ-16"
-     ],
-     "report": "board file=csrng_scoreboard.sv:662 orig_line=660 msg=Check failed cs_item[app].genbits_q[i] == prd_genbits_q[app][i] (0 [0x0] vs 70594926823"
-    },
-    "word_missing_arb1": {
-     "verdict": "ACCEPT",
-     "n_compared": 1,
-     "n_ignored": 2,
-     "n_items": 3,
-     "spec": [
-      "REQ-16"
-     ],
-     "report": ""
-    },
-    "sts_wrong_held": {
-     "verdict": "REJECT",
-     "n_compared": 7,
-     "n_ignored": 0,
-     "n_items": 3,
-     "spec": [
-      "REQ-07",
-      "REQ-19"
-     ],
-     "report": "board file=csrng_scoreboard.sv:631 orig_line=629 msg=Check failed cs_item[app].status == cmd_sts[app] (1 [0x1] vs 0 [0x0])  "
-    },
-    "sts_wrong_held_arb1": {
-     "verdict": "ACCEPT",
-     "n_compared": 1,
-     "n_ignored": 2,
-     "n_items": 3,
-     "spec": [
-      "REQ-07",
-      "REQ-19"
-     ],
-     "report": ""
-    },
-    "fips_wrong": {
-     "verdict": "REJECT",
-     "n_compared": 3,
-     "n_ignored": 0,
-     "n_items": 2,
-     "spec": [],
-     "report": "board file=csrng_scoreboard.sv:664 orig_line=662 msg=Check failed cs_item[app].fips_q[i] == cfg.compliance[app] (1 [0x1] vs 0 [0x0])  "
-    },
-    "fips_wrong_arb1": {
-     "verdict": "ACCEPT",
-     "n_compared": 1,
-     "n_ignored": 2,
-     "n_items": 3,
-     "spec": [],
-     "report": ""
-    },
-    "bit_flip": {
-     "verdict": "REJECT",
-     "n_compared": 6,
-     "n_ignored": 0,
-     "n_items": 2,
-     "spec": [],
-     "report": "board file=csrng_scoreboard.sv:662 orig_line=660 msg=Check failed cs_item[app].genbits_q[i] == prd_genbits_q[app][i] (7059492682309317534545"
-    },
-    "bit_flip_arb1": {
-     "verdict": "ACCEPT",
-     "n_compared": 1,
-     "n_ignored": 2,
-     "n_items": 3,
-     "spec": [],
-     "report": ""
-    }
-   },
-   {
-    "name": "rand_eg_8_80",
-    "arb_nonzero_in_rtl": 0,
-    "rtl": {
-     "verdict": "ACCEPT",
-     "n_compared": 32,
-     "n_ignored": 0,
-     "n_items": 7,
-     "spec": [],
-     "report": ""
-    },
-    "rtl_arb1": {
-     "verdict": "ACCEPT",
-     "n_compared": 2,
-     "n_ignored": 5,
-     "n_items": 7,
-     "spec": [],
-     "report": ""
-    },
-    "rtl_arb2": {
-     "verdict": "ACCEPT",
-     "n_compared": 2,
-     "n_ignored": 5,
-     "n_items": 7,
-     "spec": [],
-     "report": ""
-    },
-    "rtl_arb3": {
-     "verdict": "REJECT",
-     "n_compared": 2,
-     "n_ignored": 0,
-     "n_items": 2,
-     "spec": [],
-     "report": "oard file=csrng_scoreboard.sv:611 orig_line=609 msg=Invalid APP: 3"
-    },
-    "word_missing": {
-     "verdict": "REJECT",
-     "n_compared": 18,
-     "n_ignored": 0,
-     "n_items": 3,
-     "spec": [
-      "REQ-16"
-     ],
-     "report": "board file=csrng_scoreboard.sv:662 orig_line=660 msg=Check failed cs_item[app].genbits_q[i] == prd_genbits_q[app][i] (0 [0x0] vs 25456781892"
-    },
-    "word_missing_arb1": {
-     "verdict": "ACCEPT",
-     "n_compared": 2,
-     "n_ignored": 5,
-     "n_items": 7,
-     "spec": [
-      "REQ-16"
-     ],
-     "report": ""
-    },
-    "sts_wrong_held": {
-     "verdict": "REJECT",
-     "n_compared": 20,
-     "n_ignored": 0,
-     "n_items": 5,
-     "spec": [],
-     "report": "eboard file=csrng_scoreboard.sv:631 orig_line=629 msg=Check failed cs_item[app].status == cmd_sts[app] (1 [0x1] vs 0 [0x0])  "
-    },
-    "sts_wrong_held_arb1": {
-     "verdict": "ACCEPT",
-     "n_compared": 2,
-     "n_ignored": 5,
-     "n_items": 7,
-     "spec": [],
-     "report": ""
-    },
-    "fips_wrong": {
-     "verdict": "REJECT",
-     "n_compared": 26,
-     "n_ignored": 0,
-     "n_items": 6,
-     "spec": [],
-     "report": "eboard file=csrng_scoreboard.sv:664 orig_line=662 msg=Check failed cs_item[app].fips_q[i] == cfg.compliance[app] (1 [0x1] vs 0 [0x0])  "
-    },
-    "fips_wrong_arb1": {
-     "verdict": "ACCEPT",
-     "n_compared": 2,
-     "n_ignored": 5,
-     "n_items": 7,
-     "spec": [],
-     "report": ""
-    },
-    "bit_flip": {
-     "verdict": "REJECT",
-     "n_compared": 31,
-     "n_ignored": 0,
-     "n_items": 6,
-     "spec": [],
-     "report": "eboard file=csrng_scoreboard.sv:662 orig_line=660 msg=Check failed cs_item[app].genbits_q[i] == prd_genbits_q[app][i] (179637576480909417872"
-    },
-    "bit_flip_arb1": {
-     "verdict": "ACCEPT",
-     "n_compared": 2,
-     "n_ignored": 5,
-     "n_items": 7,
-     "spec": [],
-     "report": ""
-    }
-   },
-   {
-    "name": "rand_eg_8_81",
-    "arb_nonzero_in_rtl": 0,
-    "rtl": {
-     "verdict": "ACCEPT",
-     "n_compared": 11,
-     "n_ignored": 0,
-     "n_items": 3,
-     "spec": [],
-     "report": ""
-    },
-    "rtl_arb1": {
-     "verdict": "ACCEPT",
-     "n_compared": 1,
-     "n_ignored": 2,
-     "n_items": 3,
-     "spec": [],
-     "report": ""
-    },
-    "rtl_arb2": {
-     "verdict": "ACCEPT",
-     "n_compared": 1,
-     "n_ignored": 2,
-     "n_items": 3,
-     "spec": [],
-     "report": ""
-    },
-    "rtl_arb3": {
-     "verdict": "REJECT",
-     "n_compared": 1,
-     "n_ignored": 0,
-     "n_items": 1,
-     "spec": [],
-     "report": "ard file=csrng_scoreboard.sv:611 orig_line=609 msg=Invalid APP: 3"
-    },
-    "word_missing": {
-     "verdict": "REJECT",
-     "n_compared": 7,
-     "n_ignored": 0,
-     "n_items": 2,
-     "spec": [
-      "REQ-16"
-     ],
-     "report": "board file=csrng_scoreboard.sv:662 orig_line=660 msg=Check failed cs_item[app].genbits_q[i] == prd_genbits_q[app][i] (0 [0x0] vs 90706432278"
-    },
-    "word_missing_arb1": {
-     "verdict": "ACCEPT",
-     "n_compared": 1,
-     "n_ignored": 2,
-     "n_items": 3,
-     "spec": [
-      "REQ-16"
-     ],
-     "report": ""
-    },
-    "sts_wrong_held": {
-     "verdict": "REJECT",
-     "n_compared": 8,
-     "n_ignored": 0,
-     "n_items": 3,
-     "spec": [
-      "REQ-07",
-      "REQ-19"
-     ],
-     "report": "board file=csrng_scoreboard.sv:631 orig_line=629 msg=Check failed cs_item[app].status == cmd_sts[app] (1 [0x1] vs 0 [0x0])  "
-    },
-    "sts_wrong_held_arb1": {
-     "verdict": "ACCEPT",
-     "n_compared": 1,
-     "n_ignored": 2,
-     "n_items": 3,
-     "spec": [
-      "REQ-07",
-      "REQ-19"
-     ],
-     "report": ""
-    },
-    "fips_wrong": {
-     "verdict": "REJECT",
-     "n_compared": 9,
-     "n_ignored": 0,
-     "n_items": 3,
-     "spec": [],
-     "report": "board file=csrng_scoreboard.sv:664 orig_line=662 msg=Check failed cs_item[app].fips_q[i] == cfg.compliance[app] (0 [0x0] vs 1 [0x1])  "
-    },
-    "fips_wrong_arb1": {
-     "verdict": "ACCEPT",
-     "n_compared": 1,
-     "n_ignored": 2,
-     "n_items": 3,
-     "spec": [],
-     "report": ""
-    },
-    "bit_flip": {
-     "verdict": "REJECT",
-     "n_compared": 11,
-     "n_ignored": 0,
-     "n_items": 3,
-     "spec": [],
-     "report": "board file=csrng_scoreboard.sv:662 orig_line=660 msg=Check failed cs_item[app].genbits_q[i] == prd_genbits_q[app][i] (9652960084943193978503"
-    },
-    "bit_flip_arb1": {
-     "verdict": "ACCEPT",
-     "n_compared": 1,
-     "n_ignored": 2,
-     "n_items": 3,
-     "spec": [],
-     "report": ""
-    }
-   },
-   {
-    "name": "rand_eg_8_82",
-    "arb_nonzero_in_rtl": 0,
-    "rtl": {
-     "verdict": "ACCEPT",
-     "n_compared": 22,
-     "n_ignored": 0,
-     "n_items": 7,
-     "spec": [],
-     "report": ""
-    },
-    "rtl_arb1": {
-     "verdict": "ACCEPT",
-     "n_compared": 1,
-     "n_ignored": 6,
-     "n_items": 7,
-     "spec": [],
-     "report": ""
-    },
-    "rtl_arb2": {
-     "verdict": "ACCEPT",
-     "n_compared": 1,
-     "n_ignored": 6,
-     "n_items": 7,
-     "spec": [],
-     "report": ""
-    },
-    "rtl_arb3": {
-     "verdict": "REJECT",
-     "n_compared": 1,
-     "n_ignored": 0,
-     "n_items": 1,
-     "spec": [],
-     "report": "ard file=csrng_scoreboard.sv:611 orig_line=609 msg=Invalid APP: 3"
-    },
-    "word_missing": {
-     "verdict": "REJECT",
-     "n_compared": 12,
-     "n_ignored": 0,
-     "n_items": 4,
-     "spec": [
-      "REQ-16"
-     ],
-     "report": "board file=csrng_scoreboard.sv:662 orig_line=660 msg=Check failed cs_item[app].genbits_q[i] == prd_genbits_q[app][i] (0 [0x0] vs 14826789360"
-    },
-    "word_missing_arb1": {
-     "verdict": "ACCEPT",
-     "n_compared": 1,
-     "n_ignored": 6,
-     "n_items": 7,
-     "spec": [
-      "REQ-16"
-     ],
-     "report": ""
-    },
-    "sts_wrong_held": {
-     "verdict": "REJECT",
-     "n_compared": 13,
-     "n_ignored": 0,
-     "n_items": 5,
-     "spec": [
-      "REQ-07",
-      "REQ-19"
-     ],
-     "report": "board file=csrng_scoreboard.sv:631 orig_line=629 msg=Check failed cs_item[app].status == cmd_sts[app] (1 [0x1] vs 0 [0x0])  "
-    },
-    "sts_wrong_held_arb1": {
-     "verdict": "ACCEPT",
-     "n_compared": 1,
-     "n_ignored": 6,
-     "n_items": 7,
-     "spec": [
-      "REQ-07",
-      "REQ-19"
-     ],
-     "report": ""
-    },
-    "fips_wrong": {
-     "verdict": "REJECT",
-     "n_compared": 14,
-     "n_ignored": 0,
-     "n_items": 5,
-     "spec": [],
-     "report": "board file=csrng_scoreboard.sv:664 orig_line=662 msg=Check failed cs_item[app].fips_q[i] == cfg.compliance[app] (0 [0x0] vs 1 [0x1])  "
-    },
-    "fips_wrong_arb1": {
-     "verdict": "ACCEPT",
-     "n_compared": 1,
-     "n_ignored": 6,
-     "n_items": 7,
-     "spec": [],
-     "report": ""
-    },
-    "bit_flip": {
-     "verdict": "REJECT",
-     "n_compared": 20,
-     "n_ignored": 0,
-     "n_items": 5,
-     "spec": [],
-     "report": "board file=csrng_scoreboard.sv:662 orig_line=660 msg=Check failed cs_item[app].genbits_q[i] == prd_genbits_q[app][i] (2184130910372670783899"
-    },
-    "bit_flip_arb1": {
-     "verdict": "ACCEPT",
-     "n_compared": 1,
-     "n_ignored": 6,
-     "n_items": 7,
-     "spec": [],
-     "report": ""
-    }
-   },
-   {
-    "name": "rand_eg_8_85",
-    "arb_nonzero_in_rtl": 0,
-    "rtl": {
-     "verdict": "ACCEPT",
-     "n_compared": 48,
-     "n_ignored": 0,
-     "n_items": 8,
-     "spec": [],
-     "report": ""
-    },
-    "rtl_arb1": {
-     "verdict": "ACCEPT",
-     "n_compared": 1,
-     "n_ignored": 7,
-     "n_items": 8,
-     "spec": [],
-     "report": ""
-    },
-    "rtl_arb2": {
-     "verdict": "ACCEPT",
-     "n_compared": 1,
-     "n_ignored": 7,
-     "n_items": 8,
-     "spec": [],
-     "report": ""
-    },
-    "rtl_arb3": {
-     "verdict": "REJECT",
-     "n_compared": 1,
-     "n_ignored": 0,
-     "n_items": 1,
-     "spec": [],
-     "report": "oard file=csrng_scoreboard.sv:611 orig_line=609 msg=Invalid APP: 3"
-    },
-    "word_missing": {
-     "verdict": "REJECT",
-     "n_compared": 7,
-     "n_ignored": 0,
-     "n_items": 2,
-     "spec": [
-      "REQ-16"
-     ],
-     "report": "board file=csrng_scoreboard.sv:662 orig_line=660 msg=Check failed cs_item[app].genbits_q[i] == prd_genbits_q[app][i] (0 [0x0] vs 14270547213"
-    },
-    "word_missing_arb1": {
-     "verdict": "ACCEPT",
-     "n_compared": 1,
-     "n_ignored": 7,
-     "n_items": 8,
-     "spec": [
-      "REQ-16"
-     ],
-     "report": ""
-    },
-    "sts_wrong_held": {
-     "verdict": "REJECT",
-     "n_compared": 39,
-     "n_ignored": 0,
-     "n_items": 6,
-     "spec": [
-      "REQ-07",
-      "REQ-19"
-     ],
-     "report": "eboard file=csrng_scoreboard.sv:631 orig_line=629 msg=Check failed cs_item[app].status == cmd_sts[app] (1 [0x1] vs 0 [0x0])  "
-    },
-    "sts_wrong_held_arb1": {
-     "verdict": "ACCEPT",
-     "n_compared": 1,
-     "n_ignored": 7,
-     "n_items": 8,
-     "spec": [
-      "REQ-07",
-      "REQ-19"
-     ],
-     "report": ""
-    },
-    "fips_wrong": {
-     "verdict": "REJECT",
-     "n_compared": 41,
-     "n_ignored": 0,
-     "n_items": 7,
-     "spec": [],
-     "report": "eboard file=csrng_scoreboard.sv:664 orig_line=662 msg=Check failed cs_item[app].fips_q[i] == cfg.compliance[app] (0 [0x0] vs 1 [0x1])  "
-    },
-    "fips_wrong_arb1": {
-     "verdict": "ACCEPT",
-     "n_compared": 1,
-     "n_ignored": 7,
-     "n_items": 8,
-     "spec": [],
-     "report": ""
-    },
-    "bit_flip": {
-     "verdict": "REJECT",
-     "n_compared": 47,
-     "n_ignored": 0,
-     "n_items": 7,
-     "spec": [],
-     "report": "eboard file=csrng_scoreboard.sv:662 orig_line=660 msg=Check failed cs_item[app].genbits_q[i] == prd_genbits_q[app][i] (183821348787210097105"
-    },
-    "bit_flip_arb1": {
-     "verdict": "ACCEPT",
-     "n_compared": 1,
-     "n_ignored": 7,
-     "n_items": 8,
-     "spec": [],
-     "report": ""
-    }
-   },
-   {
-    "name": "rand_eg_8_89",
-    "arb_nonzero_in_rtl": 0,
-    "rtl": {
-     "verdict": "ACCEPT",
-     "n_compared": 8,
-     "n_ignored": 0,
-     "n_items": 3,
-     "spec": [],
-     "report": ""
-    },
-    "rtl_arb1": {
-     "verdict": "ACCEPT",
-     "n_compared": 1,
-     "n_ignored": 2,
-     "n_items": 3,
-     "spec": [],
-     "report": ""
-    },
-    "rtl_arb2": {
-     "verdict": "ACCEPT",
-     "n_compared": 1,
-     "n_ignored": 2,
-     "n_items": 3,
-     "spec": [],
-     "report": ""
-    },
-    "rtl_arb3": {
-     "verdict": "REJECT",
-     "n_compared": 1,
-     "n_ignored": 0,
-     "n_items": 1,
-     "spec": [],
-     "report": "ard file=csrng_scoreboard.sv:611 orig_line=609 msg=Invalid APP: 3"
-    },
-    "word_missing": {
-     "verdict": "REJECT",
-     "n_compared": 7,
-     "n_ignored": 0,
-     "n_items": 2,
-     "spec": [
-      "REQ-16"
-     ],
-     "report": "board file=csrng_scoreboard.sv:662 orig_line=660 msg=Check failed cs_item[app].genbits_q[i] == prd_genbits_q[app][i] (0 [0x0] vs 14907840669"
-    },
-    "word_missing_arb1": {
-     "verdict": "ACCEPT",
-     "n_compared": 1,
-     "n_ignored": 2,
-     "n_items": 3,
-     "spec": [
-      "REQ-16"
-     ],
-     "report": ""
-    },
-    "sts_wrong_held": {
-     "verdict": "REJECT",
-     "n_compared": 8,
-     "n_ignored": 0,
-     "n_items": 3,
-     "spec": [
-      "REQ-07",
-      "REQ-19"
-     ],
-     "report": "board file=csrng_scoreboard.sv:631 orig_line=629 msg=Check failed cs_item[app].status == cmd_sts[app] (1 [0x1] vs 0 [0x0])  "
-    },
-    "sts_wrong_held_arb1": {
-     "verdict": "ACCEPT",
-     "n_compared": 1,
-     "n_ignored": 2,
-     "n_items": 3,
-     "spec": [
-      "REQ-07",
-      "REQ-19"
-     ],
-     "report": ""
-    },
-    "fips_wrong": {
-     "verdict": "REJECT",
-     "n_compared": 3,
-     "n_ignored": 0,
-     "n_items": 2,
-     "spec": [],
-     "report": "board file=csrng_scoreboard.sv:664 orig_line=662 msg=Check failed cs_item[app].fips_q[i] == cfg.compliance[app] (0 [0x0] vs 1 [0x1])  "
-    },
-    "fips_wrong_arb1": {
-     "verdict": "ACCEPT",
-     "n_compared": 1,
-     "n_ignored": 2,
-     "n_items": 3,
-     "spec": [],
-     "report": ""
-    },
-    "bit_flip": {
-     "verdict": "REJECT",
-     "n_compared": 7,
-     "n_ignored": 0,
-     "n_items": 2,
-     "spec": [],
-     "report": "board file=csrng_scoreboard.sv:662 orig_line=660 msg=Check failed cs_item[app].genbits_q[i] == prd_genbits_q[app][i] (1490784066934099500201"
-    },
-    "bit_flip_arb1": {
-     "verdict": "ACCEPT",
-     "n_compared": 1,
-     "n_ignored": 2,
-     "n_items": 3,
      "spec": [],
      "report": ""
     }

@@ -25,12 +25,13 @@
   "REQ=7"
  ],
  "status": "FAIL",
+ "frames_done": null,
  "sha256_16": {
   "csrng_spec_oracle.sv": "c05cfe7f7c4c9e34",
-  "csrng_checker_eg.sv": "a25698b3d1347b6a",
-  "cs_conf_free.sv": "49698bfe62ffe912"
+  "csrng_checker_eg.sv": "019b609fcc2fd550",
+  "cs_conf_free.sv": "51ca558cbc2a57e4"
  },
- "wall_s": 55.3,
+ "wall_s": 35.0,
  "engine": "abc bmc3",
  "max_lines": 17,
  "checker_dir": "live",
@@ -41,10 +42,10 @@
     "REQ-07"
    ],
    "silent": [
-    "S-20"
+    "S-11"
    ],
    "first": {
-    "S-20": 0,
+    "S-11": 1,
     "REQ-05": 2,
     "REQ-07": 2
    }
@@ -55,10 +56,10 @@
     "REQ-07"
    ],
    "silent": [
-    "S-20"
+    "S-11"
    ],
    "first": {
-    "S-20": 0,
+    "S-11": 1,
     "REQ-05": 2,
     "REQ-07": 2
    }
@@ -100,7 +101,7 @@
    "last_is_uni": false
   },
   "replay": {
-   "verdict": "ACCEPT",
+   "verdict": "TIMEOUT",
    "n_items": 2,
    "n_compared": 2,
    "n_status_compared": 2,
@@ -127,7 +128,7 @@
   "items": [
    [
     0,
-    2,
+    3,
     0,
     0
    ],
@@ -147,9 +148,9 @@
    "lines": 80
   },
   "would_time_out": false,
-  "escape": true,
+  "escape": false,
   "bench_silent": false,
-  "kind": "SCOREBOARD ESCAPE; L3 FLAGS"
+  "kind": "WOULD TIME OUT (replay verdict TIMEOUT: sequence pending or seed wait)"
  },
  "lines": 4
 }

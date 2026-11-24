@@ -25,32 +25,37 @@
   "REQ=19"
  ],
  "status": "FAIL",
+ "frames_done": null,
  "sha256_16": {
   "csrng_spec_oracle.sv": "c05cfe7f7c4c9e34",
-  "csrng_checker_master.sv": "5c50dc8df9cdf23e",
-  "cs_conf_free.sv": "49698bfe62ffe912"
+  "csrng_checker_master.sv": "270e03de170f87f2",
+  "cs_conf_free.sv": "51ca558cbc2a57e4"
  },
- "wall_s": 55.3,
+ "wall_s": 34.0,
  "engine": "abc bmc3",
  "max_lines": 17,
  "checker_dir": "live",
  "witness": {
   "oracle": {
    "spec": [
+    "REQ-09",
     "REQ-19"
    ],
    "silent": [],
    "first": {
-    "REQ-19": 0
+    "REQ-19": 0,
+    "REQ-09": 1
    }
   },
   "oracle_default": {
    "spec": [
+    "REQ-09",
     "REQ-19"
    ],
    "silent": [],
    "first": {
-    "REQ-19": 0
+    "REQ-19": 0,
+    "REQ-09": 1
    }
   },
   "viol_line": 0,
@@ -76,9 +81,7 @@
    "producible": true,
    "why": [],
    "pending": false,
-   "l3": [
-    1
-   ],
+   "l3": [],
    "taken": [
     1
    ],
@@ -98,9 +101,7 @@
     0
    ],
    "sva_err": [],
-   "seq_err": [
-    "line 1: csrng_rsp_sts = 2 at the acknowledgement the sequence waits for"
-   ],
+   "seq_err": [],
    "seq_pending": false,
    "sequence_order_ok": true,
    "race": false,
@@ -126,8 +127,8 @@
   },
   "would_time_out": false,
   "escape": true,
-  "bench_silent": false,
-  "kind": "SCOREBOARD ESCAPE; L3 FLAGS"
+  "bench_silent": true,
+  "kind": "ESCAPE; L2 AND L3 SILENT"
  },
  "lines": 2
 }
