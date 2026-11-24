@@ -15,6 +15,14 @@ to github.com is needed on the first run only. Everything is written under ./bui
 import argparse, os, pathlib, re, subprocess, sys
 
 HERE = pathlib.Path(__file__).resolve().parent
+
+
+def loc(rel):
+    """Locate a bundled file. The bundle is laid out in subdirectories (harness/, traces/) in the
+    repository and flat when downloaded as a gist; both layouts are accepted."""
+    p = HERE / rel
+    return p if p.exists() else HERE / pathlib.Path(rel).name
+
 OT_URL, OT_SHA = "https://github.com/lowRISC/opentitan.git", "d19cc6e43ed1cd0756fa574c2fc1fa9259a2bdbd"
 UVM_URL, UVM_SHA = "https://github.com/verilator/uvm.git", "656f20d087370a7c742e00188d20bbf30fa95339"
 OT_PATHS = ["/hw/dv/sv/dv_utils/", "/hw/dv/sv/dv_base_reg/", "/hw/dv/sv/dv_base_agent/", "/hw/dv/sv/dv_lib/",
@@ -159,7 +167,8 @@ def main():
     ap.add_argument("--with-suggested-fix", action="store_true", help="also replay with the one-line change applied")
     a = ap.parse_args()
     W = pathlib.Path(a.workdir).resolve()
-    OT, UVM, H = W / "opentitan", W / "uvm", HERE / "harness"
+    OT, UVM = W / "opentitan", W / "uvm"
+    H = HERE / "harness" if (HERE / "harness").is_dir() else HERE
 
     print("[1] fetch sources")
     fetch(OT_URL, OT_SHA, OT_PATHS, OT)
@@ -182,10 +191,10 @@ def main():
         for name, (trace, _, _, rtl) in CASES.items():
             if rtl is None:
                 continue
-            cfg, _ = read_trace(HERE / trace)
+            cfg, _ = read_trace(loc(trace))
             out = W / f"{name}.regenerated.txt"
             sh([exe] + [f"+{k}={v}" for k, v in {**cfg, **rtl}.items()] + [f"+out={out}"], cwd=W)
-            same = out.read_text() == (HERE / trace).read_text()
+            same = out.read_text() == loc(trace).read_text()
             print(f"    {trace}: regenerated trace {'IDENTICAL to' if same else 'DIFFERS from'} the shipped file")
             if not same:
                 sys.exit(1)
@@ -215,7 +224,7 @@ def main():
     verdicts = {}
     for name, (trace, cfg_at, en_at, _) in CASES.items():
         print(f"  {name} ({trace})")
-        verdicts[name] = replay(exe, HERE / trace, cfg_at, en_at, W / f"{name}.replay.log")
+        verdicts[name] = replay(exe, loc(trace), cfg_at, en_at, W / f"{name}.replay.log")
 
     if a.with_suggested_fix:
         print("[6] replay with the suggested one-line change (synchronized[ii] = 1'b0 when a channel becomes enabled)")
@@ -228,7 +237,7 @@ def main():
         exe_fix = verilate(W / "replay_fix", "replay_tb", inc, files, extra=["-DUVM", "-DUVM_NO_DPI"])
         for name, (trace, cfg_at, en_at, _) in CASES.items():
             print(f"  {name} ({trace})")
-            replay(exe_fix, HERE / trace, cfg_at, en_at, W / f"{name}.replay_fix.log")
+            replay(exe_fix, loc(trace), cfg_at, en_at, W / f"{name}.replay_fix.log")
 
     ok = all(v == "REJECT" for v in verdicts.values())
     print("RESULT: " + ("reproduced (unmodified scoreboard raises uvm_fatal on every case)" if ok else
