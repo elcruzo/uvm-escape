@@ -1,4 +1,5 @@
-class: E1
+mechanism: K2
+plausibility: semi-contrived (single site, conditional on a second signal)
 the first half period is one cycle short when PREDIV != 0 (divider starts at 1)
 base: artifacts/opentitan_pattgen/earlgrey_1.0.0/rtl/pattgen_chan.sv
 s/assign clk_cnt_d = \(!enable\) \? 32'h0:/assign clk_cnt_d = (!enable) ? ((ctrl_i.prediv != 32'h0) ? 32'h1 : 32'h0) :/

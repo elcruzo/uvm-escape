@@ -2002,7 +2002,7 @@
     "c_clean"
    ],
    "kinds": {
-    "CONFIRMED ESCAPE": 1,
+    "ACCEPTED WITHOUT COMPARE (NOT AN ESCAPE)": 1,
     "CONTROL WITNESS": 1
    }
   },
@@ -2019,7 +2019,7 @@
     "c_clean"
    ],
    "kinds": {
-    "CONFIRMED ESCAPE": 1,
+    "ACCEPTED WITHOUT COMPARE (NOT AN ESCAPE)": 1,
     "CONTROL WITNESS": 1
    }
   },
@@ -19200,7 +19200,8 @@
  "mutants": [
   {
    "mutant": "pcl_period",
-   "cls": "E1, E2",
+   "cls": "K2",
+   "plausibility": "plausible single fault (off by one)",
    "description": "pcl half period is PREDIV+2 cycles instead of PREDIV+1",
    "version": "master",
    "n": 200,
@@ -19223,6 +19224,7 @@
     "harness_error": 0,
     "escape": 164,
     "escape_lat_bound": 189,
+    "race_dependent_escapes": 0,
     "caught_violation": 0,
     "reject_reports": []
    },
@@ -19257,13 +19259,15 @@
     "harness_error": 0,
     "escape": 164,
     "escape_lat_bound": 189,
+    "race_dependent_escapes": 0,
     "caught_violation": 0,
     "reject_reports": []
    }
   },
   {
    "mutant": "pcl_period",
-   "cls": "E1, E2",
+   "cls": "K2",
+   "plausibility": "plausible single fault (off by one)",
    "description": "pcl half period is PREDIV+2 cycles instead of PREDIV+1",
    "version": "eg",
    "n": 200,
@@ -19286,6 +19290,7 @@
     "harness_error": 0,
     "escape": 167,
     "escape_lat_bound": 190,
+    "race_dependent_escapes": 0,
     "caught_violation": 0,
     "reject_reports": []
    },
@@ -19316,7 +19321,8 @@
   },
   {
    "mutant": "pcl_first_half",
-   "cls": "E1",
+   "cls": "K2",
+   "plausibility": "semi-contrived (single site, conditional on a second signal)",
    "description": "the first half period is one cycle short when PREDIV != 0 (divider starts at 1)",
    "version": "master",
    "n": 200,
@@ -19342,6 +19348,7 @@
     "harness_error": 0,
     "escape": 32,
     "escape_lat_bound": 47,
+    "race_dependent_escapes": 0,
     "caught_violation": 0,
     "reject_reports": []
    },
@@ -19376,13 +19383,15 @@
     "harness_error": 0,
     "escape": 32,
     "escape_lat_bound": 47,
+    "race_dependent_escapes": 0,
     "caught_violation": 0,
     "reject_reports": []
    }
   },
   {
    "mutant": "pcl_first_half",
-   "cls": "E1",
+   "cls": "K2",
+   "plausibility": "semi-contrived (single site, conditional on a second signal)",
    "description": "the first half period is one cycle short when PREDIV != 0 (divider starts at 1)",
    "version": "eg",
    "n": 200,
@@ -19408,6 +19417,7 @@
     "harness_error": 0,
     "escape": 43,
     "escape_lat_bound": 65,
+    "race_dependent_escapes": 0,
     "caught_violation": 0,
     "reject_reports": []
    },
@@ -19439,7 +19449,8 @@
   },
   {
    "mutant": "pda_half",
-   "cls": "E2",
+   "cls": "K1",
+   "plausibility": "contrived; every escape is race-dependent",
    "description": "pda is inverted during the half period before the sampling edge",
    "version": "master",
    "n": 200,
@@ -19464,6 +19475,7 @@
     "harness_error": 0,
     "escape": 197,
     "escape_lat_bound": 197,
+    "race_dependent_escapes": 197,
     "caught_violation": 0,
     "reject_reports": []
    },
@@ -19498,13 +19510,15 @@
     "harness_error": 0,
     "escape": 197,
     "escape_lat_bound": 197,
+    "race_dependent_escapes": 197,
     "caught_violation": 0,
     "reject_reports": []
    }
   },
   {
    "mutant": "pda_half",
-   "cls": "E2",
+   "cls": "K1",
+   "plausibility": "contrived; every escape is race-dependent",
    "description": "pda is inverted during the half period before the sampling edge",
    "version": "eg",
    "n": 200,
@@ -19529,6 +19543,7 @@
     "harness_error": 0,
     "escape": 195,
     "escape_lat_bound": 195,
+    "race_dependent_escapes": 195,
     "caught_violation": 0,
     "reject_reports": []
    },
@@ -19559,8 +19574,131 @@
    }
   },
   {
+   "mutant": "pda_glitch",
+   "cls": "K1",
+   "plausibility": "contrived (data inversion keyed to the divider state)",
+   "description": "pda is inverted on the last line of each bit slot when PREDIV != 0 (race-free variant of pda_half)",
+   "version": "master",
+   "n": 200,
+   "activated": 127,
+   "spec_viol": 115,
+   "spec_viol_lat_bound": 127,
+   "baseline_spec_viol": 0,
+   "baseline_uvm_reject": 0,
+   "req_ids": [
+    "REQ-01",
+    "REQ-02",
+    "REQ-04",
+    "REQ-10",
+    "REQ-11"
+   ],
+   "lag0": {
+    "uvm_accept": 200,
+    "uvm_reject": 0,
+    "harness_error": 0,
+    "escape": 115,
+    "escape_lat_bound": 127,
+    "race_dependent_escapes": 0,
+    "caught_violation": 0,
+    "reject_reports": []
+   },
+   "example": {
+    "file": "mutants/pda_glitch_master_ex.txt",
+    "cfg": {
+     "prediv": 20,
+     "len": 0,
+     "reps": 0,
+     "data": 9502966174288747299,
+     "polarity": 1,
+     "inact_pcl": 0,
+     "inact_pda": 0
+    },
+    "sched": {
+     "en_at": 20,
+     "clr_lag": 8,
+     "dis_lag": 16
+    },
+    "spec": [
+     "REQ-04",
+     "REQ-10",
+     "REQ-11"
+    ],
+    "first": 62,
+    "agent_cfg_lag": 0,
+    "n_compared": 1
+   },
+   "lag2": {
+    "uvm_accept": 200,
+    "uvm_reject": 0,
+    "harness_error": 0,
+    "escape": 115,
+    "escape_lat_bound": 127,
+    "race_dependent_escapes": 0,
+    "caught_violation": 0,
+    "reject_reports": []
+   }
+  },
+  {
+   "mutant": "pda_glitch",
+   "cls": "K1",
+   "plausibility": "contrived (data inversion keyed to the divider state)",
+   "description": "pda is inverted on the last line of each bit slot when PREDIV != 0 (race-free variant of pda_half)",
+   "version": "eg",
+   "n": 200,
+   "activated": 140,
+   "spec_viol": 128,
+   "spec_viol_lat_bound": 140,
+   "baseline_spec_viol": 0,
+   "baseline_uvm_reject": 0,
+   "req_ids": [
+    "REQ-01",
+    "REQ-02",
+    "REQ-04",
+    "REQ-10",
+    "REQ-11"
+   ],
+   "lag0": {
+    "uvm_accept": 200,
+    "uvm_reject": 0,
+    "harness_error": 0,
+    "escape": 128,
+    "escape_lat_bound": 140,
+    "race_dependent_escapes": 0,
+    "caught_violation": 0,
+    "reject_reports": []
+   },
+   "example": {
+    "file": "mutants/pda_glitch_eg_ex.txt",
+    "cfg": {
+     "prediv": 2,
+     "len": 0,
+     "reps": 17,
+     "data": 12297829382473034410,
+     "polarity": 1,
+     "inact_pcl": 0,
+     "inact_pda": 0
+    },
+    "sched": {
+     "en_at": 22,
+     "clr_lag": 6,
+     "dis_lag": 8
+    },
+    "spec": [
+     "REQ-01",
+     "REQ-02",
+     "REQ-04",
+     "REQ-10",
+     "REQ-11"
+    ],
+    "first": 28,
+    "agent_cfg_lag": 0,
+    "n_compared": 1
+   }
+  },
+  {
    "mutant": "extra_rep",
-   "cls": "E3",
+   "cls": "K3",
+   "plausibility": "plausible single fault",
    "description": "the pattern is sent REPS+2 times",
    "version": "master",
    "n": 200,
@@ -19578,6 +19716,7 @@
     "harness_error": 0,
     "escape": 158,
     "escape_lat_bound": 189,
+    "race_dependent_escapes": 0,
     "caught_violation": 0,
     "reject_reports": []
    },
@@ -19610,13 +19749,15 @@
     "harness_error": 0,
     "escape": 158,
     "escape_lat_bound": 189,
+    "race_dependent_escapes": 0,
     "caught_violation": 0,
     "reject_reports": []
    }
   },
   {
    "mutant": "extra_rep",
-   "cls": "E3",
+   "cls": "K3",
+   "plausibility": "plausible single fault",
    "description": "the pattern is sent REPS+2 times",
    "version": "eg",
    "n": 200,
@@ -19635,6 +19776,7 @@
     "harness_error": 0,
     "escape": 161,
     "escape_lat_bound": 192,
+    "race_dependent_escapes": 0,
     "caught_violation": 0,
     "reject_reports": []
    },
@@ -19664,7 +19806,8 @@
   },
   {
    "mutant": "pda_idle_inv",
-   "cls": "E4",
+   "cls": "K1",
+   "plausibility": "plausible single fault (inverted level)",
    "description": "pda shows the inverted inactive level whenever the channel is not sending",
    "version": "master",
    "n": 200,
@@ -19682,6 +19825,7 @@
     "harness_error": 0,
     "escape": 200,
     "escape_lat_bound": 200,
+    "race_dependent_escapes": 0,
     "caught_violation": 0,
     "reject_reports": []
    },
@@ -19714,13 +19858,15 @@
     "harness_error": 0,
     "escape": 200,
     "escape_lat_bound": 200,
+    "race_dependent_escapes": 0,
     "caught_violation": 0,
     "reject_reports": []
    }
   },
   {
    "mutant": "pda_idle_inv",
-   "cls": "E4",
+   "cls": "K1",
+   "plausibility": "plausible single fault (inverted level)",
    "description": "pda shows the inverted inactive level whenever the channel is not sending",
    "version": "eg",
    "n": 200,
@@ -19738,6 +19884,7 @@
     "harness_error": 0,
     "escape": 200,
     "escape_lat_bound": 200,
+    "race_dependent_escapes": 0,
     "caught_violation": 0,
     "reject_reports": []
    },
@@ -19767,7 +19914,8 @@
   },
   {
    "mutant": "pcl_idle_end",
-   "cls": "E3",
+   "cls": "K3, K4",
+   "plausibility": "semi-contrived (single site, conditional inversion)",
    "description": "pcl shows the inverted inactive level after completion",
    "version": "master",
    "n": 200,
@@ -19785,6 +19933,7 @@
     "harness_error": 0,
     "escape": 162,
     "escape_lat_bound": 200,
+    "race_dependent_escapes": 0,
     "caught_violation": 0,
     "reject_reports": []
    },
@@ -19817,13 +19966,15 @@
     "harness_error": 0,
     "escape": 162,
     "escape_lat_bound": 200,
+    "race_dependent_escapes": 0,
     "caught_violation": 0,
     "reject_reports": []
    }
   },
   {
    "mutant": "pcl_idle_end",
-   "cls": "E3",
+   "cls": "K3, K4",
+   "plausibility": "semi-contrived (single site, conditional inversion)",
    "description": "pcl shows the inverted inactive level after completion",
    "version": "eg",
    "n": 200,
@@ -19841,6 +19992,7 @@
     "harness_error": 0,
     "escape": 108,
     "escape_lat_bound": 108,
+    "race_dependent_escapes": 0,
     "caught_violation": 0,
     "reject_reports": []
    },
@@ -19870,7 +20022,8 @@
   },
   {
    "mutant": "pcl_idle_polarity",
-   "cls": "E3",
+   "cls": "K3",
+   "plausibility": "plausible (the earlgrey theory-of-operation reading of the idle clock)",
    "description": "pcl idles at POLARITY instead of INACTIVE_LEVEL_PCL",
    "version": "master",
    "n": 200,
@@ -19888,6 +20041,7 @@
     "harness_error": 0,
     "escape": 45,
     "escape_lat_bound": 83,
+    "race_dependent_escapes": 0,
     "caught_violation": 0,
     "reject_reports": []
    },
@@ -19920,6 +20074,7 @@
     "harness_error": 0,
     "escape": 0,
     "escape_lat_bound": 5,
+    "race_dependent_escapes": 0,
     "caught_violation": 45,
     "reject_reports": [
      "pattgen_scoreboard.sv:260"
@@ -19928,7 +20083,8 @@
   },
   {
    "mutant": "pcl_idle_polarity",
-   "cls": "E3",
+   "cls": "K3",
+   "plausibility": "plausible (the earlgrey theory-of-operation reading of the idle clock)",
    "description": "pcl idles at POLARITY instead of INACTIVE_LEVEL_PCL",
    "version": "eg",
    "n": 200,
@@ -19944,13 +20100,15 @@
     "harness_error": 0,
     "escape": 0,
     "escape_lat_bound": 0,
+    "race_dependent_escapes": 0,
     "caught_violation": 0,
     "reject_reports": []
    }
   },
   {
    "mutant": "done_early",
-   "cls": "E5",
+   "cls": "K5",
+   "plausibility": "constructed event (six added lines); the behaviour is a plausible fault",
    "description": "the done event is raised at the start of the last bit slot",
    "version": "master",
    "n": 200,
@@ -19968,6 +20126,7 @@
     "harness_error": 0,
     "escape": 152,
     "escape_lat_bound": 152,
+    "race_dependent_escapes": 1,
     "caught_violation": 48,
     "reject_reports": [
      "pattgen_scoreboard.sv:76"
@@ -20002,6 +20161,7 @@
     "harness_error": 0,
     "escape": 152,
     "escape_lat_bound": 152,
+    "race_dependent_escapes": 1,
     "caught_violation": 48,
     "reject_reports": [
      "pattgen_scoreboard.sv:76"
@@ -20010,7 +20170,8 @@
   },
   {
    "mutant": "done_early",
-   "cls": "E5",
+   "cls": "K5",
+   "plausibility": "constructed event (six added lines); the behaviour is a plausible fault",
    "description": "the done event is raised at the start of the last bit slot",
    "version": "eg",
    "n": 200,
@@ -20028,6 +20189,7 @@
     "harness_error": 0,
     "escape": 154,
     "escape_lat_bound": 154,
+    "race_dependent_escapes": 0,
     "caught_violation": 46,
     "reject_reports": [
      "pattgen_scoreboard.sv:249"
@@ -20059,7 +20221,8 @@
   },
   {
    "mutant": "pda_after_dis",
-   "cls": "E7",
+   "cls": "K1",
+   "plausibility": "contrived (two substitutions and an added state flop)",
    "description": "pda shows the inverted inactive level after the channel has been disabled",
    "version": "master",
    "n": 200,
@@ -20077,6 +20240,7 @@
     "harness_error": 0,
     "escape": 162,
     "escape_lat_bound": 200,
+    "race_dependent_escapes": 0,
     "caught_violation": 0,
     "reject_reports": []
    },
@@ -20109,13 +20273,15 @@
     "harness_error": 0,
     "escape": 162,
     "escape_lat_bound": 200,
+    "race_dependent_escapes": 0,
     "caught_violation": 0,
     "reject_reports": []
    }
   },
   {
    "mutant": "pda_after_dis",
-   "cls": "E7",
+   "cls": "K1",
+   "plausibility": "contrived (two substitutions and an added state flop)",
    "description": "pda shows the inverted inactive level after the channel has been disabled",
    "version": "eg",
    "n": 200,
@@ -20133,6 +20299,7 @@
     "harness_error": 0,
     "escape": 163,
     "escape_lat_bound": 200,
+    "race_dependent_escapes": 0,
     "caught_violation": 0,
     "reject_reports": []
    },
@@ -20163,6 +20330,7 @@
   {
    "mutant": "ctl_bit_order",
    "cls": "control",
+   "plausibility": "control",
    "description": "bits are sent from index LEN down to 0",
    "version": "master",
    "n": 200,
@@ -20188,6 +20356,7 @@
     "harness_error": 0,
     "escape": 0,
     "escape_lat_bound": 0,
+    "race_dependent_escapes": 0,
     "caught_violation": 60,
     "reject_reports": [
      "pattgen_scoreboard.sv:260"
@@ -20199,6 +20368,7 @@
     "harness_error": 0,
     "escape": 0,
     "escape_lat_bound": 0,
+    "race_dependent_escapes": 0,
     "caught_violation": 60,
     "reject_reports": [
      "pattgen_scoreboard.sv:260"
@@ -20208,6 +20378,7 @@
   {
    "mutant": "ctl_bit_order",
    "cls": "control",
+   "plausibility": "control",
    "description": "bits are sent from index LEN down to 0",
    "version": "eg",
    "n": 200,
@@ -20233,6 +20404,7 @@
     "harness_error": 0,
     "escape": 0,
     "escape_lat_bound": 0,
+    "race_dependent_escapes": 0,
     "caught_violation": 56,
     "reject_reports": [
      "pattgen_scoreboard.sv:207"
@@ -20242,6 +20414,7 @@
   {
    "mutant": "ctl_short",
    "cls": "control",
+   "plausibility": "control",
    "description": "the pattern ends one repetition early when REPS != 0",
    "version": "master",
    "n": 200,
@@ -20265,6 +20438,7 @@
     "harness_error": 0,
     "escape": 0,
     "escape_lat_bound": 0,
+    "race_dependent_escapes": 0,
     "caught_violation": 122,
     "reject_reports": [
      "pattgen_scoreboard.sv:76"
@@ -20276,6 +20450,7 @@
     "harness_error": 0,
     "escape": 0,
     "escape_lat_bound": 0,
+    "race_dependent_escapes": 0,
     "caught_violation": 122,
     "reject_reports": [
      "pattgen_scoreboard.sv:76"
@@ -20285,6 +20460,7 @@
   {
    "mutant": "ctl_short",
    "cls": "control",
+   "plausibility": "control",
    "description": "the pattern ends one repetition early when REPS != 0",
    "version": "eg",
    "n": 200,
@@ -20308,6 +20484,7 @@
     "harness_error": 0,
     "escape": 0,
     "escape_lat_bound": 0,
+    "race_dependent_escapes": 0,
     "caught_violation": 113,
     "reject_reports": [
      "pattgen_scoreboard.sv:249"

@@ -1,4 +1,5 @@
-class: E5
+mechanism: K5
+plausibility: constructed event (six added lines); the behaviour is a plausible fault
 the done event is raised at the start of the last bit slot
 base: artifacts/opentitan_pattgen/master/rtl/pattgen_chan.sv
 s/assign event_done_o = complete_q & ~complete_q2;/logic e06_lb, e06_lb_q;

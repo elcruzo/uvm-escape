@@ -4,6 +4,7 @@
   e06_pattgen.py calib   [--n 300] [--seed 6]      oracle against the unmodified RTL (Section 3.1)
   e06_pattgen.py formal  [--only NAME ...]         product-machine stages (Sections 3.2-3.4)
   e06_pattgen.py mutants [--n 200]                 realisation of the escape classes as RTL mutants
+  e06_pattgen.py second                         second pattern on the same channel, replay-only (Section 3.4.2)
   e06_pattgen.py report                         tables (results/e06/tables.md, summary.json)
   e06_pattgen.py all
 
@@ -181,8 +182,9 @@ def formal(only, timeout, solver, force):
     todo = [s for s in stages() if not only or any(s["name"].startswith(o) for o in only)]
     with cf.ThreadPoolExecutor(3) as ex:
         list(ex.map(lambda s: run_stage(s, timeout, solver, force), todo))
-    # Closure by exclusion: every cell reached in c1n_<v>_reg[_lb] is removed (P_XMASK); the residual
-    # cover c_esc_rest must be unreached at the same bounds and depth.
+    # Residual cover: every cell reached in c1n_<v>_reg[_lb] is removed (P_XMASK).  c_esc_rest is then the
+    # disjunction of the cell covers that stage reported unreached, so its being unreached is true by
+    # construction (docs/AUDIT_E06.md Section 3.3); the stages are kept as a consistency check only.
     todo = [s for s in closure_stages() if not only or any(s["name"].startswith(o) for o in only)]
     with cf.ThreadPoolExecutor(3) as ex:
         list(ex.map(lambda s: run_stage(s, timeout, solver, force), todo))
@@ -247,7 +249,7 @@ def mutants(n, seed, only=None):
             for lag in lags:
                 rep[lag] = BATCH.run_many([dict(trace=T(r["cfg"], r["cycles"]), agent_cfg_lag=lag) for r in recs], v, jobs=2)
             base_rep = BATCH.run_many([T(r["cfg"], r["base_cycles"]) for r in recs], v, jobs=2)
-            row = dict(mutant=name, cls=cls, description=desc, version=v, n=n,
+            row = dict(mutant=name, cls=cls, plausibility=MM.PLAUSIBILITY[name], description=desc, version=v, n=n,
                        activated=sum(r["activated"] for r in recs),
                        spec_viol=sum(bool(r["mut"]["spec"]) for r in recs),
                        spec_viol_lat_bound=sum(bool(r["mut_lb"]["spec"]) for r in recs),
@@ -260,9 +262,12 @@ def mutants(n, seed, only=None):
                 ok = lambda r, a, b, key: bool(r[key]["spec"]) and not r["base"]["spec"] and a and b["verdict"] == "ACCEPT"
                 esc = [ok(r, a, b, "mut") for r, a, b in zip(recs, acc, base_rep)]
                 esc_lb = [ok(r, a, b, "mut_lb") for r, a, b in zip(recs, acc, base_rep)]
+                import validate_pg as VP
+                race = [bool(VP.race_lines(r["cfg"], [c[2] for c in r["cycles"]], [c[3] for c in r["cycles"]])) for r in recs]
                 row[f"lag{lag}"] = dict(uvm_accept=sum(acc), uvm_reject=sum(x["verdict"] == "REJECT" for x in rep[lag]),
                                         harness_error=sum(x["verdict"] not in ("ACCEPT", "REJECT") for x in rep[lag]),
                                         escape=sum(esc), escape_lat_bound=sum(esc_lb),
+                                        race_dependent_escapes=sum(a and b for a, b in zip(esc_lb, race)),
                                         caught_violation=sum(bool(r["mut"]["spec"]) and x["verdict"] == "REJECT"
                                                              for r, x in zip(recs, rep[lag])),
                                         reject_reports=sorted({(x.get("reports") or [" file=? "])[0].split("file=")[1].split(" ")[0]
@@ -346,7 +351,7 @@ def report():
         summary["cells"][n] = cells
     if (OUT / "mutants.json").exists():
         mt = json.loads((OUT / "mutants.json").read_text())
-        out.append("\n## Mutants\n\n| Mutant | Class | Version | n | Activated | Spec-violating (default) | Spec-violating (LAT_OPEN=0) | Baseline spec-violating | Baseline rejected | UVM accept / reject (lag 0) | Escapes (default) | Escapes (LAT_OPEN=0) | master lag 2: accept / reject / escapes | REQ ids |\n|---|---|---|---|---|---|---|---|---|---|---|---|---|---|")
+        out.append("\n## Mutants\n\n| Mutant | Mechanism | Version | n | Activated | Spec-violating (default) | Spec-violating (LAT_OPEN=0) | Baseline spec-violating | Baseline rejected | UVM accept / reject (lag 0) | Escapes (default) | Escapes (LAT_OPEN=0) | master lag 2: accept / reject / escapes | REQ ids |\n|---|---|---|---|---|---|---|---|---|---|---|---|---|---|")
         for r in mt:
             l0 = r["lag0"]; l2 = r.get("lag2")
             out.append(f"| `{r['mutant']}` | {r['cls']} | {r['version']} | {r['n']} | {r['activated']} | {r['spec_viol']} | {r['spec_viol_lat_bound']} | "
@@ -362,7 +367,7 @@ def report():
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("cmd", choices=["calib", "formal", "mutants", "report", "all"])
+    ap.add_argument("cmd", choices=["calib", "formal", "mutants", "second", "report", "all"])
     ap.add_argument("--n", type=int, default=300)
     ap.add_argument("--seed", type=int, default=6)
     ap.add_argument("--only", nargs="*")
@@ -377,5 +382,8 @@ if __name__ == "__main__":
         formal(a.only, a.timeout, a.solver, a.force)
     if a.cmd in ("mutants", "all"):
         mutants(min(a.n, 200), a.seed, a.only)
+    if a.cmd in ("second", "all"):       # second pattern on the same channel, replay-only (Section 3.4.2)
+        subprocess.run([sys.executable, str(ROOT / "harness/formal_pattgen/second_pattern.py"), "--n", "100",
+                        "--seed", str(a.seed)], check=True)
     if a.cmd in ("report", "all"):
         report()

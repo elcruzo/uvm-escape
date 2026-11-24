@@ -1,4 +1,5 @@
-class: E7
+mechanism: K1
+plausibility: contrived (two substitutions and an added state flop)
 pda shows the inverted inactive level after the channel has been disabled
 base: artifacts/opentitan_pattgen/master/rtl/pattgen_chan.sv
 s/  logic        active, active_d, active_q;/  logic        active, active_d, active_q;

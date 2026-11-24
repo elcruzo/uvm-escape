@@ -23,7 +23,7 @@ pg_conf_free witness (free pins), checks:
   3. Baseline: the unmodified RTL of the version in the same configuration is specification-clean.
   4. Real UVM classes: ACCEPT, n_compared >= 1, sequence_order_ok.
   Kinds: CONFIRMED ESCAPE; ESCAPE UNDER LAT_OPEN=0 ONLY; CONTROL WITNESS (c_clean / c_few);
-         NOT CONFIRMED.
+         ACCEPTED WITHOUT COMPARE (NOT AN ESCAPE) for the NODONE stages; NOT CONFIRMED.
 A trace in which pda changes on the line of a sampling edge is flagged race_dependent
 (harness/replay_pattgen/SAMPLING.md Section 5 item 4).
 """
@@ -148,6 +148,10 @@ def one(meta, name, covers, s, has_eot, version, rtl_variant=None, checker=None)
             acc = rep["verdict"] == "ACCEPT" and rep.get("sequence_order_ok") and not port["rejects"]
         if ctl:
             kind = "CONTROL WITNESS"
+        elif "NODONE" in meta["defines"]:
+            # Not an escape (docs/AUDIT_E06.md Section 2.1, class E6 refuted): nothing is compared, and the
+            # real sequence loops until a done read, so the test would end by timeout.
+            kind = "ACCEPTED WITHOUT COMPARE (NOT AN ESCAPE)" if acc and o_def["spec"] else "NOT CONFIRMED"
         elif not acc or b["spec"] or b_lb["spec"]:
             kind = "NOT CONFIRMED"
         elif o_def["spec"]:

@@ -1,4 +1,5 @@
-class: E1, E2
+mechanism: K2
+plausibility: plausible single fault (off by one)
 pcl half period is PREDIV+2 cycles instead of PREDIV+1
 base: artifacts/opentitan_pattgen/earlgrey_1.0.0/rtl/pattgen_chan.sv
 s/\(clk_cnt_q == prediv_q\)/(clk_cnt_q == prediv_q + 32'h1)/

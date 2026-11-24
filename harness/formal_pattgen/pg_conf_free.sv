@@ -20,7 +20,13 @@
 // it has compared at least one item, and the oracle has reported a specification violation on an
 // earlier line.  Escapes are partitioned into cells = (requirement group of the violation,
 // monitor state on the violation line); one cover statement per cell.  An unreached cell is
-// empty within the bound.  P_XMASK removes cells from the residual cover c_esc_rest.
+// empty within the bound.  P_XMASK removes cells from the residual cover c_esc_rest.  With the mask of
+// the cells reached at the same bounds, c_esc_rest is the disjunction of the per-cell covers already
+// reported unreached: its being unreached is true by construction and is not a closure result
+// (docs/AUDIT_E06.md Section 3.3).  At least 24 of the 56 cells are empty by construction (PRECFG
+// without CFG_INTRACE; group OTHER; DIS before the disable; CLK, DATA, START, END, DONE after it).
+// The monitor-state axis was chosen before the search; a reached cell shows that the state is
+// inhabited by an escape, not that a class was discovered.
 //
 //   group (from req_viol, priority order)          monitor state on the violation line
 //   6 DONE   REQ-13                                0 PRECFG  before update_pattgen_agent_cfg
@@ -36,7 +42,8 @@
 // The single compare of a pattern executes when the item is published (at the done read), so the
 // compare is at or after the violation exactly in the cells with monitor state 0..4.
 //
-// Defines: REST_ONLY (only the residual cover c_esc_rest and the controls); CHECKER_EG; LAT0; NORACE (pda constant on sampling-edge lines); CFG_INTRACE; NODONE (the done interrupt never rises, the test ends
+// Defines: REST_ONLY (only the residual cover c_esc_rest and the controls); CHECKER_EG; LAT0; NORACE (pda constant on sampling-edge lines); CFG_INTRACE; NODONE (not an escape query: nothing is compared and the real sequence
+// would not end the test, docs/AUDIT_E06.md class E6; the done interrupt never rises, the test ends
 // at a free line: cover c_nodone); CTRL_ONLY (covers c_clean / c_few only).
 `default_nettype none
 `ifndef P_MAX_PREDIV

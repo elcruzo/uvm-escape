@@ -31,8 +31,8 @@
 | `c2n_m` | `pg_conf_free` | master | - | NORACE | END=26 | 28 | yices | DONE | 566.9 | 38 / 77 | CONFIRMED ESCAPE: 27; CONTROL WITNESS: 2 |
 | `c3_e` | `pg_conf_free` | eg | - | CFG_INTRACE NO_NOMINAL CHECKER_EG | MAX_REPS=0 END=32 | 34 | yices | DONE | 95.3 | 24 / 35 | CONFIRMED ESCAPE: 21; CONTROL WITNESS: 2 |
 | `c3_m` | `pg_conf_free` | master | - | CFG_INTRACE NO_NOMINAL | MAX_REPS=0 END=32 | 34 | yices | DONE | 137.5 | 23 / 36 | CONFIRMED ESCAPE: 20; CONTROL WITNESS: 2 |
-| `c4_e` | `pg_conf_free` | eg | - | NODONE REG_RANGE CHECKER_EG | END=14 | 16 | yices | DONE | 4.4 | 2 / 1 | CONFIRMED ESCAPE: 1; CONTROL WITNESS: 1 |
-| `c4_m` | `pg_conf_free` | master | - | NODONE REG_RANGE | END=14 | 16 | yices | DONE | 6.6 | 2 / 1 | CONFIRMED ESCAPE: 1; CONTROL WITNESS: 1 |
+| `c4_e` | `pg_conf_free` | eg | - | NODONE REG_RANGE CHECKER_EG | END=14 | 16 | yices | DONE | 4.4 | 2 / 1 | ACCEPTED WITHOUT COMPARE (NOT AN ESCAPE): 1; CONTROL WITNESS: 1 |
+| `c4_m` | `pg_conf_free` | master | - | NODONE REG_RANGE | END=14 | 16 | yices | DONE | 6.6 | 2 / 1 | ACCEPTED WITHOUT COMPARE (NOT AN ESCAPE): 1; CONTROL WITNESS: 1 |
 | `c5_e_reg` | `pg_conf_free` | eg | - | REG_RANGE NORACE NO_NOMINAL CHECKER_EG | MAX_LEN=3 MIN_LEN=2 END=42 | 44 | yices | DONE | 591.3 | 24 / 35 | CONFIRMED ESCAPE: 21; CONTROL WITNESS: 2 |
 | `c5_m_reg` | `pg_conf_free` | master | - | REG_RANGE NORACE NO_NOMINAL | MAX_LEN=3 MIN_LEN=2 END=42 | 44 | yices | DONE | 353.1 | 22 / 37 | CONFIRMED ESCAPE: 19; CONTROL WITNESS: 2 |
 | `cc_e` | `pg_conf_free` | eg | - | REG_RANGE NORACE NO_NOMINAL CHECKER_EG | END=26 | 28 | yices | DONE | 124.6 | 24 / 35 | CONFIRMED ESCAPE: 11; CONTROL WITNESS: 2; NOT CONFIRMED: 10 |
@@ -611,26 +611,28 @@ Controls: {'c_clean': 14, 'c_few': 29, 'c_esc_rest': None}.
 
 ## Mutants
 
-| Mutant | Class | Version | n | Activated | Spec-violating (default) | Spec-violating (LAT_OPEN=0) | Baseline spec-violating | Baseline rejected | UVM accept / reject (lag 0) | Escapes (default) | Escapes (LAT_OPEN=0) | master lag 2: accept / reject / escapes | REQ ids |
+| Mutant | Mechanism | Version | n | Activated | Spec-violating (default) | Spec-violating (LAT_OPEN=0) | Baseline spec-violating | Baseline rejected | UVM accept / reject (lag 0) | Escapes (default) | Escapes (LAT_OPEN=0) | master lag 2: accept / reject / escapes | REQ ids |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| `pcl_period` | E1, E2 | master | 200 | 200 | 164 | 189 | 0 | 0 | 200 / 0 | 164 | 189 | 200 / 0 / 164 | REQ-01 REQ-02 REQ-04 REQ-10 REQ-11 REQ-13 |
-| `pcl_period` | E1, E2 | eg | 200 | 200 | 167 | 190 | 0 | 0 | 200 / 0 | 167 | 190 | - | REQ-01 REQ-02 REQ-04 REQ-10 REQ-11 REQ-13 |
-| `pcl_first_half` | E1 | master | 200 | 127 | 32 | 47 | 0 | 0 | 200 / 0 | 32 | 47 | 200 / 0 / 32 | REQ-01 REQ-02 REQ-03 REQ-04 REQ-05 REQ-06 REQ-10 REQ-11 REQ-13 |
-| `pcl_first_half` | E1 | eg | 200 | 140 | 43 | 65 | 0 | 0 | 200 / 0 | 43 | 65 | - | REQ-01 REQ-02 REQ-03 REQ-04 REQ-05 REQ-06 REQ-10 REQ-11 REQ-13 |
-| `pda_half` | E2 | master | 200 | 200 | 197 | 197 | 0 | 0 | 200 / 0 | 197 | 197 | 200 / 0 / 197 | REQ-01 REQ-02 REQ-03 REQ-04 REQ-05 REQ-06 REQ-10 REQ-11 |
-| `pda_half` | E2 | eg | 200 | 200 | 195 | 195 | 0 | 0 | 200 / 0 | 195 | 195 | - | REQ-01 REQ-02 REQ-03 REQ-04 REQ-05 REQ-06 REQ-10 REQ-11 |
-| `extra_rep` | E3 | master | 200 | 200 | 158 | 189 | 0 | 0 | 200 / 0 | 158 | 189 | 200 / 0 / 158 | REQ-07 |
-| `extra_rep` | E3 | eg | 200 | 200 | 161 | 192 | 0 | 0 | 200 / 0 | 161 | 192 | - | REQ-07 REQ-09 |
-| `pda_idle_inv` | E4 | master | 200 | 200 | 200 | 200 | 0 | 0 | 200 / 0 | 200 | 200 | 200 / 0 / 200 | REQ-08 |
-| `pda_idle_inv` | E4 | eg | 200 | 200 | 200 | 200 | 0 | 0 | 200 / 0 | 200 | 200 | - | REQ-08 |
-| `pcl_idle_end` | E3 | master | 200 | 200 | 162 | 200 | 0 | 0 | 200 / 0 | 162 | 200 | 200 / 0 / 162 | REQ-07 |
-| `pcl_idle_end` | E3 | eg | 200 | 200 | 108 | 108 | 0 | 0 | 200 / 0 | 108 | 108 | - | REQ-07 |
-| `pcl_idle_polarity` | E3 | master | 200 | 83 | 45 | 83 | 0 | 0 | 200 / 0 | 45 | 83 | 122 / 78 / 0 | REQ-07 |
-| `pcl_idle_polarity` | E3 | eg | 200 | 92 | 0 | 0 | 0 | 0 | 200 / 0 | 0 | 0 | - |  |
-| `done_early` | E5 | master | 200 | 200 | 200 | 200 | 0 | 0 | 152 / 48 | 152 | 152 | 152 / 48 / 152 | REQ-13 |
-| `done_early` | E5 | eg | 200 | 200 | 200 | 200 | 0 | 0 | 154 / 46 | 154 | 154 | - | REQ-13 |
-| `pda_after_dis` | E7 | master | 200 | 200 | 162 | 200 | 0 | 0 | 200 / 0 | 162 | 200 | 200 / 0 / 162 | REQ-12 |
-| `pda_after_dis` | E7 | eg | 200 | 200 | 163 | 200 | 0 | 0 | 200 / 0 | 163 | 200 | - | REQ-12 |
+| `pcl_period` | K2 | master | 200 | 200 | 164 | 189 | 0 | 0 | 200 / 0 | 164 | 189 | 200 / 0 / 164 | REQ-01 REQ-02 REQ-04 REQ-10 REQ-11 REQ-13 |
+| `pcl_period` | K2 | eg | 200 | 200 | 167 | 190 | 0 | 0 | 200 / 0 | 167 | 190 | - | REQ-01 REQ-02 REQ-04 REQ-10 REQ-11 REQ-13 |
+| `pcl_first_half` | K2 | master | 200 | 127 | 32 | 47 | 0 | 0 | 200 / 0 | 32 | 47 | 200 / 0 / 32 | REQ-01 REQ-02 REQ-03 REQ-04 REQ-05 REQ-06 REQ-10 REQ-11 REQ-13 |
+| `pcl_first_half` | K2 | eg | 200 | 140 | 43 | 65 | 0 | 0 | 200 / 0 | 43 | 65 | - | REQ-01 REQ-02 REQ-03 REQ-04 REQ-05 REQ-06 REQ-10 REQ-11 REQ-13 |
+| `pda_half` | K1 | master | 200 | 200 | 197 | 197 | 0 | 0 | 200 / 0 | 197 | 197 | 200 / 0 / 197 | REQ-01 REQ-02 REQ-03 REQ-04 REQ-05 REQ-06 REQ-10 REQ-11 |
+| `pda_half` | K1 | eg | 200 | 200 | 195 | 195 | 0 | 0 | 200 / 0 | 195 | 195 | - | REQ-01 REQ-02 REQ-03 REQ-04 REQ-05 REQ-06 REQ-10 REQ-11 |
+| `pda_glitch` | K1 | master | 200 | 127 | 115 | 127 | 0 | 0 | 200 / 0 | 115 | 127 | 200 / 0 / 115 | REQ-01 REQ-02 REQ-04 REQ-10 REQ-11 |
+| `pda_glitch` | K1 | eg | 200 | 140 | 128 | 140 | 0 | 0 | 200 / 0 | 128 | 140 | - | REQ-01 REQ-02 REQ-04 REQ-10 REQ-11 |
+| `extra_rep` | K3 | master | 200 | 200 | 158 | 189 | 0 | 0 | 200 / 0 | 158 | 189 | 200 / 0 / 158 | REQ-07 |
+| `extra_rep` | K3 | eg | 200 | 200 | 161 | 192 | 0 | 0 | 200 / 0 | 161 | 192 | - | REQ-07 REQ-09 |
+| `pda_idle_inv` | K1 | master | 200 | 200 | 200 | 200 | 0 | 0 | 200 / 0 | 200 | 200 | 200 / 0 / 200 | REQ-08 |
+| `pda_idle_inv` | K1 | eg | 200 | 200 | 200 | 200 | 0 | 0 | 200 / 0 | 200 | 200 | - | REQ-08 |
+| `pcl_idle_end` | K3, K4 | master | 200 | 200 | 162 | 200 | 0 | 0 | 200 / 0 | 162 | 200 | 200 / 0 / 162 | REQ-07 |
+| `pcl_idle_end` | K3, K4 | eg | 200 | 200 | 108 | 108 | 0 | 0 | 200 / 0 | 108 | 108 | - | REQ-07 |
+| `pcl_idle_polarity` | K3 | master | 200 | 83 | 45 | 83 | 0 | 0 | 200 / 0 | 45 | 83 | 122 / 78 / 0 | REQ-07 |
+| `pcl_idle_polarity` | K3 | eg | 200 | 92 | 0 | 0 | 0 | 0 | 200 / 0 | 0 | 0 | - |  |
+| `done_early` | K5 | master | 200 | 200 | 200 | 200 | 0 | 0 | 152 / 48 | 152 | 152 | 152 / 48 / 152 | REQ-13 |
+| `done_early` | K5 | eg | 200 | 200 | 200 | 200 | 0 | 0 | 154 / 46 | 154 | 154 | - | REQ-13 |
+| `pda_after_dis` | K1 | master | 200 | 200 | 162 | 200 | 0 | 0 | 200 / 0 | 162 | 200 | 200 / 0 / 162 | REQ-12 |
+| `pda_after_dis` | K1 | eg | 200 | 200 | 163 | 200 | 0 | 0 | 200 / 0 | 163 | 200 | - | REQ-12 |
 | `ctl_bit_order` | control | master | 200 | 63 | 60 | 63 | 0 | 0 | 137 / 63 | 0 | 0 | 137 / 63 / 0 | REQ-01 REQ-02 REQ-03 REQ-04 REQ-05 REQ-06 REQ-10 REQ-11 REQ-13 |
 | `ctl_bit_order` | control | eg | 200 | 63 | 56 | 63 | 0 | 0 | 137 / 63 | 0 | 0 | - | REQ-01 REQ-02 REQ-03 REQ-04 REQ-05 REQ-06 REQ-10 REQ-11 REQ-13 |
 | `ctl_short` | control | master | 200 | 136 | 122 | 136 | 0 | 0 | 64 / 136 | 0 | 0 | 64 / 136 / 0 | REQ-01 REQ-02 REQ-03 REQ-04 REQ-05 REQ-06 REQ-13 |

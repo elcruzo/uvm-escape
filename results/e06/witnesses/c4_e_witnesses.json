@@ -79,7 +79,7 @@
   "race_dependent": false,
   "baseline_spec": [],
   "baseline_spec_lat_bound": [],
-  "kind": "CONFIRMED ESCAPE",
+  "kind": "ACCEPTED WITHOUT COMPARE (NOT AN ESCAPE)",
   "trace_file": "c4_e_trace0.txt"
  },
  {

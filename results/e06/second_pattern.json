@@ -1,0 +1,2446 @@
+{
+ "selfcheck": {
+  "n": 60,
+  "mismatches": 0
+ },
+ "en2_gap": 10,
+ "rows": [
+  {
+   "mutant": "baseline",
+   "version": "master",
+   "n": 100,
+   "agent_cfg_lag": 0,
+   "two_pattern_traces": 100,
+   "polarity1": {
+    "n": 56,
+    "escape_lat_bound": 0,
+    "surviving": 0,
+    "caught": 0
+   },
+   "second_differs": 100,
+   "one_pattern": {
+    "accept": 100,
+    "escape": 0,
+    "escape_lat_bound": 0
+   },
+   "two_patterns": {
+    "accept_n2": 100,
+    "reject": 0,
+    "order_not_ok": 0,
+    "other": 0,
+    "escape_surviving": 0,
+    "escape_lat_bound_surviving": 0,
+    "escape_caught": 0,
+    "escape_lat_bound_caught": 0,
+    "reject_reports": []
+   }
+  },
+  {
+   "mutant": "baseline",
+   "version": "eg",
+   "n": 100,
+   "agent_cfg_lag": 0,
+   "two_pattern_traces": 100,
+   "polarity1": {
+    "n": 48,
+    "escape_lat_bound": 0,
+    "surviving": 0,
+    "caught": 0
+   },
+   "second_differs": 100,
+   "one_pattern": {
+    "accept": 100,
+    "escape": 0,
+    "escape_lat_bound": 0
+   },
+   "two_patterns": {
+    "accept_n2": 100,
+    "reject": 0,
+    "order_not_ok": 0,
+    "other": 0,
+    "escape_surviving": 0,
+    "escape_lat_bound_surviving": 0,
+    "escape_caught": 0,
+    "escape_lat_bound_caught": 0,
+    "reject_reports": []
+   }
+  },
+  {
+   "mutant": "pcl_period",
+   "version": "master",
+   "n": 100,
+   "agent_cfg_lag": 0,
+   "two_pattern_traces": 100,
+   "polarity1": {
+    "n": 56,
+    "escape_lat_bound": 54,
+    "surviving": 54,
+    "caught": 0
+   },
+   "second_differs": 100,
+   "one_pattern": {
+    "accept": 100,
+    "escape": 82,
+    "escape_lat_bound": 96
+   },
+   "two_patterns": {
+    "accept_n2": 100,
+    "reject": 0,
+    "order_not_ok": 0,
+    "other": 0,
+    "escape_surviving": 82,
+    "escape_lat_bound_surviving": 96,
+    "escape_caught": 0,
+    "escape_lat_bound_caught": 0,
+    "reject_reports": []
+   },
+   "example": {
+    "file": "second/pcl_period_master_lag0_ex.txt",
+    "cfg": {
+     "prediv": 0,
+     "len": 0,
+     "reps": 6,
+     "data": 15489423113396235316,
+     "polarity": 1,
+     "inact_pcl": 0,
+     "inact_pda": 0
+    },
+    "sched": {
+     "en_at": 27,
+     "clr_lag": 5,
+     "dis_lag": 13
+    },
+    "verdict": "ACCEPT",
+    "n_compared": 2,
+    "items": [
+     {
+      "idx": 0,
+      "cycle": 58,
+      "n_bits": 7,
+      "bits": "0000000"
+     },
+     {
+      "idx": 1,
+      "cycle": 110,
+      "n_bits": 7,
+      "bits": "0000000"
+     }
+    ],
+    "plan": {
+     "en": [
+      27,
+      79
+     ],
+     "rd1": [
+      58,
+      110
+     ],
+     "cd1": [
+      58,
+      110
+     ],
+     "clr": [
+      61,
+      113
+     ],
+     "dis": [
+      69,
+      121
+     ],
+     "cd0": [
+      70,
+      122
+     ],
+     "prediv": [
+      5,
+      71
+     ],
+     "data0": [
+      7,
+      73
+     ],
+     "data1": [
+      9,
+      75
+     ],
+     "agent": [
+      12,
+      76
+     ]
+    }
+   }
+  },
+  {
+   "mutant": "pcl_period",
+   "version": "eg",
+   "n": 100,
+   "agent_cfg_lag": 0,
+   "two_pattern_traces": 100,
+   "polarity1": {
+    "n": 48,
+    "escape_lat_bound": 45,
+    "surviving": 45,
+    "caught": 0
+   },
+   "second_differs": 100,
+   "one_pattern": {
+    "accept": 100,
+    "escape": 85,
+    "escape_lat_bound": 96
+   },
+   "two_patterns": {
+    "accept_n2": 100,
+    "reject": 0,
+    "order_not_ok": 0,
+    "other": 0,
+    "escape_surviving": 85,
+    "escape_lat_bound_surviving": 96,
+    "escape_caught": 0,
+    "escape_lat_bound_caught": 0,
+    "reject_reports": []
+   },
+   "example": {
+    "file": "second/pcl_period_eg_lag0_ex.txt",
+    "cfg": {
+     "prediv": 2,
+     "len": 4,
+     "reps": 0,
+     "data": 0,
+     "polarity": 1,
+     "inact_pcl": 0,
+     "inact_pda": 0
+    },
+    "sched": {
+     "en_at": 17,
+     "clr_lag": 3,
+     "dis_lag": 7
+    },
+    "verdict": "ACCEPT",
+    "n_compared": 2,
+    "items": [
+     {
+      "idx": 0,
+      "cycle": 60,
+      "n_bits": 5,
+      "bits": "00000"
+     },
+     {
+      "idx": 1,
+      "cycle": 118,
+      "n_bits": 5,
+      "bits": "00000"
+     }
+    ],
+    "plan": {
+     "en": [
+      17,
+      75
+     ],
+     "rd1": [
+      60,
+      118
+     ],
+     "cd1": [
+      60,
+      118
+     ],
+     "clr": [
+      61,
+      119
+     ],
+     "dis": [
+      65,
+      123
+     ],
+     "cd0": [
+      66,
+      124
+     ],
+     "prediv": [
+      5,
+      67
+     ],
+     "data0": [
+      7,
+      69
+     ],
+     "data1": [
+      9,
+      71
+     ],
+     "agent": [
+      10,
+      72
+     ]
+    }
+   }
+  },
+  {
+   "mutant": "pcl_first_half",
+   "version": "master",
+   "n": 100,
+   "agent_cfg_lag": 0,
+   "two_pattern_traces": 100,
+   "polarity1": {
+    "n": 56,
+    "escape_lat_bound": 37,
+    "surviving": 37,
+    "caught": 0
+   },
+   "second_differs": 100,
+   "one_pattern": {
+    "accept": 100,
+    "escape": 26,
+    "escape_lat_bound": 37
+   },
+   "two_patterns": {
+    "accept_n2": 100,
+    "reject": 0,
+    "order_not_ok": 0,
+    "other": 0,
+    "escape_surviving": 26,
+    "escape_lat_bound_surviving": 37,
+    "escape_caught": 0,
+    "escape_lat_bound_caught": 0,
+    "reject_reports": []
+   },
+   "example": {
+    "file": "second/pcl_first_half_master_lag0_ex.txt",
+    "cfg": {
+     "prediv": 2,
+     "len": 0,
+     "reps": 0,
+     "data": 12297829382473034410,
+     "polarity": 1,
+     "inact_pcl": 0,
+     "inact_pda": 0
+    },
+    "sched": {
+     "en_at": 16,
+     "clr_lag": 3,
+     "dis_lag": 9
+    },
+    "verdict": "ACCEPT",
+    "n_compared": 2,
+    "items": [
+     {
+      "idx": 0,
+      "cycle": 24,
+      "n_bits": 1,
+      "bits": "0"
+     },
+     {
+      "idx": 1,
+      "cycle": 49,
+      "n_bits": 1,
+      "bits": "0"
+     }
+    ],
+    "plan": {
+     "en": [
+      16,
+      41
+     ],
+     "rd1": [
+      24,
+      49
+     ],
+     "cd1": [
+      24,
+      49
+     ],
+     "clr": [
+      25,
+      50
+     ],
+     "dis": [
+      31,
+      56
+     ],
+     "cd0": [
+      32,
+      57
+     ],
+     "prediv": [
+      5,
+      33
+     ],
+     "data0": [
+      7,
+      35
+     ],
+     "data1": [
+      9,
+      37
+     ],
+     "agent": [
+      12,
+      38
+     ]
+    }
+   }
+  },
+  {
+   "mutant": "pcl_first_half",
+   "version": "eg",
+   "n": 100,
+   "agent_cfg_lag": 0,
+   "two_pattern_traces": 100,
+   "polarity1": {
+    "n": 48,
+    "escape_lat_bound": 32,
+    "surviving": 32,
+    "caught": 0
+   },
+   "second_differs": 100,
+   "one_pattern": {
+    "accept": 100,
+    "escape": 23,
+    "escape_lat_bound": 32
+   },
+   "two_patterns": {
+    "accept_n2": 100,
+    "reject": 0,
+    "order_not_ok": 0,
+    "other": 0,
+    "escape_surviving": 23,
+    "escape_lat_bound_surviving": 32,
+    "escape_caught": 0,
+    "escape_lat_bound_caught": 0,
+    "reject_reports": []
+   },
+   "example": {
+    "file": "second/pcl_first_half_eg_lag0_ex.txt",
+    "cfg": {
+     "prediv": 2,
+     "len": 4,
+     "reps": 0,
+     "data": 0,
+     "polarity": 1,
+     "inact_pcl": 0,
+     "inact_pda": 0
+    },
+    "sched": {
+     "en_at": 17,
+     "clr_lag": 3,
+     "dis_lag": 7
+    },
+    "verdict": "ACCEPT",
+    "n_compared": 2,
+    "items": [
+     {
+      "idx": 0,
+      "cycle": 49,
+      "n_bits": 5,
+      "bits": "00000"
+     },
+     {
+      "idx": 1,
+      "cycle": 96,
+      "n_bits": 5,
+      "bits": "00000"
+     }
+    ],
+    "plan": {
+     "en": [
+      17,
+      64
+     ],
+     "rd1": [
+      49,
+      96
+     ],
+     "cd1": [
+      49,
+      96
+     ],
+     "clr": [
+      50,
+      97
+     ],
+     "dis": [
+      54,
+      101
+     ],
+     "cd0": [
+      55,
+      102
+     ],
+     "prediv": [
+      5,
+      56
+     ],
+     "data0": [
+      7,
+      58
+     ],
+     "data1": [
+      9,
+      60
+     ],
+     "agent": [
+      10,
+      61
+     ]
+    }
+   }
+  },
+  {
+   "mutant": "pda_half",
+   "version": "master",
+   "n": 100,
+   "agent_cfg_lag": 0,
+   "two_pattern_traces": 100,
+   "polarity1": {
+    "n": 56,
+    "escape_lat_bound": 55,
+    "surviving": 55,
+    "caught": 0
+   },
+   "second_differs": 100,
+   "one_pattern": {
+    "accept": 100,
+    "escape": 97,
+    "escape_lat_bound": 97
+   },
+   "two_patterns": {
+    "accept_n2": 100,
+    "reject": 0,
+    "order_not_ok": 0,
+    "other": 0,
+    "escape_surviving": 97,
+    "escape_lat_bound_surviving": 97,
+    "escape_caught": 0,
+    "escape_lat_bound_caught": 0,
+    "reject_reports": []
+   },
+   "example": {
+    "file": "second/pda_half_master_lag0_ex.txt",
+    "cfg": {
+     "prediv": 0,
+     "len": 0,
+     "reps": 6,
+     "data": 15489423113396235316,
+     "polarity": 1,
+     "inact_pcl": 0,
+     "inact_pda": 0
+    },
+    "sched": {
+     "en_at": 27,
+     "clr_lag": 5,
+     "dis_lag": 13
+    },
+    "verdict": "ACCEPT",
+    "n_compared": 2,
+    "items": [
+     {
+      "idx": 0,
+      "cycle": 44,
+      "n_bits": 7,
+      "bits": "0000000"
+     },
+     {
+      "idx": 1,
+      "cycle": 82,
+      "n_bits": 7,
+      "bits": "0000000"
+     }
+    ],
+    "plan": {
+     "en": [
+      27,
+      65
+     ],
+     "rd1": [
+      44,
+      82
+     ],
+     "cd1": [
+      44,
+      82
+     ],
+     "clr": [
+      47,
+      85
+     ],
+     "dis": [
+      55,
+      93
+     ],
+     "cd0": [
+      56,
+      94
+     ],
+     "prediv": [
+      5,
+      57
+     ],
+     "data0": [
+      7,
+      59
+     ],
+     "data1": [
+      9,
+      61
+     ],
+     "agent": [
+      12,
+      62
+     ]
+    }
+   }
+  },
+  {
+   "mutant": "pda_half",
+   "version": "eg",
+   "n": 100,
+   "agent_cfg_lag": 0,
+   "two_pattern_traces": 100,
+   "polarity1": {
+    "n": 48,
+    "escape_lat_bound": 48,
+    "surviving": 48,
+    "caught": 0
+   },
+   "second_differs": 100,
+   "one_pattern": {
+    "accept": 100,
+    "escape": 97,
+    "escape_lat_bound": 97
+   },
+   "two_patterns": {
+    "accept_n2": 100,
+    "reject": 0,
+    "order_not_ok": 0,
+    "other": 0,
+    "escape_surviving": 97,
+    "escape_lat_bound_surviving": 97,
+    "escape_caught": 0,
+    "escape_lat_bound_caught": 0,
+    "reject_reports": []
+   },
+   "example": {
+    "file": "second/pda_half_eg_lag0_ex.txt",
+    "cfg": {
+     "prediv": 2,
+     "len": 4,
+     "reps": 0,
+     "data": 0,
+     "polarity": 1,
+     "inact_pcl": 0,
+     "inact_pda": 0
+    },
+    "sched": {
+     "en_at": 17,
+     "clr_lag": 3,
+     "dis_lag": 7
+    },
+    "verdict": "ACCEPT",
+    "n_compared": 2,
+    "items": [
+     {
+      "idx": 0,
+      "cycle": 50,
+      "n_bits": 5,
+      "bits": "00000"
+     },
+     {
+      "idx": 1,
+      "cycle": 98,
+      "n_bits": 5,
+      "bits": "00000"
+     }
+    ],
+    "plan": {
+     "en": [
+      17,
+      65
+     ],
+     "rd1": [
+      50,
+      98
+     ],
+     "cd1": [
+      50,
+      98
+     ],
+     "clr": [
+      51,
+      99
+     ],
+     "dis": [
+      55,
+      103
+     ],
+     "cd0": [
+      56,
+      104
+     ],
+     "prediv": [
+      5,
+      57
+     ],
+     "data0": [
+      7,
+      59
+     ],
+     "data1": [
+      9,
+      61
+     ],
+     "agent": [
+      10,
+      62
+     ]
+    }
+   }
+  },
+  {
+   "mutant": "pda_glitch",
+   "version": "master",
+   "n": 100,
+   "agent_cfg_lag": 0,
+   "two_pattern_traces": 100,
+   "polarity1": {
+    "n": 56,
+    "escape_lat_bound": 37,
+    "surviving": 37,
+    "caught": 0
+   },
+   "second_differs": 100,
+   "one_pattern": {
+    "accept": 100,
+    "escape": 55,
+    "escape_lat_bound": 60
+   },
+   "two_patterns": {
+    "accept_n2": 100,
+    "reject": 0,
+    "order_not_ok": 0,
+    "other": 0,
+    "escape_surviving": 55,
+    "escape_lat_bound_surviving": 60,
+    "escape_caught": 0,
+    "escape_lat_bound_caught": 0,
+    "reject_reports": []
+   },
+   "example": {
+    "file": "second/pda_glitch_master_lag0_ex.txt",
+    "cfg": {
+     "prediv": 17,
+     "len": 5,
+     "reps": 11,
+     "data": 2024447685940326222,
+     "polarity": 0,
+     "inact_pcl": 0,
+     "inact_pda": 0
+    },
+    "sched": {
+     "en_at": 22,
+     "clr_lag": 3,
+     "dis_lag": 9
+    },
+    "verdict": "ACCEPT",
+    "n_compared": 2,
+    "items": [
+     {
+      "idx": 0,
+      "cycle": 2617,
+      "n_bits": 72,
+      "bits": "011100011100011100011100011100011100011100011100011100011100011100011100"
+     },
+     {
+      "idx": 1,
+      "cycle": 5229,
+      "n_bits": 72,
+      "bits": "011100011100011100011100011100011100011100011100011100011100011100011100"
+     }
+    ],
+    "plan": {
+     "en": [
+      22,
+      2634
+     ],
+     "rd1": [
+      2617,
+      5229
+     ],
+     "cd1": [
+      2617,
+      5229
+     ],
+     "clr": [
+      2618,
+      5230
+     ],
+     "dis": [
+      2624,
+      5236
+     ],
+     "cd0": [
+      2625,
+      5237
+     ],
+     "prediv": [
+      5,
+      2626
+     ],
+     "data0": [
+      7,
+      2628
+     ],
+     "data1": [
+      9,
+      2630
+     ],
+     "agent": [
+      12,
+      2631
+     ]
+    }
+   }
+  },
+  {
+   "mutant": "pda_glitch",
+   "version": "eg",
+   "n": 100,
+   "agent_cfg_lag": 0,
+   "two_pattern_traces": 100,
+   "polarity1": {
+    "n": 48,
+    "escape_lat_bound": 32,
+    "surviving": 32,
+    "caught": 0
+   },
+   "second_differs": 100,
+   "one_pattern": {
+    "accept": 100,
+    "escape": 56,
+    "escape_lat_bound": 63
+   },
+   "two_patterns": {
+    "accept_n2": 100,
+    "reject": 0,
+    "order_not_ok": 0,
+    "other": 0,
+    "escape_surviving": 56,
+    "escape_lat_bound_surviving": 63,
+    "escape_caught": 0,
+    "escape_lat_bound_caught": 0,
+    "reject_reports": []
+   },
+   "example": {
+    "file": "second/pda_glitch_eg_lag0_ex.txt",
+    "cfg": {
+     "prediv": 2,
+     "len": 4,
+     "reps": 0,
+     "data": 0,
+     "polarity": 1,
+     "inact_pcl": 0,
+     "inact_pda": 0
+    },
+    "sched": {
+     "en_at": 17,
+     "clr_lag": 3,
+     "dis_lag": 7
+    },
+    "verdict": "ACCEPT",
+    "n_compared": 2,
+    "items": [
+     {
+      "idx": 0,
+      "cycle": 50,
+      "n_bits": 5,
+      "bits": "00000"
+     },
+     {
+      "idx": 1,
+      "cycle": 98,
+      "n_bits": 5,
+      "bits": "00000"
+     }
+    ],
+    "plan": {
+     "en": [
+      17,
+      65
+     ],
+     "rd1": [
+      50,
+      98
+     ],
+     "cd1": [
+      50,
+      98
+     ],
+     "clr": [
+      51,
+      99
+     ],
+     "dis": [
+      55,
+      103
+     ],
+     "cd0": [
+      56,
+      104
+     ],
+     "prediv": [
+      5,
+      57
+     ],
+     "data0": [
+      7,
+      59
+     ],
+     "data1": [
+      9,
+      61
+     ],
+     "agent": [
+      10,
+      62
+     ]
+    }
+   }
+  },
+  {
+   "mutant": "extra_rep",
+   "version": "master",
+   "n": 100,
+   "agent_cfg_lag": 0,
+   "two_pattern_traces": 100,
+   "polarity1": {
+    "n": 56,
+    "escape_lat_bound": 52,
+    "surviving": 52,
+    "caught": 0
+   },
+   "second_differs": 100,
+   "one_pattern": {
+    "accept": 100,
+    "escape": 75,
+    "escape_lat_bound": 96
+   },
+   "two_patterns": {
+    "accept_n2": 100,
+    "reject": 0,
+    "order_not_ok": 0,
+    "other": 0,
+    "escape_surviving": 75,
+    "escape_lat_bound_surviving": 96,
+    "escape_caught": 0,
+    "escape_lat_bound_caught": 0,
+    "reject_reports": []
+   },
+   "example": {
+    "file": "second/extra_rep_master_lag0_ex.txt",
+    "cfg": {
+     "prediv": 17,
+     "len": 5,
+     "reps": 11,
+     "data": 2024447685940326222,
+     "polarity": 0,
+     "inact_pcl": 0,
+     "inact_pda": 0
+    },
+    "sched": {
+     "en_at": 22,
+     "clr_lag": 3,
+     "dis_lag": 9
+    },
+    "verdict": "ACCEPT",
+    "n_compared": 2,
+    "items": [
+     {
+      "idx": 0,
+      "cycle": 2833,
+      "n_bits": 72,
+      "bits": "011100011100011100011100011100011100011100011100011100011100011100011100"
+     },
+     {
+      "idx": 1,
+      "cycle": 5661,
+      "n_bits": 72,
+      "bits": "011100011100011100011100011100011100011100011100011100011100011100011100"
+     }
+    ],
+    "plan": {
+     "en": [
+      22,
+      2850
+     ],
+     "rd1": [
+      2833,
+      5661
+     ],
+     "cd1": [
+      2833,
+      5661
+     ],
+     "clr": [
+      2834,
+      5662
+     ],
+     "dis": [
+      2840,
+      5668
+     ],
+     "cd0": [
+      2841,
+      5669
+     ],
+     "prediv": [
+      5,
+      2842
+     ],
+     "data0": [
+      7,
+      2844
+     ],
+     "data1": [
+      9,
+      2846
+     ],
+     "agent": [
+      12,
+      2847
+     ]
+    }
+   }
+  },
+  {
+   "mutant": "extra_rep",
+   "version": "eg",
+   "n": 100,
+   "agent_cfg_lag": 0,
+   "two_pattern_traces": 100,
+   "polarity1": {
+    "n": 48,
+    "escape_lat_bound": 43,
+    "surviving": 43,
+    "caught": 0
+   },
+   "second_differs": 100,
+   "one_pattern": {
+    "accept": 100,
+    "escape": 80,
+    "escape_lat_bound": 95
+   },
+   "two_patterns": {
+    "accept_n2": 100,
+    "reject": 0,
+    "order_not_ok": 0,
+    "other": 0,
+    "escape_surviving": 80,
+    "escape_lat_bound_surviving": 95,
+    "escape_caught": 0,
+    "escape_lat_bound_caught": 0,
+    "reject_reports": []
+   },
+   "example": {
+    "file": "second/extra_rep_eg_lag0_ex.txt",
+    "cfg": {
+     "prediv": 2,
+     "len": 4,
+     "reps": 0,
+     "data": 0,
+     "polarity": 1,
+     "inact_pcl": 0,
+     "inact_pda": 0
+    },
+    "sched": {
+     "en_at": 17,
+     "clr_lag": 3,
+     "dis_lag": 7
+    },
+    "verdict": "ACCEPT",
+    "n_compared": 2,
+    "items": [
+     {
+      "idx": 0,
+      "cycle": 80,
+      "n_bits": 5,
+      "bits": "00000"
+     },
+     {
+      "idx": 1,
+      "cycle": 158,
+      "n_bits": 5,
+      "bits": "00000"
+     }
+    ],
+    "plan": {
+     "en": [
+      17,
+      95
+     ],
+     "rd1": [
+      80,
+      158
+     ],
+     "cd1": [
+      80,
+      158
+     ],
+     "clr": [
+      81,
+      159
+     ],
+     "dis": [
+      85,
+      163
+     ],
+     "cd0": [
+      86,
+      164
+     ],
+     "prediv": [
+      5,
+      87
+     ],
+     "data0": [
+      7,
+      89
+     ],
+     "data1": [
+      9,
+      91
+     ],
+     "agent": [
+      10,
+      92
+     ]
+    }
+   }
+  },
+  {
+   "mutant": "pda_idle_inv",
+   "version": "master",
+   "n": 100,
+   "agent_cfg_lag": 0,
+   "two_pattern_traces": 100,
+   "polarity1": {
+    "n": 56,
+    "escape_lat_bound": 56,
+    "surviving": 56,
+    "caught": 0
+   },
+   "second_differs": 100,
+   "one_pattern": {
+    "accept": 100,
+    "escape": 100,
+    "escape_lat_bound": 100
+   },
+   "two_patterns": {
+    "accept_n2": 100,
+    "reject": 0,
+    "order_not_ok": 0,
+    "other": 0,
+    "escape_surviving": 100,
+    "escape_lat_bound_surviving": 100,
+    "escape_caught": 0,
+    "escape_lat_bound_caught": 0,
+    "reject_reports": []
+   },
+   "example": {
+    "file": "second/pda_idle_inv_master_lag0_ex.txt",
+    "cfg": {
+     "prediv": 0,
+     "len": 0,
+     "reps": 6,
+     "data": 15489423113396235316,
+     "polarity": 1,
+     "inact_pcl": 0,
+     "inact_pda": 0
+    },
+    "sched": {
+     "en_at": 27,
+     "clr_lag": 5,
+     "dis_lag": 13
+    },
+    "verdict": "ACCEPT",
+    "n_compared": 2,
+    "items": [
+     {
+      "idx": 0,
+      "cycle": 44,
+      "n_bits": 7,
+      "bits": "0000000"
+     },
+     {
+      "idx": 1,
+      "cycle": 82,
+      "n_bits": 7,
+      "bits": "0000000"
+     }
+    ],
+    "plan": {
+     "en": [
+      27,
+      65
+     ],
+     "rd1": [
+      44,
+      82
+     ],
+     "cd1": [
+      44,
+      82
+     ],
+     "clr": [
+      47,
+      85
+     ],
+     "dis": [
+      55,
+      93
+     ],
+     "cd0": [
+      56,
+      94
+     ],
+     "prediv": [
+      5,
+      57
+     ],
+     "data0": [
+      7,
+      59
+     ],
+     "data1": [
+      9,
+      61
+     ],
+     "agent": [
+      12,
+      62
+     ]
+    }
+   }
+  },
+  {
+   "mutant": "pda_idle_inv",
+   "version": "eg",
+   "n": 100,
+   "agent_cfg_lag": 0,
+   "two_pattern_traces": 100,
+   "polarity1": {
+    "n": 48,
+    "escape_lat_bound": 48,
+    "surviving": 48,
+    "caught": 0
+   },
+   "second_differs": 100,
+   "one_pattern": {
+    "accept": 100,
+    "escape": 100,
+    "escape_lat_bound": 100
+   },
+   "two_patterns": {
+    "accept_n2": 100,
+    "reject": 0,
+    "order_not_ok": 0,
+    "other": 0,
+    "escape_surviving": 100,
+    "escape_lat_bound_surviving": 100,
+    "escape_caught": 0,
+    "escape_lat_bound_caught": 0,
+    "reject_reports": []
+   },
+   "example": {
+    "file": "second/pda_idle_inv_eg_lag0_ex.txt",
+    "cfg": {
+     "prediv": 2,
+     "len": 4,
+     "reps": 0,
+     "data": 0,
+     "polarity": 1,
+     "inact_pcl": 0,
+     "inact_pda": 0
+    },
+    "sched": {
+     "en_at": 17,
+     "clr_lag": 3,
+     "dis_lag": 7
+    },
+    "verdict": "ACCEPT",
+    "n_compared": 2,
+    "items": [
+     {
+      "idx": 0,
+      "cycle": 50,
+      "n_bits": 5,
+      "bits": "00000"
+     },
+     {
+      "idx": 1,
+      "cycle": 98,
+      "n_bits": 5,
+      "bits": "00000"
+     }
+    ],
+    "plan": {
+     "en": [
+      17,
+      65
+     ],
+     "rd1": [
+      50,
+      98
+     ],
+     "cd1": [
+      50,
+      98
+     ],
+     "clr": [
+      51,
+      99
+     ],
+     "dis": [
+      55,
+      103
+     ],
+     "cd0": [
+      56,
+      104
+     ],
+     "prediv": [
+      5,
+      57
+     ],
+     "data0": [
+      7,
+      59
+     ],
+     "data1": [
+      9,
+      61
+     ],
+     "agent": [
+      10,
+      62
+     ]
+    }
+   }
+  },
+  {
+   "mutant": "pcl_idle_end",
+   "version": "master",
+   "n": 100,
+   "agent_cfg_lag": 0,
+   "two_pattern_traces": 100,
+   "polarity1": {
+    "n": 56,
+    "escape_lat_bound": 56,
+    "surviving": 18,
+    "caught": 38
+   },
+   "second_differs": 100,
+   "one_pattern": {
+    "accept": 100,
+    "escape": 76,
+    "escape_lat_bound": 100
+   },
+   "two_patterns": {
+    "accept_n2": 62,
+    "reject": 38,
+    "order_not_ok": 0,
+    "other": 0,
+    "escape_surviving": 44,
+    "escape_lat_bound_surviving": 62,
+    "escape_caught": 32,
+    "escape_lat_bound_caught": 38,
+    "reject_reports": [
+     "pattgen_scoreboard.sv:260"
+    ]
+   },
+   "example": {
+    "file": "second/pcl_idle_end_master_lag0_ex.txt",
+    "cfg": {
+     "prediv": 13,
+     "len": 10,
+     "reps": 0,
+     "data": 13417672900776536490,
+     "polarity": 1,
+     "inact_pcl": 0,
+     "inact_pda": 0
+    },
+    "sched": {
+     "en_at": 24,
+     "clr_lag": 7,
+     "dis_lag": 14
+    },
+    "verdict": "REJECT",
+    "n_compared": 2,
+    "items": [
+     {
+      "idx": 0,
+      "cycle": 335,
+      "n_bits": 11,
+      "bits": "01010101100"
+     },
+     {
+      "idx": 1,
+      "cycle": 668,
+      "n_bits": 11,
+      "bits": "00101010110"
+     }
+    ],
+    "plan": {
+     "en": [
+      24,
+      357
+     ],
+     "rd1": [
+      335,
+      668
+     ],
+     "cd1": [
+      335,
+      668
+     ],
+     "clr": [
+      340,
+      673
+     ],
+     "dis": [
+      347,
+      680
+     ],
+     "cd0": [
+      348,
+      681
+     ],
+     "prediv": [
+      5,
+      349
+     ],
+     "data0": [
+      7,
+      351
+     ],
+     "data1": [
+      9,
+      353
+     ],
+     "agent": [
+      12,
+      354
+     ]
+    }
+   }
+  },
+  {
+   "mutant": "pcl_idle_end",
+   "version": "eg",
+   "n": 100,
+   "agent_cfg_lag": 0,
+   "two_pattern_traces": 100,
+   "polarity1": {
+    "n": 48,
+    "escape_lat_bound": 0,
+    "surviving": 0,
+    "caught": 0
+   },
+   "second_differs": 100,
+   "one_pattern": {
+    "accept": 100,
+    "escape": 52,
+    "escape_lat_bound": 52
+   },
+   "two_patterns": {
+    "accept_n2": 65,
+    "reject": 35,
+    "order_not_ok": 0,
+    "other": 0,
+    "escape_surviving": 52,
+    "escape_lat_bound_surviving": 52,
+    "escape_caught": 0,
+    "escape_lat_bound_caught": 0,
+    "reject_reports": [
+     "pattgen_scoreboard.sv:207"
+    ]
+   },
+   "example": {
+    "file": "second/pcl_idle_end_eg_lag0_ex.txt",
+    "cfg": {
+     "prediv": 0,
+     "len": 10,
+     "reps": 7,
+     "data": 0,
+     "polarity": 0,
+     "inact_pcl": 0,
+     "inact_pda": 0
+    },
+    "sched": {
+     "en_at": 28,
+     "clr_lag": 3,
+     "dis_lag": 6
+    },
+    "verdict": "ACCEPT",
+    "n_compared": 2,
+    "items": [
+     {
+      "idx": 0,
+      "cycle": 207,
+      "n_bits": 88,
+      "bits": "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+     },
+     {
+      "idx": 1,
+      "cycle": 400,
+      "n_bits": 88,
+      "bits": "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+     }
+    ],
+    "plan": {
+     "en": [
+      28,
+      221
+     ],
+     "rd1": [
+      207,
+      400
+     ],
+     "cd1": [
+      207,
+      400
+     ],
+     "clr": [
+      208,
+      401
+     ],
+     "dis": [
+      211,
+      404
+     ],
+     "cd0": [
+      212,
+      405
+     ],
+     "prediv": [
+      5,
+      213
+     ],
+     "data0": [
+      7,
+      215
+     ],
+     "data1": [
+      9,
+      217
+     ],
+     "agent": [
+      10,
+      218
+     ]
+    }
+   }
+  },
+  {
+   "mutant": "pcl_idle_polarity",
+   "version": "master",
+   "n": 100,
+   "agent_cfg_lag": 0,
+   "two_pattern_traces": 100,
+   "polarity1": {
+    "n": 56,
+    "escape_lat_bound": 56,
+    "surviving": 56,
+    "caught": 0
+   },
+   "second_differs": 100,
+   "one_pattern": {
+    "accept": 100,
+    "escape": 32,
+    "escape_lat_bound": 56
+   },
+   "two_patterns": {
+    "accept_n2": 100,
+    "reject": 0,
+    "order_not_ok": 0,
+    "other": 0,
+    "escape_surviving": 32,
+    "escape_lat_bound_surviving": 56,
+    "escape_caught": 0,
+    "escape_lat_bound_caught": 0,
+    "reject_reports": []
+   },
+   "example": {
+    "file": "second/pcl_idle_polarity_master_lag0_ex.txt",
+    "cfg": {
+     "prediv": 0,
+     "len": 0,
+     "reps": 6,
+     "data": 15489423113396235316,
+     "polarity": 1,
+     "inact_pcl": 0,
+     "inact_pda": 0
+    },
+    "sched": {
+     "en_at": 27,
+     "clr_lag": 5,
+     "dis_lag": 13
+    },
+    "verdict": "ACCEPT",
+    "n_compared": 2,
+    "items": [
+     {
+      "idx": 0,
+      "cycle": 44,
+      "n_bits": 7,
+      "bits": "0000000"
+     },
+     {
+      "idx": 1,
+      "cycle": 82,
+      "n_bits": 7,
+      "bits": "0000000"
+     }
+    ],
+    "plan": {
+     "en": [
+      27,
+      65
+     ],
+     "rd1": [
+      44,
+      82
+     ],
+     "cd1": [
+      44,
+      82
+     ],
+     "clr": [
+      47,
+      85
+     ],
+     "dis": [
+      55,
+      93
+     ],
+     "cd0": [
+      56,
+      94
+     ],
+     "prediv": [
+      5,
+      57
+     ],
+     "data0": [
+      7,
+      59
+     ],
+     "data1": [
+      9,
+      61
+     ],
+     "agent": [
+      12,
+      62
+     ]
+    }
+   }
+  },
+  {
+   "mutant": "pcl_idle_polarity",
+   "version": "eg",
+   "n": 100,
+   "agent_cfg_lag": 0,
+   "two_pattern_traces": 100,
+   "polarity1": {
+    "n": 48,
+    "escape_lat_bound": 0,
+    "surviving": 0,
+    "caught": 0
+   },
+   "second_differs": 100,
+   "one_pattern": {
+    "accept": 100,
+    "escape": 0,
+    "escape_lat_bound": 0
+   },
+   "two_patterns": {
+    "accept_n2": 100,
+    "reject": 0,
+    "order_not_ok": 0,
+    "other": 0,
+    "escape_surviving": 0,
+    "escape_lat_bound_surviving": 0,
+    "escape_caught": 0,
+    "escape_lat_bound_caught": 0,
+    "reject_reports": []
+   }
+  },
+  {
+   "mutant": "done_early",
+   "version": "master",
+   "n": 100,
+   "agent_cfg_lag": 0,
+   "two_pattern_traces": 100,
+   "polarity1": {
+    "n": 56,
+    "escape_lat_bound": 48,
+    "surviving": 48,
+    "caught": 0
+   },
+   "second_differs": 100,
+   "one_pattern": {
+    "accept": 84,
+    "escape": 84,
+    "escape_lat_bound": 84
+   },
+   "two_patterns": {
+    "accept_n2": 84,
+    "reject": 16,
+    "order_not_ok": 0,
+    "other": 0,
+    "escape_surviving": 84,
+    "escape_lat_bound_surviving": 84,
+    "escape_caught": 0,
+    "escape_lat_bound_caught": 0,
+    "reject_reports": [
+     "pattgen_scoreboard.sv:260",
+     "pattgen_scoreboard.sv:76"
+    ]
+   },
+   "example": {
+    "file": "second/done_early_master_lag0_ex.txt",
+    "cfg": {
+     "prediv": 0,
+     "len": 0,
+     "reps": 6,
+     "data": 15489423113396235316,
+     "polarity": 1,
+     "inact_pcl": 0,
+     "inact_pda": 0
+    },
+    "sched": {
+     "en_at": 27,
+     "clr_lag": 5,
+     "dis_lag": 13
+    },
+    "verdict": "ACCEPT",
+    "n_compared": 2,
+    "items": [
+     {
+      "idx": 0,
+      "cycle": 42,
+      "n_bits": 7,
+      "bits": "0000000"
+     },
+     {
+      "idx": 1,
+      "cycle": 78,
+      "n_bits": 7,
+      "bits": "0000000"
+     }
+    ],
+    "plan": {
+     "en": [
+      27,
+      63
+     ],
+     "rd1": [
+      42,
+      78
+     ],
+     "cd1": [
+      42,
+      78
+     ],
+     "clr": [
+      45,
+      81
+     ],
+     "dis": [
+      53,
+      89
+     ],
+     "cd0": [
+      54,
+      90
+     ],
+     "prediv": [
+      5,
+      55
+     ],
+     "data0": [
+      7,
+      57
+     ],
+     "data1": [
+      9,
+      59
+     ],
+     "agent": [
+      12,
+      60
+     ]
+    }
+   }
+  },
+  {
+   "mutant": "done_early",
+   "version": "eg",
+   "n": 100,
+   "agent_cfg_lag": 0,
+   "two_pattern_traces": 100,
+   "polarity1": {
+    "n": 48,
+    "escape_lat_bound": 37,
+    "surviving": 37,
+    "caught": 0
+   },
+   "second_differs": 100,
+   "one_pattern": {
+    "accept": 74,
+    "escape": 74,
+    "escape_lat_bound": 74
+   },
+   "two_patterns": {
+    "accept_n2": 74,
+    "reject": 26,
+    "order_not_ok": 0,
+    "other": 0,
+    "escape_surviving": 74,
+    "escape_lat_bound_surviving": 74,
+    "escape_caught": 0,
+    "escape_lat_bound_caught": 0,
+    "reject_reports": [
+     "pattgen_scoreboard.sv:207",
+     "pattgen_scoreboard.sv:249"
+    ]
+   },
+   "example": {
+    "file": "second/done_early_eg_lag0_ex.txt",
+    "cfg": {
+     "prediv": 2,
+     "len": 4,
+     "reps": 0,
+     "data": 0,
+     "polarity": 1,
+     "inact_pcl": 0,
+     "inact_pda": 0
+    },
+    "sched": {
+     "en_at": 17,
+     "clr_lag": 3,
+     "dis_lag": 7
+    },
+    "verdict": "ACCEPT",
+    "n_compared": 2,
+    "items": [
+     {
+      "idx": 0,
+      "cycle": 44,
+      "n_bits": 5,
+      "bits": "00000"
+     },
+     {
+      "idx": 1,
+      "cycle": 86,
+      "n_bits": 5,
+      "bits": "00000"
+     }
+    ],
+    "plan": {
+     "en": [
+      17,
+      59
+     ],
+     "rd1": [
+      44,
+      86
+     ],
+     "cd1": [
+      44,
+      86
+     ],
+     "clr": [
+      45,
+      87
+     ],
+     "dis": [
+      49,
+      91
+     ],
+     "cd0": [
+      50,
+      92
+     ],
+     "prediv": [
+      5,
+      51
+     ],
+     "data0": [
+      7,
+      53
+     ],
+     "data1": [
+      9,
+      55
+     ],
+     "agent": [
+      10,
+      56
+     ]
+    }
+   }
+  },
+  {
+   "mutant": "pda_after_dis",
+   "version": "master",
+   "n": 100,
+   "agent_cfg_lag": 0,
+   "two_pattern_traces": 100,
+   "polarity1": {
+    "n": 56,
+    "escape_lat_bound": 56,
+    "surviving": 56,
+    "caught": 0
+   },
+   "second_differs": 100,
+   "one_pattern": {
+    "accept": 100,
+    "escape": 76,
+    "escape_lat_bound": 100
+   },
+   "two_patterns": {
+    "accept_n2": 100,
+    "reject": 0,
+    "order_not_ok": 0,
+    "other": 0,
+    "escape_surviving": 76,
+    "escape_lat_bound_surviving": 100,
+    "escape_caught": 0,
+    "escape_lat_bound_caught": 0,
+    "reject_reports": []
+   },
+   "example": {
+    "file": "second/pda_after_dis_master_lag0_ex.txt",
+    "cfg": {
+     "prediv": 0,
+     "len": 0,
+     "reps": 6,
+     "data": 15489423113396235316,
+     "polarity": 1,
+     "inact_pcl": 0,
+     "inact_pda": 0
+    },
+    "sched": {
+     "en_at": 27,
+     "clr_lag": 5,
+     "dis_lag": 13
+    },
+    "verdict": "ACCEPT",
+    "n_compared": 2,
+    "items": [
+     {
+      "idx": 0,
+      "cycle": 44,
+      "n_bits": 7,
+      "bits": "0000000"
+     },
+     {
+      "idx": 1,
+      "cycle": 82,
+      "n_bits": 7,
+      "bits": "0000000"
+     }
+    ],
+    "plan": {
+     "en": [
+      27,
+      65
+     ],
+     "rd1": [
+      44,
+      82
+     ],
+     "cd1": [
+      44,
+      82
+     ],
+     "clr": [
+      47,
+      85
+     ],
+     "dis": [
+      55,
+      93
+     ],
+     "cd0": [
+      56,
+      94
+     ],
+     "prediv": [
+      5,
+      57
+     ],
+     "data0": [
+      7,
+      59
+     ],
+     "data1": [
+      9,
+      61
+     ],
+     "agent": [
+      12,
+      62
+     ]
+    }
+   }
+  },
+  {
+   "mutant": "pda_after_dis",
+   "version": "eg",
+   "n": 100,
+   "agent_cfg_lag": 0,
+   "two_pattern_traces": 100,
+   "polarity1": {
+    "n": 48,
+    "escape_lat_bound": 48,
+    "surviving": 48,
+    "caught": 0
+   },
+   "second_differs": 100,
+   "one_pattern": {
+    "accept": 100,
+    "escape": 81,
+    "escape_lat_bound": 100
+   },
+   "two_patterns": {
+    "accept_n2": 100,
+    "reject": 0,
+    "order_not_ok": 0,
+    "other": 0,
+    "escape_surviving": 81,
+    "escape_lat_bound_surviving": 100,
+    "escape_caught": 0,
+    "escape_lat_bound_caught": 0,
+    "reject_reports": []
+   },
+   "example": {
+    "file": "second/pda_after_dis_eg_lag0_ex.txt",
+    "cfg": {
+     "prediv": 2,
+     "len": 4,
+     "reps": 0,
+     "data": 0,
+     "polarity": 1,
+     "inact_pcl": 0,
+     "inact_pda": 0
+    },
+    "sched": {
+     "en_at": 17,
+     "clr_lag": 3,
+     "dis_lag": 7
+    },
+    "verdict": "ACCEPT",
+    "n_compared": 2,
+    "items": [
+     {
+      "idx": 0,
+      "cycle": 50,
+      "n_bits": 5,
+      "bits": "00000"
+     },
+     {
+      "idx": 1,
+      "cycle": 98,
+      "n_bits": 5,
+      "bits": "00000"
+     }
+    ],
+    "plan": {
+     "en": [
+      17,
+      65
+     ],
+     "rd1": [
+      50,
+      98
+     ],
+     "cd1": [
+      50,
+      98
+     ],
+     "clr": [
+      51,
+      99
+     ],
+     "dis": [
+      55,
+      103
+     ],
+     "cd0": [
+      56,
+      104
+     ],
+     "prediv": [
+      5,
+      57
+     ],
+     "data0": [
+      7,
+      59
+     ],
+     "data1": [
+      9,
+      61
+     ],
+     "agent": [
+      10,
+      62
+     ]
+    }
+   }
+  },
+  {
+   "mutant": "ctl_bit_order",
+   "version": "master",
+   "n": 100,
+   "agent_cfg_lag": 0,
+   "two_pattern_traces": 100,
+   "polarity1": {
+    "n": 56,
+    "escape_lat_bound": 0,
+    "surviving": 0,
+    "caught": 0
+   },
+   "second_differs": 100,
+   "one_pattern": {
+    "accept": 55,
+    "escape": 0,
+    "escape_lat_bound": 0
+   },
+   "two_patterns": {
+    "accept_n2": 55,
+    "reject": 45,
+    "order_not_ok": 0,
+    "other": 0,
+    "escape_surviving": 0,
+    "escape_lat_bound_surviving": 0,
+    "escape_caught": 0,
+    "escape_lat_bound_caught": 0,
+    "reject_reports": [
+     "pattgen_scoreboard.sv:260"
+    ]
+   }
+  },
+  {
+   "mutant": "ctl_bit_order",
+   "version": "eg",
+   "n": 100,
+   "agent_cfg_lag": 0,
+   "two_pattern_traces": 100,
+   "polarity1": {
+    "n": 48,
+    "escape_lat_bound": 0,
+    "surviving": 0,
+    "caught": 0
+   },
+   "second_differs": 100,
+   "one_pattern": {
+    "accept": 73,
+    "escape": 0,
+    "escape_lat_bound": 0
+   },
+   "two_patterns": {
+    "accept_n2": 73,
+    "reject": 27,
+    "order_not_ok": 0,
+    "other": 0,
+    "escape_surviving": 0,
+    "escape_lat_bound_surviving": 0,
+    "escape_caught": 0,
+    "escape_lat_bound_caught": 0,
+    "reject_reports": [
+     "pattgen_scoreboard.sv:207"
+    ]
+   }
+  },
+  {
+   "mutant": "ctl_short",
+   "version": "master",
+   "n": 100,
+   "agent_cfg_lag": 0,
+   "two_pattern_traces": 100,
+   "polarity1": {
+    "n": 56,
+    "escape_lat_bound": 0,
+    "surviving": 0,
+    "caught": 0
+   },
+   "second_differs": 100,
+   "one_pattern": {
+    "accept": 36,
+    "escape": 0,
+    "escape_lat_bound": 0
+   },
+   "two_patterns": {
+    "accept_n2": 36,
+    "reject": 64,
+    "order_not_ok": 0,
+    "other": 0,
+    "escape_surviving": 0,
+    "escape_lat_bound_surviving": 0,
+    "escape_caught": 0,
+    "escape_lat_bound_caught": 0,
+    "reject_reports": [
+     "pattgen_scoreboard.sv:76"
+    ]
+   }
+  },
+  {
+   "mutant": "ctl_short",
+   "version": "eg",
+   "n": 100,
+   "agent_cfg_lag": 0,
+   "two_pattern_traces": 100,
+   "polarity1": {
+    "n": 48,
+    "escape_lat_bound": 0,
+    "surviving": 0,
+    "caught": 0
+   },
+   "second_differs": 100,
+   "one_pattern": {
+    "accept": 39,
+    "escape": 0,
+    "escape_lat_bound": 0
+   },
+   "two_patterns": {
+    "accept_n2": 39,
+    "reject": 61,
+    "order_not_ok": 0,
+    "other": 0,
+    "escape_surviving": 0,
+    "escape_lat_bound_surviving": 0,
+    "escape_caught": 0,
+    "escape_lat_bound_caught": 0,
+    "reject_reports": [
+     "pattgen_scoreboard.sv:249"
+    ]
+   }
+  },
+  {
+   "mutant": "pcl_idle_polarity",
+   "version": "master",
+   "n": 100,
+   "agent_cfg_lag": 2,
+   "two_pattern_traces": 100,
+   "polarity1": {
+    "n": 56,
+    "escape_lat_bound": 2,
+    "surviving": 2,
+    "caught": 0
+   },
+   "second_differs": 100,
+   "one_pattern": {
+    "accept": 46,
+    "escape": 0,
+    "escape_lat_bound": 2
+   },
+   "two_patterns": {
+    "accept_n2": 46,
+    "reject": 54,
+    "order_not_ok": 0,
+    "other": 0,
+    "escape_surviving": 0,
+    "escape_lat_bound_surviving": 2,
+    "escape_caught": 0,
+    "escape_lat_bound_caught": 0,
+    "reject_reports": [
+     "pattgen_scoreboard.sv:260"
+    ]
+   },
+   "example": {
+    "file": "second/pcl_idle_polarity_master_lag2_ex.txt",
+    "cfg": {
+     "prediv": 2,
+     "len": 0,
+     "reps": 0,
+     "data": 12297829382473034410,
+     "polarity": 1,
+     "inact_pcl": 0,
+     "inact_pda": 0
+    },
+    "sched": {
+     "en_at": 16,
+     "clr_lag": 3,
+     "dis_lag": 9
+    },
+    "verdict": "ACCEPT",
+    "n_compared": 2,
+    "items": [
+     {
+      "idx": 0,
+      "cycle": 25,
+      "n_bits": 1,
+      "bits": "0"
+     },
+     {
+      "idx": 1,
+      "cycle": 51,
+      "n_bits": 1,
+      "bits": "0"
+     }
+    ],
+    "plan": {
+     "en": [
+      16,
+      42
+     ],
+     "rd1": [
+      25,
+      51
+     ],
+     "cd1": [
+      25,
+      51
+     ],
+     "clr": [
+      26,
+      52
+     ],
+     "dis": [
+      32,
+      58
+     ],
+     "cd0": [
+      33,
+      59
+     ],
+     "prediv": [
+      5,
+      34
+     ],
+     "data0": [
+      7,
+      36
+     ],
+     "data1": [
+      9,
+      38
+     ],
+     "agent": [
+      14,
+      39
+     ]
+    }
+   }
+  },
+  {
+   "mutant": "pcl_idle_end",
+   "version": "master",
+   "n": 100,
+   "agent_cfg_lag": 2,
+   "two_pattern_traces": 100,
+   "polarity1": {
+    "n": 56,
+    "escape_lat_bound": 56,
+    "surviving": 18,
+    "caught": 38
+   },
+   "second_differs": 100,
+   "one_pattern": {
+    "accept": 100,
+    "escape": 76,
+    "escape_lat_bound": 100
+   },
+   "two_patterns": {
+    "accept_n2": 62,
+    "reject": 38,
+    "order_not_ok": 0,
+    "other": 0,
+    "escape_surviving": 44,
+    "escape_lat_bound_surviving": 62,
+    "escape_caught": 32,
+    "escape_lat_bound_caught": 38,
+    "reject_reports": [
+     "pattgen_scoreboard.sv:260"
+    ]
+   },
+   "example": {
+    "file": "second/pcl_idle_end_master_lag2_ex.txt",
+    "cfg": {
+     "prediv": 13,
+     "len": 10,
+     "reps": 0,
+     "data": 13417672900776536490,
+     "polarity": 1,
+     "inact_pcl": 0,
+     "inact_pda": 0
+    },
+    "sched": {
+     "en_at": 24,
+     "clr_lag": 7,
+     "dis_lag": 14
+    },
+    "verdict": "REJECT",
+    "n_compared": 2,
+    "items": [
+     {
+      "idx": 0,
+      "cycle": 335,
+      "n_bits": 11,
+      "bits": "01010101100"
+     },
+     {
+      "idx": 1,
+      "cycle": 668,
+      "n_bits": 11,
+      "bits": "00101010110"
+     }
+    ],
+    "plan": {
+     "en": [
+      24,
+      357
+     ],
+     "rd1": [
+      335,
+      668
+     ],
+     "cd1": [
+      335,
+      668
+     ],
+     "clr": [
+      340,
+      673
+     ],
+     "dis": [
+      347,
+      680
+     ],
+     "cd0": [
+      348,
+      681
+     ],
+     "prediv": [
+      5,
+      349
+     ],
+     "data0": [
+      7,
+      351
+     ],
+     "data1": [
+      9,
+      353
+     ],
+     "agent": [
+      14,
+      354
+     ]
+    }
+   }
+  }
+ ]
+}

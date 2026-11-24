@@ -1,4 +1,5 @@
-class: control
+mechanism: control
+plausibility: control
 bits are sent from index LEN down to 0
 base: artifacts/opentitan_pattgen/earlgrey_1.0.0/rtl/pattgen_chan.sv
 s/pda_o <= active \? data_q\[bit_cnt_q\]/pda_o <= active ? data_q[len_q - bit_cnt_q]/

@@ -1,4 +1,5 @@
-class: E4
+mechanism: K1
+plausibility: plausible single fault (inverted level)
 pda shows the inverted inactive level whenever the channel is not sending
 base: artifacts/opentitan_pattgen/master/rtl/pattgen_chan.sv
 s/: inactive_level_pda_q;/: ~inactive_level_pda_q;/
