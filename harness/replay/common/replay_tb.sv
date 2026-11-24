@@ -42,7 +42,11 @@ module replay_tb;
   end
 
   clk_rst_if clk_rst_if (.clk(clk), .rst_n(rst_n));
-  pwm_if pwm_if (.clk(clk), .rst_n(rst_n), `REPLAY_START_CNTR_PORT .pwm(pwm));
+  `ifdef REPLAY_EG
+  pwm_if pwm_if (.clk(clk), .rst_n(rst_n), .pwm(pwm));  // eg pwm_if has no start_cntr
+`else
+  pwm_if pwm_if (.clk(clk), .rst_n(rst_n), .start_cntr(start_cntr), .pwm(pwm));
+`endif
 
   // ------------------------------------------------------------------------------------------
   // Item observer: an extra subscriber on the monitor's analysis port (does not affect checking).
@@ -195,16 +199,27 @@ module replay_tb;
       env.scoreboard.tl_write(rn, ral.invert[0].get_address(), h_invert[0]);
       env_cfg.m_pwm_monitor_cfg[0].invert = h_invert[0];
     end
-    if (wmask[4]) env.scoreboard.tl_write(rn, ral.pwm_en[0].get_address(), h_en[0]);
+    if (wmask[4]) begin  // set_ch_enables
+      env.scoreboard.tl_write(rn, ral.pwm_en[0].get_address(), h_en[0]);
+`ifdef REPLAY_EG
+      env_cfg.m_pwm_monitor_cfg[0].active = h_en[0];  // eg: monitor active follows PWM_EN
+`endif
+    end
     if (wmask[5]) begin  // set_cfg_reg(ClkDiv, DcResn, CntrEn=1): monitor cfg first, then CSR
       uvm_reg_data_t v = 0;
+`ifndef REPLAY_EG
+      // master set_cfg_reg: monitor cfg updated before the CSR write
       env_cfg.m_pwm_monitor_cfg[0].resolution = h_dc_resn;
       env_cfg.m_pwm_monitor_cfg[0].clk_div = h_clk_div;
-      `REPLAY_SET_MONITOR_ACTIVE
+      env_cfg.m_pwm_monitor_cfg[0].active = 1'b1;
+`endif
       v = v | (uvm_reg_data_t'(h_clk_div) << ral.cfg.clk_div.get_lsb_pos());
       v = v | (uvm_reg_data_t'(h_dc_resn[3:0]) << ral.cfg.dc_resn.get_lsb_pos());
       v = v | (uvm_reg_data_t'(1) << ral.cfg.cntr_en.get_lsb_pos());
       env.scoreboard.tl_write(rn, ral.cfg.get_address(), v);
+`ifdef REPLAY_EG
+      env_cfg.m_pwm_monitor_cfg[0].resolution = h_dc_resn;  // eg set_cfg_reg: after the CSR write
+`endif
     end
   endtask
 
@@ -233,6 +248,11 @@ module replay_tb;
 
   function automatic void end_of_replay();
     // End-of-test checks the real flow would perform in check_phase (uncompared monitor items).
+`ifdef REPLAY_EG
+    if ($test$plusargs("replay_debug"))
+      $display("REPLAY_DBG isp=%0d isc=%0d int_dc=%0h cfg=%p", env.scoreboard.ignore_start_pulse[0],
+               env.scoreboard.ignore_state_change[0], env.scoreboard.int_dc[0], env.scoreboard.channel_cfg);
+`endif
     env.scoreboard.check_phase(uvm_check_phase::get());
     $finish;
   endfunction
@@ -270,6 +290,9 @@ module replay_tb;
       env.cfg = env_cfg;
     endfunction
     function void end_of_elaboration_phase(uvm_phase phase);
+      // The scoreboard's per-item MATCHED / ignore messages are UVM_MEDIUM (master) or UVM_HIGH (eg);
+      // raise its verbosity so the catcher can count them (verbosity does not affect checking).
+      env.scoreboard.set_report_verbosity_level(UVM_HIGH);
       if ($test$plusargs("replay_debug")) env.set_report_verbosity_level_hier(UVM_HIGH);
     endfunction
     task run_phase(uvm_phase phase);
@@ -287,9 +310,8 @@ module replay_tb;
     for (int t = 0; t < 30; t++) begin
       #10;
       $display("DBG t=%0t rst_n=%b crif=%b pwmif=%b start=%b pwm=%b mon=%0d el=%0d act=%0d",
-               $time, rst_n, clk_rst_if.rst_n, pwm_if.rst_n, pwm_if.start_cntr, pwm_if.pwm,
-               env == null ? -1 : env.m_pwm_monitor0.monitoring,
-               env == null ? -1 : env.m_pwm_monitor0.clk_elapsed,
+               $time, rst_n, clk_rst_if.rst_n, pwm_if.rst_n, start_cntr, pwm_if.pwm,
+               0, 0,
                env == null ? -1 : env_cfg.m_pwm_monitor_cfg[0].active);
     end
   end

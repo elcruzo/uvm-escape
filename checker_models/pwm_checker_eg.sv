@@ -13,12 +13,12 @@
 // the posedge ending that step; outputs are combinational post-sample values).  NOTE: in the
 // earlgrey tb the monitor interface is clocked by the TL bus clock (tb.sv:55), not clk_core; the
 // single-clock harness models the case clk == clk_core (see FIDELITY.md).
+//
+// Scenarios v1/v2: DUTY_CYCLE, BLINK_PARAM, PWM_PARAM, INVERT static (written before the counter);
+// CFG write processed at the rise of cntr_en_tl, PWM_EN=1 write at the rise of en_tl.
 `default_nettype none
 
 module pwm_checker_eg #(
-  // 1: monitor cfg.active (= PWM_EN bit, V:51-56) true from first post-reset cycle;
-  // 0: true from first cycle with cntr_en high.
-  parameter bit ACTIVE_FROM_RESET = 1'b1,
   // 1: csr_update() skips the DUTY_CYCLE write when {B,A} equals the RAL reset value
   //    0x7fff7fff (csr_utils_pkg.sv:137), leaving the scoreboard's duty_cycle at its
   //    uninitialised value 0.  0: write always seen.
@@ -30,7 +30,7 @@ module pwm_checker_eg #(
   input  logic        rst_n,
   input  logic [15:0] clk_div,
   input  logic [3:0]  dc_resn,
-  input  logic        en,
+  input  logic        en,           // core-domain PWM_EN.EN_0.q (not read by the checker)
   input  logic        invert,
   input  logic [15:0] phase_delay,
   input  logic        blink_en,
@@ -39,7 +39,11 @@ module pwm_checker_eg #(
   input  logic [15:0] dc_b,
   input  logic [15:0] blink_x,
   input  logic [15:0] blink_y,
-  input  logic        cntr_en,
+  input  logic        cntr_en,      // core-domain CFG.CNTR_EN.q (not read by the checker)
+  input  logic        en_tl,        // rise: scoreboard processes PWM_EN=1 write; the sequence
+                                    //   then sets monitor cfg.active (V:51-56)
+  input  logic        cntr_en_tl,   // rise: scoreboard processes CFG write; the sequence then
+                                    //   sets monitor cfg.resolution (V:27-35)
   input  logic        start_cntr,   // unused: the earlgrey monitor has no start_cntr (pwm_if.sv)
   input  logic        pwm,
 
@@ -112,7 +116,7 @@ module pwm_checker_eg #(
   // ---------------- state ----------------
   // monitor (M:27-28)
   logic [31:0] m_cnt_q, m_act_q;
-  logic        m_prev_q, cntr_en_seen_q;
+  logic        m_prev_q, en_tl_q, cntr_en_tl_q;
   // scoreboard (S:28-43)
   logic        s_bst_q;
   logic [31:0] s_bcnt_q;
@@ -121,19 +125,22 @@ module pwm_checker_eg #(
   logic [31:0] s_sub_q;   // subcycle_cnt
   logic        s_idcnz_q; // initial_dc != 0 (only its truth value is used, S:313)
   logic [16:0] s_idc_q;
-  logic        en_wr_done_q;
+  logic [15:0] sb_cd_q;    // channel_cfg.ClkDiv ('0 until the CFG write, S:29)
+  logic [3:0]  sb_res_q;   // channel_cfg.DcResn
+  logic [3:0]  mon_res_q;  // monitor cfg.resolution (0 until set_cfg_reg, eM cfg :11)
   logic        err_q;
   logic [31:0] ncmp_q, nign_q;
 
   logic [31:0] m_cnt_n, m_act_n;
-  logic        m_prev_n, cntr_en_seen_n;
+  logic        m_prev_n, en_tl_n, cntr_en_tl_n;
   logic        s_bst_n;
   logic [31:0] s_bcnt_n;
   logic [1:0]  s_isp_n, s_isc_n;
   logic [31:0] s_sub_n;
   logic        s_idcnz_n;
   logic [16:0] s_idc_n;
-  logic        en_wr_done_n;
+  logic [15:0] sb_cd_n;
+  logic [3:0]  sb_res_n, mon_res_n;
   logic        err_n;
   logic [31:0] ncmp_n, nign_n;
 
@@ -144,11 +151,11 @@ module pwm_checker_eg #(
 
   always_comb begin
     m_cnt_n = m_cnt_q; m_act_n = m_act_q; m_prev_n = m_prev_q;
-    cntr_en_seen_n = cntr_en_seen_q | cntr_en;
+    en_tl_n = en_tl_q | en_tl; cntr_en_tl_n = cntr_en_tl_q | cntr_en_tl;
     s_bst_n = s_bst_q; s_bcnt_n = s_bcnt_q; s_isp_n = s_isp_q; s_isc_n = s_isc_q;
     s_sub_n = s_sub_q; s_idcnz_n = s_idcnz_q; s_idc_n = s_idc_q;
     err_n = err_q; ncmp_n = ncmp_q; nign_n = nign_q;
-    en_wr_done_n = en_wr_done_q;
+    sb_cd_n = sb_cd_q; sb_res_n = sb_res_q; mon_res_n = mon_res_q;
     iv = 1'b0; chk = 1'b0; mt = 1'b0;
     i_per = '0; i_act = '0; i_inact = '0; i_phase = '0; i_dc = '0;
     e_per = '0; e_act = '0; e_inact = '0; e_phase = '0; e_dc = '0;
@@ -156,14 +163,18 @@ module pwm_checker_eg #(
     ovf_tmp = '0;
     la = (A > B);   // dc_mod == LargeA (S:280)
 
-    mon_active = en && (ACTIVE_FROM_RESET ? 1'b1 : (cntr_en | cntr_en_seen_q));
+    mon_active = en_tl_n;   // cfg.active <- PWM_EN bit (V:54); the only use of PWM_EN besides S:110-113
 
     if (rst_n) begin
-      // ================= TL write PWM_EN (S:106-123), separable step (v1: first cycle) ======
-      if (!en_wr_done_q) begin
-        if (en) s_bst_n = 1'b0;                                  // S:110-113
-        en_wr_done_n = 1'b1;
+      // ================= TL writes (applied before this cycle's monitor sample) ============
+      if (cntr_en_tl && !cntr_en_tl_q) begin                     // CFG write S:125-132
+        sb_cd_n   = clk_div;
+        sb_res_n  = dc_resn;
+        mon_res_n = dc_resn;                                     // V:32-34
       end
+      if (en_tl && !en_tl_q) begin                               // PWM_EN=1 write S:106-123
+        s_bst_n = 1'b0;                                          // S:110-113 (channel_en is
+      end                                                        //  never read by the predictor)
 
       // ================= monitor (M:31-66) =================
       if (!mon_active) begin                                     // M:32-36
@@ -181,7 +192,7 @@ module pwm_checker_eg #(
             i_inact = m_cnt_n;
             i_per   = m_cnt_n + m_act_n;
             i_dc    = get_dc(invert, i_act, i_inact, i_per);
-            i_phase = phase_of(i_per, dc_resn);                  // cfg.resolution (V:32-34)
+            i_phase = phase_of(i_per, mon_res_n);                // cfg.resolution (V:32-34)
           end
           m_cnt_n = 32'd0;                                       // M:64
         end
@@ -269,11 +280,11 @@ module pwm_checker_eg #(
           s_bst_n     = 1'b1;
         end
 
-        e_per   = mul_cdp1(32'd1 << ({28'd0, dc_resn} + 32'd1), clk_div);           // S:429-430
-        e_act   = mul_cdp1({16'd0, s_idc_n[15:0]} >> (5'd15 - {1'b0, dc_resn}), clk_div); // S:431
+        e_per   = mul_cdp1(32'd1 << ({28'd0, sb_res_n} + 32'd1), sb_cd_n);           // S:429-430
+        e_act   = mul_cdp1({16'd0, s_idc_n[15:0]} >> (5'd15 - {1'b0, sb_res_n}), sb_cd_n); // S:431
         e_inact = e_per - e_act;                                 // S:433
         e_dc    = get_dc(invert, e_act, e_inact, e_per);         // S:443
-        e_phase = phase_of(e_per, dc_resn);                      // S:436,444
+        e_phase = phase_of(e_per, sb_res_n);                     // S:436,444
 
         // compare: all 7 UVM_DEFAULT fields (I:15-23); monitor_id 0 == 0
         mt = (i_per == e_per) && (i_dc == e_dc) && (i_act == e_act) && (i_inact == e_inact) &&
@@ -306,9 +317,10 @@ module pwm_checker_eg #(
       m_cnt_q  <= 32'd0;
       m_act_q  <= 32'd0;
       m_prev_q <= 1'b0;                                          // M:28
-      cntr_en_seen_q <= 1'b0;
-      // scoreboard initial values + TL writes (pwm_en: blink_state = CycleA; blink_param:
-      // blink_cnt = X; the remaining register copies are combinational above)
+      en_tl_q <= 1'b0; cntr_en_tl_q <= 1'b0;
+      // scoreboard declaration values (S:28-43) + the static writes before the counter
+      // (blink_param: blink_cnt = X, S:184; register copies are combinational above).  CFG and
+      // PWM_EN writes are applied at the rise of cntr_en_tl / en_tl.
       s_bst_q   <= 1'b0;
       s_bcnt_q  <= {16'd0, blink_x};
       s_isp_q   <= 2'd2;
@@ -316,17 +328,17 @@ module pwm_checker_eg #(
       s_sub_q   <= 32'd1;
       s_idcnz_q <= 1'b0;
       s_idc_q   <= 17'd0;
-      en_wr_done_q <= 1'b0;
+      sb_cd_q <= 16'd0; sb_res_q <= 4'd0; mon_res_q <= 4'd0;
       err_q  <= 1'b0;
       ncmp_q <= '0;
       nign_q <= '0;
     end else begin
       m_cnt_q <= m_cnt_n; m_act_q <= m_act_n; m_prev_q <= m_prev_n;
-      cntr_en_seen_q <= cntr_en_seen_n;
+      en_tl_q <= en_tl_n; cntr_en_tl_q <= cntr_en_tl_n;
       s_bst_q <= s_bst_n; s_bcnt_q <= s_bcnt_n; s_isp_q <= s_isp_n; s_isc_q <= s_isc_n;
       s_sub_q <= s_sub_n; s_idcnz_q <= s_idcnz_n; s_idc_q <= s_idc_n;
       err_q <= err_n; ncmp_q <= ncmp_n; nign_q <= nign_n;
-      en_wr_done_q <= en_wr_done_n;
+      sb_cd_q <= sb_cd_n; sb_res_q <= sb_res_n; mon_res_q <= mon_res_n;
     end
   end
 
@@ -348,7 +360,7 @@ module pwm_checker_eg #(
   assign item_match    = mt;
 
   logic unused;
-  assign unused = ^{start_cntr, phase_delay};
+  assign unused = ^{start_cntr, phase_delay, en, cntr_en};
 
 endmodule
 

@@ -14,16 +14,18 @@
 // this step's sample" values (item_valid/item_* describe the item emitted at that posedge, and
 // chk_err/n_* already include it).
 //
-// Scenario (harness/INTERFACE.md v1): channel 0, static configuration, TL writes in the order
-// duty_cycle, blink_param, pwm_param, invert, pwm_en, cfg(CNTR_EN=1).  The effect of those writes
-// on the scoreboard is folded into the reset values below (see FIDELITY.md section 3).
+// Scenarios (harness/INTERFACE.md v1 and v2): channel 0.  DUTY_CYCLE, BLINK_PARAM, PWM_PARAM and
+// INVERT are static and written before the counter; the scoreboard sees the CFG(CNTR_EN=1) write
+// when cntr_en_tl rises and the PWM_EN=1 write when en_tl rises.  The core-domain en/cntr_en are
+// not read by the checker.  v1 tie-offs: see FIDELITY.md section 3.3.
 `default_nettype none
 
 module pwm_checker_master #(
-  // 1: the monitor's cfg.active (set by set_cfg_reg, base_vseq:88) is true from the first
-  //    post-reset cycle.  0: it becomes true in the first cycle cntr_en is high (latest admissible
-  //    point for a write that precedes the rise of cntr_en).
-  parameter bit ACTIVE_FROM_RESET = 1'b1,
+  // 1: csr_update() skips the DUTY_CYCLE write when {B,A} equals the RAL reset value
+  //    0x7fff7fff (csr_utils_pkg.sv:137); the scoreboard's duty_cycle then keeps its declaration
+  //    value A = B = 0 because the reset branch S:410-431 never runs (FIDELITY.md 3.1).
+  //    0: the write is always seen.
+  parameter bit CSR_UPDATE_SKIP = 1'b1,
   // 1: arithmetic by (clk_div+1) is specialised for clk_div in 0..3 (harness constraint);
   //    cfg_oob flags violations.  0: generic 32-bit '/' and '*'.
   parameter bit SMALL_ARITH = 1'b1,
@@ -34,7 +36,7 @@ module pwm_checker_master #(
   input  logic        rst_n,
   input  logic [15:0] clk_div,
   input  logic [3:0]  dc_resn,
-  input  logic        en,
+  input  logic        en,           // core-domain PWM_EN.EN_0.q (not read by the checker)
   input  logic        invert,
   input  logic [15:0] phase_delay,
   input  logic        blink_en,
@@ -43,7 +45,10 @@ module pwm_checker_master #(
   input  logic [15:0] dc_b,
   input  logic [15:0] blink_x,
   input  logic [15:0] blink_y,
-  input  logic        cntr_en,
+  input  logic        cntr_en,      // core-domain CFG.CNTR_EN.q (not read by the checker)
+  input  logic        en_tl,        // rises in the cycle the scoreboard processes the PWM_EN=1 write
+  input  logic        cntr_en_tl,   // rises in the cycle the scoreboard processes the CFG write
+                                    //   (and the sequence sets monitor cfg clk_div/resolution/active)
   input  logic        start_cntr,
   input  logic        pwm,
 
@@ -75,6 +80,14 @@ module pwm_checker_master #(
   localparam logic [31:0] OUTPUT_DELAY  = 32'd2;           // M:17
 
   assign cfg_oob = SMALL_ARITH && (clk_div > 16'd3);
+
+  // Scoreboard copy of DUTY_CYCLE_0 (S:50 has no initialiser; S:223-228 write may be skipped).
+  logic        dc_skip;
+  logic [15:0] A, B;
+  assign dc_skip = CSR_UPDATE_SKIP && (dc_a == 16'h7fff) && (dc_b == 16'h7fff);
+  assign A = dc_skip ? 16'h0 : dc_a;
+  assign B = dc_skip ? 16'h0 : dc_b;
+  // BLINK_PARAM / PWM_PARAM skipped writes would store 0, equal to their declaration values.
 
   // ------------------------------------------------------------------------------------------
   // Arithmetic helpers
@@ -118,21 +131,21 @@ module pwm_checker_master #(
   function automatic logic [49:0] advance(input logic st, input logic [16:0] idc,
                                           input logic [31:0] bcnt);
     logic la;
-    la = (dc_a > dc_b);  // LargeA
+    la = (A > B);  // LargeA
     if (htbt_en) begin
       if (!st) begin  // CycleA
         idc = la ? (idc - ({1'b0, blink_y} + 17'd1)) : (idc + ({1'b0, blink_y} + 17'd1));
         if (la) begin
-          if (idc[16] || idc <= {1'b0, dc_b}) st = 1'b1;
+          if (idc[16] || idc <= {1'b0, B}) st = 1'b1;
         end else begin
-          if (idc[16] || idc >= {1'b0, dc_b}) st = 1'b1;
+          if (idc[16] || idc >= {1'b0, B}) st = 1'b1;
         end
       end else begin  // CycleB
         idc = (!la) ? (idc - ({1'b0, blink_y} + 17'd1)) : (idc + ({1'b0, blink_y} + 17'd1));
         if (!la) begin
-          if (idc[16] || idc <= {1'b0, dc_a}) st = 1'b0;
+          if (idc[16] || idc <= {1'b0, A}) st = 1'b0;
         end else begin
-          if (idc[16] || idc >= {1'b0, dc_a}) st = 1'b0;
+          if (idc[16] || idc >= {1'b0, A}) st = 1'b0;
         end
       end
       bcnt = {16'd0, blink_x};
@@ -155,7 +168,8 @@ module pwm_checker_master #(
   logic [31:0] m_ce_q, m_pcs_q, m_pcc_q, m_cnt_q, m_act_q;
   logic [15:0] m_cd_q;
   logic [3:0]  m_res_q;
-  logic        m_fa_q, m_mon_q, m_prev_q, cntr_en_seen_q;
+  logic        m_fa_q, m_mon_q, m_prev_q;
+  logic        en_tl_q, cntr_en_tl_q;   // sticky: the TL write has been processed
   // scoreboard (S:31-51) -- channel 0 only
   logic        s_bst_q;          // blink_state (0 = CycleA)
   logic [31:0] s_bcnt_q;         // blink_cnt (never negative)
@@ -167,7 +181,9 @@ module pwm_checker_master #(
   logic [31:0] s_prev_per_q, s_prev_act_q, s_prev_inact_q, s_prev_phase_q, s_prev_dc_q;
   logic        s_prev_inv_q;
   logic        s_chen_q;         // channel_en[0] as seen by the scoreboard (S:35)
-  logic        en_wr_done_q;     // the PWM_EN TL write has been applied
+  logic [15:0] pc_cd_q;          // phase_cfg.ClkDiv (S:34, '0 until the CFG write)
+  logic [3:0]  pc_res_q;         // phase_cfg.DcResn
+  logic        pc_en_q;          // phase_cfg.CntrEn
   logic        err_q;
   logic [31:0] ncmp_q, nign_q;
 
@@ -175,7 +191,8 @@ module pwm_checker_master #(
   logic [31:0] m_ce_n, m_pcs_n, m_pcc_n, m_cnt_n, m_act_n;
   logic [15:0] m_cd_n;
   logic [3:0]  m_res_n;
-  logic        m_fa_n, m_mon_n, m_prev_n, cntr_en_seen_n;
+  logic        m_fa_n, m_mon_n, m_prev_n;
+  logic        en_tl_n, cntr_en_tl_n;
   logic        s_bst_n;
   logic [31:0] s_bcnt_n;
   logic [2:0]  s_ign_n;
@@ -183,24 +200,19 @@ module pwm_checker_master #(
   logic        s_sync_n, s_fa_n, s_prev_v_n;
   logic [31:0] s_prev_per_n, s_prev_act_n, s_prev_inact_n, s_prev_phase_n, s_prev_dc_n;
   logic        s_prev_inv_n;
-  logic        s_chen_n, en_wr_done_n;
+  logic        s_chen_n;
+  logic [15:0] pc_cd_n;
+  logic [3:0]  pc_res_n;
+  logic        pc_en_n;
   logic        err_n;
   logic [31:0] ncmp_n, nign_n;
 
-  // Reset/initial scoreboard state after the reset branch (S:410-431) followed by the TL writes
-  // of INTERFACE.md, in order (S:223-228 duty_cycle, S:231-236 blink_param, S:210-220 pwm_param,
-  // S:201-207 invert, S:158-175 pwm_en, S:177-199 cfg).  The configuration register values
-  // themselves (dc_a, blink_x, ...) are read directly from the static inputs.
-  //   pwm_en:  if en rises: blink_cnt = X, blink_state = CycleA, int_dc = A;  ignore = SettleTime
-  //            -> kept as a SEPARATE step (tl_pwm_en_wr below), applied in the first post-reset
-  //               cycle in v1, so that v2 can move it to a free cycle.  It touches only
-  //               channel_en/blink_cnt/blink_state/int_dc/ignore_state_change, which the cfg
-  //               write does not touch, so applying it after the (folded) cfg write is
-  //               equivalent to the v1 order pwm_en -> cfg.
-  //   cfg:     phase_cfg <- (clk_div, dc_resn) [CntrEn 0->1]; first_activation = 1;
-  //            synchronized = 0; prev_item = null
-  // (csr_update() skipping a write whose value equals the RAL mirror is irrelevant for master:
-  //  the skipped values equal the reset-branch values.)
+  // Initial scoreboard state = DECLARATION values (S:31-51): in a single-reset test the reset
+  // branch S:410-431 never executes (FIDELITY.md 3.1).  The static writes made before the counter
+  // (duty_cycle S:223-228, blink_param S:231-236, pwm_param S:210-220, invert S:201-207) are read
+  // from the static inputs (A/B above model the skipped DUTY_CYCLE write).  The CFG write
+  // (S:177-199) and the PWM_EN=1 write (S:158-175) are triggered by the rise of cntr_en_tl and
+  // en_tl respectively (see the TL block below).
 
   // ------------------------------------------------------------------------------------------
   // Combinational step
@@ -221,33 +233,44 @@ module pwm_checker_master #(
     // defaults: hold
     m_ce_n = m_ce_q; m_pcs_n = m_pcs_q; m_pcc_n = m_pcc_q; m_cnt_n = m_cnt_q; m_act_n = m_act_q;
     m_cd_n = m_cd_q; m_res_n = m_res_q; m_fa_n = m_fa_q; m_mon_n = m_mon_q; m_prev_n = m_prev_q;
-    cntr_en_seen_n = cntr_en_seen_q | cntr_en;
+    en_tl_n = en_tl_q | en_tl; cntr_en_tl_n = cntr_en_tl_q | cntr_en_tl;
     s_bst_n = s_bst_q; s_bcnt_n = s_bcnt_q; s_ign_n = s_ign_q; s_idc_n = s_idc_q;
     s_sync_n = s_sync_q; s_fa_n = s_fa_q; s_prev_v_n = s_prev_v_q;
     s_prev_per_n = s_prev_per_q; s_prev_act_n = s_prev_act_q; s_prev_inact_n = s_prev_inact_q;
     s_prev_phase_n = s_prev_phase_q; s_prev_dc_n = s_prev_dc_q; s_prev_inv_n = s_prev_inv_q;
     err_n = err_q; ncmp_n = ncmp_q; nign_n = nign_q;
-    s_chen_n = s_chen_q; en_wr_done_n = en_wr_done_q;
+    s_chen_n = s_chen_q; pc_cd_n = pc_cd_q; pc_res_n = pc_res_q; pc_en_n = pc_en_q;
     iv = 1'b0; i_per = '0; i_act = '0; i_inact = '0; i_phase = '0; i_dc = '0;
     e_per = '0; e_act = '0; e_inact = '0; e_phase = '0; e_dc = '0;
     chk = 1'b0; mt = 1'b0; synced = 1'b0;
     send_fa = 1'b0; send_ce = '0; ph_tmp = '0; pd_tmp = '0; mask_tmp = '0; dc17 = '0;
     untrusted = 1'b0; prev_eq = 1'b0; adv = '0;
 
-    mon_active = ACTIVE_FROM_RESET ? 1'b1 : (cntr_en | cntr_en_seen_q);
+    // monitor cfg.active is set by set_cfg_reg just before the CFG csr_update (V:83-89)
+    mon_active = cntr_en_tl_n;
 
     if (rst_n) begin
-      // ================= TL write PWM_EN (S:158-175), separable step =========================
-      // v1: happens in the first post-reset cycle (no item can be produced in that cycle).
-      if (!en_wr_done_q) begin
-        if (en && !s_chen_n) begin                               // S:162
+      // ================= TL writes seen by the scoreboard (address phase) ===================
+      // Both are applied before this cycle's monitor sample.  They touch disjoint state, so
+      // their relative order (v1: pwm_en first; v2: cfg first) does not matter.
+      if (cntr_en_tl && !cntr_en_tl_q) begin                     // CFG write, S:177-199
+        if (!pc_en_q) begin                                      // S:182
+          pc_cd_n  = clk_div;                                    // S:183 (27-bit field)
+          pc_res_n = dc_resn;                                    // S:184
+        end
+        pc_en_n    = 1'b1;                                       // S:188
+        s_fa_n     = 1'b1;                                       // S:189
+        s_sync_n   = 1'b0;                                       // S:192
+        s_prev_v_n = 1'b0;                                       // S:193-195
+      end
+      if (en_tl && !en_tl_q) begin                               // PWM_EN=1 write, S:158-175
+        if (!s_chen_n) begin                                     // S:162
           s_bcnt_n = {16'd0, blink_x};                           // S:165
           s_bst_n  = 1'b0;                                       // S:166
-          s_idc_n  = {1'b0, dc_a};                               // S:167
+          s_idc_n  = {1'b0, A};                                  // S:167
         end
-        s_chen_n     = en;                                       // S:160
-        s_ign_n      = SETTLE[2:0];                              // S:171
-        en_wr_done_n = 1'b1;
+        s_chen_n = 1'b1;                                         // S:160
+        s_ign_n  = SETTLE[2:0];                                  // S:171
       end
 
       // ================= monitor: one iteration of collect_trans (M:121-212) ================
@@ -341,10 +364,10 @@ module pwm_checker_master #(
           pd_tmp = 32'd0;                                        // S:524
         end else if (blink_en) begin
           if (!htbt_en) begin
-            dc17 = s_bst_n ? {1'b0, dc_b} : {1'b0, dc_a};        // S:532
+            dc17 = s_bst_n ? {1'b0, B} : {1'b0, A};        // S:532
           end else begin
             dc17 = s_idc_n;                                      // S:542
-            if (!(dc_a > dc_b)) begin                            // LargeB
+            if (!(A > B)) begin                                  // LargeB
               if (dc17[16]) dc17 = 17'h0ffff;                    // S:550
             end else begin
               if (dc17[16]) dc17 = 17'h00000;                    // S:558
@@ -358,17 +381,17 @@ module pwm_checker_master #(
             s_bcnt_n = s_bcnt_n - 32'd1;                         // S:573
           end
         end else begin
-          dc17 = {1'b0, dc_a};                                   // S:576
+          dc17 = {1'b0, A};                                      // S:576
         end
-        e_per   = mul_cdp1(32'd1 << ({28'd0, dc_resn} + 32'd1), clk_div);          // S:579-580
-        e_act   = mul_cdp1({16'd0, dc17[15:0]} >> (5'd15 - {1'b0, dc_resn}), clk_div); // S:584
+        e_per   = mul_cdp1(32'd1 << ({28'd0, pc_res_n} + 32'd1), pc_cd_n);           // S:579-580
+        e_act   = mul_cdp1({16'd0, dc17[15:0]} >> (5'd15 - {1'b0, pc_res_n}), pc_cd_n); // S:584
         e_inact = e_per - e_act;                                 // S:585
         e_dc    = get_dc(e_act, e_per);                          // S:592
         if (s_fa_n && (e_act == 32'd0)) begin                    // S:596
           e_phase = PHASE_UNKNOWN;
         end else begin
           s_fa_n   = 1'b0;                                       // S:599
-          mask_tmp = ~((32'd1 << (4'd15 - dc_resn)) - 32'd1);    // S:603
+          mask_tmp = ~((32'd1 << (4'd15 - pc_res_n)) - 32'd1);   // S:603
           e_phase  = pd_tmp & mask_tmp;
         end
 
@@ -413,13 +436,17 @@ module pwm_checker_master #(
       m_cnt_q  <= 32'd0;
       m_act_q  <= 32'd0;
       m_prev_q <= 1'b0;
-      cntr_en_seen_q <= 1'b0;
+      en_tl_q        <= 1'b0;
+      cntr_en_tl_q   <= 1'b0;
       // scoreboard after reset branch + TL writes
       s_bst_q  <= 1'b0;
-      s_bcnt_q <= 32'd0;           // reset branch S:427 (PWM_EN write applied later)
-      s_idc_q  <= 17'h07fff;       // S:424
-      s_chen_q <= 1'b0;            // S:415
-      en_wr_done_q <= 1'b0;
+      // scoreboard DECLARATION values (S:31-51); the reset branch S:410-431 never runs
+      s_bcnt_q <= 32'd0;           // S:45
+      s_idc_q  <= 17'd0;           // S:48
+      s_chen_q <= 1'b0;            // S:35
+      pc_cd_q  <= 16'd0;           // S:34 phase_cfg = '0
+      pc_res_q <= 4'd0;
+      pc_en_q  <= 1'b0;
       s_ign_q  <= SETTLE[2:0];
       s_sync_q <= 1'b0;
       s_fa_q   <= 1'b1;
@@ -432,14 +459,15 @@ module pwm_checker_master #(
     end else begin
       m_ce_q <= m_ce_n; m_pcs_q <= m_pcs_n; m_pcc_q <= m_pcc_n; m_cnt_q <= m_cnt_n;
       m_act_q <= m_act_n; m_cd_q <= m_cd_n; m_res_q <= m_res_n; m_fa_q <= m_fa_n;
-      m_mon_q <= m_mon_n; m_prev_q <= m_prev_n; cntr_en_seen_q <= cntr_en_seen_n;
+      m_mon_q <= m_mon_n; m_prev_q <= m_prev_n;
+      en_tl_q <= en_tl_n; cntr_en_tl_q <= cntr_en_tl_n;
       s_bst_q <= s_bst_n; s_bcnt_q <= s_bcnt_n; s_ign_q <= s_ign_n; s_idc_q <= s_idc_n;
       s_sync_q <= s_sync_n; s_fa_q <= s_fa_n; s_prev_v_q <= s_prev_v_n;
       s_prev_per_q <= s_prev_per_n; s_prev_act_q <= s_prev_act_n;
       s_prev_inact_q <= s_prev_inact_n; s_prev_phase_q <= s_prev_phase_n;
       s_prev_dc_q <= s_prev_dc_n; s_prev_inv_q <= s_prev_inv_n;
       err_q <= err_n; ncmp_q <= ncmp_n; nign_q <= nign_n;
-      s_chen_q <= s_chen_n; en_wr_done_q <= en_wr_done_n;
+      s_chen_q <= s_chen_n; pc_cd_q <= pc_cd_n; pc_res_q <= pc_res_n; pc_en_q <= pc_en_n;
     end
   end
 
@@ -462,6 +490,9 @@ module pwm_checker_master #(
   assign item_match      = mt;
   assign item_synced     = synced;
   assign sb_synchronized = s_sync_q;
+
+  logic unused;
+  assign unused = ^{en, cntr_en};
 
 endmodule
 

@@ -12,7 +12,7 @@ for pat in 'nextpnr-*' prjoxide 'ecp*' 'ice*' 'gowin_*' gmpack gmunpack 'dfu-*' 
            openFPGALoader openocd lsftdi lsusb gtkwave twinwave rtlbrowse xdot dot \
            '*-gui' mcy-dash 'glycin-*' gdk-pixbuf-query-loaders amaranth-rpc cocotb-config \
            find_libpython verilator_bin_dbg verilator_coverage_bin_dbg suprove bwrap \
-           'idle3*' '2to3*' 'pydoc3*' tabbyadm; do
+           'idle3*' '2to3*' 'pydoc3*' 'pip3*' tabbyadm tabbypip; do
   # shellcheck disable=SC2086
   rm -rf bin/$pat libexec/$pat
 done

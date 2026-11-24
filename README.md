@@ -123,7 +123,6 @@ Not yet established:
 1. Any counterexample, on either checker version.
 2. Agreement between the checker models and the real UVM classes.
 3. Agreement between the spec oracle and the real RTL.
-4. The figures attributed to the prior-art paper (Section 8); they are secondhand.
 
 ## 5. Quickstart
 
@@ -241,22 +240,23 @@ make clean            # removes build/examples and Python caches only
 
 ## 8. Prior art and positioning
 
-*Verify the Verifier* (arXiv:2611.26588, November 2026) uses an LLM to cross-check the existing
-passing regression traces of four OpenTitan IPs (PWM, PATTGEN, SPI Host, CSRNG) and a commercial
-formal tool to confirm LLM-generated assertions.
+*Verify the Verifier* (arXiv:2611.26588v1, 19 November 2026) uses an LLM to cross-check the
+existing passing regression traces of four OpenTitan IPs (PWM, PATTGEN, SPI Host, CSRNG) and a
+commercial formal tool (JasperGold) to qualify LLM-generated assertions. Each formal
+counterexample is then replayed as a directed UVM test that the scoreboard passes.
 
-Everything stated in this repository about that paper is **secondhand**: it comes from an
-automated summary of the paper's HTML and has not been checked against the paper text. This
-covers the per-IP escape counts quoted in `docs/RESEARCH_PLAN.md`, the tools named, the
-OpenTitan commit studied, and the quoted limitation that the framework "cannot activate new
-behavior".
+The statements in this repository about that paper have been checked against the paper text;
+the record is `docs/PRIOR_ART_VERIFIED.md`. One earlier quotation, that the framework "cannot
+activate new behavior", does not occur in the paper and has been withdrawn. The paper's own
+wording is: "Activating a non-activated mutant would require new stimulus, which is outside the
+scope of this work".
 
-| Aspect | Prior art (secondhand) | This project |
+| Aspect | Prior art (verified, `docs/PRIOR_ART_VERIFIED.md`) | This project |
 |---|---|---|
 | Artifact under verification | Design and testbench, through regression traces | The checker itself |
-| Stimulus | Existing passing regression traces | Searched by BMC within a stated bound and configuration space |
+| Stimulus | Existing passing regression traces for detection; a formal counterexample per failing assertion on a mutant, replayed as a directed UVM test | Searched by BMC within a stated bound and configuration space |
 | Reference | LLM-generated assertions confirmed by a formal tool | Hand-formalised oracle derived from documentation only |
-| Confirmation | Formal proof of the assertion | Replay through the real UVM classes, then realisation by an RTL mutant |
+| Confirmation | Counterexample on the mutant and non-vacuous proof on the reference RTL; directed UVM test passing the scoreboard (36 of 41) | Replay through the real UVM classes, then realisation by an RTL mutant |
 | Toolchain | Commercial | Open source (Yosys, SymbiYosys, Z3, Verilator) |
 
 The two approaches are complementary. One consequence already verified in this repository: the
@@ -276,7 +276,7 @@ The complete audit is [docs/SELF_REVIEW_01.md](docs/SELF_REVIEW_01.md). The prin
 | T4 | Single channel, static configuration. Mid-run register writes and blink transitions, which drive the earlgrey filters and the master ignore windows, are outside v1. | M4 |
 | T5 | The checker model is a port. Until link 3 of the fidelity chain is established, a counterexample may be an artifact of the port. | Fidelity chain |
 | T6 | BMC results hold up to the stated depth and within the constrained configuration space (for example small `clk_div`). | INTERFACE.md |
-| T7 | Prior-art figures are secondhand. | U4 |
+| T7 | Prior-art figures are verified against the paper text (`docs/PRIOR_ART_VERIFIED.md`). The paper announces no artifact; its results cannot be re-run. | U4 |
 
 ## 10. For coding agents
 

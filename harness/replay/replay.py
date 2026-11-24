@@ -38,39 +38,39 @@ W_CHAN_CFG = W_DUTY | W_BLINK | W_PARAM | W_INV | W_CFG
 
 def version_sources(version: str):
     """Return (defines, incdirs, files) for a build. Order matters (package dependencies)."""
+    common = HERE / "common"
     if version == "master":
         art = ART / "master"
-        dvbase = DV  # OpenTitan base libs at the master commit (sparse checkout)
+        dvb = DV  # OpenTitan base libs at the master commit (sparse checkout, d19cc6e)
         ver = HERE / "master"
-        ral = HERE / "gen/master/pwm_ral_pkg.sv"
-        reg_pkg = ROOT / "build/ipgen/pwm/rtl/pwm_reg_pkg.sv"
-        if not reg_pkg.exists():
-            reg_pkg = art / "rtl/pwm_reg_pkg.sv"
-        defines = ["REPLAY_START_CNTR_PORT=.start_cntr(start_cntr),",
-                   "REPLAY_SET_MONITOR_ACTIVE=env_cfg.m_pwm_monitor_cfg[0].active=1;"]
+        defines = []
+        pre = [HERE / "gen/top_pkg.sv", dvb / "bus_params_pkg/bus_params_pkg.sv",
+               OT / "hw/ip/prim/rtl/prim_mubi_pkg.sv"]
+        agent = [dvb / "dv_base_agent/dv_base_agent_pkg.sv", common / "dv_lib_pkg.sv"]
+        cip = common / "cip_base_pkg.sv"
+        incdirs = [dvb / "dv_base_agent", dvb / "dv_lib"]
     elif version == "eg":
         art = ART / "earlgrey_1.0.0"
-        dvbase = HERE / "gen/eg_dv"  # OpenTitan base libs at 5f6c2406 (git show)
+        dvb = HERE / "gen/eg_dv"  # OpenTitan base libs at 5f6c2406 (extracted with git show)
         ver = HERE / "eg"
-        ral = HERE / "gen/eg/pwm_ral_pkg.sv"
-        reg_pkg = art / "rtl/pwm_reg_pkg.sv"
-        defines = ["REPLAY_START_CNTR_PORT=",
-                   "REPLAY_SET_MONITOR_ACTIVE=env_cfg.m_pwm_monitor_cfg[0].active=1;"]
+        defines = ["REPLAY_EG"]
+        pre = [dvb / "top_pkg.sv", dvb / "bus_params_pkg/bus_params_pkg.sv", dvb / "prim_mubi_pkg.sv"]
+        agent = [ver / "dv_lib_pkg.sv"]
+        cip = ver / "cip_base_pkg.sv"
+        incdirs = [dvb / "dv_lib"]
     else:
         raise SystemExit(f"unknown version {version}")
-    incdirs = [UVM, OT / "hw/ip/prim/rtl", dvbase / "dv_utils", dvbase / "dv_base_reg",
-               dvbase / "dv_base_agent", dvbase / "dv_lib", art / "pwm_monitor", art / "dv/env",
-               ver, HERE / "common"]
-    files = [UVM / "uvm_pkg.sv", HERE / "common/uvm12_compat.svh", HERE / "gen/top_pkg.sv",
-             dvbase / "bus_params_pkg/bus_params_pkg.sv", OT / "hw/ip/prim/rtl/prim_mubi_pkg.sv",
-             dvbase / "common_ifs/common_ifs_pkg.sv", dvbase / "str_utils/str_utils_pkg.sv",
-             dvbase / "dv_utils/dv_test_status_pkg.sv", dvbase / "dv_utils/dv_utils_pkg.sv",
-             dvbase / "common_ifs/pins_if.sv", HERE / "common/clk_rst_if.sv", dvbase / "dv_base_reg/dv_base_reg_pkg.sv",
-             HERE / "common/csr_utils_pkg.sv", dvbase / "dv_base_agent/dv_base_agent_pkg.sv",
-             HERE / "common/dv_lib_pkg.sv", HERE / "common/tl_agent_pkg.sv",
-             HERE / "common/cip_base_pkg.sv", reg_pkg, ral,
+    incdirs = [UVM, OT / "hw/ip/prim/rtl", dvb / "dv_utils", dvb / "dv_base_reg"] + incdirs + \
+              [art / "pwm_monitor", art / "dv/env", ver, common]
+    files = [UVM / "uvm_pkg.sv", common / "uvm12_compat.svh"] + pre + [
+             dvb / "common_ifs/common_ifs_pkg.sv", dvb / "str_utils/str_utils_pkg.sv",
+             dvb / "dv_utils/dv_test_status_pkg.sv", dvb / "dv_utils/dv_utils_pkg.sv",
+             dvb / "common_ifs/pins_if.sv", common / "clk_rst_if.sv",
+             dvb / "dv_base_reg/dv_base_reg_pkg.sv", common / "csr_utils_pkg.sv"] + agent + [
+             common / "tl_agent_pkg.sv", cip, art / "rtl/pwm_reg_pkg.sv",
+             HERE / f"gen/{version}/pwm_ral_pkg.sv",
              art / "pwm_monitor/pwm_if.sv", art / "pwm_monitor/pwm_monitor_pkg.sv",
-             ver / "pwm_env_pkg.sv", HERE / "common/replay_tb.sv"]
+             ver / "pwm_env_pkg.sv", common / "replay_tb.sv"]
     return defines, incdirs, files
 
 

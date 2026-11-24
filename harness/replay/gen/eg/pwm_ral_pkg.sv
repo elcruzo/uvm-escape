@@ -25,11 +25,10 @@ package pwm_ral_pkg;
   class pwm_reg_alert_test extends dv_base_reg;
     // fields
     rand dv_base_reg_field fatal_fault;
-    rand dv_base_reg_field regwen;
 
     `uvm_object_utils(pwm_reg_alert_test)
 
-    function new(string       name = "",
+    function new(string       name = "pwm_reg_alert_test",
                  int unsigned n_bits = 32,
                  int          has_coverage = UVM_NO_COVERAGE);
       super.new(name, n_bits, has_coverage);
@@ -51,21 +50,7 @@ package pwm_ral_pkg;
         .is_rand(1),
         .individually_accessible(1));
 
-      regwen =
-          (dv_base_reg_field::
-           type_id::create("regwen"));
-      regwen.configure(
-        .parent(this),
-        .size(1),
-        .lsb_pos(31),
-        .access("W0C"),
-        .mubi_access("NONE"),
-        .volatile(0),
-        .reset(32'h1),
-        .has_reset(1),
-        .is_rand(1),
-        .individually_accessible(1));
-
+      fatal_fault.set_original_access("WO");
       set_is_ext_reg(1);
     endfunction : build
   endclass : pwm_reg_alert_test
@@ -76,7 +61,7 @@ package pwm_ral_pkg;
 
     `uvm_object_utils(pwm_reg_regwen)
 
-    function new(string       name = "",
+    function new(string       name = "pwm_reg_regwen",
                  int unsigned n_bits = 32,
                  int          has_coverage = UVM_NO_COVERAGE);
       super.new(name, n_bits, has_coverage);
@@ -98,6 +83,7 @@ package pwm_ral_pkg;
         .is_rand(1),
         .individually_accessible(1));
 
+      regwen.set_original_access("W0C");
     endfunction : build
   endclass : pwm_reg_regwen
 
@@ -109,7 +95,7 @@ package pwm_ral_pkg;
 
     `uvm_object_utils(pwm_reg_cfg)
 
-    function new(string       name = "",
+    function new(string       name = "pwm_reg_cfg",
                  int unsigned n_bits = 32,
                  int          has_coverage = UVM_NO_COVERAGE);
       super.new(name, n_bits, has_coverage);
@@ -131,6 +117,7 @@ package pwm_ral_pkg;
         .is_rand(1),
         .individually_accessible(1));
 
+      clk_div.set_original_access("RW");
       dc_resn =
           (dv_base_reg_field::
            type_id::create("dc_resn"));
@@ -146,6 +133,7 @@ package pwm_ral_pkg;
         .is_rand(1),
         .individually_accessible(1));
 
+      dc_resn.set_original_access("RW");
       cntr_en =
           (dv_base_reg_field::
            type_id::create("cntr_en"));
@@ -161,6 +149,7 @@ package pwm_ral_pkg;
         .is_rand(1),
         .individually_accessible(1));
 
+      cntr_en.set_original_access("RW");
     endfunction : build
   endclass : pwm_reg_cfg
 
@@ -170,7 +159,7 @@ package pwm_ral_pkg;
 
     `uvm_object_utils(pwm_reg_pwm_en)
 
-    function new(string       name = "",
+    function new(string       name = "pwm_reg_pwm_en",
                  int unsigned n_bits = 32,
                  int          has_coverage = UVM_NO_COVERAGE);
       super.new(name, n_bits, has_coverage);
@@ -192,6 +181,7 @@ package pwm_ral_pkg;
         .is_rand(1),
         .individually_accessible(1));
 
+      en[0].set_original_access("RW");
       en[1] =
           (dv_base_reg_field::
            type_id::create("en_1"));
@@ -207,6 +197,7 @@ package pwm_ral_pkg;
         .is_rand(1),
         .individually_accessible(1));
 
+      en[1].set_original_access("RW");
       en[2] =
           (dv_base_reg_field::
            type_id::create("en_2"));
@@ -222,6 +213,7 @@ package pwm_ral_pkg;
         .is_rand(1),
         .individually_accessible(1));
 
+      en[2].set_original_access("RW");
       en[3] =
           (dv_base_reg_field::
            type_id::create("en_3"));
@@ -237,6 +229,7 @@ package pwm_ral_pkg;
         .is_rand(1),
         .individually_accessible(1));
 
+      en[3].set_original_access("RW");
       en[4] =
           (dv_base_reg_field::
            type_id::create("en_4"));
@@ -252,6 +245,7 @@ package pwm_ral_pkg;
         .is_rand(1),
         .individually_accessible(1));
 
+      en[4].set_original_access("RW");
       en[5] =
           (dv_base_reg_field::
            type_id::create("en_5"));
@@ -267,6 +261,7 @@ package pwm_ral_pkg;
         .is_rand(1),
         .individually_accessible(1));
 
+      en[5].set_original_access("RW");
     endfunction : build
   endclass : pwm_reg_pwm_en
 
@@ -276,7 +271,7 @@ package pwm_ral_pkg;
 
     `uvm_object_utils(pwm_reg_invert)
 
-    function new(string       name = "",
+    function new(string       name = "pwm_reg_invert",
                  int unsigned n_bits = 32,
                  int          has_coverage = UVM_NO_COVERAGE);
       super.new(name, n_bits, has_coverage);
@@ -298,6 +293,7 @@ package pwm_ral_pkg;
         .is_rand(1),
         .individually_accessible(1));
 
+      invert[0].set_original_access("RW");
       invert[1] =
           (dv_base_reg_field::
            type_id::create("invert_1"));
@@ -313,6 +309,7 @@ package pwm_ral_pkg;
         .is_rand(1),
         .individually_accessible(1));
 
+      invert[1].set_original_access("RW");
       invert[2] =
           (dv_base_reg_field::
            type_id::create("invert_2"));
@@ -328,6 +325,7 @@ package pwm_ral_pkg;
         .is_rand(1),
         .individually_accessible(1));
 
+      invert[2].set_original_access("RW");
       invert[3] =
           (dv_base_reg_field::
            type_id::create("invert_3"));
@@ -343,6 +341,7 @@ package pwm_ral_pkg;
         .is_rand(1),
         .individually_accessible(1));
 
+      invert[3].set_original_access("RW");
       invert[4] =
           (dv_base_reg_field::
            type_id::create("invert_4"));
@@ -358,6 +357,7 @@ package pwm_ral_pkg;
         .is_rand(1),
         .individually_accessible(1));
 
+      invert[4].set_original_access("RW");
       invert[5] =
           (dv_base_reg_field::
            type_id::create("invert_5"));
@@ -373,6 +373,7 @@ package pwm_ral_pkg;
         .is_rand(1),
         .individually_accessible(1));
 
+      invert[5].set_original_access("RW");
     endfunction : build
   endclass : pwm_reg_invert
 
@@ -384,7 +385,7 @@ package pwm_ral_pkg;
 
     `uvm_object_utils(pwm_reg_pwm_param)
 
-    function new(string       name = "",
+    function new(string       name = "pwm_reg_pwm_param",
                  int unsigned n_bits = 32,
                  int          has_coverage = UVM_NO_COVERAGE);
       super.new(name, n_bits, has_coverage);
@@ -406,6 +407,7 @@ package pwm_ral_pkg;
         .is_rand(1),
         .individually_accessible(1));
 
+      phase_delay.set_original_access("RW");
       htbt_en =
           (dv_base_reg_field::
            type_id::create("htbt_en"));
@@ -421,6 +423,7 @@ package pwm_ral_pkg;
         .is_rand(1),
         .individually_accessible(1));
 
+      htbt_en.set_original_access("RW");
       blink_en =
           (dv_base_reg_field::
            type_id::create("blink_en"));
@@ -436,6 +439,7 @@ package pwm_ral_pkg;
         .is_rand(1),
         .individually_accessible(1));
 
+      blink_en.set_original_access("RW");
     endfunction : build
   endclass : pwm_reg_pwm_param
 
@@ -446,7 +450,7 @@ package pwm_ral_pkg;
 
     `uvm_object_utils(pwm_reg_duty_cycle)
 
-    function new(string       name = "",
+    function new(string       name = "pwm_reg_duty_cycle",
                  int unsigned n_bits = 32,
                  int          has_coverage = UVM_NO_COVERAGE);
       super.new(name, n_bits, has_coverage);
@@ -468,6 +472,7 @@ package pwm_ral_pkg;
         .is_rand(1),
         .individually_accessible(1));
 
+      a.set_original_access("RW");
       b =
           (dv_base_reg_field::
            type_id::create("b"));
@@ -483,6 +488,7 @@ package pwm_ral_pkg;
         .is_rand(1),
         .individually_accessible(1));
 
+      b.set_original_access("RW");
     endfunction : build
   endclass : pwm_reg_duty_cycle
 
@@ -493,7 +499,7 @@ package pwm_ral_pkg;
 
     `uvm_object_utils(pwm_reg_blink_param)
 
-    function new(string       name = "",
+    function new(string       name = "pwm_reg_blink_param",
                  int unsigned n_bits = 32,
                  int          has_coverage = UVM_NO_COVERAGE);
       super.new(name, n_bits, has_coverage);
@@ -515,6 +521,7 @@ package pwm_ral_pkg;
         .is_rand(1),
         .individually_accessible(1));
 
+      x.set_original_access("RW");
       y =
           (dv_base_reg_field::
            type_id::create("y"));
@@ -530,6 +537,7 @@ package pwm_ral_pkg;
         .is_rand(1),
         .individually_accessible(1));
 
+      y.set_original_access("RW");
     endfunction : build
   endclass : pwm_reg_blink_param
 
@@ -546,18 +554,13 @@ package pwm_ral_pkg;
 
     `uvm_object_utils(pwm_reg_block)
 
-    function new(string name = "",
+    function new(string name = "pwm_reg_block",
                  int    has_coverage = UVM_NO_COVERAGE);
       super.new(name, has_coverage);
     endfunction : new
 
     virtual function void build(uvm_reg_addr_t base_addr,
-                                csr_excl_item  csr_excl,
-                                int unsigned   addr_width,
-                                int unsigned   data_width,
-                                int unsigned   be_width);
-      super.build(base_addr, csr_excl, addr_width, data_width, be_width);
-
+                                csr_excl_item csr_excl = null);
       // create default map
       this.default_map = create_map(.name("default_map"),
                                     .base_addr(base_addr),
@@ -578,11 +581,8 @@ package pwm_ral_pkg;
       default_map.add_reg(.rg(alert_test),
                           .offset(32'h0));
       alert_test.add_hdl_path_slice(
-          "u_reg.u_alert_test_fatal_fault.qs",
+          "u_reg.u_alert_test.qs",
           0, 1, 0, "BkdrRegPathRtl");
-      alert_test.add_hdl_path_slice(
-          "u_reg.u_alert_test_regwen.qs",
-          31, 1, 0, "BkdrRegPathRtl");
 
       regwen =
           (pwm_reg_regwen::

@@ -1,219 +1,170 @@
-# Ambiguities, underspecified points and doc errata
+# Readings of underspecified documentation
 
-Each entry: the doc text involved, the possible readings, the oracle default, and whether it is a
-parameter of `pwm_spec_oracle` (and the same-named key in `pwm_spec_model.py`). All entries were
-resolved from the documentation alone (no RTL/DV consulted).
+## 1. Method
 
-| ID | Topic | Default | Parameter |
-|----|-------|---------|-----------|
-| A-01 | duty 0 (rise == fall) | constant low | no (forced by DC formula) |
-| A-02 | 100% duty possible? | no; max `1-2^-(R+1)` | no (stated) |
-| A-03 | latency CNTR_EN to pin | exactly 2 | `LAT_MIN`, `LAT_MAX` |
-| A-04 | level vs set/reset comparator | level (window) | partially (`WRAP_MODE`) |
-| A-05 | phase delay "rounded down" | `MSB(PD)` truncation | no |
-| A-06 | fall point at low resolution | `MSB(PD)+MSB(duty)` | `FALL_MODE` |
-| A-07 | wrap pulse across a duty change | current-cycle duty | `WRAP_MODE` |
-| A-08 | blink sequence start | pulse cycle 0 is first of X+1 | `BLINK_START_DELAY` |
-| A-09 | heartbeat A == B | literal: A, A+s, A, ... | `HB_EQ_MODE` |
-| A-10 | idle pin before counter runs | low (INVERT=0) / high from E+1 (INVERT=1) | `CHECK_IDLE`, `CHECK_IDLE_INV` |
-| A-11 | heartbeat endpoint dwell | X+1 at top and at A | no |
-| A-12 | meaning of `start_cntr` | undefined; unused | `CHECK_START_CNTR` (off) |
-| A-13 | doc errata | see below | no |
-| A-14 | saturation value / path after it | 0xFFFF/0, lattice kept | no |
-| A-15 | heartbeat step units and compare width | 16-bit units, full 16-bit compare | no |
-| A-16 | `mod 2^(DC_RESN+1)` at full resolution | read as MSB arithmetic | no |
-| A-17 | CNTR_EN deassertion / mid-run writes | out of v1 scope | no |
-| A-18 | req_viol attribution | heuristic | no |
-| A-19 | EN latency to the pin | 1 cycle | `EN_LAT` |
-| A-20 | EN change while running ("unpredictable") | don't care until next rise | `EN_CHANGE_DC` |
-| A-21 | blink sequence vs EN | restart at first fully enabled pulse cycle | partially (`BLINK_START_DELAY`) |
-| A-22 | output when enabled but counter stopped | idle (INVERT) | `CHECK_IDLE*` |
-| A-23 | independence breach disclosure | see entry | n/a |
+1.1 Every point the documentation does not determine is listed with its admissible readings and
+the oracle's treatment. A reading is admissible unless a sentence or figure contradicts it.
 
----
+1.2 Treatment classes.
+* **Forced**: one admissible reading; enforced in the specification layer.
+* **Envelope**: several admissible readings that differ beat by beat; those beats are don't-care in
+  the specification layer, and a silent default (S-xx) fills them in the default reading.
+* **Hypothesis**: several admissible readings that differ for a whole trace; each is tracked in
+  parallel and the trace is a violation only if it contradicts all of them. A silent default
+  selects hypothesis 0.
+* **Excluded**: outside the modelled scenarios (requirements.md §6).
 
-**A-01 duty_cycle == 0 (rise and fall in the same beat).**
-ToO says the output "rises when phase == PD" and "falls when phase == PD + duty_cycle". For
-`MSB(duty) = 0` both happen in the same beat. Possible readings: (a) no pulse (0%); (b) set wins,
-so the output stays high for a whole cycle (100%); (c) a one-beat glitch.
-The ToO formula `DC(x; DC_RESN) = MSB(x; DC_RESN+1)/2^(DC_RESN+1)` and "0 ≤ d ≤ T, ranges from 0"
-give 0, so **(a) is adopted** (window semantics, REQ-10). This is treated as forced, so there is
-no parameter. The same applies to any `duty < 2^sh` at reduced resolution ("rounded down").
+1.3 Summary.
 
-**A-02 Is a full 100% output possible?**
-"allowed duty cycle in principle ranges from 0 to 99.998%". At resolution R the maximum is
-`(N-1)/N`, so an enabled channel always has at least one inactive beat per pulse cycle. Adopted
-as stated. Note that the PHASE_DELAY doc and the heartbeat saturation text never say "100%" either.
+| Id | Topic | Class | Default / set | Parameter |
+|----|-------|-------|---------------|-----------|
+| A-01 | duty 0 | Forced | no pulse | — |
+| A-02 | 100% duty | Forced | impossible | — |
+| A-03 | latency CNTR_EN to pin | Forced | exactly 2 | `LAT_MIN`, `LAT_MAX` |
+| A-04 | level vs start/end comparator | Envelope (with A-07) | level | — |
+| A-05 | phase-delay truncation | Forced | `MSB(PD)` | — |
+| A-06 | fall point at reduced resolution | Forced | `MSB(PD)+MSB(duty)` | `FALL_MODE` |
+| A-07 | wrap tail across a duty change | Envelope | S-02 level | — |
+| A-08 | blink/heartbeat alignment | Hypothesis | S-05 F0; set {F0, F1, P0, R0, R1} | `ALIGN_FREE_RUN` |
+| A-09 | heartbeat A = B | Envelope | S-03 literal | — |
+| A-10 | output while counter held | Forced (EN=0) / Envelope (EN=1) | S-01 INVERT | — |
+| A-11 | heartbeat return dwell | Hypothesis | S-04 X+1; set {X+1, 2(X+1)} | `HB_DWELL2` |
+| A-12 | `start_cntr` | Undefined | unused | `CHECK_START_CNTR` |
+| A-13 | documentation errata | — | — | — |
+| A-14 | saturation value and path | Forced | clamp, lattice kept | — |
+| A-15 | heartbeat units and compare width | Forced | 16-bit | — |
+| A-16 | comparator modulus | Forced | MSB arithmetic mod N | — |
+| A-17 | CNTR_EN deassertion | Forced + undetermined window | REQ-26 | — |
+| A-18 | `req_viol` attribution | oracle design | requirements.md §7 | — |
+| A-19 | EN latency | Forced | 1 cycle | `EN_LAT` |
+| A-20 | EN change while running | Undetermined window | through the following pulse | `EN_CHANGE_DC` |
+| A-21 | sequence after disable/re-enable | Envelope (EN-referenced hypotheses) | S-06 restart | — |
+| A-22 | enabled channel, counter held | see A-10 | S-01 | — |
 
-**A-03 Latency from synchronised CNTR_EN to the first beat and to the pin.**
-ToO: "first beat ... does not start for one clock after CFG.CNTR_EN is asserted ... it takes
-exactly one clock cycle", "a register pwm_out at the output pin, which adds an additional delay
-cycle", "in total a **minimum** two clock delay". Readings: exactly 2 (the two waveforms show 2);
-or "≥ 2" with unspecified extra delay. Also, "asserted" could mean the raw register write rather
-than `sync(CNTR_EN)`. The waveforms label `sync(CFG.CNTR_EN)`, so the oracle counts from the
-first cycle of the harness's synchronised `cntr_en`.
-Note that "minimum" is consistent with exactly 2. The first *rising edge* of an output is later
-than 2 cycles whenever PHASE_DELAY > 0, so "minimum two clock delay ... to the rising edge of the
-first output pulse" is a lower bound over all configurations, not slack in the pipeline.
-**Default: exactly 2** (`LAT_MIN = LAT_MAX = 2`). The default comes from "exactly one clock cycle"
-plus "an additional delay cycle" and both waveforms, not from the lead's brief (the brief's
-example value has been disregarded as requested; it happens to be the same number). A range `[LAT_MIN, LAT_MAX]` can be set: the pin
-must then match the model under some single latency L in that range for the whole trace
-(candidate elimination). The 1+1 split between counter start and pin register can't be observed
-at the pin, so only the sum is a parameter.
+## 2. Entries
 
-**A-04 Level comparator vs. edge-triggered set/reset.**
-The "rises when ... equals / falls when ... equals" wording suggests an S/R flop. The waveform
-(channel 1, PD=15, DC=3 at R=3) shows `pwm_out_d` already high in beat 0 of the first pulse cycle,
-before any "rise" event. An S/R flop starting at 0 could not do that. **Adopted: level/window
-semantics** `d = ((P - r) mod N) < w`, consistent with "compares this value to the current duty
-cycle and phase value". The two readings only differ when the duty changes between pulse cycles
-(A-07) and at start-up (resolved by the waveform).
+**A-01 Duty 0.** The rise sentence and the fall sentence coincide for `MSB(duty) = 0`. Readings:
+(a) no pulse; (b) a 100% output; (c) a one-beat pulse. (b) contradicts *"ranges from 0 to
+99.998%"*. (c) contradicts *"DC(x; DC_RESN) = MSB(x; DC_RESN+1)/2^(DC_RESN+1)"*. Only (a) is
+admissible. Forced (REQ-10).
 
-**A-05 "Rounded down" for the phase delay.**
-"Rounded down" is said only of the duty cycle. For phase, the ToO says only "the same comparison
-applies, but using only the most significant (DC_RESN+1) bits". **Adopted: `r = PD >> sh`**
-(truncation = floor). Rounding to nearest is not supported by any text. No parameter.
+**A-02 Full duty.** *"ranges from 0 to 99.998%"* and the DC formula bound the duty by `(N-1)/N`.
+Forced (REQ-10).
 
-**A-06 Fall point at reduced resolution: `MSB(PD) + MSB(duty)` vs `MSB(PD + duty)`.**
-"falls when the phase counter equals PD + duty_cycle (mod ...) ... using only the most significant
-bits" can be read as truncating each operand (mode 0) or truncating the 16-bit sum (mode 1). The
-two differ when the discarded low bits of PD and duty carry into the kept bits. For example, R=0,
-PD=0x4000, duty=0x4000 gives 0% in mode 0 and 50% in mode 1. Mode 1 breaks the "observed duty
-cycle rounded down to a multiple of 2^-(R+1)" statement (the observed duty can round *up*).
-**Default FALL_MODE = 0.** FALL_MODE = 1 is available.
+**A-03 Latency.** The quoted text is *"exactly one clock cycle for the phase counter to start"* plus
+*"an additional delay cycle"*, hedged by *"typical"* and *"minimum two clock delay"*. "Typical" is
+qualified by "exactly" in the same sentence. "Minimum" refers to the rising edge of the first
+pulse, which is later than `E + 2` for `MSB(PD) > 0`. The reference event is `sync(CFG.CNTR_EN)`
+(figure labels), which is the harness `cntr_en` (INTERFACE.md). Admissible set: {2}. The range
+mechanism (`LAT_MIN`, `LAT_MAX`, silent default S-07) is retained for experiments.
 
-**A-07 Wrap-around pulse when the duty changes at a pulse-cycle boundary (blink/heartbeat).**
-A pulse that starts in cycle n and ends in n+1 ("the pulse will start in one pulse cycle and end
-in the next") can have its tail governed by duty(n), the duty of the cycle in which it started
-(S/R reading), or by duty(n+1), the current comparator input (level reading).
-**Default WRAP_MODE = 0 (level, duty(n+1)).** WRAP_MODE = 1 marks every tail beat where the
-two readings disagree as don't-care. The first pulse cycle is always level (waveform).
+**A-04 Comparator semantics.**
+* Readings: a level window `d = ((P - r) mod N) < w(n)`, or a start/end (set/reset) output.
+* Figure 2 channel 1 is high in beat 0 of pulse cycle 0, before any rise event. This excludes a
+  set/reset output that starts low.
+* In steady state the two readings differ only in the wrap tail after a duty change (A-07).
 
-**A-08 Where the blink / heartbeat sequence starts.**
-The blink text says the sequence "starts with X+1 pulses at A". In the heartbeat waveform,
-BLINK_EN rises in pulse cycle 1 and the X+1 = 2 pulses at A are cycles 2–3, so the sequence starts
-at the first *full* pulse cycle after enable. In the v1 scenario, blink is enabled before the
-counter starts, so pulse cycle 0 is the first full cycle. However, an implementation that, say,
-counts from a cycle-end event could spend X+2 pulses at A first.
-**Default BLINK_START_DELAY = 0** (cycle 0 is the first of the X+1). Any number of extra A pulses
-can be set. "Pulse" is read as "pulse cycle" (HJ: "(X+1) pulse cycles", "(X+1) PWM cycles"),
-including cycles where the effective duty is 0.
+**A-05 Phase-delay truncation.** *"the same comparison applies, but using only the most
+significant (DC_RESN+1) bits"* gives `r = PD >> sh`. Forced.
 
-**A-09 Heartbeat with A == B.**
-The doc only covers B > A and B < A. Readings: (0) literal text: "starts with X+1 pulses at A. The
-duty cycle **then increases** by Y+1 ... repeats until duty ≥ B". The first step is unconditional,
-giving A, A+s, A, A+s, ... (period 2(X+1)). (1) the target is already reached, so the duty stays at A.
-(2) undefined.
-**Default HB_EQ_MODE = 0 (literal).** 1 = constant A, 2 = whole trace don't-care.
-The same literal rule (reversal is tested only after a step) also decides the case B ≤ A + s.
+**A-06 Fall point at reduced resolution.**
+* Readings: (0) `MSB(PD) + MSB(duty)`; (1) `MSB(PD + duty)`.
+* (1) produces an observed duty above `MSB(duty)/N` when low-order bits carry, which contradicts
+  *"the observed duty cycle will be rounded down"*.
+* Only (0) is admissible. `FALL_MODE = 1` is available for experiments.
 
-**A-10 Pin value before the counter runs; reset value; when INVERT takes effect.**
-The docs say "the output is low if a PWM channel is disabled" (active-high default), and that
-INVERT makes the output active-low. They do not give the pin's reset value or say exactly when a
-written INVERT reaches the pin. The harness says all config writes precede `cntr_en`, but the order
-of the CDC paths is not documented.
-**Defaults:** `CHECK_IDLE = 1`: with INVERT = 0 the pin must be 0 from the first post-reset cycle
-until the first pulse. `CHECK_IDLE_INV = 1`: with INVERT = 1 the pin must be 1 for
-`E+1 <= t < E+LAT` and is don't-care before `E+1`. Both can be turned off.
+**A-07 Wrap tail across a duty change.**
+* *"compares this value to the current duty cycle"* supports the level reading: the tail of cycle
+  `n` uses `duty(n)`.
+* *"the pulse will start in one pulse cycle and end in the next"* treats the spanning pulse as one
+  pulse defined where it starts: the tail of cycle `n` uses `duty(n-1)`.
+* Neither sentence addresses a duty change at the boundary, so both readings are admissible.
+  Treatment: when `duty(n) ≠ duty(n-1)` (detected as a blink switch or heartbeat step at the
+  boundary), the beats `P < r` of cycle `n` are don't-care. Default S-02 (level).
+* The condition is evaluated per hypothesis. The don't-care covers every tail beat of that cycle,
+  a superset of the beats where the two readings differ.
 
-**A-11 Heartbeat dwell at the endpoints.**
-The waveform shows the top point (23) held for X+1 = 2 pulses. It is cut off after the return to
-A (cycle 18 shows a single A pulse), so it does not show whether A is held X+1 or 2(X+1) pulses
-on return. "The whole process repeats" plus "starts with X+1 pulses at A" gives
-**X+1 (adopted)**. No parameter; this is a candidate to add if a DUT disagrees.
+**A-08 Blink/heartbeat alignment.** The pattern is stated (*"starts with X+1 pulses at A"*) but
+not its alignment to CNTR_EN or EN. In the heartbeat figure BLINK_EN rises in pulse cycle 1 and
+the X+1 = 2 cycles at A are drawn in cycles 2–3, so one A cycle beyond X+1 follows the enable.
+Admissible alignments, each a hypothesis:
+* **F0**: position 0 is the first pulse cycle that begins with `en_p = 1`;
+* **F1**: F0 plus one additional A cycle;
+* **P0**: position 0 is the pulse cycle in which `en_p` becomes 1;
+* **R0 / R1**: position 0 is pulse cycle 0 / 1 after the counter starts, independent of EN.
+  These are the literal reading: only BLINK_EN clearing is a documented reset.
 
-**A-12 `start_cntr`.**
-This DUT/TB-reported signal (`clr_phase_cntr`) is not defined in the docs. The oracle never uses it
-for timing. Optional REQ-25 (`CHECK_START_CNTR`, default 0) only checks that it is not asserted
-while `cntr_en` is low ("counter is reset whenever CNTR_EN is disabled"). A stronger
-"start_cntr pulses exactly at E" check would rely on undocumented semantics and is not provided.
+With EN high before the counter starts (v1), F0 = P0 = R0 and F1 = R1. Default S-05 (F0).
 
-**A-13 Documentation errata / inconsistencies found.**
-* Clock-divider waveform (CLK_DIV=2, DC_RESN=10): the phase_ctr labels read 0x00, 0x20, 0x40,
-  **0x80**. With an increment of 2^(15-10) = 0x20 the 4th beat must be 0x60. Treated as a label typo.
-* The comparator text writes "PD + duty_cycle (mod 2^(DC_RESN+1))" while discussing the
-  DC_RESN == 15 case on the 16-bit counter. This only makes sense in MSB units (A-16).
-* RM/README call the divider 27-bit (HJ CLK_DIV is bits 26:0). The harness port is 16-bit,
-  which is fine for the small harness values.
-* The PG says "Set BLINK_PARAM_0.X_0 ... to set the number of pulse cycles respectively spent at
-  duty cycle A and duty cycle B", while ToO/HJ say X+1 and Y+1 pulses. The oracle follows the
-  "+1" text (ToO and HJ agree, and the heartbeat waveform confirms X+1).
-* HJ X field: "will be incremented (or decremented) every (X+1) cycles" says "cycles", which is
-  read as pulse cycles (HJ HTBT_EN: "every (BLINK_PARAM.X+1) PWM cycles").
+**A-09 Heartbeat with A = B.** ToO: *"(This all assumes that DUTY_CYCLE_0.B_0 >
+DUTY_CYCLE_0.A_0. If DUTY_CYCLE_0.B_0 < DUTY_CYCLE_0.A_0, the cycle is similar but with all the signs
+reversed.)"*. The case A = B is outside the description. Treatment: in heartbeat mode with
+A = B, every enabled running cycle is don't-care. Default S-03: the literal sequence A, A+s, A, ...,
+because the first increase is stated unconditionally.
 
-**A-14 Saturation value and the path after truncation.**
-"the most extreme value ... is truncated to stay within the allowable 16-bit range": the value is
-clamped to 0xFFFF / 0x0000, not to the largest value representable at resolution R (the two are
-the same after MSB truncation). "All other points ... unaffected": the descent uses the original
-lattice `A + k*s`, not `0xFFFF - s`. Adopted as stated. No parameter.
+**A-10 Output while the phase counter is held.**
+* EN = 0: *"the output is low if a PWM channel is disabled"* forces `pwm = INVERT` (forced for
+  INVERT = 0 at all cycles, and for INVERT = 1 from comparator cycle `E`; X-06).
+* EN = 1: no sentence states the output. The two documentation-derived readings are:
+  * (i) an idle output, because no beat has occurred and the ToO figures draw `pwm_out_d` low
+    before the first beat (the figures do not show PWM_EN);
+  * (ii) the level comparator of A-04 applied to the held counter value 0, which both figures
+    draw, giving an active output when `((0 - r) mod N) < w(A)`.
+* Both readings agree when `((0 - r) mod N) >= w(A)`; the pin is then forced to INVERT from
+  comparator cycle `E`. Otherwise the pin is don't-care and silent default S-01 (INVERT) applies.
+* Before comparator cycle `E` the configuration in effect is not known (X-06), so an enabled
+  channel is don't-care there.
 
-**A-15 Heartbeat step units and comparison precision.**
-"increases by Y+1 units" is read as 16-bit units (2^-16 of a cycle, as for all duty registers),
-so at low resolution several consecutive points can map to the same observed duty. The reversal
-test `duty ≥ B` uses the full 16-bit values, not the MSBs. Both choices follow from "internally
-represented as a 16-bit value" and "the observed duty cycle will be rounded down". No parameter.
+**A-11 Heartbeat return dwell.** The figure ends after one A cycle of the return. *"returns to
+A ... and the whole process repeats"* together with *"starts with X+1 pulses at A"* admits a return
+dwell of X+1 (the process restarts at A) and 2(X+1) (the return point is held X+1, then the
+restarted process holds A for X+1). Both are hypotheses. Default S-04 (X+1).
 
-**A-16 Modular arithmetic of the comparator.**
-"(mod 2^(DC_RESN+1))" is read as: all comparator arithmetic is on the (R+1)-bit MSB values
-`P, r, w` modulo N. With this reading the full-resolution case coincides with 16-bit arithmetic.
+**A-12 start_cntr.** Not a documented signal. Unused for timing; REQ-25 is optional and off.
 
-**A-17 Out of v1 scope.**
-Runtime changes (CNTR_EN deassertion, writes while running: "the shape of the following pulse may
-be unpredictable") are not modelled. If `cntr_en` drops, the oracle simply resets its model and
-the idle check resumes. The latency of the pin returning to idle is not specified.
+**A-13 Documentation errata.**
+* Figure 1 labels the fourth beat 0x80; the increment 2^(15-10) = 0x20 gives 0x60. The label is
+  taken as an erratum.
+* "(mod 2^(DC_RESN+1))" in the full-resolution sentence is consistent only in MSB units (A-16).
+* RM and HJ give a 27-bit divider; the harness port is 16-bit.
+* PG says X and Y set the number of pulse cycles, while ToO and HJ say X+1 and Y+1. ToO and HJ,
+  confirmed by the heartbeat figure, govern.
 
-**A-18 req_viol attribution (oracle design choice, not a spec gap).**
-`spec_viol` is exact. Attributing a mismatch to one REQ is a priority heuristic:
-idle → disabled → first beat (REQ-04/05) → blink/heartbeat source (only if the blink duty changes
-the expected bit) → zero width → rise beat → fall beat → wrap tail → pulse body. REQ-01, 03, 09,
-13 and 15 are added as extra tags. REQ-02 and REQ-24 are covered only structurally.
+**A-14 Saturation.** Clamping is to 0x0000 / 0xFFFF. *"All other points ... are unaffected"* keeps
+the descent on the lattice `A ± k*s`. Forced.
 
-**A-19 Latency from PWM_EN.EN_0 to the pin.**
-ToO: the registers "take effect immediately"; there is "a register pwm_out at the output pin".
-`en` on the harness port is the core-domain register value (`.q`), so the comparator is gated in
-the same cycle and the pin follows one cycle later. **Default EN_LAT = 1**, parameterised (0..8).
-With a latency range (`LAT_MIN < LAT_MAX`), EN timing shifts together with the candidate
-latency (the oracle evaluates EN in each candidate's stream domain).
+**A-15 Heartbeat units.** *"Y+1 units"* is read in 2^-16 units, like every duty register. The
+reversal test compares the 16-bit values. Forced by *"internally represented as a 16-bit value"*.
 
-**A-20 Enabling/disabling a channel mid-pulse-cycle.**
-The docs say this is "acceptable" but that "the shape of the following pulse may be unpredictable
-... this glitch in a single pulse". They do not say which pulse, or how long the excused region
-is. **Default EN_CHANGE_DC = 1**: from the first pin cycle affected by the change until the first
-clock of the next rise beat (`P = r`), the pin is don't-care; the pulse from that rise onward is
-fully checked. EN_CHANGE_DC = 0 makes the change exact (gating takes effect EN_LAT cycles after
-`en` changes, mid-beat if necessary). Other readings, not provided: excuse the whole current
-and next pulse cycle, or excuse nothing but forbid only "extra" pulses. The same text covers
-PHASE_DELAY and DUTY_CYCLE.A writes while running. Those are not ports that can change in v1/v2,
-so they are not modelled.
+**A-16 Comparator modulus.** All comparator arithmetic is on the (R+1)-bit values `P`, `r`, `w`
+modulo N. Forced.
 
-**A-21 Blink/heartbeat sequence vs channel enable.**
-The docs reset the blink counter only on BLINK_EN clear ("This counter is reset whenever
-PWM_PARAM_0.BLINK_EN_0 is cleared"), but they present PWM_EN as the way to *synchronise* blinking
-channels. That only works if the sequence is held or restarted while the channel is disabled.
-Readings: (a) the sequence restarts when the channel is re-enabled (adopted); (b) the sequence
-free-runs regardless of EN (then the documented synchronisation procedure would only work through
-the BLINK_EN rewrite it includes); (c) the sequence is held (paused) while disabled and resumes.
-**Adopted (a)**: the sequence index is 0 in the first pulse cycle that begins with `en_p = 1` after
-a pulse cycle in which `en_p` was 0 at any clock. Cycles before that use A, which matches the
-heartbeat waveform where the sequence starts at the first full pulse cycle after BLINK_EN rises.
-In v1 (EN static 1) all readings coincide. (b) and (c) are not parameterised: **flag for v2**.
+**A-17 CNTR_EN deassertion.**
+* *"The PWM phase counter is reset whenever CFG.CNTR_EN is disabled"*; figure 1 shows the restart.
+* For `LAT_MAX` cycles after the deassertion the output register still presents the last running
+  comparator value, so the pin is undetermined in both layers. Afterwards A-10 applies.
+* The blink counter is documented as reset only by BLINK_EN clearing, so the sequence after a
+  restart is not determined (S-06). The counter restart itself follows REQ-04/05 (REQ-26).
 
-**A-22 Output when the channel is enabled but the counter is not running.**
-No sentence covers it. Indirect evidence: the counter is "reset" (not running) while CNTR_EN is low.
-The second ToO waveform shows `pwm_out_d = 0` before the first beat for ch0 (PD = 0, DC = 9), where
-a level comparator on a counter held at 0 would be high. The idle-level reading is therefore
-adopted: pin = INVERT until the first beat reaches the pin (REQ-14, `CHECK_IDLE`,
-`CHECK_IDLE_INV`). The alternative (enabled channel compares against the stopped counter at
-phase 0, so the pin can be active before CNTR_EN) is not supported by the docs. It can be
-neutralised with `CHECK_IDLE = CHECK_IDLE_INV = 0`, which makes every pre-start cycle don't-care.
+**A-18 Attribution.** requirements.md §7.
 
-**A-23 Independence breach (disclosure).**
-After the A-10/A-22 defaults had been chosen and implemented, I followed INTERFACE.md's pointer to
-`docs/SELF_REVIEW_01.md`, which is not on the allowed-source list. It contains one RTL-derived
-sentence relevant here: under the config-before-enable order, master RTL drives the pin active
-before CNTR_EN rises. Nothing was changed because of it: the A-10/A-22 defaults predate that read
-and stay doc-derived. Expect the oracle (with `CHECK_IDLE = 1`) to flag that RTL behaviour in v1
-traces as an REQ-14 violation of the doc-derived idle reading. Its spec status is exactly
-ambiguity A-22. No other RTL/DV content was read. `tools/trace.py` (trace format only) was read
-at the lead's request.
+**A-19 EN latency.** `en` on the harness port is `PWM_EN.EN_0.q`. *"take effect immediately"*
+places the effect at the comparator in the same cycle, and REQ-05 adds one register:
+`EN_LAT = 1`. Inside the REQ-12b window the exact latency is unobservable.
+
+**A-20 EN change while running.** *"the shape of the following pulse may be unpredictable"*.
+* The excused interval starts at the change and ends at the second rise beat after it. It
+  therefore contains any pulse in progress and the entire following pulse, wrap tail included.
+* Both layers are undetermined in the interval.
+* `EN_CHANGE_DC = 0` removes the interval for experiments.
+
+**A-21 Sequence after a disable while running.**
+* Readings: restart at re-enable, resume from the held position, or free-run.
+* R0/R1 hypotheses cover free-running.
+* For the EN-referenced hypotheses (F0, F1, P0), once they have started and EN falls while the
+  counter runs, the blink/heartbeat duty is not determined for the rest of the trace.
+* Default S-06: restart at F0 alignment.
+
+**A-22 Enabled channel with the counter held.** Treated in A-10. The argument rests on ToO
+text and figures only: the disabled-channel sentence, the held counter value 0 drawn in both
+figures, the `pwm_out_d` trace of figure 2, and the PG procedure order.

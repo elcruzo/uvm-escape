@@ -1,0 +1,22 @@
+[tasks]
+z3
+yices
+bitwuzla
+boolector
+
+[options]
+mode bmc
+depth 30
+
+[engines]
+z3: smtbmc z3
+yices: smtbmc yices
+bitwuzla: smtbmc bitwuzla
+boolector: smtbmc boolector
+
+[script]
+read -formal counter.sv
+prep -top counter
+
+[files]
+counter.sv

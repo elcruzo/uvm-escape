@@ -5,22 +5,29 @@ Two versions are modelled:
   * "master"  : artifacts/opentitan_pwm/master/{pwm_monitor,dv/env}        (OT d19cc6e4)
   * "eg"      : artifacts/opentitan_pwm/earlgrey_1.0.0/{pwm_monitor,dv/env} (OT 5f6c2406)
 
-Scenario (harness/INTERFACE.md v1): single channel 0, static config, TL writes in the order
-duty_cycle, blink_param, pwm_param, invert, pwm_en, cfg(CNTR_EN=1), all before cntr_en rises.
+Scenarios: harness/INTERFACE.md v1 (all writes before the counter) and v2 (DUTY_CYCLE,
+BLINK_PARAM, PWM_PARAM, INVERT before the counter; CFG(CNTR_EN=1); PWM_EN=1 at a free time).
+The scoreboard's CFG and PWM_EN write handling is triggered by the rise of the TL-side inputs
+`cntr_en_tl` / `en_tl`; the core-domain `en` is not read by the checker (FIDELITY.md section 3).
 
 Stdlib only.  The behaviour (including apparent bugs) is reproduced, not fixed.  See FIDELITY.md
 for the line-by-line mapping; comments here cite <version>:<file>:<line>.
 
-Trace convention: trace[k] is the dict {cntr_en, start_cntr, pwm} presented during the k-th clock
-cycle after reset release.  The value a UVM clocking block `cb.x` returns after the k-th
-`@(cb)` is the pre-edge (#1step) value, i.e. exactly trace[k][x].  The checker processes sample k
-"at" that posedge; an item produced by sample k is compared in zero time (same step).
+Trace convention (INTERFACE.md "Sampling convention"): row k holds the values during core cycle
+k after reset release; a clocking-block sample `cb.x` at the posedge ending cycle k is row k.
+Items produced by row k are compared in zero time (same step).  TL write events of row k are
+applied before the monitor sample of row k.
 
 API:
-    run(version, cfg, trace, **params) -> (rejected: bool, items: list[dict], log: list[str])
+    run(version, cfg, rows, active_from_reset=True, csr_update_skip=True)
+    run(version, Trace_or_path)
+        -> (rejected: bool, items: list[dict], log: list[str])
+    rows: dicts or tuples (cntr_en, start_cntr, pwm[, en[, en_tl, cntr_en_tl]]).
+      3 columns: v1 trace, TL columns derived by v1_tl_columns() (active_from_reset selects
+                 the v1 tie-off); 4 columns: TL columns = core columns (skew 0); see
+                 add_tl_columns() for skewed TL columns.
     cfg keys: clk_div, dc_resn, en, invert, phase_delay, blink_en, htbt_en, dc_a, dc_b,
-              blink_x, blink_y
-    params:   active_from_reset (default True), csr_update_skip (default True)
+              blink_x, blink_y  (cfg["en"] is only used by the v1 tie-off)
 """
 
 M32 = 0xFFFFFFFF
@@ -66,9 +73,8 @@ def uvm_compare(a, b):
 class MasterChecker:
     SETTLE = 4  # master pwm_scoreboard.sv:29
 
-    def __init__(self, cfg, active_from_reset=True, csr_update_skip=True):
+    def __init__(self, cfg, csr_update_skip=True):
         self.c = dict(cfg)
-        self.afr = active_from_reset
         c = self.c
         # ---- monitor state after reset (pwm_monitor.sv:122-131 + initial values :19-31,118-119)
         self.m_cd = 0x8000
@@ -79,8 +85,13 @@ class MasterChecker:
         self.m_cnt = 0
         self.m_act = 0
         self.m_prev = 0
-        self.cntr_en_seen = 0
-        # ---- scoreboard state after reset branch (pwm_scoreboard.sv:410-431) and the TL writes
+        self.mcfg_active = 0       # monitor cfg.active  (set by set_cfg_reg, base_vseq:88)
+        self.mcfg_cd = 0           # monitor cfg.clk_div (base_vseq:85; pwm_monitor_cfg.sv:11)
+        self.mcfg_res = 0          # monitor cfg.resolution (base_vseq:84; pwm_monitor_cfg.sv:10)
+        self.en_tl_q = 0
+        self.cntr_en_tl_q = 0
+        # ---- scoreboard: DECLARATION values (pwm_scoreboard.sv:31-51).  The reset branch
+        # (:410-431) never runs in a single-reset test (FIDELITY.md section 3.1, audit D1).
         self.channel_en = 0
         self.invert = 0
         self.sb_fa = 1
@@ -89,14 +100,14 @@ class MasterChecker:
         self.bst = 0  # CycleA
         self.bcnt = 0
         self.ign = self.SETTLE
-        self.idc = 0x7FFF
-        self.dcA, self.dcB = 0x7FFF, 0x7FFF
-        self.X, self.Y = 0, 0
+        self.idc = 0
+        self.dcA, self.dcB = 0, 0           # duty_cycle_t, no initialiser
+        self.X, self.Y = 0, 0               # blink_param_t, no initialiser
         self.pd, self.blink_en, self.htbt_en = 0, 0, 0
-        self.pc_cd, self.pc_res, self.pc_en = 0x8000, 7, 0
-        # TL writes in INTERFACE.md order. csr_update() skips writes equal to the mirror
-        # (csr_utils_pkg.sv:137); for master the skipped values equal the scoreboard reset
-        # values, so skipping is observationally irrelevant -- modelled anyway.
+        self.pc_cd, self.pc_res, self.pc_en = 0, 0, 0   # phase_cfg = '0
+        # Static TL writes before the counter (both v1 and v2): duty_cycle, blink_param,
+        # pwm_param (csr_update: skipped when equal to the RAL mirror, csr_utils_pkg.sv:137),
+        # invert (csr_wr).
         def upd(cond):
             return (not csr_update_skip) or cond
         if upd((c["dc_a"], c["dc_b"]) != (0x7FFF, 0x7FFF)):          # duty_cycle  :223-228
@@ -106,20 +117,21 @@ class MasterChecker:
         if upd((c["phase_delay"], c["blink_en"], c["htbt_en"]) != (0, 0, 0)):  # pwm_param :210-220
             self.pd, self.htbt_en, self.blink_en = c["phase_delay"], c["htbt_en"], c["blink_en"]
         self.invert = c["invert"]                                    # invert (csr_wr) :201-207
-        # cfg (csr_update, never skipped since CntrEn 0->1)  :177-199
-        if not self.pc_en:  # next_cfg.CntrEn & ~phase_cfg.CntrEn
+        self.n_compared = 0
+        self.n_ignored = 0
+        self.err = False
+
+    def tl_write_cfg(self):
+        """CFG write with CNTR_EN=1 (pwm_scoreboard.sv:177-199) plus the monitor cfg fields that
+        set_cfg_reg assigns just before the csr_update (pwm_base_vseq.sv:83-89)."""
+        c = self.c
+        self.mcfg_res, self.mcfg_cd, self.mcfg_active = c["dc_resn"], c["clk_div"], 1
+        if not self.pc_en:  # next_cfg.CntrEn & ~phase_cfg.CntrEn  :182
             self.pc_cd, self.pc_res = c["clk_div"], c["dc_resn"]
         self.pc_en = 1
         self.sb_fa = 1
         self.sync = 0
         self.prev = None
-        self.n_compared = 0
-        self.n_ignored = 0
-        self.err = False
-        # PWM_EN write: separable step (v2 will move it). It touches only channel_en, blink_cnt,
-        # blink_state, int_dc, ignore_state_change -- disjoint from the cfg write -- so applying
-        # it after the cfg write is equivalent to the v1 order pwm_en -> cfg.
-        self.tl_write_pwm_en(c["en"])
 
     def tl_write_pwm_en(self, en):  # pwm_scoreboard.sv:158-175 (csr_wr, never skipped)
         prev_en = self.channel_en
@@ -129,6 +141,15 @@ class MasterChecker:
             self.bst = 0
             self.idc = self.dcA
         self.ign = self.SETTLE
+
+    def _tl_step(self, s):
+        # cfg before pwm_en if both rise together (they touch disjoint state; order irrelevant)
+        if s["cntr_en_tl"] and not self.cntr_en_tl_q:
+            self.tl_write_cfg()
+        if s["en_tl"] and not self.en_tl_q:
+            self.tl_write_pwm_en(1)
+        self.cntr_en_tl_q |= s["cntr_en_tl"]
+        self.en_tl_q |= s["en_tl"]
 
     # pwm_monitor.sv:69-84
     def _phase_config_changed(self):
@@ -154,12 +175,10 @@ class MasterChecker:
 
     def _mon_step(self, s, p):
         c = self.c
-        active = 1 if (self.afr or s.get("cntr_en", 0) or self.cntr_en_seen) else 0
-        if s.get("cntr_en", 0):
-            self.cntr_en_seen = 1
+        active = self.mcfg_active
         item = None
         if active and s["start_cntr"]:                            # :137-143
-            self.m_cd, self.m_res = c["clk_div"], c["dc_resn"]
+            self.m_cd, self.m_res = self.mcfg_cd, self.mcfg_res
             self._phase_config_changed()
             self.m_mon = 1
         else:
@@ -287,6 +306,7 @@ class MasterChecker:
         return e, action, synced_now
 
     def step(self, s):
+        self._tl_step(s)
         it = self._mon_step(s, s["pwm"])
         if it is None:
             return None
@@ -300,15 +320,17 @@ class MasterChecker:
 class EarlgreyChecker:
     SETTLE = 2  # eg pwm_scoreboard.sv:24
 
-    def __init__(self, cfg, active_from_reset=True, csr_update_skip=True):
+    def __init__(self, cfg, csr_update_skip=True):
         self.c = dict(cfg)
         c = self.c
-        self.afr = active_from_reset
         # monitor (eg pwm_monitor.sv:27-36)
         self.m_cnt = 0
         self.m_act = 0
         self.m_prev = 0
-        self.cntr_en_seen = 0
+        self.mcfg_active = 0   # <- PWM_EN bit, after csr_wr returns (eg base_vseq:51-56)
+        self.mcfg_res = 0      # <- DcResn, after csr_update returns (eg base_vseq:27-35)
+        self.en_tl_q = 0
+        self.cntr_en_tl_q = 0
         # scoreboard initial values (eg pwm_scoreboard.sv:28-43): no reset() of these
         self.channel_en = 0
         self.invert = 0
@@ -336,23 +358,31 @@ class EarlgreyChecker:
         if upd((c["phase_delay"], c["blink_en"], c["htbt_en"]) != (0, 0, 0)):
             self.pd, self.htbt_en, self.blink_en = c["phase_delay"], c["htbt_en"], c["blink_en"]
         self.invert = c["invert"]                                    # :134-140
-        self.cd, self.res = c["clk_div"], c["dc_resn"]               # cfg :125-132
         self.n_compared = 0
         self.n_ignored = 0
         self.err = False
-        self.tl_write_pwm_en(c["en"])  # separable step (order vs cfg irrelevant: disjoint state)
 
-    def tl_write_pwm_en(self, en):  # eg pwm_scoreboard.sv:106-123
+    def tl_write_cfg(self):  # eg pwm_scoreboard.sv:125-132 (+ monitor resolution, eV:32-34)
+        self.cd, self.res = self.c["clk_div"], self.c["dc_resn"]
+        self.mcfg_res = self.c["dc_resn"]
+
+    def tl_write_pwm_en(self, en):  # eg pwm_scoreboard.sv:106-123; channel_en otherwise unused
         self.channel_en = en
         if en:
             self.bst = 0
+        self.mcfg_active = en          # eg base_vseq:54 (monitor cfg.active)
+
+    def _tl_step(self, s):
+        if s["cntr_en_tl"] and not self.cntr_en_tl_q:
+            self.tl_write_cfg()
+        if s["en_tl"] and not self.en_tl_q:
+            self.tl_write_pwm_en(1)
+        self.cntr_en_tl_q |= s["cntr_en_tl"]
+        self.en_tl_q |= s["en_tl"]
 
     def _mon_step(self, s, p):  # eg pwm_monitor.sv:26-67
         c = self.c
-        gate = 1 if (self.afr or s.get("cntr_en", 0) or self.cntr_en_seen) else 0
-        if s.get("cntr_en", 0):
-            self.cntr_en_seen = 1
-        active = c["en"] and gate  # monitor cfg.active <- set_ch_enables (eg base_vseq:51-56)
+        active = self.mcfg_active  # monitor cfg.active <- set_ch_enables (eg base_vseq:51-56)
         if not active:
             self.m_cnt = 0
             self.m_act = 0
@@ -369,7 +399,7 @@ class EarlgreyChecker:
                 it["inactive_cnt"] = self.m_cnt
                 it["period"] = (self.m_cnt + self.m_act) & M32
                 it["duty_cycle"] = self._dc(it)
-                r = c["dc_resn"]  # monitor cfg.resolution (set_cfg_reg :32-34)
+                r = self.mcfg_res  # monitor cfg.resolution (set_cfg_reg :32-34)
                 per = s32(it["period"])
                 q = per // (2 ** (r + 1)) if per >= 0 else -((-per) // (2 ** (r + 1)))
                 pc = (q * (2 ** (16 - (r - 1)))) & M32
@@ -487,6 +517,7 @@ class EarlgreyChecker:
         return e, action
 
     def step(self, s):
+        self._tl_step(s)
         it = self._mon_step(s, s["pwm"])
         if it is None:
             return None
@@ -494,8 +525,47 @@ class EarlgreyChecker:
         return {"item": it, "exp": e, "action": action}
 
 
-def _normalise(cfg, trace):
-    """Accept (cfg dict, list of dicts) or a tools/trace.py Trace / trace-file path."""
+def v1_tl_columns(cfg, cyc, version, active_from_reset=True):
+    """Map a v1 trace (3 columns) to the v2 inputs so that the v2 ports reproduce the v1 ports:
+       master AFR=1: en_tl = en (cfg) from cycle 0,          cntr_en_tl = 1 from cycle 0
+       master AFR=0: en_tl = en (cfg) from cycle 0,          cntr_en_tl = cntr_en
+       eg     AFR=1: en_tl = en (cfg) from cycle 0,          cntr_en_tl = 1 from cycle 0
+       eg     AFR=0: en_tl = en (cfg) & cntr_en seen so far, cntr_en_tl = 1 from cycle 0"""
+    out, seen = [], 0
+    for x in cyc:
+        ce, st, p = x[0], x[1], x[2]
+        seen |= ce
+        en = cfg["en"]
+        if active_from_reset:
+            entl, cetl = en, 1
+        elif version == "master":
+            entl, cetl = en, ce
+        else:
+            entl, cetl = en & seen, 1
+        out.append((ce, st, p, en, entl, cetl))
+    return out
+
+
+def add_tl_columns(cyc, en_skew=0, cntr_skew=0):
+    """4-column v2 trace (cntr_en, start_cntr, pwm, en) -> 6 columns: the TL-side signals rise
+    `skew` cycles before the core-domain ones (clamped at cycle 0)."""
+    n = len(cyc)
+    ce = [x[0] for x in cyc]
+    en = [x[3] for x in cyc]
+    def early(v, k):
+        r = list(v)
+        first = next((i for i, b in enumerate(v) if b), None)
+        if first is not None:
+            for i in range(max(0, first - k), n):
+                r[i] = 1
+        return r
+    entl, cetl = early(en, en_skew), early(ce, cntr_skew)
+    return [(x[0], x[1], x[2], en[i], entl[i], cetl[i]) for i, x in enumerate(cyc)]
+
+
+def _normalise(cfg, trace, version, active_from_reset):
+    """Accept (cfg dict, list) or a tools/trace.py Trace / trace-file path.  Rows may be dicts
+    or tuples of 3 (v1), 4 (v2 without TL columns: skew 0) or 6 columns."""
     if trace is None:
         tr = cfg
         if isinstance(tr, (str, bytes)) or hasattr(tr, "__fspath__"):
@@ -505,20 +575,22 @@ def _normalise(cfg, trace):
             import trace as _T
             tr = _T.read(tr)
         cfg, trace = tr.cfg, tr.cycles
-    out = []
-    for s in trace:
-        if isinstance(s, dict):
-            out.append(s)
-        else:
-            out.append({"cntr_en": s[0], "start_cntr": s[1], "pwm": s[2]})
+    rows = [tuple(s[k] for k in ("cntr_en", "start_cntr", "pwm", "en", "en_tl", "cntr_en_tl")
+                  if k in s) if isinstance(s, dict) else tuple(s) for s in trace]
+    if rows and len(rows[0]) == 3:
+        rows = v1_tl_columns(cfg, rows, version, active_from_reset)
+    elif rows and len(rows[0]) == 4:
+        rows = add_tl_columns(rows)
+    out = [dict(zip(("cntr_en", "start_cntr", "pwm", "en", "en_tl", "cntr_en_tl"), r)) for r in rows]
     return cfg, out
 
 
 def run(version, cfg, trace=None, active_from_reset=True, csr_update_skip=True):
-    """run(version, cfg_dict, list_of_dicts) or run(version, Trace_or_path)."""
-    cfg, trace = _normalise(cfg, trace)
+    """run(version, cfg_dict, rows) or run(version, Trace_or_path).  `active_from_reset` only
+    selects the v1 tie-off when 3-column rows are given."""
+    cfg, trace = _normalise(cfg, trace, version, active_from_reset)
     cls = MasterChecker if version == "master" else EarlgreyChecker
-    ck = cls(cfg, active_from_reset=active_from_reset, csr_update_skip=csr_update_skip)
+    ck = cls(cfg, csr_update_skip=csr_update_skip)
     items, log = [], []
     for k, s in enumerate(trace):
         r = ck.step(s)

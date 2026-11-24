@@ -21,7 +21,7 @@ Last updated: 2026-11-23.
 | D2 | 2026-11-23 | OpenTitan SPI Host, PATTGEN and CSRNG follow PWM. | Generalisation on the same IPs as the prior art. |
 | D3 | 2026-11-23 | FeSens openTPU is a secondary case study, after the OpenTitan IPs. | An accelerator design from outside the OpenTitan methodology tests whether the method transfers. |
 | D4 | 2026-11-23 | UCSB OpenTPU is excluded for now. | Recorded in `docs/RESEARCH_PLAN.md` as excluded; the plan does not state a reason. |
-| D5 | 2026-11-23 | Two PWM versions are studied: `earlgrey_1.0.0` (`lowRISC/opentitan@5f6c2406`) and `master` (`@d19cc6e4`). | Natural experiment. The scoreboard was rewritten between them (2024-12 to 2025-01). The earlier version is reported (secondhand) as the one the prior art studied, so known defects serve as a rediscovery test; the later version is the open question. |
+| D5 | 2026-11-23 | Two PWM versions are studied: `earlgrey_1.0.0` (`lowRISC/opentitan@5f6c2406`) and `master` (`@d19cc6e4`). | Natural experiment. The scoreboard was rewritten between them (2024-12 to 2025-01). The earlier version is the one the prior art cites ("release tag earlgrey_1.0.0, commit 5f6c2406", its reference [13]; verified), so known defects serve as a rediscovery test; the later version is the open question. |
 | D6 | 2026-11-23 | The spec oracle is derived from documentation only. Access list: `AGENTS.md`, Section 3.3. | Independence from the checker. A disagreement between two artifacts with a common source proves nothing. |
 | D7 | 2026-11-23 | Conformance is defined at trace level: the same per-cycle trace is given to the oracle and to the checker, and their sticky verdicts (`spec_viol`, `chk_err`) are compared. | A trace is the one object that the formal product machine, the RTL simulation and the real UVM classes can all consume, which makes replay possible. |
 | D8 | 2026-11-23 | All formal models are single-channel synthesizable SystemVerilog with one shared port list (`harness/INTERFACE.md`). | Composability in one SBY product machine with open-source tools. |
@@ -40,7 +40,7 @@ Last updated: 2026-11-23.
 |---|---|---|---|
 | P1 | `earlgrey_1.0.0` is a release **branch**, not a tag. No tag of that name exists. The pinned commit `5f6c2406` is on that branch, 424 commits behind its head as of 2026-11-23. | verified | SELF_REVIEW_01 E1; `PROVENANCE.txt` |
 | P2 | Every master regression sequence writes `PWM_EN=1` **after** the counter is enabled. A scenario that enables the channel first lies outside the regression's write order. Use `--en-wr-at` greater than `--cntr-en-at` to reproduce the regression order. | verified | SELF_REVIEW_01 E2 |
-| P3 | Every figure and quotation from arXiv:2611.26588 in this repository is secondhand (automated summary of the paper HTML): the escape counts, the tools, the commit studied, and "cannot activate new behavior". | secondhand | SELF_REVIEW_01 U4 |
+| P3 | The figures from arXiv:2611.26588 (escape counts, tools, commit studied) match the paper text. The quotation "cannot activate new behavior" does not occur in the paper; it came from an automated summary. Do not quote it. The paper also produces off-regression traces (formal counterexamples replayed as directed UVM tests), so it is not confined to regression traces. | verified | `docs/PRIOR_ART_VERIFIED.md` |
 | P4 | `DC_RESN=15` is never exercised with output checking by either regression: the functional sequences randomise `DC_RESN` in 0..14 or use the constant 1. CSR tests may write 15 without checking outputs. | verified | SELF_REVIEW_01 U2 |
 | P5 | The master PWM IP is an ipgen template (`hw/ip_templates/pwm`). The RTL in use is rendered by `scripts/setup.sh`; five rendered files were diffed against ipgen output, the remainder were not. | verified | `PROVENANCE.txt` |
 | P6 | The earlgrey scoreboard compares a `phase` field that both the monitor and the scoreboard compute from the period by the same formula; `PHASE_DELAY` enters neither side. | verified by reading (`pwm_monitor.sv:59-61`, `pwm_scoreboard.sv:436`); not yet replayed | SELF_REVIEW_01 E4 |
@@ -54,6 +54,7 @@ Last updated: 2026-11-23.
 | P14 | A 404 from the GitHub API is evidence. E1 arose from seeing a 404 for the tag and proceeding regardless. | verified | SELF_REVIEW_01 E1 |
 | P15 | The interactive shell wraps `gh`; scripts use `command gh`. | verified | lead's instructions |
 | P16 | Free disk on the reference workstation is about 5 GB. | verified (2026-11-23) | `df -h .` |
+| P17 | Never present text from a web-summary tool as a verbatim quotation; quote only from text read directly. A fabricated quotation ("cannot activate new behavior") entered three documents this way. | verified (2026-11-23) | `docs/PRIOR_ART_VERIFIED.md`; SELF_REVIEW_01 U4 |
 
 ## 4. Open questions
 
@@ -62,7 +63,7 @@ Last updated: 2026-11-23.
 | Q1 | What residual gaps does the master scoreboard have? | open | Product-machine queries under scenario v2, followed by replay. |
 | Q2 | On master, the monitor's time reference is the DUT-internal `clr_phase_cntr` (`dv/tb.sv:61`), and its `clk_div`, resolution and invert values come from the sequence. Does a fault that shifts the counter start and the output together pass the checker (oracle anchoring)? | hypothesis | A mutant with that fault, replayed through the real UVM classes. |
 | Q3 | Are the three earlgrey defects (period filter, 0%/100% skip, phase computed from period) rediscovered automatically by the formal search? | open | Counterexamples for each, replay-confirmed. |
-| Q4 | Do the figures attributed to arXiv:2611.26588 match the paper? | secondhand | Reading the paper PDF. |
+| Q4 | Do the figures attributed to arXiv:2611.26588 match the paper? | closed: the figures match; one quotation was not in the text | `docs/PRIOR_ART_VERIFIED.md` |
 | Q5 | Do the spec oracle, the checker models and the replay engine each obey the sampling convention? | open | Independent check of each deliverable against `harness/INTERFACE.md`. |
 | Q6 | Is the behaviour of the pin before `CNTR_EN` rises (v1 order) specified? | open | Triage against the documentation as legal, illegal or unspecified. |
 | Q7 | How are multi-channel behaviour and mid-run register writes brought into scope? | open | Scenario design after v2. |

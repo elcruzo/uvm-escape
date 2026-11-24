@@ -6,8 +6,16 @@ Files:
   `read_verilog -sv -formal; prep`).
 * `pwm_checker_model.py` is the stdlib Python port of the same checkers. Use
   `run(version, cfg, trace)` or `run(version, Trace|path)`.
-* `xcheck/xcheck.py` and `xcheck/xcheck_tb.sv` cross-check the Python port against the SV
-  port, using Verilator 5.
+* `xcheck/xcheck.py` and `xcheck/xcheck_tb.sv` (generated) cross-check the Python port against
+  the SV port, using Verilator 5. `xcheck/v1ref/` holds the frozen v1 ports used for the v1
+  equivalence proof.
+* `xcheck/v2_rtl_sweep.py` runs the Python ports on real-RTL v2 traces.
+
+Ports:
+
+* SV parameters: `SMALL_ARITH`, `DEBUG_DC`, `CSR_UPDATE_SKIP` (default 1, 1, 1).
+* Inputs: the INTERFACE.md port list plus `en_tl` and `cntr_en_tl` (v2). `en` and `cntr_en`
+  are per-cycle core-domain signals that the checker does not read.
 
 Sources (citations below use these prefixes):
 
@@ -18,7 +26,7 @@ Sources (citations below use these prefixes):
 | `mS` / `eS` | `.../dv/env/pwm_scoreboard.sv` |
 | `mV` / `eV` | `.../dv/env/seq_lib/pwm_base_vseq.sv` |
 | `mT` / `eT` | `.../dv/tb.sv` |
-| `CU` | `third_party/opentitan/hw/dv/sv/csr_utils/csr_utils_pkg.sv` (master) |
+| `CU` | `third_party/opentitan/hw/dv/sv/csr_utils/csr_utils_pkg.sv` (master; the earlgrey commit has the same skip at :135) |
 | `DM` | `hw/dv/sv/dv_utils/dv_macros.svh` (both commits) |
 
 Nothing under `spec/` was read.
@@ -58,55 +66,152 @@ This follows the binding "Sampling convention" in `harness/INTERFACE.md`.
 
 ## 2. Monitor configuration comes from the testbench
 
-| item | master | earlgrey |
+The monitor's configuration is set by the sequence, not by the DUT. The table lists each
+monitor cfg field, which register write sets it, and when.
+
+| monitor cfg field | master: set by / when | earlgrey: set by / when |
 |---|---|---|
-| `cfg.clk_div`, `cfg.resolution` | `set_cfg_reg` (`mV`:83-89), equal to CFG | `resolution` only (`eV`:32-34) |
-| `cfg.invert` | `set_ch_invert` (`mV`:108-110) | `eV`:46-48 |
-| `cfg.active` | **CNTR_EN** (`mV`:88) | **PWM_EN bit** (`eV`:51-56) |
+| `clk_div` | `set_cfg_reg` **before** the CFG `csr_update` (`mV`:83-95) | (no such field) |
+| `resolution` | same (`mV`:84) | `set_cfg_reg` **after** the CFG `csr_update` returns (`eV`:31-34) |
+| `active` | same, `= CntrEn` (`mV`:88) | `set_ch_enables`, **after** the PWM_EN `csr_wr` returns, `= enables[ii]` (`eV`:52-55) |
+| `invert` | `set_ch_invert`, after the INVERT `csr_wr` (`mV`:107-110) | after the INVERT `csr_wr` (`eV`:45-48) |
 | `start_cntr` | DUT-internal `clr_phase_cntr` (`mT`:61) | none: `pwm_if` has no `start_cntr` (`eT`:55) |
 | monitor clock | `clk_core` (`mT`:61) | **TL bus clock `clk`** (`eT`:55) |
 
-The ports read the monitor's `clk_div`, `resolution` and `invert` from the static config inputs.
+* The master monitor never sees PWM_EN. `set_ch_enables` only performs the `csr_wr`
+  (`mV`:113-116).
+* The earlgrey monitor's only link to PWM_EN is `cfg.active`.
+* In the ports, every monitor cfg field that a TL write sets is updated at the rise of the
+  corresponding `*_tl` input:
+  * master `clk_div`, `resolution` and `active` at `cntr_en_tl`;
+  * earlgrey `resolution` at `cntr_en_tl` and `active` at `en_tl`.
+* `invert` is static, because INVERT is written before the counter.
+* Approximation: in the original these assignments come a few TL cycles before (master) or after
+  (earlgrey) the scoreboard sees the address phase.
+  * master: `active`, `clk_div` and `resolution` are only consumed when `start_cntr` fires.
+    That happens after the core-domain CFG change, which is later than the TL address phase.
+  * earlgrey: the late `active` only shortens the first, ignored item (`eS`:238).
+  * earlgrey: the late `resolution` only affects items emitted between the two moments, and
+    there are none unless `pwm` toggles before the PWM_EN write.
 
-`cfg.active` is controlled by the parameter `ACTIVE_FROM_RESET`:
+## 3. Scoreboard start-up state and TL writes
 
-* 1 (default): active from the first post-reset cycle.
-* 0: active from the first cycle with `cntr_en=1`, which is the latest point consistent with
-  "writes strictly before `cntr_en` rises".
-* For earlgrey, `active` is also gated by `en`.
+### 3.1 The reset branch never runs (audit D1): accepted
 
-## 3. TL writes (INTERFACE v1 order) and the scoreboard initial state
+This conclusion rests on code reading. It has not been executed: the replay engine holds
+`rst_n` low from time 0, so it cannot decide this.
 
-The order is duty_cycle, blink_param, pwm_param, invert, pwm_en, cfg. These writes run after
-the scoreboard's reset branch (`mS`:410-431). Earlgrey has no reset branch; it uses the field
-initialisers at `eS`:28-43.
+The reading:
 
-**master**
+1. `rst_n` starts as X.
+   * `clk_rst_if` drives `rst_n` from `o_rst_n`. `o_rst_n` is an uninitialised `logic`
+     (`hw/dv/sv/common_ifs/clk_rst_if.sv`:38).
+   * `set_active` only sets `drive_rst_n` (:183-191).
+2. Reset is first asserted with a nonblocking assignment.
+   * The first assertion comes from the test sequence: `dv_base_vseq::pre_start` →
+     `dut_init` → `apply_reset` (`hw/dv/sv/dv_lib/dv_base_vseq.sv`:61-64,76-100).
+   * In `clk_rst_if.apply_reset` (:279-311) this is `o_rst_n <= 1'b0`, after a random
+     `#(0..clk_period)` delay.
+   * So `rst_n` is X for the whole active region of time 0, and goes to 0 at the earliest in
+     the NBA region of time 0.
+3. `cfg.under_reset` is still 0 at time 0.
+   * Its declared value is 0 (`dv_base_env_cfg.sv`:31).
+   * It only becomes 1 in `reset_asserted()` (:265-268), which is called by
+     `dv_base_scoreboard::monitor_reset` (`dv_base_scoreboard.sv`:32-48).
+   * `monitor_reset` first sees `!rst_n` as X, takes the `else @(rst_n)` branch, and only sets
+     `under_reset` after `rst_n` has changed.
+   * The same holds at the earlgrey commit (`git show 5f6c2406:hw/dv/sv/dv_lib/dv_base_scoreboard.sv`:27-36).
+4. `compare_trans` is already blocked before reset is asserted.
+   * It is forked from `pwm_scoreboard::run_phase` at time 0 (`mS`:97-113).
+   * It evaluates `if (!cfg.under_reset)` (`mS`:341) in the time-0 active region, sees 0, and
+     blocks in `item_fifo[channel].get()` (`mS`:343).
+5. Nothing wakes it during reset.
+   * The master monitor produces no item while `rst_n` is low (`mM`:122-124).
+   * The scoreboard's `reset()` (`mS`:272-279) only flushes the FIFO and does not unblock `get`.
+   * After reset, the first item arrives with `under_reset == 0`, and the task takes the normal
+     path for the rest of the test.
+   * **So `mS`:410-431 (the else-branch) never executes in a single-reset test.**
+6. The skip is real in both commits. `csr_update` returns without writing when
+   `!csr.needs_update()`:
+   * master: `CU`:137;
+   * earlgrey: `git show 5f6c2406:hw/dv/sv/csr_utils/csr_utils_pkg.sv`:135.
 
-| write | effect | modelled |
+   `set_duty_cycle` uses `csr_update` (`mV`:122-123).
+
+The ports now default to `CSR_UPDATE_SKIP=1` in both versions (SV parameter, and Python
+`csr_update_skip=True`). The master ports previously assumed the reset-branch value 0x7fff.
+
+**True initial values of every master scoreboard variable** (declarations `mS`:31-51), and
+whether the reset branch would have produced something different:
+
+| variable | declaration (true start-up value) | reset branch | differs observably? |
+|---|---|---|---|
+| `regwen` | 0 (:32) | 1 | no. Write gating uses the RAL mirror `gmv(ral.regwen.regwen)` (:145), reset 1; the variable is only updated (:154) and never read for gating |
+| `next_cfg`, `phase_cfg` | `'0` (ClkDiv 0, DcResn 0, CntrEn 0) | ClkDiv 0x8000, DcResn 7, CntrEn untouched | no. The CFG write loads ClkDiv/DcResn because CntrEn goes 0→1 in both cases (:182). Before that write no item can arrive, since the monitor is inactive (§2) |
+| `channel_en` | 0 | 0 | no |
+| `invert` | 0 | 0 | no (written before the counter) |
+| `first_activation` | 1 | 1 | no |
+| `synchronized` / `prev_item` | 0 / null | not touched | no |
+| `blink_state` | CycleA | CycleA | no |
+| `blink_cnt` | 0 | 0 | no |
+| `ignore_state_change` | 4 (SettleTime) | 4 | no |
+| `int_dc` | 0 | 0x7fff | no. Overwritten with `duty_cycle.A` by the PWM_EN write (:167) before any use; it is only read when `channel_en && BlinkEn && HtbtEn` (:525-542) |
+| `channel_param` | 0 (no initialiser, packed `bit` struct) | 0 | no. A skipped PWM_PARAM write means all fields are 0 |
+| `duty_cycle` | **A = B = 0** (no initialiser) | 0x7fff / 0x7fff | **yes, when DUTY_CYCLE is skipped (`dc_a == dc_b == 0x7fff`)** |
+| `blink` | 0 | 0 | no. A skipped BLINK_PARAM write means X = Y = 0 |
+
+### 3.2 Static writes (before the counter, v1 and v2)
+
+DUTY_CYCLE, BLINK_PARAM and PWM_PARAM use `csr_update` and are skipped when equal to the
+mirror. INVERT uses `csr_wr`. Their scoreboard copies are taken directly from the static inputs:
+
+* master: `mS`:223-228, 231-236, 210-220, 201-207.
+* earlgrey: `eS`:160-185, 142-158, 134-140, including `blink_cnt = X` at `eS`:184.
+
+With `CSR_UPDATE_SKIP=1`, both ports use A = B = 0 when `dc_a == dc_b == 0x7fff`. A skipped
+BLINK_PARAM or PWM_PARAM write equals the declaration values, so those need no special handling.
+
+### 3.3 CFG and PWM_EN writes: `cntr_en_tl` / `en_tl` (INTERFACE v2)
+
+The rise of each TL-side input marks the cycle in which the scoreboard processes the TL write in
+`process_tl_access` (address phase). The core-domain inputs `en` and `cntr_en` are **not read by
+either checker port**: they belong to the DUT model.
+
+| trigger | master scoreboard state | master monitor state | earlgrey scoreboard state | earlgrey monitor state |
+|---|---|---|---|---|
+| rise of `cntr_en_tl` (CFG, CNTR_EN=1) | `phase_cfg` ← (ClkDiv, DcResn) if `phase_cfg.CntrEn` was 0; `first_activation=1`; `synchronized=0`; `prev_item=null` (`mS`:177-199) | cfg `clk_div`, `resolution`, `active=1` (`mV`:83-89) | `channel_cfg` ← (ClkDiv, DcResn) (`eS`:125-132) | cfg `resolution` (`eV`:32-34) |
+| rise of `en_tl` (PWM_EN=1) | `channel_en=1`; if it was 0: `blink_cnt=X`, `blink_state=CycleA`, `int_dc=A`; `ignore_state_change=4` (`mS`:158-175) | **none** (`mV`:113-116) | `channel_en` (**never read by the predictor**), `blink_state=CycleA` (`eS`:106-123) | cfg `active=1` (`eV`:54) |
+| `en`, `cntr_en` (core domain) | none | none | none | none |
+
+Details:
+
+* Both TL events of a cycle are applied **before** that cycle's monitor sample.
+* When both rise in the same cycle, CFG is applied first. The two writes touch disjoint
+  scoreboard state, so the order does not matter.
+* Only the first rise counts. There are no later writes in v1 or v2.
+* Master items arriving before `cntr_en_tl` are impossible, because the monitor is inactive.
+* The earlgrey predictor never consults PWM_EN (hypothesis E5). The earlgrey checker sees the
+  write only through `blink_state=CycleA` and through the monitor becoming active.
+
+**v1 tie-offs.** These are implemented by `pwm_checker_model.v1_tl_columns()` and proven
+equivalent to the frozen v1 ports in `xcheck/v1ref/` (§7):
+
+| v1 port setting | `en_tl` | `cntr_en_tl` |
 |---|---|---|
-| duty_cycle (`mS`:223-228), `csr_update` | `duty_cycle.A/B` | read from `dc_a`/`dc_b` |
-| blink_param (`mS`:231-236), `csr_update` | `blink.X/Y` | read from `blink_x`/`blink_y` |
-| pwm_param (`mS`:210-220), `csr_update` | `PhaseDelay`, `HtbtEn`, `BlinkEn` | inputs |
-| invert (`mS`:201-207), `csr_wr` | `invert` | input |
-| pwm_en (`mS`:158-175), `csr_wr` | if `en` rises: `blink_cnt=X`, `blink_state=A`, `int_dc=A`; always `ignore_state_change=4` | **separate step** `tl_pwm_en_wr`, applied in the first post-reset cycle (`en_wr_done_q`); Python `tl_write_pwm_en()` |
-| cfg (`mS`:177-199), `csr_update`, never skipped because CntrEn goes 0 to 1 | `phase_cfg <= (ClkDiv, DcResn)` (gated by CntrEn rising, `mS`:182); `first_activation=1`; `synchronized=0`; `prev_item=null` | reset values |
+| master `ACTIVE_FROM_RESET=1` | cfg `en`, constant from cycle 0 | 1 from cycle 0 |
+| master `ACTIVE_FROM_RESET=0` | cfg `en`, constant from cycle 0 | `= cntr_en` |
+| eg `ACTIVE_FROM_RESET=1` | cfg `en`, constant from cycle 0 | 1 from cycle 0 |
+| eg `ACTIVE_FROM_RESET=0` | cfg `en` & (`cntr_en` seen so far) | 1 from cycle 0 |
 
-* The pwm_en write and the cfg write touch disjoint state. Applying pwm_en after the folded cfg
-  write is therefore equivalent to the v1 order, and it can be moved for v2.
-* `csr_update` skips a write whose value equals the mirror (`CU`:137). For master, every
-  skippable value equals the scoreboard's reset-branch value, so skipping changes nothing.
+For master, this equivalence holds with `CSR_UPDATE_SKIP=0`, because the v1 master port
+predates D1. The `ACTIVE_FROM_RESET` parameter has been removed from the ports.
 
-**earlgrey**
+**Trace format.** `tools/trace.py` rows are
+`<cntr_en> <start_cntr> <pwm> [<en> [<en_tl> <cntr_en_tl>]]`. In the Python port:
 
-| write | effect | notes |
-|---|---|---|
-| duty_cycle (`eS`:160-171) | A, B | **Skipped when `{B,A}` equals the RAL reset value `0x7fff7fff` (`CSR_UPDATE_SKIP=1`).** The scoreboard then keeps its uninitialised `0/0`. |
-| blink_param (`eS`:173-185) | X, Y; `blink_cnt = X` | A skipped write (X=Y=0) is equivalent |
-| pwm_param (`eS`:142-158) | | A skipped write (all 0) is equivalent |
-| invert (`eS`:134-140) | | |
-| pwm_en (`eS`:106-123) | if `en`: `blink_state = CycleA` | separate step |
-| cfg (`eS`:125-132) | `channel_cfg <= ClkDiv, DcResn` (not gated) | |
+* 3-column rows are v1 and use `v1_tl_columns`.
+* 4-column rows (`run_rtl.py` v2 output) use `add_tl_columns(rows, en_skew, cntr_skew)`. The
+  TL-side rise is placed `skew` cycles before the core-domain rise; the default skew is 0.
 
 ## 4. Line-by-line mapping
 
@@ -141,6 +246,9 @@ initialisers at `eS`:28-43.
 | `mS`:372 `compare` | `mt` |
 | `mS`:375-393 | `chk`. `!mt` sets `err` (`uvm_fatal`). Then `prev` is stored, or `sync=1` |
 | `mS`:394-402 | `ign--`, `n_ignored++` |
+| `mS`:158-175 pwm_en write | `if (en_tl && !en_tl_q)` block; Python `tl_write_pwm_en` |
+| `mS`:177-199 cfg write | `if (cntr_en_tl && !cntr_en_tl_q)` block, `pc_*` registers; Python `tl_write_cfg` |
+| `mS`:31-51 declarations | `always_ff` reset branch (the reset branch `mS`:410-431 is not modelled, §3.1) |
 
 ### earlgrey monitor and scoreboard (`pwm_checker_eg.sv`, `EarlgreyChecker`)
 
@@ -201,9 +309,13 @@ initialisers at `eS`:28-43.
    * `regwen`.
 8. **Earlgrey item phase with `int` period ≥ 2^31** (signed division in `eM`:59) is treated as
    unsigned. This is unreachable in practice.
-9. **`ACTIVE_FROM_RESET`** (see §2). With `ACTIVE_FROM_RESET=1`, earlgrey's monitor `resolution`
-   already equals `dc_resn`. In the original, it is still 0 between the pwm_en write and the cfg
-   write (`eV`:32-34). This only matters if `pwm` toggles before the counter is enabled.
+9. **TL timing** (§2, §3.3).
+   * A TL write's effect on the scoreboard is applied as a single event in the core-clock
+     cycle given by the `*_tl` input. The harness chooses the skew relative to the core-domain
+     signals.
+   * The monitor-cfg assignments the sequence makes around that write are applied in the same
+     cycle.
+   * The TL clock domain itself is not modelled.
 
 ## 6. Behaviours that look like defects (HYPOTHESES, not findings)
 
@@ -248,6 +360,25 @@ Evidence key: [x] means it was reproduced with the Python port on real `pwm_core
 * **M9.** The scoreboard's `first_activation` clears on the first *expected* item with nonzero
   active time (`mS`:596-599). The monitor's clears on the first *observed* rising edge
   (`mM`:165-168). They can disagree on PhaseUnknown, but only inside the ignore window.
+* **M10 (v2: synchronized while the channel is disabled, so no settle window after PWM_EN;
+  false alarm).**
+  * In the regression order, CFG(CNTR_EN=1) comes first. The monitor starts at `start_cntr`
+    and reports idle items for the disabled channel.
+  * These match the expectation "disabled: dc = 0, PhaseUnknown" (`mS`:521-524, 596-597).
+  * After 4 ignored items the next one is compared. Because `channel_en == 0`, `mS`:391-393
+    sets `synchronized = 1`.
+  * The later PWM_EN write sets `ignore_state_change = 4` (`mS`:171), but `mS`:375 ignores it
+    once `synchronized` is 1.
+  * So the first, partial pulse cycle after enabling is compared strictly and raises
+    `uvm_fatal` at `mS`:384:
+    * the DUT has not yet asserted the output when the scoreboard (address phase) already
+      expects duty A (observed active=0 / PhaseUnknown);
+    * or the item is truncated (period mismatch).
+  * [x] On real master RTL v2 traces this is the dominant rejection cause (§7.2).
+* **M11 (D1: DUTY_CYCLE left at its reset value).** When A = B = 0x7fff, the DUTY_CYCLE
+  `csr_update` is skipped (`CU`:137, `mV`:122-123). The scoreboard then predicts duty 0
+  (`mS`:50, §3.1) while the DUT runs at 0x7fff: a false alarm, and a stuck-inactive output is
+  accepted. This rests on code reading (§3.1).
 
 ### earlgrey_1.0.0
 
@@ -298,31 +429,79 @@ Evidence key: [x] means it was reproduced with the Python port on real `pwm_core
 * **E12.** The monitor's `pwm_prev` starts at 0 and is never re-initialised (`eM`:28). With
   invert=1, the first sample is seen as an edge. Only the first (ignored) item is affected.
 
-## 7. Cross-check (Python vs SV)
+## 7. Cross-check and real-RTL v2 runs
+
+### 7.1 Python vs SV, and v1 equivalence
 
 Run with:
-`python3 checker_models/xcheck/xcheck.py --n 1000 --rtl 150 --seed 7 [--afr 0|1]`
+`python3 checker_models/xcheck/xcheck.py --n 300 --rtl 40 --seed 21`
 
-The script needs Verilator 5. It compares, per trace and per version:
+The script needs Verilator 5. `xcheck_tb.sv` is generated by `xcheck.py --regen-tb`.
 
-* final `chk_err`
-* the cycle of the first error
-* `n_compared` and `n_ignored`
-* the full item stream: cycle, all item fields, all expectation fields, and the checked flag
+**(a) SV vs Python**, for both versions and four SV parameter sets:
 
-Stimulus classes:
+| set | `SMALL_ARITH` | `DEBUG_DC` | `CSR_UPDATE_SKIP` |
+|---|---|---|---|
+| P0 | 1 | 1 | 1 |
+| P1 | 0 | 1 | 0 |
+| P2 | 1 | 0 | 0 |
+| P3 | 0 | 0 | 1 |
 
-* ideal: a closed loop driven by the scoreboard's own expectation
-* mutant: ideal traces with bit flips, stretches and extra `start_cntr` pulses
-* random
-* real master and eg RTL traces, plus mutants of them
+* `clk_div` is drawn up to 7 (15% of configs). The `SMALL_ARITH=1` sets are skipped when
+  `clk_div > 3`.
+* `dc_a = dc_b = 0x7fff` is drawn 12% of the time, so both skip settings are exercised.
+* Compared per run: final `chk_err`, first-error cycle, `n_compared`, `n_ignored`, and the
+  full item stream (cycle, item fields, expectation fields, checked flag). The earlgrey debug
+  duty cycle is tallied separately.
+* Stimulus: v1 and v2 closed-loop ideal, mutant and random traces, plus real master/eg RTL
+  traces in v1 and v2 (TL skew 0 to 8) and their mutants.
+
+**(b) v1 equivalence.** Each v1 trace is mapped through `v1_tl_columns` for each
+(version, `ACTIVE_FROM_RESET`). Two checks:
+
+* new SV (master P1, eg P0) equals the frozen v1 SV;
+* new Python equals the frozen v1 Python.
 
 Results:
 
-| run | trace-runs | items | disagreements |
+| run | (a) agree | (a) items | (b) agree |
 |---|---|---|---|
-| seed 7, `ACTIVE_FROM_RESET=1` | 6894 | 275,397 | 0 |
-| seed 11, `ACTIVE_FROM_RESET=0` | 2646 | 104,220 | 0 |
+| seed 21, n=300, rtl=40 | 39604/39604 runs | 1,427,490 | 3688/3688 |
 
-In the seed 7 run, the earlgrey debug duty_cycle differed in 3 items, where the double-precision
-rounding differs from exact rounding. This field is not used by `chk_err`.
+The earlgrey debug duty-cycle differed in 0 items. In earlier v1-only runs (seed 7: 6894/6894
+runs, 275,397 items) it differed in 3 items, where double-precision rounding differs from
+exact rounding. This field is not used by `chk_err`.
+
+### 7.2 Python master port on real master RTL, v2
+
+Run with:
+`python3 checker_models/xcheck/v2_rtl_sweep.py --per-cell 25 --seed 5`
+
+Setup:
+
+* 1500 cycles per trace.
+* `cntr_en_at` 6 to 14; PWM_EN written 1 to 80 cycles after `cntr_en`.
+* `en_tl` and `cntr_en_tl` rise `skew` cycles before the core-domain rise.
+* Configs are random within each mode: `clk_div` ≤ 3, `dc_resn` ≤ 3.
+
+Accepted / total:
+
+| mode | skew 0 | skew 2 | skew 4 | skew 8 |
+|---|---|---|---|---|
+| plain | 23/25 | 18/25 | 23/25 | 22/25 |
+| blink | 23/25 | 20/25 | 18/25 | 19/25 |
+| heartbeat | 19/25 | 21/25 | 21/25 | 23/25 |
+
+All 50 rejections are `uvm_fatal` at `mS`:384 (the only master rejection point):
+
+| count | situation at the fatal | mismatching fields |
+|---|---|---|
+| 38 | synchronized before enable (M10); observed PhaseUnknown / active 0 vs expected duty A. 35 of these hit the first item after enable; 3 hit items 4, 7 and 14 | active, inactive, phase |
+| 8 | synchronized (M10); first item after enable is a truncated pulse cycle | period, active |
+| 2 | synchronized; later item, active 0 observed vs expected nonzero | active, inactive |
+| 1 | unsynchronized; resync (`mS`:358-364) on this item, then mismatch | active, inactive |
+| 1 | synchronized; expected PhaseUnknown, observed a pulse (heartbeat) | active, inactive, phase |
+
+Every one is a candidate checker false alarm or a port error; none has been filtered. The same
+sweep on the earlgrey port with eg RTL (15 per cell) accepted 177/180. The 7 rejections are all
+`eS`:251 `uvm_error` with active/inactive mismatches (6 heartbeat, 1 blink).

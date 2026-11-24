@@ -1,19 +1,24 @@
 #!/usr/bin/env python3
-"""Self-check: SV oracle (spec/pwm_spec_oracle.sv) vs Python model (spec/pwm_spec_model.py).
+"""Self-check of spec/pwm_spec_oracle.sv (Icarus Verilog) against spec/pwm_spec_model.py.
 
-For each parameter set and each random config it:
-  1. drives the SV oracle (Icarus Verilog) with the Python-predicted pin waveform (None -> random
-     bit) and requires spec_viol == 0 at the end of the trace;
-  2. requires the oracle's per-cycle (exp_valid, exp_pwm) to equal the Python model exactly;
-  3. flips one pin bit at a random spec-determined cycle t >= E and requires spec_viol == 1.
-For latency-range builds (LAT_MIN < LAT_MAX) it checks that every in-range latency is accepted
-and that out-of-range latencies (where distinguishable) are rejected.
+1. Per parameter set and random configuration, the following traces are generated:
+   1.1 ACCEPT: for every enabled hypothesis h, a pin trace that follows h's determined values
+       (don't-care cycles filled from the default reading or at random). Required: spec_viol == 0.
+   1.2 FLIP: an ACCEPT trace with one bit inverted at a cycle the envelope determines.
+       Required: spec_viol == 1 with first violating cycle == the flipped cycle.
+   1.3 MIX: a trace that follows hypothesis h1 up to the first cycle where h1 and h2 disagree and
+       h2 afterwards (matches neither as a whole); the result is counted.
+   1.4 RANDOM: a uniformly random pin trace.
+2. For every trace, SV and Python must agree on: the per-cycle (exp_valid, exp_pwm) sequence,
+   spec_viol, req_viol, silent_viol and silent_id.
+3. A tools/trace.py round trip checks judge_trace().
 
 Usage: python3 spec/test_oracle_equiv.py [--n N] [--seed S]
 """
 from __future__ import annotations
 
 import argparse
+import importlib.util
 import os
 import random
 import shutil
@@ -25,30 +30,33 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import pwm_spec_model as M  # noqa: E402
 
+SV_PARAMS = ("LAT_MIN", "LAT_MAX", "FALL_MODE", "EN_LAT", "EN_CHANGE_DC", "HB_DWELL2",
+             "ALIGN_FREE_RUN", "CHECK_CFG_STABLE", "STRICT")
+
 TB = r"""
 `timescale 1ns/1ps
 `default_nettype none
 module tb;
-  parameter int LAT_MIN = 2, LAT_MAX = 2, FALL_MODE = 0, WRAP_MODE = 0, HB_EQ_MODE = 0,
-                BLINK_START_DELAY = 0;
-  parameter bit CHECK_IDLE = 1, CHECK_IDLE_INV = 1, EN_CHANGE_DC = 1;
-  parameter int EN_LAT = 1;
+  parameter int LAT_MIN = 2, LAT_MAX = 2, FALL_MODE = 0, EN_LAT = 1;
+  parameter bit EN_CHANGE_DC = 1, HB_DWELL2 = 1, ALIGN_FREE_RUN = 1, CHECK_CFG_STABLE = 1,
+                STRICT = 0;
   reg clk = 0, rst_n = 0;
   reg [15:0] clk_div, phase_delay, dc_a, dc_b, blink_x, blink_y;
   reg [3:0] dc_resn;
   reg en, invert, blink_en, htbt_en, cntr_en, start_cntr, pin;
-  wire spec_viol, exp_pwm, exp_valid;
-  wire [24:0] req_viol;
+  wire spec_viol, silent_viol, exp_pwm, exp_valid;
+  wire [25:0] req_viol;
+  wire [6:0] silent_id;
   pwm_spec_oracle #(.LAT_MIN(LAT_MIN), .LAT_MAX(LAT_MAX), .FALL_MODE(FALL_MODE),
-    .WRAP_MODE(WRAP_MODE), .HB_EQ_MODE(HB_EQ_MODE), .BLINK_START_DELAY(BLINK_START_DELAY),
-    .CHECK_IDLE(CHECK_IDLE), .CHECK_IDLE_INV(CHECK_IDLE_INV), .EN_LAT(EN_LAT),
-    .EN_CHANGE_DC(EN_CHANGE_DC)) dut (
+    .EN_LAT(EN_LAT), .EN_CHANGE_DC(EN_CHANGE_DC), .HB_DWELL2(HB_DWELL2),
+    .ALIGN_FREE_RUN(ALIGN_FREE_RUN), .CHECK_CFG_STABLE(CHECK_CFG_STABLE), .STRICT(STRICT)) dut (
     .clk(clk), .rst_n(rst_n), .clk_div(clk_div), .dc_resn(dc_resn), .en(en), .invert(invert),
     .phase_delay(phase_delay), .blink_en(blink_en), .htbt_en(htbt_en), .dc_a(dc_a), .dc_b(dc_b),
     .blink_x(blink_x), .blink_y(blink_y), .cntr_en(cntr_en), .start_cntr(start_cntr), .pwm(pin),
-    .spec_viol(spec_viol), .req_viol(req_viol), .exp_pwm(exp_pwm), .exp_valid(exp_valid));
+    .spec_viol(spec_viol), .req_viol(req_viol), .silent_viol(silent_viol),
+    .silent_id(silent_id), .exp_pwm(exp_pwm), .exp_valid(exp_valid));
   always #5 clk = ~clk;
-  integer fd, fo, rc, ntest, i, t, n, e, b, ev;
+  integer fd, fo, rc, ntest, i, t, n, b, ev, cv;
   integer v[0:15];
   initial begin
     fd = $fopen(`STIM, "r");
@@ -56,25 +64,23 @@ module tb;
     rc = $fscanf(fd, "%d", ntest);
     start_cntr = 0;
     for (i = 0; i < ntest; i = i + 1) begin
-      rc = $fscanf(fd, "%d %d %d %d %d %d %d %d %d %d %d %d %d",
-                   v[0], v[1], v[2], v[3], v[4], v[5], v[6], v[7], v[8], v[9], v[10], e, n);
+      rc = $fscanf(fd, "%d %d %d %d %d %d %d %d %d %d %d %d",
+                   v[0], v[1], v[2], v[3], v[4], v[5], v[6], v[7], v[8], v[9], v[10], n);
+      rc = $fscanf(fd, "%d %d %d", cv, b, ev);
       @(negedge clk);
-      rst_n = 0; cntr_en = 0; pin = 0;
-      clk_div = v[0]; dc_resn = v[1]; en = v[2]; invert = v[3]; phase_delay = v[4];
+      rst_n = 0; cntr_en = 0; pin = 0; en = ev[0];
+      clk_div = v[0]; dc_resn = v[1]; invert = v[3]; phase_delay = v[4];
       blink_en = v[5]; htbt_en = v[6]; dc_a = v[7]; dc_b = v[8]; blink_x = v[9]; blink_y = v[10];
-      rc = $fscanf(fd, "%d %d", b, ev);   // line 0 values; en during reset = en(0)
-      en = ev[0];
       @(negedge clk); @(negedge clk);
-      // Sampling convention (INTERFACE.md): inputs hold line-t values during cycle t; the
-      // oracle consumes them at the rising edge ending cycle t.
+      // INTERFACE.md sampling: line t is applied during cycle t and consumed at its ending edge.
       for (t = 0; t < n; t = t + 1) begin
-        if (t > 0) rc = $fscanf(fd, "%d %d", b, ev);
-        rst_n = 1; cntr_en = (t >= e); pin = b[0]; en = ev[0];
+        if (t > 0) rc = $fscanf(fd, "%d %d %d", cv, b, ev);
+        rst_n = 1; cntr_en = cv[0]; pin = b[0]; en = ev[0];
         #1;
         if (!exp_valid) $fwrite(fo, "-"); else $fwrite(fo, "%0d", exp_pwm);
         @(negedge clk);
       end
-      $fwrite(fo, "\nV %0d %h\n", spec_viol, req_viol);
+      $fwrite(fo, "\nV %0d %h %0d %h\n", spec_viol, req_viol, silent_viol, silent_id);
     end
     $fclose(fo);
     $finish;
@@ -83,76 +89,50 @@ endmodule
 """
 
 PARAM_SETS = [
-    dict(),                                   # defaults
-    dict(WRAP_MODE=1),
+    dict(),
+    dict(STRICT=1),
     dict(FALL_MODE=1),
-    dict(HB_EQ_MODE=1),
-    dict(HB_EQ_MODE=2),
-    dict(BLINK_START_DELAY=1),
-    dict(LAT=3),
-    dict(CHECK_IDLE=0, CHECK_IDLE_INV=0),
-    dict(DYN_EN=1),                           # per-cycle en (v2-style), defaults
-    dict(DYN_EN=1, EN_CHANGE_DC=0),
-    dict(DYN_EN=1, EN_CHANGE_DC=0, EN_LAT=2, BLINK_START_DELAY=1),
+    dict(LAT_MIN=3, LAT_MAX=3),
+    dict(LAT_MIN=1, LAT_MAX=3),
+    dict(HB_DWELL2=0, ALIGN_FREE_RUN=0),
+    dict(EN_CHANGE_DC=0, EN_LAT=2),
+    dict(CHECK_CFG_STABLE=0),
 ]
-
-
-def rand_en_seq(rng: random.Random, n: int) -> list[int]:
-    t1 = rng.randint(0, n // 2)
-    seq = [0] * t1 + [1] * (n - t1)
-    if rng.random() < 0.4:                    # a disable / re-enable episode
-        a = rng.randint(t1, n - 1)
-        b = rng.randint(a, min(n, a + 80))
-        for t in range(a, b):
-            seq[t] = 0
-    return seq
-
-
-def req_mask(ids: list[str]) -> int:
-    return sum(1 << (int(x[4:]) - 1) for x in ids)
+SCENARIOS = ["v1", "dyn_en", "drop"]
 
 
 def rand_cfg(rng: random.Random) -> dict:
     roll = rng.random()
-    if roll < 0.08:
-        R = 15
-    elif roll < 0.15:
-        R = rng.randint(4, 6)
-    else:
-        R = rng.randint(0, 3)
+    R = 15 if roll < 0.06 else (rng.randint(4, 6) if roll < 0.14 else rng.randint(0, 3))
     sh = 15 - R
     unit = 1 << sh
     nb = 1 << (R + 1)
 
     def val() -> int:
         if R >= 4 and rng.random() < 0.7:
-            return rng.randint(0, 40) * unit + rng.randint(0, unit - 1)   # early in the cycle
+            return rng.randint(0, 40) * unit + rng.randint(0, unit - 1)
         return rng.randint(0, 0xFFFF)
 
     cfg = dict(clk_div=rng.randint(0, 3), dc_resn=R, en=int(rng.random() < 0.9),
                invert=rng.randint(0, 1), phase_delay=val(),
-               blink_en=int(rng.random() < 0.6), htbt_en=int(rng.random() < 0.6),
-               dc_a=val(), dc_b=val(), blink_x=rng.randint(0, 3),
-               blink_y=rng.randint(0, 3))
+               blink_en=int(rng.random() < 0.7), htbt_en=int(rng.random() < 0.6),
+               dc_a=val(), dc_b=val(), blink_x=rng.randint(0, 3), blink_y=rng.randint(0, 3))
     if cfg["blink_en"] and cfg["htbt_en"]:
         k = rng.random()
         cfg["blink_y"] = max(0, rng.randint(1, max(1, nb // 3)) * unit - 1 + rng.randint(-1, 1))
-        if k < 0.15:                                   # overflow / saturation
-            cfg["dc_a"] = 0xFFFF - rng.randint(0, 2) * unit - rng.randint(0, unit)
+        if k < 0.15:
             cfg["dc_b"] = 0xFFFF - rng.randint(0, unit)
-            cfg["dc_a"] = max(0, min(cfg["dc_a"], cfg["dc_b"]))
-        elif k < 0.3:                                  # underflow
-            cfg["dc_a"] = rng.randint(0, 2) * unit + rng.randint(0, unit)
+            cfg["dc_a"] = min(cfg["dc_b"], 0xFFFF - rng.randint(0, 2) * unit - rng.randint(0, unit))
+        elif k < 0.3:
             cfg["dc_b"] = rng.randint(0, unit) // 2
-            cfg["dc_a"] = max(cfg["dc_a"], cfg["dc_b"])
-        elif k < 0.4:                                  # A == B
+            cfg["dc_a"] = max(cfg["dc_b"], rng.randint(0, 2) * unit + rng.randint(0, unit))
+        elif k < 0.38:
             cfg["dc_b"] = cfg["dc_a"]
         elif R >= 4:
             cfg["dc_a"] = rng.randint(0, 6) * unit
             cfg["dc_b"] = rng.randint(0, 20) * unit
-    for k in ("dc_a", "dc_b", "phase_delay"):
-        cfg[k] = max(0, min(0xFFFF, cfg[k]))
-    cfg["blink_y"] = max(0, min(0xFFFF, cfg["blink_y"]))
+    for key in ("dc_a", "dc_b", "phase_delay", "blink_y"):
+        cfg[key] = max(0, min(0xFFFF, cfg[key]))
     if rng.random() < 0.05:
         cfg["dc_a"] = 0
     if rng.random() < 0.05:
@@ -162,7 +142,26 @@ def rand_cfg(rng: random.Random) -> dict:
 
 def n_cycles_for(cfg: dict) -> int:
     pulse = (cfg["clk_div"] + 1) << (cfg["dc_resn"] + 1)
-    return int(min(700, max(120, 12 * pulse)))
+    return int(min(600, max(120, 12 * pulse)))
+
+
+def stimulus(rng: random.Random, cfg: dict, n: int, scen: str):
+    e = rng.randint(0, 6)
+    ce = [int(t >= e) for t in range(n)]
+    en = [cfg["en"]] * n
+    if scen == "dyn_en":
+        t1 = rng.randint(0, n // 2)
+        en = [0] * t1 + [1] * (n - t1)
+        if rng.random() < 0.4:
+            a = rng.randint(t1, n - 1)
+            for t in range(a, min(n, a + rng.randint(1, 80))):
+                en[t] = 0
+    elif scen == "drop":
+        f = rng.randint(e + 3, max(e + 4, n // 2))
+        g = f + rng.randint(1, 12)
+        for t in range(f, min(n, g)):
+            ce[t] = 0
+    return ce, en
 
 
 def build(tmp: str, params: dict) -> str:
@@ -170,43 +169,36 @@ def build(tmp: str, params: dict) -> str:
     with open(tbf, "w") as f:
         f.write(TB)
     exe = os.path.join(tmp, "sim_" + "_".join(f"{k}{v}" for k, v in sorted(params.items())))
-    pargs = []
-    for k, v in params.items():
-        if k == "DYN_EN":
-            continue
-        if k == "LAT":
-            pargs += [f"-Ptb.LAT_MIN={v}", f"-Ptb.LAT_MAX={v}"]
-        elif k in ("LAT_MIN", "LAT_MAX"):
-            pargs += [f"-Ptb.{k}={v}"]
-        else:
-            pargs += [f"-Ptb.{k}={v}"]
+    pargs = [f"-Ptb.{k}={v}" for k, v in params.items() if k in SV_PARAMS]
     stim = os.path.join(tmp, "stim.txt")
     out = os.path.join(tmp, "out.txt")
-    subprocess.run(["iverilog", "-g2012", "-o", exe, f"-DSTIM=\"{stim}\"", f"-DOUT=\"{out}\"",
-                    *pargs, os.path.join(HERE, "pwm_spec_oracle.sv"), tbf], check=True)
+    cp = subprocess.run(["iverilog", "-g2012", "-o", exe, f"-DSTIM=\"{stim}\"",
+                         f"-DOUT=\"{out}\"", *pargs, os.path.join(HERE, "pwm_spec_oracle.sv"),
+                         tbf], capture_output=True, text=True)
+    if cp.returncode != 0:
+        print(cp.stderr)
+        raise SystemExit("iverilog failed")
     return exe
 
 
-def run_sim(tmp: str, exe: str, tests):
+KEYS = ("clk_div", "dc_resn", "en", "invert", "phase_delay", "blink_en", "htbt_en",
+        "dc_a", "dc_b", "blink_x", "blink_y")
+
+
+def run_sim(tmp: str, exe: str, tests: list) -> list:
     stim = os.path.join(tmp, "stim.txt")
     out = os.path.join(tmp, "out.txt")
-    keys = ("clk_div", "dc_resn", "en", "invert", "phase_delay", "blink_en", "htbt_en",
-            "dc_a", "dc_b", "blink_x", "blink_y")
     with open(stim, "w") as f:
         f.write(f"{len(tests)}\n")
-        for cfg, e, pins, ens in tests:
-            f.write(" ".join(str(cfg[k]) for k in keys) + f" {e} {len(pins)}\n")
-            if ens is None:
-                ens = [cfg["en"]] * len(pins)
-            f.write("\n".join(f"{b} {x}" for b, x in zip(pins, ens)) + "\n")
+        for cfg, ce, pins, en in tests:
+            f.write(" ".join(str(cfg[k]) for k in KEYS) + f" {len(pins)}\n")
+            f.write("\n".join(f"{c} {b} {x}" for c, b, x in zip(ce, pins, en)) + "\n")
     subprocess.run(["vvp", "-n", exe], check=True, stdout=subprocess.DEVNULL)
+    lines = open(out).read().split("\n")
     res = []
-    with open(out) as f:
-        lines = f.read().split("\n")
     for i in range(len(tests)):
-        exp = lines[2 * i]
-        _, viol, req = lines[2 * i + 1].split()
-        res.append((exp, int(viol), int(req, 16)))
+        _, sv, rq, si, sid = lines[2 * i + 1].split()
+        res.append((lines[2 * i], int(sv), int(rq, 16), int(si), int(sid, 16)))
     return res
 
 
@@ -214,9 +206,14 @@ def to_str(w: list) -> str:
     return "".join("-" if x is None else str(x) for x in w)
 
 
+def fill(rng, primary, default):
+    return [x if x is not None else (d if d is not None else rng.randint(0, 1))
+            for x, d in zip(primary, default)]
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--n", type=int, default=300, help="random configs per parameter set")
+    ap.add_argument("--n", type=int, default=60, help="configs per (parameter set, scenario)")
     ap.add_argument("--seed", type=int, default=1)
     args = ap.parse_args()
     rng = random.Random(args.seed)
@@ -226,109 +223,104 @@ def main() -> int:
         for ps in PARAM_SETS:
             exe = build(tmp, ps)
             tests, meta = [], []
-            for _ in range(args.n):
-                cfg = rand_cfg(rng)
-                full = dict(cfg, **ps)
-                e = rng.randint(0, 6)
-                n = n_cycles_for(cfg)
-                ens = rand_en_seq(rng, n) if ps.get("DYN_EN") else None
-                exp = M.expected_waveform(full, n, e, ens)
-                pins = [rng.randint(0, 1) if x is None else x for x in exp]
-                ce = [int(t >= e) for t in range(n)]
-                tests.append((cfg, e, pins, ens))
-                meta.append(("pass", cfg, exp, None, M.judge(full, ce, pins, ens)))
-                cand = [t for t in range(e, n) if exp[t] is not None]
-                if cand:
-                    t = rng.choice(cand)
-                    bad = list(pins)
-                    bad[t] ^= 1
-                    tests.append((cfg, e, bad, ens))
-                    meta.append(("flip", cfg, exp, t, M.judge(full, ce, bad, ens)))
+            for scen in SCENARIOS:
+                for _ in range(args.n):
+                    cfg = rand_cfg(rng)
+                    full = dict(cfg, **ps)
+                    n = n_cycles_for(cfg)
+                    ce, en = stimulus(rng, cfg, n, scen)
+                    st = M.stream(full, ce, en)
+                    dflt = [e["d"][1] if e["d"][0] else None for e in st]
+                    hm = M.hyp_mask(M._cfg(full))
+                    hyps = [h for h in range(M.NH) if hm[h]] if not ps.get("STRICT") else [0]
+                    hw = {h: [e["s"][h][1] if e["s"][h][0] else None for e in st] for h in hyps}
+                    for h in hyps:
+                        src = dflt if ps.get("STRICT") else hw[h]
+                        pins = fill(rng, src, dflt)
+                        tests.append((cfg, ce, pins, en))
+                        meta.append(("accept", full, ce, pins, en, None))
+                    # flip on an accepted trace
+                    h = rng.choice(hyps)
+                    pins = fill(rng, dflt if ps.get("STRICT") else hw[h], dflt)
+                    exp = M.judge(full, ce, pins, en)["exp"]
+                    cand = [t for t in range(n) if exp[t] is not None]
+                    if cand:
+                        t = rng.choice(cand)
+                        bad = list(pins)
+                        bad[t] ^= 1
+                        tests.append((cfg, ce, bad, en))
+                        meta.append(("flip", full, ce, bad, en, t))
+                    # mixed trace: h1 then h2
+                    if len(hyps) > 1:
+                        h1, h2 = rng.sample(hyps, 2)
+                        a1, a2 = hw[h1], hw[h2]
+                        t1 = next((t for t in range(n) if a1[t] is not None and
+                                   a2[t] is not None and a1[t] != a2[t]), None)
+                        if t1 is not None:
+                            mix = fill(rng, a1[:t1 + 1] + a2[t1 + 1:], dflt)
+                            tests.append((cfg, ce, mix, en))
+                            meta.append(("mix", full, ce, mix, en, None))
+                    rnd = [rng.randint(0, 1) for _ in range(n)]
+                    tests.append((cfg, ce, rnd, en))
+                    meta.append(("random", full, ce, rnd, en, None))
             res = run_sim(tmp, exe, tests)
+            cnt = {k: 0 for k in ("accept", "flip", "mix", "random")}
+            mix_rej = rnd_rej = sil = 0
             fails = 0
-            n_pass = n_flip = n_dc = n_det = 0
-            for (kind, cfg, exp, t, (pyids, pyfirst)), (sv_exp, viol, req) in zip(meta, res):
-                ok = True
-                if kind == "pass":
-                    n_pass += 1
-                    n_dc += exp.count(None)
-                    n_det += len(exp) - exp.count(None)
-                    if viol != 0 or sv_exp != to_str(exp) or pyids or pyfirst is not None:
-                        ok = False
-                else:
-                    n_flip += 1
-                    if viol != 1 or req == 0 or req != req_mask(pyids) or pyfirst != t:
-                        ok = False
+            for (kind, full, ce, pins, en, ft), (sv_exp, sv, rq, si, sid) in zip(meta, res):
+                py = M.judge(full, ce, pins, en)
+                cnt[kind] += 1
+                ok = (sv_exp == to_str(py["exp"]) and sv == int(py["first_req"] is not None)
+                      and rq == py["req_mask"] and si == int(py["first_silent"] is not None)
+                      and sid == py["silent_mask"])
+                if kind == "accept" and sv != 0:
+                    ok = False
+                if kind == "flip" and (sv != 1 or py["first_req"] != ft):
+                    ok = False
+                mix_rej += kind == "mix" and sv == 1
+                rnd_rej += kind == "random" and sv == 1
+                sil += kind == "accept" and si == 1
                 if not ok:
                     fails += 1
                     if fails <= 3:
-                        print(f"  MISMATCH [{kind}] cfg={cfg} flip_t={t} viol={viol} req={req:#x} "
-                              f"py={pyids} first={pyfirst}")
-                        print(f"    py: {to_str(exp)}")
-                        print(f"    sv: {sv_exp}")
+                        cf = {k: full[k] for k in KEYS}
+                        print(f"  MISMATCH [{kind}] cfg={cf} flip={ft}")
+                        print(f"    sv: viol={sv} req={rq:#x} sil={si} sid={sid:#x}")
+                        print(f"    py: {py['req_ids']} {py['first_req']} {py['silent_ids']}"
+                              f" {py['first_silent']}")
+                        print(f"    ce={to_str(ce)}\n    en={to_str(en)}\n    pin={to_str(pins)}")
+                        print(f"    sv exp={sv_exp}\n    py exp={to_str(py['exp'])}")
             total_fail += fails
-            print(f"params {ps or 'defaults'}: {n_pass} legal traces (spec_viol==0 & exp trace "
-                  f"identical), {n_flip} single-bit flips (spec_viol==1, req_viol==Python judge()): "
-                  f"{'OK' if fails == 0 else f'{fails} FAIL'}  "
-                  f"[{n_det} determined cycles, {n_dc} don't-care]")
+            print(f"params {ps or 'defaults'}: accept {cnt['accept']} (spec_viol 0; "
+                  f"{sil} with silent_viol), flip {cnt['flip']} (rejected at the flipped cycle), "
+                  f"mix {cnt['mix']} ({mix_rej} rejected), random {cnt['random']} "
+                  f"({rnd_rej} rejected); SV==Python cycle-by-cycle: "
+                  f"{'OK' if fails == 0 else f'{fails} FAIL'}")
 
-        # Latency range build: LAT_MIN=1, LAT_MAX=3 must accept any fixed latency in range.
-        exe = build(tmp, dict(LAT_MIN=1, LAT_MAX=3, CHECK_IDLE=0, CHECK_IDLE_INV=0))
-        tests, meta = [], []
-        for _ in range(args.n // 2):
-            cfg = rand_cfg(rng)
-            cfg["en"] = 1
-            e = rng.randint(0, 6)
-            n = n_cycles_for(cfg)
-            for lat in (0, 1, 2, 3, 4):
-                exp = M.expected_waveform(dict(cfg, LAT=lat, CHECK_IDLE=0, CHECK_IDLE_INV=0),
-                                          n, e)
-                pins = [rng.randint(0, 1) if x is None else x for x in exp]
-                tests.append((cfg, e, pins, None))
-                meta.append((lat, pins))
-        res = run_sim(tmp, exe, tests)
-        acc_fail = rej = rej_possible = 0
-        for (lat, pins), (_, viol, _) in zip(meta, res):
-            if 1 <= lat <= 3:
-                acc_fail += viol != 0
-            else:
-                rej_possible += 1
-                rej += viol == 1
-        total_fail += acc_fail
-        print(f"latency range [1,3]: in-range latencies accepted: "
-              f"{'OK' if acc_fail == 0 else f'{acc_fail} FAIL'}; out-of-range (0 or 4) rejected "
-              f"in {rej}/{rej_possible} traces (rest indistinguishable, e.g. constant output)")
-        # tools/trace.py round trip: judge_trace on a written/read Trace equals judge().
-        import importlib.util
         spec = importlib.util.spec_from_file_location(
             "repo_trace", os.path.join(os.path.dirname(HERE), "tools", "trace.py"))
         TR = importlib.util.module_from_spec(spec)
         sys.modules["repo_trace"] = TR
         spec.loader.exec_module(TR)
         tr_fail = 0
-        for i in range(50):
+        for i in range(60):
             cfg = rand_cfg(rng)
-            e = rng.randint(0, 6)
             n = n_cycles_for(cfg)
-            dyn = i % 2 == 1
-            ens = rand_en_seq(rng, n) if dyn else None
-            exp = M.expected_waveform(cfg, n, e, ens)
-            pins = [0 if x is None else x for x in exp]
-            ft = None
-            cand = [t for t in range(n) if exp[t] is not None]
-            if i % 3 and cand:
-                ft = rng.choice(cand)
-                pins[ft] ^= 1
-            cyc = [(int(t >= e), int(t == e), pins[t]) + ((ens[t],) if dyn else ())
-                   for t in range(n)]
+            scen = SCENARIOS[i % 3]
+            ce, en = stimulus(rng, cfg, n, scen)
+            pins = [rng.randint(0, 1) for _ in range(n)] if i % 2 else \
+                fill(rng, M.default_waveform(cfg, ce, en), [None] * n)
+            dyn = scen == "dyn_en"
+            cyc = [(ce[t], 0, pins[t]) + ((en[t],) if dyn else ()) for t in range(n)]
             path = os.path.join(tmp, "t.trace")
             TR.write(path, TR.Trace(dict(cfg), cyc))
-            ids, first = M.judge_trace(TR.read(path))
-            if first != ft or (ft is None) != (not ids):
+            got = M.judge_trace(TR.read(path))
+            ref = M.judge(cfg, ce, pins, en)
+            if got != (ref["req_ids"], ref["silent_ids"], ref["first_req"], ref["first_silent"]):
                 tr_fail += 1
         total_fail += tr_fail
         print(f"tools/trace.py round trip (judge_trace): "
-              f"{'OK' if tr_fail == 0 else f'{tr_fail} FAIL'} (50 traces)")
+              f"{'OK' if tr_fail == 0 else f'{tr_fail} FAIL'} (60 traces)")
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
     print("EQUIV", "OK" if total_fail == 0 else f"FAILED ({total_fail})")

@@ -9,13 +9,33 @@ on which the checker is
 * **incomplete**: rejects a spec-legal trace (a false alarm)?
 
 ## Positioning vs. prior art
-*Verify the Verifier* (arXiv:2611.26588, Nov 2026) uses an LLM to cross-check **existing passing
-regression traces** of 4 OpenTitan IPs (figures below are secondhand, from an automated summary
-of the paper, not yet checked against the PDF: PWM 15/24, PATTGEN 8/16, SPI Host 14/16, CSRNG 4/12 confirmed
-escapes), using JasperGold to confirm LLM-generated assertions. Its own stated limitation: "the framework
-cannot activate new behavior". Our contribution is the complement: the checker itself is the artifact
-under verification, the stimulus space is searched exhaustively within a bound, and the search is not
-restricted to mutants or to regression traces.
+*Verify the Verifier* (arXiv:2611.26588v1, 19 Nov 2026) uses an LLM to cross-check **existing passing
+regression traces** of 4 OpenTitan IPs against the documentation, turns each anomaly into
+assertions, and uses JasperGold to qualify them (counterexample on the mutant, non-vacuous proof
+on the reference RTL). Each counterexample is replayed as a directed UVM test. On a benchmark of
+68 candidate escapes built from BugGen mutants it confirms 41 (PWM 15/24, PATTGEN 8/16,
+SPI Host 14/16, CSRNG 4/12) and reproduces 36 in simulation with the scoreboard passing
+(verified against the paper text, `docs/PRIOR_ART_VERIFIED.md`). Its stated scope limit:
+"Activating a non-activated mutant would require new stimulus, which is outside the scope of this
+work: the framework inspects the regression tests the team already runs." Its off-regression
+traces are counterexamples to anomaly-derived assertions on a supplied mutant. Our contribution
+is the complement: the checker itself is the artifact under verification, its acceptance set is
+searched exhaustively within a bound against a fixed oracle, and the search does not start from
+a mutant or from a regression trace.
+
+Differentiation that survives the verified reading:
+
+1. The checker is modelled formally and is itself the object of search; the prior art has no
+   formal model of the scoreboard.
+2. No mutant is required: the search ranges over all pin behaviours within the bound, not over
+   counterexamples to assertions on a supplied mutant.
+3. Both directions are searched: acceptance of forbidden behaviour and rejection of permitted
+   behaviour; the prior art addresses the first only.
+4. A search that finds nothing yields a bounded guarantee for the stated configuration space.
+5. The oracle is fixed in advance and audited, not generated per anomaly by an LLM.
+
+Under item 2, the production of traces outside the regression is NOT by itself a point of
+novelty, because the prior art also produces off-regression directed tests.
 
 ## Platforms
 | Priority | Platform | Role |
@@ -51,9 +71,11 @@ see docs/SELF_REVIEW_01.md):
 
 ## Two checker versions (natural experiment)
 * `earlgrey_1.0.0` — commit lowRISC/opentitan@5f6c2406 on the earlgrey_1.0.0 release *branch*
-  (not a tag), reported (secondhand) as the version the prior-art paper studied. Its
+  (not a tag). The prior-art paper cites it as "release tag earlgrey_1.0.0, commit 5f6c2406"
+  (its reference [13]; verified). Its
   scoreboard only compares items whose period matches the prediction and whose active/inactive
-  counts are non-zero (the paper's "skips 0%/100%, discards period mismatches"). Its `phase` field
+  counts are non-zero (the paper: "skips pulses with 0% and 100% duty cycles, and silently
+  discards any pulse whose period differs from the expected one"). Its `phase` field
   is compared but is computed from the period on both sides, so PHASE_DELAY is never checked.
 * `master` (lowRISC/opentitan@d19cc6e4) — scoreboard rewritten Dec 2024–Jan 2025; it now compares
   phase and does not filter on period. The paper's PWM ground truth therefore does **not** describe

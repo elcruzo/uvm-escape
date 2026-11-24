@@ -1,0 +1,25 @@
+# Negative control: the bound 8 is violated at step 9; every engine must report FAIL.
+[tasks]
+z3
+yices
+bitwuzla
+boolector
+
+[options]
+mode bmc
+depth 30
+expect fail
+
+[engines]
+z3: smtbmc z3
+yices: smtbmc yices
+bitwuzla: smtbmc bitwuzla
+boolector: smtbmc boolector
+
+[script]
+read -formal counter.sv
+chparam -set LIMIT 8 counter
+prep -top counter
+
+[files]
+counter.sv

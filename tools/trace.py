@@ -1,8 +1,11 @@
 """Canonical trace format shared by every tool in this repo.
 
 key=value config lines, a line '---', then one line per core-clock cycle after reset release:
-'<cntr_en> <start_cntr> <pwm> [<en>]'. The optional 4th column is PWM_EN.EN_0.q in the core domain
-(v2 scenario); when absent, `en` is the static cfg value written before the counter (v1).
+'<cntr_en> <start_cntr> <pwm> [<en> [<en_tl> <cntr_en_tl>]]'. The optional 4th column is
+PWM_EN.EN_0.q in the core domain (v2 scenario); when absent, `en` is the static cfg value written
+before the counter (v1). The optional 5th/6th columns (checker models only) rise in the cycle the
+UVM scoreboard processes the PWM_EN=1 / CFG(CNTR_EN=1) TL write (address phase; at or before the
+core-domain rise).
 """
 from __future__ import annotations
 import dataclasses, pathlib
@@ -53,4 +56,6 @@ def show(tr: Trace, start=0, end=None) -> str:
     rows = [("cntr_en", 0), ("start  ", 1), ("pwm    ", 2)]
     if cyc and len(cyc[0]) > 3:
         rows.append(("en     ", 3))
+    if cyc and len(cyc[0]) > 5:
+        rows += [("en_tl  ", 4), ("cntr_tl", 5)]
     return "\n".join(name + " " + "".join(str(c[i]) for c in cyc) for name, i in rows)

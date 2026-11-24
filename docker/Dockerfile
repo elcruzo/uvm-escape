@@ -67,12 +67,15 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/oss-c
     PYTHONDONTWRITEBYTECODE=1
 
 # Non-root default user. docker/run.sh overrides the UID/GID with the caller's.
-# /work, /work/.venv and /work/build exist as mount points (see docker/run.sh).
+# /work is the mount point for the repository. /work/.venv and /work/build are
+# deliberately absent from the image: a directory present in the image at a volume
+# mount path is copied, with its ownership, into an empty named volume on first use,
+# which would override the ownership docker/run.sh assigns to its volumes.
 RUN userdel -r ubuntu 2>/dev/null || true \
  && groupadd --gid 1000 tool \
  && useradd --uid 1000 --gid 1000 --create-home --shell /bin/bash tool \
- && mkdir -p /work/.venv /work/build \
- && chown -R tool:tool /work
+ && mkdir -p /work \
+ && chown tool:tool /work
 
 LABEL org.opencontainers.image.title="tapeout-toolchain" \
       org.opencontainers.image.description="Yosys, SymbiYosys, SMT solvers, Verilator, Icarus Verilog, Python" \
