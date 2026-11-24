@@ -127,6 +127,54 @@ class Pwm:
     def bench_timeout(self, c, cyc):
         return False
 
+    def matched(self, c, cyc, rp):
+        """Is some violating line carried by a matched item? Violating lines: the lines the oracle
+        reports as first violation when the trace is judged again from a copy in which every
+        earlier violating line is replaced by the value all surviving readings agree on is not
+        available from the oracle's interface; this script therefore repeats the elimination loop
+        of spec/pwm_spec_model.judge (non-strict) and intersects over the parameter sets."""
+        S = self.S
+        sets = [{}] if self.v == "master" else [{}, dict(LAT=1, EN_LAT=0)]
+        cfg0 = dict(self.T.CFG_DEFAULT); cfg0.update(c["cfg"])
+        ce, pw, en = [x[0] for x in cyc], [x[2] for x in cyc], [x[3] for x in cyc]
+        bad_all = None
+        for prm in sets:
+            p = S._cfg(dict(cfg0, **prm)); st = S.stream(p, ce, en); hm = S.hyp_mask(p)
+            alive = [(j, h) for j in range(p["LAT_MAX"] - p["LAT_MIN"] + 1) for h in range(S.NH) if hm[h]]
+            bad = set()
+            for t in range(len(ce)):
+                keep = [(j, h) for (j, h) in alive if t - j < 0 or not st[t - j]["s"][h][0] or st[t - j]["s"][h][1] == pw[t]]
+                if keep:
+                    alive = keep
+                else:
+                    bad.add(t)
+            bad_all = bad if bad_all is None else bad_all & bad
+        inv = c["cfg"]["invert"]
+        for t in sorted(bad_all):
+            rising = cyc[t][2] != inv and (t == 0 or cyc[t - 1][2] == inv)
+            carrier = next((d for k, d in rp["dec"] if k > t or (k == t and rising)), None)
+            if carrier == "M":
+                return True
+        return False
+
+    def subbeat(self, c, cyc, base):
+        """Pin equal to the baseline pin delayed by one clock (or early by P - 1) from one pulse
+        period after PWM_EN + 2, the three other columns equal, CLK_DIV >= 1."""
+        if c["cfg"]["clk_div"] < 1 or any((a[0], a[1], a[3]) != (b[0], b[1], b[3]) for a, b in zip(cyc, base)):
+            return False
+        P = (c["cfg"]["clk_div"] + 1) << (c["cfg"]["dc_resn"] + 1)
+        e = c["sched"]["en_wr_at"] + 2
+        pm, pb, n, lo = [x[2] for x in cyc], [x[2] for x in base], len(cyc), e + P
+        if pm[e:] == pb[e:] or lo >= n:
+            return False
+        for d in range(1, P):                       # the smallest delay decides, as in the pipeline
+            if all(pm[i] == pb[i - d] for i in range(lo, n)):
+                return d == 1
+        for k in range(1, P):
+            if lo < n - k and all(pm[i] == pb[i + k] for i in range(lo, n - k)):
+                return P - k == 1
+        return False
+
 
 class Pattgen:
     def __init__(self, version, scratch):
@@ -188,6 +236,12 @@ class Pattgen:
             return "none"
         return "covering" if tail[0] else "later"
 
+    def matched(self, c, cyc, rp):
+        return True          # one item per pattern, compared and matched (covering != "none")
+
+    def subbeat(self, c, cyc, base):
+        return False
+
     def race(self, c, cyc):
         pol = c["cfg"]["polarity"]
         prev = (0, 0, 0, 0)
@@ -204,9 +258,9 @@ class Pattgen:
 
 # ---------------------------------------------------------------------------------------------
 def decide(is_base, activated, own, base):
-    """Decision table of docs/SCALE_PLAN.md, Section 5.4 (label revision 2), written separately
+    """Decision table of docs/SCALE_PLAN.md, Section 5.4 (label revision 3), written separately
     from tools/scale/label.py. own / base: dicts with keys viol, silent, cal_clean, verdict,
-    order_ok, race, timeout, cov."""
+    order_ok, race, timeout, cov, matched, subbeat, n_items."""
     def base_label(b):
         if b["verdict"] not in ("ACCEPT", "REJECT"):
             return "excluded:invalid"
@@ -218,14 +272,14 @@ def decide(is_base, activated, own, base):
             return "excluded:rtl_spec_violation"
         if b["verdict"] == "ACCEPT":
             return "agreed_legal"
-        return "rejected_unflagged" if b["silent"] else "false_alarm"
+        return "rejected_unflagged" if b["silent"] else "false_alarm_candidate"
     if is_base:
         return base_label(own)
     if not activated:
         return "not_activated"
     bl = base_label(base)
     if bl != "agreed_legal":
-        return {"excluded:rtl_spec_violation": "excluded:baseline_unclean", "false_alarm": "excluded:baseline_rejected",
+        return {"excluded:rtl_spec_violation": "excluded:baseline_unclean", "false_alarm_candidate": "excluded:baseline_rejected",
                 "rejected_unflagged": "excluded:baseline_rejected"}.get(bl, "excluded:baseline_excluded")
     if own["verdict"] not in ("ACCEPT", "REJECT"):
         return "excluded:invalid"
@@ -235,11 +289,17 @@ def decide(is_base, activated, own, base):
         return "seq_not_producible"
     if not own["viol"]:
         return {"ACCEPT": "agreed_legal", "REJECT": "rejected_unflagged"}[own["verdict"]]
+    if own["subbeat"]:
+        return "m_subbeat"
     if own["race"]:
         return "excluded:race_dependent"
     if own["verdict"] == "REJECT":
         return "detected"
-    return {"covering": "escape_covering", "later": "escape_later", "none": "accepted_uncompared"}[own["cov"]]
+    if not own["n_items"]:
+        return "accepted_no_item"
+    if own["cov"] == "none":
+        return "accepted_uncompared"
+    return "escape_matched" if own["matched"] else "escape_unmatched"
 
 
 def main():
@@ -313,8 +373,8 @@ def main():
         c = cfgs[camp][r["cfg_id"]]
         row = dict(campaign=camp, run_id=r["run_id"], stored_label=r["label"])
         try:
-            if r["trace_sha256"] is None:
-                row.update(status="not re-derivable", note=f"record invalid: {r['invalid']}")
+            if r["trace_sha256"] is None or r["flags"].get("init_dependent"):
+                row.update(status="not re-derivable", note=f"record invalid: {r['invalid'] or 'trace depends on an uninitialised register'}")
                 rows.append(row); continue
             stored = unpack_body(traces[camp][(r["cfg_id"], r["trace_sha256"])])
             row["integrity_sha256"] = hashlib.sha256(ip.text(c, stored).encode()).hexdigest() == r["trace_sha256"]
@@ -332,9 +392,13 @@ def main():
             def facts(cy, tag):
                 viol, reqs, first, silent, cal = ip.oracle(c, cy)
                 rp = ip.replay(c, cy, scratch / f"{tag}{j}.trace.txt")
-                cmpv = ip.covering(c, cy, first, rp) if (viol and rp["verdict"] == "ACCEPT") else None
+                acc = viol and rp["verdict"] == "ACCEPT"
+                cmpv = ip.covering(c, cy, first, rp) if acc else None
+                mt = ip.matched(c, cy, rp) if acc and cmpv != "none" and rp.get("n_items") else None
+                sbt = ip.subbeat(c, cy, base_cyc) if cy is not base_cyc and cy != base_cyc else False
                 return dict(viol=viol, reqs=reqs, first=first, silent=bool(silent), cal_clean=cal, verdict=rp["verdict"],
                             order_ok=rp["order_ok"], race=ip.race(c, cy), timeout=ip.bench_timeout(c, cy), cov=cmpv,
+                            matched=mt, subbeat=sbt, n_items=rp.get("n_items"),
                             n_compared=rp.get("n_compared"))
             own = facts(cyc, "o")
             base = own if r["design"] == "base" else facts(base_cyc, "p")

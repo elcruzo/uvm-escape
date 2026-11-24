@@ -1,10 +1,14 @@
 # SCALE_PLAN: from four case studies to a labelled corpus of checker decisions
 
-Date: 2026-11-24. Author: scale agent (subagent of the lead). Revision 2, after the adversarial
-audit `docs/AUDIT_SCALE_PILOT.md` (verdict: fit to scale after the listed corrections). Revision 1
-is kept as `results/scale_pilot/SCALE_PLAN_revision1.md.txt`; the changes are listed in Section 13.
-Status: design with a completed pilot at revision 2 (`docs/RESULTS_SCALE_PILOT.md`); revision 2 is
-not re-audited; stages 2 and 3 not started.
+Date: 2026-11-24. Author: scale agent (subagent of the lead). Revision 3, after the re-audit
+`docs/AUDIT_SCALE_PILOT_02.md` (verdict on revision 2: fit after 13 listed corrections). Revisions
+1 and 2 are kept as `results/scale_pilot/SCALE_PLAN_revision1.md.txt` and `_revision2.md.txt`; the
+changes are listed in Sections 13 and 14. **Revision 3 is unaudited.** Status: design with a pilot
+re-labelled at label revision 3 (`docs/RESULTS_SCALE_PILOT.md`, data `pilot_v2_r3`). The
+10^5-record stage is **not started and not pre-registered**; the batch driver written for it
+(`tools/scale/campaign.py`, revision 3) and the runner `tools/scale/run_stage_1e5.sh` have never
+been executed. Sections 5.4, 5.5, 8 and 9 are superseded where Section 14 says so; Sections 2, 7
+and 11 report measurements of `pilot_v2` and are unchanged, except the behaviour count below.
 
 Evidence labels follow `AGENTS.md`, Section 3.1. Every number is measured in the pilot `pilot_v2`
 and carries its source, or is marked **projection** with its basis. Working name of the product:
@@ -77,8 +81,11 @@ Measured (verified, `results/scale_pilot/summary_pilot_v2.json`):
 | PATTGEN earlgrey, G-YOS | 300 | 300 | 192 | 107 | 108 |
 | Total | 2430 | 2426 | 1538 | 835 | 888 |
 
-"Never activated" includes the mutants that are invalid in every run (Section 5.3). The behaviour
-counts are per campaign; behaviours shared between campaigns are not merged. Build per mutant:
+"Never activated" includes the mutants that are invalid in every run or in part (at revision 3:
+889 = 863 equal to the baseline in every run, 18 invalid in every run, 8 invalid in part). The
+behaviour counts of the table are per campaign: 835 in total. Merged over the two generators of an
+IP version, which share their configurations, the corpus has **703 distinct behaviours** (212,
+168, 166, 157), and 1537 activated mutants after the initial-value control. Build per mutant:
 0.4 to 2.2 s (G-SRC: sv2v and iverilog), 0.13 to 0.31 s (G-YOS). G-SRC candidate counts for the IPs
 not piloted (text enumeration only): SPI Host 1330 and 1369, CSRNG 1642 and 2269.
 
@@ -174,9 +181,10 @@ item emitted after the violation line, or on it by a rising-edge item (`docs/RES
 item 3); PATTGEN, the first item published on or after the violation line. PATTGEN publishes one
 item per pattern, and the per-item decision is derived from the published order and `n_compared`.
 
-`escape_covering` is the only label that says the scoreboard compared the violating behaviour and
-passed it. `escape_later` says the violation lay in an ignored item and legal behaviour was
-compared afterwards. The two are reported separately and are never summed without saying so.
+Superseded at label revision 3 (Section 14): the split by the item that carries the first
+violation does not say whether violating behaviour was compared (in 228 of 350 `escape_later` runs
+a later violating line is carried by a matched item; `docs/AUDIT_SCALE_PILOT_02.md`, Section 5.2).
+The two sentences that stood here are withdrawn.
 
 ### 5.5 Denominators
 
@@ -341,3 +349,49 @@ candidate.
 | R10 | "Direct counterpart" removed; legitimate comparison stated (1) |
 | R11 | Projections in distinct evaluations; expanded size 7.7 to 9.9 kB per run; bytes not a measure of evidence (1, 6, 7) |
 | R12 | Re-derivation extended to the earlgrey campaigns and the G-YOS campaigns of both versions; still by the pipeline's author (9) |
+
+## 14. Revision 3: label revision 3, controls and the state of the 10^5-record stage
+
+### 14.1 Changes against revision 2 (`docs/AUDIT_SCALE_PILOT_02.md`, Section 10)
+
+| Item | Change | Status |
+|---|---|---|
+| C1, C2 | Accepted violations with a comparison at or after the first violation are split by whether ANY violating line is carried by a matched item: `escape_matched` / `escape_unmatched` (PWM). The reading of `escape_covering` / `escape_later` is withdrawn | applied |
+| C3 | PATTGEN: `escape_matched` means "the one item of the pattern was compared and matched; the item does not carry the violation"; compared mismatching items stored as `X` | applied |
+| C4 | Relation of every activated run to its baseline; label `m_subbeat` for the one-clock pin delay at `CLK_DIV >= 1` (class M-SUBBEAT, refuted as an escape class by `docs/AUDIT_E05.md`, Section 2.2): in D1 only, in no escape count | applied |
+| C5 | Initial-value control: x-state probe at reset release, deposit of a seeded random value and of its complement on the uninitialised registers, `excluded:invalid` for a run whose trace changes. Replaces the order-permutation control K9, which cannot fail | applied to the pilot by `relabel.py`; the inline version of `campaign.py` is unexecuted |
+| C6 | S with the interval of S; the pooled D0 ratio with its own interval (behaviours weighted by multiplicity) | applied |
+| C7, C10 | 703 distinct behaviours and 4301 distinct D0 traces merged per IP version; composition of the never-activated set | applied |
+| C8 | PWM strata `<mode>_ph0` with `PHASE_DELAY` = 0; for earlgrey the stage draws half of its configurations from them. All 24 PWM pilot configurations of both versions have a non-zero `PHASE_DELAY`, which the earlgrey sequences never write | implemented; no run exists |
+| C9 | Baseline rejections of unmodified earlgrey PWM RTL under non-zero `PHASE_DELAY`: false-alarm candidates, handed to the lead | stated in the results document |
+| C11 | `accepted_no_item` as a label of its own | applied |
+| C12, C13 | Rates printed from the exact ratio; `stats.py` hash in the manifest | applied |
+
+### 14.2 Labels of a mutant run at revision 3 (replaces rows 7 to 12 of Section 5.4)
+
+After rows 1 to 6: specification violation and M-SUBBEAT tag: `m_subbeat`; race flag:
+`excluded:race_dependent`; real REJECT: `detected`; ACCEPT without any monitor item:
+`accepted_no_item`; ACCEPT with no compared item at or after the first violation:
+`accepted_uncompared`; otherwise `escape_matched` or `escape_unmatched`. Row 1 also covers a run
+whose trace depends on an uninitialised register. Baseline: `false_alarm_candidate` replaces
+`false_alarm`. Denominators of Section 5.5: `m_subbeat` runs are in D1 only.
+
+### 14.3 Controls at revision 3 (replaces K9; adds K10)
+
+K9: initial-value control (Section 14.1, C5). K10: no run with the M-SUBBEAT tag carries an
+escape, accepted or detected label. Outcomes: `docs/RESULTS_SCALE_PILOT.md`, Sections 3.3, 3.4, 3.6.
+
+### 14.4 The 10^5-record stage: what exists and what does not
+
+| Item | State on 2026-11-24 |
+|---|---|
+| Design | G-SRC, every candidate, four campaigns (345, 346, 269, 270 mutants), 96 configurations per mutant (PWM master: 3 strata x 32; PWM earlgrey: 6 strata x 16, three of them with `PHASE_DELAY` = 0; PATTGEN: 4 strata x 24), about 118 000 mutant runs; one simulator process per run; a single simulation pass and the initial-value control; batches of 40 mutants, campaigns interleaved |
+| Pre-registration `results/scale_pilot/PREREG_STAGE_1E5.md` | NOT WRITTEN. It must fix, before the start: generators and mutant counts, the configuration draw, every denominator, the statistics, the stop rules (free disk, load, truncation), and the hash of the labelling code |
+| Driver `tools/scale/campaign.py` revision 3 (batch directories written under a temporary name and renamed; plan file that a restart must match; evaluation cache per campaign; back-off on load and disk) | WRITTEN, NEVER EXECUTED |
+| Interrupted-and-resumed test | NOT RUN |
+| Runner `tools/scale/run_stage_1e5.sh` | NEVER RUN; exits with status 5 while the pre-registration and its hash are missing |
+| Data directory `stage_1e5` | does not exist |
+| Throughput basis | Section 7 (measured with two simulation passes; the stage uses one pass plus the control, so the projection of Section 11 is an upper bound in simulation time; not re-measured) |
+
+Order of work before the stage starts: smoke run of `campaign.py`; resume test; audit of revision
+3; pre-registration written and hashed; start by the coordinator when the disk has room.

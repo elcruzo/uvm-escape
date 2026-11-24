@@ -1,0 +1,1268 @@
+{
+ "campaigns": {
+  "pattgen_eg_planted": {
+   "base_netlist_sha256": "fd2d607a210a9c0ba2af5e6fc664902e1e0fb99ebc6c02402379ffd97c84629f",
+   "cfg_tag": "cfg",
+   "complete": null,
+   "generator": "planted",
+   "generator_info": {},
+   "initial_value_control": "x-state probe at reset release; deposit of a seeded random value and of its complement",
+   "ip": "pattgen",
+   "isolation": "one simulator process per run",
+   "label_revision": 3,
+   "labelling_code_sha256": null,
+   "n_configs": 24,
+   "n_distinct_evaluations": 140,
+   "n_mutants": 6,
+   "n_runs": 168,
+   "pipeline_code": {
+    "files": {
+     "campaign.py": "b3ca287a216bbdcfaabda44f83f3a3d51c48b357cbaf05412a66fb718c5c4cb7",
+     "check_baseline.py": "4e3f180a06ac8c6c1878cd29ff8e89a3eee00325963f59a73a82740ef02dc47f",
+     "gen_src.py": "9317271f6a2caef563c4d3c0d8ec7f8b8b8fbf2fdad6ec942197af50d3321866",
+     "gen_yosys.py": "c0249208da10ffdbf2cf43c3080326f005649f97bf2c8dbd0e2d98ef8f27e3d1",
+     "label.py": "ef2de117b58798f78aefebe7ab4b8edec963d018fad8da8e2c8caf2f59e3c859",
+     "rederive.py": "a632cc8a7545cccecde112d1a6c7954295496ee804c1ab3842ee32ef08b9ee11",
+     "scale_lib.py": "2c1d8ba5386f37d0c3cb31b0d5f9893891a05e6a6140240e070bc431103cfc52",
+     "stats.py": "56e832b5c0bc67989fb9da1ba2b9befcf849d38092ca8798f9008e6039ca12ac",
+     "tb/pattgen_batch_tb.v": "887fd59950a270edfadec01b8c0dc2b90689418d71a30b25c930e90b747e2dc2",
+     "tb/pwm_batch_tb.v": "5ffc940ffd819b6ccb8e02bdf33ff3191ed50913b92c74f0f144d3caf917a61b"
+    },
+    "tree_sha256": "451e0a06a28286522ca0ddec2f46065c1253824687648e7a97c5c7ff0dae8a01"
+   },
+   "relabel": {
+    "pipeline_code": {
+     "files": {
+      "campaign.py": "078f1c8ed6d4b773966d6d5fc4c38743048d9591f3650bf01f2be8583863dae5",
+      "check_baseline.py": "4e3f180a06ac8c6c1878cd29ff8e89a3eee00325963f59a73a82740ef02dc47f",
+      "gen_src.py": "9317271f6a2caef563c4d3c0d8ec7f8b8b8fbf2fdad6ec942197af50d3321866",
+      "gen_yosys.py": "c0249208da10ffdbf2cf43c3080326f005649f97bf2c8dbd0e2d98ef8f27e3d1",
+      "label.py": "d2cb0749761f9313d3bee16619c94d933ba14f25d3560eec6d7c4a011b888b8e",
+      "rederive.py": "588936b557b8b318316da1423d01d8ac1f1befcb0bd1f5811b31d98539671ee9",
+      "relabel.py": "ec7fb7fc6b245b28125f604aa2be82c5934fe6bc69e197f654475384d6644b85",
+      "run_stage_1e5.sh": "96fb15c73369238b4ce9717c464e5fa33014e2ee4e66847555aa3b011bbe6ab7",
+      "scale_lib.py": "9c6ff10f17ac88caac1c7bc081fa99d1401d25881a969a70718de9ad8ed8b5f1",
+      "stats.py": "b59efd9199008d6bff2e23c83a3b0d2d6742ffc7eeade15fbd994328ceba6577",
+      "tb/pattgen_batch_tb.v": "9ae8521aea1cf1e93142a791c97356bdc1ff02af69d00f0221447344330b0626",
+      "tb/pwm_batch_tb.v": "6dbc4874f732ef1c6f86d1812ff97ad8770857e013b9a0383740b27409af3ec0"
+     },
+     "tree_sha256": "81a88cf32cd5c6626a962da6874029bd23a44fceba61112192ee1be5aacc1e49"
+    },
+    "simulation": "initial-value control only",
+    "wall_seconds": 15.7
+   },
+   "relabelled_from": "pilot_v2",
+   "replay_binary_sha256": "45e3cbded873e4c39a7c0cc1bcea4757c45f0ed74bb345e05b032aa65499af98",
+   "repo_commit": "db00cab43287219bd7d7da804717ff382c69e405",
+   "seed": "20261124",
+   "source_sha256": {
+    "pattgen_batch_tb.v": "887fd59950a270edfadec01b8c0dc2b90689418d71a30b25c930e90b747e2dc2",
+    "pattgen_chan.sv": "e937199b7f00ca39a5b0e65b72d1e2409af6af7841ab66874bfbe681cb15d47d",
+    "pattgen_core.sv": "d0eb93298adf98121925bd551149a86419cbefe6b57ea8f37eb1545252112675",
+    "pattgen_ctrl_pkg.sv": "23ce7c98636ab2adcedb171d2ab225e8662958d187f902dc47eabb11df55b5ca",
+    "pattgen_reg_pkg.sv": "fb3630df0397d0867a0d69d726e858850428b5b853e38707cfd373fb74ba5922",
+    "pattgen_rtl_wrap.sv": "6ebeeca0f8fcecbe408fd7fffd3f29f6cc86034df3c6a29bddbf8e64a67dfbeb",
+    "prim_assert.sv": "99f6d9d2fe9fcebdb8324a2e03e39da3272df84d7a0d53bf80b3a9d2b27bcbbd",
+    "prim_intr_hw.sv": "e994b6f70798e0cc04fa1c9741cd5e9dc57098411efad3f39dd01f474de9a3f2",
+    "prim_mubi_pkg.sv": "df5dad9f7800155fc13ada6ea76c68edc89238222a42e66521021c67eaf8a4cf",
+    "prim_subreg.sv": "8e370e0ca72081804b67ef53b88aad3174fd193a8acbc37ed9ee4dfecbb7cee7",
+    "prim_subreg_arb.sv": "cbd0c82f8c2009a1e1a5de606fda402882af1fdcc76b313b827ce2da90430b39",
+    "prim_subreg_pkg.sv": "a38c3243535348fb4b0e5d233c0baa89eea3588b976d8bb050c7de4a2fd09bf0"
+   },
+   "tools": {
+    "iverilog": "Icarus Verilog version 13.0 (stable) (v13_0)",
+    "python": "3.13.7",
+    "sv2v": "sv2v 0.0.13",
+    "verilator": "Verilator 5.050 2026-07-01 rev vUNKNOWN-built20260701",
+    "yosys": "Yosys 0.71+post (git sha1 5628c13240f670b97aaaca3d47940c4afb8ff572, Release, AppleClang clang++ 21.0.0.21000401)"
+   },
+   "version": "eg"
+  },
+  "pattgen_eg_src": {
+   "base_netlist_sha256": "72dbf6a71fb780338d045fea0ab8d040a8765c73d2d80eaa8cfbb7d05badb574",
+   "cfg_tag": "cfg",
+   "complete": null,
+   "generator": "src",
+   "generator_info": {
+    "candidates": 270,
+    "candidates_by_operator": {
+     "AOR": 3,
+     "CONST": 50,
+     "DROP": 30,
+     "LOR": 7,
+     "MISS": 1,
+     "NEG": 28,
+     "OBO": 14,
+     "ROR": 7,
+     "STUCK": 111,
+     "UOD": 19
+    },
+    "files": [
+     "pattgen_chan.sv",
+     "pattgen_core.sv"
+    ]
+   },
+   "initial_value_control": "x-state probe at reset release; deposit of a seeded random value and of its complement",
+   "ip": "pattgen",
+   "isolation": "one simulator process per run",
+   "label_revision": 3,
+   "labelling_code_sha256": null,
+   "n_configs": 24,
+   "n_distinct_evaluations": 1123,
+   "n_mutants": 270,
+   "n_runs": 6456,
+   "pipeline_code": {
+    "files": {
+     "campaign.py": "b3ca287a216bbdcfaabda44f83f3a3d51c48b357cbaf05412a66fb718c5c4cb7",
+     "check_baseline.py": "4e3f180a06ac8c6c1878cd29ff8e89a3eee00325963f59a73a82740ef02dc47f",
+     "gen_src.py": "9317271f6a2caef563c4d3c0d8ec7f8b8b8fbf2fdad6ec942197af50d3321866",
+     "gen_yosys.py": "c0249208da10ffdbf2cf43c3080326f005649f97bf2c8dbd0e2d98ef8f27e3d1",
+     "label.py": "ef2de117b58798f78aefebe7ab4b8edec963d018fad8da8e2c8caf2f59e3c859",
+     "rederive.py": "a632cc8a7545cccecde112d1a6c7954295496ee804c1ab3842ee32ef08b9ee11",
+     "scale_lib.py": "2c1d8ba5386f37d0c3cb31b0d5f9893891a05e6a6140240e070bc431103cfc52",
+     "stats.py": "56e832b5c0bc67989fb9da1ba2b9befcf849d38092ca8798f9008e6039ca12ac",
+     "tb/pattgen_batch_tb.v": "887fd59950a270edfadec01b8c0dc2b90689418d71a30b25c930e90b747e2dc2",
+     "tb/pwm_batch_tb.v": "5ffc940ffd819b6ccb8e02bdf33ff3191ed50913b92c74f0f144d3caf917a61b"
+    },
+    "tree_sha256": "451e0a06a28286522ca0ddec2f46065c1253824687648e7a97c5c7ff0dae8a01"
+   },
+   "relabel": {
+    "pipeline_code": {
+     "files": {
+      "campaign.py": "078f1c8ed6d4b773966d6d5fc4c38743048d9591f3650bf01f2be8583863dae5",
+      "check_baseline.py": "4e3f180a06ac8c6c1878cd29ff8e89a3eee00325963f59a73a82740ef02dc47f",
+      "gen_src.py": "9317271f6a2caef563c4d3c0d8ec7f8b8b8fbf2fdad6ec942197af50d3321866",
+      "gen_yosys.py": "c0249208da10ffdbf2cf43c3080326f005649f97bf2c8dbd0e2d98ef8f27e3d1",
+      "label.py": "d2cb0749761f9313d3bee16619c94d933ba14f25d3560eec6d7c4a011b888b8e",
+      "rederive.py": "a4c26883e6a4993bc8dab1f73a4d6eaaadf308269637d6ff6a0dd5a0908df89a",
+      "relabel.py": "ec7fb7fc6b245b28125f604aa2be82c5934fe6bc69e197f654475384d6644b85",
+      "run_stage_1e5.sh": "96fb15c73369238b4ce9717c464e5fa33014e2ee4e66847555aa3b011bbe6ab7",
+      "scale_lib.py": "9c6ff10f17ac88caac1c7bc081fa99d1401d25881a969a70718de9ad8ed8b5f1",
+      "stats.py": "b59efd9199008d6bff2e23c83a3b0d2d6742ffc7eeade15fbd994328ceba6577",
+      "tb/pattgen_batch_tb.v": "9ae8521aea1cf1e93142a791c97356bdc1ff02af69d00f0221447344330b0626",
+      "tb/pwm_batch_tb.v": "6dbc4874f732ef1c6f86d1812ff97ad8770857e013b9a0383740b27409af3ec0"
+     },
+     "tree_sha256": "077ce9d11e64eca758a546ef5a1bdd23ba2a471833670357e53f64a291dbe4d0"
+    },
+    "simulation": "initial-value control only",
+    "wall_seconds": 351.4
+   },
+   "relabelled_from": "pilot_v2",
+   "replay_binary_sha256": "45e3cbded873e4c39a7c0cc1bcea4757c45f0ed74bb345e05b032aa65499af98",
+   "repo_commit": "cb68708a1bb9da5c7df61e632d8e71bfc71a5c34",
+   "seed": "20261124",
+   "source_sha256": {
+    "pattgen_batch_tb.v": "887fd59950a270edfadec01b8c0dc2b90689418d71a30b25c930e90b747e2dc2",
+    "pattgen_chan.sv": "e937199b7f00ca39a5b0e65b72d1e2409af6af7841ab66874bfbe681cb15d47d",
+    "pattgen_core.sv": "d0eb93298adf98121925bd551149a86419cbefe6b57ea8f37eb1545252112675",
+    "pattgen_ctrl_pkg.sv": "23ce7c98636ab2adcedb171d2ab225e8662958d187f902dc47eabb11df55b5ca",
+    "pattgen_reg_pkg.sv": "fb3630df0397d0867a0d69d726e858850428b5b853e38707cfd373fb74ba5922",
+    "pattgen_rtl_wrap.sv": "6ebeeca0f8fcecbe408fd7fffd3f29f6cc86034df3c6a29bddbf8e64a67dfbeb",
+    "prim_assert.sv": "99f6d9d2fe9fcebdb8324a2e03e39da3272df84d7a0d53bf80b3a9d2b27bcbbd",
+    "prim_intr_hw.sv": "e994b6f70798e0cc04fa1c9741cd5e9dc57098411efad3f39dd01f474de9a3f2",
+    "prim_mubi_pkg.sv": "df5dad9f7800155fc13ada6ea76c68edc89238222a42e66521021c67eaf8a4cf",
+    "prim_subreg.sv": "8e370e0ca72081804b67ef53b88aad3174fd193a8acbc37ed9ee4dfecbb7cee7",
+    "prim_subreg_arb.sv": "cbd0c82f8c2009a1e1a5de606fda402882af1fdcc76b313b827ce2da90430b39",
+    "prim_subreg_pkg.sv": "a38c3243535348fb4b0e5d233c0baa89eea3588b976d8bb050c7de4a2fd09bf0"
+   },
+   "tools": {
+    "iverilog": "Icarus Verilog version 13.0 (stable) (v13_0)",
+    "python": "3.13.7",
+    "sv2v": "sv2v 0.0.13",
+    "verilator": "Verilator 5.050 2026-07-01 rev vUNKNOWN-built20260701",
+    "yosys": "Yosys 0.71+post (git sha1 5628c13240f670b97aaaca3d47940c4afb8ff572, Release, AppleClang clang++ 21.0.0.21000401)"
+   },
+   "version": "eg"
+  },
+  "pattgen_eg_yosys": {
+   "base_netlist_sha256": "acd989bfe36537bd18f9055ae302502c11384abc0deb0f8ccb81661f1e043032",
+   "cfg_tag": "cfg",
+   "complete": null,
+   "generator": "yosys",
+   "generator_info": {
+    "dut_netlist_sha256": "8b09e298411a17f12744eb8f0a6d1badd1083c3f2d96035b52509d415e1f2335",
+    "kept_ip": 1152,
+    "requested": 1200,
+    "yosys": [
+     "Raw database size: 9110",
+     "Covered 114/114 src attributes (100.00%).",
+     "Covered 47/47 wires (100.00%).",
+     "Covered 318/601 wire bits (52.91%).",
+     "Reduced database size: 1200"
+    ]
+   },
+   "initial_value_control": "x-state probe at reset release; deposit of a seeded random value and of its complement",
+   "ip": "pattgen",
+   "isolation": "one simulator process per run",
+   "label_revision": 3,
+   "labelling_code_sha256": null,
+   "n_configs": 24,
+   "n_distinct_evaluations": 1293,
+   "n_mutants": 301,
+   "n_runs": 7248,
+   "pipeline_code": {
+    "files": {
+     "campaign.py": "b3ca287a216bbdcfaabda44f83f3a3d51c48b357cbaf05412a66fb718c5c4cb7",
+     "check_baseline.py": "4e3f180a06ac8c6c1878cd29ff8e89a3eee00325963f59a73a82740ef02dc47f",
+     "gen_src.py": "9317271f6a2caef563c4d3c0d8ec7f8b8b8fbf2fdad6ec942197af50d3321866",
+     "gen_yosys.py": "c0249208da10ffdbf2cf43c3080326f005649f97bf2c8dbd0e2d98ef8f27e3d1",
+     "label.py": "ef2de117b58798f78aefebe7ab4b8edec963d018fad8da8e2c8caf2f59e3c859",
+     "rederive.py": "a632cc8a7545cccecde112d1a6c7954295496ee804c1ab3842ee32ef08b9ee11",
+     "scale_lib.py": "2c1d8ba5386f37d0c3cb31b0d5f9893891a05e6a6140240e070bc431103cfc52",
+     "stats.py": "56e832b5c0bc67989fb9da1ba2b9befcf849d38092ca8798f9008e6039ca12ac",
+     "tb/pattgen_batch_tb.v": "887fd59950a270edfadec01b8c0dc2b90689418d71a30b25c930e90b747e2dc2",
+     "tb/pwm_batch_tb.v": "5ffc940ffd819b6ccb8e02bdf33ff3191ed50913b92c74f0f144d3caf917a61b"
+    },
+    "tree_sha256": "451e0a06a28286522ca0ddec2f46065c1253824687648e7a97c5c7ff0dae8a01"
+   },
+   "relabel": {
+    "pipeline_code": {
+     "files": {
+      "campaign.py": "078f1c8ed6d4b773966d6d5fc4c38743048d9591f3650bf01f2be8583863dae5",
+      "check_baseline.py": "4e3f180a06ac8c6c1878cd29ff8e89a3eee00325963f59a73a82740ef02dc47f",
+      "gen_src.py": "9317271f6a2caef563c4d3c0d8ec7f8b8b8fbf2fdad6ec942197af50d3321866",
+      "gen_yosys.py": "c0249208da10ffdbf2cf43c3080326f005649f97bf2c8dbd0e2d98ef8f27e3d1",
+      "label.py": "d2cb0749761f9313d3bee16619c94d933ba14f25d3560eec6d7c4a011b888b8e",
+      "rederive.py": "a4c26883e6a4993bc8dab1f73a4d6eaaadf308269637d6ff6a0dd5a0908df89a",
+      "relabel.py": "ec7fb7fc6b245b28125f604aa2be82c5934fe6bc69e197f654475384d6644b85",
+      "run_stage_1e5.sh": "96fb15c73369238b4ce9717c464e5fa33014e2ee4e66847555aa3b011bbe6ab7",
+      "scale_lib.py": "9c6ff10f17ac88caac1c7bc081fa99d1401d25881a969a70718de9ad8ed8b5f1",
+      "stats.py": "b59efd9199008d6bff2e23c83a3b0d2d6742ffc7eeade15fbd994328ceba6577",
+      "tb/pattgen_batch_tb.v": "9ae8521aea1cf1e93142a791c97356bdc1ff02af69d00f0221447344330b0626",
+      "tb/pwm_batch_tb.v": "6dbc4874f732ef1c6f86d1812ff97ad8770857e013b9a0383740b27409af3ec0"
+     },
+     "tree_sha256": "077ce9d11e64eca758a546ef5a1bdd23ba2a471833670357e53f64a291dbe4d0"
+    },
+    "simulation": "initial-value control only",
+    "wall_seconds": 124.7
+   },
+   "relabelled_from": "pilot_v2",
+   "replay_binary_sha256": "45e3cbded873e4c39a7c0cc1bcea4757c45f0ed74bb345e05b032aa65499af98",
+   "repo_commit": "db00cab43287219bd7d7da804717ff382c69e405",
+   "seed": "20261124",
+   "source_sha256": {
+    "pattgen_batch_tb.v": "887fd59950a270edfadec01b8c0dc2b90689418d71a30b25c930e90b747e2dc2",
+    "pattgen_chan.sv": "e937199b7f00ca39a5b0e65b72d1e2409af6af7841ab66874bfbe681cb15d47d",
+    "pattgen_core.sv": "d0eb93298adf98121925bd551149a86419cbefe6b57ea8f37eb1545252112675",
+    "pattgen_ctrl_pkg.sv": "23ce7c98636ab2adcedb171d2ab225e8662958d187f902dc47eabb11df55b5ca",
+    "pattgen_reg_pkg.sv": "fb3630df0397d0867a0d69d726e858850428b5b853e38707cfd373fb74ba5922",
+    "pattgen_rtl_wrap.sv": "6ebeeca0f8fcecbe408fd7fffd3f29f6cc86034df3c6a29bddbf8e64a67dfbeb",
+    "prim_assert.sv": "99f6d9d2fe9fcebdb8324a2e03e39da3272df84d7a0d53bf80b3a9d2b27bcbbd",
+    "prim_intr_hw.sv": "e994b6f70798e0cc04fa1c9741cd5e9dc57098411efad3f39dd01f474de9a3f2",
+    "prim_mubi_pkg.sv": "df5dad9f7800155fc13ada6ea76c68edc89238222a42e66521021c67eaf8a4cf",
+    "prim_subreg.sv": "8e370e0ca72081804b67ef53b88aad3174fd193a8acbc37ed9ee4dfecbb7cee7",
+    "prim_subreg_arb.sv": "cbd0c82f8c2009a1e1a5de606fda402882af1fdcc76b313b827ce2da90430b39",
+    "prim_subreg_pkg.sv": "a38c3243535348fb4b0e5d233c0baa89eea3588b976d8bb050c7de4a2fd09bf0"
+   },
+   "tools": {
+    "iverilog": "Icarus Verilog version 13.0 (stable) (v13_0)",
+    "python": "3.13.7",
+    "sv2v": "sv2v 0.0.13",
+    "verilator": "Verilator 5.050 2026-07-01 rev vUNKNOWN-built20260701",
+    "yosys": "Yosys 0.71+post (git sha1 5628c13240f670b97aaaca3d47940c4afb8ff572, Release, AppleClang clang++ 21.0.0.21000401)"
+   },
+   "version": "eg"
+  },
+  "pattgen_master_planted": {
+   "base_netlist_sha256": "c2d41cec4c25d721d69c287cc457675a954df4a572f4b49370dda40739d199a7",
+   "cfg_tag": "cfg",
+   "complete": null,
+   "generator": "planted",
+   "generator_info": {},
+   "initial_value_control": "x-state probe at reset release; deposit of a seeded random value and of its complement",
+   "ip": "pattgen",
+   "isolation": "one simulator process per run",
+   "label_revision": 3,
+   "labelling_code_sha256": null,
+   "n_configs": 24,
+   "n_distinct_evaluations": 138,
+   "n_mutants": 6,
+   "n_runs": 168,
+   "pipeline_code": {
+    "files": {
+     "campaign.py": "b3ca287a216bbdcfaabda44f83f3a3d51c48b357cbaf05412a66fb718c5c4cb7",
+     "check_baseline.py": "4e3f180a06ac8c6c1878cd29ff8e89a3eee00325963f59a73a82740ef02dc47f",
+     "gen_src.py": "9317271f6a2caef563c4d3c0d8ec7f8b8b8fbf2fdad6ec942197af50d3321866",
+     "gen_yosys.py": "c0249208da10ffdbf2cf43c3080326f005649f97bf2c8dbd0e2d98ef8f27e3d1",
+     "label.py": "ef2de117b58798f78aefebe7ab4b8edec963d018fad8da8e2c8caf2f59e3c859",
+     "rederive.py": "a632cc8a7545cccecde112d1a6c7954295496ee804c1ab3842ee32ef08b9ee11",
+     "scale_lib.py": "2c1d8ba5386f37d0c3cb31b0d5f9893891a05e6a6140240e070bc431103cfc52",
+     "stats.py": "56e832b5c0bc67989fb9da1ba2b9befcf849d38092ca8798f9008e6039ca12ac",
+     "tb/pattgen_batch_tb.v": "887fd59950a270edfadec01b8c0dc2b90689418d71a30b25c930e90b747e2dc2",
+     "tb/pwm_batch_tb.v": "5ffc940ffd819b6ccb8e02bdf33ff3191ed50913b92c74f0f144d3caf917a61b"
+    },
+    "tree_sha256": "451e0a06a28286522ca0ddec2f46065c1253824687648e7a97c5c7ff0dae8a01"
+   },
+   "relabel": {
+    "pipeline_code": {
+     "files": {
+      "campaign.py": "078f1c8ed6d4b773966d6d5fc4c38743048d9591f3650bf01f2be8583863dae5",
+      "check_baseline.py": "4e3f180a06ac8c6c1878cd29ff8e89a3eee00325963f59a73a82740ef02dc47f",
+      "gen_src.py": "9317271f6a2caef563c4d3c0d8ec7f8b8b8fbf2fdad6ec942197af50d3321866",
+      "gen_yosys.py": "c0249208da10ffdbf2cf43c3080326f005649f97bf2c8dbd0e2d98ef8f27e3d1",
+      "label.py": "d2cb0749761f9313d3bee16619c94d933ba14f25d3560eec6d7c4a011b888b8e",
+      "rederive.py": "a4c26883e6a4993bc8dab1f73a4d6eaaadf308269637d6ff6a0dd5a0908df89a",
+      "relabel.py": "ec7fb7fc6b245b28125f604aa2be82c5934fe6bc69e197f654475384d6644b85",
+      "run_stage_1e5.sh": "96fb15c73369238b4ce9717c464e5fa33014e2ee4e66847555aa3b011bbe6ab7",
+      "scale_lib.py": "9c6ff10f17ac88caac1c7bc081fa99d1401d25881a969a70718de9ad8ed8b5f1",
+      "stats.py": "b59efd9199008d6bff2e23c83a3b0d2d6742ffc7eeade15fbd994328ceba6577",
+      "tb/pattgen_batch_tb.v": "9ae8521aea1cf1e93142a791c97356bdc1ff02af69d00f0221447344330b0626",
+      "tb/pwm_batch_tb.v": "6dbc4874f732ef1c6f86d1812ff97ad8770857e013b9a0383740b27409af3ec0"
+     },
+     "tree_sha256": "077ce9d11e64eca758a546ef5a1bdd23ba2a471833670357e53f64a291dbe4d0"
+    },
+    "simulation": "initial-value control only",
+    "wall_seconds": 15.3
+   },
+   "relabelled_from": "pilot_v2",
+   "replay_binary_sha256": "a465d4c79a24b05227c128f6ba8bec645bc51f8284b5257fcf06ae0d9956b2ee",
+   "repo_commit": "afda2fe63e40891e37dafe0fc4fd5d46b52b3552",
+   "seed": "20261124",
+   "source_sha256": {
+    "pattgen_batch_tb.v": "887fd59950a270edfadec01b8c0dc2b90689418d71a30b25c930e90b747e2dc2",
+    "pattgen_chan.sv": "da8994101fa4b7d6d6e1a4e639080349fc38cd6d30504ee9b0d57f7fd55d3d70",
+    "pattgen_core.sv": "d0eb93298adf98121925bd551149a86419cbefe6b57ea8f37eb1545252112675",
+    "pattgen_ctrl_pkg.sv": "23ce7c98636ab2adcedb171d2ab225e8662958d187f902dc47eabb11df55b5ca",
+    "pattgen_reg_pkg.sv": "e1a3827b05cfc0e80ca92c6c9d6dbe8a116dca783784435173438850d675500d",
+    "pattgen_rtl_wrap.sv": "6ebeeca0f8fcecbe408fd7fffd3f29f6cc86034df3c6a29bddbf8e64a67dfbeb",
+    "prim_assert.sv": "d717d5dbcba3b5aa8a731ef9f8af18b036b49edef282f0a43a51f5ad2dd9bb40",
+    "prim_intr_hw.sv": "2fb312f9db786982dd4c2bb656f9ba7862637b045dd704ea128a4ce6a4a1f8bc",
+    "prim_mubi_pkg.sv": "11a2f1a16ddaf750d859c95e07fc48c54743fe6ad3b5c5eabe2e14a51d9fb1af",
+    "prim_subreg.sv": "200e9213932ab3ac02015dfbd620b878eebaaf81d9861f0d2390c9c2ea4fc498",
+    "prim_subreg_arb.sv": "16530c91931e97b25e33334bfc5942fd254324189115f942585f26f56d8ae758",
+    "prim_subreg_pkg.sv": "a38c3243535348fb4b0e5d233c0baa89eea3588b976d8bb050c7de4a2fd09bf0"
+   },
+   "tools": {
+    "iverilog": "Icarus Verilog version 13.0 (stable) (v13_0)",
+    "python": "3.13.7",
+    "sv2v": "sv2v 0.0.13",
+    "verilator": "Verilator 5.050 2026-07-01 rev vUNKNOWN-built20260701",
+    "yosys": "Yosys 0.71+post (git sha1 5628c13240f670b97aaaca3d47940c4afb8ff572, Release, AppleClang clang++ 21.0.0.21000401)"
+   },
+   "version": "master"
+  },
+  "pattgen_master_src": {
+   "base_netlist_sha256": "537a69c199640ee1e667d76330c595dd51b349bf1e99b1953cecafa1ca09ddfb",
+   "cfg_tag": "cfg",
+   "complete": null,
+   "generator": "src",
+   "generator_info": {
+    "candidates": 269,
+    "candidates_by_operator": {
+     "AOR": 3,
+     "CONST": 50,
+     "DROP": 30,
+     "LOR": 7,
+     "MISS": 2,
+     "NEG": 29,
+     "OBO": 10,
+     "ROR": 5,
+     "STUCK": 113,
+     "UOD": 20
+    },
+    "files": [
+     "pattgen_chan.sv",
+     "pattgen_core.sv"
+    ]
+   },
+   "initial_value_control": "x-state probe at reset release; deposit of a seeded random value and of its complement",
+   "ip": "pattgen",
+   "isolation": "one simulator process per run",
+   "label_revision": 3,
+   "labelling_code_sha256": null,
+   "n_configs": 24,
+   "n_distinct_evaluations": 1176,
+   "n_mutants": 269,
+   "n_runs": 6432,
+   "pipeline_code": {
+    "files": {
+     "campaign.py": "b3ca287a216bbdcfaabda44f83f3a3d51c48b357cbaf05412a66fb718c5c4cb7",
+     "check_baseline.py": "4e3f180a06ac8c6c1878cd29ff8e89a3eee00325963f59a73a82740ef02dc47f",
+     "gen_src.py": "9317271f6a2caef563c4d3c0d8ec7f8b8b8fbf2fdad6ec942197af50d3321866",
+     "gen_yosys.py": "c0249208da10ffdbf2cf43c3080326f005649f97bf2c8dbd0e2d98ef8f27e3d1",
+     "label.py": "ef2de117b58798f78aefebe7ab4b8edec963d018fad8da8e2c8caf2f59e3c859",
+     "rederive.py": "441514ea45b7b22fbfa23fb748579f8c3ce0f1a685e28ed93e196dd9949e90af",
+     "scale_lib.py": "2c1d8ba5386f37d0c3cb31b0d5f9893891a05e6a6140240e070bc431103cfc52",
+     "stats.py": "84c40a4af54df50a29a58b81a31ce3da22b869be8432b8bb582ade6ebdaa3a8f",
+     "tb/pattgen_batch_tb.v": "887fd59950a270edfadec01b8c0dc2b90689418d71a30b25c930e90b747e2dc2",
+     "tb/pwm_batch_tb.v": "5ffc940ffd819b6ccb8e02bdf33ff3191ed50913b92c74f0f144d3caf917a61b"
+    },
+    "tree_sha256": "d85fe731a0df181d5baa4a759883d1d9e46473aa90b2692490d4445a02f95fc2"
+   },
+   "relabel": {
+    "pipeline_code": {
+     "files": {
+      "campaign.py": "078f1c8ed6d4b773966d6d5fc4c38743048d9591f3650bf01f2be8583863dae5",
+      "check_baseline.py": "4e3f180a06ac8c6c1878cd29ff8e89a3eee00325963f59a73a82740ef02dc47f",
+      "gen_src.py": "9317271f6a2caef563c4d3c0d8ec7f8b8b8fbf2fdad6ec942197af50d3321866",
+      "gen_yosys.py": "c0249208da10ffdbf2cf43c3080326f005649f97bf2c8dbd0e2d98ef8f27e3d1",
+      "label.py": "d2cb0749761f9313d3bee16619c94d933ba14f25d3560eec6d7c4a011b888b8e",
+      "rederive.py": "a4c26883e6a4993bc8dab1f73a4d6eaaadf308269637d6ff6a0dd5a0908df89a",
+      "relabel.py": "ec7fb7fc6b245b28125f604aa2be82c5934fe6bc69e197f654475384d6644b85",
+      "run_stage_1e5.sh": "96fb15c73369238b4ce9717c464e5fa33014e2ee4e66847555aa3b011bbe6ab7",
+      "scale_lib.py": "9c6ff10f17ac88caac1c7bc081fa99d1401d25881a969a70718de9ad8ed8b5f1",
+      "stats.py": "b59efd9199008d6bff2e23c83a3b0d2d6742ffc7eeade15fbd994328ceba6577",
+      "tb/pattgen_batch_tb.v": "9ae8521aea1cf1e93142a791c97356bdc1ff02af69d00f0221447344330b0626",
+      "tb/pwm_batch_tb.v": "6dbc4874f732ef1c6f86d1812ff97ad8770857e013b9a0383740b27409af3ec0"
+     },
+     "tree_sha256": "077ce9d11e64eca758a546ef5a1bdd23ba2a471833670357e53f64a291dbe4d0"
+    },
+    "simulation": "initial-value control only",
+    "wall_seconds": 599.3
+   },
+   "relabelled_from": "pilot_v2",
+   "replay_binary_sha256": "a465d4c79a24b05227c128f6ba8bec645bc51f8284b5257fcf06ae0d9956b2ee",
+   "repo_commit": "257740843c5ba30352e3c785310611f1cc552d70",
+   "seed": "20261124",
+   "source_sha256": {
+    "pattgen_batch_tb.v": "887fd59950a270edfadec01b8c0dc2b90689418d71a30b25c930e90b747e2dc2",
+    "pattgen_chan.sv": "da8994101fa4b7d6d6e1a4e639080349fc38cd6d30504ee9b0d57f7fd55d3d70",
+    "pattgen_core.sv": "d0eb93298adf98121925bd551149a86419cbefe6b57ea8f37eb1545252112675",
+    "pattgen_ctrl_pkg.sv": "23ce7c98636ab2adcedb171d2ab225e8662958d187f902dc47eabb11df55b5ca",
+    "pattgen_reg_pkg.sv": "e1a3827b05cfc0e80ca92c6c9d6dbe8a116dca783784435173438850d675500d",
+    "pattgen_rtl_wrap.sv": "6ebeeca0f8fcecbe408fd7fffd3f29f6cc86034df3c6a29bddbf8e64a67dfbeb",
+    "prim_assert.sv": "d717d5dbcba3b5aa8a731ef9f8af18b036b49edef282f0a43a51f5ad2dd9bb40",
+    "prim_intr_hw.sv": "2fb312f9db786982dd4c2bb656f9ba7862637b045dd704ea128a4ce6a4a1f8bc",
+    "prim_mubi_pkg.sv": "11a2f1a16ddaf750d859c95e07fc48c54743fe6ad3b5c5eabe2e14a51d9fb1af",
+    "prim_subreg.sv": "200e9213932ab3ac02015dfbd620b878eebaaf81d9861f0d2390c9c2ea4fc498",
+    "prim_subreg_arb.sv": "16530c91931e97b25e33334bfc5942fd254324189115f942585f26f56d8ae758",
+    "prim_subreg_pkg.sv": "a38c3243535348fb4b0e5d233c0baa89eea3588b976d8bb050c7de4a2fd09bf0"
+   },
+   "tools": {
+    "iverilog": "Icarus Verilog version 13.0 (stable) (v13_0)",
+    "python": "3.13.7",
+    "sv2v": "sv2v 0.0.13",
+    "verilator": "Verilator 5.050 2026-07-01 rev vUNKNOWN-built20260701",
+    "yosys": "Yosys 0.71+post (git sha1 5628c13240f670b97aaaca3d47940c4afb8ff572, Release, AppleClang clang++ 21.0.0.21000401)"
+   },
+   "version": "master"
+  },
+  "pattgen_master_yosys": {
+   "base_netlist_sha256": "bd9a9753cfb6653e9ecbc31432b542597b131fcdb89713dcde69dd685ea49ef0",
+   "cfg_tag": "cfg",
+   "complete": null,
+   "generator": "yosys",
+   "generator_info": {
+    "dut_netlist_sha256": "5f0e7d024c20a6ae1fc5e7142c811eb0baaa88cdeb91d297810958af62779735",
+    "kept_ip": 1152,
+    "requested": 1200,
+    "yosys": [
+     "Raw database size: 8483",
+     "Covered 114/114 src attributes (100.00%).",
+     "Covered 48/48 wires (100.00%).",
+     "Covered 338/602 wire bits (56.15%).",
+     "Reduced database size: 1200"
+    ]
+   },
+   "initial_value_control": "x-state probe at reset release; deposit of a seeded random value and of its complement",
+   "ip": "pattgen",
+   "isolation": "one simulator process per run",
+   "label_revision": 3,
+   "labelling_code_sha256": null,
+   "n_configs": 24,
+   "n_distinct_evaluations": 1435,
+   "n_mutants": 301,
+   "n_runs": 7248,
+   "pipeline_code": {
+    "files": {
+     "campaign.py": "b3ca287a216bbdcfaabda44f83f3a3d51c48b357cbaf05412a66fb718c5c4cb7",
+     "check_baseline.py": "4e3f180a06ac8c6c1878cd29ff8e89a3eee00325963f59a73a82740ef02dc47f",
+     "gen_src.py": "9317271f6a2caef563c4d3c0d8ec7f8b8b8fbf2fdad6ec942197af50d3321866",
+     "gen_yosys.py": "c0249208da10ffdbf2cf43c3080326f005649f97bf2c8dbd0e2d98ef8f27e3d1",
+     "label.py": "ef2de117b58798f78aefebe7ab4b8edec963d018fad8da8e2c8caf2f59e3c859",
+     "rederive.py": "a632cc8a7545cccecde112d1a6c7954295496ee804c1ab3842ee32ef08b9ee11",
+     "scale_lib.py": "2c1d8ba5386f37d0c3cb31b0d5f9893891a05e6a6140240e070bc431103cfc52",
+     "stats.py": "56e832b5c0bc67989fb9da1ba2b9befcf849d38092ca8798f9008e6039ca12ac",
+     "tb/pattgen_batch_tb.v": "887fd59950a270edfadec01b8c0dc2b90689418d71a30b25c930e90b747e2dc2",
+     "tb/pwm_batch_tb.v": "5ffc940ffd819b6ccb8e02bdf33ff3191ed50913b92c74f0f144d3caf917a61b"
+    },
+    "tree_sha256": "451e0a06a28286522ca0ddec2f46065c1253824687648e7a97c5c7ff0dae8a01"
+   },
+   "relabel": {
+    "pipeline_code": {
+     "files": {
+      "campaign.py": "078f1c8ed6d4b773966d6d5fc4c38743048d9591f3650bf01f2be8583863dae5",
+      "check_baseline.py": "4e3f180a06ac8c6c1878cd29ff8e89a3eee00325963f59a73a82740ef02dc47f",
+      "gen_src.py": "9317271f6a2caef563c4d3c0d8ec7f8b8b8fbf2fdad6ec942197af50d3321866",
+      "gen_yosys.py": "c0249208da10ffdbf2cf43c3080326f005649f97bf2c8dbd0e2d98ef8f27e3d1",
+      "label.py": "d2cb0749761f9313d3bee16619c94d933ba14f25d3560eec6d7c4a011b888b8e",
+      "rederive.py": "a4c26883e6a4993bc8dab1f73a4d6eaaadf308269637d6ff6a0dd5a0908df89a",
+      "relabel.py": "ec7fb7fc6b245b28125f604aa2be82c5934fe6bc69e197f654475384d6644b85",
+      "run_stage_1e5.sh": "96fb15c73369238b4ce9717c464e5fa33014e2ee4e66847555aa3b011bbe6ab7",
+      "scale_lib.py": "9c6ff10f17ac88caac1c7bc081fa99d1401d25881a969a70718de9ad8ed8b5f1",
+      "stats.py": "b59efd9199008d6bff2e23c83a3b0d2d6742ffc7eeade15fbd994328ceba6577",
+      "tb/pattgen_batch_tb.v": "9ae8521aea1cf1e93142a791c97356bdc1ff02af69d00f0221447344330b0626",
+      "tb/pwm_batch_tb.v": "6dbc4874f732ef1c6f86d1812ff97ad8770857e013b9a0383740b27409af3ec0"
+     },
+     "tree_sha256": "077ce9d11e64eca758a546ef5a1bdd23ba2a471833670357e53f64a291dbe4d0"
+    },
+    "simulation": "initial-value control only",
+    "wall_seconds": 93.4
+   },
+   "relabelled_from": "pilot_v2",
+   "replay_binary_sha256": "a465d4c79a24b05227c128f6ba8bec645bc51f8284b5257fcf06ae0d9956b2ee",
+   "repo_commit": "afda2fe63e40891e37dafe0fc4fd5d46b52b3552",
+   "seed": "20261124",
+   "source_sha256": {
+    "pattgen_batch_tb.v": "887fd59950a270edfadec01b8c0dc2b90689418d71a30b25c930e90b747e2dc2",
+    "pattgen_chan.sv": "da8994101fa4b7d6d6e1a4e639080349fc38cd6d30504ee9b0d57f7fd55d3d70",
+    "pattgen_core.sv": "d0eb93298adf98121925bd551149a86419cbefe6b57ea8f37eb1545252112675",
+    "pattgen_ctrl_pkg.sv": "23ce7c98636ab2adcedb171d2ab225e8662958d187f902dc47eabb11df55b5ca",
+    "pattgen_reg_pkg.sv": "e1a3827b05cfc0e80ca92c6c9d6dbe8a116dca783784435173438850d675500d",
+    "pattgen_rtl_wrap.sv": "6ebeeca0f8fcecbe408fd7fffd3f29f6cc86034df3c6a29bddbf8e64a67dfbeb",
+    "prim_assert.sv": "d717d5dbcba3b5aa8a731ef9f8af18b036b49edef282f0a43a51f5ad2dd9bb40",
+    "prim_intr_hw.sv": "2fb312f9db786982dd4c2bb656f9ba7862637b045dd704ea128a4ce6a4a1f8bc",
+    "prim_mubi_pkg.sv": "11a2f1a16ddaf750d859c95e07fc48c54743fe6ad3b5c5eabe2e14a51d9fb1af",
+    "prim_subreg.sv": "200e9213932ab3ac02015dfbd620b878eebaaf81d9861f0d2390c9c2ea4fc498",
+    "prim_subreg_arb.sv": "16530c91931e97b25e33334bfc5942fd254324189115f942585f26f56d8ae758",
+    "prim_subreg_pkg.sv": "a38c3243535348fb4b0e5d233c0baa89eea3588b976d8bb050c7de4a2fd09bf0"
+   },
+   "tools": {
+    "iverilog": "Icarus Verilog version 13.0 (stable) (v13_0)",
+    "python": "3.13.7",
+    "sv2v": "sv2v 0.0.13",
+    "verilator": "Verilator 5.050 2026-07-01 rev vUNKNOWN-built20260701",
+    "yosys": "Yosys 0.71+post (git sha1 5628c13240f670b97aaaca3d47940c4afb8ff572, Release, AppleClang clang++ 21.0.0.21000401)"
+   },
+   "version": "master"
+  },
+  "pwm_eg_planted": {
+   "base_netlist_sha256": "e5942a762fd3b3f8fc7993b4e73aac89a95f0e02dc651348a6c4db49f76321c4",
+   "cfg_tag": "cfg",
+   "complete": null,
+   "generator": "planted",
+   "generator_info": {},
+   "initial_value_control": "x-state probe at reset release; deposit of a seeded random value and of its complement",
+   "ip": "pwm",
+   "isolation": "one simulator process per run",
+   "label_revision": 3,
+   "labelling_code_sha256": null,
+   "n_configs": 24,
+   "n_distinct_evaluations": 133,
+   "n_mutants": 5,
+   "n_runs": 144,
+   "pipeline_code": {
+    "files": {
+     "campaign.py": "b3ca287a216bbdcfaabda44f83f3a3d51c48b357cbaf05412a66fb718c5c4cb7",
+     "check_baseline.py": "4e3f180a06ac8c6c1878cd29ff8e89a3eee00325963f59a73a82740ef02dc47f",
+     "gen_src.py": "9317271f6a2caef563c4d3c0d8ec7f8b8b8fbf2fdad6ec942197af50d3321866",
+     "gen_yosys.py": "c0249208da10ffdbf2cf43c3080326f005649f97bf2c8dbd0e2d98ef8f27e3d1",
+     "label.py": "ef2de117b58798f78aefebe7ab4b8edec963d018fad8da8e2c8caf2f59e3c859",
+     "rederive.py": "a632cc8a7545cccecde112d1a6c7954295496ee804c1ab3842ee32ef08b9ee11",
+     "scale_lib.py": "2c1d8ba5386f37d0c3cb31b0d5f9893891a05e6a6140240e070bc431103cfc52",
+     "stats.py": "56e832b5c0bc67989fb9da1ba2b9befcf849d38092ca8798f9008e6039ca12ac",
+     "tb/pattgen_batch_tb.v": "887fd59950a270edfadec01b8c0dc2b90689418d71a30b25c930e90b747e2dc2",
+     "tb/pwm_batch_tb.v": "5ffc940ffd819b6ccb8e02bdf33ff3191ed50913b92c74f0f144d3caf917a61b"
+    },
+    "tree_sha256": "451e0a06a28286522ca0ddec2f46065c1253824687648e7a97c5c7ff0dae8a01"
+   },
+   "relabel": {
+    "pipeline_code": {
+     "files": {
+      "campaign.py": "078f1c8ed6d4b773966d6d5fc4c38743048d9591f3650bf01f2be8583863dae5",
+      "check_baseline.py": "4e3f180a06ac8c6c1878cd29ff8e89a3eee00325963f59a73a82740ef02dc47f",
+      "gen_src.py": "9317271f6a2caef563c4d3c0d8ec7f8b8b8fbf2fdad6ec942197af50d3321866",
+      "gen_yosys.py": "c0249208da10ffdbf2cf43c3080326f005649f97bf2c8dbd0e2d98ef8f27e3d1",
+      "label.py": "d2cb0749761f9313d3bee16619c94d933ba14f25d3560eec6d7c4a011b888b8e",
+      "rederive.py": "a4c26883e6a4993bc8dab1f73a4d6eaaadf308269637d6ff6a0dd5a0908df89a",
+      "relabel.py": "ec7fb7fc6b245b28125f604aa2be82c5934fe6bc69e197f654475384d6644b85",
+      "run_stage_1e5.sh": "96fb15c73369238b4ce9717c464e5fa33014e2ee4e66847555aa3b011bbe6ab7",
+      "scale_lib.py": "9c6ff10f17ac88caac1c7bc081fa99d1401d25881a969a70718de9ad8ed8b5f1",
+      "stats.py": "b59efd9199008d6bff2e23c83a3b0d2d6742ffc7eeade15fbd994328ceba6577",
+      "tb/pattgen_batch_tb.v": "9ae8521aea1cf1e93142a791c97356bdc1ff02af69d00f0221447344330b0626",
+      "tb/pwm_batch_tb.v": "6dbc4874f732ef1c6f86d1812ff97ad8770857e013b9a0383740b27409af3ec0"
+     },
+     "tree_sha256": "077ce9d11e64eca758a546ef5a1bdd23ba2a471833670357e53f64a291dbe4d0"
+    },
+    "simulation": "initial-value control only",
+    "wall_seconds": 14.0
+   },
+   "relabelled_from": "pilot_v2",
+   "replay_binary_sha256": "720510b81b0827533e633597e71f5d27c4dc9ed74e9273a0f67fef6ebf6b63ba",
+   "repo_commit": "23dd62b9e37c17a9c19113660d839fb0376aca45",
+   "seed": "20261124",
+   "source_sha256": {
+    "pwm_batch_tb.v": "5ffc940ffd819b6ccb8e02bdf33ff3191ed50913b92c74f0f144d3caf917a61b",
+    "pwm_chan.sv": "e7dcdeee6f31108c6300cffd3326c6e580ca1e37920e996b5683423da16c4303",
+    "pwm_core.sv": "451cd6e576f9a7b12e4f1414431a074d19a374190d48af238ca4653c2f29ffa5",
+    "pwm_reg_pkg.sv": "59651b3b72ea1862524935dc099fd6fdd3b5c2926c03b6d7d31b7785be3324a7",
+    "pwm_rtl_wrap.sv": "cdd81f54842b70e337096ba274a53d18744cdd8626c6c027808bde06bd6b41e0"
+   },
+   "tools": {
+    "iverilog": "Icarus Verilog version 13.0 (stable) (v13_0)",
+    "python": "3.13.7",
+    "sv2v": "sv2v 0.0.13",
+    "verilator": "Verilator 5.050 2026-07-01 rev vUNKNOWN-built20260701",
+    "yosys": "Yosys 0.71+post (git sha1 5628c13240f670b97aaaca3d47940c4afb8ff572, Release, AppleClang clang++ 21.0.0.21000401)"
+   },
+   "version": "eg"
+  },
+  "pwm_eg_src": {
+   "base_netlist_sha256": "e5942a762fd3b3f8fc7993b4e73aac89a95f0e02dc651348a6c4db49f76321c4",
+   "cfg_tag": "cfg",
+   "complete": null,
+   "generator": "src",
+   "generator_info": {
+    "candidates": 346,
+    "candidates_by_operator": {
+     "AOR": 12,
+     "CONST": 39,
+     "DROP": 25,
+     "LOR": 48,
+     "MISS": 30,
+     "NEG": 31,
+     "OBO": 40,
+     "ROR": 19,
+     "STUCK": 75,
+     "UOD": 27
+    },
+    "files": [
+     "pwm_chan.sv",
+     "pwm_core.sv"
+    ]
+   },
+   "initial_value_control": "x-state probe at reset release; deposit of a seeded random value and of its complement",
+   "ip": "pwm",
+   "isolation": "one simulator process per run",
+   "label_revision": 3,
+   "labelling_code_sha256": null,
+   "n_configs": 24,
+   "n_distinct_evaluations": 827,
+   "n_mutants": 346,
+   "n_runs": 8328,
+   "pipeline_code": {
+    "files": {
+     "campaign.py": "b3ca287a216bbdcfaabda44f83f3a3d51c48b357cbaf05412a66fb718c5c4cb7",
+     "check_baseline.py": "4e3f180a06ac8c6c1878cd29ff8e89a3eee00325963f59a73a82740ef02dc47f",
+     "gen_src.py": "9317271f6a2caef563c4d3c0d8ec7f8b8b8fbf2fdad6ec942197af50d3321866",
+     "gen_yosys.py": "c0249208da10ffdbf2cf43c3080326f005649f97bf2c8dbd0e2d98ef8f27e3d1",
+     "label.py": "ef2de117b58798f78aefebe7ab4b8edec963d018fad8da8e2c8caf2f59e3c859",
+     "rederive.py": "a632cc8a7545cccecde112d1a6c7954295496ee804c1ab3842ee32ef08b9ee11",
+     "scale_lib.py": "2c1d8ba5386f37d0c3cb31b0d5f9893891a05e6a6140240e070bc431103cfc52",
+     "stats.py": "56e832b5c0bc67989fb9da1ba2b9befcf849d38092ca8798f9008e6039ca12ac",
+     "tb/pattgen_batch_tb.v": "887fd59950a270edfadec01b8c0dc2b90689418d71a30b25c930e90b747e2dc2",
+     "tb/pwm_batch_tb.v": "5ffc940ffd819b6ccb8e02bdf33ff3191ed50913b92c74f0f144d3caf917a61b"
+    },
+    "tree_sha256": "451e0a06a28286522ca0ddec2f46065c1253824687648e7a97c5c7ff0dae8a01"
+   },
+   "relabel": {
+    "pipeline_code": {
+     "files": {
+      "campaign.py": "078f1c8ed6d4b773966d6d5fc4c38743048d9591f3650bf01f2be8583863dae5",
+      "check_baseline.py": "4e3f180a06ac8c6c1878cd29ff8e89a3eee00325963f59a73a82740ef02dc47f",
+      "gen_src.py": "9317271f6a2caef563c4d3c0d8ec7f8b8b8fbf2fdad6ec942197af50d3321866",
+      "gen_yosys.py": "c0249208da10ffdbf2cf43c3080326f005649f97bf2c8dbd0e2d98ef8f27e3d1",
+      "label.py": "d2cb0749761f9313d3bee16619c94d933ba14f25d3560eec6d7c4a011b888b8e",
+      "rederive.py": "a4c26883e6a4993bc8dab1f73a4d6eaaadf308269637d6ff6a0dd5a0908df89a",
+      "relabel.py": "ec7fb7fc6b245b28125f604aa2be82c5934fe6bc69e197f654475384d6644b85",
+      "run_stage_1e5.sh": "96fb15c73369238b4ce9717c464e5fa33014e2ee4e66847555aa3b011bbe6ab7",
+      "scale_lib.py": "9c6ff10f17ac88caac1c7bc081fa99d1401d25881a969a70718de9ad8ed8b5f1",
+      "stats.py": "b59efd9199008d6bff2e23c83a3b0d2d6742ffc7eeade15fbd994328ceba6577",
+      "tb/pattgen_batch_tb.v": "9ae8521aea1cf1e93142a791c97356bdc1ff02af69d00f0221447344330b0626",
+      "tb/pwm_batch_tb.v": "6dbc4874f732ef1c6f86d1812ff97ad8770857e013b9a0383740b27409af3ec0"
+     },
+     "tree_sha256": "077ce9d11e64eca758a546ef5a1bdd23ba2a471833670357e53f64a291dbe4d0"
+    },
+    "simulation": "initial-value control only",
+    "wall_seconds": 308.7
+   },
+   "relabelled_from": "pilot_v2",
+   "replay_binary_sha256": "720510b81b0827533e633597e71f5d27c4dc9ed74e9273a0f67fef6ebf6b63ba",
+   "repo_commit": "23dd62b9e37c17a9c19113660d839fb0376aca45",
+   "seed": "20261124",
+   "source_sha256": {
+    "pwm_batch_tb.v": "5ffc940ffd819b6ccb8e02bdf33ff3191ed50913b92c74f0f144d3caf917a61b",
+    "pwm_chan.sv": "e7dcdeee6f31108c6300cffd3326c6e580ca1e37920e996b5683423da16c4303",
+    "pwm_core.sv": "451cd6e576f9a7b12e4f1414431a074d19a374190d48af238ca4653c2f29ffa5",
+    "pwm_reg_pkg.sv": "59651b3b72ea1862524935dc099fd6fdd3b5c2926c03b6d7d31b7785be3324a7",
+    "pwm_rtl_wrap.sv": "cdd81f54842b70e337096ba274a53d18744cdd8626c6c027808bde06bd6b41e0"
+   },
+   "tools": {
+    "iverilog": "Icarus Verilog version 13.0 (stable) (v13_0)",
+    "python": "3.13.7",
+    "sv2v": "sv2v 0.0.13",
+    "verilator": "Verilator 5.050 2026-07-01 rev vUNKNOWN-built20260701",
+    "yosys": "Yosys 0.71+post (git sha1 5628c13240f670b97aaaca3d47940c4afb8ff572, Release, AppleClang clang++ 21.0.0.21000401)"
+   },
+   "version": "eg"
+  },
+  "pwm_eg_yosys": {
+   "base_netlist_sha256": "e5942a762fd3b3f8fc7993b4e73aac89a95f0e02dc651348a6c4db49f76321c4",
+   "cfg_tag": "cfg",
+   "complete": null,
+   "generator": "yosys",
+   "generator_info": {
+    "dut_netlist_sha256": "f69c549728f513f8f3c55157c80763c6cc407acf7f748c7f634302605c18b3e9",
+    "kept_ip": 1200,
+    "requested": 1200,
+    "yosys": [
+     "Raw database size: 18155",
+     "Covered 193/193 src attributes (100.00%).",
+     "Covered 48/48 wires (100.00%).",
+     "Covered 395/961 wire bits (41.10%).",
+     "Reduced database size: 1200"
+    ]
+   },
+   "initial_value_control": "x-state probe at reset release; deposit of a seeded random value and of its complement",
+   "ip": "pwm",
+   "isolation": "one simulator process per run",
+   "label_revision": 3,
+   "labelling_code_sha256": null,
+   "n_configs": 24,
+   "n_distinct_evaluations": 688,
+   "n_mutants": 301,
+   "n_runs": 7248,
+   "pipeline_code": {
+    "files": {
+     "campaign.py": "b3ca287a216bbdcfaabda44f83f3a3d51c48b357cbaf05412a66fb718c5c4cb7",
+     "check_baseline.py": "4e3f180a06ac8c6c1878cd29ff8e89a3eee00325963f59a73a82740ef02dc47f",
+     "gen_src.py": "9317271f6a2caef563c4d3c0d8ec7f8b8b8fbf2fdad6ec942197af50d3321866",
+     "gen_yosys.py": "c0249208da10ffdbf2cf43c3080326f005649f97bf2c8dbd0e2d98ef8f27e3d1",
+     "label.py": "ef2de117b58798f78aefebe7ab4b8edec963d018fad8da8e2c8caf2f59e3c859",
+     "rederive.py": "a632cc8a7545cccecde112d1a6c7954295496ee804c1ab3842ee32ef08b9ee11",
+     "scale_lib.py": "2c1d8ba5386f37d0c3cb31b0d5f9893891a05e6a6140240e070bc431103cfc52",
+     "stats.py": "56e832b5c0bc67989fb9da1ba2b9befcf849d38092ca8798f9008e6039ca12ac",
+     "tb/pattgen_batch_tb.v": "887fd59950a270edfadec01b8c0dc2b90689418d71a30b25c930e90b747e2dc2",
+     "tb/pwm_batch_tb.v": "5ffc940ffd819b6ccb8e02bdf33ff3191ed50913b92c74f0f144d3caf917a61b"
+    },
+    "tree_sha256": "451e0a06a28286522ca0ddec2f46065c1253824687648e7a97c5c7ff0dae8a01"
+   },
+   "relabel": {
+    "pipeline_code": {
+     "files": {
+      "campaign.py": "078f1c8ed6d4b773966d6d5fc4c38743048d9591f3650bf01f2be8583863dae5",
+      "check_baseline.py": "4e3f180a06ac8c6c1878cd29ff8e89a3eee00325963f59a73a82740ef02dc47f",
+      "gen_src.py": "9317271f6a2caef563c4d3c0d8ec7f8b8b8fbf2fdad6ec942197af50d3321866",
+      "gen_yosys.py": "c0249208da10ffdbf2cf43c3080326f005649f97bf2c8dbd0e2d98ef8f27e3d1",
+      "label.py": "d2cb0749761f9313d3bee16619c94d933ba14f25d3560eec6d7c4a011b888b8e",
+      "rederive.py": "a4c26883e6a4993bc8dab1f73a4d6eaaadf308269637d6ff6a0dd5a0908df89a",
+      "relabel.py": "ec7fb7fc6b245b28125f604aa2be82c5934fe6bc69e197f654475384d6644b85",
+      "run_stage_1e5.sh": "96fb15c73369238b4ce9717c464e5fa33014e2ee4e66847555aa3b011bbe6ab7",
+      "scale_lib.py": "9c6ff10f17ac88caac1c7bc081fa99d1401d25881a969a70718de9ad8ed8b5f1",
+      "stats.py": "b59efd9199008d6bff2e23c83a3b0d2d6742ffc7eeade15fbd994328ceba6577",
+      "tb/pattgen_batch_tb.v": "9ae8521aea1cf1e93142a791c97356bdc1ff02af69d00f0221447344330b0626",
+      "tb/pwm_batch_tb.v": "6dbc4874f732ef1c6f86d1812ff97ad8770857e013b9a0383740b27409af3ec0"
+     },
+     "tree_sha256": "077ce9d11e64eca758a546ef5a1bdd23ba2a471833670357e53f64a291dbe4d0"
+    },
+    "simulation": "initial-value control only",
+    "wall_seconds": 168.2
+   },
+   "relabelled_from": "pilot_v2",
+   "replay_binary_sha256": "720510b81b0827533e633597e71f5d27c4dc9ed74e9273a0f67fef6ebf6b63ba",
+   "repo_commit": "23dd62b9e37c17a9c19113660d839fb0376aca45",
+   "seed": "20261124",
+   "source_sha256": {
+    "pwm_batch_tb.v": "5ffc940ffd819b6ccb8e02bdf33ff3191ed50913b92c74f0f144d3caf917a61b",
+    "pwm_chan.sv": "e7dcdeee6f31108c6300cffd3326c6e580ca1e37920e996b5683423da16c4303",
+    "pwm_core.sv": "451cd6e576f9a7b12e4f1414431a074d19a374190d48af238ca4653c2f29ffa5",
+    "pwm_reg_pkg.sv": "59651b3b72ea1862524935dc099fd6fdd3b5c2926c03b6d7d31b7785be3324a7",
+    "pwm_rtl_wrap.sv": "cdd81f54842b70e337096ba274a53d18744cdd8626c6c027808bde06bd6b41e0"
+   },
+   "tools": {
+    "iverilog": "Icarus Verilog version 13.0 (stable) (v13_0)",
+    "python": "3.13.7",
+    "sv2v": "sv2v 0.0.13",
+    "verilator": "Verilator 5.050 2026-07-01 rev vUNKNOWN-built20260701",
+    "yosys": "Yosys 0.71+post (git sha1 5628c13240f670b97aaaca3d47940c4afb8ff572, Release, AppleClang clang++ 21.0.0.21000401)"
+   },
+   "version": "eg"
+  },
+  "pwm_master_planted": {
+   "base_netlist_sha256": "b846f57ee128986b86116b884f0b55dab656e5a1c4e19ac8a98153d52392180c",
+   "cfg_tag": "cfg",
+   "complete": null,
+   "generator": "planted",
+   "generator_info": {},
+   "initial_value_control": "x-state probe at reset release; deposit of a seeded random value and of its complement",
+   "ip": "pwm",
+   "isolation": "one simulator process per run",
+   "label_revision": 3,
+   "labelling_code_sha256": null,
+   "n_configs": 24,
+   "n_distinct_evaluations": 127,
+   "n_mutants": 5,
+   "n_runs": 144,
+   "pipeline_code": {
+    "files": {
+     "campaign.py": "b3ca287a216bbdcfaabda44f83f3a3d51c48b357cbaf05412a66fb718c5c4cb7",
+     "check_baseline.py": "4e3f180a06ac8c6c1878cd29ff8e89a3eee00325963f59a73a82740ef02dc47f",
+     "gen_src.py": "9317271f6a2caef563c4d3c0d8ec7f8b8b8fbf2fdad6ec942197af50d3321866",
+     "gen_yosys.py": "c0249208da10ffdbf2cf43c3080326f005649f97bf2c8dbd0e2d98ef8f27e3d1",
+     "label.py": "ef2de117b58798f78aefebe7ab4b8edec963d018fad8da8e2c8caf2f59e3c859",
+     "rederive.py": "a632cc8a7545cccecde112d1a6c7954295496ee804c1ab3842ee32ef08b9ee11",
+     "scale_lib.py": "2c1d8ba5386f37d0c3cb31b0d5f9893891a05e6a6140240e070bc431103cfc52",
+     "stats.py": "56e832b5c0bc67989fb9da1ba2b9befcf849d38092ca8798f9008e6039ca12ac",
+     "tb/pattgen_batch_tb.v": "887fd59950a270edfadec01b8c0dc2b90689418d71a30b25c930e90b747e2dc2",
+     "tb/pwm_batch_tb.v": "5ffc940ffd819b6ccb8e02bdf33ff3191ed50913b92c74f0f144d3caf917a61b"
+    },
+    "tree_sha256": "451e0a06a28286522ca0ddec2f46065c1253824687648e7a97c5c7ff0dae8a01"
+   },
+   "relabel": {
+    "pipeline_code": {
+     "files": {
+      "campaign.py": "078f1c8ed6d4b773966d6d5fc4c38743048d9591f3650bf01f2be8583863dae5",
+      "check_baseline.py": "4e3f180a06ac8c6c1878cd29ff8e89a3eee00325963f59a73a82740ef02dc47f",
+      "gen_src.py": "9317271f6a2caef563c4d3c0d8ec7f8b8b8fbf2fdad6ec942197af50d3321866",
+      "gen_yosys.py": "c0249208da10ffdbf2cf43c3080326f005649f97bf2c8dbd0e2d98ef8f27e3d1",
+      "label.py": "d2cb0749761f9313d3bee16619c94d933ba14f25d3560eec6d7c4a011b888b8e",
+      "rederive.py": "a4c26883e6a4993bc8dab1f73a4d6eaaadf308269637d6ff6a0dd5a0908df89a",
+      "relabel.py": "ec7fb7fc6b245b28125f604aa2be82c5934fe6bc69e197f654475384d6644b85",
+      "run_stage_1e5.sh": "96fb15c73369238b4ce9717c464e5fa33014e2ee4e66847555aa3b011bbe6ab7",
+      "scale_lib.py": "9c6ff10f17ac88caac1c7bc081fa99d1401d25881a969a70718de9ad8ed8b5f1",
+      "stats.py": "b59efd9199008d6bff2e23c83a3b0d2d6742ffc7eeade15fbd994328ceba6577",
+      "tb/pattgen_batch_tb.v": "9ae8521aea1cf1e93142a791c97356bdc1ff02af69d00f0221447344330b0626",
+      "tb/pwm_batch_tb.v": "6dbc4874f732ef1c6f86d1812ff97ad8770857e013b9a0383740b27409af3ec0"
+     },
+     "tree_sha256": "077ce9d11e64eca758a546ef5a1bdd23ba2a471833670357e53f64a291dbe4d0"
+    },
+    "simulation": "initial-value control only",
+    "wall_seconds": 5.5
+   },
+   "relabelled_from": "pilot_v2",
+   "replay_binary_sha256": "95e2edd294ac5bab34841007377c2f2d5ff74c7a7a2174b96a150b3e6998358d",
+   "repo_commit": "23dd62b9e37c17a9c19113660d839fb0376aca45",
+   "seed": "20261124",
+   "source_sha256": {
+    "pwm_batch_tb.v": "5ffc940ffd819b6ccb8e02bdf33ff3191ed50913b92c74f0f144d3caf917a61b",
+    "pwm_chan.sv": "70cfb47ce60892ddf526da712bf5aa717346edfd8a5ffb129e3e4ade21d3acac",
+    "pwm_core.sv": "41ca3ec8865cbd21944f1822eb41681bdeab9c055319846fcb136bc060c5e7c9",
+    "pwm_reg_pkg.sv": "647aafb792ebac72bedd1de4900fa6aa66bebb6150317305e4d9b7c369247a5c",
+    "pwm_rtl_wrap.sv": "cdd81f54842b70e337096ba274a53d18744cdd8626c6c027808bde06bd6b41e0"
+   },
+   "tools": {
+    "iverilog": "Icarus Verilog version 13.0 (stable) (v13_0)",
+    "python": "3.13.7",
+    "sv2v": "sv2v 0.0.13",
+    "verilator": "Verilator 5.050 2026-07-01 rev vUNKNOWN-built20260701",
+    "yosys": "Yosys 0.71+post (git sha1 5628c13240f670b97aaaca3d47940c4afb8ff572, Release, AppleClang clang++ 21.0.0.21000401)"
+   },
+   "version": "master"
+  },
+  "pwm_master_src": {
+   "base_netlist_sha256": "b846f57ee128986b86116b884f0b55dab656e5a1c4e19ac8a98153d52392180c",
+   "cfg_tag": "cfg",
+   "complete": null,
+   "generator": "src",
+   "generator_info": {
+    "candidates": 345,
+    "candidates_by_operator": {
+     "AOR": 8,
+     "CONST": 34,
+     "DROP": 29,
+     "LOR": 39,
+     "MISS": 22,
+     "NEG": 42,
+     "OBO": 22,
+     "ROR": 9,
+     "STUCK": 117,
+     "UOD": 23
+    },
+    "files": [
+     "pwm_chan.sv",
+     "pwm_core.sv"
+    ]
+   },
+   "initial_value_control": "x-state probe at reset release; deposit of a seeded random value and of its complement",
+   "ip": "pwm",
+   "isolation": "one simulator process per run",
+   "label_revision": 3,
+   "labelling_code_sha256": null,
+   "n_configs": 24,
+   "n_distinct_evaluations": 970,
+   "n_mutants": 345,
+   "n_runs": 8304,
+   "pipeline_code": {
+    "files": {
+     "campaign.py": "b3ca287a216bbdcfaabda44f83f3a3d51c48b357cbaf05412a66fb718c5c4cb7",
+     "check_baseline.py": "4e3f180a06ac8c6c1878cd29ff8e89a3eee00325963f59a73a82740ef02dc47f",
+     "gen_src.py": "9317271f6a2caef563c4d3c0d8ec7f8b8b8fbf2fdad6ec942197af50d3321866",
+     "gen_yosys.py": "c0249208da10ffdbf2cf43c3080326f005649f97bf2c8dbd0e2d98ef8f27e3d1",
+     "label.py": "ef2de117b58798f78aefebe7ab4b8edec963d018fad8da8e2c8caf2f59e3c859",
+     "rederive.py": "a632cc8a7545cccecde112d1a6c7954295496ee804c1ab3842ee32ef08b9ee11",
+     "scale_lib.py": "2c1d8ba5386f37d0c3cb31b0d5f9893891a05e6a6140240e070bc431103cfc52",
+     "stats.py": "56e832b5c0bc67989fb9da1ba2b9befcf849d38092ca8798f9008e6039ca12ac",
+     "tb/pattgen_batch_tb.v": "887fd59950a270edfadec01b8c0dc2b90689418d71a30b25c930e90b747e2dc2",
+     "tb/pwm_batch_tb.v": "5ffc940ffd819b6ccb8e02bdf33ff3191ed50913b92c74f0f144d3caf917a61b"
+    },
+    "tree_sha256": "451e0a06a28286522ca0ddec2f46065c1253824687648e7a97c5c7ff0dae8a01"
+   },
+   "relabel": {
+    "pipeline_code": {
+     "files": {
+      "campaign.py": "078f1c8ed6d4b773966d6d5fc4c38743048d9591f3650bf01f2be8583863dae5",
+      "check_baseline.py": "4e3f180a06ac8c6c1878cd29ff8e89a3eee00325963f59a73a82740ef02dc47f",
+      "gen_src.py": "9317271f6a2caef563c4d3c0d8ec7f8b8b8fbf2fdad6ec942197af50d3321866",
+      "gen_yosys.py": "c0249208da10ffdbf2cf43c3080326f005649f97bf2c8dbd0e2d98ef8f27e3d1",
+      "label.py": "d2cb0749761f9313d3bee16619c94d933ba14f25d3560eec6d7c4a011b888b8e",
+      "rederive.py": "a4c26883e6a4993bc8dab1f73a4d6eaaadf308269637d6ff6a0dd5a0908df89a",
+      "relabel.py": "ec7fb7fc6b245b28125f604aa2be82c5934fe6bc69e197f654475384d6644b85",
+      "run_stage_1e5.sh": "96fb15c73369238b4ce9717c464e5fa33014e2ee4e66847555aa3b011bbe6ab7",
+      "scale_lib.py": "9c6ff10f17ac88caac1c7bc081fa99d1401d25881a969a70718de9ad8ed8b5f1",
+      "stats.py": "b59efd9199008d6bff2e23c83a3b0d2d6742ffc7eeade15fbd994328ceba6577",
+      "tb/pattgen_batch_tb.v": "9ae8521aea1cf1e93142a791c97356bdc1ff02af69d00f0221447344330b0626",
+      "tb/pwm_batch_tb.v": "6dbc4874f732ef1c6f86d1812ff97ad8770857e013b9a0383740b27409af3ec0"
+     },
+     "tree_sha256": "077ce9d11e64eca758a546ef5a1bdd23ba2a471833670357e53f64a291dbe4d0"
+    },
+    "simulation": "initial-value control only",
+    "wall_seconds": 416.3
+   },
+   "relabelled_from": "pilot_v2",
+   "replay_binary_sha256": "95e2edd294ac5bab34841007377c2f2d5ff74c7a7a2174b96a150b3e6998358d",
+   "repo_commit": "12884e9c8cca22b3cd5a76665ec65ce889ac814f",
+   "seed": "20261124",
+   "source_sha256": {
+    "pwm_batch_tb.v": "5ffc940ffd819b6ccb8e02bdf33ff3191ed50913b92c74f0f144d3caf917a61b",
+    "pwm_chan.sv": "70cfb47ce60892ddf526da712bf5aa717346edfd8a5ffb129e3e4ade21d3acac",
+    "pwm_core.sv": "41ca3ec8865cbd21944f1822eb41681bdeab9c055319846fcb136bc060c5e7c9",
+    "pwm_reg_pkg.sv": "647aafb792ebac72bedd1de4900fa6aa66bebb6150317305e4d9b7c369247a5c",
+    "pwm_rtl_wrap.sv": "cdd81f54842b70e337096ba274a53d18744cdd8626c6c027808bde06bd6b41e0"
+   },
+   "tools": {
+    "iverilog": "Icarus Verilog version 13.0 (stable) (v13_0)",
+    "python": "3.13.7",
+    "sv2v": "sv2v 0.0.13",
+    "verilator": "Verilator 5.050 2026-07-01 rev vUNKNOWN-built20260701",
+    "yosys": "Yosys 0.71+post (git sha1 5628c13240f670b97aaaca3d47940c4afb8ff572, Release, AppleClang clang++ 21.0.0.21000401)"
+   },
+   "version": "master"
+  },
+  "pwm_master_yosys": {
+   "base_netlist_sha256": "b846f57ee128986b86116b884f0b55dab656e5a1c4e19ac8a98153d52392180c",
+   "cfg_tag": "cfg",
+   "complete": null,
+   "generator": "yosys",
+   "generator_info": {
+    "dut_netlist_sha256": "d6cfd85a88f0cacc50afe9b30d8a5bb80fa227f0171c9976bb117ac8c1b782f4",
+    "kept_ip": 1200,
+    "requested": 1200,
+    "yosys": [
+     "Raw database size: 17504",
+     "Covered 200/200 src attributes (100.00%).",
+     "Covered 64/64 wires (100.00%).",
+     "Covered 430/1018 wire bits (42.24%).",
+     "Reduced database size: 1200"
+    ]
+   },
+   "initial_value_control": "x-state probe at reset release; deposit of a seeded random value and of its complement",
+   "ip": "pwm",
+   "isolation": "one simulator process per run",
+   "label_revision": 3,
+   "labelling_code_sha256": null,
+   "n_configs": 24,
+   "n_distinct_evaluations": 861,
+   "n_mutants": 301,
+   "n_runs": 7248,
+   "pipeline_code": {
+    "files": {
+     "campaign.py": "b3ca287a216bbdcfaabda44f83f3a3d51c48b357cbaf05412a66fb718c5c4cb7",
+     "check_baseline.py": "4e3f180a06ac8c6c1878cd29ff8e89a3eee00325963f59a73a82740ef02dc47f",
+     "gen_src.py": "9317271f6a2caef563c4d3c0d8ec7f8b8b8fbf2fdad6ec942197af50d3321866",
+     "gen_yosys.py": "c0249208da10ffdbf2cf43c3080326f005649f97bf2c8dbd0e2d98ef8f27e3d1",
+     "label.py": "ef2de117b58798f78aefebe7ab4b8edec963d018fad8da8e2c8caf2f59e3c859",
+     "rederive.py": "a632cc8a7545cccecde112d1a6c7954295496ee804c1ab3842ee32ef08b9ee11",
+     "scale_lib.py": "2c1d8ba5386f37d0c3cb31b0d5f9893891a05e6a6140240e070bc431103cfc52",
+     "stats.py": "56e832b5c0bc67989fb9da1ba2b9befcf849d38092ca8798f9008e6039ca12ac",
+     "tb/pattgen_batch_tb.v": "887fd59950a270edfadec01b8c0dc2b90689418d71a30b25c930e90b747e2dc2",
+     "tb/pwm_batch_tb.v": "5ffc940ffd819b6ccb8e02bdf33ff3191ed50913b92c74f0f144d3caf917a61b"
+    },
+    "tree_sha256": "451e0a06a28286522ca0ddec2f46065c1253824687648e7a97c5c7ff0dae8a01"
+   },
+   "relabel": {
+    "pipeline_code": {
+     "files": {
+      "campaign.py": "078f1c8ed6d4b773966d6d5fc4c38743048d9591f3650bf01f2be8583863dae5",
+      "check_baseline.py": "4e3f180a06ac8c6c1878cd29ff8e89a3eee00325963f59a73a82740ef02dc47f",
+      "gen_src.py": "9317271f6a2caef563c4d3c0d8ec7f8b8b8fbf2fdad6ec942197af50d3321866",
+      "gen_yosys.py": "c0249208da10ffdbf2cf43c3080326f005649f97bf2c8dbd0e2d98ef8f27e3d1",
+      "label.py": "d2cb0749761f9313d3bee16619c94d933ba14f25d3560eec6d7c4a011b888b8e",
+      "rederive.py": "a4c26883e6a4993bc8dab1f73a4d6eaaadf308269637d6ff6a0dd5a0908df89a",
+      "relabel.py": "ec7fb7fc6b245b28125f604aa2be82c5934fe6bc69e197f654475384d6644b85",
+      "run_stage_1e5.sh": "96fb15c73369238b4ce9717c464e5fa33014e2ee4e66847555aa3b011bbe6ab7",
+      "scale_lib.py": "9c6ff10f17ac88caac1c7bc081fa99d1401d25881a969a70718de9ad8ed8b5f1",
+      "stats.py": "b59efd9199008d6bff2e23c83a3b0d2d6742ffc7eeade15fbd994328ceba6577",
+      "tb/pattgen_batch_tb.v": "9ae8521aea1cf1e93142a791c97356bdc1ff02af69d00f0221447344330b0626",
+      "tb/pwm_batch_tb.v": "6dbc4874f732ef1c6f86d1812ff97ad8770857e013b9a0383740b27409af3ec0"
+     },
+     "tree_sha256": "077ce9d11e64eca758a546ef5a1bdd23ba2a471833670357e53f64a291dbe4d0"
+    },
+    "simulation": "initial-value control only",
+    "wall_seconds": 67.7
+   },
+   "relabelled_from": "pilot_v2",
+   "replay_binary_sha256": "95e2edd294ac5bab34841007377c2f2d5ff74c7a7a2174b96a150b3e6998358d",
+   "repo_commit": "eb59b6189f1330089a7bda64472a055a5b0c62b0",
+   "seed": "20261124",
+   "source_sha256": {
+    "pwm_batch_tb.v": "5ffc940ffd819b6ccb8e02bdf33ff3191ed50913b92c74f0f144d3caf917a61b",
+    "pwm_chan.sv": "70cfb47ce60892ddf526da712bf5aa717346edfd8a5ffb129e3e4ade21d3acac",
+    "pwm_core.sv": "41ca3ec8865cbd21944f1822eb41681bdeab9c055319846fcb136bc060c5e7c9",
+    "pwm_reg_pkg.sv": "647aafb792ebac72bedd1de4900fa6aa66bebb6150317305e4d9b7c369247a5c",
+    "pwm_rtl_wrap.sv": "cdd81f54842b70e337096ba274a53d18744cdd8626c6c027808bde06bd6b41e0"
+   },
+   "tools": {
+    "iverilog": "Icarus Verilog version 13.0 (stable) (v13_0)",
+    "python": "3.13.7",
+    "sv2v": "sv2v 0.0.13",
+    "verilator": "Verilator 5.050 2026-07-01 rev vUNKNOWN-built20260701",
+    "yosys": "Yosys 0.71+post (git sha1 5628c13240f670b97aaaca3d47940c4afb8ff572, Release, AppleClang clang++ 21.0.0.21000401)"
+   },
+   "version": "master"
+  }
+ },
+ "corpus": "ESCAPE corpus (working name)",
+ "files": {
+  "pattgen_eg_planted/campaign.json": {
+   "bytes": 6201,
+   "sha256": "36d6bd9faea68f3a8705e4205ebcb4bd34201bdbfe8d45d5d2bb661950d12a08"
+  },
+  "pattgen_eg_planted/configs.json": {
+   "bytes": 7344,
+   "sha256": "ebd3cd915c1d9038bae867f59b631e6c3682aa827d99bb4b0fbebe8f9e62adcd"
+  },
+  "pattgen_eg_planted/mutants.jsonl": {
+   "bytes": 5108,
+   "sha256": "8bced609c61cadf18ef02017f9ec90a71e01fc3c217c7c0b3f920c930d5dc667"
+  },
+  "pattgen_eg_planted/runs.jsonl.gz": {
+   "bytes": 16212,
+   "sha256": "88ab4ed2128e8790d59cf8dc6f2ed374424ae558a597bfc2a6144e0dec4408e1"
+  },
+  "pattgen_eg_planted/traces.jsonl.gz": {
+   "bytes": 8569,
+   "sha256": "da1b2ff5a8c137407f811276475591cb6251d84924449ee6c125491571e16fe4"
+  },
+  "pattgen_eg_src/campaign.json": {
+   "bytes": 6572,
+   "sha256": "068eb9311a4f6c2196d7d445dcb29e1073f6f5379c25c4cd456a928161af76bb"
+  },
+  "pattgen_eg_src/configs.json": {
+   "bytes": 7344,
+   "sha256": "ebd3cd915c1d9038bae867f59b631e6c3682aa827d99bb4b0fbebe8f9e62adcd"
+  },
+  "pattgen_eg_src/mutants.jsonl": {
+   "bytes": 205238,
+   "sha256": "9b6febc6d8de3e0a2ebfa3212a10de0184313f4a295d11232f4f060f77cfc7ca"
+  },
+  "pattgen_eg_src/runs.jsonl.gz": {
+   "bytes": 463600,
+   "sha256": "ccfe21fa35bb0a294dfa45608d37bc86543caffd1aea0f8e204ede89ff3268ee"
+  },
+  "pattgen_eg_src/traces.jsonl.gz": {
+   "bytes": 65470,
+   "sha256": "d2bc368b10e23bd73773dd7a9aa6ea0acd8eb579af46e919fa6e5ef313149de5"
+  },
+  "pattgen_eg_yosys/campaign.json": {
+   "bytes": 6654,
+   "sha256": "82ef4306b6bea81826d16853f3d7a35ac98ff602d32eb2cc75175cb70ea9dc15"
+  },
+  "pattgen_eg_yosys/configs.json": {
+   "bytes": 7344,
+   "sha256": "ebd3cd915c1d9038bae867f59b631e6c3682aa827d99bb4b0fbebe8f9e62adcd"
+  },
+  "pattgen_eg_yosys/mutants.jsonl": {
+   "bytes": 237962,
+   "sha256": "d1dd0ff6602260a58e909db060cbd687fae057e020d762787079b214dc5c00f1"
+  },
+  "pattgen_eg_yosys/runs.jsonl.gz": {
+   "bytes": 543497,
+   "sha256": "fd52ef621cf35b2133de9445f455e3ae200c8cccbf77422033017b1eb310bae7"
+  },
+  "pattgen_eg_yosys/traces.jsonl.gz": {
+   "bytes": 76360,
+   "sha256": "d077efece221fb94fd49ee07a2e80a54794836b3fe3eaf30ab2d52513dc57671"
+  },
+  "pattgen_master_planted/campaign.json": {
+   "bytes": 6204,
+   "sha256": "9a0adb6a36b4b50ec2607f453cc0e52faf995bc6fb5b046240fed31bb13e9348"
+  },
+  "pattgen_master_planted/configs.json": {
+   "bytes": 7422,
+   "sha256": "4fcd422b78e0f621dc49cb95b6eda0a8cd0473c6eae6e0982caefd7bdb69650f"
+  },
+  "pattgen_master_planted/mutants.jsonl": {
+   "bytes": 5060,
+   "sha256": "622f6845f26790db99d63c58a5ae94651a4ba5fb07d35f6f3639243be05fe190"
+  },
+  "pattgen_master_planted/runs.jsonl.gz": {
+   "bytes": 17604,
+   "sha256": "d31fd154e819e92b1cea91caddd231b0b44e75510fffecf58ed8979aab6bb154"
+  },
+  "pattgen_master_planted/traces.jsonl.gz": {
+   "bytes": 8717,
+   "sha256": "70cb6e1d9873996eed5dfb2891f9631ab6444c3b990336637799ba46fccd1af7"
+  },
+  "pattgen_master_src/campaign.json": {
+   "bytes": 6573,
+   "sha256": "dfb5644ce39d0b2b3c9e9e00aec4610666572d1622c1beab19ca34855894662b"
+  },
+  "pattgen_master_src/configs.json": {
+   "bytes": 7422,
+   "sha256": "4fcd422b78e0f621dc49cb95b6eda0a8cd0473c6eae6e0982caefd7bdb69650f"
+  },
+  "pattgen_master_src/mutants.jsonl": {
+   "bytes": 203157,
+   "sha256": "a1f4863b1b7a44810af63c2b157fd823c4c20e19173be84b55c042a23d04487d"
+  },
+  "pattgen_master_src/runs.jsonl.gz": {
+   "bytes": 482108,
+   "sha256": "af8a2b4b236ba43785ae3857349762bf6371b487729c826a78679ae4cf50bade"
+  },
+  "pattgen_master_src/traces.jsonl.gz": {
+   "bytes": 69682,
+   "sha256": "e5f7f5ea584cd293c34528c514c2328a62fe996edeb7949cac0cd9f33bbb386f"
+  },
+  "pattgen_master_yosys/campaign.json": {
+   "bytes": 6658,
+   "sha256": "6a18b324d70758c3a53704c5332fb933084c576495c54911d7ea214d1652f2a8"
+  },
+  "pattgen_master_yosys/configs.json": {
+   "bytes": 7422,
+   "sha256": "4fcd422b78e0f621dc49cb95b6eda0a8cd0473c6eae6e0982caefd7bdb69650f"
+  },
+  "pattgen_master_yosys/mutants.jsonl": {
+   "bytes": 237523,
+   "sha256": "4d910297e74d0619ed0984a9df4b0c36ebae29e0f9941f06920c379d49816b4b"
+  },
+  "pattgen_master_yosys/runs.jsonl.gz": {
+   "bytes": 562765,
+   "sha256": "f67ccf97c9c54c7d0bbf1ea71a8461eb18f8b3bfbd31ba8b39bfe6292fbc56f8"
+  },
+  "pattgen_master_yosys/traces.jsonl.gz": {
+   "bytes": 85471,
+   "sha256": "9b31a132ef8956266017efdcd1f3d37b799b478a56a284ad8cdcd858e48881d2"
+  },
+  "pwm_eg_planted/campaign.json": {
+   "bytes": 5519,
+   "sha256": "8e1b6d2ee0fdff5c475d487e6fe4e20b4697714c391461b25d5e5437b3b5946b"
+  },
+  "pwm_eg_planted/configs.json": {
+   "bytes": 8306,
+   "sha256": "78df63311b1923356690f2d3151ed0b5f70f6b752a92ed7f938876ece59c2eb1"
+  },
+  "pwm_eg_planted/mutants.jsonl": {
+   "bytes": 3117,
+   "sha256": "918d033e3aaf7258f222aca8e4d384caf0e28c801163093a341ff52733a61e67"
+  },
+  "pwm_eg_planted/runs.jsonl.gz": {
+   "bytes": 20849,
+   "sha256": "aad4dd4229d32a77cef589debbf1427c5267c3aacd0207bfbbe68c0f46658759"
+  },
+  "pwm_eg_planted/traces.jsonl.gz": {
+   "bytes": 16017,
+   "sha256": "28ba80e93b07fca3a5a3806199ca40a38db0046cbecb8ce92d7601011813740e"
+  },
+  "pwm_eg_src/campaign.json": {
+   "bytes": 5883,
+   "sha256": "0ca5f4de0d6832a67ef3c14a8d15a22de7359fa18b83572c31f58e5e0a836c83"
+  },
+  "pwm_eg_src/configs.json": {
+   "bytes": 8306,
+   "sha256": "78df63311b1923356690f2d3151ed0b5f70f6b752a92ed7f938876ece59c2eb1"
+  },
+  "pwm_eg_src/mutants.jsonl": {
+   "bytes": 281173,
+   "sha256": "d471e45aa13d8e93eb9a5c9d9e0809e6b0489d381d7acdf31cb2e36de891b101"
+  },
+  "pwm_eg_src/runs.jsonl.gz": {
+   "bytes": 1011602,
+   "sha256": "9a3a8735a12571891f3f0c9418e0fb4a7248a80c02e25f91a04a1d48161d4b84"
+  },
+  "pwm_eg_src/traces.jsonl.gz": {
+   "bytes": 120556,
+   "sha256": "58e8f801d68ffb3d4870993663ba694348035b142e1e0e56589684df164dcc49"
+  },
+  "pwm_eg_yosys/campaign.json": {
+   "bytes": 5968,
+   "sha256": "c0ee8b92cae01890a31c0c1ff85f74f4f04a869280e3a706d4d243a56e3280dc"
+  },
+  "pwm_eg_yosys/configs.json": {
+   "bytes": 8306,
+   "sha256": "78df63311b1923356690f2d3151ed0b5f70f6b752a92ed7f938876ece59c2eb1"
+  },
+  "pwm_eg_yosys/mutants.jsonl": {
+   "bytes": 251198,
+   "sha256": "3519f5520d2e81fbbdf4f2277961f01594a48d6468961c2aa74837e0bd61b34a"
+  },
+  "pwm_eg_yosys/runs.jsonl.gz": {
+   "bytes": 845487,
+   "sha256": "de07a50e180e8e92cefd190fa8c12b2911f15ea756c64222f101ece973e24143"
+  },
+  "pwm_eg_yosys/traces.jsonl.gz": {
+   "bytes": 105689,
+   "sha256": "ad0c8b5fd0746c2a14333419bcc2ee86ef16372d65e911f9421d6c4797a1260b"
+  },
+  "pwm_master_planted/campaign.json": {
+   "bytes": 5522,
+   "sha256": "d4ad6721df6602929fcd41a301997d25083b55e6f684e8260e0612d87c403826"
+  },
+  "pwm_master_planted/configs.json": {
+   "bytes": 8309,
+   "sha256": "940326a2f931ebd2425c861cb941f110b7c0f8dddd76cfcda42df46532a7cc46"
+  },
+  "pwm_master_planted/mutants.jsonl": {
+   "bytes": 2999,
+   "sha256": "af5e2f3d04cd7221fc51bfec445024e6fc150d651da8e08dda88707f92ee956e"
+  },
+  "pwm_master_planted/runs.jsonl.gz": {
+   "bytes": 18337,
+   "sha256": "db0152bd020cfbf18b7022b0756f6be35bb307bc41aca5883b55545891a04706"
+  },
+  "pwm_master_planted/traces.jsonl.gz": {
+   "bytes": 12187,
+   "sha256": "d5d6f58250f063194961d52755881943cee154822835cd3459f9fcef52523563"
+  },
+  "pwm_master_src/campaign.json": {
+   "bytes": 5884,
+   "sha256": "f3af915b36fe63f7351c25fcfbdcc204e2385c108015a8bcc48c32a77417dec3"
+  },
+  "pwm_master_src/configs.json": {
+   "bytes": 8309,
+   "sha256": "940326a2f931ebd2425c861cb941f110b7c0f8dddd76cfcda42df46532a7cc46"
+  },
+  "pwm_master_src/mutants.jsonl": {
+   "bytes": 269596,
+   "sha256": "75316365232a3494220e0e8b27d5ca4ce6029ec4e39230d9ea6ca7eac120f779"
+  },
+  "pwm_master_src/runs.jsonl.gz": {
+   "bytes": 693126,
+   "sha256": "54a76b1bcc0205631eb1bbead5e915182fcbccf538962596953a3ba1ee645ca5"
+  },
+  "pwm_master_src/traces.jsonl.gz": {
+   "bytes": 98610,
+   "sha256": "e5bce6e38cf9169f00870afbe717b6c070f890c56e2ccdbb9ef1405beaf4998f"
+  },
+  "pwm_master_yosys/campaign.json": {
+   "bytes": 5970,
+   "sha256": "f3735ea693712a928daaf02b357a4280039b63503c2f41fe4d7dbdc0bc422512"
+  },
+  "pwm_master_yosys/configs.json": {
+   "bytes": 8309,
+   "sha256": "940326a2f931ebd2425c861cb941f110b7c0f8dddd76cfcda42df46532a7cc46"
+  },
+  "pwm_master_yosys/mutants.jsonl": {
+   "bytes": 245643,
+   "sha256": "c24f29b12d166af8f8afcc718a4363710b39ca605b18baf55570e0c90dbc39ac"
+  },
+  "pwm_master_yosys/runs.jsonl.gz": {
+   "bytes": 419551,
+   "sha256": "2a11e25478dac91641a017dc5dffe2b18edd03937442f039fa33e16567f9fbab"
+  },
+  "pwm_master_yosys/traces.jsonl.gz": {
+   "bytes": 87554,
+   "sha256": "8029ada4abfc195a245c3c1edf881bf902fce8718af02cc3eab32eaee5eaf74c"
+  }
+ },
+ "format_version": 3,
+ "gzip": "header time 0, no file name",
+ "layout": "<campaign>/{runs.jsonl.gz,traces.jsonl.gz,mutants.jsonl,configs.json,campaign.json}",
+ "name": "pilot_v2_r3",
+ "statistics_code": {
+  "file": "tools/scale/stats.py",
+  "label_py_sha256": "d2cb0749761f9313d3bee16619c94d933ba14f25d3560eec6d7c4a011b888b8e",
+  "sha256": "b435cd26aaacaab51cc9cdf96efc0dc5260201b9a14ed115b881197b367622ea"
+ },
+ "total_bytes": 7965145,
+ "total_records": 59136
+}

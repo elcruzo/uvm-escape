@@ -151,6 +151,86 @@ def run_sim_isolated(exe, in_lines, workdir, order=None, timeout=60, tag="iso"):
     return runs, stats
 
 
+# ------------------------------------------------------------------------------------------------
+# Initial-value control (docs/AUDIT_SCALE_PILOT_02.md, C5). A four-state simulator hides a register
+# without a reset behind `if (x)`; the trace then equals the trace for one particular initial
+# value. Step 1: one short run with a value-change dump; every register of the design that
+# contains x at the moment reset is released, and does not in the unmodified design, is
+# "uninitialised". Step 2 (only for a design with such registers): every configuration is
+# simulated again, one process per run, with a seeded random value deposited on each
+# uninitialised register at reset release, twice: a seeded random value and its bitwise complement.
+# A run whose trace differs from the four-state trace in either pass has no hardware-meaningful label.
+# ------------------------------------------------------------------------------------------------
+def x_state_at_release(exe, in_line, workdir, timeout=60):
+    """-> {hierarchical name below tb.dut: (width, type)} of the signals that contain x when
+    dut.rst_n rises, or None if the probe failed."""
+    d = pathlib.Path(workdir); d.mkdir(parents=True, exist_ok=True)
+    vcd = d / "probe.vcd"
+    short = " ".join(in_line.split()[:-1] + ["2"])          # the last field of an input line is n_cycles
+    (d / "pin.txt").write_text(short + "\n")
+    try:
+        subprocess.run(["vvp", "-n", str(exe), f"+in={d / 'pin.txt'}", f"+xprobe={vcd}"], capture_output=True, text=True, timeout=timeout)
+    except subprocess.TimeoutExpired:
+        return None
+    if not vcd.exists():
+        return None
+    scope, ids, val, rst_id, done = [], {}, {}, None, False
+    with open(vcd, errors="replace") as f:
+        for l in f:
+            t = l.split()
+            if not t:
+                continue
+            if t[0] == "$scope":
+                scope.append(t[2])
+            elif t[0] == "$upscope":
+                scope.pop()
+            elif t[0] == "$var":
+                name = ".".join(scope[2:] + [t[4]])            # scope[0:2] is tb.dut
+                ids.setdefault(t[3], []).append((name, int(t[2]), t[1]))
+                if len(scope) == 2 and t[4] == "rst_n":
+                    rst_id = t[3]
+            elif t[0][0] == "b" and len(t) == 2:
+                val[t[1]] = t[0][1:]
+            elif t[0][0] in "01xzXZ" and len(t) == 1:
+                val[t[0][1:]] = t[0][0]
+                if t[0][1:] == rst_id and t[0][0] == "1":
+                    done = True
+            elif t[0][0] == "#" and done:
+                break
+    vcd.unlink(missing_ok=True)
+    if not done:
+        return None
+    out = {}
+    for i, lst in ids.items():
+        if "x" in val.get(i, "x").lower():
+            for name, w, typ in lst:
+                out[name] = (w, typ)
+    return out
+
+
+def _href(name):
+    """Hierarchical reference below tb.dut for a dumped name (escaped identifiers kept escaped)."""
+    parts = []
+    for p in name.split("."):
+        parts.append(p if re.fullmatch(r"[A-Za-z_][A-Za-z0-9_$]*(\[\d+\])?", p) else "\\" + p + " ")
+    return "tb.dut." + ".".join(parts)
+
+
+def deposit_module(regs, seed, complement=False):
+    """Verilog root module that deposits a seeded random value on each register at reset release.
+    The two passes of the control use one seed and its bitwise complement, so that every bit of
+    every uninitialised register takes both values."""
+    rng = __import__("random").Random(f"deposit/{seed}")
+    lines = ["module xdep;", "  initial begin", "    @(posedge tb.rst_n);"]
+    for name, (w, _) in sorted(regs.items()):
+        v = rng.getrandbits(w)
+        if complement:
+            v ^= (1 << w) - 1
+        lines.append(f"    {_href(name)} = {w}'h{v:x};")
+    lines += ["  end", "endmodule", ""]
+    return "\n".join(lines)
+
+
 def parse_lines(lines, n_expected):
     """-> (cycles, invalid_reason). A line with x or z, or a short run, makes the run invalid."""
     if lines is None or len(lines) != n_expected:
@@ -205,6 +285,12 @@ class PwmIP:
     def pack(self, cycles):
         return pack(cycles)
 
+    def unpack(self, body):
+        return unpack(body)
+
+    def strata(self):
+        return list(self.STRATA)
+
     def use_snapshot(self, snap, hashes):
         """Wrapper and testbench are copied into the snapshot; nothing outside it is read later."""
         for attr in ("wrap", "tb"):
@@ -228,6 +314,9 @@ class PwmIP:
         """Regression-shaped configuration inside the validated slice: CLK_DIV 0..3, DC_RESN 0..3
         (regression: CLK_DIV 0..MAX_CLK_DIV, DC_RESN 0..14, pwm_base_vseq.sv:99-100), PWM_EN after
         CNTR_EN with a gap of at most two pulse periods plus one, scoreboard lead 3 or 4."""
+        ph0 = stratum.endswith("_ph0")           # stratum "<mode>_ph0": PHASE_DELAY = 0 (C8); the earlgrey
+        mode = stratum[:-4] if ph0 else stratum  # sequences never write a non-zero PHASE_DELAY
+        full_stratum, stratum = stratum, mode
         r = rng.randint(0, 3)
         n, sh = 1 << (r + 1), 15 - r
         cfg = dict(clk_div=rng.randint(0, 3), dc_resn=r, en=1, invert=rng.choice([0, 0, 1]),
@@ -243,8 +332,11 @@ class PwmIP:
         en_at = cntr_at + rng.randint(1, 2 * period + 1)
         seq = (cfg["blink_x"] + cfg["blink_y"] + 2) if cfg["blink_en"] else 1
         n_cyc = min(en_at + 40 + period * max(14, 3 * seq if not cfg["htbt_en"] else 40), 2500)
-        return dict(cfg=cfg, sched=dict(cntr_en_at=cntr_at, en_wr_at=en_at, lead=rng.choice([3, 4])),
-                    n_cycles=n_cyc, stratum=stratum)
+        lead = rng.choice([3, 4])
+        if ph0:
+            cfg["phase_delay"] = 0
+        return dict(cfg=cfg, sched=dict(cntr_en_at=cntr_at, en_wr_at=en_at, lead=lead),
+                    n_cycles=n_cyc, stratum=full_stratum)
 
     def cfg_oob(self, c):
         g = c["cfg"]
@@ -382,6 +474,80 @@ class PwmIP:
     def enable_line(self, c):
         return c["sched"]["en_wr_at"]
 
+    def violating_lines(self, c, cycles):
+        """Every line on which no admissible reading survives (the oracle's own elimination loop,
+        spec/pwm_spec_model.py, `judge`, non-strict), under every parameter set of the version. The
+        first element equals the stored first violation. Beyond the first violation the set of
+        admissible readings is no longer reduced (the loop keeps `alive`)."""
+        S = self.S
+        cfg0 = dict(self.T.CFG_DEFAULT); cfg0.update(c["cfg"])
+        ce, pw, en = [x[0] for x in cycles], [x[2] for x in cycles], [x[3] for x in cycles]
+        common = None
+        for _, prm in self.ORACLE_SETS[self.version]:
+            cfg = dict(cfg0); cfg.update(prm)
+            p = S._cfg(cfg)
+            st = S.stream(p, ce, en)
+            D = p["LAT_MAX"] - p["LAT_MIN"]
+            hm = S.hyp_mask(p)
+            alive = {(j, h) for j in range(D + 1) for h in range(S.NH) if hm[h]}
+            bad = set()
+            for t in range(len(ce)):
+                surv = set()
+                for (j, h) in alive:
+                    ok, val, _ = st[t - j]["s"][h] if t - j >= 0 else (False, 0, None)
+                    if not (ok and pw[t] != val):
+                        surv.add((j, h))
+                if not surv:
+                    bad.add(t)
+                else:
+                    alive = surv
+            common = bad if common is None else (common & bad)
+        return sorted(common)
+
+    def matched_violation(self, c, cycles, real):
+        """True if some violating line is carried by an item the real scoreboard compared and
+        matched (docs/AUDIT_SCALE_PILOT_02.md, C1). -> (flag, number of violating lines, number of
+        them under a matched item)."""
+        lines = self.violating_lines(c, cycles)
+        inv = c["cfg"]["invert"]
+        items = real.get("items") or []
+        n_under, j = 0, 0
+        for t in lines:
+            while j < len(items) and not (items[j][0] > t or (items[j][0] == t and items[j][0] < len(cycles) and
+                                          cycles[t][2] != inv and (t == 0 or cycles[t - 1][2] == inv))):
+                j += 1
+            if j < len(items) and items[j][1] == "M":
+                n_under += 1
+        return bool(n_under), len(lines), n_under
+
+    def relation(self, c, cycles, base):
+        """Trace relation of a run to the baseline of its configuration (C4), on the pin column
+        from two lines after PWM_EN: "start_up" (equal from there on), "shift" with the delay d in
+        clocks modulo the pulse period (the pin equals the baseline pin delayed by d; counter
+        start, CNTR_EN and enable columns equal), or "other"."""
+        e = c["sched"]["en_wr_at"] + 2
+        n = len(cycles)
+        pm, pb = [x[2] for x in cycles], [x[2] for x in base]
+        if pm[e:] == pb[e:]:
+            return dict(kind="start_up", shift=None)
+        if all(cycles[i][0] == base[i][0] and cycles[i][1] == base[i][1] and cycles[i][3] == base[i][3] for i in range(n)):
+            P = (c["cfg"]["clk_div"] + 1) << (c["cfg"]["dc_resn"] + 1)
+            lo = e + P
+            for d in range(1, P):
+                if lo < n and all(pm[i] == pb[i - d] for i in range(lo, n)):
+                    return dict(kind="shift", shift=d)
+            for k in range(1, P):          # early by k clocks: congruent to a delay of P - k
+                if lo < n - k and all(pm[i] == pb[i + k] for i in range(lo, n - k)):
+                    return dict(kind="shift", shift=P - k, early=k)
+        return dict(kind="other", shift=None)
+
+    def subbeat(self, c, rel):
+        """Class M-SUBBEAT (docs/AUDIT_E05.md, Section 2.2: refuted as an escape class): the pin is
+        late by one clock against the counter start at CLK_DIV >= 1. A delay of d clocks is
+        congruent to d - P; "early by P - 1" is the same relation and is not tagged separately:
+        only d = 1 is the class."""
+        return bool(rel["kind"] == "shift" and rel["shift"] == 1 and c["cfg"]["clk_div"] >= 1)
+
 
 class PattgenIP:
     """OpenTitan PATTGEN, channel 0, one pattern, configuration before enable. Sources of the
@@ -418,6 +584,12 @@ class PattgenIP:
 
     def pack(self, cycles):
         return pack(cycles)
+
+    def unpack(self, body):
+        return unpack(body)
+
+    def strata(self):
+        return list(self.STRATA)
 
     def use_snapshot(self, snap, hashes):
         self.src_list = [snap / q.name for q in self.src_list]      # includes the wrapper
@@ -504,9 +676,13 @@ class PattgenIP:
         out = {k: res[k] for k in res if k in ("verdict", "n_items", "n_compared", "n_matched", "n_ignored", "n_checker_err",
                                                "n_harness_err", "completed", "last_cycle", "sequence_order_ok")}
         # one item per published pattern; the scoreboard compares published items in order
-        nc = res.get("n_compared") or 0
-        out["items"] = [[it["cycle"], "M" if j < nc else "-"] for j, it in enumerate(res.get("items", []))]
-        out["items_consistent"] = True
+        # one item per published pattern; the scoreboard compares published items in order. A
+        # compared item is M if it matched and X if it mismatched (C3): the first n_matched of the
+        # n_compared items are taken as matched; with one item per pattern the split is exact.
+        nc, nm = res.get("n_compared") or 0, res.get("n_matched") or 0
+        its = res.get("items", [])
+        out["items"] = [[it["cycle"], ("M" if j < nm else "X") if j < nc else "-"] for j, it in enumerate(its)]
+        out["items_consistent"] = bool(nc <= len(its) and nm <= nc and (nc <= 1 or nm in (0, nc)))
         out["reports"] = [sanitize(l)[:240] for l in res.get("reports", [])][:3]
         if res["verdict"] == "HARNESS_ERROR":
             out["log_tail"] = sanitize(res.get("log_tail", ""))[-300:]
@@ -542,6 +718,19 @@ class PattgenIP:
 
     def enable_line(self, c):
         return c["sched"]["en_at"]
+
+    def matched_violation(self, c, cycles, real):
+        """PATTGEN: a matched item equals its expectation, so the compared item never carries the
+        violation (docs/AUDIT_SCALE_PILOT_02.md, Section 5.4). Not applicable."""
+        return None, None, None
+
+    def relation(self, c, cycles, base):
+        """Relation to the baseline: which columns differ."""
+        cols = [k for k, nme in enumerate(("enable", "intr_done", "pcl", "pda")) if [x[k] for x in cycles] != [x[k] for x in base]]
+        return dict(kind="columns:" + "".join(str(k) for k in cols), shift=None)
+
+    def subbeat(self, c, rel):
+        return False
 
 
 def make_ip(name, version):

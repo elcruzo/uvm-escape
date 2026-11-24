@@ -9,7 +9,7 @@ module tb;
   reg clk = 0, rst_n = 0;
   reg [31:0] prediv; reg [5:0] len; reg [9:0] reps; reg [63:0] data;
   reg polarity, inact_pcl, inact_pda; reg [15:0] en_at, clr_lag, dis_lag;
-  integer n_cycles, i, fd, r, k; reg [2047:0] inpath;
+  integer n_cycles, i, fd, r, k; reg [2047:0] inpath; reg [2047:0] xpath;
   wire enable, intr_done, pcl, pda, intr_pin;
   pattgen_rtl_wrap dut(.clk(clk), .rst_n(rst_n), .prediv(prediv), .len(len), .reps(reps), .data(data),
     .polarity(polarity), .inact_pcl(inact_pcl), .inact_pda(inact_pda), .en_at(en_at), .clr_lag(clr_lag),
@@ -17,6 +17,10 @@ module tb;
   always #5 clk = ~clk;
   initial begin
     if (!$value$plusargs("in=%s", inpath)) $finish;
+    // +xprobe=FILE: value-change dump of the design, used by the initial-value control
+    // (tools/scale/scale_lib.py, x_state_at_release) to find registers that hold no defined
+    // value when reset is released.
+    if ($value$plusargs("xprobe=%s", xpath)) begin $dumpfile(xpath); $dumpvars(0, dut); end
     fd = $fopen(inpath, "r"); k = 0;
     r = $fscanf(fd, "%d %d %d %h %d %d %d %d %d %d %d", prediv, len, reps, data, polarity, inact_pcl,
                 inact_pda, en_at, clr_lag, dis_lag, n_cycles);
