@@ -15,7 +15,7 @@ authors:
 repository-code: "https://github.com/elcruzo/uvm-escape"
 url: "https://github.com/elcruzo/uvm-escape"
 license: Apache-2.0
-date-released: "2026-11-23"
+# No release has been made; the repository is private. Add `date-released` when one is.
 keywords:
   - UVM
   - scoreboard

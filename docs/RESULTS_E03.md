@@ -1,6 +1,15 @@
-# Results E03 — Formal search finds the late-enable false alarm unguided
+# Results E03 — Formal search with the real RTL in the loop reaches the late-enable false alarm
 
-Date: 2026-11-23. Status: **confirmed by four independent checks.**
+Date: 2026-11-23. Status: **each witness passes four checks made by the same session; this
+experiment has no independent audit.** The late-enable false alarm it reaches is the E02 class:
+confirmed on the unmodified monitor and scoreboard classes in a reduced environment, trigger
+condition `G >= 5P + 3 + skew`, nearly unreachable by the existing regression, and not reproduced
+in the full dvsim bench (`harness/replay/AUDIT_01.md`, Section 6).
+
+Correction (2026-11-24; `docs/SELF_REVIEW_02.md`): the original title said the search found the
+class "unguided". The query was written after E02 had located the class, and its configuration
+space was restricted to plain mode at pulse period 2; "unguided" is withdrawn, as it was for the
+later experiments (`docs/AUDIT_E05.md`, `docs/AUDIT_E06.md`).
 
 ## 1. Objective
 

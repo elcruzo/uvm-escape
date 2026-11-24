@@ -12,7 +12,7 @@
  "params": [
   "END=26"
  ],
- "checker_dir": "/Users/elcruzo/Desktop/tapeout-invention/build/formal_pattgen/ctl_models",
+ "checker_dir": "build/formal_pattgen/ctl_models",
  "inc": null,
  "wall_s": 168.7,
  "covers": {

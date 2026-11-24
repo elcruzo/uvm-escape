@@ -6,9 +6,12 @@ the full OpenTitan bench.**
 
 Summary:
 
-1. The checker defect is real and specification-relevant. The master OpenTitan PWM scoreboard
-   raises `uvm_fatal` "did not MATCH" on correct RTL behaviour when a channel is enabled late
-   while the phase counter runs, an action the documentation permits.
+1. The checker defect is specification-relevant: the master OpenTitan PWM scoreboard raises
+   `uvm_fatal` "did not MATCH" on correct RTL behaviour when a channel is enabled late while the
+   phase counter runs (trigger condition `G >= 5P + 3 + skew`), an action the documentation
+   permits; this is confirmed on the unmodified monitor and scoreboard classes in a reduced
+   environment, is nearly unreachable by the existing regression, and is not reproduced in the
+   full dvsim bench (`harness/replay/AUDIT_01.md`, Section 6).
 2. The defect is nearly unreachable by the existing regression. Only the fastest pulse
    configuration (period 2) can trigger it, at about 5e-5 per seed. This is the reason a
    regression cannot reveal it.

@@ -1,131 +1,145 @@
 # uvm-escape
 
-> Active formal conformance checking of UVM scoreboards and monitors, by Tapeout Labs. A production UVM checker is the artifact under verification: its accept/reject decisions are compared against a specification oracle formalised from documentation only, and bounded model checking (SymbiYosys, Yosys, Z3) searches for traces where the checker accepts spec-illegal behaviour (scoreboard escape) or rejects legal behaviour (false alarm). First target: OpenTitan PWM at two pinned commits. Status 2026-11-23: oracle (revision 2), checker ports, replay engine on the real UVM classes, container image and product machines delivered; three results recorded (E01 calibration; E02 a false alarm of the master PWM scoreboard, confirmed on the unmodified classes in a reduced environment under the trigger condition G >= 5P + 3 + skew, nearly unreachable by the regression and not reproduced in the full dvsim bench; E03 the formal search finds that class unguided). In progress: PWM closure in both directions (E04, E05), PATTGEN, benchmark grader audit. Not started: SPI Host, CSRNG, openTPU, agent evaluation.
+> Active formal conformance checking of UVM scoreboards and monitors, by Tapeout Labs. A production UVM checker is the artifact under verification: its accept/reject decisions are compared against a specification oracle formalised from documentation only, and bounded model checking (SymbiYosys, Yosys, SMT solvers) searches for traces where the checker accepts spec-illegal behaviour (scoreboard escape) or rejects legal behaviour (false alarm). Targets: OpenTitan PWM, PATTGEN, SPI Host and CSRNG, each at two pinned commits. Status 2026-11-24: for each target an oracle (revision 2), checker ports, a replay engine on the real UVM classes and an RTL harness are delivered, each audited at its first revision. Results: E01 (calibration, PWM master); E02 (a false alarm of the master PWM scoreboard, confirmed on the unmodified classes in a reduced environment under the trigger condition G >= 5P + 3 + skew, nearly unreachable by the regression and not reproduced in the full dvsim bench); E03 (the formal search with the RTL in the loop reaches that class, to which the same qualification applies: reduced environment, trigger condition G >= 5P + 3 + skew, nearly unreachable by the regression, not reproduced in the full dvsim bench); E04, E05, E06, E08 at revision 2 after adversarial audits (PWM false-alarm classes and bounded statements; PWM escape classes; PATTGEN; CSRNG control conformance). In progress: E07 (SPI Host, draft), E09 (per-requirement soundness matrix), extraction study, benchmark expansion, scale campaign. Every statement about checker behaviour holds in a reduced replay environment; nothing is reproduced in the dvsim bench. No closure, no complete class list, no unguided discovery and no first-of-kind claim. The upstream issue lowRISC/opentitan#32615 is filed (2026-11-23 US Eastern; 2026-11-24T03:23Z) with a public gist and one follow-up comment. The repository is private and not released.
 
 All paths are relative to the repository root. Evidence labels used throughout: verified, secondhand, hypothesis. Licence: Apache-2.0. Author: Ayomide Caleb Adekoya.
 
 ## Start here
 
-- [README.md](README.md): overview, product machines, status (components, results, in progress, not started), quickstart, repository map, prior art, threats to validity, benchmark, paper
-- [AGENTS.md](AGENTS.md): operating manual for coding agents: ground rules, lessons learned, oracle access list, environment, canonical commands, directory ownership, writing standard
-- [MEMORY.md](MEMORY.md): dated decisions with reasons, known pitfalls, open questions
+- [README.md](README.md): overview, product machines, targets and scenarios, status (components, results at audited standing, in progress, established and not established, standing limitations), quickstart, repository map, prior art and novelty, threats to validity, benchmark, paper, public record
+- [AGENTS.md](AGENTS.md): operating manual for coding agents: ground rules, oracle access lists for the four targets, lessons learned L1 to L16, environment, canonical commands, directory ownership, writing standard
+- [MEMORY.md](MEMORY.md): dated decisions with reasons (D1 to D44), known pitfalls (P1 to P67), open questions (Q1 to Q37)
 
 ## Results
 
-- [docs/RESULTS_E01.md](docs/RESULTS_E01.md): E01, the real master RTL judged by the documentation-only oracle; 142 disagreements attributed to five documented ambiguities
-- [docs/RESULTS_E02.md](docs/RESULTS_E02.md): E02, the master PWM scoreboard rejects a legal late enable; 990 replay runs; trigger condition; regression reachability; scope of the claim
-- [docs/RESULTS_E03.md](docs/RESULTS_E03.md): E03, bounded model checking with the real RTL in the loop reaches the E02 class unguided, also at the realistic scoreboard lead
-- [results/e02_late_enable.json](results/e02_late_enable.json): stored E02 runs; traces under results/e02_traces/
-- [results/e03/rtl_m_witnesses.json](results/e03/rtl_m_witnesses.json): E03 witnesses and their four checks; realistic-lead run in results/e03/rtl_m_real_witnesses.json
+- [docs/RESULTS_E01.md](docs/RESULTS_E01.md): E01, the real master PWM RTL judged by the documentation-only oracle; 142 disagreements attributed to five documented ambiguities; not audited
+- [docs/RESULTS_E02.md](docs/RESULTS_E02.md): E02, the master PWM scoreboard rejects a legal late enable, confirmed on the unmodified classes in a reduced environment under the trigger condition G >= 5P + 3 + skew, nearly unreachable by the regression and not reproduced in the full dvsim bench; 990 replay runs
+- [docs/RESULTS_E03.md](docs/RESULTS_E03.md): E03, bounded model checking with the real RTL in the loop reaches the E02 class (same qualification: reduced environment, trigger condition G >= 5P + 3 + skew, nearly unreachable by the regression, not reproduced in the full dvsim bench) by a query without a class-specific condition; not audited
+- [docs/RESULTS_E04.md](docs/RESULTS_E04.md): E04 revision 2, five false-alarm trigger classes of the PWM master scoreboard, two root causes, bounded statements G1 to G5 under listed assumptions; not a closure
+- [docs/RESULTS_E05.md](docs/RESULTS_E05.md): E05 revision 2, calibration against the earlgrey PWM RTL; escape classes of both PWM scoreboards (earlgrey seven mechanisms in nine regions; master six classes); no bounded guarantee for the escape direction
+- [docs/RESULTS_E06.md](docs/RESULTS_E06.md): E06 revision 2, PATTGEN, both versions: five escape mechanisms, two known false-alarm regions, bounded statements for a corner of the regression range
+- [docs/RESULTS_E08.md](docs/RESULTS_E08.md): E08 revision 2, CSRNG control conformance, both versions: monitor and scoreboard classes only; no formal statement about the CSRNG design
+- [docs/RESULTS_E07.md](docs/RESULTS_E07.md): E07, SPI Host; draft in progress, not audited, not a source for any claim
+- results/: stored outputs e01_*.json, e02_late_enable.json, e02_traces/, e03/, e04/, e05/, e06/, e08/, nightly/; e07/, e09/, extraction/ in progress
 
-## Audits
+## Audits of results
 
-- [harness/replay/AUDIT_01.md](harness/replay/AUDIT_01.md): adversarial audit of E02; verdict CONFIRMED WITH QUALIFICATION; checker-source integrity, stub fidelity, skew, trigger condition, reachability estimate
-- [spec/AUDIT_01.md](spec/AUDIT_01.md): audit of the oracle, revision 1; verdict fit with listed corrections; defaults that convert documentation silence into violations
-- [checker_models/AUDIT_01.md](checker_models/AUDIT_01.md): audit of the checker ports; verdict fit with listed corrections; finding D1
-- [docs/SELF_REVIEW_01.md](docs/SELF_REVIEW_01.md): audit of the first session; errors corrected, assumptions re-tested, methodological limitations
+- [harness/replay/AUDIT_01.md](harness/replay/AUDIT_01.md): adversarial audit of E02; verdict CONFIRMED WITH QUALIFICATION; it examined the first dataset of 640 runs
+- [docs/AUDIT_E04.md](docs/AUDIT_E04.md): classes confirmed, four with qualification; "closure" refuted as worded; Section 6 lists the claims a paper may make
+- [docs/AUDIT_E05.md](docs/AUDIT_E05.md): per-class verdicts; one master class refuted; Section 7 lists the claims a paper may make
+- [docs/AUDIT_E06.md](docs/AUDIT_E06.md): 2 confirmed, 7 qualified, 1 refuted; Section 8 lists the claims a paper may make
+- [docs/AUDIT_E08.md](docs/AUDIT_E08.md): 8 confirmed, 9 qualified, 4 refuted; "bench-silent" not established; Section 8 lists the claims a paper may make
+- [docs/SELF_REVIEW_02.md](docs/SELF_REVIEW_02.md): repository-wide fact check of 2026-11-24 (712 claims: 493 verified, 46 wrong, 52 overstated, 40 unverified, 81 stale); consolidated correction list in Section 9; ledger in [docs/FACT_CHECK_LEDGER.md](docs/FACT_CHECK_LEDGER.md)
+- [docs/SELF_REVIEW_01.md](docs/SELF_REVIEW_01.md): audit of the first session
+
+## Audits of components (each examined revision 1; verdict "fit with listed corrections"; corrections committed; no re-audit)
+
+- Oracles: [spec/AUDIT_01.md](spec/AUDIT_01.md), [spec_pattgen/AUDIT_01.md](spec_pattgen/AUDIT_01.md), [spec_spi_host/AUDIT_01.md](spec_spi_host/AUDIT_01.md), [spec_csrng/AUDIT_01.md](spec_csrng/AUDIT_01.md)
+- Checker ports: [checker_models/AUDIT_01.md](checker_models/AUDIT_01.md), [checker_models/pattgen/AUDIT_01.md](checker_models/pattgen/AUDIT_01.md), [checker_models/spi_host/AUDIT_01.md](checker_models/spi_host/AUDIT_01.md), [checker_models/csrng/AUDIT_01.md](checker_models/csrng/AUDIT_01.md)
+- Replay engines: [harness/replay_pattgen/AUDIT_01.md](harness/replay_pattgen/AUDIT_01.md), [harness/replay_spi_host/AUDIT_01.md](harness/replay_spi_host/AUDIT_01.md), [harness/replay_csrng/AUDIT_01.md](harness/replay_csrng/AUDIT_01.md); PWM: harness/replay/AUDIT_01.md above
 
 ## Method
 
-- [docs/RESEARCH_PLAN.md](docs/RESEARCH_PLAN.md): research question, positioning, method, fidelity chain, success criteria (original plan)
-- [harness/INTERFACE.md](harness/INTERFACE.md): shared PWM port list, scenario v1 and v2, unsound/incomplete queries, sampling convention
-- [docs/GLOSSARY.md](docs/GLOSSARY.md): definitions (scoreboard escape, false alarm, admissible reading, specification-silent default, product machine, replay engine, closure, bounded guarantee, scoreboard lead, trigger condition)
+- [docs/RESEARCH_PLAN.md](docs/RESEARCH_PLAN.md): research question, method, fidelity chain, success criteria (original plan)
+- [harness/INTERFACE.md](harness/INTERFACE.md): PWM port list, scenario v1 and v2, unsound and incomplete queries, sampling convention
+- [harness/pattgen/INTERFACE.md](harness/pattgen/INTERFACE.md), [harness/spi_host/INTERFACE.md](harness/spi_host/INTERFACE.md), [harness/csrng/INTERFACE.md](harness/csrng/INTERFACE.md): interface contracts of the other targets (readable by the oracle author)
+- harness/pattgen/INTERFACE_CHECKER.md; harness/spi_host/ and harness/csrng/: INTERFACE_CHECKER.md, SCENARIO.md, HYPOTHESES.md, EFFORT.md (checker side; not readable by the oracle author)
+- [docs/GLOSSARY.md](docs/GLOSSARY.md): definitions (scoreboard escape, false alarm, two-layer oracle, admissible reading, silent default, baseline-clean, race-dependent witness, timeout verdict, liveness check, tag abstraction, out-of-grammar stream, per-requirement soundness matrix, extraction, bounded statement, closure as a withdrawn term)
 
-## Oracle
+## Oracles (documentation only; two verdict layers; revision 2)
 
-- [spec/requirements.md](spec/requirements.md): numbered requirements with documentation quotes
-- [spec/ambiguities.md](spec/ambiguities.md): documented ambiguities and admissible readings
-- [spec/silent_defaults.md](spec/silent_defaults.md): defaults adopted where the documentation is silent (second verdict layer)
-- [spec/pwm_spec_oracle.sv](spec/pwm_spec_oracle.sv): synthesizable oracle, revision 2
-- [spec/pwm_spec_model.py](spec/pwm_spec_model.py): Python oracle model; judge_trace
-- [spec/INDEPENDENCE_LOG.md](spec/INDEPENDENCE_LOG.md): record of the oracle author's exposures
+- [spec/](spec/requirements.md): PWM: requirements.md, ambiguities.md, silent_defaults.md, pwm_spec_oracle.sv, pwm_spec_model.py, INDEPENDENCE_LOG.md
+- [spec_pattgen/](spec_pattgen/requirements.md): PATTGEN: the same files with pattgen_spec_oracle.sv, pattgen_spec_model.py, SELFCHECK.md
+- [spec_spi_host/](spec_spi_host/requirements.md): SPI Host: the same files with spi_host_spec_oracle.sv, spi_host_spec_model.py, check_quotes.py, formal/
+- [spec_csrng/](spec_csrng/requirements.md): CSRNG: the same files with csrng_spec_oracle.sv, csrng_spec_model.py, check_quotes.py, formal_sanity/
 
 ## Checker ports and replay
 
-- [checker_models/pwm_checker_master.sv](checker_models/pwm_checker_master.sv): port of the master monitor and scoreboard
-- [checker_models/pwm_checker_eg.sv](checker_models/pwm_checker_eg.sv): port of the earlgrey_1.0.0 monitor and scoreboard
-- [checker_models/pwm_checker_model.py](checker_models/pwm_checker_model.py): Python ports
-- [checker_models/FIDELITY.md](checker_models/FIDELITY.md): deviations of the ports and their justification
-- [harness/replay/replay.py](harness/replay/replay.py): replays a trace through the real, unmodified UVM monitor and scoreboard; flags --version master|eg --pwm-en-at --cfg-at --items
-- [harness/replay/validate.py](harness/replay/validate.py): replay validation set; results in harness/replay/validation/RESULTS.txt
+- [checker_models/pwm_checker_master.sv](checker_models/pwm_checker_master.sv), [checker_models/pwm_checker_eg.sv](checker_models/pwm_checker_eg.sv), [checker_models/pwm_checker_model.py](checker_models/pwm_checker_model.py), [checker_models/FIDELITY.md](checker_models/FIDELITY.md): PWM ports and their deviations
+- checker_models/pattgen/, checker_models/spi_host/, checker_models/csrng/: ports of both versions in SystemVerilog and Python, FIDELITY.md, xcheck/
+- [harness/replay/replay.py](harness/replay/replay.py): PWM replay through the real UVM monitor and scoreboard; flags --version master|eg --pwm-en-at --cfg-at --items
+- [harness/replay_pattgen/README.md](harness/replay_pattgen/README.md): PATTGEN replay engine; replay.py, batch.py, validate.py; SAMPLING.md
+- [harness/replay_spi_host/README.md](harness/replay_spi_host/README.md): SPI Host replay engine; --resolutions replays under six pin orders (race control); SETTLED.md
+- [harness/replay_csrng/README.md](harness/replay_csrng/README.md): CSRNG replay engine with the real AES reference model; verdicts ACCEPT, REJECT, TIMEOUT, INVALID; liveness check; --concretise for tag-level traces; SETTLED.md
 
 ## Formal search
 
-- [harness/formal/run_conf.sh](harness/formal/run_conf.sh): run_conf.sh <name> <depth> <model-dir|live> <defines...>; environment TOP, PARAMS, SOLVER, DOCKER; aborts on an undriven or implicitly declared wire
-- [harness/formal/conf_top2.sv](harness/formal/conf_top2.sv): product machine, scenario v2, free pin
-- [harness/formal/conf_rtl.sv](harness/formal/conf_rtl.sv): product machine, scenario v2, real master RTL in the loop
-- [harness/formal/conf_top.sv](harness/formal/conf_top.sv): product machine, scenario v1 (frozen)
-- [harness/formal/validate_rtl_witness.py](harness/formal/validate_rtl_witness.py): four checks on each conf_rtl witness
-- [rtl_harness/check_sv2v.py](rtl_harness/check_sv2v.py): checks the sv2v translation of the RTL against the Verilator simulation of the original sources
+- [harness/formal/run_conf.sh](harness/formal/run_conf.sh): PWM: run_conf.sh <name> <depth> <model-dir|live> <defines...>; environment TOP, PARAMS, SOLVER, DOCKER; aborts on an undriven or implicitly declared wire; product machines conf_top.sv, conf_top2.sv, conf_rtl.sv; validators validate_rtl_witness.py, validate_escape_witness.py
+- [harness/formal_pattgen/run_pg.py](harness/formal_pattgen/run_pg.py): PATTGEN: pg_conf_rtl, pg_conf_free; validate_pg.py; make_mutants.py
+- [harness/formal_csrng/run_cs.py](harness/formal_csrng/run_cs.py): CSRNG: cs_conf_free (oracle and port, free pins, no RTL); validate_cs.py
+- harness/formal_spi_host/run_sp.py: SPI Host: sp_conf_rtl, sp_conf_free (E07, in progress)
+- harness/formal_matrix/: per-requirement matrix machines pg_matrix, pwm_matrix (E09, in progress)
+
+## RTL harnesses
+
+- [rtl_harness/run_rtl.py](rtl_harness/run_rtl.py): PWM pwm_core under Verilator; flags --out --variant master|eg|<mutant> --n-cycles --cntr-en-at --en-wr-at key=value; rtl_harness/mutants/ holds 19 mutants; check_sv2v.py
+- [rtl_harness/pattgen/README.md](rtl_harness/pattgen/README.md), [rtl_harness/spi_host/README.md](rtl_harness/spi_host/README.md), [rtl_harness/csrng/README.md](rtl_harness/csrng/README.md): harnesses of the other targets, each with run_rtl.py and mutants/
+- [tools/trace.py](tools/trace.py), tools/pattgen_trace.py, tools/spi_host_trace.py, tools/csrng_trace.py: trace formats; tools/vcd2trace.py converts a formal witness
 
 ## Experiments
 
-- [experiments/e01_rtl_vs_oracle.py](experiments/e01_rtl_vs_oracle.py): E01
-- [experiments/e01b_triage_enable.py](experiments/e01b_triage_enable.py): E01 triage of disagreements
-- [experiments/e02_late_enable.py](experiments/e02_late_enable.py): E02 (990 replay runs; long)
+- experiments/e01_rtl_vs_oracle.py, e01b_triage_enable.py: E01
+- experiments/e02_late_enable.py: E02 (990 replay runs; long)
+- experiments/e04_*.py: E04 (closure script name retained; the result is not a closure)
+- experiments/e05_*.py: E05
+- experiments/e06_pattgen.py: E06
+- experiments/e08_csrng.py: E08
+- experiments/e07_*.py, e09_*.py: in progress
 
-## Code
+## Code and environment
 
 - [Makefile](Makefile): targets help, setup, rtl-trace, lint, clean
-- [scripts/setup.sh](scripts/setup.sh): recreates third_party/opentitan, .venv and build/ipgen from pinned commits
-- [rtl_harness/run_rtl.py](rtl_harness/run_rtl.py): builds and runs the real OpenTitan pwm_core under Verilator; flags --out --variant master|eg --n-cycles --cntr-en-at --en-wr-at key=value
-- [rtl_harness/pwm_rtl_wrap.sv](rtl_harness/pwm_rtl_wrap.sv): wrapper that drives pwm_core with emulated register writes
-- [rtl_harness/trace_tb.sv](rtl_harness/trace_tb.sv): testbench that writes the canonical trace
-- [tools/trace.py](tools/trace.py): canonical trace format reader, writer, printer
-- [tools/vcd2trace.py](tools/vcd2trace.py): converts a formal witness to a canonical trace
+- [scripts/setup.sh](scripts/setup.sh): recreates third_party/opentitan, .venv and build/ipgen from pinned commits; takes no arguments and runs the full setup on any invocation, including --help
+- [tools/scrub_paths.py](tools/scrub_paths.py): replaces machine-specific paths in tracked files; dry run by default; state in [docs/SCRUB_PENDING.md](docs/SCRUB_PENDING.md)
 - [docker/README.md](docker/README.md): pinned toolchain image tapeout-toolchain:20261123 (linux/arm64); docker/VALIDATION.md is its validation record
 
 ## Inputs
 
-- [artifacts/opentitan_pwm/PROVENANCE.txt](artifacts/opentitan_pwm/PROVENANCE.txt): pinned commits and rendering of the vendored OpenTitan PWM files
-- [artifacts/opentitan_pwm/master/dv/env/pwm_scoreboard.sv](artifacts/opentitan_pwm/master/dv/env/pwm_scoreboard.sv): master scoreboard under study
-- [artifacts/opentitan_pwm/master/pwm_monitor/pwm_monitor.sv](artifacts/opentitan_pwm/master/pwm_monitor/pwm_monitor.sv): master monitor under study
-- [artifacts/opentitan_pwm/earlgrey_1.0.0/dv/env/pwm_scoreboard.sv](artifacts/opentitan_pwm/earlgrey_1.0.0/dv/env/pwm_scoreboard.sv): earlgrey_1.0.0 scoreboard under study
-- [artifacts/opentitan_pwm/master/doc/theory_of_operation.md](artifacts/opentitan_pwm/master/doc/theory_of_operation.md): specification text the oracle is derived from
-- [artifacts/opentitan_pattgen/PROVENANCE.txt](artifacts/opentitan_pattgen/PROVENANCE.txt): pinned PATTGEN files, two versions
-- [artifacts/opentitan_pwm/LICENSE](artifacts/opentitan_pwm/LICENSE): Apache-2.0 licence of the vendored files
+- artifacts/opentitan_pwm/, artifacts/opentitan_pattgen/, artifacts/opentitan_spi_host/, artifacts/opentitan_csrng/: vendored OpenTitan files, two versions each; PROVENANCE.txt and LICENSE in each; never edited
+- [artifacts/opentitan_pwm/PROVENANCE.txt](artifacts/opentitan_pwm/PROVENANCE.txt): pinned commits; correction of 2026-11-24 (six master files replaced by the ipgen output)
+- [artifacts/opentitan_pwm/master/dv/env/pwm_scoreboard.sv](artifacts/opentitan_pwm/master/dv/env/pwm_scoreboard.sv), [artifacts/opentitan_pwm/master/pwm_monitor/pwm_monitor.sv](artifacts/opentitan_pwm/master/pwm_monitor/pwm_monitor.sv): master PWM checker under study
 
-## Prior art
+## Prior art, novelty, patents
 
-- [docs/PRIOR_ART_VERIFIED.md](docs/PRIOR_ART_VERIFIED.md): line-by-line record of arXiv:2611.26588 (Verify the Verifier); what is not to be claimed as new
-- [docs/PRIOR_ART_CORRECTIONS.md](docs/PRIOR_ART_CORRECTIONS.md): corrections that record required in other documents
-- [docs/LANDSCAPE.md](docs/LANDSCAPE.md): search record of similar work, 66 entries; closest neighbours; gaps; implications for a benchmark
-- [docs/TARGET_SURVEY.md](docs/TARGET_SURVEY.md): survey of PATTGEN, SPI Host, CSRNG and openTPU; ranked recommendation
+- [docs/NOVELTY_SEARCH.md](docs/NOVELTY_SEARCH.md): revision 2; per-contribution verdicts C1 to C6, all "partly anticipated"; supported and unsupported contribution sentences (Sections 6.2, 6.3)
+- [docs/AUDIT_NOVELTY_SEARCH.md](docs/AUDIT_NOVELTY_SEARCH.md): audit of revision 1 (accurate with listed corrections); CompMon (DVCon 2011) and Agarwal and Gupta (2010) read in full
+- [docs/PRIOR_ART_VERIFIED.md](docs/PRIOR_ART_VERIFIED.md): line-by-line record of arXiv:2611.26588 (Verify the Verifier); what is not to be claimed as new; docs/PRIOR_ART_CORRECTIONS.md lists the corrections it required
+- [docs/LANDSCAPE.md](docs/LANDSCAPE.md): search record of similar work, 66 entries (secondhand; not yet refreshed to the novelty record)
+- [docs/PATENT_SEARCH.md](docs/PATENT_SEARCH.md), [docs/AUDIT_PATENT_SEARCH.md](docs/AUDIT_PATENT_SEARCH.md): patent-literature search (United States full text; not legal advice) and the project's public disclosure of 2026-11-23, with audit
+- [docs/patent/README.md](docs/patent/README.md): patent preparation package (INVENTION_DISCLOSURE.md, EVIDENCE_INDEX.md, DISCLOSURE_TIMELINE.md, QUESTIONS_FOR_COUNSEL.md); first edition, unaudited, not legal advice
+- [docs/TARGET_SURVEY.md](docs/TARGET_SURVEY.md): survey of PATTGEN, SPI Host, CSRNG and openTPU
 
-## Benchmark (ScoreboardBench; no agent evaluated)
+## Upstream report (filed)
 
-- [bench/DESIGN.md](bench/DESIGN.md): task families, levels, submission format, grading, anti-gaming rules, reporting
-- [bench/STATUS.md](bench/STATUS.md): state, known defects, requirements for a release
-- [bench/VALIDATION.md](bench/VALIDATION.md): grader validation on 17 constructed submissions
-- [bench/graders/grade.py](bench/graders/grade.py): single grader entry point, grade.py <task-id> <submission-dir>
-- [bench/NAMING.md](bench/NAMING.md): name decision; the files still carry the former working title EscapeBench
-- bench/tasks/: six task specifications (pwm-eg-escape-l1, pwm-eg-escape-l3, pwm-master-false-alarm-l2, pwm-master-false-alarm-l2r, pwm-master-repair-l4, pwm-master-bound-l5)
+- [upstream/FILED.md](upstream/FILED.md): filing record: issue lowRISC/opentitan#32615, public gist reproducer, follow-up comment 1; no maintainer response recorded
+- [upstream/ISSUE_FILED.md](upstream/ISSUE_FILED.md), [upstream/COMMENT_01_FILED.md](upstream/COMMENT_01_FILED.md): the texts as published; never edited. Five statements of the comment are overstated or incomplete (docs/SELF_REVIEW_02.md, Section 7); a correction awaits the owner's decision
+- [upstream/repro/README.md](upstream/repro/README.md): self-contained reproducer; upstream/CHECKLIST.md, upstream/ISSUE_DRAFT.md, upstream/fix_eval/: the draft, the pre-filing checklist and the fix evaluation
+- [docs/EVIDENCE_NIGHTLY.md](docs/EVIDENCE_NIGHTLY.md): the one public OpenTitan nightly record for PWM (February 2025, earlier scoreboard)
 
-## Paper (first draft, marked gaps)
+## Benchmark (ScoreboardBench; not release-ready; no agent evaluated)
 
-- [paper/README.md](paper/README.md): build, rules of the draft, the 25 marked gaps
-- [paper/main.tex](paper/main.tex): the draft
-- [paper/check_quotes.py](paper/check_quotes.py): checks prior-art quotations against docs/PRIOR_ART_VERIFIED.md and lists the marked gaps
+- [bench/STATUS.md](bench/STATUS.md): the graders failed their first independent audit (not fit); fixes applied, not re-audited; two tasks suspended; expansion in progress
+- [bench/AUDIT_01.md](bench/AUDIT_01.md): the audit of the first graders
+- [bench/DESIGN.md](bench/DESIGN.md), [bench/ROADMAP.md](bench/ROADMAP.md), [bench/VALIDATION.md](bench/VALIDATION.md), [bench/NAMING.md](bench/NAMING.md): design, requirements for a release, self-validation on author-written submissions, name decision
+- [bench/graders/grade.py](bench/graders/grade.py): grader entry point, grade.py <task-id> <submission-dir>; bench/tasks/: six task specifications
 
-## Upstream report (drafted, not filed)
+## Paper (second draft, 45 pages, 29 marked gaps, unaudited)
 
-- [upstream/ISSUE_DRAFT.md](upstream/ISSUE_DRAFT.md): draft issue for lowRISC/opentitan on the E02 false alarm
-- [upstream/CHECKLIST.md](upstream/CHECKLIST.md): decisions for the owner, existing-issue search, fix evaluation, points that weaken the case
-- [upstream/repro/README.md](upstream/repro/README.md): self-contained reproducer
+- [paper/README.md](paper/README.md): build, rules of the draft, marked gaps; paper/AUDIT_01.md is the audit of the first draft
+- [paper/main.tex](paper/main.tex): the draft; paper/check_quotes.py checks prior-art quotations
 
-## In progress (not audited; no result)
+## In progress (unaudited; not a source for any claim)
 
-- experiments/e04_scout.py, results/e04/: E04, closure of the master PWM scoreboard, incomplete direction
-- experiments/e05_eg_baseline.py, harness/formal/run_unsound.sh, results/e05/: E05, escape search on both PWM scoreboards
-- spec_pattgen/: PATTGEN documentation-only oracle
-- checker_models/pattgen/: PATTGEN checker ports
-- rtl_harness/pattgen/, harness/replay_pattgen/, tools/pattgen_trace.py: PATTGEN RTL harness, replay engine and trace format
-- [harness/pattgen/INTERFACE.md](harness/pattgen/INTERFACE.md): PATTGEN conformance interface (v1)
+- docs/RESULTS_E07.md, experiments/e07_*.py, harness/formal_spi_host/, results/e07/: E07, SPI Host
+- [docs/DESIGN_SOUNDNESS_MATRIX.md](docs/DESIGN_SOUNDNESS_MATRIX.md), experiments/e09_*.py, harness/formal_matrix/, results/e09/: E09, per-requirement soundness matrix; no results document exists
+- [docs/EXTRACTION_STUDY.md](docs/EXTRACTION_STUDY.md), tools/extract/, results/extraction/: deriving the checker model from the UVM source; design study with a spike on PATTGEN
+- tools/scale/: scale campaign
+- [docs/PRODUCT_OPTIONS.md](docs/PRODUCT_OPTIONS.md): product options analysis; not a result
 
 ## Optional
 
 - [CONTRIBUTING.md](CONTRIBUTING.md): contribution rules
-- [CITATION.cff](CITATION.cff): citation metadata
+- [CITATION.cff](CITATION.cff): citation metadata (its date-released field does not record a release)
 - [LICENSE](LICENSE), [NOTICE](NOTICE): Apache-2.0
 - [docs/NAMING.md](docs/NAMING.md): project and benchmark name decisions, collision checks
 - [docs/REPORT_TEMPLATE.md](docs/REPORT_TEMPLATE.md): fixed skeleton for session reports

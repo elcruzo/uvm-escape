@@ -1,4 +1,4 @@
-SBY 19:28:59 [rtl_m_excl] Removing directory '/Users/elcruzo/Desktop/tapeout-invention/build/formal/rtl_m_excl'.
+SBY 19:28:59 [rtl_m_excl] Removing directory 'build/formal/rtl_m_excl'.
 SBY 19:28:59 [rtl_m_excl] engine_0: smtbmc z3
 SBY 19:28:59 [rtl_m_excl] base: starting process "cd rtl_m_excl/src; yosys -ql ../model/design.log ../model/design.ys"
 SBY 19:29:00 [rtl_m_excl] base: finished (returncode=0)
@@ -65,6 +65,6 @@ SBY 19:45:42 [rtl_m_excl] summary: Elapsed process time [H:MM:SS (secs)]: 0:10:2
 SBY 19:45:42 [rtl_m_excl] summary: engine_0 (smtbmc z3) returned FAIL
 SBY 19:45:42 [rtl_m_excl] summary: engine_0 did not produce any traces
 SBY 19:45:42 [rtl_m_excl] summary: unreached cover statements:
-SBY 19:45:42 [rtl_m_excl] summary:   conf_rtl.c_reject at /Users/elcruzo/Desktop/tapeout-invention/harness/formal/conf_rtl.sv:121.7-121.38
-SBY 19:45:42 [rtl_m_excl] summary:   conf_rtl.c_reject_clean at /Users/elcruzo/Desktop/tapeout-invention/harness/formal/conf_rtl.sv:122.7-122.86
+SBY 19:45:42 [rtl_m_excl] summary:   conf_rtl.c_reject at harness/formal/conf_rtl.sv:121.7-121.38
+SBY 19:45:42 [rtl_m_excl] summary:   conf_rtl.c_reject_clean at harness/formal/conf_rtl.sv:122.7-122.86
 SBY 19:45:42 [rtl_m_excl] DONE (FAIL, rc=2)

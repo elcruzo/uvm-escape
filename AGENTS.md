@@ -31,35 +31,50 @@ for a trace on which they disagree:
 | `spec_viol ∧ ¬chk_err` | Unsound checker: a *scoreboard escape*. |
 | `chk_err ∧ ¬spec_viol` | Incomplete checker: a *false alarm*. |
 
-First target: OpenTitan PWM at two pinned commits (`master`, `earlgrey_1.0.0`). Second target,
-in progress: OpenTitan PATTGEN. Later targets, not started: OpenTitan SPI Host and CSRNG; then
-FeSens openTPU as a secondary case study.
+"Unsound" and "incomplete" follow the usage of test-oracle assessment. Runtime verification uses
+the two words the other way round, and CompMon (DVCon U.S. 2011) calls the missed violation an
+incompleteness bug and the false alarm an inconsistency bug (`docs/NOVELTY_SEARCH.md`,
+Section 4.3).
 
-Current state (2026-11-23): the oracle (revision 2, two verdict layers), the checker ports, the
-replay engine on the real UVM classes, the container image and the product machines `conf_top2`
-and `conf_rtl` are delivered. Three results are recorded: E01 (calibration of the oracle against
-the master RTL), E02 (a false alarm of the master PWM scoreboard, confirmed with qualification)
-and E03 (the formal search finds that class unguided). In progress: closure of the PWM
-scoreboards in both directions (E04, E05), PATTGEN, and the audit of the benchmark grader. The
-authoritative status is `README.md`, Section 4.
+Targets: OpenTitan PWM, PATTGEN, SPI Host and CSRNG, each at two pinned commits (`master` =
+`lowRISC/opentitan@d19cc6e4`, `earlgrey_1.0.0` = `@5f6c2406`). FeSens openTPU is a secondary case
+study, not started.
+
+Current state (2026-11-24):
+
+| Item | State |
+|---|---|
+| Components | For each of the four targets: documentation-only oracle (revision 2, two verdict layers), checker ports of both versions, replay engine on the real UVM classes, RTL harness, formal runner. Each oracle, port and replay engine has an independent audit of its first revision (`AUDIT_01.md` beside it); the corrections are committed; no re-audit is recorded. |
+| Results at revision 2 after an adversarial audit | E04 (PWM master, false-alarm classes and bounded statements), E05 (PWM, escape classes of both scoreboards), E06 (PATTGEN, both versions), E08 (CSRNG, control conformance). |
+| Results recorded earlier | E01 (calibration against the master PWM RTL; not audited), E02 (a false alarm of the master PWM scoreboard, confirmed on the unmodified classes in a reduced environment under the trigger condition `G >= 5P + 3 + skew`, nearly unreachable by the regression and not reproduced in the full dvsim bench), E03 (the formal search with the RTL in the loop reaches the class of E02, to which the same four-part qualification applies: reduced environment, trigger condition `G >= 5P + 3 + skew`, nearly unreachable by the regression, not reproduced in the full dvsim bench; not audited). |
+| In progress | E07 (SPI Host; draft, unaudited), E09 (per-requirement soundness matrix; no results document), the extraction study, the benchmark expansion, the scale campaign, the patent package, the fact check. |
+| Public | Issue `lowRISC/opentitan#32615`, filed on 2026-11-23 US Eastern (2026-11-24T03:23Z) with a gist reproducer, and one follow-up comment (`upstream/FILED.md`). No maintainer response is recorded. Five statements of the comment are overstated or incomplete; a correction awaits the owner's decision (`docs/SELF_REVIEW_02.md`, Section 7). The repository is private; it is not released. |
+| Fact check | `docs/SELF_REVIEW_02.md` with `docs/FACT_CHECK_LEDGER.md` (2026-11-24): 712 claims; 493 verified, 46 wrong, 52 overstated, 40 unverified, 81 stale. Its corrections for the top-level documents are applied; those in result documents, `paper/`, `bench/` and `upstream/` are open. |
+| Benchmark | The graders failed their first independent audit (not fit); fixes are applied and not re-audited; two tasks are suspended; expansion in progress (`bench/STATUS.md`, `bench/AUDIT_01.md`). |
+| Standing limitations | No closure and no complete class list on any target; no class was found unguided; every regression rate is an estimate; every bounded statement is about a port in its exact space; nothing is reproduced in the dvsim bench (`README.md`, Section 4.6). |
+
+The authoritative status is `README.md`, Section 4.
 
 ## 2. Reading order
 
 | Order | File | Content |
 |---|---|---|
-| 1 | `README.md` | Overview, status table, quickstart. |
+| 1 | `README.md` | Overview, status tables, standing limitations, quickstart, public record. |
 | 2 | `MEMORY.md` | Decisions with reasons, known pitfalls, open questions. |
-| 3 | `docs/RESULTS_E01.md`, `docs/RESULTS_E02.md`, `docs/RESULTS_E03.md` | The recorded results, with scope and qualifications. |
-| 4 | `harness/replay/AUDIT_01.md`, `spec/AUDIT_01.md`, `checker_models/AUDIT_01.md` | The independent audits. |
-| 5 | `docs/RESEARCH_PLAN.md` | Question, method, fidelity chain, success criteria (original plan). |
-| 6 | `docs/SELF_REVIEW_01.md` | Audit of the first session: errors, unverified assumptions, weaknesses. |
-| 7 | `harness/INTERFACE.md` | Port list, scenario, queries, sampling convention. |
-| 8 | `docs/GLOSSARY.md` | Definitions. |
-| 9 | `docs/PRIOR_ART_VERIFIED.md`, `docs/LANDSCAPE.md` | Prior art: verified record of arXiv:2611.26588; search record of similar work. |
-| 10 | `artifacts/opentitan_pwm/PROVENANCE.txt` | Commits and rendering of the vendored files. |
+| 3 | `docs/RESULTS_E04.md`, `RESULTS_E05.md`, `RESULTS_E06.md`, `RESULTS_E08.md`, each with `docs/AUDIT_E0n.md` | The results at revision 2 and the adversarial audits; in each audit the section "claims a paper may make" is the ceiling for any statement. |
+| 4 | `docs/RESULTS_E01.md`, `RESULTS_E02.md`, `RESULTS_E03.md`; `harness/replay/AUDIT_01.md` | The first results and the audit of E02. |
+| 5 | The `AUDIT_01.md` of each oracle (`spec*/`), port (`checker_models/`, `checker_models/<target>/`) and replay engine (`harness/replay*/`) | The component audits. |
+| 6 | `harness/INTERFACE.md`; `harness/<target>/INTERFACE.md`, `INTERFACE_CHECKER.md`, `SCENARIO.md` | Port lists, scenarios, queries, sampling conventions. |
+| 7 | `docs/NOVELTY_SEARCH.md` with `docs/AUDIT_NOVELTY_SEARCH.md`; `docs/PRIOR_ART_VERIFIED.md`; `docs/LANDSCAPE.md` | Prior work: per-contribution verdicts; verified record of arXiv:2611.26588; search record of similar work. |
+| 8 | `docs/PATENT_SEARCH.md` with `docs/AUDIT_PATENT_SEARCH.md`; `docs/patent/README.md` and the four files it lists | Patent-literature record and the public disclosure of 2026-11-23; the patent preparation package (invention disclosure, evidence index, disclosure timeline, questions for counsel; first edition, unaudited). Not legal advice. |
+| 9 | `docs/SELF_REVIEW_02.md` with `docs/FACT_CHECK_LEDGER.md`; `docs/SELF_REVIEW_01.md`; `docs/RESEARCH_PLAN.md` | Repository-wide fact check of 2026-11-24 with its consolidated correction list (Section 9); audit of the first session; original plan. |
+| 10 | `docs/GLOSSARY.md` | Definitions. |
+| 11 | `artifacts/opentitan_<target>/PROVENANCE.txt` | Commits and rendering of the vendored files. |
+| 12 | `docs/RESULTS_E07.md`, `docs/DESIGN_SOUNDNESS_MATRIX.md`, `docs/EXTRACTION_STUDY.md` | Work in progress; unaudited; not a source for any claim. |
 
-An agent assigned to a spec oracle (PWM or PATTGEN) reads Section 3.3 before opening any other
-file and does not follow this reading order: items 2 to 6 and 9 are outside its access list.
+An agent assigned to a spec oracle (any target) reads Section 3.3 before opening any other file
+and does not follow this reading order: of the items above its access list contains only
+`harness/INTERFACE.md` or the `INTERFACE.md` of its target (item 6) and item 10.
 
 ## 3. Ground rules
 
@@ -89,7 +104,14 @@ file and does not follow this reading order: items 2 to 6 and 9 are outside its 
    reduced environment; trigger condition `G >= 5P + 3 + skew`; nearly unreachable by the
    regression; not reproduced in the full dvsim bench (`harness/replay/AUDIT_01.md`, Section 6).
 7. **No novelty claim.** No statement that this project is the first of its kind is written
-   until the two unread items named in `README.md`, Section 8.3, have been read.
+   while a named work remains unread or a named database unsearched (`README.md`, Section 8.4:
+   on 2026-11-24, *Beyond Mutation Coverage* is unread in full, and the ACM Digital Library,
+   Google Scholar and DBLP are unsearched). Every candidate contribution is "partly
+   anticipated" (`docs/AUDIT_NOVELTY_SEARCH.md`, Section 8.3); a contribution sentence is taken
+   from `docs/NOVELTY_SEARCH.md`, Section 6.2, and none from its Section 6.3.
+8. **Audited standing.** A result that has an audit is stated at the standing the audit gives
+   it. The ceiling is the audit's section "claims a paper may make"; where a results document
+   and its audit differ, the audit is followed.
 
 ### 3.2 The checker port
 
@@ -101,45 +123,60 @@ file and does not follow this reading order: items 2 to 6 and 9 are outside its 
 
 ### 3.3 The spec oracle: documentation only
 
-The oracle author derives the oracle from design documentation and from nothing else. The
-lists below are exact.
+The oracle author derives the oracle from design documentation and from nothing else. The rule
+is the same for the four targets. In the lists below `<t>` is the target name (`pwm`, `pattgen`,
+`spi_host`, `csrng`) and `<version>` is `master` or `earlgrey_1.0.0`. The lists are exact.
 
-| The oracle author MAY read | Reason |
+| Target | Oracle directory | Interface file the oracle author reads | Independence log |
+|---|---|---|---|
+| PWM | `spec/` | `harness/INTERFACE.md` | `spec/INDEPENDENCE_LOG.md` |
+| PATTGEN | `spec_pattgen/` | `harness/pattgen/INTERFACE.md` | `spec_pattgen/INDEPENDENCE_LOG.md` |
+| SPI Host | `spec_spi_host/` | `harness/spi_host/INTERFACE.md` | `spec_spi_host/INDEPENDENCE_LOG.md` |
+| CSRNG | `spec_csrng/` | `harness/csrng/INTERFACE.md` | `spec_csrng/INDEPENDENCE_LOG.md` |
+
+| The oracle author of target `<t>` MAY read | Reason |
 |---|---|
-| `artifacts/opentitan_pwm/<version>/README.md` | IP specification overview. |
-| `artifacts/opentitan_pwm/<version>/doc/theory_of_operation.md` | Functional specification. |
-| `artifacts/opentitan_pwm/<version>/doc/programmers_guide.md` | Functional specification. |
-| `artifacts/opentitan_pwm/<version>/doc/registers.md` | Register specification. |
-| `artifacts/opentitan_pwm/<version>/doc/interfaces.md` | Interface specification. |
-| `artifacts/opentitan_pwm/<version>/data/pwm.hjson` | Register description from which `registers.md` is generated. |
-| `harness/INTERFACE.md` | Port list and sampling convention. |
+| `artifacts/opentitan_<t>/<version>/README.md` | IP specification overview. |
+| `artifacts/opentitan_<t>/<version>/doc/theory_of_operation.md` | Functional specification. |
+| `artifacts/opentitan_<t>/<version>/doc/programmers_guide.md` | Functional specification. |
+| `artifacts/opentitan_<t>/<version>/doc/registers.md` | Register specification. |
+| `artifacts/opentitan_<t>/<version>/doc/interfaces.md` | Interface specification. |
+| `artifacts/opentitan_<t>/<version>/data/<t>.hjson` | Register description from which `registers.md` is generated. |
+| The interface file of the target (table above) | Port list and sampling convention. It contains nothing derived from the RTL or the DV code. |
+| The oracle directory of the target, and `tools/trace.py` or `tools/<t>_trace.py` | The author's own deliverable and the trace format. |
+| The oracle directory and the oracle audit of another target, as a worked example | Style reference; each such reading is recorded in the independence log. |
 | `docs/GLOSSARY.md`, `docs/REPORT_TEMPLATE.md`, this file | Process. |
 
-| The oracle author MAY NOT read | Reason |
+| The oracle author of target `<t>` MAY NOT read | Reason |
 |---|---|
-| `artifacts/opentitan_pwm/<version>/rtl/` | Design implementation. |
-| `artifacts/opentitan_pwm/<version>/dv/` (all of it, including `dv/README.md` and `dv/tb.sv`) | Checker and testbench. |
-| `artifacts/opentitan_pwm/<version>/pwm_monitor/` | Checker. |
-| `artifacts/opentitan_pwm/<version>/data/pwm_testplan.hjson`, `pwm_sec_cm_testplan.hjson` | Describe what the testbench checks. |
-| `artifacts/opentitan_pwm/<version>/doc/checklist.md` | Verification sign-off record. |
-| `checker_models/`, `harness/replay/` | Checker port and replay of the checker. |
-| `rtl_harness/`, `build/`, `third_party/` | RTL, RTL-derived traces, upstream sources. |
-| `docs/RESEARCH_PLAN.md`, `docs/SELF_REVIEW_01.md`, `MEMORY.md` | Contain observations about the RTL and the scoreboards. |
-| `README.md` Section 4, `docs/RESULTS_E*.md`, every `AUDIT_01.md` other than `spec/AUDIT_01.md`, `docs/TARGET_SURVEY.md`, `docs/PRIOR_ART_VERIFIED.md`, `docs/LANDSCAPE.md`, `harness/formal/`, `experiments/`, `results/`, `bench/`, `paper/`, `upstream/` | Contain or derive from RTL and checker behaviour. |
+| `artifacts/opentitan_<t>/<version>/rtl/` | Design implementation. |
+| `artifacts/opentitan_<t>/<version>/dv/` (all of it, including `dv/README.md` and `dv/tb.sv`) | Checker and testbench. |
+| The agent directories under `artifacts/opentitan_<t>/<version>/`: `pwm_monitor/`, `pattgen_agent/`, `spi_agent/`, `csrng_agent/`, `push_pull_agent/` | Checker. |
+| `artifacts/opentitan_<t>/<version>/data/<t>_testplan.hjson`, `<t>_sec_cm_testplan.hjson` | Describe what the testbench checks. |
+| `artifacts/opentitan_<t>/<version>/doc/checklist.md` | Verification sign-off record. |
+| `harness/<t>/INTERFACE_CHECKER.md`, `SCENARIO.md`, `HYPOTHESES.md`, `EFFORT.md` (PATTGEN: `INTERFACE_CHECKER.md`) | Derived from RTL and DV code; state hypotheses about the checker. |
+| `checker_models/` (all targets), `harness/replay/`, `harness/replay_<t>/` | Checker ports and replay of the checker. |
+| `rtl_harness/` (all targets), `build/`, `third_party/` | RTL, RTL-derived traces, upstream sources. |
+| `harness/formal/`, `harness/formal_<t>/`, `harness/formal_matrix/`, `tools/extract/`, `experiments/`, `results/` | Contain or derive from RTL and checker behaviour. |
+| `docs/RESEARCH_PLAN.md`, `docs/SELF_REVIEW_*.md`, `MEMORY.md` | Contain observations about the RTL and the scoreboards. |
+| `README.md` Section 4, `docs/RESULTS_E*.md`, `docs/AUDIT_E*.md`, every `AUDIT_01.md` other than those of the oracle directories, `docs/TARGET_SURVEY.md`, `docs/PRIOR_ART_VERIFIED.md`, `docs/LANDSCAPE.md`, `docs/NOVELTY_SEARCH.md`, `docs/DESIGN_SOUNDNESS_MATRIX.md`, `docs/EXTRACTION_STUDY.md`, `docs/patent/`, `bench/`, `paper/`, `upstream/` | Contain or derive from RTL and checker behaviour. |
 
-The same rule applies to PATTGEN with `artifacts/opentitan_pattgen/` in place of
-`artifacts/opentitan_pwm/` and `pattgen` in place of `pwm` in the file names. The PATTGEN oracle
-author may read `harness/pattgen/INTERFACE.md` and may not read
-`harness/pattgen/INTERFACE_CHECKER.md`, `checker_models/pattgen/`, `rtl_harness/pattgen/` or
-`harness/replay_pattgen/` (`harness/pattgen/INTERFACE.md`, header). Every exposure of an oracle
-author to a forbidden source is recorded in the oracle's independence log
-(`spec/INDEPENDENCE_LOG.md` for PWM).
+Rules that apply with the lists:
+
+1. Every exposure of an oracle author to a forbidden source is recorded in the independence log
+   of that oracle.
+2. The second half of the SPI Host `theory_of_operation.md` (from "Design Details") describes the
+   implementation. Use of it is logged; it is the main exposure risk of that target
+   (`harness/spi_host/EFFORT.md`, Section 2.1, item 5).
+3. A requested correction of an oracle is written by the experiment author as a description in
+   the results document ("Requested oracle corrections") and is applied only by the oracle
+   author under this section.
 
 Known weakness of this control, recorded as fact (SELF_REVIEW_01, M1): the documentation was
 written by the RTL authors, and `harness/INTERFACE.md` names the DUT signal behind
-`start_cntr`. The oracle is independent of the checker; it is not independent of the design.
-An earlgrey verdict involving 0% or 100% duty is evaluated against the earlgrey documentation
-(M2).
+`start_cntr`. An oracle is independent of the checker; it is not independent of the design.
+An earlgrey verdict is evaluated against the earlgrey documentation (M2); for PWM it also
+requires the two oracle parameter sets of `docs/RESULTS_E05.md`, Section 3.1.
 
 ### 3.4 Review
 
@@ -163,6 +200,15 @@ Each rule below was adopted after the event named as its source.
 | L5 | Behaviour on which the specification is silent is never reported as a violation; it is reported in the silent layer (`silent_viol`), separately from `spec_viol`. | `spec/AUDIT_01.md`, Section 4; `docs/RESULTS_E01.md`, Section 5 |
 | L6 | Every subagent deliverable receives an independent audit before it is used, and the audit file is committed beside the deliverable as `AUDIT_NN.md`. | `docs/SELF_REVIEW_01.md`, M7; `harness/replay/AUDIT_01.md` |
 | L7 | Pushes use the GitHub account `elcruzo` through the repository-local credential helper, and the remote is `elcruzo/uvm-escape`. | Section 8, rule 4; `git remote -v`, 2026-11-23 |
+| L8 | An escape counts only if the trace violates the oracle under its default reading, the unmodified RTL of the same version in the same configuration is oracle-clean (baseline-clean), and the replay verdict on the real classes is an acceptance: not a timeout, not `INVALID`, and not race-dependent. | `docs/RESULTS_E05.md`, Section 3.1, rule 2; `bench/STATUS.md`, Section 2 (rule G0); `docs/AUDIT_E08.md`, Section 2; `harness/replay_csrng/AUDIT_01.md`, R5; `harness/replay_spi_host/AUDIT_01.md` |
+| L9 | A class is defined by its mechanism, cited with the lines of the original source, and a partition of the search space is written from the specification, never from checker state. | `docs/AUDIT_E05.md`, Section 3.1; `docs/AUDIT_E06.md`, Sections 3.1 and 3.2; `docs/DESIGN_SOUNDNESS_MATRIX.md`, Section 4.1 |
+| L10 | No document claims closure, completeness of a class list, or unguided discovery. | `docs/AUDIT_E04.md`, Section 4; `docs/AUDIT_E05.md`, Sections 3.2 and 5 (e); `docs/AUDIT_E06.md`, Sections 3.3 and 7 |
+| L11 | A bounded statement is written with its exact configuration space, its depth, its vacuity evidence and its planted-defect control, and names the object it is about (port and translated RTL, or oracle and port). | `docs/AUDIT_E04.md`, Section 4; `docs/RESULTS_E04.md`, Section 7; `docs/RESULTS_E06.md`, Section 3.2.3; `docs/AUDIT_E08.md`, Section 5 |
+| L12 | A runner script is never edited while a job started from it is running. | `MEMORY.md`, P41; Section 5, fact 5 |
+| L13 | Every tool call that writes scratch uses a private file or directory name, and a validation run never writes into a stored result. | `harness/replay_spi_host/AUDIT_01.md`, header (stored traces re-recorded in place); `harness/formal_spi_host/TWO_INSTANCES_NOTE.txt`; `MEMORY.md`, P38 |
+| L14 | A search is not started before the audit of its components has finished, unless the results document records that risk and the component versions of the stored runs. | Commit `d41e9e3`; `docs/AUDIT_E08.md`, Section 7.3 |
+| L15 | Text recalled from memory or returned by a summariser is never a citation; a work is cited only at the reading depth recorded for it. | `docs/AUDIT_NOVELTY_SEARCH.md`, Section 5 and correction K10; L1 |
+| L16 | A replay run in which a monitor observed nothing is `INVALID`, not an acceptance. | `harness/replay_csrng/README.md`, Section 7 (liveness check); `MEMORY.md`, P28 |
 
 ## 4. Environment
 
@@ -170,14 +216,14 @@ Reference workstation: macOS 26 on arm64, tools from Homebrew.
 
 | Tool | Version | Notes |
 |---|---|---|
-| Yosys | 0.71 | |
+| Yosys | 0.71 | Host build 0.71+post; container build 0.71+77 (`docs/SELF_REVIEW_02.md`, Section 3, row 7). |
 | SymbiYosys (`sby`) | YosysHQ/sby HEAD | No release exists; record the commit when publishing results. |
 | Z3 | 4.16.0 | |
 | Verilator | 5.050 | 5.0 or later is required (`--binary --timing`). |
 | Icarus Verilog | 13.0 | |
-| sv2v | 0.0.13 | Required by `TOP=conf_rtl` in `harness/formal/run_conf.sh`. Not in the container image; the translation runs on the host. |
+| sv2v | 0.0.13 | Required by every product machine with RTL in the loop (`conf_rtl`, `pg_conf_rtl`, `sp_conf_rtl`). Not in the container image; the translation runs on the host. |
 | Python | 3.13 | Virtual environment at `.venv`, created by `scripts/setup.sh`. |
-| Docker | optional | Image `tapeout-toolchain:20261123`, `linux/arm64` only (`docker/README.md`). `DOCKER=1` runs `sby` in the image; it also provides the solvers yices, bitwuzla and boolector. |
+| Docker | optional | Image `tapeout-toolchain:20261123`, `linux/arm64` only (`docker/README.md`). `DOCKER=1` runs `sby` in the image; it also provides the solvers yices, bitwuzla and boolector. The Docker VM is shared by all solver containers and its memory limit has killed builds (`bench/STATUS.md`, Section 6, item 6). |
 
 `scripts/setup.sh` writes the versions found on the machine to `build/TOOL_VERSIONS.txt`.
 
@@ -185,16 +231,26 @@ Generated directories, never committed (`.gitignore`): `third_party/`, `build/`,
 `obj_dir/`, `__pycache__/`.
 
 Not reproduced by `scripts/setup.sh`: `third_party/uvm/` and `third_party/regtool-venv/`, which
-the replay engine needs, and the PATTGEN clones `third_party/opentitan_master_pattgen/` and
-`third_party/opentitan_eg_pattgen/`. They are present on the reference workstation only.
+the replay engines need; the six extracted source trees without git metadata
+`third_party/opentitan_{master,eg}_{pattgen,spi_host,csrng}/` (`ls third_party`, 2026-11-24);
+and the sources fetched by `rtl_harness/pattgen/fetch_eg_prims.sh`,
+`rtl_harness/spi_host/fetch_src.sh`, `rtl_harness/csrng/fetch_rtl.sh` and
+`harness/replay_<target>/fetch_base.sh`. They are present on the reference workstation only.
+`rtl_harness/csrng/check_drbg.py` needs the Python package `cryptography`, which `.venv` lacks
+(`rtl_harness/csrng/README.md`, Section 1).
 
 ## 5. Canonical commands
 
-Run from the repository root. Each command below was executed on 2026-11-23 and exited 0, with
-two exceptions. `make setup` was verified earlier (SELF_REVIEW_01, U3) and is not run while other
-jobs read `build/ipgen`. The E03 instance of the formal search reached both covers and then
-exited 2 because `run_conf.sh` was edited while the job was running (`README.md`, Section 5.6);
-the same command at depth 10 exited 0.
+Run from the repository root. Each command of Sections 5.1 and 5.2 was executed on 2026-11-24
+with private output names and exited 0, with the exceptions marked "not run" in the last column
+of Section 5.2 and four of Section 5.1: `make setup` (verified earlier, SELF_REVIEW_01, U3; not
+run while other jobs read `build/ipgen`); `make clean` (not run while other jobs use `build/`);
+the E03 instance at depth 40 (run on 2026-11-23, when it reached both covers and then exited 2
+because `run_conf.sh` was edited while the job was running; on 2026-11-24 the same command was
+run at depth 10 and exited 0); and `validate_rtl_witness.py` (it needs the witnesses of the
+depth-40 job).
+
+### 5.1 PWM
 
 | Purpose | Command |
 |---|---|
@@ -210,13 +266,14 @@ the same command at depth 10 exited 0.
 | Formal search, E03 instance | `TOP=conf_rtl PARAMS="MAX_DC_RESN=0" harness/formal/run_conf.sh rtl_m 40 live CHECKER_MASTER PLAIN_ONLY` |
 | Validate the witnesses of a `conf_rtl` run | `python3 harness/formal/validate_rtl_witness.py build/formal/<name> master` |
 | Remove example traces and Python caches | `make clean` |
+| Scan tracked files for machine-specific paths | `python3 tools/scrub_paths.py` (dry run); `--apply`, `--check`, `--list`, `--untracked`, `--include-pending` |
 
 `run_rtl.py` flags:
 
 | Flag | Default | Meaning |
 |---|---|---|
 | `--out PATH` | required | Trace file. |
-| `--variant` | `master` | `master`, `eg`, or a mutant directory name under `rtl_harness/mutants/` (contains replacement `pwm_core.sv` / `pwm_chan.sv` and `base.txt` = `master` or `eg`). No mutant is registered yet. |
+| `--variant` | `master` | `master`, `eg`, or a mutant directory name under `rtl_harness/mutants/` (contains replacement `pwm_core.sv` / `pwm_chan.sv` and `base.txt` = `master` or `eg`). 19 mutants are registered (`ls rtl_harness/mutants`, 2026-11-24). |
 | `--n-cycles` | 400 | Cycles recorded after reset release. |
 | `--cntr-en-at` | 8 | Cycle at which `CFG.CNTR_EN` rises. |
 | `--en-wr-at` | 5 | Cycle at which `PWM_EN` takes effect in the core domain (minimum 5). `DUTY_CYCLE`, `BLINK_PARAM`, `PWM_PARAM` and `INVERT` are always written at cycles 1 to 4. A value greater than `--cntr-en-at` reproduces the regression's write order (scenario v2); the default 5 is scenario v1. |
@@ -241,6 +298,60 @@ Facts about these commands:
    undriven or implicitly declared wire. Such a run has no result (Section 3.5, L2).
 7. `experiments/e02_late_enable.py` performs 990 replay runs and rewrites
    `results/e02_late_enable.json` and `results/e02_traces/`. It is run only to regenerate E02.
+8. `make rtl-trace` accepts `OUT=<path>`. A private path is used whenever other jobs run.
+9. `scripts/setup.sh` takes no arguments and ignores any it is given: every invocation,
+   including `bash scripts/setup.sh --help`, runs the full setup, re-renders `build/ipgen/pwm`
+   and rewrites `build/TOOL_VERSIONS.txt`. It is not invoked in any form while a job reads
+   `build/ipgen`. On 2026-11-24 an invocation with `--help` re-rendered 42 files and caused one
+   rebuild in another process (`docs/SELF_REVIEW_02.md`, Section 1.5). Open for the lead: an
+   argument check in the script.
+10. `rtl_harness/check_sv2v.py` writes the shared files `build/sv2v_check/in.txt` and
+    `build/rtl_master/last_trace.txt`. Two instances, or one instance beside another caller of
+    `run_rtl.run` without `out`, corrupt each other (`docs/SELF_REVIEW_02.md`, Section 9.4,
+    item 29; `docs/RESULTS_E05.md`, Section 3.8, I6). It is run alone.
+11. `experiments/e05_mutants.py` writes to `results/e05/` whatever `--out` is given
+    (`docs/SELF_REVIEW_02.md`, Section 8, row 10).
+
+### 5.2 PATTGEN, SPI Host, CSRNG
+
+Each command was run on 2026-11-24 in the short instance shown. The formal instances are flow
+checks at a small depth; their outcomes are not results.
+
+| Target | Purpose | Command | Outcome on 2026-11-24 |
+|---|---|---|---|
+| PATTGEN | Simulate the RTL, write a trace | `.venv/bin/python rtl_harness/pattgen/run_rtl.py --out <trace> [--variant master\|eg\|<mutant>] --clr-lag 3 --dis-lag 5 prediv=0 len=3 reps=1 data=0xA` | exit 0 |
+| PATTGEN | Replay on the real classes | `.venv/bin/python harness/replay_pattgen/replay.py <trace> --version master\|eg [--items]` | `ACCEPT`, 1 item compared |
+| PATTGEN | Replay many traces | `.venv/bin/python harness/replay_pattgen/batch.py --version master --jobs 2 --stats <trace> ...` | not run |
+| PATTGEN | Check the sv2v translation | `.venv/bin/python rtl_harness/pattgen/check_sv2v.py --variant master\|eg --n 300` | not run |
+| PATTGEN | Formal search | `.venv/bin/python harness/formal_pattgen/run_pg.py <name> <depth> pg_conf_rtl\|pg_conf_free [--rtl master\|eg\|<mutant>] [--solver z3\|yices] [-D DEFINE] [-P NAME=VALUE]` | `<name> 12 pg_conf_rtl --rtl master --solver z3`: status `DONE`, exit 0, 25 s |
+| PATTGEN | Validate witnesses | `.venv/bin/python harness/formal_pattgen/validate_pg.py build/formal_pattgen/<name> master\|eg` | not run |
+| SPI Host | Simulate the RTL, write a trace | `.venv/bin/python rtl_harness/spi_host/run_rtl.py --out <trace> [--variant master\|eg\|<mutant>] cpol=1 cpha=1 clkdiv=1 csnlead=2 dir1=3 n_cmd=2 tx2_at=30` | exit 0 |
+| SPI Host | Replay on the real classes | `.venv/bin/python harness/replay_spi_host/replay.py <trace> [--version master\|eg] [--resolutions] [--items]` | `ACCEPT`, 12 items compared |
+| SPI Host | Check the sv2v translation | `.venv/bin/python rtl_harness/spi_host/check_sv2v.py --variant master\|eg --n 300` (about 2 minutes) | not run |
+| SPI Host | Validation, non-destructive | `.venv/bin/python harness/replay_spi_host/validate.py master\|eg [--limit 8 --no-controls]`; `--record` rewrites the stored traces and is not used outside a regeneration | not run |
+| SPI Host | Formal search | `.venv/bin/python harness/formal_spi_host/run_sp.py <name> <depth> sp_conf_rtl\|sp_conf_free [--rtl master\|eg\|<mutant>] [--solver z3\|yices] [-D DEFINE] [-P NAME=VALUE]` | `<name> 8 sp_conf_free --solver z3`: status `DONE`, exit 0, 11 s |
+| CSRNG | Simulate the RTL, write a trace | `.venv/bin/python rtl_harness/csrng/run_rtl.py --variant master\|eg\|<mutant> --scenario ins_gen1_gen2_uni\|reseed\|flags\|flags_noforce --out <trace>`; `--random SEED`; `--json <scenario>` | exit 0; 265 lines; `completed` true |
+| CSRNG | Replay on the real classes | `python3 harness/replay_csrng/replay.py <trace> [--version master\|eg] [--concretise] [--items]` | `ACCEPT`, 7 items compared |
+| CSRNG | Validation | `.venv/bin/python harness/replay_csrng/validate.py master\|eg --out <file>` | not run |
+| CSRNG | Formal search (oracle and port, free pins; no RTL) | `.venv/bin/python harness/formal_csrng/run_cs.py <name> <depth> [--version master\|eg] -D Q_<QUERY> [-D A_<ASSUMPTION>] [-V NAME=VALUE]` | `<name> 8 --version master -D Q_ESC`: status `FAIL` (a trace satisfying the query exists; a candidate), exit 0, 48 s |
+
+Facts about these commands:
+
+1. Verdict vocabulary of the replay engines: `ACCEPT`, `REJECT`; in addition `HARNESS_ERROR`
+   (PATTGEN, SPI Host) and `TIMEOUT`, `INVALID` (CSRNG). Exit status 0 for a verdict, 2 otherwise.
+   Only `ACCEPT` is an acceptance (Section 3.5, L8 and L16).
+2. Each runner writes `build/formal_<target>/<name>.json`, declares a run with an undriven or
+   implicitly declared wire VOID and exits 2 (L2). `<name>` is unique per job (L13).
+3. In `run_cs.py` the status `FAIL` means that the queried trace exists and `PASS` that none
+   exists within the depth; one assertion per run.
+4. The default solver of `run_pg.py` and `run_sp.py` is yices, which runs in the container image;
+   `--solver z3` runs on the host.
+5. Builds of one target are serialised by a lock file under `build/` (`pattgen_replay_<version>.lock`,
+   `spi_host_build.lock`, `csrng_build.lock`). A rebuild takes about 4 minutes (PATTGEN replay),
+   90 s (SPI Host replay) or 100 s to 9 minutes (CSRNG) on the reference workstation.
+6. `rtl_harness/csrng/` has no sv2v check: the CSRNG RTL is in no formal machine.
+7. The experiment scripts `experiments/e04_*.py` to `e08_*.py` rewrite stored results and are
+   run only to regenerate a results document.
 
 ## 6. Trace format and sampling convention
 
@@ -251,49 +362,68 @@ The binding definition is `harness/INTERFACE.md`; the reference implementation i
    cycle after reset release.
 2. Each cycle line is `<cntr_en> <start_cntr> <pwm> [<en>]`. `rtl_harness/trace_tb.sv` writes
    all four columns. Scenario v2 adds `<en_tl>`, which marks the cycle at which the scoreboard
-   observes the `PWM_EN` write (`harness/INTERFACE.md`, section "v2"). The PATTGEN trace format is
-   separate: `harness/pattgen/INTERFACE.md` and `tools/pattgen_trace.py`.
+   observes the `PWM_EN` write (`harness/INTERFACE.md`, section "v2"). The trace formats of the
+   other targets are separate: `harness/pattgen/INTERFACE.md` with `tools/pattgen_trace.py`,
+   `harness/spi_host/INTERFACE.md` with `tools/spi_host_trace.py`, and
+   `harness/csrng/INTERFACE.md` with `tools/csrng_trace.py` (tag-level and concrete traces;
+   `harness/replay_csrng/replay.py --concretise`, `--label`).
 3. Line *i* holds the values **during** core-clock cycle *i*. A synchronous model reads line *i*
    at the rising edge that ends cycle *i*. No component adds a delay register for `pwm` or
    `start_cntr`.
 
-Every component that reads or writes traces uses `tools/trace.py` and is checked against this
-convention (SELF_REVIEW_01, U5).
+Every PWM component that reads or writes traces uses `tools/trace.py` and is checked against
+this convention (SELF_REVIEW_01, U5). The sampling convention of each other target was settled
+by execution and is recorded in `harness/replay_pattgen/SAMPLING.md`,
+`harness/replay_spi_host/SETTLED.md` and `harness/replay_csrng/SETTLED.md`. A trace whose
+replay verdict depends on the order of same-time-step events is flagged race-dependent and is
+not counted (Section 3.5, L8).
 
 ## 7. Directory ownership
 
-Date of this table: 2026-11-23. "Delivered" means handed over and usable; "audited" names the
-audit file.
+Date of this table: 2026-11-24. "Delivered" means handed over and usable; "audited" names the
+audit file. A path marked **in progress** is being written by another agent on this date: it is
+not edited by anyone else, and a path marked "do not read" is not read either.
+
+### 7.1 Delivered
 
 | Path | Content | Owner | Status | Access for other agents |
 |---|---|---|---|---|
-| `spec/` | PWM spec oracle, revision 2: `requirements.md`, `ambiguities.md`, `silent_defaults.md`, `pwm_spec_oracle.sv`, `pwm_spec_model.py`, `INDEPENDENCE_LOG.md`. Outputs `spec_viol`, `req_viol`, `silent_viol`, `silent_id`, `exp_pwm`, `exp_valid`. | Oracle agent | Delivered. Revision 1 audited (`spec/AUDIT_01.md`); no audit of revision 2 is recorded. | Read. Edit only by the oracle agent under Section 3.3. |
-| `checker_models/` (top level, `xcheck/`) | Ports of the `master` and `earlgrey_1.0.0` PWM monitors and scoreboards in SystemVerilog and Python; `FIDELITY.md`. Outputs `chk_err`, `n_compared`, `n_ignored`, `item_valid`. | Checker-port agent | Delivered, audited (`checker_models/AUDIT_01.md`). | Read, except oracle authors. Edit only with a replay comparison (Section 3.2). |
-| `harness/replay/` | Replay of traces through the real, unmodified PWM UVM classes: `replay.py`, `validate.py`, `validation/`. | Replay agent | Delivered, audited (`harness/replay/AUDIT_01.md`). | Read and run, except oracle authors. Do not edit. |
-| `harness/formal/` | Product machines `conf_top.sv` (v1), `conf_top2.sv` (v2, free pin), `conf_rtl.sv` (v2, real RTL in the loop); `run_conf.sh`, `run_unsound.sh`; witness validators. | Lead | Delivered; under change for E04 and E05. | Read and run with a unique job name. **Do not edit while E04 and E05 are in progress.** |
-| `harness/INTERFACE.md` | Shared PWM contract. | Lead | Done. | Read. Change only with the lead's agreement; a change invalidates the oracle, the ports and the replay engine. |
-| `experiments/` | `e01_rtl_vs_oracle.py`, `e01b_triage_enable.py`, `e02_late_enable.py`; `e04_scout.py`, `e05_eg_baseline.py` in progress. | Lead | E01, E02 done; E04, E05 in progress. | Read. Do not edit a script that backs a results document. |
-| `results/` | Stored outputs: `e01_*.json`, `e02_late_enable.json`, `e02_traces/`, `e03/`; `e04/`, `e05/` in progress. | Lead | E01 to E03 recorded; `e04/`, `e05/` in progress. | Read. Never edit by hand; files are written by the experiment scripts. **Do not touch `e04/`, `e05/`.** |
-| `rtl_harness/` (top level) | Verilator wrapper, testbench, `run_rtl.py`, `check_sv2v.py`, lint waivers. No PWM mutant is registered. | Lead | Done. | Read and edit; run `make lint` after any change. |
-| `tools/` | `trace.py`, `vcd2trace.py`, `pattgen_trace.py`, `landscape_queries.txt`. | Lead | Done. | Read; edit only compatibly. |
+| `spec/`, `spec_pattgen/`, `spec_spi_host/`, `spec_csrng/` | The four documentation-only oracles, revision 2: `requirements.md`, `ambiguities.md`, `silent_defaults.md`, SystemVerilog oracle, Python model, `INDEPENDENCE_LOG.md`, `AUDIT_01.md`. | Oracle agent of the target | Delivered. Revision 1 audited (`AUDIT_01.md` in each: fit with listed corrections); no audit of revision 2 is recorded. | Read. Edit only by the oracle agent under Section 3.3; an experiment author writes a requested correction into the results document. |
+| `checker_models/` (top level, `xcheck/`), `checker_models/pattgen/`, `checker_models/spi_host/`, `checker_models/csrng/` | Ports of the monitors and scoreboards of both versions in SystemVerilog and Python; `FIDELITY.md`; `xcheck/`. | Checker-port agent of the target | Delivered, audited (`AUDIT_01.md` in each: fit with listed corrections); corrections committed. | Read, except oracle authors. Edit only with a replay comparison (Section 3.2). |
+| `harness/replay/`, `harness/replay_pattgen/`, `harness/replay_spi_host/`, `harness/replay_csrng/` | Replay of traces through the real UVM classes: `replay.py`, `batch.py`, `validate.py`, `validation/`, `patches/`. | Replay agent of the target | Delivered, audited (`AUDIT_01.md` in each); corrections committed. | Read and run, except oracle authors. Do not edit. A validation run does not write into `validation/`. |
+| `harness/INTERFACE.md`; `harness/pattgen/`, `harness/spi_host/`, `harness/csrng/` | Shared contracts: `INTERFACE.md` (readable by the oracle author); `INTERFACE_CHECKER.md`, `SCENARIO.md`, `HYPOTHESES.md`, `EFFORT.md` (checker side). | Lead | Done. | Read, subject to Section 3.3. Change only with the lead's agreement; a change invalidates the oracle, the ports and the replay engine. |
+| `harness/formal/` | PWM product machines `conf_top.sv`, `conf_top2.sv`, `conf_rtl.sv`; `run_conf.sh`, `run_unsound.sh`; witness validators. | Lead | Delivered; backs E03, E04, E05. | Read and run with a unique job name. Do not edit: the scripts back results documents. |
+| `harness/formal_pattgen/`, `harness/formal_csrng/` | Product machines, runners, mutant generators and witness validators of E06 and E08. | Experiment agent | Delivered; back E06 and E08 (revision 2). | Read and run with a unique job name. Do not edit. |
+| `rtl_harness/` (top level), `rtl_harness/pattgen/`, `rtl_harness/spi_host/`, `rtl_harness/csrng/`; `mutants/` in each | Verilator wrappers, testbenches, `run_rtl.py`, `check_sv2v.py`, registered mutants. | Lead (PWM); infrastructure agent of the target | Delivered. | Read and run, except oracle authors. Run `make lint` after any change at the top level. A mutant that backs a results document is not edited. |
+| `experiments/e01_*.py` to `e06_*.py`, `e08_csrng.py` | Scripts that back a results document. | Lead; experiment agent | Done. | Read. Do not edit. |
+| `results/` except the paths of Section 7.2 | Stored outputs: `e01_*.json`, `e02_*`, `e03/`, `e04/`, `e05/`, `e06/`, `e08/`, `nightly/`. | Lead | Recorded. | Read. Never edit by hand; files are written by the experiment scripts. Exception: `tools/scrub_paths.py`, which replaces path prefixes only and verifies the parsed content. |
+| `tools/` except `tools/extract/`, `tools/scale/` | `trace.py`, `pattgen_trace.py`, `spi_host_trace.py`, `csrng_trace.py`, `vcd2trace.py`, `scrub_paths.py`, `landscape_queries.txt`. | Lead | Done. | Read; edit only compatibly. |
 | `scripts/` | `setup.sh`. | Lead | Done, verified. | Read and edit; re-verify in an empty directory after any change. |
 | `docker/` | `Dockerfile`, `run.sh`, smoke jobs, `VALIDATION.md`. | Toolchain agent | Delivered, validated (`docker/VALIDATION.md`). | Read and run. A change to the Dockerfile requires a new image tag and a new validation record. |
-| `upstream/` | `ISSUE_DRAFT.md`, `CHECKLIST.md`, `repro/`, `fix_eval/`. | Lead and owner | Drafted, not filed. | Read. Nothing is filed, posted or sent upstream by an agent. |
-| `bench/` | ScoreboardBench: `DESIGN.md`, `STATUS.md`, `VALIDATION.md`, `NAMING.md`, `tasks/`, `graders/grade.py`, `validation/`. | Benchmark agent | Graders validated; independent audit in progress (`bench/AUDIT_01.md`, not yet delivered); no agent evaluated. | Read. **Do not edit during the audit.** |
-| `paper/` | `main.tex`, `refs.bib`, `check_quotes.py`, `main.pdf`, `README.md`. | Paper agent | First draft with marked gaps. | Read. Edit only by the paper agent; rules in `paper/README.md`, Section 3. |
-| `spec_pattgen/` | PATTGEN documentation-only oracle. | PATTGEN oracle agent | **In progress.** Not audited. | **Do not read. Do not edit.** |
-| `checker_models/pattgen/` | PATTGEN checker ports. | PATTGEN checker-port agent | **In progress.** Not audited. | **Do not read. Do not edit.** |
-| `rtl_harness/pattgen/` | PATTGEN RTL harness. | PATTGEN infrastructure agent | **In progress.** | **Do not read. Do not edit.** |
-| `harness/replay_pattgen/` | Replay through the real PATTGEN UVM classes. | PATTGEN infrastructure agent | **In progress.** Not audited. | **Do not read. Do not edit.** |
-| `harness/pattgen/` | `INTERFACE.md` (shared, readable by the oracle author), `INTERFACE_CHECKER.md` (checker side). | Lead | Done (v1). | Read, subject to Section 3.3. Change only with the lead's agreement. |
-| `artifacts/` | Vendored OpenTitan PWM and PATTGEN files. | Upstream | Pinned. | Read only (subject to 3.3). Never edit source files. |
-| `docs/` | Results, plan, self-review, prior-art records, landscape, target survey, glossary, naming, report template. | Lead | n/a | Add files; edit existing files only to correct them, recording the correction. |
-| `third_party/`, `build/`, `.venv/` | Generated. | n/a | n/a | Never commit. `build/formal/` is shared: use unique job names. |
+| `upstream/` | `FILED.md`, `ISSUE_FILED.md`, `COMMENT_01_FILED.md` (records of text already published), `ISSUE_DRAFT.md`, `CHECKLIST.md`, `repro/`, `fix_eval/`. | Lead and owner | Filed on 2026-11-23 (US Eastern): issue `lowRISC/opentitan#32615` with a public gist; one follow-up comment the same day; no maintainer response recorded. A correction of the comment awaits the owner's decision (`docs/SELF_REVIEW_02.md`, Section 7.3). | Read. `ISSUE_FILED.md` and `COMMENT_01_FILED.md` are never edited. Nothing is filed, posted or sent upstream by an agent without the owner's instruction. |
+| `artifacts/` | Vendored OpenTitan files of the four targets. | Upstream | Pinned. | Read only (subject to 3.3). Never edit. |
+| `docs/` except the paths of Section 7.2 | Results E01 to E06 and E08 with their audits, plan, self-review, prior-art, novelty and patent-search records with their audits, landscape, target survey, evidence note, glossary, naming, report template, `SCRUB_PENDING.md`. | Lead | n/a | Add files; edit existing files only to correct them, recording the correction. |
+| `third_party/`, `build/`, `.venv/` | Generated. | n/a | n/a | Never commit. `build/formal*/` are shared: use unique job names (L13). |
 
-The restriction "do not read" that applied to `spec/`, `checker_models/` and `harness/replay/`
-while they were being written was lifted when each was handed over for independent audit. It
-remains in force for oracle authors (Section 3.3). The four PATTGEN directories are in progress
-and carry the restriction until each is handed over for independent audit.
+### 7.2 In progress on 2026-11-24: do not edit
+
+| Path | Work | Owner | Status | Access for other agents |
+|---|---|---|---|---|
+| `docs/RESULTS_E07.md`, `experiments/e07_*.py`, `harness/formal_spi_host/`, `results/e07/`, `rtl_harness/spi_host/mutants/e07_*` | E07: SPI Host conformance. | E07 agent | Draft; stages running; not audited. | Read. **Do not edit.** `run_sp.py` may be run with a unique job name. |
+| `docs/AUDIT_E08.md`, `docs/RESULTS_E08.md` | E08 audit and revision 2 (committed in `147fc46`, `b57fa12` on 2026-11-24). | E08 auditor; E08 agent | Delivered on 2026-11-24; revision 2 unaudited. | Read. **Do not edit** until the lead confirms the hand-over. |
+| `docs/DESIGN_SOUNDNESS_MATRIX.md`, `docs/RESULTS_E09.md` (absent), `experiments/e09_*.py`, `harness/formal_matrix/`, `results/e09/` | E09: per-requirement soundness matrix. | E09 agent | In progress; no results document; not audited. | Read. **Do not edit.** |
+| `docs/EXTRACTION_STUDY.md`, `tools/extract/`, `results/extraction/` | Extraction study: deriving the checker model from the UVM source. | Extraction agent | Design study with a spike; not audited. | Read. **Do not edit.** |
+| `bench/` | ScoreboardBench: benchmark expansion. | Benchmark agent | The graders failed their first independent audit (`bench/AUDIT_01.md`: not fit); fixes applied, not re-audited; two tasks suspended; no agent evaluated; expansion in progress. | Read. **Do not edit.** |
+| `tools/scale/`, `docs/SCALE_*.md` | Scale campaign. | Scale agent | In progress. | **Do not edit.** |
+| `docs/patent/` (`README.md`, `INVENTION_DISCLOSURE.md`, `EVIDENCE_INDEX.md`, `DISCLOSURE_TIMELINE.md`, `QUESTIONS_FOR_COUNSEL.md`), `docs/PATENT_SEARCH.md`, `docs/AUDIT_PATENT_SEARCH.md` | Patent preparation package and the search record behind it. Not legal advice. The package records that the company site serves general statements touching the dead-check concept and that undeployed site pages would publish several concepts (`DISCLOSURE_TIMELINE.md`, Section 6 and planned act A). | Patent agent; owner | Package: first edition, unaudited, uncommitted. Search record and its audit: delivered. | Read. **Do not edit.** Not readable by oracle authors. Nothing in it is published or deployed by an agent. |
+| `docs/FACT_CHECK_LEDGER.md`, `docs/SELF_REVIEW_02.md` | Repository-wide fact check; second self-review. | Fact-check agent | Delivered on 2026-11-24; its correction list (Section 9) is being applied by the owners of each file. | Read. **Do not edit.** |
+| `docs/PRODUCT_OPTIONS.md` | Product options analysis. | Product agent | Analysis committed in `1a68923`; not audited; not a result. | Read. **Do not edit.** |
+| `paper/` | `main.tex`, `refs.bib`, `check_quotes.py`, `main.pdf`, `README.md`, `AUDIT_01.md`. | Paper agent | Second draft (45 pages, 29 marked gaps), unaudited; revision towards a full submission in progress. | Read. Edit only by the paper agent; rules in `paper/README.md`, Section 3. |
+| `README.md`, `AGENTS.md`, `MEMORY.md`, `llms.txt`, `docs/GLOSSARY.md`, `CONTRIBUTING.md` | Top-level documents. | Lead | Refreshed on 2026-11-24. | Edit only by the lead or a documentation agent assigned by the lead. |
+
+The restriction "do not read" that applied to each oracle, port and replay directory while it
+was being written was lifted when the directory was handed over for independent audit. It
+remains in force for oracle authors (Section 3.3).
 
 ## 8. Commit and push conventions
 
@@ -310,7 +440,10 @@ and carry the restriction until each is handed over for independent audit.
    interactive shell wraps `gh`.
 5. No force-push to `main`. No history rewriting after a push.
 6. A commit that adds or changes a result also updates the `README.md` status table and
-   `MEMORY.md`.
+   `MEMORY.md`. Subagents do not edit these two files: a subagent's report states, under
+   "Open items", the exact rows to change, and the lead applies them in the commit that carries
+   the result. None of the seven result commits between `abfa32b` and `d1dc4a0` did so
+   (`docs/SELF_REVIEW_02.md`, Section 8, row 1).
 
 ## 9. Writing standard
 
@@ -337,13 +470,19 @@ This standard applies to every document, report, commit message and code comment
 
 ## 10. Disk space
 
-1. The reference workstation had 19 GiB free on 2026-11-23 (`df -h .`), 96% of the volume in use.
-   Check `df -h .` before any clone, build or container pull.
+1. The reference workstation had 7.5 GiB free on 2026-11-24 (`df -h .`), 99% of the volume in
+   use; the figure moved between 7.5 and 11 GiB during that day while formal jobs ran. On
+   2026-11-23 it had 19 GiB free. Check `df -h .` before any clone, build or container pull.
 2. Clone upstream repositories sparse and blob-filtered, as `scripts/setup.sh` does. A full
    OpenTitan clone is not made.
 3. Remove temporary clones and scratch copies in the same session.
-4. Sizes on the reference workstation on 2026-11-23 (`du -sh`): `build/` 388 MB, `third_party/`
-   112 MB, `.venv/` 28 MB. The container image is 1.49 GB unpacked (`docker/README.md`, Section 3).
+4. Sizes on the reference workstation on 2026-11-24 (`du -sh`): `build/` 3.3 GB, `third_party/`
+   119 MB, `.venv/` 28 MB. On 2026-11-23: `build/` 388 MB, `third_party/` 112 MB. The container
+   image occupies 1.49 GB in the image store (`docker images`, 2026-11-24) and 1.10 GB as
+   unpacked layers (`docs/SELF_REVIEW_02.md`, Section 6, row 11).
+5. `build/` holds one Verilator build per RTL variant and per mutant, one per replay engine and
+   version, the formal work directories and the scratch of each audit (`build/audit_*`). Remove
+   the scratch of a finished job in the same session; do not remove a directory another job reads.
 
 ## 11. Session checklist
 
@@ -352,6 +491,8 @@ This standard applies to every document, report, commit message and code comment
    (Section 3.3).
 3. Do the work; label every statement (Section 3.1).
 4. Run `make lint` after any change under `rtl_harness/`. Replay every formal witness before
-   reporting it (Section 3.5, L3).
-5. Update the `README.md` status table and `MEMORY.md`.
-6. Return a report in the form of `docs/REPORT_TEMPLATE.md`.
+   reporting it (Section 3.5, L3), and apply L8 to L11 to every escape, class and bounded
+   statement.
+5. Use private names for every scratch file and job (L13); remove the scratch at the end.
+6. Update the `README.md` status table and `MEMORY.md`.
+7. Return a report in the form of `docs/REPORT_TEMPLATE.md`.
