@@ -27,3 +27,11 @@
 ## Follow-up
 
 Maintainer responses are to be recorded here with dates. No pull request has been opened.
+
+## Follow-up comment 1 (2026-11-23)
+
+Posted on the owner's instruction: https://github.com/lowRISC/opentitan/issues/32615#issuecomment-7122264256
+(text in `upstream/COMMENT_01_FILED.md`). Source: `docs/AUDIT_E04.md` Section 7.2, with item 3
+amended to state that the only public nightly record (February 2025, older scoreboard;
+`docs/EVIDENCE_NIGHTLY.md`) cannot test the predictions, and item 4 amended to say the start-up
+case was executed in the reduced environment. No maintainer response at the time of posting.

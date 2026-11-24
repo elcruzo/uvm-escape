@@ -1,0 +1,6 @@
+Source: https://github.com/lowRISC/opentitan (Apache-2.0, see LICENSE; copyright lowRISC contributors)
+
+master/          lowRISC/opentitan@d19cc6e43ed1cd0756fa574c2fc1fa9259a2bdbd: hw/ip/csrng and hw/dv/sv/csrng_agent hw/dv/sv/push_pull_agent, verbatim.
+earlgrey_1.0.0/  lowRISC/opentitan@5f6c2406208a86f0c9e5b9fc4893ed08c0912d1f, a commit on the earlgrey_1.0.0 release branch (not a tag);
+                 the commit cited by arXiv:2611.26588 (verified, docs/PRIOR_ART_VERIFIED.md).
+Files were extracted with 'git show <commit>:<path>'; no file was edited.
