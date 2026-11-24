@@ -15,6 +15,7 @@ effect of any disclosure.**
 4. Act 2: public issue `lowRISC/opentitan#32615`
 5. Act 3: follow-up comment
 6. Act 4: statements on the company site
+6a. Act 5: correcting comment (entry added 2026-11-24)
 7. What is not public
 8. Third-party publication close in time
 9. Per-concept state of disclosure
@@ -46,6 +47,7 @@ effect of any disclosure.**
 | 2 | Issue `lowRISC/opentitan#32615`, state open | 2026-11-24T03:23:51Z | 2026-11-23 22:23:51 | https://github.com/lowRISC/opentitan/issues/32615 | `elcruzo` |
 | 3 | Comment `7122264256` on that issue | 2026-11-24T04:42:27Z | 2026-11-23 23:42:27 | https://github.com/lowRISC/opentitan/issues/32615#issuecomment-7122264256 | `elcruzo` |
 | 4 | Company site: general statements that touch Concepts 7 and 8 | Served on 2026-11-24T12:33Z. First serving date not established. | Repository commit of the text: 2026-09-28 22:48:22 -0400 (US Eastern daylight time) | https://tapeoutlabs.com/faq ; https://tapeoutlabs.com/benchmarks | Site of Tapeout Labs |
+| 5 | Comment `7132279496` on issue `lowRISC/opentitan#32615`: correction of the comment of act 3. Entry added on 2026-11-24 after the first edition of this document; Section 6a. | 2026-11-24T13:03:06Z | 2026-11-24 08:03:06 | https://github.com/lowRISC/opentitan/issues/32615#issuecomment-7132279496 | `elcruzo` |
 
 Acts 1 to 3 fall on the calendar date 2026-11-23 in US Eastern time and 2026-11-24 in UTC. The
 repository records 2026-11-23 (`upstream/FILED.md:5`). The issue was unchanged after the comment:
@@ -281,6 +283,48 @@ Benchmarks page, two entries with the status "Coming soon":
 3. The served pages checked do not contain the words "ScoreboardBench", "oracle" or "checker
    itself" (`grep -c -i` on the responses for `/benchmarks`, `/research`, `/blog`: 0 each).
 4. Not checked: the full text of every other page and of the blog posts.
+
+## 6a. Act 5: correcting comment (entry added 2026-11-24)
+
+This section was added on 2026-11-24 by a documentation agent assigned by the lead, after the
+first edition of this document. It is a dated factual entry. It is not audited and it is not
+legal advice. The statements of Section 2 on the state of the issue ("`comments` = 1", verified
+2026-11-24T12:21Z) describe the state before this act.
+
+| Item | Value | Evidence |
+|---|---|---|
+| Created | 2026-11-24T13:03:06Z; 2026-11-24 08:03:06 US Eastern; `updated_at` equal | API field `created_at`; `command gh api repos/lowRISC/opentitan/issues/comments/7132279496` (read-only), 2026-11-24T22:00Z |
+| Author | `elcruzo` | API field `user.login`, same request |
+| Identifier | `7132279496`; 2304 characters | same request |
+| Text as posted | `upstream/COMMENT_02_FILED.md` (2304 bytes; `wc -c`) | commit `4ee7f1b` (2026-11-24 08:03:15 -0500) |
+| Instruction | "posted on the owner's instruction" | `upstream/FILED.md`, section "Follow-up comment 2: correction" |
+| Source of the content | `docs/SELF_REVIEW_02.md`, Section 7: five overstated or incomplete statements of the comment of act 3 | `upstream/FILED.md`, same section |
+| State of the issue after the act | open; `comments` = 2, both by `elcruzo`; `updated_at` = 2026-11-24T13:03:06Z; no maintainer comment | `command gh api repos/lowRISC/opentitan/issues/32615` and `.../32615/comments`, 2026-11-24T22:00Z |
+| Calendar date | 2026-11-24 in UTC and in US Eastern time | arithmetic on the timestamp |
+
+### 6a.1 Verbatim extract (`upstream/COMMENT_02_FILED.md`)
+
+Opening paragraph, the only method statement (lines 1 to 4):
+
+```text
+Corrections to my follow-up comment above. I re-checked it against the data and five statements
+were wrong or too narrow. The issue description itself is unchanged, and the same caveats apply
+(reduced Verilator environment, unmodified monitor and scoreboard classes, traces from the
+unmodified `pwm_core`; not reproduced in the dvsim bench).
+```
+
+### 6a.2 What act 5 makes public, technically
+
+1. Corrections of five statements of act 3: the start-up case requires `DC_RESN >= 1`; the scope
+   and the pulse-cycle count of the heartbeat case with `A == B`; wider trigger regions of the two
+   blink and heartbeat cases; the statement on the February 2025 public report; the rate ranges,
+   stated as estimates from reading the sequences (`upstream/COMMENT_02_FILED.md`, items 1 to 5).
+2. Results only: further configurations in which the unmodified scoreboard classes reject correct
+   output in the reduced environment. It states no method beyond the opening caveat.
+3. By this entry's reading of the text, it adds nothing to any row of Section 9. That reading is
+   not audited.
+4. Not checked: a character-by-character comparison of the stored text with the live text (the
+   length agrees); whether the text was edited after 2026-11-24T22:00Z.
 
 ## 7. What is not public
 

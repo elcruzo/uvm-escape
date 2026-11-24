@@ -11,12 +11,17 @@ which the two disagree.
 Status as of 2026-11-24: research code. Four OpenTitan IPs (PWM, PATTGEN, SPI Host, CSRNG), each
 at two pinned commits, have a documentation-only oracle, checker ports, a replay engine on the
 real UVM classes and an RTL harness; every one of these twelve components has an independent
-audit of its first revision (Section 4.1). Seven results are recorded (E01 to E06 and E08); E04,
-E05, E06 and E08 are at revision 2 after adversarial audits; E07 is a draft; E09 is in progress.
+audit of its first revision (Section 4.1). Nine conformance results are recorded (E01 to E09);
+E04 to E08 are at revision 2 after one adversarial audit each, and E09 (per-requirement
+soundness matrix) is at revision 3 after two. No revision that follows an audit has itself been
+examined. Two further lines of work have an audit: the extraction study with its synthesizable
+back end (E10; no formal use established) and the pilot of a tool-labelled mutant corpus (scale
+pilot; its revision after the second audit is unaudited; the 10^5-record stage not run).
 Every statement about checker behaviour holds in a reduced replay environment and none is
 reproduced in the full OpenTitan dvsim bench. No closure, no completeness of any class list and no first-of-kind claim
-is made (Sections 4.6 and 8.4). No agent has been evaluated on the benchmark. The repository is
-private (Section 16). Section 4 gives the full status.
+is made (Sections 4.6 and 8.4). The benchmark has failed three independent audits and no agent
+has been evaluated on it (Section 10). The repository is private (Section 16). Section 4 gives
+the full status.
 
 The name, its alternatives and the collision check are recorded in
 [docs/NAMING.md](docs/NAMING.md).
@@ -90,9 +95,9 @@ Product machines:
 | PWM | `conf_top2` | Solver (free), scenario v2 | `harness/formal/` | Unsound and incomplete queries over all pin behaviours. |
 | PWM | `conf_rtl` | The unmodified master `pwm_core`, translated by sv2v | `harness/formal/` | Incomplete query restricted to behaviour of the real design. |
 | PATTGEN | `pg_conf_free`, `pg_conf_rtl` | Solver; unmodified RTL of either version (sv2v) | `harness/formal_pattgen/` | E06. |
-| SPI Host | `sp_conf_free`, `sp_conf_rtl` | Solver; unmodified RTL of either version (sv2v) with a device model | `harness/formal_spi_host/` | E07 (draft). |
+| SPI Host | `sp_conf_free`, `sp_conf_rtl` | Solver; unmodified RTL of either version (sv2v) with a device model | `harness/formal_spi_host/` | E07. |
 | CSRNG | `cs_conf_free` | Solver. No CSRNG RTL is in any formal machine. | `harness/formal_csrng/` | E08. |
-| PATTGEN, PWM | `pg_matrix`, `pwm_matrix` | Solver | `harness/formal_matrix/` | E09, per-requirement soundness matrix (in progress). |
+| PATTGEN, PWM | `pg_matrix`, `pg_grid`, `pwm_matrix` | Solver | `harness/formal_matrix/` | E09, per-requirement soundness matrix (PATTGEN: unrestricted space and the grid of 8 nodes; PWM: unregistered prototype). |
 
 A counterexample from the formal tool is a candidate, not a result. It becomes a result after
 each link of the fidelity chain has been established:
@@ -100,9 +105,9 @@ each link of the fidelity chain has been established:
 | # | Link | Established by | State on 2026-11-24 |
 |---|---|---|---|
 | 1 | The spec oracle is derived from documentation only. | Author access control ([AGENTS.md](AGENTS.md), Section 3.3); the `INDEPENDENCE_LOG.md` of each oracle. | Four oracles; each audited at revision 1 ("fit with listed corrections"); each revision 2 unaudited. |
-| 2 | The spec oracle agrees with the unmodified RTL of the version, or each disagreement is triaged. | E01 (PWM master); E05, Section 3.1 (PWM earlgrey); E06, E07, E08, Experiment A of each. | PWM master (E01, not audited). PWM earlgrey (E05: 300 configurations per write order; deviations D1 to D3; six residual heartbeat configurations not triaged one by one), PATTGEN, CSRNG: done, examined by the audit of the experiment. SPI Host: draft, unaudited. |
+| 2 | The spec oracle agrees with the unmodified RTL of the version, or each disagreement is triaged. | E01 (PWM master); E05, Section 3.1 (PWM earlgrey); E06, E07, E08, Experiment A of each. | PWM master (E01, not audited). PWM earlgrey (E05: 300 configurations per write order; deviations D1 to D3; six residual heartbeat configurations not triaged one by one), PATTGEN, CSRNG: done, examined by the audit of the experiment. SPI Host: done (E07; 1200 configurations of the slice, calibration confirmed by `docs/AUDIT_E07.md`, Section 10, S1). |
 | 3 | The checker model agrees with the real, unmodified UVM classes. | `checker_models/*/xcheck/`, `FIDELITY.md`, `AUDIT_01.md` of each port. | Four ports audited: "fit with listed corrections"; corrections committed; no re-audit recorded. |
-| 4 | Each counterexample is replayed through the real UVM classes and through the oracle. | The four replay engines; the witness validators of each formal directory. | Applied to every witness counted in E03 to E06 and E08. |
+| 4 | Each counterexample is replayed through the real UVM classes and through the oracle. | The four replay engines; the witness validators of each formal directory. | Applied to every witness counted in E03 to E08, and to the witnesses of E09 by its validators (an independent audit re-replayed 32 escape witnesses and 52 vacuity witnesses of E09). Race-dependent witnesses are not counted. |
 | 5 | Each escape is realised: an RTL mutant produces the trace and passes the real checker. | Mutants under `rtl_harness/mutants/` and `rtl_harness/<target>/mutants/`. | PWM 19, PATTGEN 24, SPI Host 27, CSRNG 19 mutant directories. The audits label part of the PWM mutants contrived (E05, Section 3.7.2). |
 
 Terms are defined in [docs/GLOSSARY.md](docs/GLOSSARY.md). The original plan is
@@ -114,7 +119,7 @@ Terms are defined in [docs/GLOSSARY.md](docs/GLOSSARY.md). The original plan is
 |---|---|---|---|
 | 1 | OpenTitan PWM, two pinned versions | First IP | E01 to E05 recorded and audited (Section 4.2) |
 | 2 | OpenTitan PATTGEN, two pinned versions | Second IP | E06 recorded and audited |
-| 3 | OpenTitan SPI Host, two pinned versions | Third IP | Components delivered and audited; E07 is a draft in progress |
+| 3 | OpenTitan SPI Host, two pinned versions | Third IP | Components delivered and audited; E07 recorded and audited (revision 2 not re-audited) |
 | 4 | OpenTitan CSRNG, two pinned versions (control conformance; generated data abstracted to tags) | Fourth IP | E08 recorded and audited |
 | 5 | [FeSens openTPU](https://github.com/FeSens/openTPU) | Secondary accelerator case study (`docs/TARGET_SURVEY.md`, Section 5.5) | Not started (survey only) |
 
@@ -143,8 +148,11 @@ Scenario of each target (the slice inside which every statement holds):
 
 ## 4. Status
 
-Date of this section: 2026-11-24. Sources: the results documents, their audits, and
-`git log` up to commit `b57fa12`, and `docs/SELF_REVIEW_02.md`.
+Date of this section: 2026-11-24, second refresh of that date. Sources: the results documents,
+their audits, `git log` up to commit `e616213`, and `docs/SELF_REVIEW_02.md`. The first refresh
+of 2026-11-24 (commit `415358b`) covered `git log` up to `b57fa12`; the 28 commits after it are
+reflected here. Statements of the first refresh that those commits made stale are corrected in
+place and the correction is named where it occurs.
 
 ### 4.1 Components
 
@@ -180,13 +188,13 @@ Other components:
 | Reproducible setup | `scripts/setup.sh`, `make setup` | Done for the PWM RTL flow | [SELF_REVIEW_01](docs/SELF_REVIEW_01.md), U3. Not covered: `third_party/uvm/`, `third_party/regtool-venv/` and the sources fetched by `rtl_harness/*/fetch_*.sh` and `harness/replay_*/fetch_base.sh`. |
 | Trace formats | `tools/trace.py`, `tools/pattgen_trace.py`, `tools/spi_host_trace.py`, `tools/csrng_trace.py` | Done | The `INTERFACE.md` of each target. |
 | Container image `tapeout-toolchain:20261123` | `docker/` | Delivered, validated | `docker/VALIDATION.md`. `linux/arm64` only; 1.10 GB of unpacked layers, 1.49 GB in the image store (`docs/SELF_REVIEW_02.md`, Section 6, row 11); no sv2v in the image (`harness/formal/run_conf.sh`, header). |
-| Upstream report on the E02 false alarm | `upstream/` | Filed | Section 16; `upstream/FILED.md`. |
-| Benchmark | `bench/` | Not release-ready; expansion in progress | Section 10. |
-| Paper | `paper/` | Second draft, 45 pages, 29 marked gaps, unaudited | Section 11. |
+| Upstream report on the E02 false alarm | `upstream/` | Filed; follow-up comment 1 and a correcting comment 2 posted | Section 16; `upstream/FILED.md`. |
+| Benchmark | `bench/` | Three independent audits, each not fit; PWM families F1 and F3 and family F4 suspended; remaining families corrected and not re-audited; no agent evaluated | Section 10. |
+| Paper | `paper/` | Full version and conference-length version, revised after `paper/AUDIT_03.md` (commit `23dd62b`); that revision has no independent check; not submission-ready; not submitted | Section 11. |
 | Novelty search record, revision 2, with audit | `docs/NOVELTY_SEARCH.md`, `docs/AUDIT_NOVELTY_SEARCH.md` | Delivered; revision 1 audited ("accurate with listed corrections"); revision 2 unaudited | Section 8. |
 | Patent-literature search record, revision 2, with audit | `docs/PATENT_SEARCH.md`, `docs/AUDIT_PATENT_SEARCH.md` | Delivered; revision 1 audited ("accurate with listed corrections"). Not legal advice; United States full text only; legal status of no document obtained. | The two files, Section 1 of each. |
-| Repository-wide fact check | `docs/SELF_REVIEW_02.md`, `docs/FACT_CHECK_LEDGER.md` | Delivered on 2026-11-24: 712 claims checked; 493 verified, 46 wrong, 52 overstated, 40 unverified, 81 stale. The numeric content of every recomputed result table reproduces from the stored data. | Corrections for the top-level documents are applied in this refresh; corrections in result documents, `paper/`, `bench/` and `upstream/` are open (`docs/SELF_REVIEW_02.md`, Section 9). |
-| Patent preparation package | `docs/patent/` | First edition; not audited. Not legal advice. | `docs/patent/README.md`. |
+| Repository-wide fact check | `docs/SELF_REVIEW_02.md`, `docs/FACT_CHECK_LEDGER.md` | Delivered on 2026-11-24: 712 claims checked; 493 verified, 46 wrong, 52 overstated, 40 unverified, 81 stale. The numeric content of every recomputed result table reproduces from the stored data. | Corrections for the top-level documents were applied in the first refresh of 2026-11-24. The correction of the public comment is posted (Section 16, row 5a). Not checked in this refresh: which of the remaining items of `docs/SELF_REVIEW_02.md`, Section 9, in result documents, `paper/` and `bench/` are closed. |
+| Patent preparation package | `docs/patent/` | First edition, committed in `95ce25a`; not audited. Not legal advice. The disclosure timeline carries the public act of 2026-11-24T13:03:06Z as act 5. | `docs/patent/README.md`. |
 | Path scrub for a later release | `tools/scrub_paths.py`, `docs/SCRUB_PENDING.md` | Applied to the files not under concurrent work on 2026-11-24 | `docs/SCRUB_PENDING.md`. |
 
 ### 4.2 Results
@@ -204,24 +212,36 @@ environment of the target; none is established in the dvsim bench.
 | E04 | PWM master, incomplete direction | Five distinct triggers on which the unmodified master scoreboard and monitor, with a scoreboard lead of 3 to 4 core cycles and the bench start-up, raise `uvm_fatal` on the output of the unmodified RTL (C1 to C4 permitted by the documentation; S1 undefined by it). Two root causes account for C1 to C3; C4 is an initialisation defect conditional on a start-up reading. Bounded statements G1 to G5 hold for the port composed with the RTL under listed assumptions; G4 and G5 cover a `CNTR_EN`-to-`PWM_EN` gap of at most 5 core cycles. The suggested one-line change removes C1 and none of the others. | Revision 2; classes confirmed, four with qualification; "closure" refuted as worded | `docs/RESULTS_E04.md`, Sections 7 and 8; `docs/AUDIT_E04.md`, Section 6 |
 | E05 | PWM, unsound direction | Calibration against the earlgrey RTL (deviations D2 and D3 of the earlgrey RTL from its documentation; D1 is prior art). Earlgrey checker: seven mechanisms in nine trigger regions by which documentation-violating pin behaviour is accepted (three stated by arXiv:2611.26588, four additional). Master checker: one class confirmed (M-FULLCYCLE), five confirmed with qualification, one refuted (M-SUBBEAT). No bounded guarantee exists for the escape direction. | Revision 2; earlgrey 5 confirmed and 4 with qualification; master 1 confirmed, 5 with qualification, 1 refuted | `docs/RESULTS_E05.md`, Section 5; `docs/AUDIT_E05.md`, Section 7 |
 | E06 | PATTGEN, both versions | Baseline clean in 280 regression-range and 60 further configurations. Five escape mechanisms (not eight classes), among them a dead pre-divider check and pins read only at the selected `pcl` edge. Two false-alarm regions that upstream marks as unsupported (`TODO(#23219)`); they are not reachable by the regression and are not new defects. Bounded statements G1 to G5 for a corner of the regression range. | Revision 2; 2 confirmed, 7 with qualification, 1 refuted | `docs/RESULTS_E06.md`, Section 3.7; `docs/AUDIT_E06.md`, Section 8 |
-| E07 | SPI Host, both versions | Draft in progress. No statement of the draft is carried here. | Not audited; draft | `docs/RESULTS_E07.md` |
+| E07 | SPI Host, both versions (scenario v1) | Calibration: in 1200 configurations of the slice the unmodified RTL of both versions shows no oracle violation and the real classes reject none. No false alarm was found; one bounded statement holds for a corner of the slice and nothing bounded is established for the regression-exact sub-slice. Neither scoreboard bounds the lead or the trail time from below: a design that ignores `CSNLEAD` or `CSNTRAIL` is accepted in every configuration in which it violates the documented minimum. The earlgrey scoreboard does not check the idle time; the master scoreboard does. Neither checker reads the level of SCK while `csb` is high, and neither observes `sd_en[0]`. Master's lead comparison is vacuous at the bench time unit (secondhand) and the stability assertions are dead in both versions. The scoreboards capture `STATUS` and compare no field of it. Three entries of the first revision are refuted as escapes (SCK faster than `CLKDIV` and `sd[3:2]` driven are class-R findings; `STATUS.ACTIVE` never set is withdrawn); a late data launch is accepted only on race-dependent traces and is not an escape. The replay executes the scoreboard, the monitor, the interface check and the bound assertions; the pull-ups of `dv/tb.sv` are modelled, and the device agent and the sequences are not executed. | Revision 2; 27 ruled items: 9 confirmed, 15 with qualification, 3 refuted; revision 2 not re-audited | `docs/RESULTS_E07.md`, Section 3; `docs/AUDIT_E07.md`, Section 10 |
 | E08 | CSRNG, both versions (control conformance) | The oracle reports no specification violation on the unmodified RTL (932 stored and 212 fresh runs). The monitor counts rising edges of `genbits_valid` inside a window and never reads `genbits_ready`: a transferred word beyond `glen` is accepted in every perturbed trace. A Generate acknowledged while its last word still waits, and with FIPS forcing a word sent with the flag 0 after waiting, are accepted. The scoreboard rejects documented behaviour of the unmodified RTL on streams with an erroneous command (35 and 40 of 66 per version), which the regression sends only with the scoreboard disconnected. Three bounded sentences about oracle and port. The only layers executed are the monitor and scoreboard classes: "bench-silent" is not established for any class, and "no false alarm" is not supported. No formal statement concerns the CSRNG design. | Revision 2; 8 verdicts confirmed, 9 with qualification, 4 refuted | `docs/RESULTS_E08.md`, Section 3.10; `docs/AUDIT_E08.md`, Section 8 |
+| E09 | PATTGEN, both versions (per-requirement soundness matrix); PWM master (prototype) | Object: the SystemVerilog ports of the PATTGEN monitor and scoreboard composed with the documentation oracle; one pattern on channel 0; `PREDIV`, `LEN`, `REPS` <= 1; depth 36. For arbitrary violations of a requirement (tier A) no cell is sound: 0 of 13. In the grid of the three one-bit configuration fields (8 nodes; 864 node cells per version, each decided under the registered rule), 24 node cells per version are SOUND, confirmed with qualification: in six of the eight nodes the port reports an error when the pins carry exactly the documentation's default waveform of a configuration that differs from the programmed one in the data word alone, or has `LEN` 0 instead of 1, or `REPS` 0 instead of 1; for admitted readings of a changed data word the same holds in four nodes, and in two without a condition on the pins before the enable. Each of the 24 cells has a vacuity witness rejected by the real classes and a planted defect that opens it. On the real classes in the reduced replay environment, 513 (master) and 500 (earlgrey) traces of these cells were all rejected and 216 legal traces of the six nodes per version were all accepted. The cells of node `N010` (2 per version) and the earlgrey cells of node `N101` (3) are refuted as soundness statements: in `N010` the real classes also reject legal traces (22 of 32), and in earlgrey `N101` the oracle thins the class. Every other non-empty node cell has a free-pin witness accepted by the real classes (master 344, earlgrey 321). The registration of the grid is evidenced by local file time only and entered git in the commit that carries the results. PWM: on the real master classes 100 of 100 traces of the unmodified RTL configured with another phase delay, another duty cycle or `DC_RESN` 0 instead of 1, running 6 to 20 pulse cycles, were rejected, and the same traces cut at 3 pulse cycles were accepted with no item compared; no registration; the formal stage was not re-run by an audit. A breach of L13 (25 stored PWM files overwritten in place) is recorded and repaired in revision 3. NOT RUN: the `LAT0`, `LEN` <= 2 and wider-schedule ablations of the grid; the re-run of the earlgrey main stage by an audit. No SOUND statement holds for the real classes, for the dvsim bench or for a requirement as a whole. | Revision 3 after two audits (revision 1: four cells confirmed with qualification, summary metric refuted; revision 2: verdicts of `docs/AUDIT_E09_02.md`, Section 2); revision 3 has no independent check | `docs/RESULTS_E09.md`; `docs/AUDIT_E09.md`, Section 11.4; `docs/AUDIT_E09_02.md`, Section 11 |
 
-### 4.3 In progress
+Further audited work. The two rows below are not conformance results about a checker. Each is
+stated at the ceiling of its audit.
 
-These items are under concurrent work on 2026-11-24. Their files are not edited by other agents
-([AGENTS.md](AGENTS.md), Section 7).
+| Id | Subject | Statement | Standing | Record |
+|---|---|---|---|---|
+| E10 | Extraction: a checker model generated from the UVM source (PATTGEN, both versions) | A program translates the statements of the unmodified monitor, scoreboard, item and configuration classes (445 statements for master) and of the generated register model from Verilator's syntax tree into an executable model, and lowers it to a synthesizable single-clock SystemVerilog module with 621 state bits. A hand-written inventory remains: environment binding (507 lines), scheduler (372), stubs of the UVM library (299; they include the item comparison, the analysis FIFO and the register mirror) and a simulation testbench (168). In simulation the generated module agrees with the unmodified classes on every trace on which it raises no flag: 3,111 of 3,600 traces of the authors and 2,523 of 2,728 traces of the audit. A bounded equivalence check against the hand port did not complete beyond three trace lines in one hour. The generated module was used in no formal search: no formal use is established, and the wording "automatically extracted formal model" is not supported. The study's general agreement claim for the executable model was refuted by its own audit (25 of 900 fresh runs differ; cause in the hand-written binding, corrected since). | Stage 1 audited (`docs/AUDIT_E10.md`); the study audited (`docs/AUDIT_EXTRACTION.md`). Revision 2 of the results document is unaudited: of its eight registered stage-2 criteria two pass (S2, S5), one is incomplete (S1) and five are not run (S3, S4, S6, S7, S8) for lack of disk | `docs/EXTRACTION_STUDY.md`; `docs/RESULTS_E10.md`; `docs/AUDIT_E10.md`, Section 9; `docs/AUDIT_EXTRACTION.md`, Section 10 |
+| Scale pilot | Tool-labelled mutant corpus, PWM and PATTGEN, both versions; 24 configurations per IP version, one fixed draw | 2426 compiled first-order source and netlist mutants; 1538 changed a sampled trace, with 703 distinct behaviours (835 when counted per generator); 888 changed none and are not shown to be equivalent. An independent agent re-derived the labels of 163 of 163 sampled runs with a stored trace, with a different simulator and front end, among them 64 of 64 escapes. Of the 151 PWM master source-level escapes with a comparison at or after the first violation, 35 are a one-clock delay of the pin at `CLK_DIV >= 1`, the class M-SUBBEAT that `docs/AUDIT_E05.md` refuted as a documentation violation; they are not escapes (37 with the two netlist-mutant runs). Every escape is an instance of a mechanism established before the campaign; the campaign found no mechanism. Every rate depends on its denominator and is stated with it. Every earlgrey PWM figure is for configurations with a non-zero `PHASE_DELAY`, which the earlgrey sequences do not write. | Revision 2 audited (`docs/AUDIT_SCALE_PILOT_02.md`: fit after 13 listed corrections). Revision 3 (commit `e616213`, which landed during this refresh) applies those corrections by re-labelling the stored traces and is unaudited; no number of revision 3 is carried here. The 10^5-record stage has not been run | `docs/SCALE_PLAN.md`; `docs/RESULTS_SCALE_PILOT.md`; `docs/AUDIT_SCALE_PILOT.md`; `docs/AUDIT_SCALE_PILOT_02.md`, Section 11 |
+
+### 4.3 In progress and open
+
+State on 2026-11-24, second refresh. The first refresh listed E07, E09, the extraction study and
+the scale campaign here without a results document or an audit; each now has both and is stated
+in Section 4.2. Ownership of the files: [AGENTS.md](AGENTS.md), Section 7.
 
 | Work | Location | State |
 |---|---|---|
-| E07: SPI Host conformance | `docs/RESULTS_E07.md`, `experiments/e07_*.py`, `harness/formal_spi_host/`, `results/e07/` | Draft; stages still running; not audited. |
-| E09: per-requirement soundness matrix | `docs/DESIGN_SOUNDNESS_MATRIX.md`, `experiments/e09_*.py`, `harness/formal_matrix/`, `results/e09/` | Design document and prototype exist; no results document exists (`docs/RESULTS_E09.md` is absent); not audited. |
-| Extraction study: deriving the checker model from the UVM source | `docs/EXTRACTION_STUDY.md`, `tools/extract/`, `results/extraction/` | Design study with a working spike on PATTGEN (master, channel 0; one differential run on earlgrey), committed in `47d58d8`; not audited; no claim is made from it. |
-| Benchmark expansion | `bench/` | In progress. |
-| Scale campaign (evidence at scale for the paper) | `tools/scale/`, `docs/SCALE_*.md` (none committed) | In progress. |
-| Corrections of the fact check outside the top-level documents | `docs/SELF_REVIEW_02.md`, Section 9 | Open; routed by the lead to the owners of `docs/RESULTS_*`, `paper/`, `bench/`. |
-| Correction of the public follow-up comment | `docs/SELF_REVIEW_02.md`, Sections 7.2 and 7.3 | Open; awaits the owner's decision. Five statements of the comment are overstated or incomplete. Nothing is posted by an agent. |
-| Oracle correction S-03 requested by E04 | `docs/RESULTS_E04.md`, Section 3.9, item 5 | Not decided. |
+| Scale campaign | `tools/scale/`, `docs/SCALE_PLAN.md`, `docs/RESULTS_SCALE_PILOT.md`, `results/scale_pilot/` | Revision 3 committed in `e616213` on 2026-11-24 at 17:02 -0500 and unaudited; the session was closed before all work items were done (`docs/RESULTS_SCALE_PILOT.md`, header and Section 2). The batch driver is untested. The 10^5-record stage is neither pre-registered nor started; it requires a registration committed and pushed before the first run (L17). |
+| E09: open runs | `docs/RESULTS_E09.md`, Section 5 | NOT RUN: the `LAT0`, `LEN` <= 2 and wider-schedule ablations of the grid; a re-run of the earlgrey main stage by an audit; a registered PWM grid. Each requires a registration committed and pushed before the first run ([AGENTS.md](AGENTS.md), Section 3.5, L17). Revision 3 has no independent check. |
+| E10: stage 2 | `docs/RESULTS_E10.md`, Sections 8 and 9 | Incomplete: S1 undecided for one variant; S3, S4, S6, S7 (the equivalence check on the phase-level model) and S8 (an escape cover on the generated model) NOT RUN for lack of disk. Revision 2 unaudited. |
+| E07: open items | `docs/RESULTS_E07.md`, Section 5 | Revision 2 not re-audited; bounded statements beyond one corner, `CSAAT` = 1 and more than two commands not established. |
+| Benchmark | `bench/` | Fifth edition. Suspended: F1 and F3 on PWM, F4. Open: the decisions of the PWM oracle owner requested in `bench/STATUS.md`, Section 4; a fourth independent audit; two tests written and not executed (container kill during grading; `systemc_*` payloads in layer B). |
+| Paper | `paper/` | The revision after `paper/AUDIT_03.md` has no independent check. |
+| Requested oracle corrections | `docs/RESULTS_E04.md`, Section 3.9, item 5 (S-03); `docs/RESULTS_E07.md`, Section 3.9; `docs/RESULTS_E09.md`, Section 9; `docs/AUDIT_E09_02.md`, Section 10, item 4; `bench/STATUS.md`, Section 4 | Not decided. Each is applied only by the oracle author ([AGENTS.md](AGENTS.md), Section 3.3, rule 3). |
+| Open question: rejections of unmodified earlgrey PWM RTL in blink mode with non-zero `PHASE_DELAY` | `docs/AUDIT_SCALE_PILOT_02.md`, Section 8; [MEMORY.md](MEMORY.md), Q38 | Hypothesis; false-alarm candidates only; not a result. |
+| Corrections of the fact check outside the top-level documents | `docs/SELF_REVIEW_02.md`, Section 9 | Not checked item by item in this refresh. |
+| Correction of the public follow-up comment | `upstream/COMMENT_02_FILED.md`; `upstream/FILED.md` | Closed. The first refresh stated "Open; awaits the owner's decision"; the correcting comment was posted on the owner's instruction at 2026-11-24T13:03:06Z (Section 16, row 5a). |
 | Argument handling of `scripts/setup.sh` | `docs/SELF_REVIEW_02.md`, Section 1.5 | Open: any invocation, including `--help`, runs the full setup. |
 | Product options | `docs/PRODUCT_OPTIONS.md` | Analysis committed in `1a68923`; not audited; not a result. |
 
@@ -232,6 +252,9 @@ These items are under concurrent work on 2026-11-24. Their files are not edited 
 3. A run of any finding in the full OpenTitan dvsim bench; it requires a commercial simulator.
 4. A mutation-qualification baseline (MCY) on the same scoreboards.
 5. An independent audit of revision 2 of any oracle; a re-run of E01 on oracle revision 2.
+6. The 10^5-record stage of the scale campaign and its stage 3.
+7. An independent examination of any revision written after an audit (E04 to E10, the scale
+   pilot, the benchmark, the paper).
 
 ### 4.5 Established and not yet established
 
@@ -252,7 +275,16 @@ Established (each in the reduced replay environment and the scenario of Section 
 6. CSRNG. The claims of `docs/AUDIT_E08.md`, Section 8, for the monitor and scoreboard classes
    with four replay patches (E08).
 7. Every checker port agrees with the real classes on the sampled sets of its audit.
-8. The upstream report on E02 is public (Section 16).
+8. The upstream report on E02 is public, with one follow-up comment and one correcting comment
+   (Section 16).
+9. SPI Host. The claims S1 to S13 of `docs/AUDIT_E07.md`, Section 10, in scenario v1 (E07).
+10. PATTGEN. The sentences of `docs/AUDIT_E09_02.md`, Section 11, with sentences 1 to 6 of
+    `docs/AUDIT_E09.md`, Section 11.4: bounded statements about the ports composed with the
+    oracle for 24 node cells per version, and replay evidence on the real classes (E09).
+11. Extraction. The sentences of `docs/AUDIT_E10.md`, Section 9: a generated synthesizable model
+    with a hand-written inventory, and agreement in simulation on unflagged traces (E10).
+12. Scale pilot. The sentences of `docs/AUDIT_SCALE_PILOT_02.md`, Section 11, each with its
+    denominator.
 
 Not yet established:
 
@@ -264,14 +296,26 @@ Not yet established:
 5. Any bounded statement at the regression's typical timing in PWM blink or heartbeat mode,
    or over the regression range of PATTGEN.
 6. Any regression rate as a measured quantity. Every rate is an estimate from source reading.
-7. Any audited result on SPI Host (E07 is a draft).
+7. Any result on SPI Host in the dvsim bench, with `CSAAT` = 1, or with more than two commands;
+   any bounded statement beyond one corner of the slice. (The first refresh of 2026-11-24 stated
+   "Any audited result on SPI Host (E07 is a draft)"; E07 has been audited since.)
 8. Any formal statement about the CSRNG design: no CSRNG RTL is in a formal machine. Any
    property of the CSRNG bench beyond its monitor and scoreboard classes ("bench-silent"); the
    absence of false alarms on CSRNG (`docs/AUDIT_E08.md`, Section 8).
-9. Any result of the per-requirement matrix (E09) or of automatic extraction.
+9. Any SOUND statement of the per-requirement matrix for the real classes, for a requirement as
+   a whole, or for arbitrary violations (tier A: 0 of 13); the grid ablations; a registered PWM
+   matrix. Any formal use of a generated checker model: no formal query deeper than three trace
+   lines was decided on it. (The first refresh stated "Any result of the per-requirement matrix
+   (E09) or of automatic extraction"; both have results documents and audits since.)
 10. An audit of revision 2 of any oracle; E01 on revision 2.
-11. Any agent or human result on the benchmark.
+11. Any agent or human result on the benchmark; fitness of any benchmark grader in its present
+    state (three audits, each not fit; the corrections are not re-audited).
 12. Novelty of any contribution (Section 8.4).
+13. Any measured rate at the 10^5-record scale; equivalence of the 888 never-activated mutants of
+    the pilot; any corpus figure for SPI Host or CSRNG.
+14. Whether the rejections of unmodified earlgrey PWM RTL in blink mode with a non-zero
+    `PHASE_DELAY` are false alarms ([MEMORY.md](MEMORY.md), Q38).
+15. An independent examination of any revision written after an audit.
 
 ### 4.6 Standing limitations
 
@@ -288,6 +332,17 @@ the method as practised, and as rules ([AGENTS.md](AGENTS.md), Section 3.5).
 | 2 | "Found unguided", "rediscovered without guidance". | The classes were written hypotheses, known from prior art or named in the assignment, and the partitions were written from the same source lines. Only the query is free of a class-specific condition. | `docs/AUDIT_E05.md`, Section 5 (e); `docs/AUDIT_E06.md`, Section 7 |
 | 3 | Regression reachability stated as fact; mutant acceptance rates read as regression escape rates. | Every reachability figure is an estimate from reading the sequences; one first-revision rate was wrong by about two orders of magnitude. A mutant rate is a single-scenario acceptance rate. | `docs/RESULTS_E04.md`, Section 3.8; `docs/AUDIT_E06.md`, Section 2.3 |
 | 4 | Guarantees broader than the explored space. | A bounded statement is about the port composed with the translated RTL (or, for CSRNG, about oracle and port), in the exact space, depth and assumptions of its row, with its vacuity evidence and planted-defect control. It transfers to the real classes only through sampled port fidelity. | `docs/RESULTS_E04.md`, Section 7; `docs/RESULTS_E06.md`, Section 3.2.3; `docs/RESULTS_E08.md`, Section 3.4 |
+
+The audits committed on 2026-11-24 after the first refresh add the following limitations.
+
+| # | Statement refuted or bounded by an audit | What holds instead | Source |
+|---|---|---|---|
+| 5 | An unreached escape cover read as soundness of a cell. | A cell is SOUND only if legal traces of the same node are accepted by the real classes and the oracle judges the class a violation. Two cells per version (node `N010`) and three earlgrey cells (node `N101`) of E09 are unreached and are not soundness statements. A SOUND cell is a bounded property of the port composed with the oracle, most often over a finite list of default waveforms; none is a statement about the real classes or about a requirement as a whole. | `docs/AUDIT_E09_02.md`, Sections 5.5, 5.6 and 11 |
+| 6 | "Pre-registered" without qualification. | The registration of the E09 grid precedes the runs by local file time only; it entered git in the commit that carries the results; the levels `PQ`, `PD` and the direction sub-cells came from earlier exploratory runs. The PWM matrix has no registration. | `docs/AUDIT_E09_02.md`, Section 3; [AGENTS.md](AGENTS.md), Section 3.5, L17 |
+| 7 | "Automatically extracted formal model"; "none written by hand"; agreement beyond the stated traces. | The model is generated for one checker with a hand-written binding, scheduler, library stubs and testbench; it agrees in simulation on unflagged traces; no formal use is established. | `docs/AUDIT_E10.md`, Section 9; `docs/AUDIT_EXTRACTION.md`, Section 10 |
+| 8 | An "escape rate" of a scoreboard without its denominator; an escape split read as "legal behaviour compared"; mutant-corpus escapes read as new mechanisms. | Every rate is stated with its denominator; the PWM master count is stated with the refuted one-clock shift class; never-activated mutants are not shown to be equivalent; the corpus found no mechanism. | `docs/AUDIT_SCALE_PILOT_02.md`, Section 11 |
+| 9 | Escapes that rest on a class-R reading or on an unexecuted bench layer (SPI Host). | Class-R findings are stated with their class; the layers executed are named per mechanism; a regression sequence checks `STATUS.ACTIVE` directly, by reading. | `docs/AUDIT_E07.md`, Sections 10 and 11 |
+| 10 | Counts of zero false accepts over the author's own adversarial submissions, read as grader soundness. | Three editions of the benchmark reported such counts; the two independent audits that followed found 21 of 199 and 62 of 347 false accepts. The counts are not rates of the benchmark. | `bench/STATUS.md`, Sections 6 and 7; `bench/AUDIT_02.md`; `bench/AUDIT_03.md` |
 
 ## 5. Quickstart
 
@@ -489,25 +544,25 @@ Not run on 2026-11-24, because other jobs were using the build tree.
 | `harness/INTERFACE.md`, `harness/pattgen/`, `harness/spi_host/`, `harness/csrng/` | Interface contracts. For the three newer targets: `INTERFACE.md` (readable by the oracle author) and the checker-side files `INTERFACE_CHECKER.md`, `SCENARIO.md`, `HYPOTHESES.md`, `EFFORT.md` (not readable by the oracle author). | Done |
 | `harness/replay/`, `harness/replay_pattgen/`, `harness/replay_spi_host/`, `harness/replay_csrng/` | Replay of traces through the real UVM classes. | Delivered, audited |
 | `harness/formal/`, `harness/formal_pattgen/`, `harness/formal_csrng/` | Product machines, runners and witness validators of PWM, PATTGEN and CSRNG. | Delivered |
-| `harness/formal_spi_host/`, `harness/formal_matrix/` | Product machines of E07 and E09. | In progress |
+| `harness/formal_spi_host/`, `harness/formal_matrix/` | Product machines of E07 and E09. | Delivered; back E07 (revision 2) and E09 (revision 3) |
 | `rtl_harness/` | Verilator wrappers and testbenches for the real RTL: PWM at the top level, `pattgen/`, `spi_host/`, `csrng/`; `mutants/` in each. | Delivered |
-| `experiments/` | Scripts `e01` to `e09`. | E01 to E06, E08 back a results document; E07, E09 in progress |
-| `results/` | Stored outputs: `e01_*.json`, `e02_*`, `e03/` to `e08/`, `nightly/`; `e07/`, `e09/`, `extraction/` in progress. | See Section 4 |
-| `docs/RESULTS_E01.md` to `RESULTS_E08.md` | Result records. | Section 4.2 |
-| `docs/AUDIT_E04.md`, `AUDIT_E05.md`, `AUDIT_E06.md`, `AUDIT_E08.md` | Adversarial audits of E04, E05, E06 and E08. | Done |
+| `experiments/` | Scripts `e01` to `e09`. | Each backs a results document |
+| `results/` | Stored outputs: `e01_*.json`, `e02_*`, `e03/` to `e09/`, `extraction/`, `scale_pilot/`, `nightly/`. The data directory of the scale pilot lies outside the repository (`../uvm-escape-data/`). | See Section 4 |
+| `docs/RESULTS_E01.md` to `RESULTS_E10.md`, `docs/RESULTS_SCALE_PILOT.md` | Result records. | Section 4.2 |
+| `docs/AUDIT_E04.md` to `AUDIT_E08.md`, `AUDIT_E09.md`, `AUDIT_E09_02.md`, `AUDIT_E10.md`, `AUDIT_EXTRACTION.md`, `AUDIT_SCALE_PILOT.md`, `AUDIT_SCALE_PILOT_02.md` | Adversarial audits of E04 to E10 (two of E09), of the extraction study and of the scale pilot (two). | Done; none examined the revision that followed it |
 | `docs/NOVELTY_SEARCH.md`, `AUDIT_NOVELTY_SEARCH.md`, `PATENT_SEARCH.md`, `AUDIT_PATENT_SEARCH.md` | Prior-work and patent-literature search records with their audits. | Revision 2 |
 | `docs/PRIOR_ART_VERIFIED.md`, `PRIOR_ART_CORRECTIONS.md`, `LANDSCAPE.md`, `TARGET_SURVEY.md` | Record of arXiv:2611.26588; landscape of similar work (66 entries); target survey. | Done; `LANDSCAPE.md` not yet refreshed to the novelty record |
 | `docs/EVIDENCE_NIGHTLY.md` | The one public OpenTitan nightly record for PWM (February 2025, older scoreboard). | Done |
-| `docs/DESIGN_SOUNDNESS_MATRIX.md`, `docs/EXTRACTION_STUDY.md` | Design of the per-requirement matrix; study of automatic extraction. | In progress; not audited |
+| `docs/DESIGN_SOUNDNESS_MATRIX.md`, `docs/EXTRACTION_STUDY.md`, `docs/SCALE_PLAN.md` | Design of the per-requirement matrix; study of automatic extraction; plan of the mutant corpus. | Each examined by the audit of its experiment; corrected since; the corrections unaudited |
 | `docs/SELF_REVIEW_02.md`, `docs/FACT_CHECK_LEDGER.md` | Repository-wide fact check of 2026-11-24 and its ledger of 712 claims. | Delivered |
 | `docs/patent/` | Patent preparation package: invention disclosure, evidence index, disclosure timeline, questions for counsel. Not legal advice. | First edition; not audited |
 | `docs/PRODUCT_OPTIONS.md` | Product options analysis. | Not audited; not a result |
 | `docs/SCRUB_PENDING.md` | Machine-path occurrences that remain in files under concurrent work. | 2026-11-24 |
 | `docs/RESEARCH_PLAN.md`, `SELF_REVIEW_01.md`, `GLOSSARY.md`, `NAMING.md`, `REPORT_TEMPLATE.md` | Original plan; audit of the first session; definitions; name decisions; report skeleton. | Done |
-| `tools/` | Trace formats of the four targets, `vcd2trace.py`, `scrub_paths.py`, `landscape_queries.txt`; `extract/` and `scale/` (in progress). | Done |
+| `tools/` | Trace formats of the four targets, `vcd2trace.py`, `scrub_paths.py`, `landscape_queries.txt`; `extract/` (E10) and `scale/` (scale campaign; under edit on 2026-11-24). | Done, except `scale/` |
 | `scripts/setup.sh` | Recreates `third_party/` and `build/` inputs of the PWM RTL flow. | Done |
 | `docker/` | Pinned toolchain image and its validation record. | Delivered |
-| `upstream/` | Issue as filed, follow-up comment as posted, filing record, draft, checklist, reproducer, fix evaluation. | Filed |
+| `upstream/` | Issue as filed, follow-up comment 1 and correcting comment 2 as posted, filing record, drafts, checklist, reproducer, fix evaluation. | Filed |
 | `bench/` | ScoreboardBench. | Section 10 |
 | `paper/` | Paper draft. | Section 11 |
 | `third_party/`, `build/`, `.venv/` | Generated; not committed. | n/a |
@@ -520,6 +575,11 @@ Not run on 2026-11-24, because other jobs were using the build tree.
 2. [docs/RESULTS_E05.md](docs/RESULTS_E05.md) with [docs/AUDIT_E05.md](docs/AUDIT_E05.md): the
    escape classes of both PWM scoreboards.
 3. [docs/RESULTS_E06.md](docs/RESULTS_E06.md) with [docs/AUDIT_E06.md](docs/AUDIT_E06.md): PATTGEN.
+   [docs/RESULTS_E07.md](docs/RESULTS_E07.md) with [docs/AUDIT_E07.md](docs/AUDIT_E07.md): SPI Host.
+   [docs/RESULTS_E08.md](docs/RESULTS_E08.md) with [docs/AUDIT_E08.md](docs/AUDIT_E08.md): CSRNG.
+   [docs/RESULTS_E09.md](docs/RESULTS_E09.md) with [docs/AUDIT_E09.md](docs/AUDIT_E09.md) and
+   [docs/AUDIT_E09_02.md](docs/AUDIT_E09_02.md): the per-requirement soundness matrix and what
+   the two audits refuted.
 4. [docs/RESULTS_E02.md](docs/RESULTS_E02.md) with [harness/replay/AUDIT_01.md](harness/replay/AUDIT_01.md),
    and [docs/RESULTS_E03.md](docs/RESULTS_E03.md): the first false alarm and the formal search
    that reaches it.
@@ -565,7 +625,7 @@ counterexample is then replayed as a directed UVM test that the scoreboard passe
 | Direction | Escapes | Escapes and false alarms |
 | Reference | LLM-generated assertions qualified by a formal tool | Hand-formalised oracle derived from documentation only |
 | Confirmation | Directed UVM test passing the scoreboard in the native bench (36 of 41) | Replay through the real UVM classes in a reduced environment; RTL mutants |
-| Scale | Four IPs, 41 confirmed escapes of 68 candidates | The same four IPs; audited results on three of them (Section 4.2) |
+| Scale | Four IPs, 41 confirmed escapes of 68 candidates | The same four IPs; audited results on each of them, in a reduced replay environment (Section 4.2) |
 | Checker version | `earlgrey_1.0.0` | `earlgrey_1.0.0` and current `master` |
 | Bench | Native dvsim bench on a commercial simulator | Reduced replay environment on Verilator |
 | Toolchain | Commercial | Open source (Yosys, SymbiYosys, SMT solvers, Verilator, sv2v) |
@@ -589,8 +649,8 @@ whole (`docs/AUDIT_NOVELTY_SEARCH.md`, Section 8.3).
 | C2 | Two verdict layers and admissible readings | PARTLY ANTICIPATED | Barnett et al. 2001 |
 | C3 | Replay on the real classes as the acceptance gate; differential validation of the port | PARTLY ANTICIPATED; the replay half alone is ANTICIPATED | arXiv:2611.26588; Agarwal and Gupta 2010 |
 | C4 | Formal conformance of a production UVM scoreboard to a documentation-derived oracle, both directions, without mutants | PARTLY ANTICIPATED | CompMon 2011; Scaria et al. 2018 |
-| C5 | Automatic extraction of a formal model from class-based checker source | PARTLY ANTICIPATED for SystemC and behavioural testbenches; NOT FOUND IN THIS SEARCH for UVM classes. In progress here: no claim. | Cimatti et al., FMCAD 2010 |
-| C6 | Per-requirement soundness matrix | PARTLY ANTICIPATED. In progress here, no recorded result: no claim. | Basu et al., DATE 2004 |
+| C5 | Automatic extraction of a formal model from class-based checker source | PARTLY ANTICIPATED for SystemC and behavioural testbenches; NOT FOUND IN THIS SEARCH for UVM classes. State here (E10): a generated synthesizable model with a hand-written inventory, agreeing in simulation on unflagged traces; no formal use established; no claim of an automatically extracted formal model. | Cimatti et al., FMCAD 2010 |
+| C6 | Per-requirement soundness matrix | PARTLY ANTICIPATED. State here (E09): bounded statements about the PATTGEN ports for 24 node cells per version, at the ceiling of `docs/AUDIT_E09_02.md`, Section 11. | Basu et al., DATE 2004 |
 
 The sentences that the evidence supports, and those it does not, are listed in
 `docs/NOVELTY_SEARCH.md`, Sections 6.2 and 6.3. Sentences that are not supported include: any
@@ -624,7 +684,8 @@ landscape record: IEEE Xplore (metadata queries) and USPTO full text
 
 The audits are [docs/SELF_REVIEW_01.md](docs/SELF_REVIEW_01.md),
 [docs/SELF_REVIEW_02.md](docs/SELF_REVIEW_02.md), the twelve component audits of
-Section 4.1, and `docs/AUDIT_E04.md`, `AUDIT_E05.md`, `AUDIT_E06.md` and `AUDIT_E08.md`. The
+Section 4.1, `docs/AUDIT_E04.md` to `AUDIT_E08.md`, `AUDIT_E09.md`, `AUDIT_E09_02.md`,
+`AUDIT_E10.md`, `AUDIT_EXTRACTION.md`, `AUDIT_SCALE_PILOT.md` and `AUDIT_SCALE_PILOT_02.md`. The
 principal threats:
 
 | # | Threat | Reference |
@@ -639,26 +700,31 @@ principal threats:
 | T7 | A checker model is a port. A formal witness counts only after replay on the real classes; a bounded statement is about the port and transfers through sampled fidelity only. | AGENTS.md, Sections 3.1 and 3.5 |
 | T8 | BMC results hold up to the stated depth, within the constrained space, under the listed assumptions (Section 4.6, row 4). | RESULTS_E04, Section 7 |
 | T9 | Some replay verdicts depend on the order of same-time-step events (race-dependent witnesses); such a trace is not counted as an escape. | `harness/replay_spi_host/AUDIT_01.md`; `harness/replay_pattgen/SAMPLING.md` |
-| T10 | The class lists are not complete and were not found unguided (Section 4.6). | AUDIT_E04, AUDIT_E05, AUDIT_E06, AUDIT_E08 |
+| T10 | The class lists are not complete and were not found unguided (Section 4.6). | AUDIT_E04, AUDIT_E05, AUDIT_E06, AUDIT_E07, AUDIT_E08 |
 | T11 | Prior-art figures are verified against the paper text. The paper announces no artifact; its results cannot be re-run. The novelty record is a search with stated access limits, not a survey. | PRIOR_ART_VERIFIED, C23; NOVELTY_SEARCH, Section 1.6 |
-| T12 | "Audited" names revision 1. Every revision-2 document (E04, E05, E06, E08, the oracles, the corrected ports and replay engines, the novelty and patent records) was corrected by its author after the audit and has had no second examination. Run logs under `build/` are not versioned, so several cited figures have no stored output. | SELF_REVIEW_02, Section 8, rows 8 and 9 |
+| T12 | "Audited" names the revision the audit examined. Every later revision (E04 to E08 at revision 2, E09 at revision 3, E10 and the scale pilot after their audits, the oracles, the corrected ports and replay engines, the benchmark after its third audit, the paper after `paper/AUDIT_03.md`, the novelty and patent records) was corrected by its author after the audit and has had no further examination. Run logs under `build/` are not versioned, so several cited figures have no stored output. | SELF_REVIEW_02, Section 8, rows 8 and 9 |
+| T13 | Every label of the mutant corpus and every cell of the soundness matrix depends on an oracle whose revision 2 has no audit; the oracle bounds what a cell contains. | AUDIT_SCALE_PILOT_02, Section 12, item 1; AUDIT_E09_02, Section 11, sentence 7 |
 
 ## 10. Benchmark
 
 **ScoreboardBench**, by Tapeout Labs, is a benchmark design for coding agents: given a real UVM
 checker, the IP documentation and open-source tools, produce an escape, a false alarm, a bounded
-claim or a repair. Location: [bench/](bench/). The directory is under expansion on 2026-11-24;
-the table states the last committed state (`bench/STATUS.md`, second edition, 2026-11-23).
+claim or a repair. Location: [bench/](bench/). The table states the committed state of
+`bench/STATUS.md`, fifth edition, 2026-11-24 (commit `98e7ad4`). The first refresh of 2026-11-24
+described the second edition (six PWM tasks, one audit); that description is superseded.
 
 | Item | State | Source |
 |---|---|---|
-| Tasks | Six, all on OpenTitan PWM; four active, two suspended (both earlgrey escape tasks) | `bench/STATUS.md`, Sections 1 and 3 |
-| Grader | One entry point, `bench/graders/grade.py <task-id> <submission-dir>`; repair submissions graded only in the sandbox | `bench/DESIGN.md`, Sections 6 and 7.2 |
-| Audit of the grader | `bench/AUDIT_01.md`: first graders **not fit** (two critical defects: a false pass on both earlgrey escape tasks; arbitrary code execution through the repair task). The response is committed; the revision is unaudited. | `bench/STATUS.md`, Section 2 |
-| Validation | On submissions written by the grader's author only | `bench/VALIDATION.md` |
-| Agents evaluated | None | `bench/STATUS.md` |
-| Human baseline | None | `bench/STATUS.md` |
-| Release | None. Not release-ready. Requirements: `bench/ROADMAP.md`. | `bench/STATUS.md`, Section 1 |
+| Independent audits | Three, each **not fit**. First: unmodified RTL passed the escape tasks; code execution through the repair task. Second: 21 of 199 zero-deserving submissions rewarded (delayed pin column; F1 and F3 on PWM); the answer of five instances in every bundle. Third: 62 of 347 rewarded (late counter start and long delays; F1 and F3 on PWM); the PATTGEN F6 answer in the bundles; a host fault scored as a failed repair. | `bench/AUDIT_01.md`, `bench/AUDIT_02.md`, `bench/AUDIT_03.md`; `bench/STATUS.md`, Section 1 |
+| Suspended | F1 and F3 on PWM (both versions) and F4 (PWM master): 15 templates in both splits. The grader and the runner refuse them. Reinstatement requires a decision of the PWM oracle owner on the admissible latency and start range, a judge derived from it, and a fresh independent audit. | `bench/STATUS.md`, Section 2 |
+| Remaining | 40 public instances in six families (F1, F2, F3, F5, F6, F7), validated by the author only; 22 are open-book in every split; 18 closed-book templates with 18 hidden instances. | `bench/STATUS.md`, Section 3 |
+| Corrections of the third audit | 13 required; 10 applied to the remaining families; 3 not applied because their families are suspended. None is re-audited. | `bench/STATUS.md`, Section 5 |
+| Tests written and not executed | The test that kills the run container during grading (host-fault refusal) and the two `systemc_*` payloads of sandbox layer B. | `bench/STATUS.md`, Sections 5 and 7 |
+| Author's own controls | 0 false accepts of 481 public and 195 hidden adversarial submissions. These are counts over the author's submissions and not rates of the benchmark: twice such counts were followed by an independent audit that found false accepts. | `bench/STATUS.md`, Sections 6 and 7 |
+| Grader | One entry point, `bench/graders/grade.py`; runner `bench/runner/run.py`, verified with dummy agents only | `bench/STATUS.md`, Section 8 |
+| Agents evaluated | None. The only runs are dummy agents that call no model. | `bench/STATUS.md`, Section 1 |
+| Human baseline | None; the difficulty of every instance is unknown. | `bench/STATUS.md`, Section 1 |
+| Release | None. Not release-ready. Requirements: `bench/ROADMAP.md`. | `bench/STATUS.md`, Section 10 |
 
 Owner's decision of 2026-11-24: the benchmark is to be expanded and released through the
 company landing site ([MEMORY.md](MEMORY.md), D40). No release exists. The files under `bench/`
@@ -667,16 +733,28 @@ and the environment variable prefix `EB_` still carry the former working title "
 
 ## 11. Paper
 
-A second draft is in [paper/](paper/): `main.tex`, `main.pdf` (45 pages), `refs.bib`. The first
-draft was audited (`paper/AUDIT_01.md`: fit with listed corrections); the second draft, which
-merges E04 to E06 at their audited standing, is not audited. It is not submitted anywhere.
-Results that do not exist are marked in the text and print in red; `paper/README.md`, Section 5,
-lists the 29 marked gaps. Every number carries a source comment naming a repository file; the
-fact check examined 138 claims of the draft and found 7 that the named source does not support,
-and no sentence of the draft carries the E02 trigger condition (`docs/SELF_REVIEW_02.md`,
-Sections 1.2 and 3). Its related-work section predates the novelty record. Owner's decision of 2026-11-24: the paper is to be written to the
-standard of a full arXiv submission with evidence at scale ([MEMORY.md](MEMORY.md), D41); that
-work is in progress. Build and check: `paper/README.md`, Section 2.
+The paper is in [paper/](paper/) in two versions: `main.tex` (`main.pdf`, 72 pages, main text
+on pages 1 to 32) and the conference-length `main_conf.tex` (`main_conf.pdf`, 75 pages, body on
+pages 1 to 11, the remainder appendices), with `refs.bib` (`paper/README.md`, Section 2). It is
+not submitted anywhere.
+
+| Draft | Commit | Examination | Verdict |
+|---|---|---|---|
+| First (15 pages) | `ad7c690` | `paper/AUDIT_01.md` (commit `3e9a8dc`) | Fit with listed corrections |
+| Second (45 pages, 29 marked gaps) | `d6817b4` | None | Described by the first refresh of 2026-11-24; superseded |
+| Third (71 pages, 36 marked gaps) | `afda2fe` | `paper/AUDIT_02.md` | Ready after listed corrections (13 wrong, 30 overstated, 21 unverified, 10 stale claims) |
+| Fourth, with `main_conf.tex` | `cb68708` | `paper/AUDIT_03.md` | 84 of 92 rows fixed, none wrongly; six new findings; ready after 14 listed corrections; neither file submission-ready as it stands |
+| Revision after `AUDIT_03.md` (named "fifth draft" in the commit message and "fourth draft, revised" in `paper/README.md`) | `23dd62b` | None | No independent check; not submission-ready |
+
+The current revision carries 38 marked gaps in `main.tex` and 36 in `main_conf.tex`
+(`paper/README.md`, Sections 2 and 6), among them the full-bench reproduction, the re-audit of
+second revisions, the agent evaluation and the large-scale campaign. It states E09 at the ceiling
+of the first E09 audit and carries no number of E10 (`paper/README.md`, header and Section 2b);
+the standing of E09 after `docs/AUDIT_E09_02.md`, of the scale pilot after
+`docs/AUDIT_SCALE_PILOT_02.md` and of the benchmark after `bench/AUDIT_03.md` postdates it.
+Owner's decision of 2026-11-24: the paper is to be written to the standard of a full arXiv
+submission with evidence at scale ([MEMORY.md](MEMORY.md), D41); the evidence at scale does not
+exist (Section 4.3). Build and check: `paper/README.md`, Section 2.
 
 ## 12. For coding agents
 
@@ -721,8 +799,8 @@ date is added to this table when a release occurs; no row is removed.
 | 2 | Public gist with the reproducer of the E02 false alarm, `gist.github.com/elcruzo/157f6af56a69a8cf09173caa1521e1f0` (18 files) | 2026-11-24T03:23:33Z | 2026-11-23 22:23:33 | `docs/PATENT_SEARCH.md`, Section 2.1; confirmed by `docs/AUDIT_PATENT_SEARCH.md`, Section 3.1 |
 | 3 | Public issue `lowRISC/opentitan#32615`, "[pwm,dv] Scoreboard reports "did not MATCH" on correct output when PWM_EN is written after five idle pulse cycles" | 2026-11-24T03:23:51Z | 2026-11-23 22:23:51 | The same; `upstream/FILED.md`; text as filed: `upstream/ISSUE_FILED.md` |
 | 4 | Follow-up comment 1 on the issue (`issuecomment-7122264256`) | 2026-11-24T04:42:27Z | 2026-11-23 23:42:27 | The same; text as posted: `upstream/COMMENT_01_FILED.md` |
-| 5 | Maintainer response to the issue | None recorded as of 2026-11-24 | | `upstream/FILED.md`, "Follow-up" |
-| 5a | Correction of follow-up comment 1 | None posted. Open; owner's decision. | | `docs/SELF_REVIEW_02.md`, Section 7.3 |
+| 5 | Maintainer response to the issue | None recorded as of 2026-11-24. The issue was open with two comments, both by `elcruzo`, at 2026-11-24T22:00Z (`command gh api`, read-only). | | `upstream/FILED.md`, "Follow-up" |
+| 5a | Follow-up comment 2 on the issue (`issuecomment-7132279496`), which corrects five overstated or incomplete statements of follow-up comment 1; posted on the owner's instruction. The first refresh of 2026-11-24 recorded this row as "None posted. Open; owner's decision." | 2026-11-24T13:03:06Z | 2026-11-24 08:03:06 | `upstream/FILED.md`, "Follow-up comment 2"; text as posted: `upstream/COMMENT_02_FILED.md`; commit `4ee7f1b`; `docs/patent/DISCLOSURE_TIMELINE.md`, Section 6a; the facts corrected: `docs/SELF_REVIEW_02.md`, Section 7 |
 | 5b | Company site: general statements that touch two of the concepts listed in the patent package (dead-check detection; an agent benchmark) | Served on 2026-11-24T12:33Z; date of first serving not established | | `docs/patent/DISCLOSURE_TIMELINE.md`, Section 6 (unaudited) |
 | 6 | Repository release | Not released. The repository `elcruzo/uvm-escape` is private as of 2026-11-24. | | Owner's decision of 2026-11-24 ([MEMORY.md](MEMORY.md), D37); `docs/AUDIT_PATENT_SEARCH.md`, Section 3.1 (`private` = true) |
 | 7 | Benchmark release | Not released | | `bench/STATUS.md` |
@@ -730,16 +808,22 @@ date is added to this table when a release occurs; no row is removed.
 
 Remarks:
 
-1. The issue, the gist and the comment carry the calendar date 2026-11-23 in US Eastern time,
-   the zone of the workstation, and 2026-11-24 in UTC. `upstream/FILED.md` records 2026-11-23.
+1. The issue, the gist and follow-up comment 1 carry the calendar date 2026-11-23 in US Eastern
+   time, the zone of the workstation, and 2026-11-24 in UTC. `upstream/FILED.md` records
+   2026-11-23. Follow-up comment 2 carries 2026-11-24 in both zones.
 2. What the published text discloses, element by element, is recorded in
    `docs/PATENT_SEARCH.md`, Section 2.2.
 3. The patent package records that drafted, undeployed pages of the company site would publish
    several further concepts if deployed (`docs/patent/DISCLOSURE_TIMELINE.md`, planned act A;
    unaudited). No such page is served.
-4. The stored issue and comment texts were compared with the live texts by
+4. The stored issue and comment-1 texts were compared with the live texts by
    `docs/AUDIT_PATENT_SEARCH.md`, Section 3.2 (identical except a trailing newline); the fact
-   check made no request to an outside service.
+   check made no request to an outside service. For follow-up comment 2 the creation time, the
+   author and the length (2304 characters, equal to the byte count of
+   `upstream/COMMENT_02_FILED.md`) were read from the GitHub API on 2026-11-24T22:00Z; the text
+   was not compared character by character.
 5. The commits of the repository record the author identity `elcruzo` with a personal e-mail
    address; it becomes public if the repository is opened with its history
    (`docs/SCRUB_PENDING.md`, Section 5).
+6. Follow-up comment 2 states corrections of results and no method beyond the caveat of the
+   reduced environment (`upstream/COMMENT_02_FILED.md`, lines 1 to 4).

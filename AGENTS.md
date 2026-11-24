@@ -40,18 +40,20 @@ Targets: OpenTitan PWM, PATTGEN, SPI Host and CSRNG, each at two pinned commits 
 `lowRISC/opentitan@d19cc6e4`, `earlgrey_1.0.0` = `@5f6c2406`). FeSens openTPU is a secondary case
 study, not started.
 
-Current state (2026-11-24):
+Current state (2026-11-24, second refresh; `git log` to `e616213`):
 
 | Item | State |
 |---|---|
 | Components | For each of the four targets: documentation-only oracle (revision 2, two verdict layers), checker ports of both versions, replay engine on the real UVM classes, RTL harness, formal runner. Each oracle, port and replay engine has an independent audit of its first revision (`AUDIT_01.md` beside it); the corrections are committed; no re-audit is recorded. |
-| Results at revision 2 after an adversarial audit | E04 (PWM master, false-alarm classes and bounded statements), E05 (PWM, escape classes of both scoreboards), E06 (PATTGEN, both versions), E08 (CSRNG, control conformance). |
+| Results at revision 2 or later after an adversarial audit | E04 (PWM master, false-alarm classes and bounded statements), E05 (PWM, escape classes of both scoreboards), E06 (PATTGEN, both versions), E07 (SPI Host, both versions, scenario v1; 27 ruled items: 9 confirmed, 15 with qualification, 3 refuted), E08 (CSRNG, control conformance), each at revision 2 after one audit; E09 (per-requirement soundness matrix, PATTGEN ports of both versions; revision 3 after two audits: 24 SOUND node cells per version in six of eight nodes, confirmed with qualification; the cells of node `N010` and the earlgrey cells of node `N101` refuted as soundness statements; tier A 0 of 13 SOUND; PWM an unregistered prototype with a replay-level statement only; the grid ablations and the earlgrey re-run NOT RUN). No revision that follows an audit has an independent check. |
 | Results recorded earlier | E01 (calibration against the master PWM RTL; not audited), E02 (a false alarm of the master PWM scoreboard, confirmed on the unmodified classes in a reduced environment under the trigger condition `G >= 5P + 3 + skew`, nearly unreachable by the regression and not reproduced in the full dvsim bench), E03 (the formal search with the RTL in the loop reaches the class of E02, to which the same four-part qualification applies: reduced environment, trigger condition `G >= 5P + 3 + skew`, nearly unreachable by the regression, not reproduced in the full dvsim bench; not audited). |
-| In progress | E07 (SPI Host; draft, unaudited), E09 (per-requirement soundness matrix; no results document), the extraction study, the benchmark expansion, the scale campaign, the patent package, the fact check. |
-| Public | Issue `lowRISC/opentitan#32615`, filed on 2026-11-23 US Eastern (2026-11-24T03:23Z) with a gist reproducer, and one follow-up comment (`upstream/FILED.md`). No maintainer response is recorded. Five statements of the comment are overstated or incomplete; a correction awaits the owner's decision (`docs/SELF_REVIEW_02.md`, Section 7). The repository is private; it is not released. |
+| Audited, not conformance results | E10 (extraction: a generated synthesizable model of the PATTGEN checker with a hand-written inventory, agreeing in simulation on unflagged traces; no formal use established; the wording "automatically extracted formal model" is not supported; `docs/AUDIT_E10.md`, Section 9; revision 2 unaudited, with six of eight registered stage-2 criteria incomplete or not run for lack of disk). Scale pilot (tool-labelled mutant corpus on PWM and PATTGEN; second audit: labels re-derived 163 of 163, 703 distinct behaviours, 35 one-clock shifts are the refuted class M-SUBBEAT and are not escapes, every escape an instance of a known mechanism, fit after 13 listed corrections; `docs/AUDIT_SCALE_PILOT_02.md`, Section 11). |
+| Open | The scale pilot's revision 3 (commit `e616213`, 2026-11-24 17:02 -0500) applies the corrections of the second audit by re-labelling the stored traces and is unaudited; its batch driver is untested; the 10^5-record stage is neither pre-registered nor started. Open and not started: the E09 ablations and a registered PWM grid; stage 2 of E10; the oracle decisions requested by E04, E07, E09 and the benchmark; a fourth audit of the benchmark; an independent check of the paper's last revision. |
+| Public | Issue `lowRISC/opentitan#32615`, filed on 2026-11-23 US Eastern (2026-11-24T03:23Z) with a gist reproducer; follow-up comment 1 (2026-11-24T04:42:27Z); follow-up comment 2 (2026-11-24T13:03:06Z), which corrects five overstated or incomplete statements of comment 1 and was posted on the owner's instruction (`upstream/FILED.md`, `upstream/COMMENT_02_FILED.md`). No maintainer response is recorded. Correction of 2026-11-24: the first refresh of this date stated that the correction awaited the owner's decision; it is posted. The repository is private; it is not released. |
 | Fact check | `docs/SELF_REVIEW_02.md` with `docs/FACT_CHECK_LEDGER.md` (2026-11-24): 712 claims; 493 verified, 46 wrong, 52 overstated, 40 unverified, 81 stale. Its corrections for the top-level documents are applied; those in result documents, `paper/`, `bench/` and `upstream/` are open. |
-| Benchmark | The graders failed their first independent audit (not fit); fixes are applied and not re-audited; two tasks are suspended; expansion in progress (`bench/STATUS.md`, `bench/AUDIT_01.md`). |
-| Standing limitations | No closure and no complete class list on any target; no class was found unguided; every regression rate is an estimate; every bounded statement is about a port in its exact space; nothing is reproduced in the dvsim bench (`README.md`, Section 4.6). |
+| Benchmark | Three independent audits, each not fit (`bench/AUDIT_01.md`, `AUDIT_02.md`, `AUDIT_03.md`). After the third, F1 and F3 on PWM and F4 are suspended; corrections are applied to the remaining families and are not re-audited; 40 public and 18 hidden instances remain; two tests are written and not executed; no agent is evaluated (`bench/STATUS.md`, fifth edition). |
+| Paper | `paper/main.tex` and the conference-length `paper/main_conf.tex`, revised after `paper/AUDIT_03.md` (commit `23dd62b`, named the fifth draft there). Audits: `paper/AUDIT_01.md` (first draft), `AUDIT_02.md` (third), `AUDIT_03.md` (fourth). The last round of corrections has no independent check; not submission-ready; not submitted. |
+| Standing limitations | No closure and no complete class list on any target; no class was found unguided; every regression rate is an estimate; every bounded statement is about a port in its exact space; a SOUND cell of E09 is a statement about a port and not about the real classes or a requirement as a whole; no formal use of a generated model; every corpus rate depends on its denominator; nothing is reproduced in the dvsim bench (`README.md`, Section 4.6). |
 
 The authoritative status is `README.md`, Section 4.
 
@@ -61,7 +63,7 @@ The authoritative status is `README.md`, Section 4.
 |---|---|---|
 | 1 | `README.md` | Overview, status tables, standing limitations, quickstart, public record. |
 | 2 | `MEMORY.md` | Decisions with reasons, known pitfalls, open questions. |
-| 3 | `docs/RESULTS_E04.md`, `RESULTS_E05.md`, `RESULTS_E06.md`, `RESULTS_E08.md`, each with `docs/AUDIT_E0n.md` | The results at revision 2 and the adversarial audits; in each audit the section "claims a paper may make" is the ceiling for any statement. |
+| 3 | `docs/RESULTS_E04.md`, `RESULTS_E05.md`, `RESULTS_E06.md`, `RESULTS_E07.md`, `RESULTS_E08.md`, each with `docs/AUDIT_E0n.md`; `docs/RESULTS_E09.md` with `docs/AUDIT_E09.md` and `docs/AUDIT_E09_02.md` | The results at revision 2 (E09: revision 3) and the adversarial audits; in each audit the section "claims a paper may make" (E07: Section 10, "What survives"; E09: Section 11 of the second audit with Section 11.4 of the first) is the ceiling for any statement. |
 | 4 | `docs/RESULTS_E01.md`, `RESULTS_E02.md`, `RESULTS_E03.md`; `harness/replay/AUDIT_01.md` | The first results and the audit of E02. |
 | 5 | The `AUDIT_01.md` of each oracle (`spec*/`), port (`checker_models/`, `checker_models/<target>/`) and replay engine (`harness/replay*/`) | The component audits. |
 | 6 | `harness/INTERFACE.md`; `harness/<target>/INTERFACE.md`, `INTERFACE_CHECKER.md`, `SCENARIO.md` | Port lists, scenarios, queries, sampling conventions. |
@@ -70,7 +72,8 @@ The authoritative status is `README.md`, Section 4.
 | 9 | `docs/SELF_REVIEW_02.md` with `docs/FACT_CHECK_LEDGER.md`; `docs/SELF_REVIEW_01.md`; `docs/RESEARCH_PLAN.md` | Repository-wide fact check of 2026-11-24 with its consolidated correction list (Section 9); audit of the first session; original plan. |
 | 10 | `docs/GLOSSARY.md` | Definitions. |
 | 11 | `artifacts/opentitan_<target>/PROVENANCE.txt` | Commits and rendering of the vendored files. |
-| 12 | `docs/RESULTS_E07.md`, `docs/DESIGN_SOUNDNESS_MATRIX.md`, `docs/EXTRACTION_STUDY.md` | Work in progress; unaudited; not a source for any claim. |
+| 12 | `docs/EXTRACTION_STUDY.md` with `docs/AUDIT_EXTRACTION.md`; `docs/RESULTS_E10.md` with `docs/AUDIT_E10.md`; `docs/SCALE_PLAN.md` and `docs/RESULTS_SCALE_PILOT.md` with `docs/AUDIT_SCALE_PILOT.md` and `docs/AUDIT_SCALE_PILOT_02.md`; `docs/DESIGN_SOUNDNESS_MATRIX.md` | Extraction and the scale pilot: audited work that is not a conformance result; the ceiling is `docs/AUDIT_E10.md`, Section 9, and `docs/AUDIT_SCALE_PILOT_02.md`, Section 11. The revisions written after these audits (E10 revision 2; scale pilot revision 3) are unaudited. The design of the matrix is unaudited at its present revision. |
+| 13 | `bench/STATUS.md` with `bench/AUDIT_01.md`, `AUDIT_02.md`, `AUDIT_03.md`; `paper/README.md` with `paper/AUDIT_02.md`, `AUDIT_03.md` | The benchmark (three audits, each not fit) and the paper (last revision unchecked). Not a source for any claim about a checker. |
 
 An agent assigned to a spec oracle (any target) reads Section 3.3 before opening any other file
 and does not follow this reading order: of the items above its access list contains only
@@ -209,6 +212,7 @@ Each rule below was adopted after the event named as its source.
 | L14 | A search is not started before the audit of its components has finished, unless the results document records that risk and the component versions of the stored runs. | Commit `d41e9e3`; `docs/AUDIT_E08.md`, Section 7.3 |
 | L15 | Text recalled from memory or returned by a summariser is never a citation; a work is cited only at the reading depth recorded for it. | `docs/AUDIT_NOVELTY_SEARCH.md`, Section 5 and correction K10; L1 |
 | L16 | A replay run in which a monitor observed nothing is `INVALID`, not an acceptance. | `harness/replay_csrng/README.md`, Section 7 (liveness check); `MEMORY.md`, P28 |
+| L17 | A pre-registration (cells, bounds, decision rule) is committed and pushed before the first run of the machine it registers; local file time is not evidence of precedence. | `docs/AUDIT_E09_02.md`, Sections 3.2 and 10 (item 5) |
 
 ## 4. Environment
 
@@ -350,7 +354,7 @@ Facts about these commands:
    `spi_host_build.lock`, `csrng_build.lock`). A rebuild takes about 4 minutes (PATTGEN replay),
    90 s (SPI Host replay) or 100 s to 9 minutes (CSRNG) on the reference workstation.
 6. `rtl_harness/csrng/` has no sv2v check: the CSRNG RTL is in no formal machine.
-7. The experiment scripts `experiments/e04_*.py` to `e08_*.py` rewrite stored results and are
+7. The experiment scripts `experiments/e04_*.py` to `e09_*.py` rewrite stored results and are
    run only to regenerate a results document.
 
 ## 6. Trace format and sampling convention
@@ -380,7 +384,7 @@ not counted (Section 3.5, L8).
 
 ## 7. Directory ownership
 
-Date of this table: 2026-11-24. "Delivered" means handed over and usable; "audited" names the
+Date of this table: 2026-11-24, second refresh (`git log` to `e616213`). "Delivered" means handed over and usable; "audited" names the
 audit file. A path marked **in progress** is being written by another agent on this date: it is
 not edited by anyone else, and a path marked "do not read" is not read either.
 
@@ -394,32 +398,35 @@ not edited by anyone else, and a path marked "do not read" is not read either.
 | `harness/INTERFACE.md`; `harness/pattgen/`, `harness/spi_host/`, `harness/csrng/` | Shared contracts: `INTERFACE.md` (readable by the oracle author); `INTERFACE_CHECKER.md`, `SCENARIO.md`, `HYPOTHESES.md`, `EFFORT.md` (checker side). | Lead | Done. | Read, subject to Section 3.3. Change only with the lead's agreement; a change invalidates the oracle, the ports and the replay engine. |
 | `harness/formal/` | PWM product machines `conf_top.sv`, `conf_top2.sv`, `conf_rtl.sv`; `run_conf.sh`, `run_unsound.sh`; witness validators. | Lead | Delivered; backs E03, E04, E05. | Read and run with a unique job name. Do not edit: the scripts back results documents. |
 | `harness/formal_pattgen/`, `harness/formal_csrng/` | Product machines, runners, mutant generators and witness validators of E06 and E08. | Experiment agent | Delivered; back E06 and E08 (revision 2). | Read and run with a unique job name. Do not edit. |
+| `harness/formal_spi_host/`, `experiments/e07_*.py`, `results/e07/`, `rtl_harness/spi_host/mutants/e07_*`, `docs/RESULTS_E07.md`, `docs/AUDIT_E07.md` | E07: SPI Host product machines, runner, stages, mutants, results document and its audit. | E07 agent; E07 auditor | Delivered. Revision 1 audited (`docs/AUDIT_E07.md`: 9 confirmed, 15 with qualification, 3 refuted); revision 2 (commit `32fd231`) not re-audited. Moved here from Section 7.2 on 2026-11-24. | Read. `run_sp.py` may be run with a unique job name. Do not edit: the files back a results document. |
+| `docs/RESULTS_E08.md`, `docs/AUDIT_E08.md` | E08 revision 2 and its audit (`147fc46`, `b57fa12`). | E08 agent; E08 auditor | Delivered; revision 2 unaudited. Moved here from Section 7.2 on 2026-11-24. | Read. Edit only to correct, recording the correction. |
+| `harness/formal_matrix/`, `experiments/e09_*.py`, `results/e09/`, `docs/DESIGN_SOUNDNESS_MATRIX.md`, `docs/RESULTS_E09.md`, `docs/AUDIT_E09.md`, `docs/AUDIT_E09_02.md` | E09: per-requirement soundness matrix; machines `pg_matrix`, `pg_grid`, `pwm_matrix`; registration `results/e09/PREREG_GRID.md`; two audits. | E09 agent; E09 auditors | Revision 3 delivered (commit `1e5e43a`); audited at revisions 1 and 2; revision 3 has no independent check. Ablations and the earlgrey re-run NOT RUN. Moved here from Section 7.2 on 2026-11-24. | Read. Do not edit. A stage record or witness file is written under a revision-specific name and never over a stored one (L13); a further grid run needs a registration committed and pushed first (L17). |
+| `tools/extract/`, `results/extraction/`, `docs/EXTRACTION_STUDY.md`, `docs/AUDIT_EXTRACTION.md`, `docs/RESULTS_E10.md`, `docs/AUDIT_E10.md` | Extraction study and E10: generator, lowering to SystemVerilog, differential tests; two audits. | Extraction agent; auditors | Study and stage 1 audited; revision 2 of `docs/RESULTS_E10.md` (commit `bfd9fb8`) unaudited; stage 2 incomplete (six of eight registered criteria incomplete or not run for lack of disk). Moved here from Section 7.2 on 2026-11-24. | Read. Do not edit. Not a source for any claim beyond `docs/AUDIT_E10.md`, Section 9. |
 | `rtl_harness/` (top level), `rtl_harness/pattgen/`, `rtl_harness/spi_host/`, `rtl_harness/csrng/`; `mutants/` in each | Verilator wrappers, testbenches, `run_rtl.py`, `check_sv2v.py`, registered mutants. | Lead (PWM); infrastructure agent of the target | Delivered. | Read and run, except oracle authors. Run `make lint` after any change at the top level. A mutant that backs a results document is not edited. |
-| `experiments/e01_*.py` to `e06_*.py`, `e08_csrng.py` | Scripts that back a results document. | Lead; experiment agent | Done. | Read. Do not edit. |
-| `results/` except the paths of Section 7.2 | Stored outputs: `e01_*.json`, `e02_*`, `e03/`, `e04/`, `e05/`, `e06/`, `e08/`, `nightly/`. | Lead | Recorded. | Read. Never edit by hand; files are written by the experiment scripts. Exception: `tools/scrub_paths.py`, which replaces path prefixes only and verifies the parsed content. |
-| `tools/` except `tools/extract/`, `tools/scale/` | `trace.py`, `pattgen_trace.py`, `spi_host_trace.py`, `csrng_trace.py`, `vcd2trace.py`, `scrub_paths.py`, `landscape_queries.txt`. | Lead | Done. | Read; edit only compatibly. |
+| `experiments/e01_*.py` to `e06_*.py`, `e08_csrng.py` | Scripts that back a results document. (`e07_*.py` and `e09_*.py`: rows above.) | Lead; experiment agent | Done. | Read. Do not edit. |
+| `results/` except `results/scale_pilot/` (Section 7.2) | Stored outputs: `e01_*.json`, `e02_*`, `e03/` to `e09/`, `extraction/`, `nightly/`. | Lead | Recorded. | Read. Never edit by hand; files are written by the experiment scripts. A validation or re-validation run never writes into a stored result (L13; breached once in `results/e09/` and repaired, `docs/AUDIT_E09_02.md`, Section 8.3). Exception: `tools/scrub_paths.py`, which replaces path prefixes only and verifies the parsed content. |
+| `tools/` except `tools/extract/` (row above), `tools/scale/` (Section 7.2) | `trace.py`, `pattgen_trace.py`, `spi_host_trace.py`, `csrng_trace.py`, `vcd2trace.py`, `scrub_paths.py`, `landscape_queries.txt`. | Lead | Done. | Read; edit only compatibly. |
 | `scripts/` | `setup.sh`. | Lead | Done, verified. | Read and edit; re-verify in an empty directory after any change. |
 | `docker/` | `Dockerfile`, `run.sh`, smoke jobs, `VALIDATION.md`. | Toolchain agent | Delivered, validated (`docker/VALIDATION.md`). | Read and run. A change to the Dockerfile requires a new image tag and a new validation record. |
-| `upstream/` | `FILED.md`, `ISSUE_FILED.md`, `COMMENT_01_FILED.md` (records of text already published), `ISSUE_DRAFT.md`, `CHECKLIST.md`, `repro/`, `fix_eval/`. | Lead and owner | Filed on 2026-11-23 (US Eastern): issue `lowRISC/opentitan#32615` with a public gist; one follow-up comment the same day; no maintainer response recorded. A correction of the comment awaits the owner's decision (`docs/SELF_REVIEW_02.md`, Section 7.3). | Read. `ISSUE_FILED.md` and `COMMENT_01_FILED.md` are never edited. Nothing is filed, posted or sent upstream by an agent without the owner's instruction. |
+| `upstream/` | `FILED.md`, `ISSUE_FILED.md`, `COMMENT_01_FILED.md`, `COMMENT_02_FILED.md` (records of text already published), `COMMENT_02_DRAFT_superseded.md`, `ISSUE_DRAFT.md`, `CHECKLIST.md`, `repro/`, `fix_eval/`. | Lead and owner | Filed on 2026-11-23 (US Eastern): issue `lowRISC/opentitan#32615` with a public gist; follow-up comment 1 the same day; follow-up comment 2, a correction of comment 1, posted on the owner's instruction at 2026-11-24T13:03:06Z; no maintainer response recorded. Correction of 2026-11-24: this row stated that the correction awaited the owner's decision. | Read. `ISSUE_FILED.md`, `COMMENT_01_FILED.md` and `COMMENT_02_FILED.md` are never edited. Nothing is filed, posted or sent upstream by an agent without the owner's instruction. |
 | `artifacts/` | Vendored OpenTitan files of the four targets. | Upstream | Pinned. | Read only (subject to 3.3). Never edit. |
-| `docs/` except the paths of Section 7.2 | Results E01 to E06 and E08 with their audits, plan, self-review, prior-art, novelty and patent-search records with their audits, landscape, target survey, evidence note, glossary, naming, report template, `SCRUB_PENDING.md`. | Lead | n/a | Add files; edit existing files only to correct them, recording the correction. |
+| `docs/patent/` (`README.md`, `INVENTION_DISCLOSURE.md`, `EVIDENCE_INDEX.md`, `DISCLOSURE_TIMELINE.md`, `QUESTIONS_FOR_COUNSEL.md`), `docs/PATENT_SEARCH.md`, `docs/AUDIT_PATENT_SEARCH.md` | Patent preparation package and the search record behind it. Not legal advice. The package records that the company site serves general statements touching the dead-check concept and that undeployed site pages would publish several concepts (`DISCLOSURE_TIMELINE.md`, Section 6 and planned act A), and the public act of 2026-11-24T13:03:06Z (its Section 6a). | Patent agent; owner | Package: first edition, committed in `95ce25a` (the first refresh of 2026-11-24 stated "uncommitted"), unaudited. Search record and its audit: delivered. Moved here from Section 7.2 on 2026-11-24. | Read. Do not edit; a new public act is added as a dated factual entry by an agent the lead assigns. Not readable by oracle authors. Nothing in it is published or deployed by an agent. |
+| `docs/FACT_CHECK_LEDGER.md`, `docs/SELF_REVIEW_02.md`, `docs/PRODUCT_OPTIONS.md` | Repository-wide fact check with its ledger; product options analysis (`1a68923`; not audited; not a result). | Fact-check agent; product agent | Delivered on 2026-11-24. The correction list of the fact check (Section 9) is applied by the owner of each file; its state outside the top-level documents and `upstream/` is not checked. Moved here from Section 7.2 on 2026-11-24. | Read. Do not edit. |
+| `docs/` except the rows above and the paths of Section 7.2 | Results E01 to E06 with their audits, plan, self-review, prior-art, novelty and patent-search records with their audits, landscape, target survey, evidence note, glossary, naming, report template, `SCRUB_PENDING.md`. | Lead | n/a | Add files; edit existing files only to correct them, recording the correction. |
 | `third_party/`, `build/`, `.venv/` | Generated. | n/a | n/a | Never commit. `build/formal*/` are shared: use unique job names (L13). |
 
 ### 7.2 In progress on 2026-11-24: do not edit
 
+State at the second refresh of 2026-11-24. The rows for E07, E08, E09, the extraction study, the
+patent package, the fact check and the product options were moved to Section 7.1 when the work
+was delivered; their paths remain closed to edits by other agents.
+
 | Path | Work | Owner | Status | Access for other agents |
 |---|---|---|---|---|
-| `docs/RESULTS_E07.md`, `experiments/e07_*.py`, `harness/formal_spi_host/`, `results/e07/`, `rtl_harness/spi_host/mutants/e07_*` | E07: SPI Host conformance. | E07 agent | Draft; stages running; not audited. | Read. **Do not edit.** `run_sp.py` may be run with a unique job name. |
-| `docs/AUDIT_E08.md`, `docs/RESULTS_E08.md` | E08 audit and revision 2 (committed in `147fc46`, `b57fa12` on 2026-11-24). | E08 auditor; E08 agent | Delivered on 2026-11-24; revision 2 unaudited. | Read. **Do not edit** until the lead confirms the hand-over. |
-| `docs/DESIGN_SOUNDNESS_MATRIX.md`, `docs/RESULTS_E09.md` (absent), `experiments/e09_*.py`, `harness/formal_matrix/`, `results/e09/` | E09: per-requirement soundness matrix. | E09 agent | In progress; no results document; not audited. | Read. **Do not edit.** |
-| `docs/EXTRACTION_STUDY.md`, `tools/extract/`, `results/extraction/` | Extraction study: deriving the checker model from the UVM source. | Extraction agent | Design study with a spike; not audited. | Read. **Do not edit.** |
-| `bench/` | ScoreboardBench: benchmark expansion. | Benchmark agent | The graders failed their first independent audit (`bench/AUDIT_01.md`: not fit); fixes applied, not re-audited; two tasks suspended; no agent evaluated; expansion in progress. | Read. **Do not edit.** |
-| `tools/scale/`, `docs/SCALE_*.md` | Scale campaign. | Scale agent | In progress. | **Do not edit.** |
-| `docs/patent/` (`README.md`, `INVENTION_DISCLOSURE.md`, `EVIDENCE_INDEX.md`, `DISCLOSURE_TIMELINE.md`, `QUESTIONS_FOR_COUNSEL.md`), `docs/PATENT_SEARCH.md`, `docs/AUDIT_PATENT_SEARCH.md` | Patent preparation package and the search record behind it. Not legal advice. The package records that the company site serves general statements touching the dead-check concept and that undeployed site pages would publish several concepts (`DISCLOSURE_TIMELINE.md`, Section 6 and planned act A). | Patent agent; owner | Package: first edition, unaudited, uncommitted. Search record and its audit: delivered. | Read. **Do not edit.** Not readable by oracle authors. Nothing in it is published or deployed by an agent. |
-| `docs/FACT_CHECK_LEDGER.md`, `docs/SELF_REVIEW_02.md` | Repository-wide fact check; second self-review. | Fact-check agent | Delivered on 2026-11-24; its correction list (Section 9) is being applied by the owners of each file. | Read. **Do not edit.** |
-| `docs/PRODUCT_OPTIONS.md` | Product options analysis. | Product agent | Analysis committed in `1a68923`; not audited; not a result. | Read. **Do not edit.** |
-| `paper/` | `main.tex`, `refs.bib`, `check_quotes.py`, `main.pdf`, `README.md`, `AUDIT_01.md`. | Paper agent | Second draft (45 pages, 29 marked gaps), unaudited; revision towards a full submission in progress. | Read. Edit only by the paper agent; rules in `paper/README.md`, Section 3. |
-| `README.md`, `AGENTS.md`, `MEMORY.md`, `llms.txt`, `docs/GLOSSARY.md`, `CONTRIBUTING.md` | Top-level documents. | Lead | Refreshed on 2026-11-24. | Edit only by the lead or a documentation agent assigned by the lead. |
+| `bench/` | ScoreboardBench. | Benchmark agent | Fifth edition (commit `98e7ad4`). Three independent audits, each not fit (`bench/AUDIT_01.md`, `AUDIT_02.md`, `AUDIT_03.md`). After the third: F1 and F3 on PWM and F4 suspended; corrections applied to the remaining families (40 public, 18 hidden instances), not re-audited; two tests written and not executed; no agent evaluated. Open: the oracle decisions of `bench/STATUS.md`, Section 4, and a fourth audit. | Read. **Do not edit.** |
+| `tools/scale/`, `docs/SCALE_PLAN.md`, `docs/RESULTS_SCALE_PILOT.md`, `results/scale_pilot/`; audits `docs/AUDIT_SCALE_PILOT.md`, `docs/AUDIT_SCALE_PILOT_02.md`; data directory `../uvm-escape-data/` outside the repository | Scale campaign: pilot of a tool-labelled mutant corpus on PWM and PATTGEN. | Scale agent; auditors | Pilot audited at revisions 1 and 2; second audit: fit after 13 listed corrections. Revision 3 (commit `e616213`, 2026-11-24 17:02 -0500) applies them by re-labelling the stored traces and is unaudited; the batch driver `run_stage_1e5.sh` has never been run; the 10^5-record stage is neither pre-registered nor started. | Read. **Do not edit.** A number of revision 3 is not a source for any claim until it is audited; the ceiling is `docs/AUDIT_SCALE_PILOT_02.md`, Section 11. The audits are not edited by the scale agent. |
+| `paper/` | `main.tex`, `main_conf.tex`, `refs.bib`, `check_quotes.py`, `main.pdf`, `main_conf.pdf`, `README.md`, `AUDIT_01.md`, `AUDIT_02.md`, `AUDIT_03.md`. | Paper agent; paper auditors | Revision after `paper/AUDIT_03.md` (commit `23dd62b`; full version 72 pages, conference-length version with an 11-page body); that round of corrections has no independent check; not submission-ready. Its standing of E09, the scale pilot and the benchmark predates their latest audits. | Read. Edit only by the paper agent; rules in `paper/README.md`. |
+| `README.md`, `AGENTS.md`, `MEMORY.md`, `llms.txt`, `docs/GLOSSARY.md`, `CONTRIBUTING.md` | Top-level documents. | Lead | `README.md`, `AGENTS.md`, `MEMORY.md` and `llms.txt` refreshed twice on 2026-11-24 (second refresh: `git log` to `e616213`); `docs/GLOSSARY.md` and `CONTRIBUTING.md` at the first refresh. | Edit only by the lead or a documentation agent assigned by the lead. |
 
 The restriction "do not read" that applied to each oracle, port and replay directory while it
 was being written was lifted when the directory was handed over for independent audit. It
@@ -470,14 +477,22 @@ This standard applies to every document, report, commit message and code comment
 
 ## 10. Disk space
 
-1. The reference workstation had 7.5 GiB free on 2026-11-24 (`df -h .`), 99% of the volume in
-   use; the figure moved between 7.5 and 11 GiB during that day while formal jobs ran. On
-   2026-11-23 it had 19 GiB free. Check `df -h .` before any clone, build or container pull.
+1. The reference workstation had 6.5 GiB free at 2026-11-24 17:00 local time (`df -h .`), 99% of
+   the volume in use. At the first refresh of that date it had 7.5 GiB free, and the figure had
+   moved between 7.5 and 11 GiB while formal jobs ran. During the day it fell below 4 GiB at
+   about 10:55, stood at 28 GiB after the machine restart of about 11:03
+   (`docs/AUDIT_E10.md`, Section 1.3), and fell to 1.5 GiB and then to 186 MiB between 14:40 and
+   15:15 (`docs/RESULTS_E10.md`, Section 9). On 2026-11-23 it had 19 GiB free. Check `df -h .`
+   before any clone, build or container pull, and again while a long job runs: the free figure
+   falls without any file being written by the job when the system's swap grows under memory
+   pressure (secondhand: the lead's account of the 186 MiB event; `MEMORY.md`, P69). The stop
+   limit of a job is a figure of free disk measured with that growth included.
 2. Clone upstream repositories sparse and blob-filtered, as `scripts/setup.sh` does. A full
    OpenTitan clone is not made.
 3. Remove temporary clones and scratch copies in the same session.
-4. Sizes on the reference workstation on 2026-11-24 (`du -sh`): `build/` 3.3 GB, `third_party/`
-   119 MB, `.venv/` 28 MB. On 2026-11-23: `build/` 388 MB, `third_party/` 112 MB. The container
+4. Sizes on the reference workstation at 2026-11-24 17:00 (`du -sh build third_party .venv`):
+   `build/` 3.1 GB, `third_party/` 119 MB, `.venv/` 28 MB; at the first refresh of that date
+   `build/` was 3.3 GB. On 2026-11-23: `build/` 388 MB, `third_party/` 112 MB. The container
    image occupies 1.49 GB in the image store (`docker images`, 2026-11-24) and 1.10 GB as
    unpacked layers (`docs/SELF_REVIEW_02.md`, Section 6, row 11).
 5. `build/` holds one Verilator build per RTL variant and per mutant, one per replay engine and
