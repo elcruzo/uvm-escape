@@ -1,0 +1,17 @@
+[tasks]
+bmc
+cover
+[options]
+bmc: mode bmc
+bmc: depth 14
+cover: mode cover
+cover: depth 24
+[engines]
+smtbmc z3
+[script]
+read_verilog -sv -formal csrng_spec_oracle.sv
+read_verilog -sv -formal wrap.sv
+prep -top wrap
+[files]
+wrap.sv
+../csrng_spec_oracle.sv
