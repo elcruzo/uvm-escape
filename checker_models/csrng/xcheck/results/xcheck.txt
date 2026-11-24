@@ -1,0 +1,43 @@
+simulator: iverilog   seed: 1   traces: 21094   instances per trace: 6
+instances: 0=master NC6 GL4 NS3; 1=eg NC6 GL4 NS3; 2=master NC3 GL2 NS1; 3=eg NC3 GL2 NS1; 4=master NC9 GL7 NS4 DEBUG0; 5=eg NC9 GL7 NS4 DEBUG0
+class        k      runs     agree     lines    accept    reject     items  compares   cfg_oob bound_oob  hist_oob       scn final_same final_differ order_dep
+directed     0        94        94      2068        36        58       238       290         4         0         4        62        94         0        10
+directed     1        94        94      2068        35        59       240       293         4         0         4        62        94         0        10
+directed     2        94        94      2068        36        58       238       290        18        18         4        62        76         0         8
+directed     3        94        94      2068        35        59       240       293        18        18         4        62        76         0         8
+directed     4        94        94      2068        36        58       238       290         4         0         4        62        94         0        10
+directed     5        94        94      2068        35        59       240       293         4         0         4        62        94         0        10
+ideal        0      4200      4200    143456      4200         0     11938     20852       292       292         0         0      3908         0         0
+ideal        1      4200      4200    143456      4200         0     11938     20852       292       292         0         0      3908         0         0
+ideal        2      4200      4200    143456      4200         0     11938     20852      1677      1677         0         0      2523         0         0
+ideal        3      4200      4200    143456      4200         0     11938     20852      1677      1677         0         0      2523         0         0
+ideal        4      4200      4200    143456      4200         0     11938     20852         0         0         0         0      4200         0         0
+ideal        5      4200      4200    143456      4200         0     11938     20852         0         0         0         0      4200         0         0
+ideal_oog    0      4200      4200    127023      1802      2398      9788      9648       218       184        38      4062      4016         0         0
+ideal_oog    1      4200      4200    127023      1797      2403      9788      9654       216       183        37      4062      4017         0         0
+ideal_oog    2      4200      4200    127023      1802      2398      9788      9648      1020      1017        38      4062      3183         0         0
+ideal_oog    3      4200      4200    127023      1797      2403      9788      9654      1023      1020        37      4062      3180         0         0
+ideal_oog    4      4200      4200    127023      1802      2398      9788      9648        55        18        38      4062      4182         0         0
+ideal_oog    5      4200      4200    127023      1797      2403      9788      9654        54        18        37      4062      4182         0         0
+mutant       0      4200      4200    128015      2970      1230     10073     14306        22        13        10      1091      4187         0         0
+mutant       1      4200      4200    128015      2984      1216     10077     14318        22        13        10      1091      4187         0         0
+mutant       2      4200      4200    128015      2970      1230     10073     14306      1419      1419        10      1091      2781         0         0
+mutant       3      4200      4200    128015      2984      1216     10077     14318      1422      1422        10      1091      2778         0         0
+mutant       4      4200      4200    128015      2970      1230     10073     14306        14         4        10      1091      4196         0         0
+mutant       5      4200      4200    128015      2984      1216     10077     14318        14         4        10      1091      4196         0         0
+mutant_oog   0      4200      4200    111199      1824      2376      8775      8466        89        76        13      4001      4124         0         9
+mutant_oog   1      4200      4200    111199      1823      2377      8768      8468        87        74        13      4001      4126         0         9
+mutant_oog   2      4200      4200    111199      1824      2376      8775      8466       884       881        13      4001      3319         0         4
+mutant_oog   3      4200      4200    111199      1823      2377      8768      8468       879       876        13      4001      3324         0         4
+mutant_oog   4      4200      4200    111199      1824      2376      8775      8466        16         3        13      4001      4197         0         9
+mutant_oog   5      4200      4200    111199      1823      2377      8768      8468        16         3        13      4001      4197         0         9
+random       0      4200      4200     92174      2043      2157      4738      4779       403       401         3      3907      3789         0        81
+random       1      4200      4200     92174      2045      2155      4739      4784       403       401         3      3907      3789         0        81
+random       2      4200      4200     92174      2043      2157      4738      4779      1429      1428         3      3907      2749         0        40
+random       3      4200      4200     92174      2045      2155      4739      4784      1431      1430         3      3907      2747         0        40
+random       4      4200      4200     92174      2043      2157      4738      4779       190       187         3      3907      4009         0        83
+random       5      4200      4200     92174      2045      2155      4739      4784       190       187         3      3907      4009         0        83
+TOTAL agree 126564 / 126564 runs, 3623610 lines compared; traces per version (every SV instance of that version): master 21094 (agree 63282 / 63282 runs), eg 21094 (agree 63282 / 63282 runs)
+SV order against exact order at eot (Python, runs without bound_oob): agree 111254, differ 0; of the agreeing runs, 508 end in a fatal report whose counters, kind or debug state depend on the order inside the line
+Generates on which bit mode and term mode differ without hist_oob: 0 (with hist_oob: 12)
+exit 0

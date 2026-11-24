@@ -1,0 +1,152 @@
+replay_diff version=eg seed=1 n_rtl=40 n_rand=200 traces=1859
+columns: runs; invalid (no replay verdict, excluded); accept / reject (replay verdict); race (replay flag); scn_any (some scn_oob bit); flagged (P1 cfg_oob); p1_agree / p1_differ (unflagged P1 against replay, all compared fields); flagged_differ (flagged P1 runs whose verdict, items, n_compared or first-error line differ); p3: wide tags, bit mode; p4: wide tags, term mode; p0: tag-level original before concretise; unrealised: tag-level traces in which label(concretise) changes a tag
+class                             runs   invalid    accept    reject      race   scn_any   flagged  p1_agree p1_differ  flagged_differ  p3_agree p3_differ  p3_flagged  p4_agree p4_differ  p0_agree p0_differ  unrealised
+ack_duplicated                      71         0        71         0         0         2         8        63          0               8        71          0           0        71          0         0          0           0
+ack_missing_last                    75         0        75         0         0         2         8        67          0               8        75          0           0        75          0         0          0           0
+ack_widened                         71         0        71         0         0         2         8        63          0               8        71          0           0        71          0         0          0           0
+bit_flip                            58         0         0        58         0         2         8        50          0               7        58          0           0        58          0         0          0           0
+cmd_without_ack                     62         0        62         0         0        62         8        54          0               8        62          0           0        62          0         0          0           0
+cmds_swapped                        30         0         4        26         0         9         4        26          0               2        30          0           0        30          0         0          0           0
+data_change_early                   58         0         0        58         0         2         3        55          0               0        58          0           0        58          0         0          0           0
+data_change_late                    58         0        58         0         0         2         8        50          0               8        58          0           0        58          0         0          0           0
+directed                            47         0        19        28         6        31         2        45          0               1        45          0           2        47          0        45          0           3
+fips_change_early                   58         0         0        58         0         2         3        55          0               0        58          0           0        58          0         0          0           0
+fips_change_late                    58         0        58         0         0         2         8        50          0               8        58          0           0        58          0         0          0           0
+fips_wrong                          58         0         0        58         0         2         8        50          0               6        58          0           0        58          0         0          0           0
+ideal                              134         0       134         0         0         0         0       134          0               0       134          0           0       134          0       134          0           0
+ideal_oog                           66         0        27        39         0        63         1        65          0               0        66          0           0        66          0        65          0           0
+mutant_e_fips_inv                    3         0         0         3         0         0         0         3          0               0         3          0           0         3          0         0          0           0
+mutant_e_sts_wrong                   3         0         0         3         0         0         0         3          0               0         3          0           0         3          0         0          0           0
+mutated                            134         0        95        39         7        40         1       133          0               0       133          0           1       134          0       133          0          22
+mutated_oog                         66         0        25        41         1        63         3        63          0               0        66          0           0        66          0        63          0           6
+oog                                  6         0         2         4         0         6         0         6          0               0         6          0           0         6          0         0          0           0
+random                             200         0        95       105        29       192         1       199          0               0       199          0           1       200          0       199          0         182
+rtl                                 75         0        75         0         0         2         8        67          0               8        75          0           0        75          0         0          0           0
+settle                              20         0         9        11         3         1         0        20          0               0        20          0           0        20          0         0          0           0
+sts_outside_ack_sampled             69         0         0        69         0         2         3        66          0               3        69          0           0        69          0         0          0           0
+sts_outside_ack_unsampled           75         0        75         0         0         2         8        67          0               8        75          0           0        75          0         0          0           0
+sts_wrong_at_ack                    71         0        71         0         0         2         8        63          0               8        71          0           0        71          0         0          0           0
+sts_wrong_held                      62         0         0        62         0         2         7        55          0               6        62          0           0        62          0         0          0           0
+surplus_word_copy                   58         0        58         0         0         2         8        50          0               8        58          0           0        58          0         0          0           0
+surplus_word_other                  58         0        58         0         0         2         8        50          0               8        58          0           0        58          0         0          0           0
+word_missing                        55         0         0        55         0         0         3        52          0               2        55          0           0        55          0         0          0           0
+TOTAL                             1859         0      1142       717        46       499       135      1724          0             115      1855          0           4      1859          0       639          0         213
+flag causes: bound 131, hist_oob 4; scn_oob differing from replay.py: 0; Generates on which bit mode and term mode differ without hist_oob: 0; P2 (canonical tags, term mode) agree 1728 differ 0
+INVALID runs: 0
+flagged runs that differ from the replay: 115
+  FLAGGED_DIFFER rtl rtl_eg_rand_eg_20261124_10 (bound)
+  FLAGGED_DIFFER rtl rtl_eg_rand_eg_20261124_17 (bound)
+  FLAGGED_DIFFER rtl rtl_eg_rand_eg_20261124_19 (bound)
+  FLAGGED_DIFFER rtl rtl_eg_rand_eg_20261124_23 (bound)
+  FLAGGED_DIFFER rtl rtl_eg_rand_eg_20261124_26 (bound)
+  FLAGGED_DIFFER rtl rtl_eg_rand_eg_20261124_27 (bound)
+  FLAGGED_DIFFER rtl rtl_eg_rand_eg_20261124_3 (bound)
+  FLAGGED_DIFFER rtl rtl_eg_rand_eg_20261124_9 (bound)
+  FLAGGED_DIFFER bit_flip rtl_eg_rand_eg_20261124_10__bit_flip (bound)
+  FLAGGED_DIFFER surplus_word_copy rtl_eg_rand_eg_20261124_10__surplus_word_copy (bound)
+  FLAGGED_DIFFER surplus_word_other rtl_eg_rand_eg_20261124_10__surplus_word_other (bound)
+  FLAGGED_DIFFER ack_missing_last rtl_eg_rand_eg_20261124_10__ack_missing_last (bound)
+  FLAGGED_DIFFER ack_duplicated rtl_eg_rand_eg_20261124_10__ack_duplicated (bound)
+  FLAGGED_DIFFER ack_widened rtl_eg_rand_eg_20261124_10__ack_widened (bound)
+  FLAGGED_DIFFER sts_wrong_at_ack rtl_eg_rand_eg_20261124_10__sts_wrong_at_ack (bound)
+  FLAGGED_DIFFER sts_wrong_held rtl_eg_rand_eg_20261124_10__sts_wrong_held (bound)
+  FLAGGED_DIFFER sts_outside_ack_sampled rtl_eg_rand_eg_20261124_10__sts_outside_ack_sampled (bound)
+  FLAGGED_DIFFER sts_outside_ack_unsampled rtl_eg_rand_eg_20261124_10__sts_outside_ack_unsampled (bound)
+  FLAGGED_DIFFER data_change_late rtl_eg_rand_eg_20261124_10__data_change_late (bound)
+  FLAGGED_DIFFER fips_change_late rtl_eg_rand_eg_20261124_10__fips_change_late (bound)
+  FLAGGED_DIFFER fips_wrong rtl_eg_rand_eg_20261124_10__fips_wrong (bound)
+  FLAGGED_DIFFER cmd_without_ack rtl_eg_rand_eg_20261124_10__cmd_without_ack (bound)
+  FLAGGED_DIFFER cmds_swapped rtl_eg_rand_eg_20261124_10__cmds_swapped (bound)
+  FLAGGED_DIFFER bit_flip rtl_eg_rand_eg_20261124_17__bit_flip (bound)
+  FLAGGED_DIFFER surplus_word_copy rtl_eg_rand_eg_20261124_17__surplus_word_copy (bound)
+  FLAGGED_DIFFER surplus_word_other rtl_eg_rand_eg_20261124_17__surplus_word_other (bound)
+  FLAGGED_DIFFER ack_missing_last rtl_eg_rand_eg_20261124_17__ack_missing_last (bound)
+  FLAGGED_DIFFER ack_duplicated rtl_eg_rand_eg_20261124_17__ack_duplicated (bound)
+  FLAGGED_DIFFER ack_widened rtl_eg_rand_eg_20261124_17__ack_widened (bound)
+  FLAGGED_DIFFER sts_wrong_at_ack rtl_eg_rand_eg_20261124_17__sts_wrong_at_ack (bound)
+  FLAGGED_DIFFER sts_outside_ack_unsampled rtl_eg_rand_eg_20261124_17__sts_outside_ack_unsampled (bound)
+  FLAGGED_DIFFER data_change_late rtl_eg_rand_eg_20261124_17__data_change_late (bound)
+  FLAGGED_DIFFER fips_change_late rtl_eg_rand_eg_20261124_17__fips_change_late (bound)
+  FLAGGED_DIFFER cmd_without_ack rtl_eg_rand_eg_20261124_17__cmd_without_ack (bound)
+  FLAGGED_DIFFER bit_flip rtl_eg_rand_eg_20261124_19__bit_flip (bound)
+  FLAGGED_DIFFER surplus_word_copy rtl_eg_rand_eg_20261124_19__surplus_word_copy (bound)
+  FLAGGED_DIFFER surplus_word_other rtl_eg_rand_eg_20261124_19__surplus_word_other (bound)
+  FLAGGED_DIFFER word_missing rtl_eg_rand_eg_20261124_19__word_missing (bound)
+  FLAGGED_DIFFER ack_missing_last rtl_eg_rand_eg_20261124_19__ack_missing_last (bound)
+  FLAGGED_DIFFER ack_duplicated rtl_eg_rand_eg_20261124_19__ack_duplicated (bound)
+  FLAGGED_DIFFER ack_widened rtl_eg_rand_eg_20261124_19__ack_widened (bound)
+  FLAGGED_DIFFER sts_wrong_at_ack rtl_eg_rand_eg_20261124_19__sts_wrong_at_ack (bound)
+  FLAGGED_DIFFER sts_wrong_held rtl_eg_rand_eg_20261124_19__sts_wrong_held (bound)
+  FLAGGED_DIFFER sts_outside_ack_sampled rtl_eg_rand_eg_20261124_19__sts_outside_ack_sampled (bound)
+  FLAGGED_DIFFER sts_outside_ack_unsampled rtl_eg_rand_eg_20261124_19__sts_outside_ack_unsampled (bound)
+  FLAGGED_DIFFER data_change_late rtl_eg_rand_eg_20261124_19__data_change_late (bound)
+  FLAGGED_DIFFER fips_change_late rtl_eg_rand_eg_20261124_19__fips_change_late (bound)
+  FLAGGED_DIFFER fips_wrong rtl_eg_rand_eg_20261124_19__fips_wrong (bound)
+  FLAGGED_DIFFER cmd_without_ack rtl_eg_rand_eg_20261124_19__cmd_without_ack (bound)
+  FLAGGED_DIFFER bit_flip rtl_eg_rand_eg_20261124_23__bit_flip (bound)
+  FLAGGED_DIFFER surplus_word_copy rtl_eg_rand_eg_20261124_23__surplus_word_copy (bound)
+  FLAGGED_DIFFER surplus_word_other rtl_eg_rand_eg_20261124_23__surplus_word_other (bound)
+  FLAGGED_DIFFER word_missing rtl_eg_rand_eg_20261124_23__word_missing (bound)
+  FLAGGED_DIFFER ack_missing_last rtl_eg_rand_eg_20261124_23__ack_missing_last (bound)
+  FLAGGED_DIFFER ack_duplicated rtl_eg_rand_eg_20261124_23__ack_duplicated (bound)
+  FLAGGED_DIFFER ack_widened rtl_eg_rand_eg_20261124_23__ack_widened (bound)
+  FLAGGED_DIFFER sts_wrong_at_ack rtl_eg_rand_eg_20261124_23__sts_wrong_at_ack (bound)
+  FLAGGED_DIFFER sts_wrong_held rtl_eg_rand_eg_20261124_23__sts_wrong_held (bound)
+  FLAGGED_DIFFER sts_outside_ack_unsampled rtl_eg_rand_eg_20261124_23__sts_outside_ack_unsampled (bound)
+  FLAGGED_DIFFER data_change_late rtl_eg_rand_eg_20261124_23__data_change_late (bound)
+  FLAGGED_DIFFER fips_change_late rtl_eg_rand_eg_20261124_23__fips_change_late (bound)
+  FLAGGED_DIFFER fips_wrong rtl_eg_rand_eg_20261124_23__fips_wrong (bound)
+  FLAGGED_DIFFER cmd_without_ack rtl_eg_rand_eg_20261124_23__cmd_without_ack (bound)
+  FLAGGED_DIFFER bit_flip rtl_eg_rand_eg_20261124_26__bit_flip (bound)
+  FLAGGED_DIFFER surplus_word_copy rtl_eg_rand_eg_20261124_26__surplus_word_copy (bound)
+  FLAGGED_DIFFER surplus_word_other rtl_eg_rand_eg_20261124_26__surplus_word_other (bound)
+  FLAGGED_DIFFER ack_missing_last rtl_eg_rand_eg_20261124_26__ack_missing_last (bound)
+  FLAGGED_DIFFER ack_duplicated rtl_eg_rand_eg_20261124_26__ack_duplicated (bound)
+  FLAGGED_DIFFER ack_widened rtl_eg_rand_eg_20261124_26__ack_widened (bound)
+  FLAGGED_DIFFER sts_wrong_at_ack rtl_eg_rand_eg_20261124_26__sts_wrong_at_ack (bound)
+  FLAGGED_DIFFER sts_wrong_held rtl_eg_rand_eg_20261124_26__sts_wrong_held (bound)
+  FLAGGED_DIFFER sts_outside_ack_unsampled rtl_eg_rand_eg_20261124_26__sts_outside_ack_unsampled (bound)
+  FLAGGED_DIFFER data_change_late rtl_eg_rand_eg_20261124_26__data_change_late (bound)
+  FLAGGED_DIFFER fips_change_late rtl_eg_rand_eg_20261124_26__fips_change_late (bound)
+  FLAGGED_DIFFER fips_wrong rtl_eg_rand_eg_20261124_26__fips_wrong (bound)
+  FLAGGED_DIFFER cmd_without_ack rtl_eg_rand_eg_20261124_26__cmd_without_ack (bound)
+  FLAGGED_DIFFER bit_flip rtl_eg_rand_eg_20261124_27__bit_flip (bound)
+  FLAGGED_DIFFER surplus_word_copy rtl_eg_rand_eg_20261124_27__surplus_word_copy (bound)
+  FLAGGED_DIFFER surplus_word_other rtl_eg_rand_eg_20261124_27__surplus_word_other (bound)
+  FLAGGED_DIFFER ack_missing_last rtl_eg_rand_eg_20261124_27__ack_missing_last (bound)
+  FLAGGED_DIFFER ack_duplicated rtl_eg_rand_eg_20261124_27__ack_duplicated (bound)
+  FLAGGED_DIFFER ack_widened rtl_eg_rand_eg_20261124_27__ack_widened (bound)
+  FLAGGED_DIFFER sts_wrong_at_ack rtl_eg_rand_eg_20261124_27__sts_wrong_at_ack (bound)
+  FLAGGED_DIFFER sts_wrong_held rtl_eg_rand_eg_20261124_27__sts_wrong_held (bound)
+  FLAGGED_DIFFER sts_outside_ack_unsampled rtl_eg_rand_eg_20261124_27__sts_outside_ack_unsampled (bound)
+  FLAGGED_DIFFER data_change_late rtl_eg_rand_eg_20261124_27__data_change_late (bound)
+  FLAGGED_DIFFER fips_change_late rtl_eg_rand_eg_20261124_27__fips_change_late (bound)
+  FLAGGED_DIFFER fips_wrong rtl_eg_rand_eg_20261124_27__fips_wrong (bound)
+  FLAGGED_DIFFER cmd_without_ack rtl_eg_rand_eg_20261124_27__cmd_without_ack (bound)
+  FLAGGED_DIFFER surplus_word_copy rtl_eg_rand_eg_20261124_3__surplus_word_copy (bound)
+  FLAGGED_DIFFER surplus_word_other rtl_eg_rand_eg_20261124_3__surplus_word_other (bound)
+  FLAGGED_DIFFER ack_missing_last rtl_eg_rand_eg_20261124_3__ack_missing_last (bound)
+  FLAGGED_DIFFER ack_duplicated rtl_eg_rand_eg_20261124_3__ack_duplicated (bound)
+  FLAGGED_DIFFER ack_widened rtl_eg_rand_eg_20261124_3__ack_widened (bound)
+  FLAGGED_DIFFER sts_wrong_at_ack rtl_eg_rand_eg_20261124_3__sts_wrong_at_ack (bound)
+  FLAGGED_DIFFER sts_wrong_held rtl_eg_rand_eg_20261124_3__sts_wrong_held (bound)
+  FLAGGED_DIFFER sts_outside_ack_sampled rtl_eg_rand_eg_20261124_3__sts_outside_ack_sampled (bound)
+  FLAGGED_DIFFER sts_outside_ack_unsampled rtl_eg_rand_eg_20261124_3__sts_outside_ack_unsampled (bound)
+  FLAGGED_DIFFER data_change_late rtl_eg_rand_eg_20261124_3__data_change_late (bound)
+  FLAGGED_DIFFER fips_change_late rtl_eg_rand_eg_20261124_3__fips_change_late (bound)
+  FLAGGED_DIFFER cmd_without_ack rtl_eg_rand_eg_20261124_3__cmd_without_ack (bound)
+  FLAGGED_DIFFER cmds_swapped rtl_eg_rand_eg_20261124_3__cmds_swapped (bound)
+  FLAGGED_DIFFER bit_flip rtl_eg_rand_eg_20261124_9__bit_flip (bound)
+  FLAGGED_DIFFER surplus_word_copy rtl_eg_rand_eg_20261124_9__surplus_word_copy (bound)
+  FLAGGED_DIFFER surplus_word_other rtl_eg_rand_eg_20261124_9__surplus_word_other (bound)
+  FLAGGED_DIFFER ack_missing_last rtl_eg_rand_eg_20261124_9__ack_missing_last (bound)
+  FLAGGED_DIFFER ack_duplicated rtl_eg_rand_eg_20261124_9__ack_duplicated (bound)
+  FLAGGED_DIFFER ack_widened rtl_eg_rand_eg_20261124_9__ack_widened (bound)
+  FLAGGED_DIFFER sts_wrong_at_ack rtl_eg_rand_eg_20261124_9__sts_wrong_at_ack (bound)
+  FLAGGED_DIFFER sts_outside_ack_unsampled rtl_eg_rand_eg_20261124_9__sts_outside_ack_unsampled (bound)
+  FLAGGED_DIFFER data_change_late rtl_eg_rand_eg_20261124_9__data_change_late (bound)
+  FLAGGED_DIFFER fips_change_late rtl_eg_rand_eg_20261124_9__fips_change_late (bound)
+  FLAGGED_DIFFER fips_wrong rtl_eg_rand_eg_20261124_9__fips_wrong (bound)
+  FLAGGED_DIFFER cmd_without_ack rtl_eg_rand_eg_20261124_9__cmd_without_ack (bound)
+  FLAGGED_DIFFER directed hist_oob_states_meet (hist)
+disagreements outside flagged runs: 0
