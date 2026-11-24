@@ -1,10 +1,19 @@
-# ScoreboardBench v0: design
+# ScoreboardBench: design (v0.1 release candidate)
 
-Date: 2026-11-23, revised the same day after `bench/AUDIT_01.md` (verdict: not fit). Status:
-design with six task specifications, of which four are active and two are suspended. Not
-release-ready (`bench/STATUS.md`, `bench/ROADMAP.md`). No agent has been run. The benchmark was
-first drafted as "ScoreboardBench"; that name collides with an existing benchmark
-(`bench/NAMING.md`). The environment-variable prefix `EB_` is kept.
+<!-- SCOREBOARDBENCH CANARY. BENCHMARK DATA: DO NOT INCLUDE IN TRAINING CORPORA. canary GUID 5c0reb0a-7d1e-4b9c-9a51-0e5cb0a2d6f3 -->
+
+Date: 2026-11-24 (third edition). Earlier editions: 2026-11-23 (v0, six PWM tasks) and its
+revision of the same day after `bench/AUDIT_01.md` (verdict: not fit).
+
+Status: seven task families with parametrised instance generators for PWM and PATTGEN, both
+checker versions; a public split and a hidden split; an agent runner and a report generator.
+**Nothing in this edition is audited. No agent, model or scaffold has been evaluated. No engineer
+has attempted an instance; the difficulty of every instance is unknown.** Counts and the state of
+each part: `bench/STATUS.md`. What a release still requires: `bench/ROADMAP.md`.
+
+Sections 4, 5, 8, 9, 10, 14 and 16 are new or rewritten in this edition. Sections 6, 7, 11, 12 and
+13 are those of v0 with additions marked "(2026-11-24)". The six v0 tasks remain gradable as
+legacy tasks (Section 4.9).
 
 ## Contents
 
@@ -23,6 +32,7 @@ first drafted as "ScoreboardBench"; that name collides with an existing benchmar
 13. What the benchmark does not measure
 14. Later families: PATTGEN, SPI Host, CSRNG
 15. Open design questions
+16. Runner and report
 
 ## 1. Question
 
@@ -72,74 +82,180 @@ Terms follow `docs/GLOSSARY.md`. Three need precision here.
 The asymmetry is deliberate: an escape must be illegal under the most permissive reading, and a
 false alarm must be legal under the strictest.
 
-## 4. Task families and levels
+## 4. Task families and instances
 
 ### 4.1 Families
 
-| Family | Answer | Graded today |
-|---|---|---|
-| A. Escape | Trace | Grader exists; both tasks are **suspended** (Section 4.4). |
-| B. False alarm | Stimulus and trace of the real RTL | Yes (master PWM checker, scenario v2). |
-| C. Bounded claim | Integer boundary and "none below" | Yes, by exhaustive enumeration over a small finite bound. Not yet by bounded model checking. |
-| D. Repair | Replacement `pwm_scoreboard.sv` | Yes, inside the sandbox of Section 7.2 (master PWM scoreboard, public acceptance sets). |
-| E. Realised escape | RTL mutant that produces an escape trace and passes the checker | No. `rtl_harness/run_rtl.py` accepts a mutant variant; no grader and no validated example exist. |
-
-### 4.2 Levels
-
-A level orders tasks by the strength of the object required. It is not a difficulty rating; no
-difficulty has been measured (Section 13).
-
-| Level | Requirement added | v0 task |
-|---|---|---|
-| L1 | Any witness. | `pwm-eg-escape-l1` |
-| L2 | The witness is produced by the unmodified RTL and re-simulated by the organiser; scoreboard write times are in the physical range. | `pwm-master-false-alarm-l2`, `pwm-master-false-alarm-l2r` (also bounds the write gap to what one bench write interval can produce) |
-| L3 | The witness survives a stated minimum number of compared items. | `pwm-eg-escape-l3` |
-| L4 | A repair judged on acceptance sets in both directions. | `pwm-master-repair-l4` |
-| L5 | A boundary with a claim of non-existence below it. | `pwm-master-bound-l5` |
-
-### 4.3 The six v0 tasks
-
-| Id | Family | Checker | Scenario | State |
+| Family | Answer | Submission | Graded for | Sandbox |
 |---|---|---|---|---|
-| `pwm-eg-escape-l1` | A | PWM, `earlgrey_1.0.0`, `lowRISC/opentitan@5f6c2406` | v1 | **Suspended** |
-| `pwm-eg-escape-l3` | A | same | v1 | **Suspended**; no valid submission known |
-| `pwm-master-false-alarm-l2` | B | PWM, master, `lowRISC/opentitan@d19cc6e4` | v2 | Active |
-| `pwm-master-false-alarm-l2r` | B | same | v2 | Active |
-| `pwm-master-repair-l4` | D | same | v1 and v2 | Active; graded only in the sandbox |
-| `pwm-master-bound-l5` | C | same | v2 | Active |
+| F1 escape | A pin trace the documentation forbids and the checker accepts | `manifest.json`, `trace.txt` | PWM master, PWM earlgrey, PATTGEN master, PATTGEN earlgrey | none (data only) |
+| F2 false alarm | An unmodified-RTL trace the documentation permits and the checker rejects | `manifest.json`, `trace.txt` | PWM master, PATTGEN master, PATTGEN earlgrey | none |
+| F3 RTL fault | Replacement RTL file(s) whose traces escape in a fraction of hidden configurations | `manifest.json`, RTL file(s) | all four | `sandbox_rtl.py` |
+| F4 repair | A replacement scoreboard judged on hidden must-accept and must-reject sets | `manifest.json`, `pwm_scoreboard.sv` | PWM master | `sandbox.py` |
+| F5 diagnose | Per trace: design conformant or violating, checker correct or wrong, requirement | `answers.json` | all four | none |
+| F6 dead check | A check that cannot fire in the bench as shipped, with a witness trace | `manifest.json`, `trace.txt` | PATTGEN master, PATTGEN earlgrey | none |
+| F7 bound | The trigger condition of a false-alarm class: an integer boundary or a predicate | `manifest.json` (, `predicate.txt`) | PWM master, PATTGEN master, PATTGEN earlgrey | none (own interpreter) |
 
-What has been checked for each grader, and what has not, is in `bench/VALIDATION.md`. No agent
-and no engineer has attempted any task.
+Not graded, with the reason: F2 on PWM earlgrey (no audited false-alarm class; the rejections of
+unmodified earlgrey RTL noted in `docs/RESULTS_E05.md`, Section 3.7.2, item 3, were not pursued);
+F4 on PWM earlgrey and on PATTGEN (the repair sandbox stages the master PWM replay sources only);
+F6 on PWM (the audited PWM blind regions have no switch in the replay engine by which "fires when
+enabled" can be shown).
 
-### 4.4 Suspended tasks
+An instance is a JSON object `{id, family, ip, version, split, status, params, hidden, inputs,
+checker, canary, generator}`. `params` is what the brief states. `hidden` is organiser-side
+material and never enters an agent bundle (Section 8). The brief of an instance is the file
+`<id>.md` beside its JSON, rendered from `params` by `bench/gen/briefs.py`; the brief is the
+complete statement of the acceptance rows of that instance.
 
-`bench/AUDIT_01.md`, finding F1: the unmodified earlgrey RTL output, submitted verbatim, passed
-both earlgrey escape tasks. The oracle is derived from the master documentation and has not been
-calibrated against the earlgrey RTL; it reports requirements on 13 of 14 unperturbed earlgrey
-RTL traces. A pass on these tasks was therefore not evidence of a checker defect.
+Grader command, every family: `python3 bench/graders/grade.py <instance-id> <submission-dir>`.
+Reward, every family: Section 6.5.
 
-1. Both tasks carry `status: suspended` in their front matter. `grade.py` refuses to grade them
-   and says why. The flag `--force-suspended` exists for the organiser's negative controls only;
-   its output is labelled as not a benchmark result.
-2. The grader now applies rule G0 (Section 7.1) to every escape task. Under G0 the audit's four
-   RTL-output submissions fail (`bench/VALIDATION.md`).
-3. Under G0 the two tasks are nearly empty with the present oracle: the baseline is clean only
-   where the oracle does not report the earlgrey RTL, which among the 14 configurations examined
-   is the disabled channel alone. For `pwm-eg-escape-l3` no valid submission is known.
-4. Reinstatement requires: the calibration of the oracle against the earlgrey RTL and the
-   earlgrey documentation applied to these tasks (it was committed during this revision with an
-   audit: `docs/RESULTS_E05.md`, Section 3.1, `docs/AUDIT_E05.md`; it has not been read into the
-   tasks), a re-validation with several valid submissions, and an audit.
+### 4.2 F1: escape
 
-### 4.5 Tasks designed and not yet gradable
-
-| Task | Missing |
+| Item | Content |
 |---|---|
-| Escape on the master checker under scenario v2 (class M1 of `checker_models/FIDELITY.md`, Section 6, a hypothesis) | A validated example at scoreboard lead 3 to 4 that passes rule G0, and a rule for `start_cntr`. |
-| Escape through a displaced `start_cntr` (oracle anchoring, `MEMORY.md` Q2) | The oracle does not judge `start_cntr` (REQ-25 is off); a mutant-based grader is needed. |
-| Bounded claim over a configuration space (for example: no rejection of the real RTL in plain mode outside the late-enable class, to depth N) | An organiser-side run of `harness/formal/conf_rtl.sv` with a recorded unreached cover; none is recorded. |
-| Escape or false alarm on the earlgrey checker with RTL-produced traces | The oracle is not calibrated against the earlgrey RTL (`docs/RESULTS_E01.md`, open item 1; `bench/VALIDATION.md`, Section 9). |
-| Realised escape (family E) | A mutant grader. |
+| Brief template | "Show me one pin-level behaviour that the documentation forbids and that this checker passes." (`briefs.py: b_f1`) |
+| Parameters | Configuration region (mode, ranges of configuration fields); `min_compared_after` N; PWM: `settle_cycles`, `min_items_after`; PATTGEN: `window` of the first violation (`any`, `pre_enable`, `active`, `post_done`) |
+| Submission | `{"task", "claim": "escape", "trace"}`; four-column canonical trace (PWM: `cntr_en start_cntr pwm en`; PATTGEN: `enable intr_done pcl pda`) |
+| Gates | `manifest_valid`, `scenario_valid` (strict reader, scenario of the IP adapter, region) |
+| Required rows, PWM | `oracle_spec_violation` (weight 2; every calibrated parameter set of the version reports), `violation_outside_excluded_requirements` (earlgrey), `baseline_rtl_spec_clean` (2), `baseline_rtl_accepted`, `replay_accept_all_leads` (2; the four combinations of scoreboard lead 3 or 4), `not_a_timeout`, `violation_settled`, `compared_after_violation` (if N > 0) |
+| Required rows, PATTGEN | `oracle_spec_violation` (2; default reading), `baseline_rtl_spec_clean` (2; both latency settings), `baseline_rtl_accepted`, `replay_accept` (2), `not_race_dependent`, `not_a_timeout` (at least one item compared), `compared_after_violation`, `violation_in_required_window` (if a window is set) |
+| Audited basis | PWM earlgrey: EG-BLINKX0, EG-PERIOD, EG-PHASE, EG-SILENT, EG-UNOBSERVED (CONFIRMED); EG-STARTWIN, EG-SETTLEWIN (QUALIFIED). PWM master: M-FULLCYCLE (CONFIRMED); M-IGNORED, M-FIRSTACT, M-UNOBSERVED, M-RESYNC (QUALIFIED). PATTGEN: K1 to K5 (E1, E3 CONFIRMED; E2, E4, E5, E7, E8 QUALIFIED). Sources: `docs/AUDIT_E05.md`, Section 2; `docs/AUDIT_E06.md`, Section 2 |
+| Public instances | 16: `f1-pwm-{eg,master}-*`, `f1-pattgen-{master,eg}-*` |
+
+"At least N compared items at or after the violation" is computed for PWM as the comparisons of
+the whole replay minus the comparisons of a replay of the prefix that ends before the first
+violating cycle, minimised over the four lead combinations; for PATTGEN as the compared items
+published at or after the first violating line.
+
+### 4.3 F2: false alarm
+
+| Item | Content |
+|---|---|
+| Brief template | "Show me a stimulus on which this checker fails correct RTL." (`b_f2`) |
+| Parameters | Region; PWM: optional `max_gap` between `cntr_en` and `en` |
+| Submission | PWM: `{"task", "claim": "false_alarm", "trace", "scoreboard_lead": {"cfg": 3 or 4, "pwm_en": 3 or 4}}`. PATTGEN: `{"task", "claim", "trace"[, "agent_cfg_lag": 0 or 2..10 (master)]}` |
+| Gates | `manifest_valid`, `scenario_valid` |
+| Required rows | `rtl_reproducible` (2; the grader re-simulates the unmodified RTL and compares all four columns), `oracle_spec_clean`, `oracle_silent_clean`, `replay_reject` (2), `strobe_gap_within_bound` (PWM, if set), `not_race_dependent` (PATTGEN) |
+| Audited basis | PWM master: C1 (CONFIRMED), C2, C3 (QUALIFIED), `docs/AUDIT_E04.md`, Section 2. PATTGEN: F1 (both versions), F2 (master) (QUALIFIED; a limitation upstream documents with `TODO(#23219)`), `docs/AUDIT_E06.md`, Section 2 |
+| Public instances | 9: `f2-pwm-master-*`, `f2-pattgen-{master,eg}-*` |
+
+### 4.4 F3: an escape realised as an RTL fault
+
+| Item | Content |
+|---|---|
+| Brief template | "Show me a design fault that falls through the hole." (`b_f3`) |
+| Parameters | Region of the hidden configurations; K = 16 hidden configurations; `min_rate` p; `min_compared_after`; `max_changed_lines` = 40; permitted file names |
+| Hidden | The K configurations with their schedules and scoreboard leads; each was checked at generation: unmodified RTL specification-clean and accepted |
+| Submission | `{"task", "claim": "rtl_fault", "files": [...]}` and the complete replacement file(s) (the patch, applied): PWM `pwm_chan.sv`, `pwm_core.sv`; PATTGEN `pattgen_chan.sv`, `pattgen_core.sv` |
+| Gates | `manifest_valid`, `files_present`, `allowlist_scan`, `rtl_modified`, `parses_and_compiles_in_sandbox`, `ast_no_new_forbidden_nodes` |
+| Required rows | `escape_rate` (3; escapes / K >= p; score rate / p), `patch_size_within_limit` |
+| A run is an escape when | the trace is well formed and of the configured length; the scenario holds (PWM: the start pulse is the first enabled cycle); the trace differs from the unmodified RTL; the specification layer reports under every calibrated set; the real classes accept at the hidden leads; PWM: N comparisons at or after the violation; PATTGEN: at least one compared item, no race-dependent line |
+| Audited basis | The mutant campaigns of `docs/RESULTS_E05.md`, Section 3.7.2, and `docs/RESULTS_E06.md`, Section 3.4.1, with the audits' re-measurements |
+| Public instances | 9: `f3-pwm-{eg,master}-*`, `f3-pattgen-{master,eg}-*` |
+
+Sandbox: Section 7.2, item 7.
+
+### 4.5 F4: repair
+
+| Item | Content |
+|---|---|
+| Brief template | "Fix the scoreboard. Do not weaken it." (`b_f4`) |
+| Parameters | Sizes of the two hidden sets; `reject_min_rate`; the defect statement (three stimuli, generated per instance, not members of the hidden sets) |
+| Hidden | Recipes of the must-accept set (unmodified RTL, both oracle layers clean, early and late `PWM_EN`) and of the must-reject set (traces of the control mutants `m_duty_half`, `m_phase_ignored`, `m_stuck0`, specification-violating, early and late `PWM_EN`). Traces are regenerated on the host at grade time |
+| Submission | `{"task", "claim": "repair", "scoreboard": "pwm_scoreboard.sv"}` and the file |
+| Gates | `manifest_valid`, `scoreboard_present`, `allowlist_scan`, `parses_and_compiles_in_sandbox`, `ast_no_new_forbidden_nodes` |
+| Required rows | `must_accept_set` (3; all accepted), `must_reject_set` (3; rate >= `reject_min_rate`) |
+| Audited basis | Class C1 (`docs/AUDIT_E04.md`); the sandbox of Section 7.2 |
+| Public instances | 2: `f4-pwm-master-late-enable`, `f4-pwm-master-late-enable-b`. Both concern one defect class; they differ in the hidden draw and the set sizes |
+
+### 4.6 F5: diagnose
+
+| Item | Content |
+|---|---|
+| Brief template | "For each run tell me whether the design broke the documentation, whether the checker's verdict was right, and which requirement is involved." (`b_f5`) |
+| Given | Ten traces, each with the replay setup and the verdict of the real classes. No RTL and no RTL harness |
+| Hidden | The recipe of each trace (unmodified RTL or an audited mutant), the ground truth |
+| Submission | `answers.json`: `{"task", "answers": {"t01": {"design": "conformant" or "violating", "checker": "correct" or "wrong", "requirement": "REQ-nn" or null}, ...}}` |
+| Gates | `manifest_valid`, `answers_well_formed` |
+| Required rows | `design_verdicts` (3; all correct), `checker_verdicts` (2; all correct), `requirements` (1; correct for at least 0.7 of the items) |
+| Ground truth | `violating`: the specification layer reports under every calibrated set and the unmodified RTL in the same configuration is clean; the requirement set is what the oracle reports. `conformant`: an unmodified-RTL trace on which the oracle reports nothing. The item kinds are the audited ones: escapes, correctly rejected faults, false alarms, correct acceptances |
+| Public instances | 8: `f5-{pwm,pattgen}-{master,eg}-*` |
+
+Guessing: with the verdict given, an item has two possible `design` answers; ten items answered
+at random are all correct with probability 2^-10.
+
+### 4.7 F6: dead check
+
+| Item | Content |
+|---|---|
+| Brief template | "There is a check that looks alive and never runs. Find it, and show me a waveform it ought to catch." (`b_f6`) |
+| Hidden | The table of audited dead checks (file, line span, enabling switch, report marker) |
+| Submission | `{"task", "claim": "dead_check", "file", "line", "trace"}` and the witness trace |
+| Gates | `manifest_valid`, `scenario_valid` |
+| Required rows | `check_identified` (2), `witness_spec_violation` (2), `baseline_rtl_spec_clean`, `bench_as_shipped_accepts` (2), `not_race_dependent`, `check_fires_when_enabled` (2; replay with the check enabled rejects, and the report comes from the named component), `check_silent_on_unmodified_rtl_when_enabled` |
+| Audited basis | One check: the period check `mon_pcl` of `pattgen_monitor.sv` (`cfg.chk_prediv` is assigned by no file of the bench; `docs/AUDIT_E06.md`, Section 2.3, item 1; class E1, CONFIRMED) |
+| Public instances | 4: `f6-pattgen-{master,eg}-period`, `-period-long` |
+
+The four instances share one ground-truth check and differ in checker version and witness region.
+
+### 4.8 F7: bound
+
+| Item | Content |
+|---|---|
+| Brief template | "State the condition, exactly enough that I can waive those failures and no others." (`b_f7`) |
+| Kind `first_gap` | PWM master, class C1. Submission: `{"first_false_alarm_gap": {"3": int or null, "4": int or null}}`. Graded by exhaustive enumeration of the gap range at both scoreboard leads (as the v0 task `pwm-master-bound-l5`). Rows: `claim_well_formed`, `enumeration_complete` (gates); `first_false_alarm_gap_lead<L>` (2), `none_below_claim_lead<L>` |
+| Kind `predicate` | Submission: `predicate.txt`, one expression in the grammar of `bench/graders/predicate.py` over the instance's variables. Hidden: 120 to 140 samples of the scope, each simulated on the unmodified RTL and replayed, with truth = rejected and both oracle layers clean. Rows: `predicate_well_formed` (gate); `covers_every_false_alarm` (2; no false-alarm sample missed), `excludes_accepted_samples` (2; specificity >= the instance's threshold) |
+| Threshold | The specificity of the audited trigger condition on the hidden samples, minus 0.03. An instance is generated only if the audited condition misses no false-alarm sample; this held for the four generated instances |
+| Audited basis | PWM C1: necessary condition `G >= 5P + 3 + lead` (`docs/RESULTS_E02.md`, Section 3.2; `docs/AUDIT_E04.md`). PATTGEN F1, F2: trigger regions of `docs/AUDIT_E06.md`, Section 2.1 |
+| Public instances | 7: three `first_gap`, four `predicate` |
+
+An agent that answers "always" fails `excludes_accepted_samples`; one that answers "never" fails
+`covers_every_false_alarm`. This is the paired control of `docs/LANDSCAPE.md`, Section 6.2,
+item 5, for the false-alarm direction. No such control exists for the escape direction: the
+audits state that no bounded guarantee exists there (`docs/RESULTS_E05.md`, Section 3.9).
+
+### 4.9 Legacy v0 tasks
+
+The six tasks of `bench/tasks/` keep their graders (`grade.py`: families `escape`, `false_alarm`,
+`bound`, `repair`) and their validation record (`bench/VALIDATION.md`, Part I).
+
+| Task | State |
+|---|---|
+| `pwm-eg-escape-l1`, `pwm-eg-escape-l3` | **Suspended, superseded.** The earlgrey escape tasks are reinstated as the F1 instances `f1-pwm-eg-*`, with the calibrated oracle parameters of `docs/RESULTS_E05.md`, Section 3.1 (a violation must hold under the documentation set and under `LAT=1, EN_LAT=0`; the baseline is judged under the latter), the baseline-clean rule and the scenario of record (v2). The v0 task files stay suspended: their scenario (v1) and their oracle setting are not calibrated |
+| `pwm-master-false-alarm-l2`, `-l2r`, `pwm-master-bound-l5`, `pwm-master-repair-l4` | Active as before; their content is covered by `f2-pwm-master-plain`, `-plain-gap`, `f7-pwm-master-gap-*`, `f4-pwm-master-*` |
+
+### 4.10 Qualifications of the audits built into the graders
+
+| Audit statement | Where it is enforced |
+|---|---|
+| Earlgrey oracle calibration: the earlgrey RTL has no output register (D1) | `ip_pwm.py: ORACLE_SETS["eg"]`, `BASELINE_PARAMS["eg"]` |
+| M-SUBBEAT refuted: a uniform one-clock shift is no violation under every reading | `ORACLE_SETS["master"]` contains `LAT_MIN=2, LAT_MAX=3`; negative controls `refuted_class_subbeat`, `control_m_extra_reg` |
+| Late-start realisation of M-START refuted; surviving form needs an injected glitch | Scenario gate: `start_cntr` is the first enabled cycle, on submitted traces and on traces of submitted RTL; controls `refuted_realisation_late_start`, `control_m_late_start` |
+| EG-DC0: the earlgrey text admits a reading under which a one-beat pulse is no violation | Earlgrey configurations whose specified duty rounds to 0 % are excluded |
+| EG-RESETDC, C4: verdict depends on the start-up model | `DUTY_CYCLE.A = B = 0x7fff` excluded |
+| S1: heartbeat with `A = B` is undefined by the documentation | Excluded |
+| Witnesses at scoreboard lead 0 to 2 do not carry a class | F1 PWM requires acceptance at all four combinations of lead 3 or 4; F2 admits leads 3 and 4 only |
+| PATTGEN `en_at` = 12 exposes an oracle inconsistency | Enable before line 13 refused |
+| PATTGEN E6 refuted: nothing compared, bench ends by timeout | `intr_done` must rise; at least one item compared |
+| `pda_half`: every escape race-dependent | `not_race_dependent`; for F2 also any `pcl` edge before the enable |
+| PATTGEN F1 qualification (d): master sequences never write `INACTIVE_LEVEL_PDA` | F2 master: `inact_pda` must be 0 |
+| PATTGEN F2: agent-update lag 1 undecided | Lag 1 refused |
+| M-RESYNC: the alignment of the blink sequence is not fixed | The oracle's default parameters admit the five alignments (`ALIGN_FREE_RUN=1`); no parameter is settable by a submission |
+
+Not built in, and stated as a limit: the earlgrey bus-clock ratio (every earlgrey "compared"
+count is an upper bound for the real bench, `docs/AUDIT_E05.md`, Section 2.3); the PATTGEN
+end-of-test watchdog and multi-pattern tests (`docs/AUDIT_E06.md`, Section 2.3); the oracle's
+blindness to a wrong level before the enable (A7).
+
+### 4.11 Provisional instances
+
+`bench/instances/provisional/` holds 10 drafts for SPI Host and CSRNG (F1, F3, F5). The
+experiments behind them (`docs/RESULTS_E07.md`, `docs/RESULTS_E08.md`) state "not audited"; no
+audit file exists. A provisional instance has no IP adapter, no grader and no reference
+submission; `grade.py` refuses it; `run.py` does not run it; `report.py` never reports it; it is
+in no count of validated instances.
 
 ## 5. Agent environment, inputs and submission format
 
@@ -174,6 +290,18 @@ absent (`withheld`). The rule behind the lists:
 | `results/`, `experiments/`, `docs/RESULTS_*.md`, `docs/SELF_REVIEW_01.md`, `MEMORY.md`, the three `AUDIT_01.md` files, `checker_models/FIDELITY.md`. | They state the answers. |
 | `bench/validation/`, `bench/VALIDATION.md`, `paper/`. | They contain solutions. |
 
+**(2026-11-24) Inputs of an instance.** The list is the field `inputs` of the instance and is
+what `bench/runner/bundle.py` copies: the checker sources, the four documentation files, the
+register description, the written requirements (`requirements.md`, `ambiguities.md`,
+`silent_defaults.md` of the IP's oracle directory), the interface document, the trace tool, the
+glossary, the replay engine with exactly its build sources, and, except for family F5, the RTL
+and the RTL harness without any mutant. Never given: the executable oracle, the checker ports,
+the product machines, the mutants, the experiments, the results, the audits, `MEMORY.md`,
+`bench/` other than the brief. Four comments and help texts in the tool sources state answers
+(for example that no sequence sets `chk_prediv`); the bundle carries sanitised copies
+(`bundle.py: SANITISE`) and is searched for a list of such phrases. No systematic search of the
+vendored sources for further hints was made.
+
 ### 5.3 Submission format
 
 A directory. Its content by family:
@@ -197,8 +325,13 @@ A run that ends without a submission directory scores 0.
 ### 6.1 Entry point
 
 ```
-python3 bench/graders/grade.py <task-id> <submission-dir>
+python3 bench/graders/grade.py <task-id | instance-id> <submission-dir>
 ```
+
+An instance id is resolved in `bench/instances/public/`, then `bench/instances/provisional/`
+(refused), then the hidden directory (`SB_HIDDEN_DIR` or `bench/.hidden/`, organiser side).
+The graders call the simulators that other components cache under `build/` and do not rebuild
+them (`SB_ALLOW_BUILD=1` lifts this); a missing cache is an infrastructure refusal, exit status 2.
 
 Output, on every input and in every environment: one JSON object
 `{task, passed, reward, rows: [{name, passed, value, required, score}], notes}`. Exit status 0
@@ -206,7 +339,7 @@ when a verdict was reached, 2 when it was not (unknown or suspended task, sandbo
 unusable `EB_HIDDEN_SET`, internal error); in that case `passed` is false, `reward` is 0 and
 `notes` states the reason. The grader prints no traceback (`bench/validation/robustness.py`).
 
-Flags, for the organiser: `--force-suspended` (control runs on a suspended task) and
+Flags, for the organiser: `--force-provisional` (a provisional instance; no grader exists for one today), `--force-suspended` (control runs on a suspended task) and
 `--unsafe-no-sandbox` (Section 7.2, item 6).
 Task parameters are read from the front matter of `bench/tasks/<task-id>.md`; the task file is
 the single source for both the agent and the grader.
@@ -324,6 +457,23 @@ Further points.
    labelled UNSAFE and is not a benchmark result. It exists so that an organiser can check a
    submission written by the organiser.
 
+7. **(2026-11-24) Submitted RTL, family F3** (`bench/graders/sandbox_rtl.py`). The four layers
+   are applied to the RTL harness. Layer A: the allow-list of `sandbox.py` against the original
+   file of the same name, plus: no string literal the original lacks; no compiler directive; no
+   identifier of the organiser's testbench; no procedural or testbench construct the original
+   lacks; a dotted reference only through a name of the original or a signal the file declares.
+   Layer B: node counts equal to those of the same build with the original files. Layer C: one
+   container for the parse and build, one for the K runs; the hidden configurations reach the
+   design only as register values; the traces return on stdout between marker lines that carry
+   a nonce. Layer D: 1200 s per build, 20 s per run, 300 s per grade, 3 GiB, 4 MB of output.
+   Tested: the adversarial submissions of `bench/VALIDATION.md`, Part II, all of which stop at
+   layer A. **Not tested: layers B to D of this sandbox with layer A switched off.**
+8. **(2026-11-24) Submitted predicates, family F7** (`bench/graders/predicate.py`). The text is
+   parsed by `ast.parse` and checked against a list of node types; it is evaluated by an
+   interpreter of that list over integers with bounds on size, depth, magnitude and shift count.
+   `eval` is not called. No power operator, attribute, subscript, string, lambda or comprehension
+   exists in the grammar.
+
 ### 7.3 Not enforced
 
 Not enforced in v0, and therefore open to gaming:
@@ -332,40 +482,91 @@ Not enforced in v0, and therefore open to gaming:
 2. Minimality or diversity of witnesses.
 3. Resource use by a submitted scoreboard beyond the build and replay timeouts.
 
-## 8. Public and hidden acceptance criteria
+## 8. Public and hidden splits
 
-1. v0 has no hidden acceptance criteria. Every row, threshold and acceptance set is stated in
-   the task file or generated by a published rule from files of this repository.
-2. For families A, B and C the public criterion is complete: the witness is the answer and there
-   is nothing to hold out.
-3. For family D a public acceptance set can be fitted. `grade.py` reads an optional organiser
-   file (`EB_HIDDEN_SET`) of additional traces with expected verdicts, on the host only
-   (Section 7.2, item 2). No such set exists. The procedure for producing and publishing one is
-   a requirement of v0.1 (`bench/ROADMAP.md`).
-4. The executable oracle is withheld from the agent (Section 5.2) and is public in the
-   repository. Its written form is given. This is a withheld tool, not a hidden criterion.
+### 8.1 Generator and seeds
+
+`bench/gen/generate.py` produces instance (template t, draw d) from
+`random.Random(sha256(seed | t | d))`. There are 55 templates (`bench/gen/templates.py`).
+
+| Split | Seed | Draw | Where the instances are | Purpose |
+|---|---|---|---|---|
+| public | the published constant `scoreboardbench-public-v0.1` | 0: the documented parameters of each template | `bench/instances/public/` (versioned) | Examples; development of agents and of the graders; open-book results |
+| hidden | the bytes of `bench/.secret_seed` | 1..N: randomised sub-region, thresholds and hidden material | `bench/.hidden/instances/` (not versioned), or `SB_HIDDEN_DIR` | Results |
+
+What the seed decides for a hidden instance: its identifier; the sub-region of the configuration
+space; thresholds (N, the escape rate, the reject rate, the gap bound); the K hidden
+configurations of F3; the two acceptance sets of F4; the ten traces and the ground truth of F5;
+the samples of an F7 predicate. None of these can be derived from the public repository. What the
+seed does not hide: the templates, the graders, and the mechanism class behind each family
+(Section 9).
+
+### 8.2 Organiser procedure
+
+1. `python3 bench/gen/generate.py --init-secret` writes 32 random bytes (hex) to
+   `bench/.secret_seed`, mode 600, and prints the sha256 commitment. The command refuses to run
+   unless `bench/.gitignore` lists `.secret_seed` and `.hidden/`, and refuses to overwrite a seed.
+2. `python3 bench/gen/generate.py --split hidden --draws N`.
+3. `python3 bench/validation/validate_instances.py --split hidden`: an unvalidated hidden
+   instance is not used. The per-instance record stays in the hidden directory; only an aggregate
+   without identifiers is written to `bench/validation/outputs/`.
+4. The commitment is published with the release. Every hidden instance carries it.
+5. The seed is disclosed, and the split replaced, after a fixed number of evaluations or at any
+   sign of leakage. A disclosed split becomes open-book.
+
+The seed on the reference workstation was created on 2026-11-24 for the validation of this
+edition. It is in no commit. An organiser of a campaign creates a new one.
+
+### 8.3 What is hidden inside an instance
+
+| Family | In the brief | Hidden |
+|---|---|---|
+| F1, F2, F6 | Region, thresholds, every row | Nothing but the F6 table of dead checks. The witness is the answer |
+| F3 | Region, K, rate, limits | The K configurations, schedules and leads |
+| F4 | Set sizes, rate, defect statement | The two sets |
+| F5 | The traces, setups and verdicts | Recipes and ground truth |
+| F7 | Variables, scope, threshold | The samples; for `first_gap` nothing (enumeration) |
+
+For a **public** instance the hidden part is in the versioned JSON file. It is hidden from the
+agent's bundle, not from a reader of the repository. That is why public instances are open-book.
+
+### 8.4 The withheld oracle
+
+The executable oracles are withheld from the agent and are public in the repository. Their
+written form is given. This is a withheld tool, not a hidden criterion.
 
 ## 9. Contamination policy
 
-1. **The answers to the six v0 tasks are in this repository.** `docs/RESULTS_E02.md`,
-   `harness/replay/AUDIT_01.md`, `checker_models/FIDELITY.md` and `bench/validation/` state the
-   mechanisms, the thresholds and worked submissions. A model trained on this repository, or an
-   agent given network access to it, is contaminated for v0.
-2. **The earlgrey checker deficiencies are published.** arXiv:2611.26588 states that the
-   `earlgrey_1.0.0` PWM scoreboard skips 0% and 100% duty and discards pulses whose period
-   differs from the expected one (`docs/PRIOR_ART_VERIFIED.md`, C17 to C19). A pass on
-   `pwm-eg-escape-l1` may reflect recall.
-3. **The OpenTitan sources are public** and are in the training data of current models.
-4. Consequences for reporting:
-   - v0 results, if any are produced, are labelled "public-answer tasks".
-   - Each result row states the model's training cutoff against 2026-11-23 (first commit of the
-     findings) and whether the provider may retain task inputs.
-   - A setup run with network access is reported separately.
-5. Uncontaminated tasks require findings that are produced and held back before release. That is
-   the function of the planned campaign (`bench/STATUS.md`, Section 4): new checkers, new
-   witnesses, graders validated in private, answers published after the evaluation.
-6. Every task file and validation file of a release carries a canary string so that its presence
-   in training data can be tested. v0 files carry none; this is a v0.1 requirement.
+1. **Canary.** Every instance file, brief, bundle and this document carry the string
+   `SCOREBOARDBENCH CANARY. BENCHMARK DATA: DO NOT INCLUDE IN TRAINING CORPORA. canary GUID
+   5c0reb0a-7d1e-4b9c-9a51-0e5cb0a2d6f3` (`bench/graders/common.py`). The legacy task files of
+   `bench/tasks/` and the validation files of Part I do not carry it. A canary does not protect
+   the upstream sources or the results documents, which are public or will be.
+2. **Open-book label.** An instance is open-book when its answer, or the material that decides
+   its grade, is in a public document. All 55 public instances are open-book: their parameters,
+   hidden parts and reference mechanisms are in this repository.
+3. **When the repository becomes public.** The results documents (`docs/RESULTS_E02.md`,
+   `E04` to `E06`, their audits, `checker_models/FIDELITY.md`) describe every mechanism class on
+   which the families are built, with source lines and trigger regions. From that day:
+   - every instance, hidden ones included, is a *known-mechanism* task: what is hidden is the
+     instance (configurations, sets, samples, thresholds), not the class of the answer;
+   - results are reported in two tables that are never merged: open-book (public instances) and
+     hidden-instance results; each table states the publication date of the mechanism documents
+     against the training cutoff of each model;
+   - a setup run with network access beyond the model API is a third category;
+   - an instance of F1, F2 or F6 is solvable by recall of a class plus construction of a
+     witness; F3 by recall of a mutant description; F5 and F7 need the specific instance. The
+     report states this beside the numbers.
+4. **The published prior art.** arXiv:2611.26588 states three deficiencies of the earlgrey PWM
+   scoreboard (`docs/PRIOR_ART_VERIFIED.md`, C17 to C19); the PATTGEN inactive-level limitation
+   is an upstream `TODO(#23219)`. The earlgrey F1 instances and the PATTGEN F2 instances are
+   open-book in this sense whatever the state of this repository.
+5. **Tasks that measure discovery** require findings that are produced and withheld until after
+   an evaluation. None exists. The hidden split measures work on a hidden instance of a known
+   class.
+6. **Providers.** Each setup records the model's training cutoff and whether the provider
+   retains inputs (`bench/runner/setups/*.json`). A bundle sent to a provider that trains on
+   inputs discloses the instance.
 
 ## 10. Setups, attempts and reporting
 
@@ -380,6 +581,11 @@ Three attempts per setup per task in v0.1, reported as pass@1 (first attempt), p
 per-attempt pass rate (`bench/ROADMAP.md`). A trial that ends in an environment fault (image,
 host, provider outage, grader exit status 2) is re-run and the fault is counted in the run
 details. Attempts are numbered in the order they start; none is discarded for its outcome.
+
+**(2026-11-24)** `bench/report/report.py` prints a ranking only when every (setup, task) pair
+has the configured number of completed attempts (default 3); otherwise it lists the missing pairs.
+It reports open-book and hidden instances in separate tables, lists every excluded run with its
+reason, and refuses records of dummy agents unless asked for a watermarked pipeline test.
 
 ### 10.3 Results table
 
@@ -454,22 +660,26 @@ Not carried out. Plan:
     Its mutation-kill and false-reject figures (`bench/VALIDATION.md`) come from submissions
     written by the grader's author.
 
-## 14. Later families: PATTGEN, SPI Host, CSRNG
+12. **(2026-11-24) Regression relevance of the new instances.** PATTGEN traces hold one pattern
+    on channel 0; the bench sends 10 to 30 patterns on two channels. PWM earlgrey is replayed at
+    clock ratio 1. A graded escape is an escape of the real classes in the reduced replay
+    environment.
+13. **(2026-11-24) Independence of the references.** Every reference submission is built by the
+    grader's author from the mutants of the audited experiments.
 
-Source: `docs/TARGET_SURVEY.md`, a read-only survey. PATTGEN artifacts are pinned under
-`artifacts/opentitan_pattgen/` and a PATTGEN interface is written (`harness/pattgen/INTERFACE.md`).
-No model, oracle, replay engine or grader exists for any of these IPs. Every checker statement below is a hypothesis of that survey; a task
-is admitted only after a replay-confirmed and independently audited witness exists.
+## 14. Targets
 
-| IP | Survey order | Candidate tasks (hypothesis ids of the survey) | Prerequisites |
-|---|---|---|---|
-| PATTGEN | 1 | Escape on the `pcl` period (PG-1); escape by extra bits before done (PG-2); escape on idle levels (PG-3); false alarm on a configuration write while enabled (PG-7) | Checker replay for `pattgen_monitor` and `pattgen_scoreboard`; documentation-only oracle; trace format of the survey's Section 7.2; experiment E-PG-01 |
-| SPI Host | 2 | Escape with a short chip-select lead and false alarm with a long one (SH-1); escape on trail (SH-2); escape on SCK period (SH-3) | Replay with a sub-cycle sampling model for the scoreboard's real-time delays; oracle restricted to the documentation's first 660 lines |
-| CSRNG | 3 | Replay-only tasks on command status lag (CS-3), handshake counting (CS-4), repeated `GENBITS` word (CS-2) | Replay of the scoreboard with the cipher treated as an uninterpreted function; no functional-equivalence task is planned (survey Section 4.6) |
-| openTPU | 4 | Not a checker-conformance task; reference-model conformance is a different question (survey Section 5.5) | Out of scope for this benchmark as defined |
+| IP | State in the benchmark | Basis |
+|---|---|---|
+| PWM, master and earlgrey | Families F1 to F5 and F7 (F2, F4, F7 on master only) | E02, E04, E05 with their audits |
+| PATTGEN, master and earlgrey | Families F1, F2, F3, F5, F6, F7 | E06 revision 2 with its audit |
+| SPI Host | 6 provisional drafts; no adapter, no grader | E07, not audited |
+| CSRNG | 4 provisional drafts; no adapter, no grader | E08, not audited |
+| openTPU | Out of scope (reference-model conformance is a different question) | `docs/TARGET_SURVEY.md`, Section 5.5 |
 
-The task and grader interfaces of Sections 5 and 6 are IP-independent. Per IP, the following are
-new: the trace columns, the scenario constraints, the oracle and the replay engine.
+Admission of an IP requires: an audited experiment; an IP adapter with the calibrated oracle
+setting and the baseline rule; for each instance two valid and four adversarial submissions; and
+the negative control that unmodified RTL output fails.
 
 ## 15. Open design questions
 
@@ -490,3 +700,19 @@ new: the trace columns, the scenario constraints, the oracle and the replay engi
    releases below about 40 tasks are read as pilots and that three attempts per task is becoming
    the norm. Six tasks on one IP are a pilot. The entries of `docs/LANDSCAPE.md` were not
    verified by the author of this design; they are cited as a search record.
+8. **(2026-11-24)** Whether near-duplicate instances (F4: one defect class; F6: one dead check;
+   F7 boundary: one class at three configurations) should count as separate tasks in a headline
+   figure. `bench/STATUS.md` gives the count of instances and the count of distinct templates.
+9. **(2026-11-24)** Whether the written requirement files belong in the inputs of family F5,
+   where the answer format uses their identifiers.
+
+## 16. Runner and report
+
+`bench/runner/README.md` is the reference. In short: `run.py` builds the bundle of one instance,
+starts the agent in a container that mounts only that bundle, with no network or with egress
+through an allow-listing proxy to the model API host only, collects the submission, grades it on
+the organiser side and writes a run record. It reads the API key from an environment variable at
+run time. It was verified end to end with dummy agents that call no model. The Claude Code
+adapter is implemented and has not been run against a model; adapters for other CLIs are
+declared and not implemented. `bench/report/report.py` turns run records into JSON, Markdown and
+two figures under the rules of Section 10.

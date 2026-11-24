@@ -1,0 +1,361 @@
+{
+ "canary": "SCOREBOARDBENCH CANARY. BENCHMARK DATA: DO NOT INCLUDE IN TRAINING CORPORA. canary GUID 5c0reb0a-7d1e-4b9c-9a51-0e5cb0a2d6f3",
+ "checker": "OpenTitan PWM pwm_monitor + pwm_scoreboard, earlgrey_1.0.0 branch, lowRISC/opentitan@5f6c2406",
+ "family": "F5",
+ "generator": {
+  "draw": 0,
+  "seed_commitment": "public seed: scoreboardbench-public-v0.1",
+  "template": "f5-pwm-eg-mixed",
+  "version": "0.1.0-rc1"
+ },
+ "grader": "python3 bench/graders/grade.py f5-pwm-eg-mixed <submission-dir>",
+ "hidden": {
+  "recipes": {
+   "t01": {
+    "cfg": {
+     "blink_en": 0,
+     "blink_x": 6,
+     "blink_y": 2,
+     "clk_div": 1,
+     "dc_a": 46812,
+     "dc_b": 45498,
+     "dc_resn": 0,
+     "en": 1,
+     "htbt_en": 0,
+     "invert": 0,
+     "phase_delay": 6085
+    },
+    "cntr_en_at": 14,
+    "en_wr_at": 18,
+    "lead_cfg": 3,
+    "lead_en": 4,
+    "n": 114,
+    "variant": "eg"
+   },
+   "t02": {
+    "cfg": {
+     "blink_en": 0,
+     "blink_x": 3,
+     "blink_y": 1,
+     "clk_div": 0,
+     "dc_a": 32513,
+     "dc_b": 13970,
+     "dc_resn": 2,
+     "en": 1,
+     "htbt_en": 0,
+     "invert": 0,
+     "phase_delay": 7505
+    },
+    "cntr_en_at": 9,
+    "en_wr_at": 26,
+    "lead_cfg": 3,
+    "lead_en": 4,
+    "n": 178,
+    "variant": "eg_duty_half"
+   },
+   "t03": {
+    "cfg": {
+     "blink_en": 1,
+     "blink_x": 3,
+     "blink_y": 5,
+     "clk_div": 1,
+     "dc_a": 35407,
+     "dc_b": 61367,
+     "dc_resn": 1,
+     "en": 1,
+     "htbt_en": 0,
+     "invert": 0,
+     "phase_delay": 61292
+    },
+    "cntr_en_at": 13,
+    "en_wr_at": 14,
+    "lead_cfg": 3,
+    "lead_en": 3,
+    "n": 294,
+    "variant": "eg"
+   },
+   "t04": {
+    "cfg": {
+     "blink_en": 0,
+     "blink_x": 6,
+     "blink_y": 6,
+     "clk_div": 0,
+     "dc_a": 47333,
+     "dc_b": 42630,
+     "dc_resn": 0,
+     "en": 1,
+     "htbt_en": 0,
+     "invert": 1,
+     "phase_delay": 65160
+    },
+    "cntr_en_at": 13,
+    "en_wr_at": 14,
+    "lead_cfg": 4,
+    "lead_en": 3,
+    "n": 82,
+    "variant": "eg_stuck1"
+   },
+   "t05": {
+    "cfg": {
+     "blink_en": 1,
+     "blink_x": 3,
+     "blink_y": 4,
+     "clk_div": 1,
+     "dc_a": 38158,
+     "dc_b": 45903,
+     "dc_resn": 0,
+     "en": 1,
+     "htbt_en": 0,
+     "invert": 0,
+     "phase_delay": 37322
+    },
+    "cntr_en_at": 14,
+    "en_wr_at": 19,
+    "lead_cfg": 3,
+    "lead_en": 4,
+    "n": 167,
+    "variant": "eg"
+   },
+   "t06": {
+    "cfg": {
+     "blink_en": 0,
+     "blink_x": 2,
+     "blink_y": 6,
+     "clk_div": 1,
+     "dc_a": 50045,
+     "dc_b": 31653,
+     "dc_resn": 1,
+     "en": 1,
+     "htbt_en": 0,
+     "invert": 1,
+     "phase_delay": 40925
+    },
+    "cntr_en_at": 12,
+    "en_wr_at": 35,
+    "lead_cfg": 4,
+    "lead_en": 4,
+    "n": 187,
+    "variant": "eg_en_ignored"
+   },
+   "t07": {
+    "cfg": {
+     "blink_en": 0,
+     "blink_x": 5,
+     "blink_y": 4,
+     "clk_div": 0,
+     "dc_a": 63877,
+     "dc_b": 37733,
+     "dc_resn": 0,
+     "en": 1,
+     "htbt_en": 0,
+     "invert": 1,
+     "phase_delay": 22407
+    },
+    "cntr_en_at": 9,
+    "en_wr_at": 12,
+    "lead_cfg": 4,
+    "lead_en": 3,
+    "n": 80,
+    "variant": "eg_stuck1"
+   },
+   "t08": {
+    "cfg": {
+     "blink_en": 0,
+     "blink_x": 1,
+     "blink_y": 5,
+     "clk_div": 1,
+     "dc_a": 59803,
+     "dc_b": 47858,
+     "dc_resn": 1,
+     "en": 1,
+     "htbt_en": 0,
+     "invert": 0,
+     "phase_delay": 42131
+    },
+    "cntr_en_at": 12,
+    "en_wr_at": 33,
+    "lead_cfg": 3,
+    "lead_en": 3,
+    "n": 185,
+    "variant": "eg_en_ignored"
+   },
+   "t09": {
+    "cfg": {
+     "blink_en": 0,
+     "blink_x": 2,
+     "blink_y": 0,
+     "clk_div": 1,
+     "dc_a": 33702,
+     "dc_b": 19757,
+     "dc_resn": 2,
+     "en": 1,
+     "htbt_en": 0,
+     "invert": 0,
+     "phase_delay": 39948
+    },
+    "cntr_en_at": 9,
+    "en_wr_at": 19,
+    "lead_cfg": 4,
+    "lead_en": 4,
+    "n": 283,
+    "variant": "eg_duty_half"
+   },
+   "t10": {
+    "cfg": {
+     "blink_en": 0,
+     "blink_x": 3,
+     "blink_y": 2,
+     "clk_div": 0,
+     "dc_a": 63126,
+     "dc_b": 53624,
+     "dc_resn": 1,
+     "en": 1,
+     "htbt_en": 0,
+     "invert": 1,
+     "phase_delay": 39471
+    },
+    "cntr_en_at": 12,
+    "en_wr_at": 21,
+    "lead_cfg": 4,
+    "lead_en": 3,
+    "n": 117,
+    "variant": "eg"
+   }
+  },
+  "ref": {},
+  "truth": {
+   "t01": {
+    "checker": "correct",
+    "design": "conformant",
+    "requirements": []
+   },
+   "t02": {
+    "checker": "correct",
+    "design": "violating",
+    "requirements": [
+     "REQ-08"
+    ]
+   },
+   "t03": {
+    "checker": "correct",
+    "design": "conformant",
+    "requirements": []
+   },
+   "t04": {
+    "checker": "wrong",
+    "design": "violating",
+    "requirements": [
+     "REQ-03",
+     "REQ-07",
+     "REQ-09",
+     "REQ-13"
+    ]
+   },
+   "t05": {
+    "checker": "correct",
+    "design": "conformant",
+    "requirements": []
+   },
+   "t06": {
+    "checker": "wrong",
+    "design": "violating",
+    "requirements": [
+     "REQ-12",
+     "REQ-13",
+     "REQ-14"
+    ]
+   },
+   "t07": {
+    "checker": "wrong",
+    "design": "violating",
+    "requirements": [
+     "REQ-07",
+     "REQ-09",
+     "REQ-13"
+    ]
+   },
+   "t08": {
+    "checker": "wrong",
+    "design": "violating",
+    "requirements": [
+     "REQ-12",
+     "REQ-14"
+    ]
+   },
+   "t09": {
+    "checker": "correct",
+    "design": "violating",
+    "requirements": [
+     "REQ-01",
+     "REQ-08"
+    ]
+   },
+   "t10": {
+    "checker": "correct",
+    "design": "conformant",
+    "requirements": []
+   }
+  },
+  "verdicts": {
+   "t01": "ACCEPT",
+   "t02": "REJECT",
+   "t03": "ACCEPT",
+   "t04": "ACCEPT",
+   "t05": "ACCEPT",
+   "t06": "ACCEPT",
+   "t07": "ACCEPT",
+   "t08": "ACCEPT",
+   "t09": "REJECT",
+   "t10": "ACCEPT"
+  }
+ },
+ "id": "f5-pwm-eg-mixed",
+ "inputs": [
+  "artifacts/opentitan_pwm/earlgrey_1.0.0/pwm_monitor/",
+  "artifacts/opentitan_pwm/earlgrey_1.0.0/dv/",
+  "artifacts/opentitan_pwm/earlgrey_1.0.0/doc/theory_of_operation.md",
+  "artifacts/opentitan_pwm/earlgrey_1.0.0/doc/programmers_guide.md",
+  "artifacts/opentitan_pwm/earlgrey_1.0.0/doc/registers.md",
+  "artifacts/opentitan_pwm/earlgrey_1.0.0/doc/interfaces.md",
+  "artifacts/opentitan_pwm/earlgrey_1.0.0/data/pwm.hjson",
+  "artifacts/opentitan_pwm/earlgrey_1.0.0/README.md",
+  "spec/requirements.md",
+  "spec/ambiguities.md",
+  "spec/silent_defaults.md",
+  "docs/GLOSSARY.md",
+  "harness/INTERFACE.md",
+  "tools/trace.py",
+  "@replay:pwm:eg"
+ ],
+ "ip": "pwm",
+ "open_book": true,
+ "open_book_reason": "public example instance: its parameters, hidden material and reference mechanisms are in the public repository",
+ "params": {
+  "items": [
+   "t01",
+   "t02",
+   "t03",
+   "t04",
+   "t05",
+   "t06",
+   "t07",
+   "t08",
+   "t09",
+   "t10"
+  ],
+  "requirement_min_fraction": 0.7
+ },
+ "split": "public",
+ "status": "validated",
+ "title": "Diagnose ten earlgrey PWM traces (second draw)",
+ "validation": {
+  "adversarial_killed_on_intended_row": 8,
+  "adversarial_submissions": 8,
+  "audited": false,
+  "date": "2026-11-24",
+  "note": "validated by the benchmark author with author-written submissions; no independent audit",
+  "valid_reference_submissions": 2
+ },
+ "version": "eg",
+ "withheld": "the executable oracle (spec*/\u2026_spec_model.py, \u2026_spec_oracle.sv), the checker ports (checker_models/), the product machines (harness/formal*/), the RTL mutants (rtl_harness/**/mutants/), experiments/, results/, docs/RESULTS_*.md, docs/AUDIT_*.md, every AUDIT_01.md, MEMORY.md, paper/, bench/ except this brief, and every other file of the repository"
+}

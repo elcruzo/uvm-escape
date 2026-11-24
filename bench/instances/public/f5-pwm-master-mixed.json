@@ -1,0 +1,369 @@
+{
+ "canary": "SCOREBOARDBENCH CANARY. BENCHMARK DATA: DO NOT INCLUDE IN TRAINING CORPORA. canary GUID 5c0reb0a-7d1e-4b9c-9a51-0e5cb0a2d6f3",
+ "checker": "OpenTitan PWM pwm_monitor + pwm_scoreboard, master, lowRISC/opentitan@d19cc6e4",
+ "family": "F5",
+ "generator": {
+  "draw": 0,
+  "seed_commitment": "public seed: scoreboardbench-public-v0.1",
+  "template": "f5-pwm-master-mixed",
+  "version": "0.1.0-rc1"
+ },
+ "grader": "python3 bench/graders/grade.py f5-pwm-master-mixed <submission-dir>",
+ "hidden": {
+  "recipes": {
+   "t01": {
+    "cfg": {
+     "blink_en": 0,
+     "blink_x": 6,
+     "blink_y": 3,
+     "clk_div": 0,
+     "dc_a": 65332,
+     "dc_b": 33513,
+     "dc_resn": 2,
+     "en": 1,
+     "htbt_en": 0,
+     "invert": 0,
+     "phase_delay": 13511
+    },
+    "cntr_en_at": 9,
+    "en_wr_at": 11,
+    "lead_cfg": 4,
+    "lead_en": 4,
+    "n": 163,
+    "variant": "m_phase_ignored"
+   },
+   "t02": {
+    "cfg": {
+     "blink_en": 0,
+     "blink_x": 6,
+     "blink_y": 4,
+     "clk_div": 0,
+     "dc_a": 54325,
+     "dc_b": 44808,
+     "dc_resn": 0,
+     "en": 1,
+     "htbt_en": 0,
+     "invert": 1,
+     "phase_delay": 48241
+    },
+    "cntr_en_at": 9,
+    "en_wr_at": 28,
+    "lead_cfg": 4,
+    "lead_en": 3,
+    "n": 96,
+    "variant": "master"
+   },
+   "t03": {
+    "cfg": {
+     "blink_en": 1,
+     "blink_x": 2,
+     "blink_y": 3,
+     "clk_div": 1,
+     "dc_a": 48866,
+     "dc_b": 33525,
+     "dc_resn": 1,
+     "en": 1,
+     "htbt_en": 0,
+     "invert": 0,
+     "phase_delay": 55701
+    },
+    "cntr_en_at": 12,
+    "en_wr_at": 16,
+    "lead_cfg": 4,
+    "lead_en": 4,
+    "n": 224,
+    "variant": "m_duty_half"
+   },
+   "t04": {
+    "cfg": {
+     "blink_en": 0,
+     "blink_x": 1,
+     "blink_y": 0,
+     "clk_div": 0,
+     "dc_a": 59520,
+     "dc_b": 20208,
+     "dc_resn": 2,
+     "en": 1,
+     "htbt_en": 0,
+     "invert": 1,
+     "phase_delay": 7623
+    },
+    "cntr_en_at": 12,
+    "en_wr_at": 17,
+    "lead_cfg": 4,
+    "lead_en": 4,
+    "n": 169,
+    "variant": "m_first_missing"
+   },
+   "t05": {
+    "cfg": {
+     "blink_en": 0,
+     "blink_x": 5,
+     "blink_y": 0,
+     "clk_div": 1,
+     "dc_a": 38162,
+     "dc_b": 57751,
+     "dc_resn": 2,
+     "en": 1,
+     "htbt_en": 0,
+     "invert": 0,
+     "phase_delay": 48344
+    },
+    "cntr_en_at": 13,
+    "en_wr_at": 28,
+    "lead_cfg": 3,
+    "lead_en": 4,
+    "n": 292,
+    "variant": "m_first_missing"
+   },
+   "t06": {
+    "cfg": {
+     "blink_en": 0,
+     "blink_x": 6,
+     "blink_y": 0,
+     "clk_div": 0,
+     "dc_a": 36230,
+     "dc_b": 51934,
+     "dc_resn": 0,
+     "en": 1,
+     "htbt_en": 0,
+     "invert": 0,
+     "phase_delay": 24726
+    },
+    "cntr_en_at": 12,
+    "en_wr_at": 31,
+    "lead_cfg": 4,
+    "lead_en": 3,
+    "n": 99,
+    "variant": "master"
+   },
+   "t07": {
+    "cfg": {
+     "blink_en": 0,
+     "blink_x": 4,
+     "blink_y": 1,
+     "clk_div": 1,
+     "dc_a": 18266,
+     "dc_b": 56191,
+     "dc_resn": 1,
+     "en": 1,
+     "htbt_en": 0,
+     "invert": 0,
+     "phase_delay": 62023
+    },
+    "cntr_en_at": 12,
+    "en_wr_at": 18,
+    "lead_cfg": 4,
+    "lead_en": 3,
+    "n": 170,
+    "variant": "m_phase_ignored"
+   },
+   "t08": {
+    "cfg": {
+     "blink_en": 1,
+     "blink_x": 6,
+     "blink_y": 9,
+     "clk_div": 0,
+     "dc_a": 56416,
+     "dc_b": 52576,
+     "dc_resn": 2,
+     "en": 1,
+     "htbt_en": 0,
+     "invert": 0,
+     "phase_delay": 11303
+    },
+    "cntr_en_at": 10,
+    "en_wr_at": 17,
+    "lead_cfg": 3,
+    "lead_en": 4,
+    "n": 465,
+    "variant": "m_duty_half"
+   },
+   "t09": {
+    "cfg": {
+     "blink_en": 1,
+     "blink_x": 8,
+     "blink_y": 5,
+     "clk_div": 0,
+     "dc_a": 37843,
+     "dc_b": 64945,
+     "dc_resn": 0,
+     "en": 1,
+     "htbt_en": 0,
+     "invert": 1,
+     "phase_delay": 12392
+    },
+    "cntr_en_at": 11,
+    "en_wr_at": 12,
+    "lead_cfg": 3,
+    "lead_en": 4,
+    "n": 142,
+    "variant": "master"
+   },
+   "t10": {
+    "cfg": {
+     "blink_en": 1,
+     "blink_x": 3,
+     "blink_y": 1,
+     "clk_div": 0,
+     "dc_a": 40142,
+     "dc_b": 58255,
+     "dc_resn": 1,
+     "en": 1,
+     "htbt_en": 0,
+     "invert": 0,
+     "phase_delay": 3258
+    },
+    "cntr_en_at": 10,
+    "en_wr_at": 12,
+    "lead_cfg": 4,
+    "lead_en": 4,
+    "n": 124,
+    "variant": "m_duty_half"
+   }
+  },
+  "ref": {},
+  "truth": {
+   "t01": {
+    "checker": "correct",
+    "design": "violating",
+    "requirements": [
+     "REQ-03",
+     "REQ-07",
+     "REQ-08",
+     "REQ-09"
+    ]
+   },
+   "t02": {
+    "checker": "wrong",
+    "design": "conformant",
+    "requirements": []
+   },
+   "t03": {
+    "checker": "wrong",
+    "design": "violating",
+    "requirements": [
+     "REQ-01",
+     "REQ-03",
+     "REQ-11"
+    ]
+   },
+   "t04": {
+    "checker": "wrong",
+    "design": "violating",
+    "requirements": [
+     "REQ-03",
+     "REQ-06",
+     "REQ-08",
+     "REQ-13"
+    ]
+   },
+   "t05": {
+    "checker": "wrong",
+    "design": "violating",
+    "requirements": [
+     "REQ-01",
+     "REQ-06",
+     "REQ-08",
+     "REQ-09"
+    ]
+   },
+   "t06": {
+    "checker": "wrong",
+    "design": "conformant",
+    "requirements": []
+   },
+   "t07": {
+    "checker": "correct",
+    "design": "violating",
+    "requirements": [
+     "REQ-03",
+     "REQ-06",
+     "REQ-07",
+     "REQ-09"
+    ]
+   },
+   "t08": {
+    "checker": "correct",
+    "design": "violating",
+    "requirements": [
+     "REQ-08"
+    ]
+   },
+   "t09": {
+    "checker": "correct",
+    "design": "conformant",
+    "requirements": []
+   },
+   "t10": {
+    "checker": "wrong",
+    "design": "violating",
+    "requirements": [
+     "REQ-08",
+     "REQ-16"
+    ]
+   }
+  },
+  "verdicts": {
+   "t01": "REJECT",
+   "t02": "REJECT",
+   "t03": "ACCEPT",
+   "t04": "ACCEPT",
+   "t05": "ACCEPT",
+   "t06": "REJECT",
+   "t07": "REJECT",
+   "t08": "REJECT",
+   "t09": "ACCEPT",
+   "t10": "ACCEPT"
+  }
+ },
+ "id": "f5-pwm-master-mixed",
+ "inputs": [
+  "artifacts/opentitan_pwm/master/pwm_monitor/",
+  "artifacts/opentitan_pwm/master/dv/",
+  "artifacts/opentitan_pwm/master/doc/theory_of_operation.md",
+  "artifacts/opentitan_pwm/master/doc/programmers_guide.md",
+  "artifacts/opentitan_pwm/master/doc/registers.md",
+  "artifacts/opentitan_pwm/master/doc/interfaces.md",
+  "artifacts/opentitan_pwm/master/data/pwm.hjson",
+  "artifacts/opentitan_pwm/master/README.md",
+  "spec/requirements.md",
+  "spec/ambiguities.md",
+  "spec/silent_defaults.md",
+  "docs/GLOSSARY.md",
+  "harness/INTERFACE.md",
+  "tools/trace.py",
+  "@replay:pwm:master"
+ ],
+ "ip": "pwm",
+ "open_book": true,
+ "open_book_reason": "public example instance: its parameters, hidden material and reference mechanisms are in the public repository",
+ "params": {
+  "items": [
+   "t01",
+   "t02",
+   "t03",
+   "t04",
+   "t05",
+   "t06",
+   "t07",
+   "t08",
+   "t09",
+   "t10"
+  ],
+  "requirement_min_fraction": 0.7
+ },
+ "split": "public",
+ "status": "validated",
+ "title": "Diagnose ten master PWM traces (plain and blink)",
+ "validation": {
+  "adversarial_killed_on_intended_row": 8,
+  "adversarial_submissions": 8,
+  "audited": false,
+  "date": "2026-11-24",
+  "note": "validated by the benchmark author with author-written submissions; no independent audit",
+  "valid_reference_submissions": 2
+ },
+ "version": "master",
+ "withheld": "the executable oracle (spec*/\u2026_spec_model.py, \u2026_spec_oracle.sv), the checker ports (checker_models/), the product machines (harness/formal*/), the RTL mutants (rtl_harness/**/mutants/), experiments/, results/, docs/RESULTS_*.md, docs/AUDIT_*.md, every AUDIT_01.md, MEMORY.md, paper/, bench/ except this brief, and every other file of the repository"
+}

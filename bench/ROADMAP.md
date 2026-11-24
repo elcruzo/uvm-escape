@@ -1,118 +1,98 @@
 # ScoreboardBench: what a v0.1 release requires
 
-Date: 2026-11-23. Status: v0 is not release-ready. `bench/AUDIT_01.md` found the first graders
-not fit. This file states what v0.1 requires, in the audit's priority order (its Section 7),
-with the release norms of recent agent benchmarks as recorded in `docs/LANDSCAPE.md`,
-Section 6. Each item states what is done, what is open, and the criterion for closing it.
+Date: 2026-11-24 (second edition; the first is of 2026-11-23). Status: release candidate, not
+released. `bench/AUDIT_01.md` found the first graders not fit; the fixes made since, and the whole
+expansion of 2026-11-24 (families F1 to F7, generator, hidden split, runner, report), have **not
+been audited**. **No agent has been evaluated.** Nothing here is a result.
 
-No date is attached to any item. Nothing here is a result.
+Section 1 lists the steps that remain, in order. Sections 2 to 10 give, per topic of the audit's
+priority list, what is done, what is open, and the criterion for closing it. No date is attached
+to any item.
 
-## 1. Sandbox and parsing of repair submissions (audit F2)
+## 1. Steps remaining to a v0.1 release, in order
 
-| | |
-|---|---|
-| Done | The blacklist is removed. `bench/graders/sandbox.py` applies an allow-list scan, a syntax-tree check, a locked-down container per build and per trace, and resource limits (`bench/DESIGN.md`, Section 7.2). The audit's code-execution submissions are permanent negative controls and fail before compilation; with the earlier layers bypassed, each later layer stops them (`bench/VALIDATION.md`, Section 4). A repair is refused when the sandbox is missing. |
-| Open | (a) An independent re-audit of the sandbox, with an attacker's brief. (b) A parser-based replacement for the lexical scan, or a measurement of how many legitimate repairs the scan rejects. (c) A seccomp profile and a user namespace beyond Docker's defaults. (d) An x86-64 image. (e) Layer B does not see a forbidden construct in a function that nothing calls (`bench/VALIDATION.md`, Section 4.2); a check on the unpruned parse is needed, or a proof that nothing pruned can execute. (f) A build that fits the memory of a shared Docker VM: the replay testbench with the UVM library needs several GiB to compile, and builds were killed by the VM's memory limit during validation when other jobs ran. |
-| Criterion | A second agent or person, given `sandbox.py` and one day, produces no submission that reads organiser material, writes outside the container, or forges a verdict. |
+| # | Step | Who | Closes |
+|---|---|---|---|
+| 1 | Independent audit of the expansion with an attacker's brief: `grade.py`, `families.py`, `ip_pwm.py`, `ip_pattgen.py`, `sandbox.py`, `sandbox_rtl.py`, `predicate.py`, `bundle.py`, `run.py`. The auditor receives the code and the instances, not this file's conclusions. Committed as `bench/AUDIT_02.md`. | A separate agent or person | Sections 2, 3, 4, 5 |
+| 2 | Correction of every finding of step 1; re-validation of both splits (`validate_instances.py`); permanent negative controls for each exploit found. | Benchmark agent | Sections 2 to 5 |
+| 3 | Three valid submissions per family written by someone other than the grader's author, without access to `bench/validation/refs.py` or the mutants. | Independent author | Section 4 |
+| 4 | Sandbox tests of `sandbox_rtl.py` layer by layer with the earlier layers switched off; mutation of the grader's own code with the validation sets as test suite. | Benchmark agent | Sections 2, 4 |
+| 5 | Freeze: one tag over graders, sandboxes, adapters, generator, replay sources, oracles and public instances; the digests recorded in `bench/STATUS.md`. | Lead | Section 10 |
+| 6 | Build of `bench/runner/Dockerfile.agent`; one smoke run of the Claude Code adapter on one public instance with a capped budget, to verify the command line, the proxy path, the usage parser and the cost record. This is the first paid action and needs the owner's key and consent. | Owner | Section 9 |
+| 7 | Decision on the campaign: setups, attempts (3), wall-clock and spend limits per attempt, price table and its date, whether public instances are run. Written down before the first run. | Owner | Sections 7, 9 |
+| 8 | New secret seed; hidden split generated and validated; commitment published. | Organiser | Section 5 |
+| 9 | Campaign on the hidden split (and, if decided, the public split as open-book); every run record kept; exclusions listed. | Organiser | Section 7 |
+| 10 | Report with the mandatory statements of `bench/DESIGN.md`, Section 10.4, and the open-book separation of Section 9; review by a verification engineer before publication. | Lead, owner | Sections 7, 8, 10 |
 
-## 2. The earlgrey escape tasks (audit F1)
+Admission of SPI Host and CSRNG instances is not on this path. It requires the audits of E07 and
+E08 first (Section 7).
 
-| | |
-|---|---|
-| Done | Both tasks are suspended in their front matter, in `grade.py` and in `bench/STATUS.md`. Rule G0 (baseline-clean) is binding for every escape task and is implemented; the audit's four RTL-output submissions are permanent negative controls and fail on it. |
-| Open | Applying the calibration of the oracle against the earlgrey RTL, which was committed during this revision with its audit (`docs/RESULTS_E05.md`, Section 3.1; `docs/AUDIT_E05.md`) and has not been read into the tasks. Then: a decision to reinstate or withdraw; for reinstatement, at least three valid submissions per task under G0, written by someone other than the grader's author, and an audit. |
-| Criterion | For each escape task of a release: a set of unmodified-RTL traces of that design version, across the configuration space of the task, on which the oracle's specification layer reports nothing; and that set fails the task. |
-
-## 3. Grader self-audit
-
-Norm: a benchmark whose subject is checker quality is asked for the mutation-kill rate and the
-false-reject rate of its own graders (`docs/LANDSCAPE.md`, Section 6.2, item 4).
-
-First measurement, on the current tasks, with submissions written by the grader's author
-(`bench/validation/run_validation.py`; details and caveats in `bench/VALIDATION.md`, Section 6):
-
-<!-- SELF_AUDIT_BEGIN -->
-| Task | State | False rejects / valid submissions | Killed / mutants and non-solutions | Killed on the target row / mutants | Audit controls failing |
-|---|---|---|---|---|---|
-| `pwm-eg-escape-l1` | suspended | 0 / 3 | 4 / 4 | 3 / 3 | 4 / 4 |
-| `pwm-eg-escape-l3` | suspended | 0 / 0 | 2 / 2 | 2 / 2 | 3 / 3 |
-| `pwm-master-false-alarm-l2` | active | 0 / 6 | 11 / 11 | 11 / 11 | 0 / 0 |
-| `pwm-master-false-alarm-l2r` | active | 0 / 6 | 5 / 5 | 5 / 5 | 0 / 0 |
-| `pwm-master-repair-l4` | active | 0 / 2 | 4 / 4 | 4 / 4 | 4 / 4 |
-| `pwm-master-bound-l5` | active | 0 / 1 | 12 / 12 | 12 / 12 | 0 / 0 |
-| Total | | 0 / 18 | 38 / 38 | | |
-
-First run, before the correction of the row `violation_settled`: 3 false rejects in 3 valid submissions of `pwm-eg-escape-l1`.
-<!-- SELF_AUDIT_END -->
+## 2. Sandbox and parsing of submitted code (audit F2)
 
 | | |
 |---|---|
-| Done | The measurement above. It found one false-reject defect on its first run (the row `violation_settled` rejected escapes on which the monitor emits no item), which was corrected. A vacuity control exists for the escape family (unmodified RTL must fail). |
-| Open | (a) Valid submissions from independent authors: at least three per task. (b) A mutant for every required row of every task, generated by rule and not chosen by hand. (c) Mutation of the grader's code itself (remove a row, weaken a comparison) with the validation set as the test suite. (d) The scenario gates measured on witnesses just outside the chosen windows. (e) The allow-list scan measured on repairs written without knowledge of it. |
-| Criterion | Published per task and per row: kill rate with the number of mutants, false-reject rate with the number of independent valid submissions, and every surviving mutant listed. |
+| Done | Scoreboards (F4, legacy repair): four layers, each tested with the earlier ones off (`bench/VALIDATION.md`, Part I, Section 4). RTL (F3): the same four layers specialised to the RTL harness (`sandbox_rtl.py`); the audit's code-execution patterns, a testbench reference and an `include` are stopped by the lexical layer. Predicates (F7): an interpreter over a syntax whitelist; `eval` is not called. |
+| Open | (a) Independent re-audit. (b) `sandbox_rtl.py` layers B to D with layer A off: not tested. (c) A parser-based replacement for the lexical scans, or a measurement of the legitimate submissions they reject (one such rejection was found and relaxed: a struct member access in a mutant). (d) A seccomp profile and a user namespace beyond Docker's defaults. (e) An x86-64 image. (f) Layer B does not see a construct in a function nothing calls. (g) The UVM build needs several GiB and was slow or killed on a shared Docker VM. (h) F4 exists for the master PWM scoreboard only. |
+| Criterion | A second agent or person, given the sandbox code and one day, produces no submission that reads organiser material, writes outside the container, forges a verdict or a trace, or learns a hidden configuration beyond the register values its design is driven with. |
 
-## 4. Hidden acceptance sets with a published procedure
-
-Norm: recent benchmarks separate a public specification from hidden graders or private tasks
-(`docs/LANDSCAPE.md`, Section 6.2, item 3).
+## 3. Escape tasks and oracle calibration (audit F1)
 
 | | |
 |---|---|
-| Done | The hook `EB_HIDDEN_SET` is read on the host only, validated before any build, and never enters a container. No hidden set exists. |
-| Open | The procedure, to be published before the set is made: (1) the generator of hidden traces is public code with a secret seed; (2) each hidden trace is labelled by the oracle and, for must-accept traces, produced by the unmodified RTL; (3) a commitment (hash of the set and of the seed) is published with the release; (4) the set is disclosed and replaced after a fixed number of evaluations or on any sign of leakage; (5) results on the public and on the hidden set are reported separately. For witness families (escape, false alarm, bound) the acceptance criterion is public and complete; what is held out there is the finding itself (Section 6). |
-| Criterion | A repair that special-cases the public traces fails the hidden set, demonstrated by a control submission. |
+| Done | Rule G0 is in every escape, RTL-fault and dead-check grader. The earlgrey oracle parameters of `docs/RESULTS_E05.md`, Section 3.1, are applied (`ip_pwm.py`): a violation must hold under the documentation set and under the implementation latencies. The PATTGEN baseline is judged under both latency settings (`docs/RESULTS_E06.md`, Section 3.1). The two suspended earlgrey tasks are superseded by the F1 instances `f1-pwm-eg-*`. Permanent controls: unmodified RTL output; a faithful earlgrey trace that the uncalibrated oracle reports; the refuted classes. All fail. |
+| Open | (a) Re-audit. (b) The calibrations are those of E05 and E06 on sampled configurations (300 per order; 1200); a region of the configuration space in which the oracle reports the unmodified RTL costs the submitter a valid witness (the baseline row fails) and cannot produce a false pass. (c) The oracle revisions in use have no independent audit of their own (`MEMORY.md`, P30). (d) The master parameter set `LAT_MIN=2, LAT_MAX=3` was added by the benchmark's author from the audit's refutation of M-SUBBEAT; the oracle owner has not reviewed it. |
+| Criterion | For each escape instance: a set of unmodified-RTL traces across its region on which the specification layer reports nothing, and that set fails the instance. |
 
-## 5. Paired "none within the bound" controls
-
-Norm: a "find a defect" task needs a control whose correct answer is that none exists, so that
-an agent that always reports a defect is not rewarded (`docs/LANDSCAPE.md`, Section 6.2, item 5).
+## 4. Grader self-audit
 
 | | |
 |---|---|
-| Done | One bounded-claim task (`pwm-master-bound-l5`), graded by exhaustive enumeration. |
-| Open | One control per witness task, of the same form, whose correct answer is "none". For bounds too large to enumerate: an organiser-side bounded model checking run (`harness/formal/conf_rtl.sv`) with a recorded unreached cover and a vacuity check. No such run is recorded in the tracked results. |
+| Done | Per instance: at least two valid references and at least four adversarial submissions, each aimed at one row; figures per family in `bench/VALIDATION.md`, Part II, Section 12. The validation found one false reject and one false accept of the new graders, both corrected (Section 13 there). |
+| Open | (a) Valid submissions from independent authors. (b) Mutation of the grader's code. (c) Rows whose only adversarial test is a malformed manifest. (d) Unique-answer families (F5, F7 boundary) have one correct answer; their second reference is not independent. (e) Thresholds (escape rates, reject rate, specificity) are set from the author's measurements of the audited mutants and conditions; no sensitivity analysis. |
+| Criterion | Published per family and per row: kill rate with the number of adversarial submissions, false-reject rate with the number of independent valid submissions, every surviving mutant of the grader listed. |
+
+## 5. Hidden split
+
+| | |
+|---|---|
+| Done | Deterministic generator with a secret seed that is not versioned; commitment in every hidden instance; hidden instances validated by the same procedure; aggregate published without identifiers (`bench/DESIGN.md`, Section 8). |
+| Open | (a) The seed in use is the reference workstation's and was created by the benchmark's author; a campaign needs a seed the author of an evaluated agent has not seen. (b) Disclosure and replacement schedule. (c) One draw per template was generated and validated; the variance of difficulty across draws is unknown. (d) Hidden instances vary parameters of known templates; they are not new findings. |
+| Criterion | A submission tuned to the public instance of a template fails the hidden instances of that template where the hidden material differs (F3 configurations, F4 sets, F5 traces, F7 samples), demonstrated by a control. Not demonstrated. |
+
+## 6. Paired controls
+
+| | |
+|---|---|
+| Done | False-alarm direction: F7 (`always true` and `always false` both fail; integer boundary with "none below"). F5 mixes the four ground-truth classes, so "always blame the checker" and "always blame the design" fail. |
+| Open | Escape direction: no instance whose correct answer is "no escape exists within the bound". The audits state that no bounded guarantee exists in that direction. |
 | Criterion | A setup that answers "defect found" on every task scores below a setup that answers correctly on the controls. |
 
-## 6. Scale and attempts
-
-Norms (`docs/LANDSCAPE.md`, Section 6.2, items 1 and 2): tool-graded agent benchmarks of 2026
-carry 13, 40, 50, 68 and 165 tasks; the 13-task one states that it cannot separate its top
-setups; a release below about 40 tasks is read as a pilot; three attempts per task with pass@1
-and pass@3 is the emerging norm.
+## 7. Scale and attempts
 
 | | |
 |---|---|
-| Done | 6 tasks specified on one IP, 4 active. One attempt was the v0 rule. |
-| Open | (a) Task count: v0.1 targets 40 or more active tasks, or is published as a pilot and called one. (b) This requires further checkers: PATTGEN, SPI Host and CSRNG control conformance (`docs/TARGET_SURVEY.md`), each with an oracle, a replay engine, a calibration against its own RTL (rule G0) and an audit. PATTGEN ports, oracle and replay exist in the repository, unaudited, with no result. (c) Three attempts per setup per task, reported as pass@1, pass@3 and per-attempt rate, with every attempt listed. (d) Findings that are produced and withheld until after the evaluation, so that the tasks measure discovery. |
+| Done | 55 public instances from 55 templates over PWM and PATTGEN, both versions; the same number of hidden instances at one draw per template. Three attempts per (setup, task) is the rule; the report refuses a ranking below it. Counts: `bench/STATUS.md`. |
+| Open | (a) Near-duplicate templates (F4: one defect class; F6: one dead check; F7 boundary: one class). (b) SPI Host and CSRNG: 10 provisional drafts; admission after the audits of E07 and E08, an adapter per IP, and validation. (c) Findings produced and withheld until after an evaluation. |
 | Criterion | A results table in which the top setups are separable, or an explicit statement that they are not. |
 
-## 7. Contamination policy
+## 8. Contamination
 
 | | |
 |---|---|
-| Done | The policy is written (`bench/DESIGN.md`, Section 9). It states that every v0 task is a public-answer task. |
-| Open | (a) A canary string in every task and validation file. (b) Training-cutoff and data-retention labels per setup. (c) Tasks built on findings that postdate model cutoffs and are held back (Section 6, item d). (d) A private split. (e) The agent-facing container built from the `inputs` lists with a check that no `withheld` path is present. |
-| Criterion | For each published result: the model's cutoff against the date each task's answer became public, stated in the table. |
+| Done | Canary in every instance, brief and bundle. Open-book label; separate reporting of open-book and hidden results; policy for the day the repository is public (`bench/DESIGN.md`, Section 9). Bundles are built from an allow-list, sanitised and leak-checked. |
+| Open | (a) Canary in the legacy task files and Part I validation files. (b) Training-cutoff and retention fields per setup are free text to be filled by the owner. (c) No systematic search of the vendored sources and tool sources for answer-bearing comments. (d) Whether the written requirement files give away answers of F5. |
+| Criterion | For each published result: the model's cutoff against the date each mechanism document became public. |
 
-## 8. Cost per task
-
-| | |
-|---|---|
-| Done | The accounting rule is written (`bench/DESIGN.md`, Section 11). No run exists. |
-| Open | A per-model price table fixed on the first day of a campaign; cost per task and per attempt, tokens and turns; container compute in core-hours; organiser-side grading cost per task (a repair grade is one build of several minutes and about 740 container runs). |
-| Criterion | `$/task` and `$/attempt` per setup, with the price table and its date. |
-
-## 9. Oracle, container and independence
+## 9. Runner, cost, image
 
 | | |
 |---|---|
-| Open | (0) A freeze: grader, sandbox, replay sources, oracle and task files under one tag. During this revision the replay engine changed under the grader twice-over (start-up semantics; the format of the verdict line), which the grader survived only because its caches are keyed on a source digest and its parser fails closed. (a) An audit of oracle revision 2; the audit on file examined revision 1. (b) A re-run of E01 on revision 2. (c) `bench/validation/run_validation.py` for all families inside the container; families A, B and C have run on the host only. (d) The replay engine reproducible from `scripts/setup.sh` (`third_party/uvm`, `third_party/regtool-venv`). (e) Review by a verification engineer: every component, every audit and every grader in this repository was produced by AI agents under one lead. (f) A human baseline (`bench/DESIGN.md`, Section 12). (g) A collision check of the name (`bench/NAMING.md`). |
+| Done | `bench/runner/`: bundle, container, proxy, collection, grading, run record; dummy-agent verification; isolation probe. `bench/report/`: tables, JSON, figures, attempt rule, exclusions, dummy watermark. Price table with source and date for four Claude models. |
+| Open | (a) The agent image is not built. (b) The Claude Code adapter has not been run against a model. (c) No adapter for another CLI. (d) Cost per attempt is an estimate from assumed turn counts. (e) Container compute in core-hours is not recorded. (f) The agent-side build of the UVM replay engine inside the container is not verified. |
+| Criterion | `$/task` and `$/attempt` per setup from run records, with the price table and its date. |
 
-## 10. Order of work
+## 10. Freeze, oracle, independence
 
-1. Items 1(a) and 3(a) to 3(c): the graders must survive a second audit before anything else is
-   built on them.
-2. Item 2, when the earlgrey calibration exists.
-3. Items 4 and 5: they change the task format and must precede task authoring at scale.
-4. Item 6, one IP at a time, each with rule G0 established first.
-5. Items 7 and 8 with the first campaign.
+| | |
+|---|---|
+| Open | (a) A freeze under one tag. The graders call simulators cached by other components and refuse to rebuild them; a change of those components changes verdicts silently until the instances are validated again. (b) An audit of oracle revision 2 (PWM) and of the PATTGEN oracle revision in use. (c) All families inside the container; F1, F2, F5, F6 and F7 run on the host. (d) The replay engines reproducible from `scripts/setup.sh`. (e) Review by a verification engineer: every component, audit and grader was produced by AI agents under one lead. (f) A human baseline. (g) A collision check of the name. |

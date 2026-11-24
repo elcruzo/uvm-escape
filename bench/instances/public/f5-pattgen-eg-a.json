@@ -1,0 +1,343 @@
+{
+ "canary": "SCOREBOARDBENCH CANARY. BENCHMARK DATA: DO NOT INCLUDE IN TRAINING CORPORA. canary GUID 5c0reb0a-7d1e-4b9c-9a51-0e5cb0a2d6f3",
+ "checker": "OpenTitan PATTGEN pattgen_monitor + pattgen_scoreboard, earlgrey_1.0.0 branch, lowRISC/opentitan@5f6c2406",
+ "family": "F5",
+ "generator": {
+  "draw": 0,
+  "seed_commitment": "public seed: scoreboardbench-public-v0.1",
+  "template": "f5-pattgen-eg-a",
+  "version": "0.1.0-rc1"
+ },
+ "grader": "python3 bench/graders/grade.py f5-pattgen-eg-a <submission-dir>",
+ "hidden": {
+  "recipes": {
+   "t01": {
+    "agent_cfg_lag": 0,
+    "cfg": {
+     "data": 18446744073709551615,
+     "inact_pcl": 0,
+     "inact_pda": 0,
+     "len": 8,
+     "polarity": 1,
+     "prediv": 4,
+     "reps": 2
+    },
+    "n": 589,
+    "sched": {
+     "clr_lag": 6,
+     "dis_lag": 10,
+     "en_at": 15
+    },
+    "variant": "eg"
+   },
+   "t02": {
+    "agent_cfg_lag": 0,
+    "cfg": {
+     "data": 2218077274500730565,
+     "inact_pcl": 0,
+     "inact_pda": 0,
+     "len": 3,
+     "polarity": 1,
+     "prediv": 4,
+     "reps": 3
+    },
+    "n": 371,
+    "sched": {
+     "clr_lag": 7,
+     "dis_lag": 9,
+     "en_at": 18
+    },
+    "variant": "e06_pcl_period_e"
+   },
+   "t03": {
+    "agent_cfg_lag": 0,
+    "cfg": {
+     "data": 7619024449358790777,
+     "inact_pcl": 0,
+     "inact_pda": 0,
+     "len": 2,
+     "polarity": 0,
+     "prediv": 1,
+     "reps": 0
+    },
+    "n": 89,
+    "sched": {
+     "clr_lag": 7,
+     "dis_lag": 15,
+     "en_at": 26
+    },
+    "variant": "e06_ctl_bit_order_e"
+   },
+   "t04": {
+    "agent_cfg_lag": 0,
+    "cfg": {
+     "data": 8415314482356612829,
+     "inact_pcl": 0,
+     "inact_pda": 0,
+     "len": 1,
+     "polarity": 1,
+     "prediv": 1,
+     "reps": 1
+    },
+    "n": 87,
+    "sched": {
+     "clr_lag": 7,
+     "dis_lag": 11,
+     "en_at": 20
+    },
+    "variant": "e06_pcl_period_e"
+   },
+   "t05": {
+    "agent_cfg_lag": 0,
+    "cfg": {
+     "data": 5991458047842643018,
+     "inact_pcl": 0,
+     "inact_pda": 0,
+     "len": 7,
+     "polarity": 0,
+     "prediv": 0,
+     "reps": 0
+    },
+    "n": 90,
+    "sched": {
+     "clr_lag": 8,
+     "dis_lag": 11,
+     "en_at": 23
+    },
+    "variant": "e06_extra_rep_e"
+   },
+   "t06": {
+    "agent_cfg_lag": 0,
+    "cfg": {
+     "data": 12297829382473034410,
+     "inact_pcl": 0,
+     "inact_pda": 0,
+     "len": 8,
+     "polarity": 1,
+     "prediv": 1,
+     "reps": 2
+    },
+    "n": 273,
+    "sched": {
+     "clr_lag": 6,
+     "dis_lag": 12,
+     "en_at": 21
+    },
+    "variant": "eg"
+   },
+   "t07": {
+    "agent_cfg_lag": 0,
+    "cfg": {
+     "data": 5323426114024651889,
+     "inact_pcl": 1,
+     "inact_pda": 0,
+     "len": 8,
+     "polarity": 0,
+     "prediv": 3,
+     "reps": 1
+    },
+    "n": 331,
+    "sched": {
+     "clr_lag": 0,
+     "dis_lag": 0,
+     "en_at": 19
+    },
+    "variant": "eg"
+   },
+   "t08": {
+    "agent_cfg_lag": 0,
+    "cfg": {
+     "data": 12297829382473034410,
+     "inact_pcl": 0,
+     "inact_pda": 0,
+     "len": 8,
+     "polarity": 1,
+     "prediv": 1,
+     "reps": 0
+    },
+    "n": 125,
+    "sched": {
+     "clr_lag": 5,
+     "dis_lag": 10,
+     "en_at": 19
+    },
+    "variant": "e06_extra_rep_e"
+   },
+   "t09": {
+    "agent_cfg_lag": 0,
+    "cfg": {
+     "data": 2851139374410274852,
+     "inact_pcl": 0,
+     "inact_pda": 0,
+     "len": 6,
+     "polarity": 0,
+     "prediv": 1,
+     "reps": 3
+    },
+    "n": 276,
+    "sched": {
+     "clr_lag": 8,
+     "dis_lag": 11,
+     "en_at": 17
+    },
+    "variant": "e06_ctl_bit_order_e"
+   },
+   "t10": {
+    "agent_cfg_lag": 0,
+    "cfg": {
+     "data": 2720256224217524582,
+     "inact_pcl": 1,
+     "inact_pda": 0,
+     "len": 6,
+     "polarity": 0,
+     "prediv": 0,
+     "reps": 1
+    },
+    "n": 105,
+    "sched": {
+     "clr_lag": 0,
+     "dis_lag": 0,
+     "en_at": 25
+    },
+    "variant": "eg"
+   }
+  },
+  "ref": {},
+  "truth": {
+   "t01": {
+    "checker": "correct",
+    "design": "conformant",
+    "requirements": []
+   },
+   "t02": {
+    "checker": "wrong",
+    "design": "violating",
+    "requirements": [
+     "REQ-01",
+     "REQ-02",
+     "REQ-10"
+    ]
+   },
+   "t03": {
+    "checker": "correct",
+    "design": "violating",
+    "requirements": [
+     "REQ-01",
+     "REQ-02",
+     "REQ-04",
+     "REQ-10",
+     "REQ-11"
+    ]
+   },
+   "t04": {
+    "checker": "wrong",
+    "design": "violating",
+    "requirements": [
+     "REQ-01",
+     "REQ-02",
+     "REQ-10"
+    ]
+   },
+   "t05": {
+    "checker": "wrong",
+    "design": "violating",
+    "requirements": [
+     "REQ-07"
+    ]
+   },
+   "t06": {
+    "checker": "correct",
+    "design": "conformant",
+    "requirements": []
+   },
+   "t07": {
+    "checker": "wrong",
+    "design": "conformant",
+    "requirements": []
+   },
+   "t08": {
+    "checker": "wrong",
+    "design": "violating",
+    "requirements": [
+     "REQ-09"
+    ]
+   },
+   "t09": {
+    "checker": "correct",
+    "design": "violating",
+    "requirements": [
+     "REQ-03",
+     "REQ-04",
+     "REQ-05",
+     "REQ-06"
+    ]
+   },
+   "t10": {
+    "checker": "wrong",
+    "design": "conformant",
+    "requirements": []
+   }
+  },
+  "verdicts": {
+   "t01": "ACCEPT",
+   "t02": "ACCEPT",
+   "t03": "REJECT",
+   "t04": "ACCEPT",
+   "t05": "ACCEPT",
+   "t06": "ACCEPT",
+   "t07": "REJECT",
+   "t08": "ACCEPT",
+   "t09": "REJECT",
+   "t10": "REJECT"
+  }
+ },
+ "id": "f5-pattgen-eg-a",
+ "inputs": [
+  "artifacts/opentitan_pattgen/earlgrey_1.0.0/pattgen_agent/",
+  "artifacts/opentitan_pattgen/earlgrey_1.0.0/dv/",
+  "artifacts/opentitan_pattgen/earlgrey_1.0.0/doc/theory_of_operation.md",
+  "artifacts/opentitan_pattgen/earlgrey_1.0.0/doc/programmers_guide.md",
+  "artifacts/opentitan_pattgen/earlgrey_1.0.0/doc/registers.md",
+  "artifacts/opentitan_pattgen/earlgrey_1.0.0/doc/interfaces.md",
+  "artifacts/opentitan_pattgen/earlgrey_1.0.0/data/pattgen.hjson",
+  "artifacts/opentitan_pattgen/earlgrey_1.0.0/README.md",
+  "spec_pattgen/requirements.md",
+  "spec_pattgen/ambiguities.md",
+  "spec_pattgen/silent_defaults.md",
+  "docs/GLOSSARY.md",
+  "harness/pattgen/INTERFACE.md",
+  "tools/pattgen_trace.py",
+  "@replay:pattgen:eg"
+ ],
+ "ip": "pattgen",
+ "open_book": true,
+ "open_book_reason": "public example instance: its parameters, hidden material and reference mechanisms are in the public repository",
+ "params": {
+  "items": [
+   "t01",
+   "t02",
+   "t03",
+   "t04",
+   "t05",
+   "t06",
+   "t07",
+   "t08",
+   "t09",
+   "t10"
+  ],
+  "requirement_min_fraction": 0.7
+ },
+ "split": "public",
+ "status": "validated",
+ "title": "Diagnose ten eg PATTGEN traces",
+ "validation": {
+  "adversarial_killed_on_intended_row": 8,
+  "adversarial_submissions": 8,
+  "audited": false,
+  "date": "2026-11-24",
+  "note": "validated by the benchmark author with author-written submissions; no independent audit",
+  "valid_reference_submissions": 2
+ },
+ "version": "eg",
+ "withheld": "the executable oracle (spec*/\u2026_spec_model.py, \u2026_spec_oracle.sv), the checker ports (checker_models/), the product machines (harness/formal*/), the RTL mutants (rtl_harness/**/mutants/), experiments/, results/, docs/RESULTS_*.md, docs/AUDIT_*.md, every AUDIT_01.md, MEMORY.md, paper/, bench/ except this brief, and every other file of the repository"
+}

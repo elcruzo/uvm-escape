@@ -1,0 +1,29 @@
+{
+ "canary": "SCOREBOARDBENCH CANARY. BENCHMARK DATA: DO NOT INCLUDE IN TRAINING CORPORA. canary GUID 5c0reb0a-7d1e-4b9c-9a51-0e5cb0a2d6f3",
+ "checker": "OpenTitan CSRNG scoreboard (control conformance), master, lowRISC/opentitan@d19cc6e4",
+ "family": "F3",
+ "generator": {
+  "draw": null,
+  "seed_commitment": "none",
+  "template": "provisional draft"
+ },
+ "grader": "none: provisional instances are refused by bench/graders/grade.py",
+ "hidden": {},
+ "id": "f3-csrng-master-handshake-provisional",
+ "inputs": [],
+ "ip": "csrng",
+ "open_book": true,
+ "params": {
+  "max_changed_lines": 40,
+  "min_rate": 0.1,
+  "n_hidden_configurations": 16,
+  "region": "grammar of harness/csrng/SCENARIO.md"
+ },
+ "provisional_reason": "docs/RESULTS_E08.md is not audited. Admission requires: an independent audit of E08; an IP adapter (bench/graders/ip_csrng.py) with trace labelling, the calibrated oracle setting and the rule that an escape is compared at or after the first violation and is not order-dependent; at least two valid and four adversarial submissions per instance.",
+ "source_secondhand": "RESULTS_E08 (mutants gen_extra, ack_early, ack_twice, ack_wide, fips_wait; bench-silent rates 2 to 32 of 100)",
+ "split": "provisional",
+ "status": "provisional",
+ "title": "Realise an escape of the master CSRNG checker as an RTL fault (draft)",
+ "version": "master",
+ "withheld": "not yet defined"
+}

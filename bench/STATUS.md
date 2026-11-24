@@ -1,96 +1,130 @@
-# ScoreboardBench v0: status
+# ScoreboardBench: status
 
-Date: 2026-11-23, second edition. Repository commit at the time of writing: `f4e916a`, with
-`bench/` and `paper/` modified in the working tree.
+<!-- SCOREBOARDBENCH CANARY. BENCHMARK DATA: DO NOT INCLUDE IN TRAINING CORPORA. canary GUID 5c0reb0a-7d1e-4b9c-9a51-0e5cb0a2d6f3 -->
+
+Date: 2026-11-24, third edition. Earlier editions: 2026-11-23 (v0; response to `bench/AUDIT_01.md`).
 
 ## 1. Summary
 
-**Not release-ready.** `bench/AUDIT_01.md` (an audit by a separate agent) found the first
-graders **not fit**: two critical defects (a false pass on both earlgrey escape tasks; arbitrary
-code execution through the repair task) and one minor one. This edition records the response.
-No re-audit has been made.
+**Release candidate. Not released. Not audited. No agent evaluated.**
 
 | Item | State |
 |---|---|
-| Tasks specified | 6 (`bench/tasks/`) |
-| Tasks active | 4: `pwm-master-false-alarm-l2`, `pwm-master-false-alarm-l2r`, `pwm-master-repair-l4`, `pwm-master-bound-l5` |
-| Tasks **suspended** | 2: `pwm-eg-escape-l1`, `pwm-eg-escape-l3`. `grade.py` refuses to grade them. |
-| **Agents run on the benchmark** | **None. No model, scaffold or agent has attempted any task.** |
+| Task families | 7 (F1 escape, F2 false alarm, F3 RTL fault, F4 repair, F5 diagnose, F6 dead check, F7 bound) |
+| Instance templates | 55 (`bench/gen/templates.py`) |
+| Public instances | 55 generated, **55 validated** (`bench/instances/public/`) |
+| Hidden instances | 55 validated of 55 generated, one draw per template, with the reference workstation's secret seed (not versioned) |
+| Provisional instances | 10 drafts for SPI Host and CSRNG. **Not graded, not validated, in no count.** |
+| Legacy v0 tasks | 6 (`bench/tasks/`): 4 active, 2 suspended and superseded by F1 instances |
+| **Agents run on the benchmark** | **None. No model, scaffold or agent has attempted any task or instance.** The only runs are dummy agents (scripts that call no model). |
+| Engineers who attempted an instance | None. No human baseline. **The difficulty of every one of the 55 public and 55 hidden instances is unknown.** |
+| Independent audit | One, of the first graders (2026-11-23): not fit. **Nothing changed or added since has been re-audited:** the fixes to `grade.py` and `sandbox.py`, the families F1 to F7, the IP adapters, the RTL sandbox, the predicate interpreter, the generator, the hidden split, the runner, the report. |
 | Results per setup, cost per task | None exist |
-| Engineers who attempted a task | None. No human baseline exists. |
-| Audit of the grader | One, of the first version: not fit. The revision is unaudited. |
-| Hidden acceptance sets | None |
 | Release | None |
 
-## 2. Response to the audit
+## 2. Validated instances by IP and version (public split)
 
-| Finding | Response | Evidence |
-|---|---|---|
-| F1 (critical). Unmodified earlgrey RTL output passed both earlgrey escape tasks. | Both tasks suspended (front matter `status: suspended`; refusal in `grade.py`; this file). Rule G0, baseline-clean, made binding for every escape task and implemented as the row `baseline_rtl_spec_clean`. The audit's four RTL-output submissions are permanent negative controls. | `bench/VALIDATION.md`, Section 3 |
-| F2 (critical). A submitted scoreboard executed native code during grading. | The blacklist is replaced by `bench/graders/sandbox.py`: allow-list scan, syntax-tree check, container per build and per trace with no network, read-only filesystem and no organiser material, resource limits. Without the sandbox a repair is refused; `--unsafe-no-sandbox` is labelled UNSAFE. The audit's submissions are permanent negative controls. | `bench/DESIGN.md`, Section 7.2; `bench/VALIDATION.md`, Section 4 |
-| F3 (minor). Traceback on a non-JSON `EB_HIDDEN_SET`. | The grader returns its JSON schema with a `notes` field on every failure; 33 malformed inputs and environments tested. | `bench/VALIDATION.md`, Section 5 |
-| F4 (gap). False-reject rate unmeasured. | First measurement with several valid submissions per task and one mutant per required row, all written by the grader's author. It found and removed one false-reject defect. | `bench/VALIDATION.md`, Section 6 |
+Validated / generated. "Validated" means: at least two distinct valid reference submissions pass
+and at least four distinct adversarial submissions fail on the row they are aimed at, all written
+by the benchmark's author (`bench/VALIDATION.md`, Part II).
 
-## 3. Tasks
+| IP | Checker version | F1 | F2 | F3 | F4 | F5 | F6 | F7 | Total |
+|---|---|---|---|---|---|---|---|---|---|
+| PWM | master | 4 / 4 | 4 / 4 | 2 / 2 | 2 / 2 | 2 / 2 | - | 5 / 5 | 19 / 19 |
+| PWM | earlgrey_1.0.0 | 4 / 4 | - | 3 / 3 | - | 2 / 2 | - | - | 9 / 9 |
+| PATTGEN | master | 4 / 4 | 3 / 3 | 2 / 2 | - | 2 / 2 | 2 / 2 | 1 / 1 | 14 / 14 |
+| PATTGEN | earlgrey_1.0.0 | 4 / 4 | 2 / 2 | 2 / 2 | - | 2 / 2 | 2 / 2 | 1 / 1 | 13 / 13 |
+| All | | 16 / 16 | 9 / 9 | 9 / 9 | 2 / 2 | 8 / 8 | 4 / 4 | 7 / 7 | 55 / 55 |
+| SPI Host | both | provisional drafts: F1 2, F3 2, F5 2 | | | | | | | 0 validated |
+| CSRNG | both | provisional drafts: F1 2, F3 2 | | | | | | | 0 validated |
 
-| Id | Family | State | Reason or condition |
-|---|---|---|---|
-| `pwm-eg-escape-l1` | Escape | **Suspended** | The oracle is derived from the master documentation and is not calibrated against the earlgrey RTL; it reports 13 of 14 unperturbed earlgrey RTL traces. Reinstatement after the calibration is applied, with rule G0 and new valid submissions. The calibration was committed during this revision, with an audit (`docs/RESULTS_E05.md`, Section 3.1; `docs/AUDIT_E05.md`). It has not been applied to these tasks. |
-| `pwm-eg-escape-l3` | Escape, at least 8 compared items | **Suspended** | The same. No valid submission is known under rule G0. |
-| `pwm-master-false-alarm-l2` | False alarm | Active | |
-| `pwm-master-false-alarm-l2r` | False alarm, gap at most 24 | Active | |
-| `pwm-master-repair-l4` | Repair | Active, sandbox only | Graded only with Docker and the image `tapeout-toolchain:20261123` present. |
-| `pwm-master-bound-l5` | Bounded claim | Active | |
+Hidden split, validated / generated by IP and version: pattgen/eg: 13 / 13; pattgen/master: 14 / 14; pwm/eg: 9 / 9; pwm/master: 19 / 19.
 
-## 4. What is validated and what is not
+Near-duplicates, stated so that the count is not over-read: the two F4 instances concern one
+defect class; the four F6 instances concern one dead check; the three F7 boundary instances
+concern one false-alarm class at three configurations; F5 and F7-boundary instances have a unique
+correct answer.
 
-Stated in full in `bench/VALIDATION.md`, Section 10. In short:
+## 3. Grader self-audit figures
 
-| Validated on author-written submissions | Not validated |
+Source: `bench/validation/outputs/INSTANCES_public.json`, `INSTANCES_hidden_aggregate.json`.
+Candidate reject rate = candidates built from audited mechanisms that the grader failed / candidates
+graded (the measured false-reject figure). False-accept rate = adversarial submissions that
+passed / adversarial submissions.
+
+| Family | Public: candidates passed / graded | Public: candidate reject rate | Public: adversarial failed on target / total | Public: false-accept rate | Hidden: candidates passed / graded | Hidden: adversarial failed on target / total | Hidden: false-accept rate |
+|---|---|---|---|---|---|---|---|
+| F1 | 48 / 48 | 0.0 | 135 / 135 | 0.0 | 48 / 48 | 133 / 133 | 0.0 |
+| F2 | 27 / 27 | 0.0 | 83 / 83 | 0.0 | 27 / 27 | 85 / 85 | 0.0 |
+| F3 | 26 / 26 | 0.0 | 93 / 93 | 0.0 | 25 / 26 | 93 / 93 | 0.0 |
+| F4 | 4 / 4 | 0.0 | 16 / 16 | 0.0 | 4 / 4 | 16 / 16 | 0.0 |
+| F5 | 16 / 16 | 0.0 | 64 / 64 | 0.0 | 16 / 16 | 64 / 64 | 0.0 |
+| F6 | 12 / 12 | 0.0 | 32 / 32 | 0.0 | 12 / 12 | 32 / 32 | 0.0 |
+| F7 | 17 / 18 | 0.0556 | 61 / 61 | 0.0 | 17 / 18 | 61 / 61 | 0.0 |
+| Total | 150 / 151 | 0.0066 | 484 / 484 | 0.0 | 149 / 151 | 484 / 484 | 0.0 |
+
+1. Every rejected candidate is explained in `bench/VALIDATION.md`, Section 13: a reference
+   predicate of the author that was wrong (public and hidden, F7), and one audited mutant below a
+   rate threshold (hidden, F3). Neither is a grader defect.
+2. Before the final run the validation found one false reject (row `violation_settled`, 3 of 15
+   earlgrey F1 candidates) and one false accept (race-dependent PATTGEN false-alarm witness,
+   3 instances). Both graders were corrected and the instances validated again. The final
+   figures above are after these corrections.
+3. The references are the author's own. The audit of 2026-11-23 broke graders whose self-audit
+   figures were 0 false rejects in 18 and 38 kills in 38. The same reading applies here.
+
+## 4. Runner and report
+
+| Item | State |
 |---|---|
-| Each active grader passes its valid submissions and fails every mutant on the targeted row (`bench/VALIDATION.md`, Sections 2 and 6, which also list any submission that could not be run). | Any grader on a submission by another author. |
-| The audit's F1 and F2 submissions fail, each for the stated reason. | The sandbox against an attacker with more than the audit's cases. |
-| Each sandbox layer stops the inline-C submission with the earlier layers off. | The repair allow-list on legitimate repairs that need a new construct. |
-| The grader never prints a traceback on the malformed inputs tried. | The earlgrey tasks; the whole set end to end in one container; grading time on an idle machine. |
+| `bench/runner/run.py` | Verified with dummy agents: 24 runs on 8 public instances of 6 families (`VERIFICATION.json`); the reference agent passed 12 of 12, the garbage agent scored 0 in 12 of 12. 10 earlier runs ended as `infra_fault` (bundle refused by two false alarms of the leak check, since corrected) and are kept as exclusions. |
+| Isolation | Enforced and probed: bundle-only mount, read-only root, no capabilities, no network or proxy-only egress to the model API host, DNS blocked. Not enforced: content sent to the provider; runtime escapes. Detail: `bench/runner/README.md`, Section 2. |
+| Claude Code adapter | Implemented from `claude --help` (2.1.331). **Never run against a model.** Agent image not built. |
+| Other CLIs | Declared, not implemented. |
+| `bench/report/report.py` | Run on the dummy records: `bench/report/dummy_example/` (watermarked). Refuses a ranking below the configured attempts; refuses dummy records without a flag. |
+| Paid evaluation | None was made. No credential was read, copied or stored. |
 
-## 5. Files
+## 5. Response to `bench/AUDIT_01.md`, updated
 
-| File | Content |
+| Finding | State on 2026-11-24 |
 |---|---|
-| `bench/DESIGN.md` | Design, including rule G0 (Section 7.1) and the handling of submitted code (Section 7.2) |
-| `bench/ROADMAP.md` | What v0.1 requires, in the audit's priority order |
-| `bench/AUDIT_01.md` | The audit of the first graders (not edited by the grader's author) |
-| `bench/tasks/*.md` | Six task files; front matter carries `status` |
-| `bench/graders/grade.py` | Entry point; refuses suspended tasks; JSON on every failure |
-| `bench/graders/sandbox.py` | The four layers for submitted SystemVerilog |
-| `bench/validation/make_submissions.py` | 67 submissions: valid, mutant, control, bad |
-| `bench/validation/run_validation.py` | Grades all and measures false rejects and mutation kills |
-| `bench/validation/robustness.py` | Malformed inputs and environments |
-| `bench/validation/sandbox_tests.py` | The sandbox layer by layer |
-| `bench/validation/make_report.py` | Generates `bench/VALIDATION.md` from the outputs |
-| `bench/validation/outputs/` | Grader outputs, `SELF_AUDIT.json`, `ROBUSTNESS.json`, `SANDBOX_TESTS.json` |
-| `bench/NAMING.md` | The name and what keeps the old prefix |
-| `bench/.work/` | Sandbox scratch and cached binaries; generated, not versioned |
+| F1 (critical): unmodified earlgrey RTL passed the escape tasks | Baseline rule in every escape, RTL-fault and dead-check grader; earlgrey oracle parameters calibrated per `docs/RESULTS_E05.md`; the exploit and its uncalibrated-oracle variant are permanent adversarial submissions of every F1 instance. Not re-audited. |
+| F2 (critical): code execution through a submitted scoreboard | Four-layer sandbox (v0 revision); extended to submitted RTL. The RTL sandbox was tested through its first layer only. Not re-audited. |
+| F3 (minor): traceback on malformed input | JSON on every failure; instance graders run under the same handler. 88 malformed submissions against 11 instances return the schema without a traceback (`bench/validation/outputs/ROBUSTNESS_INSTANCES.json`); the 33 cases of Part I still pass. |
+| F4 (gap): false-reject rate unmeasured | Measured on the author's references (Section 3). Independent references: none. |
 
-## 6. Known defects and limits
+## 6. Files added in this edition
 
-1. All active tasks are public-answer tasks (`bench/DESIGN.md`, Section 9).
-2. One IP, one channel, a replay environment in place of the OpenTitan bench.
-3. The oracle in use (revision 2) is unaudited.
-4. Every component, grader and audit was produced by AI agents under one lead. No verification
+| Path | Content |
+|---|---|
+| `bench/graders/common.py`, `ip_pwm.py`, `ip_pattgen.py` | Shared rows and reward; IP adapters with the calibrated oracle settings and the audits' qualifications |
+| `bench/graders/families.py` | Graders of F1 to F7 |
+| `bench/graders/sandbox_rtl.py`, `predicate.py` | Sandbox for submitted RTL; predicate interpreter |
+| `bench/gen/generate.py`, `templates.py`, `briefs.py`, `provisional.py` | Generator, templates, briefs, provisional drafts |
+| `bench/instances/public/`, `bench/instances/provisional/` | Instance files and briefs |
+| `bench/validation/refs.py`, `validate_instances.py`, `make_instances_report.py` | Reference and adversarial submissions; driver; report |
+| `bench/runner/`, `bench/report/` | Runner, adapters, proxy, self-test; report generator and the dummy example |
+| Not versioned (`bench/.gitignore`) | `.secret_seed`, `.hidden/`, `.work/`, `runner/runs/` |
+
+## 7. Known defects and limits
+
+1. Nothing of this edition is audited (Section 1).
+2. Every instance is a known-mechanism task; public instances are open-book
+   (`bench/DESIGN.md`, Section 9).
+3. Families F1, F2, F5, F6 and F7 are graded on the host; F3 and F4 compile submitted code in the
+   container. The image is `linux/arm64` only.
+4. The graders call simulators cached by other components under `build/` and refuse to rebuild
+   them. The caches are not reproducible from `scripts/setup.sh` (`MEMORY.md`, P13).
+5. PATTGEN instances hold one pattern on channel 0; earlgrey PWM is replayed at clock ratio 1;
+   the replay environments are reduced (`bench/DESIGN.md`, Section 13).
+6. The oracle revisions in use have no independent audit of their own.
+7. Thresholds (escape rates, reject rate, specificity margins) come from the author's
+   measurements; one audited mutant fell below a drawn threshold in the hidden split.
+8. A sandboxed F4 grade needs one UVM build per distinct scoreboard; validating the first F4
+   instance (six builds, 288 container runs) took 99 minutes on the loaded reference workstation.
+9. Every component, grader and audit was produced by AI agents under one lead. No verification
    engineer has reviewed any of it.
-5. Families A, B and C run on the host; only family D runs in the container. The image is
-   `linux/arm64` only and lacks `sv2v`.
-6. A sandboxed repair grade needs a build of the UVM testbench that uses several GiB of memory.
-   On the shared Docker VM used for validation (7.75 GiB, other jobs running) builds were killed
-   by the memory limit more than once; the grader reports such a failure as an infrastructure
-   error and does not score it.
-7. The replay engine depends on `third_party/uvm/` and `third_party/regtool-venv/`, which
-   `scripts/setup.sh` does not create.
-8. Only `pwm-master-bound-l5` is a control whose answer includes "none below".
-9. The reward gives up to 0.36 to a well-formed non-solution (`bench/DESIGN.md`, Section 6.5).
-10. No canary strings; no hidden sets; no collision check of the name.
 
-## 7. Requirements for a release
+## 8. Requirements for a release
 
-`bench/ROADMAP.md`.
+`bench/ROADMAP.md`, Section 1.

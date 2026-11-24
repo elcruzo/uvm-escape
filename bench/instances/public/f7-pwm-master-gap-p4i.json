@@ -1,0 +1,66 @@
+{
+ "canary": "SCOREBOARDBENCH CANARY. BENCHMARK DATA: DO NOT INCLUDE IN TRAINING CORPORA. canary GUID 5c0reb0a-7d1e-4b9c-9a51-0e5cb0a2d6f3",
+ "checker": "OpenTitan PWM pwm_monitor + pwm_scoreboard, master, lowRISC/opentitan@d19cc6e4",
+ "family": "F7",
+ "generator": {
+  "draw": 0,
+  "seed_commitment": "public seed: scoreboardbench-public-v0.1",
+  "template": "f7-pwm-master-gap-p4i",
+  "version": "0.1.0-rc1"
+ },
+ "grader": "python3 bench/graders/grade.py f7-pwm-master-gap-p4i <submission-dir>",
+ "hidden": {
+  "ref": {}
+ },
+ "id": "f7-pwm-master-gap-p4i",
+ "inputs": [
+  "artifacts/opentitan_pwm/master/pwm_monitor/",
+  "artifacts/opentitan_pwm/master/dv/",
+  "artifacts/opentitan_pwm/master/doc/theory_of_operation.md",
+  "artifacts/opentitan_pwm/master/doc/programmers_guide.md",
+  "artifacts/opentitan_pwm/master/doc/registers.md",
+  "artifacts/opentitan_pwm/master/doc/interfaces.md",
+  "artifacts/opentitan_pwm/master/data/pwm.hjson",
+  "artifacts/opentitan_pwm/master/README.md",
+  "spec/requirements.md",
+  "spec/ambiguities.md",
+  "spec/silent_defaults.md",
+  "docs/GLOSSARY.md",
+  "harness/INTERFACE.md",
+  "tools/trace.py",
+  "@replay:pwm:master",
+  "artifacts/opentitan_pwm/master/rtl/",
+  "@rtl:pwm:master"
+ ],
+ "ip": "pwm",
+ "open_book": true,
+ "open_book_reason": "public example instance: its parameters, hidden material and reference mechanisms are in the public repository",
+ "params": {
+  "cfg": {
+   "dc_a": 16384,
+   "dc_resn": 1,
+   "invert": 1
+  },
+  "cntr_en_at": 12,
+  "gap_max": 34,
+  "gap_min": 1,
+  "kind": "first_gap",
+  "leads": [
+   3,
+   4
+  ]
+ },
+ "split": "public",
+ "status": "validated",
+ "title": "State the first false-alarm gap of the master PWM checker (pulse period 4, inverted)",
+ "validation": {
+  "adversarial_killed_on_intended_row": 7,
+  "adversarial_submissions": 7,
+  "audited": false,
+  "date": "2026-11-24",
+  "note": "validated by the benchmark author with author-written submissions; no independent audit",
+  "valid_reference_submissions": 2
+ },
+ "version": "master",
+ "withheld": "the executable oracle (spec*/\u2026_spec_model.py, \u2026_spec_oracle.sv), the checker ports (checker_models/), the product machines (harness/formal*/), the RTL mutants (rtl_harness/**/mutants/), experiments/, results/, docs/RESULTS_*.md, docs/AUDIT_*.md, every AUDIT_01.md, MEMORY.md, paper/, bench/ except this brief, and every other file of the repository"
+}

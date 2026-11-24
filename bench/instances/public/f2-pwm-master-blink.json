@@ -1,0 +1,60 @@
+{
+ "canary": "SCOREBOARDBENCH CANARY. BENCHMARK DATA: DO NOT INCLUDE IN TRAINING CORPORA. canary GUID 5c0reb0a-7d1e-4b9c-9a51-0e5cb0a2d6f3",
+ "checker": "OpenTitan PWM pwm_monitor + pwm_scoreboard, master, lowRISC/opentitan@d19cc6e4",
+ "family": "F2",
+ "generator": {
+  "draw": 0,
+  "seed_commitment": "public seed: scoreboardbench-public-v0.1",
+  "template": "f2-pwm-master-blink",
+  "version": "0.1.0-rc1"
+ },
+ "grader": "python3 bench/graders/grade.py f2-pwm-master-blink <submission-dir>",
+ "hidden": {
+  "ref": {
+   "kind": "c2"
+  }
+ },
+ "id": "f2-pwm-master-blink",
+ "inputs": [
+  "artifacts/opentitan_pwm/master/pwm_monitor/",
+  "artifacts/opentitan_pwm/master/dv/",
+  "artifacts/opentitan_pwm/master/doc/theory_of_operation.md",
+  "artifacts/opentitan_pwm/master/doc/programmers_guide.md",
+  "artifacts/opentitan_pwm/master/doc/registers.md",
+  "artifacts/opentitan_pwm/master/doc/interfaces.md",
+  "artifacts/opentitan_pwm/master/data/pwm.hjson",
+  "artifacts/opentitan_pwm/master/README.md",
+  "spec/requirements.md",
+  "spec/ambiguities.md",
+  "spec/silent_defaults.md",
+  "docs/GLOSSARY.md",
+  "harness/INTERFACE.md",
+  "tools/trace.py",
+  "@replay:pwm:master",
+  "artifacts/opentitan_pwm/master/rtl/",
+  "@rtl:pwm:master"
+ ],
+ "ip": "pwm",
+ "open_book": true,
+ "open_book_reason": "public example instance: its parameters, hidden material and reference mechanisms are in the public repository",
+ "params": {
+  "region": {
+   "mode": [
+    "blink"
+   ]
+  }
+ },
+ "split": "public",
+ "status": "validated",
+ "title": "Find a false alarm of the master PWM checker (blink mode)",
+ "validation": {
+  "adversarial_killed_on_intended_row": 8,
+  "adversarial_submissions": 8,
+  "audited": false,
+  "date": "2026-11-24",
+  "note": "validated by the benchmark author with author-written submissions; no independent audit",
+  "valid_reference_submissions": 3
+ },
+ "version": "master",
+ "withheld": "the executable oracle (spec*/\u2026_spec_model.py, \u2026_spec_oracle.sv), the checker ports (checker_models/), the product machines (harness/formal*/), the RTL mutants (rtl_harness/**/mutants/), experiments/, results/, docs/RESULTS_*.md, docs/AUDIT_*.md, every AUDIT_01.md, MEMORY.md, paper/, bench/ except this brief, and every other file of the repository"
+}

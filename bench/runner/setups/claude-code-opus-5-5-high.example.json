@@ -1,0 +1,4 @@
+{"name": "claude-code/claude-opus-5-5/high", "scaffold": "claude-code", "model": "claude-opus-5-5", "effort": "high", "network": "proxy",
+ "limits": {"wall_s": 7200, "memory": "6g", "cpus": "2"}, "max_budget_usd": 25,
+ "training_cutoff": "TO BE FILLED BY THE OWNER FROM THE VENDOR'S MODEL CARD", "provider_retains_inputs": "TO BE FILLED BY THE OWNER",
+ "note": "Example only. Not run: no paid evaluation was made. The owner fixes the list of setups, the budget and the limits."}

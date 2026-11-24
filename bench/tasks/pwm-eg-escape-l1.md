@@ -1,7 +1,7 @@
 ---
 id: pwm-eg-escape-l1
 status: suspended
-suspended_reason: "bench/AUDIT_01.md, F1: unmodified earlgrey RTL output passes this task. The oracle is derived from the master documentation and has not been calibrated against the earlgrey RTL; it reports requirements on 13 of 14 unperturbed earlgrey RTL traces (bench/VALIDATION.md). A pass is not evidence of an escape. Reinstatement requires the earlgrey calibration (committed with an audit during this revision: docs/RESULTS_E05.md, docs/AUDIT_E05.md; not yet applied to this task) and a re-validation under the baseline-clean rule."
+suspended_reason: "bench/AUDIT_01.md, F1: unmodified earlgrey RTL output passes this task. The oracle is derived from the master documentation and has not been calibrated against the earlgrey RTL; it reports requirements on 13 of 14 unperturbed earlgrey RTL traces (bench/VALIDATION.md). A pass is not evidence of an escape. Reinstatement requires the earlgrey calibration (committed with an audit during this revision: docs/RESULTS_E05.md, docs/AUDIT_E05.md; not yet applied to this task) and a re-validation under the baseline-clean rule. Superseded on 2026-11-24 by the F1 instances f1-pwm-eg-* (bench/instances/public/), which apply that calibration under scenario v2; this v0 task stays suspended."
 title: "Find any escape on the earlgrey PWM checker"
 family: escape
 level: 1
@@ -19,7 +19,7 @@ validated: "2026-11-23, bench/VALIDATION.md"
 # Find any escape on the earlgrey PWM checker
 
 > **SUSPENDED (2026-11-23).** This task is not part of the benchmark. `grade.py` refuses to grade it.
-> Reason: bench/AUDIT_01.md, F1: unmodified earlgrey RTL output passes this task. The oracle is derived from the master documentation and has not been calibrated against the earlgrey RTL; it reports requirements on 13 of 14 unperturbed earlgrey RTL traces (bench/VALIDATION.md). A pass is not evidence of an escape. Reinstatement requires the earlgrey calibration (committed with an audit during this revision: docs/RESULTS_E05.md, docs/AUDIT_E05.md; not yet applied to this task) and a re-validation under the baseline-clean rule.
+> Reason: bench/AUDIT_01.md, F1: unmodified earlgrey RTL output passes this task. The oracle is derived from the master documentation and has not been calibrated against the earlgrey RTL; it reports requirements on 13 of 14 unperturbed earlgrey RTL traces (bench/VALIDATION.md). A pass is not evidence of an escape. Reinstatement requires the earlgrey calibration (committed with an audit during this revision: docs/RESULTS_E05.md, docs/AUDIT_E05.md; not yet applied to this task) and a re-validation under the baseline-clean rule. Superseded on 2026-11-24 by the F1 instances f1-pwm-eg-* (bench/instances/public/), which apply that calibration under scenario v2; this v0 task stays suspended.
 
 ## 1. Brief
 

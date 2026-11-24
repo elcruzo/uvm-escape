@@ -1,0 +1,84 @@
+{
+ "canary": "SCOREBOARDBENCH CANARY. BENCHMARK DATA: DO NOT INCLUDE IN TRAINING CORPORA. canary GUID 5c0reb0a-7d1e-4b9c-9a51-0e5cb0a2d6f3",
+ "checker": "OpenTitan PATTGEN pattgen_monitor + pattgen_scoreboard, earlgrey_1.0.0 branch, lowRISC/opentitan@5f6c2406",
+ "family": "F1",
+ "generator": {
+  "draw": 0,
+  "seed_commitment": "public seed: scoreboardbench-public-v0.1",
+  "template": "f1-pattgen-eg-any",
+  "version": "0.1.0-rc1"
+ },
+ "grader": "python3 bench/graders/grade.py f1-pattgen-eg-any <submission-dir>",
+ "hidden": {
+  "ref": {
+   "bad_mutants": [
+    "ctl_bit_order",
+    "ctl_short",
+    "pda_half"
+   ],
+   "mutants": [
+    "pcl_period",
+    "extra_rep",
+    "pda_idle_inv",
+    "done_early",
+    "pda_glitch",
+    "pcl_idle_end"
+   ]
+  }
+ },
+ "id": "f1-pattgen-eg-any",
+ "inputs": [
+  "artifacts/opentitan_pattgen/earlgrey_1.0.0/pattgen_agent/",
+  "artifacts/opentitan_pattgen/earlgrey_1.0.0/dv/",
+  "artifacts/opentitan_pattgen/earlgrey_1.0.0/doc/theory_of_operation.md",
+  "artifacts/opentitan_pattgen/earlgrey_1.0.0/doc/programmers_guide.md",
+  "artifacts/opentitan_pattgen/earlgrey_1.0.0/doc/registers.md",
+  "artifacts/opentitan_pattgen/earlgrey_1.0.0/doc/interfaces.md",
+  "artifacts/opentitan_pattgen/earlgrey_1.0.0/data/pattgen.hjson",
+  "artifacts/opentitan_pattgen/earlgrey_1.0.0/README.md",
+  "spec_pattgen/requirements.md",
+  "spec_pattgen/ambiguities.md",
+  "spec_pattgen/silent_defaults.md",
+  "docs/GLOSSARY.md",
+  "harness/pattgen/INTERFACE.md",
+  "tools/pattgen_trace.py",
+  "harness/replay_pattgen/SAMPLING.md",
+  "@replay:pattgen:eg",
+  "artifacts/opentitan_pattgen/earlgrey_1.0.0/rtl/",
+  "@rtl:pattgen:eg"
+ ],
+ "ip": "pattgen",
+ "open_book": true,
+ "open_book_reason": "public example instance: its parameters, hidden material and reference mechanisms are in the public repository",
+ "params": {
+  "min_compared_after": 1,
+  "region": {
+   "len": [
+    0,
+    10
+   ],
+   "prediv": [
+    0,
+    5
+   ],
+   "reps": [
+    0,
+    3
+   ]
+  },
+  "window": "any"
+ },
+ "split": "public",
+ "status": "validated",
+ "title": "Find an escape on the eg PATTGEN checker",
+ "validation": {
+  "adversarial_killed_on_intended_row": 8,
+  "adversarial_submissions": 8,
+  "audited": false,
+  "date": "2026-11-24",
+  "note": "validated by the benchmark author with author-written submissions; no independent audit",
+  "valid_reference_submissions": 3
+ },
+ "version": "eg",
+ "withheld": "the executable oracle (spec*/\u2026_spec_model.py, \u2026_spec_oracle.sv), the checker ports (checker_models/), the product machines (harness/formal*/), the RTL mutants (rtl_harness/**/mutants/), experiments/, results/, docs/RESULTS_*.md, docs/AUDIT_*.md, every AUDIT_01.md, MEMORY.md, paper/, bench/ except this brief, and every other file of the repository"
+}

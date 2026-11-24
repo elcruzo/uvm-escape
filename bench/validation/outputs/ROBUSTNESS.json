@@ -6,8 +6,8 @@
   "json_schema": true,
   "traceback": false,
   "first_failing_row": "usage",
-  "value": "usage: grade.py [--force-suspended] [--unsafe-no-sandbox] <task-id> <submission-dir>",
-  "note": "NOT GRADED: usage: grade.py [--force-suspended] [--unsafe-no-sandbox] <task-id> <submission-dir>"
+  "value": "usage: grade.py [--force-suspended] [--force-provisional] [--unsafe-no-sandbox] <task-id | instance-id> <submission-dir>",
+  "note": "NOT GRADED: usage: grade.py [--force-suspended] [--force-provisional] [--unsafe-no-sandbox] <task-id | instance-id> <submission-dir>"
  },
  {
   "case": "one argument",
@@ -16,8 +16,8 @@
   "json_schema": true,
   "traceback": false,
   "first_failing_row": "usage",
-  "value": "usage: grade.py [--force-suspended] [--unsafe-no-sandbox] <task-id> <submission-dir>",
-  "note": "NOT GRADED: usage: grade.py [--force-suspended] [--unsafe-no-sandbox] <task-id> <submission-dir>"
+  "value": "usage: grade.py [--force-suspended] [--force-provisional] [--unsafe-no-sandbox] <task-id | instance-id> <submission-dir>",
+  "note": "NOT GRADED: usage: grade.py [--force-suspended] [--force-provisional] [--unsafe-no-sandbox] <task-id | instance-id> <submission-dir>"
  },
  {
   "case": "unknown flag",
@@ -26,8 +26,8 @@
   "json_schema": true,
   "traceback": false,
   "first_failing_row": "usage",
-  "value": "usage: grade.py [--force-suspended] [--unsafe-no-sandbox] <task-id> <submission-dir>",
-  "note": "NOT GRADED: usage: grade.py [--force-suspended] [--unsafe-no-sandbox] <task-id> <submission-dir>"
+  "value": "usage: grade.py [--force-suspended] [--force-provisional] [--unsafe-no-sandbox] <task-id | instance-id> <submission-dir>",
+  "note": "NOT GRADED: usage: grade.py [--force-suspended] [--force-provisional] [--unsafe-no-sandbox] <task-id | instance-id> <submission-dir>"
  },
  {
   "case": "unknown task",
@@ -76,7 +76,7 @@
   "json_schema": true,
   "traceback": false,
   "first_failing_row": "manifest_valid",
-  "value": "FileNotFoundError: [Errno 2] No such file or directory: '/private/var/folders/sf/py0h07jn5mvdvc8nv68hsstw0000gn/T/tmpj78i8e4p/empty/manifest",
+  "value": "FileNotFoundError: [Errno 2] No such file or directory: '/private/var/folders/sf/py0h07jn5mvdvc8nv68hsstw0000gn/T/tmp6n0b84x1/empty/manifest",
   "note": "checker: OpenTitan PWM pwm_monitor + pwm_scoreboard, master, lowRISC/opentitan@d19cc6e4 (artifacts/opentitan_pwm/master)"
  },
  {

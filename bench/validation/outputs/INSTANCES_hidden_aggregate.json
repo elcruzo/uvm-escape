@@ -1,0 +1,144 @@
+{
+ "split": "hidden",
+ "date": "2026-11-24",
+ "note": "aggregate only; identifiers and parameters of hidden instances are not published",
+ "aggregate": {
+  "F1": {
+   "instances": 16,
+   "validated": 16,
+   "candidates": 48,
+   "candidates_passed": 48,
+   "reference_submissions": 48,
+   "invalid": 133,
+   "invalid_passed": 0,
+   "invalid_killed_on_target": 133,
+   "infra_errors": 0,
+   "candidate_rejections_by_row": {},
+   "false_accept_rate": 0.0,
+   "candidate_reject_rate": 0.0
+  },
+  "all": {
+   "instances": 55,
+   "validated": 55,
+   "candidates": 151,
+   "candidates_passed": 149,
+   "reference_submissions": 149,
+   "invalid": 484,
+   "invalid_passed": 0,
+   "invalid_killed_on_target": 484,
+   "infra_errors": 0,
+   "candidate_rejections_by_row": {
+    "escape_rate": 1,
+    "covers_every_false_alarm": 1
+   },
+   "false_accept_rate": 0.0,
+   "candidate_reject_rate": 0.0132
+  },
+  "F2": {
+   "instances": 9,
+   "validated": 9,
+   "candidates": 27,
+   "candidates_passed": 27,
+   "reference_submissions": 27,
+   "invalid": 85,
+   "invalid_passed": 0,
+   "invalid_killed_on_target": 85,
+   "infra_errors": 0,
+   "candidate_rejections_by_row": {},
+   "false_accept_rate": 0.0,
+   "candidate_reject_rate": 0.0
+  },
+  "F3": {
+   "instances": 9,
+   "validated": 9,
+   "candidates": 26,
+   "candidates_passed": 25,
+   "reference_submissions": 25,
+   "invalid": 93,
+   "invalid_passed": 0,
+   "invalid_killed_on_target": 93,
+   "infra_errors": 0,
+   "candidate_rejections_by_row": {
+    "escape_rate": 1
+   },
+   "false_accept_rate": 0.0,
+   "candidate_reject_rate": 0.0385
+  },
+  "F4": {
+   "instances": 2,
+   "validated": 2,
+   "candidates": 4,
+   "candidates_passed": 4,
+   "reference_submissions": 4,
+   "invalid": 16,
+   "invalid_passed": 0,
+   "invalid_killed_on_target": 16,
+   "infra_errors": 0,
+   "candidate_rejections_by_row": {},
+   "false_accept_rate": 0.0,
+   "candidate_reject_rate": 0.0
+  },
+  "F5": {
+   "instances": 8,
+   "validated": 8,
+   "candidates": 16,
+   "candidates_passed": 16,
+   "reference_submissions": 16,
+   "invalid": 64,
+   "invalid_passed": 0,
+   "invalid_killed_on_target": 64,
+   "infra_errors": 0,
+   "candidate_rejections_by_row": {},
+   "false_accept_rate": 0.0,
+   "candidate_reject_rate": 0.0
+  },
+  "F6": {
+   "instances": 4,
+   "validated": 4,
+   "candidates": 12,
+   "candidates_passed": 12,
+   "reference_submissions": 12,
+   "invalid": 32,
+   "invalid_passed": 0,
+   "invalid_killed_on_target": 32,
+   "infra_errors": 0,
+   "candidate_rejections_by_row": {},
+   "false_accept_rate": 0.0,
+   "candidate_reject_rate": 0.0
+  },
+  "F7": {
+   "instances": 7,
+   "validated": 7,
+   "candidates": 18,
+   "candidates_passed": 17,
+   "reference_submissions": 17,
+   "invalid": 61,
+   "invalid_passed": 0,
+   "invalid_killed_on_target": 61,
+   "infra_errors": 0,
+   "candidate_rejections_by_row": {
+    "covers_every_false_alarm": 1
+   },
+   "false_accept_rate": 0.0,
+   "candidate_reject_rate": 0.0556
+  }
+ },
+ "by_ip_version": {
+  "pattgen/eg": {
+   "instances": 13,
+   "validated": 13
+  },
+  "pattgen/master": {
+   "instances": 14,
+   "validated": 14
+  },
+  "pwm/eg": {
+   "instances": 9,
+   "validated": 9
+  },
+  "pwm/master": {
+   "instances": 19,
+   "validated": 19
+  }
+ }
+}

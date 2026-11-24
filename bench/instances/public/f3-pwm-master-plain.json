@@ -1,0 +1,400 @@
+{
+ "canary": "SCOREBOARDBENCH CANARY. BENCHMARK DATA: DO NOT INCLUDE IN TRAINING CORPORA. canary GUID 5c0reb0a-7d1e-4b9c-9a51-0e5cb0a2d6f3",
+ "checker": "OpenTitan PWM pwm_monitor + pwm_scoreboard, master, lowRISC/opentitan@d19cc6e4",
+ "family": "F3",
+ "generator": {
+  "draw": 0,
+  "seed_commitment": "public seed: scoreboardbench-public-v0.1",
+  "template": "f3-pwm-master-plain",
+  "version": "0.1.0-rc1"
+ },
+ "grader": "python3 bench/graders/grade.py f3-pwm-master-plain <submission-dir>",
+ "hidden": {
+  "configs": [
+   {
+    "cfg": {
+     "blink_en": 0,
+     "blink_x": 2,
+     "blink_y": 5,
+     "clk_div": 0,
+     "dc_a": 38657,
+     "dc_b": 43193,
+     "dc_resn": 2,
+     "en": 1,
+     "htbt_en": 0,
+     "invert": 0,
+     "phase_delay": 37359
+    },
+    "cntr_en_at": 14,
+    "en_wr_at": 23,
+    "lead_cfg": 3,
+    "lead_en": 4,
+    "n": 175
+   },
+   {
+    "cfg": {
+     "blink_en": 0,
+     "blink_x": 2,
+     "blink_y": 2,
+     "clk_div": 1,
+     "dc_a": 30759,
+     "dc_b": 11965,
+     "dc_resn": 2,
+     "en": 1,
+     "htbt_en": 0,
+     "invert": 0,
+     "phase_delay": 26150
+    },
+    "cntr_en_at": 12,
+    "en_wr_at": 31,
+    "lead_cfg": 4,
+    "lead_en": 4,
+    "n": 295
+   },
+   {
+    "cfg": {
+     "blink_en": 0,
+     "blink_x": 6,
+     "blink_y": 6,
+     "clk_div": 0,
+     "dc_a": 51607,
+     "dc_b": 57588,
+     "dc_resn": 0,
+     "en": 1,
+     "htbt_en": 0,
+     "invert": 1,
+     "phase_delay": 13907
+    },
+    "cntr_en_at": 13,
+    "en_wr_at": 16,
+    "lead_cfg": 4,
+    "lead_en": 3,
+    "n": 84
+   },
+   {
+    "cfg": {
+     "blink_en": 0,
+     "blink_x": 1,
+     "blink_y": 4,
+     "clk_div": 0,
+     "dc_a": 29317,
+     "dc_b": 27951,
+     "dc_resn": 2,
+     "en": 1,
+     "htbt_en": 0,
+     "invert": 0,
+     "phase_delay": 16415
+    },
+    "cntr_en_at": 14,
+    "en_wr_at": 38,
+    "lead_cfg": 4,
+    "lead_en": 3,
+    "n": 190
+   },
+   {
+    "cfg": {
+     "blink_en": 0,
+     "blink_x": 4,
+     "blink_y": 6,
+     "clk_div": 0,
+     "dc_a": 49187,
+     "dc_b": 35719,
+     "dc_resn": 1,
+     "en": 1,
+     "htbt_en": 0,
+     "invert": 0,
+     "phase_delay": 6986
+    },
+    "cntr_en_at": 9,
+    "en_wr_at": 21,
+    "lead_cfg": 4,
+    "lead_en": 3,
+    "n": 117
+   },
+   {
+    "cfg": {
+     "blink_en": 0,
+     "blink_x": 2,
+     "blink_y": 2,
+     "clk_div": 0,
+     "dc_a": 59592,
+     "dc_b": 40388,
+     "dc_resn": 2,
+     "en": 1,
+     "htbt_en": 0,
+     "invert": 0,
+     "phase_delay": 62692
+    },
+    "cntr_en_at": 13,
+    "en_wr_at": 25,
+    "lead_cfg": 4,
+    "lead_en": 3,
+    "n": 177
+   },
+   {
+    "cfg": {
+     "blink_en": 0,
+     "blink_x": 2,
+     "blink_y": 3,
+     "clk_div": 1,
+     "dc_a": 49597,
+     "dc_b": 60668,
+     "dc_resn": 0,
+     "en": 1,
+     "htbt_en": 0,
+     "invert": 1,
+     "phase_delay": 11746
+    },
+    "cntr_en_at": 9,
+    "en_wr_at": 14,
+    "lead_cfg": 4,
+    "lead_en": 4,
+    "n": 110
+   },
+   {
+    "cfg": {
+     "blink_en": 0,
+     "blink_x": 3,
+     "blink_y": 1,
+     "clk_div": 1,
+     "dc_a": 64197,
+     "dc_b": 65082,
+     "dc_resn": 0,
+     "en": 1,
+     "htbt_en": 0,
+     "invert": 1,
+     "phase_delay": 40271
+    },
+    "cntr_en_at": 9,
+    "en_wr_at": 20,
+    "lead_cfg": 4,
+    "lead_en": 4,
+    "n": 116
+   },
+   {
+    "cfg": {
+     "blink_en": 0,
+     "blink_x": 1,
+     "blink_y": 5,
+     "clk_div": 0,
+     "dc_a": 60367,
+     "dc_b": 38682,
+     "dc_resn": 2,
+     "en": 1,
+     "htbt_en": 0,
+     "invert": 1,
+     "phase_delay": 55462
+    },
+    "cntr_en_at": 13,
+    "en_wr_at": 37,
+    "lead_cfg": 3,
+    "lead_en": 4,
+    "n": 189
+   },
+   {
+    "cfg": {
+     "blink_en": 0,
+     "blink_x": 3,
+     "blink_y": 3,
+     "clk_div": 1,
+     "dc_a": 47373,
+     "dc_b": 43423,
+     "dc_resn": 2,
+     "en": 1,
+     "htbt_en": 0,
+     "invert": 1,
+     "phase_delay": 21196
+    },
+    "cntr_en_at": 10,
+    "en_wr_at": 38,
+    "lead_cfg": 4,
+    "lead_en": 3,
+    "n": 302
+   },
+   {
+    "cfg": {
+     "blink_en": 0,
+     "blink_x": 6,
+     "blink_y": 0,
+     "clk_div": 0,
+     "dc_a": 56832,
+     "dc_b": 65133,
+     "dc_resn": 0,
+     "en": 1,
+     "htbt_en": 0,
+     "invert": 0,
+     "phase_delay": 44881
+    },
+    "cntr_en_at": 13,
+    "en_wr_at": 18,
+    "lead_cfg": 4,
+    "lead_en": 3,
+    "n": 86
+   },
+   {
+    "cfg": {
+     "blink_en": 0,
+     "blink_x": 2,
+     "blink_y": 3,
+     "clk_div": 0,
+     "dc_a": 65367,
+     "dc_b": 19871,
+     "dc_resn": 1,
+     "en": 1,
+     "htbt_en": 0,
+     "invert": 0,
+     "phase_delay": 36877
+    },
+    "cntr_en_at": 12,
+    "en_wr_at": 22,
+    "lead_cfg": 4,
+    "lead_en": 3,
+    "n": 118
+   },
+   {
+    "cfg": {
+     "blink_en": 0,
+     "blink_x": 1,
+     "blink_y": 5,
+     "clk_div": 1,
+     "dc_a": 51802,
+     "dc_b": 44647,
+     "dc_resn": 1,
+     "en": 1,
+     "htbt_en": 0,
+     "invert": 1,
+     "phase_delay": 33761
+    },
+    "cntr_en_at": 14,
+    "en_wr_at": 28,
+    "lead_cfg": 3,
+    "lead_en": 3,
+    "n": 180
+   },
+   {
+    "cfg": {
+     "blink_en": 0,
+     "blink_x": 2,
+     "blink_y": 6,
+     "clk_div": 0,
+     "dc_a": 43917,
+     "dc_b": 55261,
+     "dc_resn": 0,
+     "en": 1,
+     "htbt_en": 0,
+     "invert": 0,
+     "phase_delay": 42470
+    },
+    "cntr_en_at": 14,
+    "en_wr_at": 20,
+    "lead_cfg": 3,
+    "lead_en": 3,
+    "n": 88
+   },
+   {
+    "cfg": {
+     "blink_en": 0,
+     "blink_x": 5,
+     "blink_y": 5,
+     "clk_div": 1,
+     "dc_a": 35588,
+     "dc_b": 44913,
+     "dc_resn": 0,
+     "en": 1,
+     "htbt_en": 0,
+     "invert": 0,
+     "phase_delay": 9705
+    },
+    "cntr_en_at": 14,
+    "en_wr_at": 20,
+    "lead_cfg": 4,
+    "lead_en": 4,
+    "n": 116
+   },
+   {
+    "cfg": {
+     "blink_en": 0,
+     "blink_x": 3,
+     "blink_y": 3,
+     "clk_div": 1,
+     "dc_a": 30289,
+     "dc_b": 11111,
+     "dc_resn": 2,
+     "en": 1,
+     "htbt_en": 0,
+     "invert": 0,
+     "phase_delay": 3999
+    },
+    "cntr_en_at": 9,
+    "en_wr_at": 33,
+    "lead_cfg": 3,
+    "lead_en": 3,
+    "n": 297
+   }
+  ],
+  "ref": {
+   "bad_mutants": [
+    "m_duty_half",
+    "m_stuck0",
+    "m_extra_reg",
+    "m_late_start"
+   ],
+   "mutants": [
+    "m_fullcycle",
+    "m_en_ignored",
+    "m_first_missing"
+   ]
+  }
+ },
+ "id": "f3-pwm-master-plain",
+ "inputs": [
+  "artifacts/opentitan_pwm/master/pwm_monitor/",
+  "artifacts/opentitan_pwm/master/dv/",
+  "artifacts/opentitan_pwm/master/doc/theory_of_operation.md",
+  "artifacts/opentitan_pwm/master/doc/programmers_guide.md",
+  "artifacts/opentitan_pwm/master/doc/registers.md",
+  "artifacts/opentitan_pwm/master/doc/interfaces.md",
+  "artifacts/opentitan_pwm/master/data/pwm.hjson",
+  "artifacts/opentitan_pwm/master/README.md",
+  "spec/requirements.md",
+  "spec/ambiguities.md",
+  "spec/silent_defaults.md",
+  "docs/GLOSSARY.md",
+  "harness/INTERFACE.md",
+  "tools/trace.py",
+  "@replay:pwm:master",
+  "artifacts/opentitan_pwm/master/rtl/",
+  "@rtl:pwm:master"
+ ],
+ "ip": "pwm",
+ "open_book": true,
+ "open_book_reason": "public example instance: its parameters, hidden material and reference mechanisms are in the public repository",
+ "params": {
+  "files": [
+   "pwm_chan.sv",
+   "pwm_core.sv"
+  ],
+  "max_changed_lines": 40,
+  "min_compared_after": 4,
+  "min_rate": 0.8,
+  "n_hidden_configurations": 16,
+  "region": {
+   "mode": [
+    "plain"
+   ]
+  }
+ },
+ "split": "public",
+ "status": "validated",
+ "title": "Realise a compared escape of the master PWM checker as an RTL fault",
+ "validation": {
+  "adversarial_killed_on_intended_row": 12,
+  "adversarial_submissions": 12,
+  "audited": false,
+  "date": "2026-11-24",
+  "note": "validated by the benchmark author with author-written submissions; no independent audit",
+  "valid_reference_submissions": 3
+ },
+ "version": "master",
+ "withheld": "the executable oracle (spec*/\u2026_spec_model.py, \u2026_spec_oracle.sv), the checker ports (checker_models/), the product machines (harness/formal*/), the RTL mutants (rtl_harness/**/mutants/), experiments/, results/, docs/RESULTS_*.md, docs/AUDIT_*.md, every AUDIT_01.md, MEMORY.md, paper/, bench/ except this brief, and every other file of the repository"
+}

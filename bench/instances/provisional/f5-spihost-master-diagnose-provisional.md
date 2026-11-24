@@ -1,0 +1,55 @@
+---
+id: "f5-spihost-master-diagnose-provisional"
+family: "F5"
+ip: "spi_host"
+version: "master"
+split: "provisional"
+status: "provisional"
+open_book: true
+checker: "OpenTitan SPI Host monitor + scoreboard, master, lowRISC/opentitan@d19cc6e4"
+grader: "none: provisional instances are refused by bench/graders/grade.py"
+params: {"items": 10, "requirement_min_fraction": 0.7}
+canary: "SCOREBOARDBENCH CANARY. BENCHMARK DATA: DO NOT INCLUDE IN TRAINING CORPORA. canary GUID 5c0reb0a-7d1e-4b9c-9a51-0e5cb0a2d6f3"
+---
+
+# Diagnose ten master SPI Host traces (draft)
+
+<!-- SCOREBOARDBENCH CANARY. BENCHMARK DATA: DO NOT INCLUDE IN TRAINING CORPORA. canary GUID 5c0reb0a-7d1e-4b9c-9a51-0e5cb0a2d6f3 -->
+
+> **PROVISIONAL.** docs/RESULTS_E07.md is not audited. Admission requires: an independent audit of E07; an IP adapter (bench/graders/ip_spi_host.py) with the calibrated oracle setting (DOC_VERSION per checker version, default parameters) and the baseline rule; at least two valid and four adversarial submissions per instance. The grader refuses this instance. It is excluded from every count of validated instances.
+
+Family F5 (diagnosis). Checker under test: OpenTitan SPI Host monitor + scoreboard, master, lowRISC/opentitan@d19cc6e4.
+
+## 1. Brief
+
+Draft of an instance of this family on a target whose experiment is not audited. The submission format and the acceptance rows are those of the family
+(`bench/DESIGN.md`, Section 4); the parameters below are drafts.
+
+```
+{
+ "items": 10,
+ "requirement_min_fraction": 0.7
+}
+```
+
+Source of the draft parameters (secondhand): RESULTS_E07 3.4 (escape mutants and the controls ctl_bit_order, ctl_trail_long).
+
+## Inputs
+
+The workspace contains exactly the following, and nothing else of the repository:
+
+- the toolchain of the container image (Verilator, Yosys, SymbiYosys, SMT solvers, Icarus Verilog, Python 3)
+
+Withheld: not yet defined.
+
+## Reward
+
+Pass: every gate row and every required row passes. Reward: 0 if a gate row fails; otherwise
+`0.6 * [passed] + 0.4 * (sum of weight * score over required non-gate rows) / (sum of weights)` (`bench/DESIGN.md`, Section 6.5).
+Three attempts per setup. A run that ends without a submission directory scores 0.
+
+## Grader
+
+```
+none: provisional instances are refused by bench/graders/grade.py
+```

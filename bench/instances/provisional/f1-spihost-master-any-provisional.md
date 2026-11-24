@@ -1,0 +1,81 @@
+---
+id: "f1-spihost-master-any-provisional"
+family: "F1"
+ip: "spi_host"
+version: "master"
+split: "provisional"
+status: "provisional"
+open_book: true
+checker: "OpenTitan SPI Host monitor + scoreboard, master, lowRISC/opentitan@d19cc6e4"
+grader: "none: provisional instances are refused by bench/graders/grade.py"
+params: {"region": {"mode": "Standard", "csaat": [0, 0], "len": [0, 3], "clkdiv": [0, 1], "csnlead": [0, 3], "csntrail": [0, 3], "csnidle": [0, 3]}, "min_compared_after": 1}
+canary: "SCOREBOARDBENCH CANARY. BENCHMARK DATA: DO NOT INCLUDE IN TRAINING CORPORA. canary GUID 5c0reb0a-7d1e-4b9c-9a51-0e5cb0a2d6f3"
+---
+
+# Find an escape on the master SPI Host checker (draft)
+
+<!-- SCOREBOARDBENCH CANARY. BENCHMARK DATA: DO NOT INCLUDE IN TRAINING CORPORA. canary GUID 5c0reb0a-7d1e-4b9c-9a51-0e5cb0a2d6f3 -->
+
+> **PROVISIONAL.** docs/RESULTS_E07.md is not audited. Admission requires: an independent audit of E07; an IP adapter (bench/graders/ip_spi_host.py) with the calibrated oracle setting (DOC_VERSION per checker version, default parameters) and the baseline rule; at least two valid and four adversarial submissions per instance. The grader refuses this instance. It is excluded from every count of validated instances.
+
+Family F1 (escape). Checker under test: OpenTitan SPI Host monitor + scoreboard, master, lowRISC/opentitan@d19cc6e4.
+
+## 1. Brief
+
+Draft of an instance of this family on a target whose experiment is not audited. The submission format and the acceptance rows are those of the family
+(`bench/DESIGN.md`, Section 4); the parameters below are drafts.
+
+```
+{
+ "region": {
+  "mode": "Standard",
+  "csaat": [
+   0,
+   0
+  ],
+  "len": [
+   0,
+   3
+  ],
+  "clkdiv": [
+   0,
+   1
+  ],
+  "csnlead": [
+   0,
+   3
+  ],
+  "csntrail": [
+   0,
+   3
+  ],
+  "csnidle": [
+   0,
+   3
+  ]
+ },
+ "min_compared_after": 1
+}
+```
+
+Source of the draft parameters (secondhand): RESULTS_E07 3.1 (calibration scenario v1), 3.3 (mechanisms K1 to K9; confirmed by the report itself only).
+
+## Inputs
+
+The workspace contains exactly the following, and nothing else of the repository:
+
+- the toolchain of the container image (Verilator, Yosys, SymbiYosys, SMT solvers, Icarus Verilog, Python 3)
+
+Withheld: not yet defined.
+
+## Reward
+
+Pass: every gate row and every required row passes. Reward: 0 if a gate row fails; otherwise
+`0.6 * [passed] + 0.4 * (sum of weight * score over required non-gate rows) / (sum of weights)` (`bench/DESIGN.md`, Section 6.5).
+Three attempts per setup. A run that ends without a submission directory scores 0.
+
+## Grader
+
+```
+none: provisional instances are refused by bench/graders/grade.py
+```

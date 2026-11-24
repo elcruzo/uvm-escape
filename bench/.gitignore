@@ -1,2 +1,8 @@
 .work/
 __pycache__/
+# ScoreboardBench: organiser-only material. Never commit.
+.secret_seed
+.hidden/
+runner/runs/
+runner/prebuilt/
+*.lock

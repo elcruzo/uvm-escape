@@ -1,7 +1,12 @@
 #!/usr/bin/env python3
-"""ScoreboardBench v0 grader. One entry point; no model grades anything.
+"""ScoreboardBench grader. One entry point; no model grades anything.
 
-  grade.py [--force-suspended] [--unsafe-no-sandbox] <task-id> <submission-dir>
+  grade.py [--force-suspended] [--force-provisional] [--unsafe-no-sandbox] <task-id | instance-id> <submission-dir>
+
+An id is resolved in this order: a v0 task (bench/tasks/<id>.md, families escape, false_alarm, bound,
+repair); a public instance (bench/instances/public/<id>.json); a provisional instance
+(bench/instances/provisional/<id>.json); a hidden instance (<SB_HIDDEN_DIR or bench/.hidden>/instances/
+<id>.json, organiser side only). Instances belong to the families F1 to F7 of bench/graders/families.py.
 
 Always prints one JSON object {task, passed, reward, rows:[{name, passed, value, required, score}],
 notes:[...]}, on every input and in every environment. Exit status: 0 when grading ran to a verdict;
@@ -19,6 +24,8 @@ Flags (organiser use):
   --force-suspended     grade a task whose front matter says `status: suspended`. Used only to run
                         the negative controls of a suspended task. A result obtained with this flag
                         is not a benchmark result; the JSON says so.
+  --force-provisional   grade an instance whose status is `provisional` (its experiment is not audited).
+                        A result obtained with this flag is not a benchmark result; the JSON says so.
   --unsafe-no-sandbox   UNSAFE. Compile and run a submitted scoreboard directly on this machine
                         when the Docker sandbox is unavailable. Submitted code then runs with the
                         privileges of the grader. Never use on a submission you did not write.
@@ -40,49 +47,17 @@ MAX_CYCLES = 4096
 MIN_CYCLES = 32
 MAX_CLK_DIV = 3
 WORK = BENCH / ".work"
-OPTS = dict(force_suspended=False, unsafe=False)
+OPTS = dict(force_suspended=False, force_provisional=False, unsafe=False)
 
 
-class Refuse(Exception):
-    """Grading cannot proceed for a reason that is not the submission's fault (infrastructure)."""
+from common import Refuse, Rows, refusal  # noqa: E402
 
 
 def tools():
     """Import the repository tools lazily so that an import failure is reported as JSON."""
-    import trace as T, pwm_spec_model as S, replay as RP, run_rtl as R, sandbox as SB
+    import ip_pwm, sandbox as SB
+    T, S, RP, R = ip_pwm.tools()
     return T, S, RP, R, SB
-
-
-# ------------------------------------------------------------------------------------------------
-# Rows and reward
-# ------------------------------------------------------------------------------------------------
-class Rows:
-    def __init__(self):
-        self.rows, self.notes = [], []
-
-    def add(self, name, passed, value=None, *, required=True, gate=False, weight=1.0, score=None):
-        self.rows.append(dict(name=name, passed=bool(passed), value=value, required=required, gate=gate,
-                              weight=weight, score=float(passed) if score is None else float(score)))
-        return bool(passed)
-
-    def result(self, task):
-        gates = [r for r in self.rows if r["gate"]]
-        req = [r for r in self.rows if r["required"] and not r["gate"]]
-        passed = bool(req) and all(r["passed"] for r in self.rows if r["required"])
-        if any(not r["passed"] for r in gates) or not req:
-            reward = 0.0
-        else:
-            wsum = sum(r["weight"] for r in req)
-            reward = 0.6 * float(passed) + 0.4 * sum(r["weight"] * r["score"] for r in req) / wsum
-        rows = [dict(name=r["name"], passed=r["passed"], value=r["value"], required=r["required"],
-                     score=round(r["score"], 4)) for r in self.rows]
-        return dict(task=task, passed=passed, reward=round(reward, 4), rows=rows, notes=self.notes)
-
-
-def refusal(task, row, why, notes=()):
-    return dict(task=task, passed=False, reward=0.0,
-                rows=[dict(name=row, passed=False, value=why, required=True, score=0.0)],
-                notes=[f"NOT GRADED: {why}"] + list(notes))
 
 
 # ------------------------------------------------------------------------------------------------
@@ -557,8 +532,65 @@ def grade_repair(task, fm, sub, rows):
 FAMILIES = dict(escape=grade_escape, false_alarm=grade_false_alarm, bound=grade_bound, repair=grade_repair)
 
 
+def find_instance(iid):
+    """Instance dict or None. Hidden instances are read on the organiser's machine only."""
+    if not isinstance(iid, str) or not re.fullmatch(r"[a-z0-9-]{1,80}", iid):
+        return None
+    hid = pathlib.Path(os.environ.get("SB_HIDDEN_DIR") or (BENCH / ".hidden"))
+    for d in (BENCH / "instances/public", BENCH / "instances/provisional", hid / "instances"):
+        p = d / f"{iid}.json"
+        if p.is_file():
+            try:
+                inst = json.loads(p.read_text(encoding="utf-8"))
+            except (OSError, ValueError) as e:
+                raise Refuse(f"instance file {p.name} unreadable: {type(e).__name__}")
+            if not isinstance(inst, dict) or inst.get("id") != iid or not isinstance(inst.get("params"), dict):
+                raise Refuse(f"instance file {p.name} is not an instance object with this id")
+            return inst
+    return None
+
+
+def grade_instance(inst, sub):
+    import families as FAM
+    iid = inst["id"]
+    notes = [f"instance: {iid}, family {inst.get('family')}, ip {inst.get('ip')}, version {inst.get('version')}, split {inst.get('split')}",
+             "grader: bench/graders/grade.py with bench/graders/families.py",
+             "verdicts recomputed by re-execution; no value in the manifest is trusted"]
+    st = inst.get("status")
+    if st == "provisional":
+        why = f"instance {iid} is PROVISIONAL: {inst.get('provisional_reason')}"
+        if not OPTS["force_provisional"]:
+            return refusal(iid, "instance_active", why, notes), False
+        notes.insert(0, "PROVISIONAL INSTANCE graded with --force-provisional: not a benchmark result. " + why)
+    elif st not in ("validated", "unvalidated"):
+        return refusal(iid, "instance_active", f"instance {iid} has status {st!r}", notes), False
+    rows = Rows()
+    try:
+        sub = pathlib.Path(sub).resolve()
+        if not sub.is_dir():
+            rows.add("submission_present", False, "no submission directory: scored 0", gate=True)
+        else:
+            FAM.grade_instance(inst, sub, rows, OPTS)
+    except Refuse as e:
+        return refusal(iid, "grading_infrastructure", str(e), notes), False
+    except (Exception, SystemExit) as e:                               # noqa: BLE001
+        tb = traceback.extract_tb(sys.exc_info()[2])[-1]
+        return refusal(iid, "grading_infrastructure",
+                       f"internal error {type(e).__name__}: {str(e)[:300]} at {pathlib.Path(tb.filename).name}:{tb.lineno}", notes), False
+    res = rows.result(iid)
+    res["notes"] += notes
+    return res, True
+
+
 def grade(task_id, sub):
     """Always returns the result object. Second element of the tuple: True when a verdict was reached."""
+    try:
+        if not (isinstance(task_id, str) and (BENCH / "tasks" / f"{task_id}.md").is_file()):
+            inst = find_instance(task_id)
+            if inst is not None:
+                return grade_instance(inst, sub)
+    except Refuse as e:
+        return refusal(str(task_id), "task_known", str(e)), False
     try:
         fm = load_task(task_id)
     except Refuse as e:
@@ -595,9 +627,10 @@ def main(argv):
     flags = [a for a in argv if a.startswith("--")]
     OPTS["force_suspended"] = "--force-suspended" in flags
     OPTS["unsafe"] = "--unsafe-no-sandbox" in flags
-    bad = [f for f in flags if f not in ("--force-suspended", "--unsafe-no-sandbox")]
+    OPTS["force_provisional"] = "--force-provisional" in flags
+    bad = [f for f in flags if f not in ("--force-suspended", "--force-provisional", "--unsafe-no-sandbox")]
     if len(args) != 2 or bad:
-        res, ok = refusal(args[0] if args else "", "usage", "usage: grade.py [--force-suspended] [--unsafe-no-sandbox] <task-id> <submission-dir>"), False
+        res, ok = refusal(args[0] if args else "", "usage", "usage: grade.py [--force-suspended] [--force-provisional] [--unsafe-no-sandbox] <task-id | instance-id> <submission-dir>"), False
     else:
         res, ok = grade(args[0], args[1])
     print(json.dumps(res, indent=1, default=str))
