@@ -11,7 +11,9 @@ import pathlib, re, sys
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import trace as T  # noqa: E402
 
-WANT = T.CFG_KEYS + ["cntr_en", "start_cntr", "pwm", "rst_n", "clk", "spec_viol", "chk_err"]
+WANT = T.CFG_KEYS + ["cntr_en", "start_cntr", "pwm", "rst_n", "clk", "spec_viol", "chk_err",
+                     "en_tl", "cntr_en_tl", "silent_viol", "t", "en", "en_q",
+                     "en_wr_at", "cntr_at", "skew_c", "skew_e"]
 
 
 def parse(path):
@@ -48,6 +50,9 @@ def parse(path):
         elif ln[0] in "01xz" and ln[1:] in ids:
             vals[ids[ln[1:]]] = int(ln[0] == "1")
     flush()
+    # smtbmc ends the file with a repeated final time marker; drop the duplicated last sample.
+    if len(samples) >= 2 and "t" in samples[-1] and samples[-1]["t"] == samples[-2].get("t") and samples[-1]["t"] != 255:
+        samples.pop()
     return samples
 
 
@@ -55,8 +60,13 @@ def convert(vcd, out=None):
     s = [x for x in parse(vcd) if "pwm" in x]
     s = [x for x in s if x.get("rst_n", 1)]
     cfg = {k: s[-1].get(k, T.CFG_DEFAULT[k]) for k in T.CFG_KEYS}
+    v2 = any("en_tl" in x for x in s)          # conf_top2 witness: en is a per-cycle signal
     cfg["en"] = 1
-    tr = T.Trace(cfg, [(x.get("cntr_en", 0), x.get("start_cntr", 0), x.get("pwm", 0)) for x in s])
+    if v2:
+        tr = T.Trace(cfg, [(x.get("cntr_en", 0), x.get("start_cntr", 0), x.get("pwm", 0), x.get("en", 0),
+                            x.get("en_tl", 0), x.get("cntr_en_tl", 0)) for x in s])
+    else:
+        tr = T.Trace(cfg, [(x.get("cntr_en", 0), x.get("start_cntr", 0), x.get("pwm", 0)) for x in s])
     if out: T.write(out, tr)
     return tr, s
 

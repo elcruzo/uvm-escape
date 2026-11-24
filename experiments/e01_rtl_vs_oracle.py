@@ -3,7 +3,9 @@
 
 For random configurations, simulate pwm_core (Verilator) and ask the oracle which requirements the
 RTL trace violates. Expected outcome if both are right: no violations. Every violation is triaged
-as RTL defect / oracle over-constraint / documentation ambiguity.
+as RTL defect / oracle over-constraint / documentation ambiguity. With the two-layer oracle
+(spec/ revision 2) only specification violations count; deviations from specification-silent
+defaults are tallied separately.
 
   e01_rtl_vs_oracle.py --variant master|eg --order v1|v2 --n 300 --seed 1 [--out results/...json]
 
@@ -37,7 +39,7 @@ def main():
     a = ap.parse_args()
     rng = random.Random(a.seed)
     params = {k: int(v, 0) for k, v in (x.split('=') for x in a.param)}
-    by_req, by_mode, fails = collections.Counter(), collections.Counter(), []
+    by_req, by_mode, fails, by_silent = collections.Counter(), collections.Counter(), [], collections.Counter()
     for i in range(a.n):
         cfg, mode = rand_cfg(rng)
         period = (cfg["clk_div"] + 1) << (min(cfg["dc_resn"], 6) + 1)
@@ -47,15 +49,17 @@ def main():
         tr = R.run(cfg, n_cycles, cntr_at, a.variant, en_wr_at=wr_at)
         if a.order == "v1":           # v1 traces: en is static; drop the 4th column
             tr = T.Trace(tr.cfg, [c[:3] for c in tr.cycles])
-        reqs, first = S.judge_trace(tr, **params)
+        reqs, silent, first, first_silent = S.judge_trace(tr, **params)
         by_mode[mode, bool(reqs)] += 1
         for r in reqs:
             by_req[r] += 1
+        for r in silent:
+            by_silent[r] += 1
         if reqs:
             fails.append(dict(cfg=cfg, mode=mode, cntr_en_at=cntr_at, en_wr_at=wr_at,
                               n_cycles=n_cycles, reqs=reqs, first_cycle=first))
     summary = dict(oracle_params=params, variant=a.variant, order=a.order, n=a.n, seed=a.seed, n_violating=len(fails),
-                   by_requirement=dict(by_req.most_common()),
+                   by_requirement=dict(by_req.most_common()), runs_with_silent_default_deviation=dict(by_silent.most_common()),
                    by_mode={f"{m}:{'viol' if v else 'ok'}": k for (m, v), k in sorted(by_mode.items())})
     print(json.dumps(summary, indent=1))
     if a.out:

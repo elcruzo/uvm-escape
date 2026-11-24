@@ -46,7 +46,8 @@ def run(name, tr, version="master", expect=None):
     T.write(p, tr) if len(tr.cycles[0]) == 3 else write_n(p, tr)
     r = replay.run(p, version)
     ok = expect is None or r["verdict"] == expect
-    print(f"{'PASS' if ok else 'FAIL'} {name:34s} {r['verdict']:7s} items={r.get('n_items')} "
+    tag = ("PASS" if ok else "FAIL") if expect else ("ESCAPE" if name.endswith("_bad") and r["verdict"] == "ACCEPT" else "INFO")
+    print(f"{tag:6s} {name:34s} {r['verdict']:7s} items={r.get('n_items')} "
           f"compared={r.get('n_compared')} ignored={r.get('n_ignored')} {r.get('reports', [])[:1]}")
     return ok
 
@@ -63,6 +64,7 @@ def rtl(cfg, n=600, variant="master"):
                     "--out", str(out), "--n-cycles", str(n)] + [f"{k}={v}" for k, v in cfg.items()],
                    check=True, capture_output=True)
     cfg_, cyc = replay.read_trace(out)
+    out.unlink()
     return T.Trace(cfg_, cyc)
 
 
@@ -81,18 +83,22 @@ if __name__ == "__main__":
             dict(blink_en=1, dc_a=0x2000, dc_b=0xa000, blink_x=9, blink_y=7),
             dict(blink_en=1, htbt_en=1, dc_a=0x1000, dc_b=0x8000, blink_x=7, blink_y=0x0fff),
             dict(en=0),
-            # eg's checker never compares when BLINK_PARAM.X == 0 (see README); these keep the
+            # eg's checker never compares when BLINK_PARAM.X == 0 (see replay.py docstring); these keep the
             # non-blink waveform but make X != 0 so that eg actually checks.
             dict(blink_x=5), dict(blink_x=5, clk_div=2, dc_resn=4, dc_a=0x3000),
             dict(blink_x=5, invert=1, dc_a=0xc000), dict(blink_x=5, phase_delay=0x4000, dc_a=0x2000)]
     for c in cfgs:
         name = f"rtl_{version}_" + ("_".join(f"{k}{v:x}" for k, v in c.items()) or "default")
         tr = rtl(c, 900, version)
-        allok &= run(name, tr, version, None)
+        allok &= run(name, tr, version, "ACCEPT")  # real RTL must be accepted
         bad, at = perturb(tr)
         if bad is not None:
-            # In blink/heartbeat mode the checker may legitimately never compare (see README),
+            # In blink/heartbeat mode the checker may legitimately never compare (see replay.py docstring),
             # so a REJECT is only required when the clean trace had compared items.
             clean = replay.run(VD / f"{name}.txt", version)
-            allok &= run(name + "_bad", bad, version, "REJECT" if clean["n_compared"] else None)
+            # For eg, the original checker also skips items whose period differs from the prediction
+            # and items in its blink settle window, so a perturbation can legitimately escape;
+            # those are reported (ESCAPE) rather than counted as harness failures.
+            exp = "REJECT" if clean["n_compared"] and version == "master" else None
+            allok &= run(name + "_bad", bad, version, exp)
     print("ALL OK" if allok else "SOME FAILED")

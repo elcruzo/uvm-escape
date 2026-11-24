@@ -14,7 +14,7 @@ of checker conformance: the checker rejects behaviour the specification permits.
 | Role | Artifact | Provenance |
 |---|---|---|
 | Design | `pwm_core`, `pwm_chan` (lowRISC/opentitan@d19cc6e4), simulated with Verilator | Unmodified RTL |
-| Checker | `pwm_monitor.sv`, `pwm_item.sv`, `pwm_scoreboard.sv` executed by `harness/replay` | Unmodified class source; the surrounding UVM environment is a stub |
+| Checker | `pwm_monitor.sv`, `pwm_item.sv`, `pwm_scoreboard.sv` executed by `harness/replay` | Unmodified class source, compiled with the Accellera UVM library (IEEE 1800.2-2020, Verilator's maintained copy) and the OpenTitan `dv_base_*` classes of the same commit; the CIP scoreboard base, TL items, `csr_utils`, clock interface and env config are stubs |
 | Oracle | `spec/pwm_spec_model.py` (documentation-only, audited, two verdict layers) | Independent of the checker |
 
 Procedure (`experiments/e02_late_enable.py`):
