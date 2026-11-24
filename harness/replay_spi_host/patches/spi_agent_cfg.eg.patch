@@ -1,0 +1,16 @@
+--- a/spi_agent/spi_agent_cfg.sv
++++ b/spi_agent/spi_agent_cfg.sv
+@@ -136,11 +136,11 @@
+   // TODO use  dv_utils_pkg::endian_swap_byte_arr() if possible
+   virtual function void swap_byte_order(ref logic [7:0] data[$]);
+     bit [7:0] data_arr[];
+-    data_arr = data;
++    data_arr = new[data.size()]; foreach (data[i]) data_arr[i] = data[i];
+     `uvm_info(`gfn, $sformatf("\n  spi_agent_cfg, data_q_baseline: %p", data), UVM_DEBUG)
+     dv_utils_pkg::endian_swap_byte_arr(data_arr);
+     `uvm_info(`gfn, $sformatf("\n  spi_agent_cfg, data_q_swapped:  %p", data_arr), UVM_DEBUG)
+-    data = data_arr;
++    data.delete(); foreach (data_arr[i]) data.push_back(data_arr[i]);
+   endfunction : swap_byte_order
+ 
+   virtual function int get_sio_size();

@@ -237,3 +237,11 @@ no UVM. "Handled" below is a statement about the construct in isolation.
    register values of the line.
 4. For the formal machine with the RTL in the loop, `TxDepth`, `RxDepth` and `CmdDepth` may be
    reduced through the parameters of `spi_host`. A run with reduced depths states them.
+
+## Settled by execution (2026-11-24; binding)
+
+The open questions of this document are answered in `harness/replay_spi_host/SETTLED.md`, which is
+binding for checker ports and harnesses. In summary: Q3 same-step clocking return (no slack on
+the trail window; hypothesis H-2b's CPHA=1 slack is refuted); Q4 the monitor reads `sio` of line
+*i*; Q6 a delay ending on an edge reads the line before it; Q9 `$time` is in nanoseconds, so the
+master lead check is vacuous. Q5 is untested.

@@ -1,0 +1,5 @@
+Example mutant (mechanism test of run_rtl.py variants; not part of any result).
+Base: master. File: spi_host_fsm.sv, one statement.
+  original: WaitTrail: wait_cntr_d = csntrail;
+  mutant:   WaitTrail: wait_cntr_d = 4'h0;
+Effect: the trail time is one half period for every CONFIGOPTS.CSNTRAIL.

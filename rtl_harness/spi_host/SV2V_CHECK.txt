@@ -1,0 +1,4 @@
+sv2v translation [master]: build/spi_host_sv2v_check/spi_host_rtl_flat_master.v, 8758 lines; unsized-replication repairs: 2
+sv2v equivalence [master]: 300/300 configurations identical on all 30 columns over 87320 cycles; runs with st_txstall=1: 36, st_rxstall=1: 0, an RXDATA read: 176, two commands: 103, an interrupt: 134
+sv2v translation [eg]: build/spi_host_sv2v_check/spi_host_rtl_flat_eg.v, 7421 lines; unsized-replication repairs: 0
+sv2v equivalence [eg]: 300/300 configurations identical on all 30 columns over 87320 cycles; runs with st_txstall=1: 36, st_rxstall=1: 0, an RXDATA read: 176, two commands: 103, an interrupt: 134
