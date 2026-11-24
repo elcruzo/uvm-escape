@@ -20,7 +20,7 @@ Kinds:
 Derived from harness/formal_pattgen/validate_pg.py (read, not edited).
 """
 from __future__ import annotations
-import glob, json, pathlib, shutil, sys, threading
+import glob, json, pathlib, re, shutil, sys, threading
 HERE = pathlib.Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 sys.path.insert(0, str(ROOT / "harness/formal_pattgen"))
@@ -127,7 +127,7 @@ def one(meta, name, covers, s, has_eot, version, checker=None):
     viol = bool(o_def["spec"]) and o_def["first"] is not None and o_def["first"] < eot_line
     is_e = any(c.startswith("e_") for c in cn)
     is_v = any(c.startswith("v_") for c in cn)
-    is_p = any(c.startswith(("e_P", "v_P")) for c in cn)
+    is_p = any(re.match(r"[ev]_(N[01]{3}_)?P", c) for c in cn)   # tier P cover, with or without a grid node
     if any(c in ("c_clean", "c_clean_max") for c in cn) and not is_e and not is_v:
         ok = rep["verdict"] == "ACCEPT" and (rep.get("n_compared") or 0) >= 1 and not o_def["spec"]
         kind = "CONTROL WITNESS" if ok else "NOT CONFIRMED"

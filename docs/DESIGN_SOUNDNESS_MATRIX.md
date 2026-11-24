@@ -1,8 +1,11 @@
 # Design: the requirement-by-requirement soundness matrix
 
-Date: 2026-11-24. Author: agent (experiment E09). Status: design, with one implemented
+Date: 2026-11-24; revision 2 of the same date, after the adversarial audit `docs/AUDIT_E09.md`
+(its Section 12, items 1, 4 and 6, are applied here; Section 13 lists the changes). Author: agent
+(experiment E09). Status: design, with one implemented
 instantiation (PATTGEN, `harness/formal_matrix/pg_matrix.sv`) whose results are in
-`docs/RESULTS_E09.md`, and one prototype that is not validated (PWM, Section 12.2). Not audited. Evidence labels follow `AGENTS.md`, Section 3.1; a statement of
+`docs/RESULTS_E09.md`, and one prototype (PWM, Section 12.2). Revision 1 audited
+(`docs/AUDIT_E09.md`); revision 2 not audited. Evidence labels follow `AGENTS.md`, Section 3.1; a statement of
 this document that is not a definition is labelled.
 
 ## Contents
@@ -16,9 +19,10 @@ this document that is not a definition is labelled.
 7. (c) Minimality and refinement
 8. (d) Controls and the verdict of a cell
 9. (e) What the matrix does not show
-10. Summary metric
+10. Reporting form
 11. Recipe for a new target
 12. Instantiations
+13. Changes in revision 2
 
 ## 1. Purpose
 
@@ -70,7 +74,8 @@ any signal of `K`.
 | Rule | Statement |
 |---|---|
 | C1 | A cell is a specification-side predicate. It reads no checker signal: no monitor state, no item, no compare count. |
-| C2 | The cells and their sub-cells are listed before the run, with the documentation sentence or parameter each rests on. A cell is never defined from a witness. |
+| C2 | The cells, their sub-cells and the configuration sub-spaces are listed in a registration file before the run, with the documentation sentence or field each rests on; the hash of the file is recorded with every stage; every listed element is reported whatever its verdict. **This rule was not followed in revision 1 of E09**: the level `PQ`, the direction sub-cells and the sub-spaces `reg` and `reg_p0` were introduced after three exploratory stages had shown the unrestricted space to be ESCAPE throughout, `reg_p0` and `PQ` as the complements of the mechanisms of individual witnesses (`docs/AUDIT_E09.md`, Section 3.1). The exploratory stages were not kept. Revision 2 follows the rule with the grid of `results/e09/PREREG_GRID.md`. |
+| C2a | A refinement that turns an ESCAPE cell into a SOUND cell removes the mechanism of the witness one level up. A SOUND refined cell is therefore reported with (i) the mechanism its refinement removes, (ii) the size of the class that remains, (iii) its ESCAPE parent in the same table. Where the pins of the refined cell are determined by the configuration (level `PD`), the cell is a finite list of nominal waveforms, and the report says so. |
 | C3 | Cells may overlap. No statement is derived from the union or the complement of cells; each cell is decided by its own pair of covers. |
 | C4 | A cell is never removed from the space by an assumption. |
 
@@ -176,7 +181,9 @@ pattern on the channel would reject it is outside the matrix (Section 9, item 3;
 The PWM monitor forms one item per pulse cycle and the scoreboard compares items as they arrive.
 There is no final check. `opp` is defined by a specification-side horizon:
 
-1. `opp` holds `H` complete pulse cycles after the violating line, where a pulse cycle is
+1. `opp` holds `H` complete pulse cycles after the later of the violating line and the line on
+   which the channel is enabled in the core domain (revision 2; revision 1 counted from the
+   violating line and the scoreboard-side write), where a pulse cycle is
    `2^(DC_RESN+1) (CLK_DIV+1)` core cycles (`spec/requirements.md`, REQ-01, REQ-03), counted by
    a counter in the product machine that reads the configuration only.
 2. `H` is derived from the item-formation rules and the scoreboard's ignore windows, not guessed:
@@ -198,14 +205,14 @@ There is no final check. `opp` is defined by a specification-side horizon:
    `docs/AUDIT_E04.md`, Section 4.4). This cover reads a checker signal; it is a control, not a
    cell condition.
 
-Status of 5.3: prototyped (Section 12.2), not validated. The prototype showed two defects of this
-definition as first written, which are corrected here as requirements on a new implementation:
-(i) the covers must read registered verdicts one step after the horizon step, so that every
-verdict covers the same lines; (ii) the horizon must be counted from the later of the violating
-line and the core-domain enable (the monitor's first activation), not from the scoreboard-side
-write, which leads it and may precede the counter start: with the scoreboard-side base an
-accepted trace with no compared item exists at `H` = 7 (`c_cmp0` reached, `docs/RESULTS_E09.md`,
-Section 3.6).
+Status of 5.3: prototyped (Section 12.2). Three defects of the first implementation, each now a
+requirement on an implementation:
+
+| # | Defect | Requirement |
+|---|---|---|
+| 1 | The covers read the checker's combinational verdict in the horizon step. | The covers read registered verdicts one step after the horizon step, so that every verdict covers the same lines. |
+| 2 | The validator cut the witness by position and removed one sample where the registered, clocked cover leaves two after the horizon line; it judged a line the solver chooses freely (7 of 21 witnesses disagreed; `docs/AUDIT_E09.md`, Section 10). | The witness ends on the horizon line. The cut is derived from the machine (two samples for a registered `opp` in a clocked cover) or taken at the step on which `opp_now` holds. |
+| 3 | The horizon was counted from the scoreboard-side `PWM_EN` write, which leads the core-domain enable by 3 to 4 cycles and may precede the counter start: an accepted trace with no compared item existed at `H` = 7 (`c_cmp0` reached). | The base is the later of the violating line and the core-domain enable (item 1). |
 
 ## 6. (b) Oracle layers, admissible readings, violations in scope
 
@@ -244,9 +251,14 @@ requirement.
 1. Every ESCAPE cell is reported with the configuration of its witness, the lines of its events
    and the trace file.
 2. A reachable cell is refined along the chain `P → PQ → PD` (by reading), by the sub-cells on the
-   changed parameter (4.4), and by configuration sub-spaces fixed in advance (PATTGEN: inactive
-   levels 0, the only values the regression's scoreboard-enabled tests use,
-   `pattgen_channel_cfg.sv:22-25`).
+   changed parameter (4.4), and by the full grid of the documented one-bit configuration fields
+   (PATTGEN: `POLARITY`, `INACTIVE_LEVEL_PCL`, `INACTIVE_LEVEL_PDA`; 8 nodes), registered before
+   the run (rule C2). Every node is reported. Revision 1 used two sub-spaces selected after
+   exploratory runs instead (inactive levels 0, the range of the bench's scoreboard-enabled tests,
+   `pattgen_channel_cfg.sv:21-25`, a constraint that exists because the scoreboard does not support
+   the feature; and `POLARITY` = 0 in addition, which is not a range of the bench). That selection
+   was neither the largest sound region nor checker-independent as a selection
+   (`docs/AUDIT_E09.md`, Sections 3.3 and 11.3).
 3. The refinement stops at the largest listed sub-cell that is SOUND, or at the smallest listed
    sub-cell if none is. The matrix shows the whole chain, so a SOUND sub-cell is always shown next
    to the ESCAPE of its parent.
@@ -295,8 +307,8 @@ under `checker_models/` are not modified.
 |---|---|
 | No undriven or implicitly declared wire | The runner marks the run VOID (`run_mx.py`; `AGENTS.md`, L2). |
 | Bookkeeping gated on reset release | Every register of the product machine is assigned while `rst_n` = 0; covers are under `if (rst_n)`. |
-| `cfg_oob`, `scn_oob` | Assumed low for the port and for both oracles; reported as limits. |
-| Race flags | Traces in which a pin changes on a line on which the monitor samples are removed by assumption (`NORACE`, default); reported as a limit. The assumption reads the pins and the configured polarity only. |
+| Assumptions derived from the checker | Listed separately from the bounds, and every SOUND cell is reported with and without each. PATTGEN: (a) no coincident sequence-side events, the condition under which the port raises `scn_oob`; revision 1 assumed the port output low, revision 2 writes the same predicate on the sequence-side events and reads no port output for it; (b) `NORACE`: no pin change on a line on which the monitor samples. The predicate reads the pins and the configured polarity only, and it is the monitor's sampling instant; (c) `cfg_oob` of the port low (a queue bound that one pattern cannot reach). |
+| Sequence order | Every order the bench's sequence enforces is an explicit assumption (PATTGEN: the done read follows the enable write). In revision 1 this order was a by-product of `en_at` <= 2, `done_lag` >= 2 and the `scn_oob` assumption, and the statement "no escape without a compare" rested on it (`docs/AUDIT_E09.md`, Section 4.3, finding 3). |
 | Unreached only after completion | A cover counts as unreached only in a run that ended with status DONE. |
 | One file revision | Every run of a matrix uses one revision of the product machine; its SHA-256 is recorded with the results. |
 
@@ -340,7 +352,8 @@ The compare count of the replay is reported.
    Nothing is reproduced in the dvsim bench.
 5. Unbounded statements. Every SOUND cell holds for the stated configuration bounds, schedule
    bounds and `DMAX`. No induction is performed.
-6. Race-dependent traces and configurations with `cfg_oob` or `scn_oob`.
+6. Race-dependent traces under the opposite simulator order (the port fixes the order one way),
+   and traces with coincident sequence-side events (the port is not validated for them).
 7. Independence from the design. The oracle is independent of the checker, not of the design
    (`AGENTS.md`, Section 3.3). An oracle limit moves traces out of every cell: a behaviour the
    oracle does not judge (PATTGEN: a pin at a wrong constant level before the enable,
@@ -348,18 +361,20 @@ The compare count of the replay is reported.
 8. Completeness of the parameter list. The tier P cells are the documented parameters and events
    of the oracle's port list. A deviation that no listed parameter describes has no tier P cell.
 
-## 10. Summary metric
+## 10. Reporting form
 
-For one target, version and space:
-
-`soundness coverage at level L = (number of in-scope requirements with a SOUND cell at level L)
-/ (number of in-scope requirements)`,
-
-reported for `L` in {A, P, PQ, PD} and never as a single number. A requirement is in scope when
-the oracle enforces it in the specification layer and its cell is not EMPTY. A requirement whose
-only SOUND cells are sub-cells is counted separately as "partly sound", with the sub-cells named.
-The metric is a property of the triple (port, oracle, space) and is not comparable across
-spaces.
+1. No ratio of "sound requirements" is reported. Revision 1 defined a soundness coverage per
+   level and the term "partly sound"; both are withdrawn (`docs/AUDIT_E09.md`, Section 9): the
+   denominator counted requirements through shared parameters, the numerator existed only in
+   sub-spaces chosen after the unrestricted result, and a tier P cell is not a verdict on the
+   requirement it is listed under.
+2. The result of a target is the map: one row per cell, one column per node of the registered
+   grid, each entry SOUND, ESCAPE, EMPTY or NOT DECIDED, followed by one bounded sentence per
+   SOUND entry (or per group of entries with one wording), each carrying the level, the node, the
+   bounds, the class size where the class is finite, and the outcome of the controls.
+3. What tier P covers is stated with the map: a design that behaves as if it were configured
+   differently in one documented field. Tier P does not cover arbitrary violations of a
+   requirement; those are tier A.
 
 ## 11. Recipe for a new target
 
@@ -376,10 +391,13 @@ spaces.
 5. Generate, from one table, `e_C` and `v_C` for every cell and sub-cell (rule C1: the table
    contains no checker signal).
 6. Bound the space, derive `D` (Section 8.3), add `c_long`, `c_clean_max`, `c_nocmp`.
-7. Run. For every reached `e_C`: validate the witness (8.5). For every unreached `e_C` with
-   reached `v_C`: replay the vacuity witness, run the planted-defect copies, read `c_long`.
-8. Report the matrix with the bounds in every row, the metric of Section 10, and the limits of
-   Section 9.
+7. Write the registration file (rule C2) and record its hash. Run every stage to completion; a
+   stage that ends by its time limit decides no unreached cover. For every reached `e_C`: validate
+   the witness (8.5). For every unreached `e_C` with reached `v_C`: replay the vacuity witness,
+   run the planted-defect copies and the stages without each checker-derived assumption, read
+   `c_long`. The validator cuts a witness at a sequence-side or machine event, never by position
+   (`docs/AUDIT_E09.md`, Section 10).
+8. Report in the form of Section 10, with the limits of Section 9.
 
 ## 12. Instantiations
 
@@ -389,13 +407,14 @@ spaces.
 |---|---|
 | Product machine | `harness/formal_matrix/pg_matrix.sv`, generated by `gen_pg_matrix.py` from `pg_matrix.sv.in` |
 | Runner, validator, controls | `harness/formal_matrix/run_mx.py`, `validate_mx.py`, `make_controls.py`; driver `experiments/e09_matrix.py` |
+| Grid machine (revision 2) | `harness/formal_matrix/pg_grid.sv`, generated by `gen_pg_grid.py` from `pg_grid.sv.in`; driver `experiments/e09_grid.py`; registration `results/e09/PREREG_GRID.md` |
 | Tier A cells | `A01` .. `A15`; sub-cells `AN` (nominal prefix), `AQ` (quiet before the enable) |
 | Tier P parameters | `PREDIV` (REQ-01), `POL` (REQ-02), `DATA` (REQ-03, REQ-04), `LEN` (REQ-05), `REPS` (REQ-06), `IPCL`, `IPDA` (REQ-07, REQ-08), `EARLY` (REQ-10: the pattern starts 1 or 2 lines before the enable), `NODIS` (REQ-12: the disable is ignored), `DONE` (REQ-13: `intr_done` masked in the twin) |
 | No tier P cell | REQ-09 (constancy), REQ-11 (start from the beginning): no parameter of their own |
 | Outside the specification layer | REQ-14 (no deadline stated), REQ-15 (`CHECK_STICKY` = 0), REQ-16 to REQ-19 (excluded, X-01, X-02, X-05, X-07) |
 | Planted defects | `nocmp` (per-bit comparison), `noeot` (`check_phase` report of the expectation queue), `both` |
 
-### 12.2 PWM (prototype, not validated)
+### 12.2 PWM (prototype)
 
 | Item | Value |
 |---|---|
@@ -404,4 +423,15 @@ spaces.
 | Tier P parameters, implemented | `DC_RESN` (REQ-03, REQ-09), `PHASE_DELAY` (REQ-06), `A` (REQ-07, REQ-08, REQ-10), `INVERT` (REQ-13) |
 | Tier P parameters, not implemented | `CLK_DIV` (REQ-01; the bounded space has `CLK_DIV` = 0), `EN` (REQ-12: enable one or two cycles early) |
 | Known obstacles | (1) The twin for `PHASE_DELAY` is the existing `X_PHASE` construction of `harness/formal/conf_top2.sv` with the roles reversed. (2) The scoreboard's lead over each register write (skew 3 to 4 core cycles) must stay a free schedule parameter. (3) The bookkeeping of `conf_top2.sv` (covering item, `items_since`) reads checker signals and must not enter a cell. |
-| Status | One stage run twice; witness validation disagrees with the machine on 7 of 21 witnesses; every cell NOT DECIDED (`docs/RESULTS_E09.md`, Section 3.6). |
+| Status | `docs/RESULTS_E09.md`, Section 3.6. |
+
+## 13. Changes in revision 2
+
+| # | Section | Change | Source |
+|---|---|---|---|
+| 1 | 4.1 | Rule C2 restated with the registration file; the record that revision 1 did not follow it; rule C2a added. | `docs/AUDIT_E09.md`, Section 12, item 1 |
+| 2 | 7, item 2 | "Sub-spaces fixed in advance" removed; the registered grid of the one-bit fields replaces the two selected sub-spaces. | same, items 1 and 11 |
+| 3 | 8.4 | Checker-derived assumptions listed as such; `scn_oob` replaced by its sequence-side definition; the sequence order made explicit. | same, item 6 |
+| 4 | 10 | The summary metric and the term "partly sound" withdrawn; reporting form defined. | same, item 4 |
+| 5 | 5.3, 12.2 | Horizon base, validator cut. | same, item 9 |
+| 6 | 11 | Recipe: registration, completion of every stage, cut by event. | same, items 3 and 9 |

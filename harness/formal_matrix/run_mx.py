@@ -25,7 +25,8 @@ SOURCES = {
     "pg_matrix": lambda cdir: [ROOT / "spec_pattgen/pattgen_spec_oracle.sv", cdir / "pattgen_checker_master.sv",
                                cdir / "pattgen_checker_eg.sv", HERE / "pg_matrix.sv"],
 }
-CHECKER_DEFAULT = {"pg_matrix": ROOT / "checker_models/pattgen"}
+SOURCES["pg_grid"] = lambda cdir: SOURCES["pg_matrix"](cdir)[:-1] + [HERE / "pg_grid.sv"]
+CHECKER_DEFAULT = {"pg_matrix": ROOT / "checker_models/pattgen", "pg_grid": ROOT / "checker_models/pattgen"}
 
 
 def run(name, depth, top, checker_dir=None, solver="yices", timeout=None, defines=(), params=()):

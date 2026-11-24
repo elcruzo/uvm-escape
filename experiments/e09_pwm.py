@@ -44,8 +44,9 @@ def make_controls():
 
 
 def stages():
-    st = [dict(name="pw_m_plain", checker_dir=None, timeout=3000, control=None)]
-    st += [dict(name=f"ct_pw_{k}", checker_dir=str(SCR / f"ctl_pwm_{k}"), timeout=900, control=k) for k in DEFECTS]
+    # every stage is run to completion (docs/AUDIT_E09.md Section 12 item 3): the limit is 3 hours
+    st = [dict(name="pw_m_plain", checker_dir=None, timeout=10800, control=None)]
+    st += [dict(name=f"ct_pw_{k}", checker_dir=str(SCR / f"ctl_pwm_{k}"), timeout=10800, control=k) for k in DEFECTS]
     return st
 
 
@@ -104,8 +105,10 @@ def report():
             ws = [w for w in wit if "v_" + c in w["covers"]]
             det = [w for w in ws if w["kind"] == "DETECTED"]
             opened = {k: r["covers"].get("e_" + c) for k, r in ctl.items() if isinstance(r["covers"].get("e_" + c), int)}
+            closed = sorted(k for k, r in ctl.items() if r["status"] == "DONE" and r["covers"].get("e_" + c, 0) is None)
             rec["controls"] = dict(vacuity_step=v, vacuity_replay=((det[0]["uvm"] or {}).get("verdict") if det else None),
-                                   vacuity_trace=(det[0].get("trace_file") if det else None), planted_steps=opened)
+                                   vacuity_trace=(det[0].get("trace_file") if det else None), planted_steps=opened,
+                                   planted_closed=closed, cmp0=cov.get("c_cmp0", "absent"))
             rec["verdict"] = "SOUND" if det and opened else "NOT DECIDED (control missing)"
         elif e is None and v is None:
             rec["verdict"] = "EMPTY"
@@ -137,7 +140,7 @@ def report():
                    f"n_compared {(x.get('uvm') or {}).get('n_compared')}; `{w['trace_file']}`")
         elif "controls" in r:
             x = r["controls"]
-            det = f"vacuity witness on the real classes: {x['vacuity_replay']} (`{x['vacuity_trace']}`); planted defects that open the cell: {x['planted_steps'] or 'none'}"
+            det = f"vacuity witness on the real classes: {x['vacuity_replay']} (`{x['vacuity_trace']}`); planted defects that open the cell: {x['planted_steps'] or 'none'}; completed controls that leave it closed: {x['planted_closed'] or 'none'}"
         L.append(f"| `{c}` | {r['verdict']} | {r['e_step']} | {r['v_step']} | {det} |")
     L += ["", "EMPTY cells: " + ", ".join(f"`{c}`" for c, r in cells.items() if r["verdict"] == "EMPTY")]
     (OUT / "tables_pwm.md").write_text("\n".join(L) + "\n")

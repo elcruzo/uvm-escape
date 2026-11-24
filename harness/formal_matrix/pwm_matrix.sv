@@ -19,8 +19,8 @@
 //            and violates the specification for the real configuration
 //   PD_<X>   the same with the twin clean in the silent layer (default reading of the changed
 //            configuration)
-// Opportunity to object (opp): the scoreboard has observed the PWM_EN write (the last register
-//   write of the scenario), the specification is violated, and exactly P_H complete pulse cycles of
+// Opportunity to object (opp): the channel is enabled in the core domain (PWM_EN.EN_0.q = 1; the
+//   scoreboard observed the write 3..4 cycles earlier), the specification is violated, and exactly P_H complete pulse cycles of
 //   2^(DC_RESN+1) (CLK_DIV+1) core cycles (the longer of the real and the twin pulse cycle) have
 //   elapsed since the later of the two.  P_H = 7: 4 items of the ignore window armed by the PWM_EN
 //   write (pwm_scoreboard.sv:171, :375), 1 for the interval before the first activation, which the
@@ -162,7 +162,11 @@ module pwm_matrix (
   reg  [15:0] cnt;
   reg  [31:0] ncmp_base;
   reg         base_q;
-  wire        base = spec_viol && en_tl;
+  // Revision 3 (docs/AUDIT_E09.md Section 10 item 4; docs/RESULTS_E09.md Section 3.6): the base is the
+  // later of the violation and the CORE-DOMAIN enable.  The scoreboard-side write en_tl leads en by
+  // 3..4 cycles and may precede the counter start, so a horizon counted from it can end before the
+  // monitor has formed the items of the ignore window (c_cmp0 was reachable in revision 2).
+  wire        base = spec_viol && en;
   always @(posedge clk) begin
     if (!rst_n) begin cnt <= 16'd0; ncmp_base <= 32'd0; base_q <= 1'b0; end
     else begin
@@ -177,7 +181,7 @@ module pwm_matrix (
   reg [15:0] cnt_en;
   always @(posedge clk) begin
     if (!rst_n) cnt_en <= 16'd0;
-    else if (en_tl && cnt_en != 16'hffff) cnt_en <= cnt_en + 16'd1;
+    else if (en && cnt_en != 16'hffff) cnt_en <= cnt_en + 16'd1;
   end
   wire opp_now = base && (cnt == horizon);
   reg  opp, chk_d, cmp0_d, clean_now_d;
@@ -185,7 +189,7 @@ module pwm_matrix (
     if (!rst_n) begin opp <= 1'b0; chk_d <= 1'b0; cmp0_d <= 1'b0; clean_now_d <= 1'b0; end
     else begin
       opp <= opp_now; chk_d <= chk_err; cmp0_d <= (n_compared == ncmp_base);
-      clean_now_d <= en_tl && (cnt_en == horizon) && !chk_err && (n_compared != 32'd0);
+      clean_now_d <= en && (cnt_en == horizon) && !chk_err && (n_compared != 32'd0);
     end
   end
   wire esc = opp && !chk_d;

@@ -1,412 +1,528 @@
-# Session report: E09, a requirement-by-requirement soundness matrix for UVM checkers
+# Session report: E09, a soundness matrix for UVM checkers partitioned by the specification
 
-Date: 2026-11-24. Author: agent (experiment E09). Commit range: uncommitted.
+Date: 2026-11-24; revision 2 of the same date. Author: agent (experiment E09). Commit range:
+uncommitted.
 
-Status: **not audited.** Every ESCAPE cell of this report has a witness accepted by the real,
-unmodified PATTGEN monitor and scoreboard classes in the reduced replay environment of
-`harness/replay_pattgen/`, for one pattern on channel 0. Every SOUND cell is a bounded property of
-the checker **port** composed with the documentation oracle, with the four controls of
-`docs/DESIGN_SOUNDNESS_MATRIX.md`, Section 8. Nothing is established in the dvsim bench. The PWM
-part (Section 3.6) is a prototype whose result is NOT DECIDED in every cell. Evidence labels
-follow `AGENTS.md`, Section 3.1.
+Revision 2 follows the adversarial audit `docs/AUDIT_E09.md` (no SOUND cell refuted; four
+confirmed with qualification; the summary metric refuted; the design's rule C2 found not
+followed). Every required correction of its Section 12 that falls to this experiment is applied;
+Section 4 lists them. Revision 1 is superseded.
+
+Status. **Tier P states what the checker does with a design that behaves as if it were
+configured differently in one documented field: the pins carry the documentation's waveform of a
+configuration that differs from the programmed one in that field. It does not cover arbitrary
+violations of a requirement. For arbitrary violations (tier A) the result is negative: for each
+of the 13 requirements the oracle enforces, a trace whose first violation is attributed to it is
+accepted by the real classes (0 of 13 SOUND). At level `P` (every admitted reading of the changed
+configuration) 0 of 9 parameters is SOUND in the unrestricted space; in the pre-registered grid of
+the three one-bit fields one level-`P` cell (`DATA`) is SOUND in 2 of 8 nodes. The SOUND cells are
+bounded properties of the checker ports composed with the documentation oracle, most of them at
+the default-reading level `PD`, where a cell is a finite list of nominal waveforms. Each
+refinement that makes a cell SOUND is the complement of the escape mechanism found one level up.
+Nothing is established for the real classes beyond the replayed witnesses, and nothing in the
+dvsim bench.** PWM: Section 3.10. Evidence labels follow `AGENTS.md`, Section 3.1.
 
 ## 1. Objective
 
-Design and prototype a query that yields a guarantee in the escape direction: a statement of what
-a testbench checker does reject, per documented requirement, in which every cell is a bounded
-proof with controls or a replay-confirmed witness, and whose partition does not depend on the
-checker. Completion criterion: the design document; the matrix for PATTGEN master and earlgrey
-with all controls; the comparison with the mechanisms of E06; the PWM prototype if time allows.
+Design and prototype a query that yields a statement of what a testbench checker rejects, in
+which every cell is a bounded proof with controls or a replay-confirmed witness and whose
+partition is written from the specification. Completion criterion of revision 2: the corrections
+of `docs/AUDIT_E09.md`, Section 12; the pre-registered grid of the three one-bit configuration
+fields on both PATTGEN versions with every control run to completion; the PWM validator repaired
+and the PWM matrix reported as it then stands.
 
 ## 2. Work performed
 
-1. Read the background named in the assignment (`docs/AUDIT_E04.md` Section 4, `docs/AUDIT_E05.md`
-   Section 3, `docs/AUDIT_E06.md` Sections 3 and 9, `docs/RESULTS_E05.md` Section 3.9,
-   `docs/RESULTS_E06.md` Section 3.3) and the PATTGEN and PWM components. No file outside the
-   ownership of this experiment was edited.
-2. Wrote the design: `docs/DESIGN_SOUNDNESS_MATRIX.md`.
-3. Wrote the PATTGEN product machine `harness/formal_matrix/pg_matrix.sv.in`, its generator
-   `gen_pg_matrix.py` (generated file `pg_matrix.sv`, 234 cover statements: 117 cells, one escape
-   cover and one vacuity cover each, plus four control covers), the runner `run_mx.py`, the witness
-   validator `validate_mx.py` and the planted-defect generator `make_controls.py`. The sequence
-   side is copied from `harness/formal_pattgen/pg_conf_free.sv`.
-4. Wrote the driver `experiments/e09_matrix.py`, the condensed tables `experiments/e09_summary.py`
-   and the cross-check against the E06 witnesses `experiments/e09_known.py`.
-5. Ran three exploratory stages (`m1`, `m2`, `x3` under `build/formal_matrix/`) on earlier
-   revisions of the machine. They are not results; they fixed the sub-cells (Section 3.1, item 4)
-   before the definitive runs.
-6. Ran the definitive stages on one revision of `pg_matrix.sv` (SHA-256 `3dd59c5ec7a53ed5...`,
-   `results/e09/provenance.json`): six main stages and nine planted-defect control stages, one of them repeated (Sections 3.2, 3.3.3 and 5, item 9), and
-   validated 489 witnesses on the real classes.
-7. Wrote the PWM prototype: `harness/formal_matrix/pwm_matrix.sv.in`, `gen_pwm_matrix.py`,
-   `run_pwm.py`, `validate_pwm_mx.py`, `experiments/e09_pwm.py`; ran its main stage twice (Section 3.6). The result is NOT DECIDED.
-8. Checked the two incidents reported by the coordinator on 2026-11-24 (Section 3.7).
+1. Revision 1 (before the audit): design `docs/DESIGN_SOUNDNESS_MATRIX.md`; PATTGEN machine
+   `harness/formal_matrix/pg_matrix.sv` (generated by `gen_pg_matrix.py` from `pg_matrix.sv.in`),
+   runner `run_mx.py`, validator `validate_mx.py`, control generator `make_controls.py`; drivers
+   `experiments/e09_matrix.py`, `e09_summary.py`, `e09_known.py`; six main stages and nine control
+   stages (Section 3.2); PWM prototype `pwm_matrix.sv`, `run_pwm.py`, `validate_pwm_mx.py`,
+   `experiments/e09_pwm.py`.
+2. Three exploratory stages (`m1`, `m2`, `x3`) preceded the revision 1 stages. **Their records
+   were not kept**: the work directories were removed at the end of the revision 1 session and no
+   result file was stored. The order "sub-spaces fixed, then definitive runs" is therefore not
+   verifiable from the repository.
+3. Revision 2, registration: `results/e09/PREREG_GRID.md` written before any run of the grid
+   machine; SHA-256 `eedbd09c8fc2fc06e9641a85ccd30316a91414c63dc6783120541962d865702a`, recorded
+   with a timestamp (2026-11-24T14:55:04Z) in `results/e09/PREREG_GRID.sha256` and in every stage
+   record. The file is not committed (subagents do not commit); it is unchanged since the first
+   run (`shasum -a 256 results/e09/PREREG_GRID.md`, verified after the machine restart).
+4. Revision 2, machine: `harness/formal_matrix/pg_grid.sv` (generated by `gen_pg_grid.py` from
+   `pg_grid.sv.in`; SHA-256 `1e1067ee8497...`; 874 cover statements). Differences from
+   `pg_matrix.sv`: tier P cells per node of the grid; the assumption on the port output `scn_oob`
+   replaced by the same predicate on the sequence-side events; the order "done read after the
+   enable write" explicit; per-node bound-adequacy covers. `run_mx.py` gained the source list of
+   the new top module; `validate_mx.py` recognises the node prefix in a cover name.
+5. Revision 2, runs: driver `experiments/e09_grid.py`; ten stages, all ended DONE (Section 3.3).
+   642 witnesses of the two main stages validated on the real classes.
+6. Revision 2, PWM: `validate_pwm_mx.py` corrected (two samples cut); the 21 stored witnesses
+   validated again; the horizon base moved to the core-domain enable in `pwm_matrix.sv.in`; main
+   stage and four planted-defect stages run to completion (Section 3.10).
+7. Revision 2, documents: this report; `docs/DESIGN_SOUNDNESS_MATRIX.md` (its Section 13).
+8. No file outside the ownership of this experiment was edited. Nothing was committed.
 
 ## 3. Results
 
-### 3.1 The query
+### 3.1 The query and what it covers
 
-The full definition is `docs/DESIGN_SOUNDNESS_MATRIX.md`. In summary:
+The definitions are in `docs/DESIGN_SOUNDNESS_MATRIX.md`. In summary:
 
-1. A cell is a predicate on the trace, the configuration and the outputs of oracle instances. No
-   cell reads a checker signal.
-2. Tier A, cell `A<R>`: the first specification violation is attributed to REQ-R. Sub-cells `AN`
-   (no silent-layer pin deviation before the violation) and `AQ` (both pins at the programmed
-   inactive levels on every line before the enable).
-3. Tier P, cell `P_<X>`: the whole trace is specification-clean for the configuration in which the
-   documented parameter `X` alone has another value (a second oracle instance, the twin, with the
-   bounded-latency reading), and violates the specification for the real configuration under its
-   most permissive reading. Nested levels: `PQ` (quiet before the enable, at the twin's levels),
-   `PD` (the twin is clean in its silent layer on every line: the default reading of the changed
-   configuration). Sub-cells on the direction or value of the changed parameter.
-4. Sub-cells and sub-spaces were fixed after the exploratory stages showed that every cell is
-   reachable in the unrestricted space, and before the definitive runs: `PQ`, the direction
-   sub-cells, the sub-spaces `reg` (inactive levels 0) and `reg_p0` (and `POLARITY` = 0). All are
-   predicates on documented fields or on the pins.
-5. Opportunity to object: the test has ended through the sequence (done read, clear, disable, end
-   of test; `check_phase` applied) and the violating line precedes the end-of-test line. Escape:
-   opportunity and `chk_err` = 0 after `check_phase`.
-6. Per cell `C`: `e_C = cover(escape and C)`, `v_C = cover(opportunity and C)`. Verdict rule:
-   design, Section 8.6.
+| Element | Definition |
+|---|---|
+| Cell | A predicate on the pins, the configuration and the outputs of oracle instances. No cell reads a checker signal (confirmed by the audit, Section 2.1). |
+| Tier A, `A<R>` | The first specification violation is attributed to REQ-R; the pins are free afterwards. |
+| Tier P, `P_<X>` | The whole trace is specification-clean for a twin configuration that differs from the programmed one in the documented parameter `X` alone (bounded-latency reading), and violates the specification for the programmed configuration under its most permissive reading. |
+| Levels | `P`: any admitted reading of the twin. `PQ`: and both pins at the twin's inactive levels on every line before the enable. `PD`: and the twin's silent layer clean on every line: the documentation's default waveform of the twin, determined by the twin configuration and the enable line. |
+| Opportunity | The test ended through the sequence (done read, clear, disable, end of test; `check_phase` applied) and the violating line precedes the end-of-test line. |
+| Verdicts | SOUND: escape cover unreached in a completed stage, vacuity cover reached and its witness REJECTED by the real classes, a planted defect opens the cell, every trace ends within the depth. ESCAPE: witness accepted by the real classes. EMPTY: vacuity cover unreached. |
 
-### 3.2 Space, depth, stages
+What tier P covers (audit, Section 8):
 
-Common to all stages (verified: `results/e09/matrix.json`, key `bounds`; `pg_matrix.sv`):
+1. A tier P cell is the behaviour of a design that implements the documentation and misreads one
+   parameter. It is not the set of violations of the requirement whose text introduces the
+   parameter. A row "`DATA`: SOUND" does not say that a trace whose violation the oracle
+   attributes to REQ-03 or REQ-04 is rejected: the cells `A03` and `A04` are ESCAPE in every
+   space.
+2. The oracle's attribution does not follow the parameter. Verified examples: the vacuity witness
+   of `PD_DATA` with `POLARITY` = 1 (data 1 sent as 0) is attributed to REQ-13 alone (audit,
+   Section 8, item 3); the witness `results/e09/witnesses/mx_e_full_trace55.txt` (`PREDIV`
+   halved) is attributed to REQ-13 alone.
+3. Violations with no twin are outside tier P: a wrong `pda` value between two sampling edges
+   (E06 K1a) and `pcl` edges after the item is published (K4a).
+
+### 3.2 Revision 1 stages (unrestricted space and two sub-spaces chosen after exploratory runs)
+
+Bounds common to revision 1 and to the grid (verified: `results/e09/matrix.json`, `bounds`;
+`results/e09/grid.json`, `bounds`):
 
 | Item | Value |
 |---|---|
-| Scenario | One pattern, channel 0, configuration and `update_pattgen_agent_cfg` before line 0, one enable, done read, clear, disable, end of test |
-| Configuration | `PREDIV` <= 1, `LEN` <= 1, `REPS` <= 1 (`T_max` = 16 lines), `DATA` free (64 bits), `POLARITY` and both inactive levels free unless restricted by the space |
-| Schedule | `en_at` 1..2; `done_lag` 2..3; `dis_gap` 3..4 with `clr_gap` 1..`dis_gap`-2; `cd0_lag` 1..2; `eot_lag` 1..2; `INTR_STATE` polls free between the enable write and the done read |
-| Pins | `pcl`, `pda`, `intr_done` free on every line; `intr_done` falls only at the clear write |
-| Bound on the done event | `intr_done` first rises on a line <= `DMAX` = 22 = `en_at_max` + 3 + `T_max` - 1 + 2 |
-| Assumed low | `cfg_oob` and `scn_oob` of the port, `cfg_oob` of both oracles |
-| Race | No trace in which `pda` changes on a line on which the monitor samples (`NORACE`) |
-| Depth | 36 = `DMAX` + 11 (sum of the largest lags) + 3. End-of-test line <= 33; the covers are evaluated at step <= 35, the last step |
-| Oracles | Real: `LAT_OPEN` = 1, defaults. Twin: `LAT_OPEN` = 0, `SETTLE` = 0, defaults |
-| Solver | Yices 2.8.0, SBY v0.71-7-gb21f778, Yosys 0.71+77, image `tapeout-toolchain:20261123` |
+| Scenario | One pattern, channel 0, configuration and agent update before line 0, one enable, done read, clear, disable, end of test |
+| Configuration | `PREDIV`, `LEN`, `REPS` <= 1 (8 of the 7161 triples of the regression range `pattgen_env_pkg.sv:42-47`: 0.11 %; audit, Section 3.2); `DATA` free; the three one-bit fields free |
+| Schedule | `en_at` 1..2; `done_lag` 2..3; `dis_gap` 3..4, `clr_gap` 1..`dis_gap`-2; `cd0_lag` 1..2; `eot_lag` 1..2; polls free between the enable write and the done read |
+| Done event | `intr_done` first high by line 22 |
+| Depth | 36: end-of-test line <= 33, covers evaluated at step <= 35 |
+| Oracles | Real: `LAT_OPEN` = 1. Twin: `LAT_OPEN` = 0, `SETTLE` = 0 |
+| Checker-derived assumptions | (a) no coincident sequence-side events (revision 1: the port output `scn_oob` assumed low); (b) `NORACE`; (c) `cfg_oob` of the port low |
+| Tools | Yices 2.8.0, SBY v0.71-7-gb21f778, Yosys 0.71+77, image `tapeout-toolchain:20261123` |
 
-Command: `.venv/bin/python experiments/e09_matrix.py run --jobs 2`, then
-`experiments/e09_matrix.py report`, `experiments/e09_summary.py`, `experiments/e09_known.py`.
-
-| Stage | Version | Space | Status | Wall (s) | Covers reached / unreached | `c_long` | `c_clean_max` | `c_nocmp` | Witnesses: confirmed escape / detected / control / not confirmed |
-|---|---|---|---|---|---|---|---|---|---|
-| `mx_m_full` | master | full | DONE | 1998 | 212 / 26 | unreached | step 28 | unreached | 61 / 31 / 2 / 0 |
-| `mx_m_reg` | master | inactive levels 0 | DONE | 1210 | 197 / 41 | unreached | step 28 | unreached | 53 / 30 / 2 / 0 |
-| `mx_m_reg_p0` | master | inactive levels 0, `POLARITY` = 0 | DONE | 1316 | 186 / 52 | unreached | step 28 | unreached | 42 / 21 / 2 / 0 |
-| `mx_e_full` | earlgrey | full | DONE | 1569 | 212 / 26 | unreached | step 28 | unreached | 60 / 34 / 2 / 0 |
-| `mx_e_reg` | earlgrey | inactive levels 0 | DONE | 1147 | 199 / 39 | unreached | step 28 | unreached | 52 / 24 / 2 / 0 |
-| `mx_e_reg_p0` | earlgrey | inactive levels 0, `POLARITY` = 0 | DONE | 1152 | 187 / 51 | unreached | step 28 | unreached | 44 / 25 / 2 / 0 |
-
-1. No run contains an undriven or implicitly declared wire (`run_mx.py` marks such a run VOID;
-   none occurred). Label: verified, `results/e09/stages/*.json`, field `status`.
-2. Every one of the 489 witnesses agrees across the SystemVerilog machine, the Python port, the
-   Python oracle (including the Python evaluation of the twin) and the real classes: 312 confirmed
-   escapes (ACCEPT, sequence order check passed, not race-dependent, baseline RTL clean), 165
-   vacuity witnesses REJECTED by the real classes, 12 control witnesses, 0 not confirmed. Label:
-   verified, `results/e09/witnesses/*_witnesses.json`.
-3. `c_nocmp` is unreached in every stage: within the bounds no escape exists without a compare.
-   Every escape witness has `n_compared` = 1 on the real classes.
-
-### 3.3 The matrix
-
-Notation: S = SOUND within the bounds of Section 3.2 (all controls passed), E = ESCAPE (witness
-confirmed on the real classes), 0 = EMPTY (vacuity cover unreached: the space holds no trace of
-the cell), - = no cell. Tier A triple: `A` / `AN` / `AQ`. Tier P triple: `P` / `PQ` / `PD`.
-Source: `results/e09/summary.md`, generated; per-cell steps, witnesses and controls:
-`results/e09/tables.md`, `results/e09/matrix.json`.
-
-#### 3.3.1 Master (`pattgen_checker_master.sv`, d19cc6e4)
-
-| REQ | In-scope violations | Tier A, all three spaces | Parameter | full: P/PQ/PD | reg: P/PQ/PD | reg_p0: P/PQ/PD | Sub-cells (reg; reg_p0 where different) |
-|---|---|---|---|---|---|---|---|
-| 01 Half period | first violation attributed to REQ-01; `PREDIV` misread (0 for 1, 1 for 0) | E/E/E | `PREDIV` | E/E/E | E/E/E | E/E/E | lt E/E/E; gt E/E/E |
-| 02 Polarity | attributed to REQ-02; `POLARITY` inverted | E/E/E | `POL` | E/E/E | E/E/E | E/E/E | to1 E/E/E; to0 E/E/E (0 in reg_p0) |
-| 03, 04 Bit slot, bit order | attributed to REQ-03 or REQ-04; another data word (differing in a transmitted bit) | E/E/E | `DATA` | E/E/E | **E/E/S** | **E/S/S** | - |
-| 05 Pattern length | attributed to REQ-05; `LEN` misread | E/E/E | `LEN` | E/E/E | E/E/E | E/E/E | lt **E/E/S**; gt E/E/E |
-| 06 Repetitions | attributed to REQ-06; `REPS` misread | E/E/E | `REPS` | E/E/E | E/E/E | E/E/E | lt **E/E/S**; gt E/E/E |
-| 07 Completion levels | attributed to REQ-07; an inactive-level field inverted | E/E/E | `IPCL`, `IPDA` | E/E/E; E/E/E | E/E/E; E/E/E | E/E/E; E/E/E | to1 E/E/E; to0 0/0/0 |
-| 08 Levels while not sending | attributed to REQ-08; as REQ-07 | E/E/0 (full: E/E/0) | `IPCL`, `IPDA` | as REQ-07 | as REQ-07 | as REQ-07 | as REQ-07 |
-| 09 Constant while inactive | attributed to REQ-09 | full E/0/E; reg E/0/E; reg_p0 0/0/0 | - | - | - | - | - |
-| 10 Start not before the enable | attributed to REQ-10; pattern starts 1 or 2 lines before the enable | E/E/E | `EARLY` | E/E/E | E/E/E | E/E/E | d1 E/E/0; d2 E/E/E |
-| 11 Start from the beginning | attributed to REQ-11 | E/E/E | - | - | - | - | - |
-| 12 Disable | attributed to REQ-12; disable ignored | E/E/E | `NODIS` | 0/0/0 | 0/0/0 | 0/0/0 | - |
-| 13 No done before completion | attributed to REQ-13; pins legal, `intr_done` early | E/E/E | `DONE` | E/E/E | E/E/E | E/E/E | - |
-| 14 Done on completion | none: no deadline in the specification layer | 0/0/0 | - | - | - | - | - |
-| 15 Done state persists | none: `CHECK_STICKY` = 0 | 0/0/0 | - | - | - | - | - |
-
-#### 3.3.2 Earlgrey (`pattgen_checker_eg.sv`, 5f6c2406, earlgrey documentation)
-
-The earlgrey matrix equals the master matrix in every tier P cell and in every tier A cell except
-the following (the cell verdicts are verified, `results/e09/summary.md`; the reasons are by reading of `spec_pattgen/requirements.md`):
-
-| Cell | master | earlgrey | Reason |
-|---|---|---|---|
-| `AN09`, full and reg | 0 | E | The earlgrey documentation admits two levels after completion (`requirements.md`, D-1); a change inside the set is a REQ-09 violation with a nominal prefix. |
-| `A09`, `AN09`, `AQ09`, reg_p0 | 0/0/0 | 0/0/0 | No difference, listed for completeness: with `POLARITY` = 0 and inactive levels 0 the admissible sets are singletons in both versions, so no change inside a set exists. |
-| `PD_IPDA_to0`, full | E | 0 | Earlgrey admits `pda` = 0 as an inactive level for every `INACTIVE_LEVEL_PDA`; the default reading of the changed configuration is then legal for the real one. |
-
-SOUND cells of earlgrey: `PD_DATA`, `PD_LEN_lt`, `PD_REPS_lt` in reg and reg_p0; `PQ_DATA` in
-reg_p0. The same cells as master.
-
-#### 3.3.3 Reading of the SOUND cells
-
-Each statement holds for the SystemVerilog port of the named version, one pattern on channel 0,
-`PREDIV`, `LEN`, `REPS` <= 1, the schedule ranges of Section 3.2, `intr_done` first high by line
-22, no race-dependent trace, `cfg_oob` and `scn_oob` low.
-
-| # | Statement | Space | Check the statement rests on (planted defect that opens the cell) |
-|---|---|---|---|
-| S1 | A trace that is the documentation's default reading of a configuration whose data word differs from the programmed one, and that violates the specification for the programmed configuration, is rejected. | inactive levels 0, both polarities | per-bit comparison (`nocmp`, step 13) |
-| S2 | The same for every admissible reading of the changed data word (latency 0 to 3, one-cycle `pda` lag, one-cycle completion window, any admissible behaviour after the disable), provided both pins are at level 0 on every line before the enable. | inactive levels 0, `POLARITY` = 0 | per-bit comparison (`nocmp`, step 12) |
-| S3 | A trace that is the default reading of a configuration with a smaller `LEN` (0 for 1) is rejected. | inactive levels 0, both polarities | end-of-test report of the unmatched expectation (`noeot`, step 13) |
-| S4 | A trace that is the default reading of a configuration with a smaller `REPS` (0 for 1) is rejected. | inactive levels 0, both polarities | end-of-test report (`noeot`, step 13) |
-
-S3 and S4 do not rest on the comparison: with the bit comparison removed the cells stay closed.
-A pattern that is too short is caught only because the expected item is left in the queue at
-`check_phase`.
-
-#### 3.3.4 Why the larger cells are ESCAPE
-
-Each row is one confirmed witness (real classes ACCEPT, `n_compared` = 1).
-
-| Cell | Space | What the admissible reading or the configuration contributes | Witness |
-|---|---|---|---|
-| `PD_DATA` | full | `INACTIVE_LEVEL_PCL` = 1 with `POLARITY` = 0: the default level of `pcl` on line 0 is a rising edge for the monitor, which takes a bit before the enable (the false-alarm configuration F1 of E06, here in the escape direction). | `mx_m_full` (`results/e09/tables.md`, Section 4) |
-| `PQ_DATA` | reg | `POLARITY` = 1: in the latency interval `pcl` may take both levels (`requirements.md`, REQ-08, A-13: "without constancy"), so a sampling edge precedes the pattern; the monitor takes the inactive `pda` level as bit 0. | `mx_m_reg_trace79.txt` |
-| `P_DATA` | reg_p0 | `pcl` = 1 on line 0 followed by its return to 0: a settling transient before the enable, which the oracle admits (`requirements.md`, REQ-08; `docs/AUDIT_E06.md`, Section 6.3). | `mx_m_reg_p0_trace35.txt` |
-| `PQ_LEN_lt`, `PQ_REPS_lt` | reg_p0 | After the disable the oracle admits pin activity until the pins return (REQ-12, rule A); one `pcl` pulse there supplies the missing bit before `cfg.channel_done` is cleared. The oracle attributes the first violation to REQ-13 (the done event of the shorter pattern is early for the programmed one). | `mx_m_reg_p0_trace20.txt`, `mx_m_reg_p0_trace21.txt` |
-| `PD_LEN_gt`, `PD_REPS_gt` | reg_p0 | None: the default reading of a longer pattern whose first bits equal the expectation. Bits after the expected count are not sampled. | `results/e09/tables.md`, Section 4 |
-| `PD_PREDIV_lt`, `PD_PREDIV_gt` | reg_p0 | None: the half period is not checked. | same |
-| `PD_POL` | reg_p0 | None: with a constant data word the inverted clock yields the same sampled bits. | same |
-| `PD_IPCL_to1`, `PD_IPDA_to1` | reg_p0 | None: the pins are read only at the sampling edge. | same |
-| `PD_EARLY_d2` | reg_p0 | None: a pattern that starts two lines before the enable. | same |
-| `PD_DONE` | reg_p0 | None: `intr_done` high from line 0. | same |
-
-### 3.4 Summary metric
-
-Soundness coverage = requirements with a SOUND base cell / requirements in scope (design, Section
-10). Source: `results/e09/summary.json`. The figures are identical for master and earlgrey except
-the scope of tier A (noted).
-
-| Space | Level | In scope | SOUND base cell | Partly sound (a sub-cell SOUND) | ESCAPE base cell |
+| Stage | Version | Space | Status | Wall (s) | Witnesses: confirmed escape / rejected vacuity / control / not confirmed |
 |---|---|---|---|---|---|
-| full | A | 13 | 0 | 0 | 13 |
-| full | P, PQ, PD | 10 | 0 | 0 | 10 |
-| reg | A | 13 | 0 | 0 | 13 |
-| reg | P, PQ | 10 | 0 | 0 | 10 |
-| reg | PD | 10 | 2 (REQ-03, REQ-04) | 2 (REQ-05, REQ-06: the direction "shorter") | 8 |
-| reg_p0 | A | 12 | 0 | 0 | 12 |
-| reg_p0 | P | 10 | 0 | 0 | 10 |
-| reg_p0 | PQ | 10 | 2 (REQ-03, REQ-04) | 0 | 8 |
-| reg_p0 | PD | 10 | 2 (REQ-03, REQ-04) | 2 (REQ-05, REQ-06) | 8 |
+| `mx_m_full` | master | unrestricted | DONE | 1998 | 61 / 31 / 2 / 0 |
+| `mx_m_reg` | master | both inactive-level fields 0 (`reg`) | DONE | 1210 | 53 / 30 / 2 / 0 |
+| `mx_m_reg_p0` | master | `reg` and `POLARITY` = 0 (`reg_p0`) | DONE | 1316 | 42 / 21 / 2 / 0 |
+| `mx_e_full` | earlgrey | unrestricted | DONE | 1569 | 60 / 34 / 2 / 0 |
+| `mx_e_reg` | earlgrey | `reg` | DONE | 1147 | 52 / 24 / 2 / 0 |
+| `mx_e_reg_p0` | earlgrey | `reg_p0` | DONE | 1152 | 44 / 25 / 2 / 0 |
 
-1. REQ-03 and REQ-04 share the parameter `DATA`; the two SOUND rows are one cell. Counted by
-   cell, the SOUND base cells are 1 of 9 non-empty parameters at level PD in reg, and 1 of 9 at
-   levels PQ and PD in reg_p0.
-2. In tier A the coverage is 0 of 13 in every space: for every requirement the oracle enforces,
-   some trace whose first violation is attributed to it is accepted.
-3. REQ-12 is in scope in tier A only; its tier P cell is EMPTY (a channel that ignores the
-   disable after a completed pattern shows the completion levels, which are legal for a disabled
-   channel). REQ-14 and REQ-15 are outside the specification layer.
+1. Unrestricted space, both versions: every non-empty cell of both tiers is ESCAPE (tier A 13 of
+   13; tier P 9 of 9 non-empty parameters at each level). Label: verified, `results/e09/summary.md`;
+   confirmed by the audit on a sample of 64 witnesses (its Sections 7 and 11.2).
+2. The sub-spaces `reg` and `reg_p0`, the level `PQ` and the direction sub-cells were introduced
+   after the exploratory stages had shown item 1. `reg` is the range to which the bench confines
+   its scoreboard-enabled tests (`pattgen_channel_cfg.sv:21-25`, a constraint that carries the
+   comment `TODO(#23219)` because the scoreboard does not support the feature); `reg_p0` is not a
+   range of the bench and was chosen as the complement of the witness `mx_m_reg_trace79.txt`. The
+   selection was not the sound region (Section 3.4). The four cells revision 1 reported as SOUND
+   (`PD_DATA`, `PD_LEN_lt`, `PD_REPS_lt` in `reg`; `PQ_DATA` in `reg_p0`) are nodes `N000` and
+   `N100` of the grid and are reported there.
+3. Controls of revision 1: **8 of the 9 planted-defect stages ended TIMEOUT at a 300 s limit**
+   (`results/e09/stages/ct_*.json`); one was repeated to completion. A reached cover of such a
+   stage is valid; an unreached cover is not. The revision 1 sentence "with the bit comparison
+   removed the short-pattern cells stay closed" rested on stages that did not complete. It is now
+   established by completed stages for both versions (Section 3.5, item 3) and, independently, by
+   the audit's completed run for master (`build/audit_e09/a_m_reg_nocmp.json`). The revision 1
+   control stages are superseded by the grid's and are not used.
+4. `c_nocmp` unreached in revision 1 ("no escape without a compare") is a property of the
+   schedule: it rests on the order "done read after the enable write", which revision 1 obtained
+   as a by-product of `en_at` <= 2, `done_lag` >= 2 and the `scn_oob` assumption (audit, Section
+   4.3, finding 3). The grid machine states the order as an assumption.
 
-### 3.5 Comparison with the mechanisms recorded in E06
+### 3.3 The pre-registered grid: stages
 
-`experiments/e09_known.py` computes, with the Python oracle alone, the cells that contain each of
-the 98 CONFIRMED ESCAPE witnesses of the E06 reference stages (`c1n_m_reg`, `c1n_e_reg`,
-`c5_m_reg`, `c5_e_reg`), and reads the verdict of those cells in the reg space
-(`results/e09/tables_known.md`, `results/e09/known.json`).
+Registration: `results/e09/PREREG_GRID.md` (SHA-256 `eedbd09c...5702a`). Grid: 2 versions x 8
+nodes `N<p><c><d>` = (`POLARITY`, `INACTIVE_LEVEL_PCL`, `INACTIVE_LEVEL_PDA`) of the programmed
+configuration x 10 parameters x 3 levels with the direction sub-cells: 432 node cells per
+version. The node is a cover condition; the three fields are free in the machine. Command:
+`.venv/bin/python experiments/e09_grid.py run --jobs 2`, then `experiments/e09_grid.py report`
+(`results/e09/tables_grid.md`, `results/e09/grid.json`).
 
-| Check | Result |
-|---|---|
-| K1: every E06 witness lies in at least one ESCAPE cell | 98 of 98 |
-| K2: no E06 witness inside the bounds of the matrix space lies in a SOUND cell | 0 violations |
+| Stage | Content | `msel` | Status | Wall (s) | Covers reached / unreached | `c_long` |
+|---|---|---|---|---|---|---|
+| `g_m_main` | master, unmodified port | 1..10 | DONE | 2021 | 722 / 152 | unreached |
+| `g_m_nocmp` | master, bit comparison removed | 3..5 | DONE | 617 | 304 / 570 | unreached |
+| `g_m_noeot` | master, end-of-test report removed | 3..5 | DONE | 1049 | 303 / 571 | unreached |
+| `g_m_race` | master, without `NORACE` | 3..5 | DONE | 1036 | 316 / 558 | unreached |
+| `g_m_noscn` | master, without the coincidence assumption (job `g_m_noscn_r2`) | 3..5 | DONE | 435 | 290 / 584 | unreached |
+| `g_e_main` | earlgrey, unmodified port | 1..10 | DONE | 2039 | 679 / 195 | unreached |
+| `g_e_nocmp` | earlgrey, bit comparison removed (job `g_e_nocmp_r2`) | 3..5 | DONE | 248 | 295 / 579 | unreached |
+| `g_e_noeot` | earlgrey, end-of-test report removed | 3..5 | DONE | 460 | 294 / 580 | unreached |
+| `g_e_race` | earlgrey, without `NORACE` | 3..5 | DONE | 642 | 303 / 571 | unreached |
+| `g_e_noscn` | earlgrey, without the coincidence assumption | 3..5 | DONE | 562 | 279 / 595 | unreached |
 
-| Mechanism (E06) | Variant | E06 witnesses | Tier A cells that contain them (all ESCAPE) | Tier P cell that exhibits the mechanism by its own witness |
-|---|---|---|---|---|
-| K1 pins read at one instant | K1a `pda` wrong between sampling edges | 16 | A01..A06, A10, A11 | none: not a single-parameter deviation |
-| | K1b `pda` level before the enable | 4 | A08 | `PD_IPDA_to1` |
-| | K1c `pda` level after the last bit | 9 (+6 shared with K3b) | A03..A07, A09 | `PD_IPDA_to1` |
-| | K1d `pda` level after the done read or the disable | 7 (+12 shared with K4a) | A07, A09, A12 | `PD_IPDA_to1` |
-| K2 no time reference | K2a wrong half period | 10 | A01, A02, A10 | `PD_PREDIV_lt`, `PD_PREDIV_gt` |
-| | K2b pattern begins before the enable | 2 (`LEN` 2..3, outside the bounds) | A03..A06 | `PD_EARLY_d2`, `PQ_EARLY_d1` |
-| K3 sampling stops after the expected count | K3a additional periods and bits | 10 | A01..A07, A10, A11 | `PD_REPS_gt`, `PD_LEN_gt` |
-| | K3b `pcl` level after completion | 6 (shared with K1c) | A07 | `PD_IPCL_to1` |
-| K4 bits after publication | K4a `pcl` edges after the done read | 6 (+12 shared with K1d) | A01, A02, A04, A07, A10, A11, A12 | none: not a single-parameter deviation |
-| K5 done interrupt not checked | K5a `intr_done` early | 16 | A13 (and others by union) | `PD_DONE` (4 of the 16 E06 witnesses lie in `P_DONE` or `PQ_DONE`) |
+1. **Every stage ran to completion** (status DONE; limit 10800 s; no TIMEOUT). No run contains an
+   undriven or implicitly declared wire. The `msel` range 3..5 of the control and ablation stages
+   follows registration rule R3: every candidate cell of both versions lies in `DATA`, `LEN` or
+   `REPS`.
+2. Witnesses of the main stages on the real classes: master 327 (228 confirmed escapes, 91
+   vacuity witnesses REJECTED, 8 bound-adequacy witnesses); earlgrey 315 (213, 94, 8). Not
+   confirmed: 0. Every escape witness: ACCEPT, sequence order check passed, not race-dependent,
+   baseline RTL clean, Python twin clean.
+3. `c_max_<node>` (an oracle-clean trace of the largest configuration with the latest enable
+   ends within the depth) is reached in all 8 nodes of both versions (steps 23 to 24). `c_nocmp`
+   is unreached in both main stages and reached at step 10 in both `noeot` stages.
+4. Event, machine restart (registration rule R6). The workstation was restarted at about 11:03
+   local time on 2026-11-24 while `g_m_noscn` and `g_e_nocmp` were in the solver. Complete at
+   that time, with a terminal status in `results/e09/grid_stages/`: `g_m_main`, `g_e_main`,
+   `g_m_nocmp`, `g_m_noeot`, `g_m_race`; these were kept. Rerun from the start under new job
+   names: `g_m_noscn` (job `g_m_noscn_r2`) and `g_e_nocmp` (job `g_e_nocmp_r2`); their partial
+   outputs (`build/formal_matrix/g_m_noscn.out`, `g_e_nocmp.out`) were not read. Run for the first
+   time after the restart: `g_e_noeot`, `g_e_race`, `g_e_noscn`. The registration file and
+   `pg_grid.sv` have the hashes recorded before the first run. The lock files under `build/` are
+   `flock` files; no process held one (`lsof`), none was deleted.
 
-1. All five mechanisms and all ten trigger variants fall in ESCAPE cells. None falls in a SOUND
-   cell.
-2. Tier P rediscovers K1b, K1c, K1d, K2a, K2b, K3a, K3b and K5a through its own witnesses, each in
-   its default-reading cell. K1a and K4a have no tier P cell: a glitch between two sampling edges
-   and clock edges after publication are not the legal behaviour of any single-parameter twin.
-   They appear in tier A only.
-3. The two requirements E06 names as unchecked (the `pcl` period, REQ-01; the done time, REQ-13)
-   are ESCAPE at every level in every space.
-4. The data-comparison requirements are SOUND at level PD with inactive levels 0, and at level PQ
-   with `POLARITY` = 0 in addition; they are ESCAPE at level P and in tier A. The expectation "the
-   matrix shows the data comparison as sound" holds for the default-reading cells and fails for
-   the permissive readings, for the three reasons of Section 3.3.4 (line-0 level, latency-interval
-   edges, settling edge), all of which are the mechanism K2 (the monitor counts bits from reset
-   release and has no enable input).
-5. Not in E06 as a mechanism: `PD_POL` (an inverted clock with a constant data word is accepted).
-   It is an instance of K2 (no time reference for the sampled edge) and K1 (levels unobserved),
-   not a new mechanism. Label: hypothesis by reading of the witness; test: a mutant with inverted
-   `pcl` in the E06 mutant campaign.
+### 3.4 The map
 
-### 3.6 PWM master, plain mode (prototype)
+S = SOUND within the bounds of Section 3.2 (all controls passed), E = ESCAPE (witness accepted by
+the real classes), 0 = EMPTY. No node cell of either version is NOT DECIDED. The rows below are
+all rows that contain an S in either version; the full 54-row maps are in
+`results/e09/tables_grid.md`, Sections 2a and 2b. **Every non-empty node cell not shown is
+ESCAPE** (master: 344 ESCAPE, 26 SOUND, 62 EMPTY; earlgrey: 321, 29, 82).
 
-Status: **prototype; every cell is NOT DECIDED.** No PWM statement of this section is a result.
+Node = `POLARITY`, `INACTIVE_LEVEL_PCL`, `INACTIVE_LEVEL_PDA`. `N000` and `N100` are the range
+of the bench's scoreboard-enabled tests.
 
-1. Machine: `harness/formal_matrix/pwm_matrix.sv` (scenario v2 copied from
-   `harness/formal/conf_top2.sv`: `HONEST_START`, `PLAIN_ONLY`, `EN_AFTER_CNTR`, `X_RESETDC`;
-   scoreboard lead 3..4; `CLK_DIV` = 0, `DC_RESN` <= 1). Cells: `A01`..`A26`; twins `RESN`,
-   `PHASE`, `DUTY`, `INVERT` at levels `P` and `PD`. Opportunity: 7 pulse cycles after the later
-   of the first violation and the scoreboard-side `PWM_EN` write (design, Section 5.3). Depth 52.
-   Command: `.venv/bin/python experiments/e09_pwm.py run --jobs 1`.
-2. First run (stored under `build/formal_matrix/pwm_rev1/`, not a result): the covers read the
-   checker's combinational verdict in the horizon step, and the validator did not read the twin
-   configuration from the witness. 13 of 24 witnesses were not confirmed. Both defects were
-   corrected (covers registered one step after the horizon; witness cut at the horizon line; twin
-   read from the VCD) and the stage was run again.
-3. Second run, `pw_m_plain`: DONE, 1898 s, 52 covers reached, 42 unreached, no undriven wire.
-   Formal outcome, as a **hypothesis** (test: item 4):
+Master (`pattgen_checker_master.sv`, d19cc6e4):
 
-   | Cells | Escape cover | Vacuity cover | Reading if the pipeline were validated |
-   |---|---|---|---|
-   | `P_PHASE`, `PD_PHASE` | unreached | step 30 | candidate SOUND |
-   | `P_DUTY`, `P_DUTY_lt`, `P_DUTY_gt` and their `PD` cells | unreached | step 30 | candidate SOUND |
-   | `P_RESN_lt`, `PD_RESN_lt` | unreached | step 46 | candidate SOUND |
-   | `P_RESN_gt`, `PD_RESN_gt` | step 44 | step 44 | candidate ESCAPE; witness accepted by the real classes with 11 compared items, and still accepted after extension by 21 pulse cycles |
-   | `P_INVERT_to0`, `PD_INVERT_to0` | step 27 | step 27 | candidate ESCAPE; accepted with 3 compared items and after extension |
-   | `P_INVERT_to1`, `PD_INVERT_to1` | step 22 | step 22 | witness not confirmed |
-   | `A03`, `A06`..`A14` | steps 22 to 36 | same | accepted at the horizon; four witnesses are rejected once extended (not escapes), the others not confirmed |
-   | 16 further tier A cells | unreached | unreached | EMPTY (blink and heartbeat requirements, and requirements the oracle uses as context tags only) |
+| Cell | N000 | N001 | N010 | N011 | N100 | N101 | N110 | N111 |
+|---|---|---|---|---|---|---|---|---|
+| `P_DATA` | E | E | E | E | E | E | **S** | **S** |
+| `PQ_DATA` | **S** | **S** | E | 0 | E | E | **S** | **S** |
+| `PD_DATA` | **S** | **S** | E | 0 | **S** | **S** | **S** | **S** |
+| `PD_LEN_lt` | **S** | **S** | E | 0 | **S** | **S** | **S** | **S** |
+| `PD_REPS_lt` | **S** | **S** | E | 0 | **S** | **S** | **S** | **S** |
+| `PQ_REPS_gt` | E | E | **S** | 0 | E | E | E | E |
+| `PD_REPS_gt` | E | E | **S** | 0 | E | E | E | E |
+| `PQ_LEN_lt`, `PQ_REPS_lt` | E | E | E | 0 | E | E | E | E |
+| `PD_LEN_gt` | E | E | E | 0 | E | E | E | E |
 
-4. Why nothing is reported. (a) Of the 21 witnesses of the second run 7 are NOT CONFIRMED: the
-   Python oracle finds the twin not clean, or the Python port and the real classes reject, on the
-   cut trace, while the SystemVerilog machine reports the opposite at the cover step. The cause
-   is not established; the candidate is a one-line misalignment between the registered covers and
-   the trace the validator cuts. Until it is found no cell has the agreement that
-   `docs/DESIGN_SOUNDNESS_MATRIX.md`, Section 8.5, requires, and the unreached covers are not
-   trusted either. (b) The control cover `c_cmp0` is reached (step 22): an accepted trace exists
-   at the horizon with no item compared after the base step. The horizon is counted from the
-   scoreboard-side `PWM_EN` write, which leads the core-domain enable by 3 to 4 cycles and may
-   precede the counter start; the derivation of `H` in the design is therefore wrong for this
-   scenario and must count from the core-domain enable. (c) The planted-defect controls were not
-   completed for the second run.
-5. Required: fix (a) by replaying one witness line by line against the VCD; redefine the base
-   step per (b); run the four planted-defect copies (`nocmp`, `nophase`, `noduty`, `noperiod`,
-   prepared by `experiments/e09_pwm.py`).
+Earlgrey (`pattgen_checker_eg.sv`, 5f6c2406, earlgrey documentation): identical to master in the
+rows above except in node `N101`:
 
-### 3.7 Incidents on the shared machine
+| Cell | N101, master | N101, earlgrey |
+|---|---|---|
+| `PD_LEN` (base), `PD_LEN_gt` | E, E | **S**, **S** |
+| `PD_REPS` (base) | E | **S** (`PD_REPS_gt` is EMPTY, so the base cell equals `PD_REPS_lt`) |
+| `PQ_REPS_gt`, `PD_REPS_gt` | E, E | 0, 0 |
 
-| Incident (coordinator's notice) | Effect on E09 |
-|---|---|
-| `scripts/setup.sh` run at about 07:23:11 local time, re-rendering `build/ipgen/pwm` and rebuilding `build/rtl_master` | No PWM stage of E09 ran across that window: the first PWM solver stage started at 07:57 local time. At 07:23 the PATTGEN stages `mx_m_reg` and `mx_e_reg` were in the solver; they read `spec_pattgen/`, `checker_models/pattgen/` and `pg_matrix.sv` only. The PATTGEN validation reads `build/pattgen_rtl_*` and `build/pattgen_replay_*` (`rtl_harness/pattgen/run_rtl.py:49`, `harness/replay_pattgen/replay.py:150`), not `build/ipgen` or `build/rtl_master`. Nothing was repeated. |
-| Pattern-based kill of a CSRNG replay binary | No replay validation of E09 returned a failure: 0 `HARNESS_ERROR`, 0 NOT CONFIRMED in 489 PATTGEN witnesses. |
+Reading of the map:
 
-### 3.8 Result list
+1. The audit's three nodes are confirmed for both versions with all controls: the three `PD`
+   cells are SOUND with `INACTIVE_LEVEL_PDA` = 1 (`N001`, `N101`) and with `INACTIVE_LEVEL_PCL` =
+   1, `POLARITY` = 1 (`N110`, `N111`), where `P_DATA` and `PQ_DATA` are SOUND as well; they are
+   ESCAPE with `INACTIVE_LEVEL_PCL` = 1, `POLARITY` = 0, `INACTIVE_LEVEL_PDA` = 0 (`N010`).
+2. The `PD` cells of `DATA`, shorter `LEN` and shorter `REPS` are SOUND in 6 of 8 nodes. The two
+   others are the corner `INACTIVE_LEVEL_PCL` = 1, `POLARITY` = 0: ESCAPE in `N010`; in `N011`
+   EMPTY under `NORACE` and reached only by race-dependent traces without it (Section 3.5,
+   item 5). This corner is the false-alarm configuration F1 of E06 (`pcl` at 1 on line 0 is a
+   sampling edge for the monitor).
+3. The inactive-level restriction of revision 1 was smaller than the sound region, and its
+   `POLARITY` = 0 refinement selected the weaker of two regions in which `PQ_DATA` holds:
+   `PQ_DATA` is SOUND in `N000`, `N001`, `N110`, `N111`, and `P_DATA` in `N110`, `N111`.
+4. `P_DATA` in `N110`, `N111` is the only SOUND cell that quantifies over every admitted reading
+   of the changed word, including a settling transient before the enable. Mechanism by reading
+   (hypothesis; test: a hand-trace attack of the kind of audit Section 5.3 in these nodes): with
+   `POLARITY` = 1 the monitor samples falling edges, and with `INACTIVE_LEVEL_PCL` = 1 the
+   admitted pre-enable and latency levels of `pcl` contain no falling edge before the pattern.
+5. `PQ_REPS_gt`, `PD_REPS_gt` in `N010` (both versions) and `PD_LEN`, `PD_LEN_gt`, `PD_REPS` in
+   `N101` (earlgrey) are SOUND by the registered rule and were not expected. In `N010` the
+   checker rejects the unmodified RTL (E06, false alarm F1; `docs/RESULTS_E06.md`, Section 3.7,
+   claim 8), so a rejection there is not evidence that the excess repetition is examined; label:
+   hypothesis; test: replay of the unmodified RTL in the witness's configuration
+   (`results/e09/grid_witnesses/g_m_main_trace254.txt`). The reason for the earlgrey `N101` cells
+   is not established.
+
+### 3.5 The SOUND node cells: statements, sizes, controls, assumptions
+
+Each statement is about the SystemVerilog port of the named version, one pattern on channel 0,
+`PREDIV`, `LEN`, `REPS` <= 1, the schedule of Section 3.2, `intr_done` first high by line 22,
+depth 36. Per-cell steps and traces: `results/e09/tables_grid.md`, "SOUND node cells".
+
+| # | Cells and nodes | Statement | What the refinement removes (the mechanism of the ESCAPE parent) | Size of the class | Planted defect that opens the cell; the other defect |
+|---|---|---|---|---|---|
+| G1 | `PD_DATA`; `N000`, `N001`, `N100`, `N101`, `N110`, `N111`; both versions | When the pins carry exactly the documentation's default (nominal) waveform of a configuration that differs from the programmed one in the data word alone, and the oracle judges the trace a violation, the port reports an error by the end of the test, for every admitted time of the done interrupt and every schedule in the range. | Level `PD` removes every non-default timing: `pcl` edges in the latency interval, a settling transient before the enable (E06 K2). The excluded nodes are the corner in which the default level of `pcl` on line 0 is itself a sampling edge. | Finite list of nominal waveforms. For `N000` and `N100` together: at most 112 pairs (programmed word, changed word) per enable line, 109 in the cell (audit, Section 3.2, `build/audit_e09/cellsize.py`). Other nodes: not counted; same construction. | `nocmp` opens (step 13); `noeot` completed and leaves it closed |
+| G2 | `PD_LEN_lt`; same six nodes; both versions | The same for the nominal waveform of a configuration with `LEN` 0 instead of 1. | Level `PD` removes a `pcl` pulse after the disable that supplies the missing bit before `cfg.channel_done` is cleared (K4a). The direction "shorter" removes a longer pattern, whose additional bits are not sampled (K3a). | At most 32 pairs per enable line for `N000` and `N100` together (audit). | `noeot` opens (step 13); `nocmp` completed and leaves it closed |
+| G3 | `PD_REPS_lt`; same six nodes; both versions | The same for `REPS` 0 instead of 1. | As G2. | At most 24 pairs per enable line for `N000` and `N100` together (audit). | `noeot` opens (step 13); `nocmp` completed and leaves it closed |
+| G4 | `PQ_DATA`; `N000`, `N001`, `N110`, `N111`; both versions | The same as G1 for every reading of the changed data word that the oracle admits with bounded latency (latency 0 to 3, one-cycle `pda` lag, one-cycle completion window, any admitted behaviour after the disable), with both pins at the programmed inactive levels on every line before the enable. | Level `PQ` removes a sampling edge before the enable (K2). The excluded nodes are those in which `pcl` may take both levels in the latency interval with an edge of the sampled direction (`N100`, `N101`) and the F1 corner. | Not a finite list: quantifies over the admitted readings. | `nocmp` opens (step 12); `noeot` leaves it closed |
+| G5 | `P_DATA`; `N110`, `N111`; both versions | The same for every admitted reading of the changed data word, with no condition on the pins before the enable. | Nothing beyond the node. | Not a finite list. | `nocmp` opens (step 12); `noeot` leaves it closed |
+| G6 | `PQ_REPS_gt`, `PD_REPS_gt`; `N010`; both versions | A pattern sent twice where once is programmed is rejected, at levels `PQ` and `PD`. | See Section 3.4, item 5: the node is the false-alarm corner. | Not counted. | `nocmp` opens (steps 14, 19); `noeot` leaves it closed |
+| G7 | `PD_LEN`, `PD_LEN_gt`, `PD_REPS`; `N101`; earlgrey only | The nominal waveform of a configuration with another `LEN` (either direction) or a smaller `REPS` is rejected. | Not established. | Not counted. | `PD_LEN`: both defects open it (`noeot` step 13, `nocmp` step 19); `PD_LEN_gt`: `nocmp` (19); `PD_REPS`: `noeot` (13) |
+
+Controls and assumptions, for all 26 (master) and 29 (earlgrey) SOUND node cells
+(`results/e09/grid.json`):
+
+1. Vacuity: the vacuity cover of every SOUND node cell is reached (steps 12 to 19) and its
+   witness is REJECTED by the real classes (26 of 26, 29 of 29).
+2. Bound adequacy: `c_long` unreached and `c_max_<node>` reached in both main stages.
+3. Planted defects, from completed stages of both versions: the per-bit comparison (`nocmp`)
+   opens every `DATA` cell and no shorter-pattern cell; the end-of-test report (`noeot`) opens
+   every shorter-pattern cell and no `DATA` cell. Exceptions are listed in rows G6 and G7. Each
+   control stage ended DONE, so "leaves it closed" is an unreached cover of a completed run.
+4. Without the coincidence assumption (stages `g_*_noscn`, DONE): every SOUND node cell of both
+   versions stays unreached. The port is not validated for coincident events; the run shows that
+   the cells do not rest on the assumption, not a wider statement about the classes.
+5. Without `NORACE` (stages `g_*_race`, DONE): every SOUND node cell of both versions stays
+   unreached, for the port, which fixes the simulator order one way (`PDA_PREV` = 0); the
+   opposite order is not examined. Node `N011` changes: under `NORACE` its `PQ` and `PD` cells
+   are EMPTY, because a trace that is quiet before the enable has `pcl` and `pda` both rising on
+   line 0, which is a sampling-edge line at `POLARITY` = 0; without `NORACE` the escape covers of
+   `PQ_DATA`, `PD_DATA`, `PD_LEN_lt`, `PD_REPS_lt`, `PQ_LEN_lt`, `PQ_REPS_lt` (and the base and
+   `gt` cells of `LEN`, base of `REPS`) are reached in both versions. Those traces are
+   race-dependent by construction (label: derivation from the quiet condition; the witnesses of
+   the ablation stage were not replayed); they are candidates and are not counted as escapes
+   (`AGENTS.md`, L8). `N011`
+   is not a SOUND node in any reading.
+6. `cfg_oob` of the port: assumed low in every stage; it cannot rise with one pattern
+   (`pattgen_checker_master.sv:163, 217`; audit, Section 2.2, row 8). Not ablated.
+
+### 3.6 What the SOUND cells are: restated blind spots
+
+1. Every refinement that turns an ESCAPE cell into a SOUND cell removes exactly the mechanism of
+   the witness found one level above it (audit, Section 2.3, item 3; column 4 of the table of
+   Section 3.5). What remains SOUND at level `PD` is the checker's behaviour on the nominal
+   waveform of the changed configuration: at most 112, 32 and 24 waveform pairs per enable line
+   in the bench's range, inside a corner that holds 0.11 % of the regression's
+   `(PREDIV, LEN, REPS)` range, for the first pattern on channel 0.
+2. The content of G1 to G3 is: the scoreboard compares the bits it samples, and reports an
+   expectation that was never matched. The planted-defect controls show the same two facts. A
+   directed test can enumerate these classes.
+3. The grid removes the selection defect of revision 1 (no node and no cell was chosen after a
+   witness; all 864 node cells are reported). It does not change item 1: the levels `PQ` and `PD`
+   and the direction sub-cells were themselves introduced after exploratory runs, and they are
+   the refinements that carry the SOUND verdicts.
+4. No ratio of sound requirements is reported. The revision 1 metric ("2 sound and 2 partly
+   sound of 10 requirements") is withdrawn (Section 4, item 4).
+
+### 3.7 Bounds actually established
+
+| Statement | Established by | For |
+|---|---|---|
+| G1 to G7 at `PREDIV`, `LEN`, `REPS` <= 1, the schedule of Section 3.2, done by line 22 | this experiment, completed stages | both versions, the nodes listed |
+| G1 to G7 without the coincidence assumption and without `NORACE` | this experiment (`g_*_noscn`, `g_*_race`) | both versions, port only |
+| `PD_DATA`, `PD_LEN_lt`, `PD_REPS_lt` with `LEN` <= 2 (done by line 30, depth 44) | the audit (`b_m_reg_len2`; its Section 4.3); not reproduced here | master, both inactive-level fields 0 |
+| The same three cells with `en_at` 1..4, `done_lag` 2..6, `dis_gap` 3..6, `cd0_lag` 1..4, `eot_lag` 1..3 | the audit (`b_m_reg_wide`); not reproduced here | master, both inactive-level fields 0 |
+| The same three cells with the real oracle at `LAT_OPEN` = 0 | the audit (`d_m_reg_lat0`); not reproduced here | master, both inactive-level fields 0 |
+| On the real, unmodified classes in the reduced replay environment: 214 traces of the four revision 1 classes constructed independently of the product machine, 52 of them outside the bounds, all rejected | the audit (its Sections 5 and 11.1) | both versions |
+| Not established: `LEN` > 2, `PREDIV` > 1, `REPS` > 1; the wider schedule, `LEN` = 2 and `LAT_OPEN` = 0 for earlgrey and for the nodes outside `N000`, `N100`; a hand-trace attack on the nodes outside `N000`, `N100` | - | - |
+
+### 3.8 The end-of-test check
+
+The detection of a pattern that is too short rests solely on the end-of-test report of the
+expectation queue, `DV_EOT_PRINT_Q_CONTENTS(pattgen_item, exp_item_q[i])` in `check_phase`
+(`pattgen_scoreboard.sv:76`; earlgrey `:249`), and on no other statement: the monitor stays in
+its bit loop, no item is written, and the compare at `:258` is not executed (audit, Section 6,
+item 1). Evidence here: in both versions `noeot` opens every shorter-pattern cell and `nocmp`
+opens none, in completed stages. The replay executes the real macro (`dv_macros.svh:324-330`,
+compiled from the upstream tree; audit, Section 6, item 2: 74 short-pattern replays rejected at
+`:76` or `:249` with no compare). Difference from the real flow, by reading: the replay calls
+`check_phase` directly; in the bench it is reached only if the sequence ends, which it does
+because the short pattern raises the done interrupt; a short pattern without an interrupt ends in
+a test timeout, which is not a report of the checker.
+
+### 3.9 Comparison with the mechanisms recorded in E06
+
+`experiments/e09_known.py` (`results/e09/tables_known.md`): of the 98 CONFIRMED ESCAPE witnesses
+of the E06 reference stages, 98 lie in at least one ESCAPE cell of the revision 1 matrix and none
+lies in a SOUND cell. All five mechanisms and ten trigger variants fall in ESCAPE cells. Tier P
+exhibits K1b, K1c, K1d, K2a, K2b, K3a, K3b and K5a by its own witnesses; K1a and K4a have no
+twin and appear in tier A only. The cells of `PREDIV` (`pcl` period) and `DONE` (done time) are ESCAPE
+in every node at every level at which they are not EMPTY. The audit re-replayed a sample (its Section 7.2). The check was not repeated
+against the grid: the E06 witnesses have inactive levels 0 and lie in `N000` and `N100`, whose
+cells have the revision 1 verdicts.
+
+### 3.10 PWM master, plain mode
+
+Status: **prototype with a decided tier P; tier A NOT DECIDED; not audited in this state.**
+The statements below are about the port `checker_models/pwm_checker_master.sv` with the
+specification oracle `spec/pwm_spec_oracle.sv`, scenario v2, plain mode, and carry the bounds of
+item 1.
+
+1. Machine and bounds (`harness/formal_matrix/pwm_matrix.sv`, revision 3; SHA-256 in
+   `results/e09/matrix_pwm.json`): scenario v2 copied from `harness/formal/conf_top2.sv`
+   (`HONEST_START`, `PLAIN_ONLY`, `EN_AFTER_CNTR`, `X_RESETDC`); `CLK_DIV` = 0, `DC_RESN` <= 1;
+   scoreboard lead 3 to 4 cycles over each write; cells `A01`..`A26` and the twins `RESN`,
+   `PHASE`, `DUTY`, `INVERT` at levels `P` and `PD`; depth 52. Command:
+   `.venv/bin/python experiments/e09_pwm.py run --jobs 2`, then `report`
+   (`results/e09/tables_pwm.md`).
+2. Corrected horizon definition (design, Section 5.3). Opportunity: exactly 7 complete pulse
+   cycles after the later of the first violation and the line on which the channel is enabled in
+   the **core domain**; the covers read registered verdicts one step later. Revision 2 of the
+   machine counted from the scoreboard-side `PWM_EN` write. A SOUND cell reads: every trace of the
+   cell whose base step is at most 22 is rejected within 7 pulse cycles of the base.
+3. Validator. The audit's diagnosis (its Section 10) is confirmed: `validate_pwm_mx.py` cut one
+   sample where the registered, clocked cover leaves two after the horizon line. With two samples
+   cut, the 21 witnesses of the revision 2 stage were validated again: 0 not confirmed (11
+   vacuity witnesses REJECTED, 2 escapes confirmed with extension, 6 accepted at the horizon and
+   rejected once extended, 1 control witness, 1 `c_cmp0` witness); record
+   `results/e09/stages/pw_m_plain_rev2_tlbase.json`, traces `results/e09/witnesses_pwm_rev2/`.
+   That stage used the scoreboard-side base and is superseded by item 4.
+4. Revision 3 stages, all run to completion after the machine restart: `pw_m_plain` DONE, 912 s,
+   52 covers reached, 42 unreached, no undriven wire; planted-defect stages `ct_pw_nocmp` (183 s),
+   `ct_pw_nophase` (638 s), `ct_pw_noduty` (1035 s), `ct_pw_noperiod` (1165 s), all DONE. 21
+   witnesses on the real classes: 0 not confirmed.
+
+   | Cells | Verdict | Evidence |
+   |---|---|---|
+   | `P_PHASE`, `PD_PHASE` | SOUND | Escape cover unreached; vacuity at step 30, witness REJECTED by the real classes; opened by `nocmp` and `nophase` (step 30); `noduty` and `noperiod` completed and leave it closed |
+   | `P_DUTY`, `P_DUTY_lt`, `P_DUTY_gt` and the three `PD` cells | SOUND | Vacuity at step 30, witnesses REJECTED; opened by `nocmp` and `noduty` (step 30; `gt` by `noduty` at step 47); `nophase`, `noperiod` leave them closed |
+   | `P_RESN_lt`, `PD_RESN_lt` (`DC_RESN` 0 where 1 is programmed) | SOUND | Vacuity at step 46, witness REJECTED; opened by `nocmp` and `noduty` (step 46); `nophase`, `noperiod` leave them closed |
+   | `P_RESN_gt`, `PD_RESN_gt` and the base cells `P_RESN`, `PD_RESN` (`DC_RESN` 1 where 0 is programmed) | ESCAPE | Witness accepted by the real classes with 10 compared items, and with 52 after extension by 21 pulse cycles (`pw_m_plain_trace19.txt`) |
+   | `P_INVERT`, `P_INVERT_to1`, `P_INVERT_to0` and the three `PD` cells | ESCAPE | Witnesses accepted with 2 and 3 compared items, and with 23 and 24 after extension (`pw_m_plain_trace6.txt`, `pw_m_plain_trace10.txt`) |
+   | `A03`, `A06` to `A14` (10 cells) | NOT DECIDED | Accepted at the horizon; all five witnesses are rejected by the real classes once extended. Not escapes; the cells are not SOUND either (escape cover reached) |
+   | 16 further tier A cells | EMPTY | Blink and heartbeat requirements and context tags |
+
+5. Limits specific to this target. (a) `c_cmp0` is still reached (step 26): an accepted trace
+   exists at the horizon with no item compared after the base, so for an arbitrary violation
+   (tier A) 7 pulse cycles after the core-domain enable are not an opportunity in the sense of
+   the design; the tier A cells need a horizon derived per cell or a persistence condition, and
+   stay NOT DECIDED. The SOUND cells are unaffected: they state rejection within the horizon. (b)
+   The two ESCAPE parameters are judged by witnesses that stay accepted under extension, as the
+   design requires; the escape of `INVERT` and of the larger `DC_RESN` is a statement about the
+   real classes in the reduced replay environment of `harness/replay/`, one channel, with the
+   scoreboard-side write times of the witness. (c) `CLK_DIV` = 0 only; no `CLK_DIV` twin; no
+   early-enable twin; one sub-space, not a grid; no ablation of the scenario assumptions; the
+   oracle parameters are the documentation's (`LAT` 2, `EN_LAT` 1). (d) The class sizes of the
+   SOUND cells are not counted; at level `PD` they are nominal waveforms of the changed
+   configuration, as in PATTGEN. (e) Relation to E05: the ESCAPE of `INVERT` and of `DC_RESN` is
+   not mapped to the mechanisms of `docs/RESULTS_E05.md`; label: not checked.
+6. Incident window: no PWM stage ran across the 07:23 window of Section 3.11, row 1; the PWM
+   baseline build `build/rtl_master` was read by the validator only after that rebuild.
+
+### 3.11 Events and process defects
+
+| # | Event | Record |
+|---|---|---|
+| 1 | Coordinator's notice: `scripts/setup.sh` run at about 07:23 local time | No PWM stage of E09 ran across that window (first PWM solver stage 07:57). The PATTGEN stages then in the solver read `spec_pattgen/`, `checker_models/pattgen/` and `pg_matrix.sv` only. Nothing repeated. |
+| 2 | Coordinator's notice: pattern-based kill of a CSRNG replay binary by another agent | No replay validation of E09 failed (0 `HARNESS_ERROR`, 0 not confirmed in 489 + 642 PATTGEN witnesses). |
+| 3 | **Pattern-based kills by this experiment** (audit, Section 12, item 10) | `build/formal_matrix/handover.sh` (generated, not versioned) ran `pkill -f "e09_matrix.py run"`; the revision 1 session also ran `pkill -f "e09_pwm.py run"` twice and `pkill -f "run_mx.py x3"`. The patterns matched this experiment's own drivers only; a pattern-based kill on the shared machine is a process defect whatever it matched. Revision 2 used none. |
+| 4 | **Deletion in a results directory outside an experiment script** (same item) | `handover.sh` deleted `results/e09/stages/ct_*.json`; the records were regenerated by the driver. `AGENTS.md`, Section 7, forbids editing results by hand. In revision 2 the PWM witness copies written with the one-sample cut (`results/e09/witnesses/pw_m_plain_*`) were removed and rewritten by the re-validation, run outside the experiment driver; the originals are in commit history only. The re-validated copies of the scoreboard-side-base stage are in `results/e09/witnesses_pwm_rev2/`; the files now under `results/e09/witnesses/pw_m_plain_*` belong to the revision 3 stage. `results/e09/summary.json` (the withdrawn metric) was deleted. |
+| 5 | Machine restart at about 11:03 local time | Section 3.3, item 4. PATTGEN: two stages rerun under new job names. PWM: no stage was running; the revision 3 stages were started after the restart. |
+
+### 3.12 Result list
 
 | # | Result | Label | Evidence |
 |---|---|---|---|
-| R1 | In the unrestricted space every non-empty cell of both tiers is ESCAPE for both versions. | verified | `mx_m_full`, `mx_e_full`; `results/e09/summary.md` |
-| R2 | With inactive levels 0, the cells `PD_DATA`, `PD_LEN_lt`, `PD_REPS_lt` are SOUND within the bounds for both versions; with `POLARITY` = 0 in addition, `PQ_DATA` is SOUND. Statements S1 to S4. | verified for the port; vacuity witnesses REJECTED by the real classes | `mx_*_reg`, `mx_*_reg_p0`, `ct_*`; `results/e09/tables.md`, Section 5 |
-| R3 | Soundness of the "too short" cells rests on `check_phase`, not on the comparison. | verified | `ct_*_noeot` opens `PD_LEN_lt`, `PD_REPS_lt` at step 13; `ct_*_nocmp` does not |
-| R4 | Every E06 mechanism and trigger variant lies in an ESCAPE cell; no E06 witness lies in a SOUND cell. | verified | `results/e09/tables_known.md` |
-| R5 | Tier A soundness coverage is 0 of 13 (0 of 12 in reg_p0) for both versions. | verified | `results/e09/summary.json` |
-| R6 | 312 escape witnesses and 165 vacuity witnesses agree across the SystemVerilog machine, both Python models and the real classes; none is race-dependent; none lacks a compare. | verified | `results/e09/witnesses/` |
+| R1 | Unrestricted space, both versions: every non-empty cell of both tiers is ESCAPE; tier A 0 of 13 SOUND. | verified | `mx_m_full`, `mx_e_full`; audit Sections 7, 11.2 |
+| R2 | Pre-registered grid, both versions: every one of 864 node cells decided; master 26 SOUND, 344 ESCAPE, 62 EMPTY; earlgrey 29, 321, 82. Statements G1 to G7. | verified for the ports; vacuity witnesses rejected by the real classes | `results/e09/grid.json`, `tables_grid.md` |
+| R3 | The shorter-pattern cells rest on `pattgen_scoreboard.sv:76` (earlgrey `:249`) alone. | verified | `g_*_noeot`, `g_*_nocmp` (all DONE); audit Section 6 |
+| R4 | The SOUND node cells do not rest on the coincidence assumption or on `NORACE` (port). | verified | `g_*_noscn`, `g_*_race` |
+| R5 | The audit's hypotheses (Section 3.3 there) hold for both versions: the `PD` cells are SOUND in six nodes, ESCAPE or race-only in the corner `INACTIVE_LEVEL_PCL` = 1, `POLARITY` = 0; `P_DATA` is SOUND with `INACTIVE_LEVEL_PCL` = 1, `POLARITY` = 1. | verified | Section 3.4 |
+| R6 | Every E06 mechanism lies in an ESCAPE cell; no E06 witness lies in a SOUND cell. | verified | `results/e09/tables_known.md` |
+| R7 | PWM master, plain mode, port: the twin cells of `PHASE_DELAY`, the duty cycle and a smaller `DC_RESN` are SOUND within 7 pulse cycles; a larger `DC_RESN` and an inverted `INVERT` are ESCAPE; tier A NOT DECIDED. | verified for the port; escapes confirmed on the real classes with extension; not audited | Section 3.10; `results/e09/matrix_pwm.json` |
 
 ## 4. Corrections to earlier claims
 
 | # | Earlier claim (where it was made) | Correction | Evidence |
 |---|---|---|---|
-| 1 | `docs/RESULTS_E06.md`, Section 3.3.2, item 8: the content of the escape direction is that "no accepted and compared trace has its first violation attributed to REQ-03..REQ-06 on a line on which the monitor samples". | Not contradicted; restated without the checker's state: the data requirements are SOUND for the default reading of a changed data word (inactive levels 0) and ESCAPE for the permissive readings. The cell of E06 was defined by the monitor state; the cells here are not. | Section 3.3 |
-| 2 | Assignment of this experiment: "the matrix ... should show the data-comparison requirements as sound". | True at level PD with inactive levels 0 and at level PQ with `POLARITY` = 0; false at level P, in tier A and with free inactive levels. | Sections 3.3, 3.3.4 |
-| 3 | This session, first PWM run: one cell (`A08`) was reported ESCAPE by the first revision of the PWM validator. | Withdrawn with the whole first run (Section 3.6). | `build/formal_matrix/pwm_rev1/` |
+| 1 | Design, rule C2 and Section 7, item 2 (revision 1): cells and sub-cells "listed before the run", "never defined from a witness", sub-spaces "fixed in advance". | False for revision 1: `PQ`, the direction sub-cells, `reg` and `reg_p0` were introduced after exploratory runs; `reg_p0` and `PQ` are complements of individual witnesses. The design is corrected; the grid follows the rule. | audit Section 3.1; design Sections 4.1, 7, 13 |
+| 2 | This report, revision 1, Section 2, item 5: the exploratory stages are "under `build/formal_matrix/`". | They were removed; no record exists. | `ls build/formal_matrix` |
+| 3 | Revision 1, Sections 3.3.3 and R3: "with the bit comparison removed the cells stay closed". | The supporting stages had ended TIMEOUT (8 of 9 control stages). Established now by completed stages for both versions. | Section 3.2, item 3; Section 3.5, item 3 |
+| 4 | Revision 1, Section 3.4 and final summary: "of 10 requirements in scope, 2 sound and 2 partly sound". | Withdrawn. The denominator counted requirements through shared parameters; "partly sound" read as a degree of soundness of a requirement; the numerator existed only in sub-spaces chosen after the unrestricted result. Replaced by the map of Section 3.4 and the sentences of Section 8. | audit Section 9 |
+| 5 | Revision 1, Section 3.3.1: rows headed by requirements with a tier P verdict. | A row lists a parameter under the requirement that introduces it and states no verdict on the requirement. | Section 3.1; audit Section 8 |
+| 6 | Revision 1, statements S1 to S4 and claim 2: SOUND "with inactive levels 0" (and `POLARITY` = 0 for `PQ_DATA`). | True and not the boundary: the `PD` cells hold in six of eight nodes, `PQ_DATA` in four, `P_DATA` in two. The class sizes and the words "nominal waveform" were missing. | Sections 3.4, 3.5 |
+| 7 | Revision 1, Section 3.2, item 3: "within the bounds no escape exists without a compare". | A property of the schedule bounds through an implicit order constraint; the constraint is explicit in the grid machine. | Section 3.2, item 4; audit Section 4.3 |
+| 8 | Revision 1, Section 7, item 7 and design Section 8.4: `scn_oob` and `NORACE` listed as standing rules that read no checker signal. | `scn_oob` is a port output (replaced by its sequence-side definition); `NORACE` is the monitor's sampling instant. Both are reported as checker-derived assumptions, and every SOUND cell is reported without each. | Section 3.5, items 4, 5 |
+| 9 | Revision 1, Section 3.6: seven PWM disagreements, "cause not established"; candidate cause "a one-line misalignment". | Cause established by the audit and confirmed here: the validator cut one sample where two follow the horizon line. With the corrected cut all 21 witnesses agree. | Section 3.10; audit Section 10 |
+| 10 | Revision 1, Section 4, item 3: a first-run PWM cell `A08` reported ESCAPE and withdrawn. | Stands withdrawn. | Section 3.10 |
+| 11 | Revision 1, Section 3.7: incidents; the experiment's own pattern-based kill and the deletion of stage records were not recorded. | Recorded. | Section 3.11, rows 3, 4 |
 
 ## 5. Open items
 
-1. Not yet established: that the SOUND cells hold beyond `PREDIV`, `LEN`, `REPS` <= 1. Required:
-   stages with `LEN` <= 3 (depth 52 by the derivation of Section 3.2), or an inductive argument
-   over the bit counter of the port. E06 found that the set of reached cells is not stable under
-   widening of `LEN`; here the corresponding traces (K2b) lie in the `EARLY` cells, which are
-   already ESCAPE, but the stability of `PD_DATA` itself under widening is not shown.
-2. Not yet established: the SOUND cells for traces in which `intr_done` rises after line 22.
-   Required: a larger `DMAX`, or an argument that the port's state is stationary while the
-   monitor waits for `cfg.channel_done`.
-3. Not yet established: the SOUND cells on the real classes beyond the replayed vacuity witnesses.
-   Required: a replay campaign of sampled traces of each SOUND cell (generated from the Python
-   oracle's default reading of changed configurations), all of which must be rejected.
-4. Not yet established: any cell for a second pattern on the channel, channel 1, or the
-   configuration written inside the trace. Required: a port that models them
-   (`checker_models/pattgen/FIDELITY.md`, Q13).
-5. Not yet established: tier P cells for REQ-09 and REQ-11. Required: a twin for "start not at
-   bit 0" (a rotated data word with the same length is a `DATA` twin and is covered; a start at a
-   non-zero repetition is not expressible) and a decision that REQ-09 has no parameter.
-6. Not checked: the oracle corrections requested in `docs/AUDIT_E06.md`, Section 9.2 (items 1 and
-   2). With them a wrong constant level before the enable becomes a violation and the cells
-   `A08`, `P_IPCL`, `P_IPDA` gain traces; the SOUND cells are unaffected in reg (levels 0 are the
-   programmed levels there). Required: the corrected oracle, then a rerun.
-7. Not checked: the stages with `LAT_OPEN` = 0 for the real oracle. The SOUND cells are stated
-   for the permissive setting, under which fewer traces violate; with the bounded reading the
-   cells grow. Required: one stage per space with the define `LAT0`.
-8. Not audited: this report, the design, `pg_matrix.sv` and the validator.
-9. The control `ct_e_reg_p0_noeot` was repeated with a 900 s limit because its first run (300 s)
-   ended before step 13 (`build/formal_matrix/ct_e_reg_p0_noeot_first_attempt.json`).
-10. PWM: Section 3.6.
+1. Not yet established: the grid's SOUND node cells beyond `LEN` <= 1 and the narrow schedule for
+   earlgrey and for the nodes outside `N000`, `N100`. Required: the audit's ablations (`LEN` <= 2,
+   wider schedule with the explicit order constraint, `LAT0`) on `pg_grid.sv`, registered before
+   the run.
+2. Not yet established: the SOUND node cells outside `N000`, `N100` on the real classes beyond
+   one rejected vacuity witness each. Required: hand-trace attacks of the kind of audit Section 5
+   in `N001`, `N101`, `N110`, `N111`, and in `N010` for G6.
+3. Not yet established: the reasons for G6 and G7 and for `P_DATA` in `N110`, `N111` (Section
+   3.4, items 4 and 5). Required: the tests named there.
+4. Not yet established: the opposite simulator order on race-dependent traces; node `N011`
+   without `NORACE` consists of such traces only.
+5. Limit to add to any use of the map (audit, Section 5.4): with `POLARITY` = 1, `PREDIV` = 1,
+   `LEN` = 1, `REPS` = 1 and a constant `pda`, a wrong data word or a short pattern is not a
+   violation under `LAT_OPEN` = 1 and lies in no cell; 28 of 56 "shorter" memberships rest on
+   REQ-13 alone.
+6. Requested oracle corrections (`docs/AUDIT_E06.md`, Section 9.2, items 1 and 2): not applied;
+   the exposure of the ESCAPE cells to item 1 is not assessed.
+7. Not covered: a second pattern, channel 1, a reset or an error injection inside the trace, the
+   configuration written inside the trace.
+8. Revision 2 is not audited.
+9. Rows for the lead (`AGENTS.md`, Section 8, rule 6). `README.md`, Section 4: E09 "revision 2
+   after the adversarial audit `docs/AUDIT_E09.md`; PATTGEN grid of 864 node cells decided, SOUND
+   cells as bounded statements about the ports; tier A 0 of 13; PWM per Section 3.10; revision 2
+   unaudited". `MEMORY.md`, pitfalls: (i) a validator cuts a witness at an event, never by
+   position (PWM, two samples); (ii) a control stage that ends TIMEOUT decides no unreached cover;
+   (iii) sub-spaces are registered with a hash before the run. `AGENTS.md`, Section 7.2: the E09
+   row ("no results document") is stale.
+10. PWM, not yet established: tier A (Section 3.10, item 5a); `CLK_DIV` > 0; a registered grid
+    (`INVERT`, `DC_RESN`) with ablations; the mapping of the two ESCAPE parameters to E05.
+    Required: a per-cell horizon or a persistence condition for tier A; a registration file before
+    the runs.
 
 ## 6. Next steps
 
-1. Lead: independent audit of the design and of the PATTGEN matrix (rule C1 on every cover of
-   `pg_matrix.sv`; re-execution of one SOUND cell with its controls; re-validation of a sample of
-   witnesses). Completion: `docs/AUDIT_E09.md`.
-2. E09 agent: widen `LEN` to 3 for the cells `DATA`, `LEN`, `REPS` (`MSEL_MIN=3`, `MSEL_MAX=5`) in
-   reg and reg_p0. Completion: stage records with status DONE or a recorded timeout.
-3. E09 agent: the replay campaign of open item 3. Completion: a table of rejected / total per
-   SOUND cell and version.
-4. E09 agent: repair the PWM prototype along Section 3.6, item 4. Completion: zero NOT CONFIRMED
-   witnesses in `pw_m_plain`.
-5. Lead: decide whether the matrix replaces the cell tables of E05 and E06 in the paper.
+1. Lead: audit of revision 2 (registration hash against the stage records; one node re-executed
+   with its controls; the unexpected cells G6, G7). Completion: an addendum to
+   `docs/AUDIT_E09.md`.
+2. E09 agent: open items 1 to 3, each registered before the run. Completion: stage records with
+   status DONE.
+3. Lead: decision on the paper's use of the map (Section 8).
 
 ## 7. Limits
 
-1. Bounds: every statement holds for the space of Section 3.2 only.
-2. Object: the port, not the real classes; one pattern, channel 0; reduced replay environment;
-   nothing in the dvsim bench. The end-of-test watchdog of the monitor
-   (`pattgen_monitor.sv:113-119`) is not modelled; it can only remove escapes.
-3. Simultaneous violations: a SOUND tier P cell says nothing about a design that misreads the
-   parameter and deviates elsewhere; such traces are in tier A, which is ESCAPE throughout.
-4. The oracle's blind spots move traces out of every cell: a pin at a wrong constant level before
-   the enable is not judged; with only the untracked latency reading left the pins are not judged.
-5. Attribution: tier A cells are attributions by union. `A01` and `A02` are one cell; so are
-   `A03`, `A05`, `A06`.
-6. A witness of a tier A cell is unconstrained after its first violation; it is evidence for the
-   cell, not an illustration of a design fault. A witness of a `PD` cell is the default-reading
-   trace of a changed configuration and is the behaviour of a design with that one fault, up to
-   the time of `intr_done` and the pins after the end of the test.
-7. Race-dependent traces, `cfg_oob`, `scn_oob` are excluded by assumption.
-8. The sub-spaces reg and reg_p0 were chosen after exploratory runs had shown the unrestricted
-   space to be ESCAPE throughout. They are restrictions on documented configuration fields and
-   are shown next to the unrestricted result; they are not a search for a favourable partition
-   over checker behaviour. An auditor should weigh this.
+1. Object: the ports, not the real classes; reduced replay environment; nothing in the dvsim
+   bench. The monitor's end-of-test watchdog (`pattgen_monitor.sv:113-119`) is not modelled.
+2. Bounds: Section 3.2; 0.11 % of the regression's `(PREDIV, LEN, REPS)` range; the first pattern
+   on channel 0.
+3. A SOUND tier P cell is a statement about one fault model (one documented parameter misread).
+   It says nothing about a design that misreads the parameter and deviates elsewhere, and nothing
+   about the requirement as a whole.
+4. The levels `PQ`, `PD` and the direction sub-cells were introduced after exploratory runs; the
+   grid of nodes was registered before its runs, with knowledge of revision 1 and of the audit's
+   three nodes (stated in the registration, Section 1).
+5. The oracle keeps traces out of every cell: a pin at a wrong constant level before the enable
+   is not judged; with only the untracked latency reading left the pins are not judged (open
+   item 5).
+6. Tier A cells are attributions by union; `A01` and `A02` are one cell, as are `A03`, `A05`,
+   `A06`.
+7. Coincident sequence-side events and the opposite race order are outside what the port is
+   validated for.
 
 ## 8. Claims a paper may make
 
-Each claim is for the pinned PATTGEN versions, one pattern on channel 0, and carries the bounds
-of Section 3.2.
+Sentences 1 to 6 are the audit's justified sentences (`docs/AUDIT_E09.md`, Section 11.4), in
+substance verbatim; they are the ceiling for revision 1. Sentences 7 to 10 are what the
+pre-registered grid adds; they are not audited and are stated as bounded statements about the
+ports.
 
 | # | Claim |
 |---|---|
-| 1 | A query design exists in which the escape direction is partitioned by the specification (requirement attribution; single-parameter twins of the configuration) and no cell reads the checker; each cell is decided by an escape cover and a vacuity cover with the same antecedent. |
-| 2 | For the PATTGEN checker port of both versions, within `PREDIV`, `LEN`, `REPS` <= 1 and the stated schedule, with inactive levels 0: every trace that is the documentation's default reading of a configuration with another data word, a smaller `LEN` or a smaller `REPS`, and that violates the documentation for the programmed configuration, is rejected. With `POLARITY` = 0 the data statement extends to every admitted reading of the changed data word that is quiet before the enable. Each statement has a vacuity witness rejected by the real classes, a planted defect that makes the cell reachable at the same depth, and a mechanical check that every trace of the space ends within the depth. |
-| 3 | The detection of a pattern that is too short rests on the end-of-test check of the expectation queue, not on the item comparison. |
-| 4 | For every requirement the oracle enforces (13), some trace whose first violation is attributed to it is accepted by the real classes; and for 8 of 9 documented parameters with a non-empty cell, a design that follows the default timing and misreads that one parameter is accepted by the real classes in some configuration with inactive levels 0 (`PREDIV`, `POLARITY`, larger `LEN`, larger `REPS`, either inactive level, an early start, an early done event). |
-| 5 | All five escape mechanisms and ten trigger variants recorded in E06 lie in ESCAPE cells of the matrix, and none of the 98 E06 witnesses lies in a SOUND cell. |
+| 1 | For the SystemVerilog ports of the PATTGEN monitor and scoreboard at both pinned versions, one pattern on channel 0, both inactive-level fields 0, `PREDIV`, `LEN`, `REPS` <= 1, the enable on line 1 or 2, the done interrupt by line 22 and the schedule of Section 3.2: when the pins carry exactly the documentation's default waveform of a configuration that differs from the programmed one in the data word alone, or has `LEN` 0 instead of 1, or `REPS` 0 instead of 1, and the oracle judges the trace a violation, the port reports an error by the end of the test, for every admitted time of the done interrupt and every schedule in the range. The three classes hold at most 112, 32 and 24 waveforms per enable line. |
+| 2 | With `POLARITY` = 0 in addition, the same holds for every reading of the changed data word that the oracle admits with bounded latency and with both pins at 0 before the enable. |
+| 3 | On the real, unmodified classes in the reduced replay environment, 214 traces of these classes constructed independently of the product machine, 52 of them outside the bounds, were all rejected; none was accepted. (The audit's traces.) |
+| 4 | The detection of a pattern that is too short rests on the end-of-test report of the expectation queue (`pattgen_scoreboard.sv:76`) and on no other statement. |
+| 5 | Outside these classes the matrix is ESCAPE: in the unrestricted space every non-empty cell; with inactive levels 0, every tier A cell, every cell at level `P`, and at level `PD` the cells of `PREDIV`, `POLARITY`, a longer `LEN`, a larger `REPS`, either inactive level, an early start and an early done interrupt. |
+| 6 | The cell predicates read no checker signal. The inactive-level restriction is the range to which the bench confines its scoreboard-enabled tests; the restriction to `POLARITY` = 0 and the level `PQ` were introduced after exploratory runs. |
+| 7 | Over the full grid of the three one-bit configuration fields, registered with a hash before the runs and reported for every node (864 node cells, none undecided), with the bounds of sentence 1: the statement of sentence 1 holds for the ports of both versions in six of the eight nodes, namely every node except `INACTIVE_LEVEL_PCL` = 1 with `POLARITY` = 0; in that corner the three cells are ESCAPE (`INACTIVE_LEVEL_PDA` = 0) or contain race-dependent traces only (`INACTIVE_LEVEL_PDA` = 1). |
+| 8 | In the same grid, for every admitted reading of the changed data word with both pins at the programmed inactive levels before the enable, the port of either version reports an error in four nodes (`POLARITY` = 0 with `INACTIVE_LEVEL_PCL` = 0; `POLARITY` = 1 with `INACTIVE_LEVEL_PCL` = 1); in the two nodes with `POLARITY` = 1 and `INACTIVE_LEVEL_PCL` = 1 it does so without the condition on the pins before the enable. |
+| 9 | Each SOUND node cell has a vacuity witness rejected by the real classes, a planted defect that opens it in a stage run to completion, and holds for the port without the race assumption and without the event-coincidence assumption. In both versions the data cells are opened by removing the bit comparison and not by removing the end-of-test report; the shorter-pattern cells the other way round. |
+| 10 | Every other non-empty node cell is ESCAPE with a witness accepted by the real classes (master 344, earlgrey 321 node cells), among them, in every node with a non-empty cell, the nominal waveform of a wrong `PREDIV`, an inverted `POLARITY`, an early start and an early done interrupt. |
 
-A paper may not claim from E09: that the checker is sound for the data requirements without the
-qualifiers "default reading" (or "quiet, `POLARITY` = 0"), "inactive levels 0" and the bounds;
-that the SOUND cells hold for the real classes or the dvsim bench; that a soundness coverage
-figure is a property of the checker rather than of the triple (port, oracle, space); that the
-matrix is complete over deviations (K1a and K4a have no tier P cell); any PWM result; that the
+A paper may not claim from E09: a SOUND cell for the real classes, for the dvsim bench, for a
+requirement as a whole, or without the words "default waveform" (or "admitted reading" with its
+node); "the partition does not depend on the checker" without sentence 6; any ratio of sound
+requirements; "sub-spaces fixed in advance" for revision 1; that the cells G6 and G7 show that
+excess or wrong-length patterns are examined; any PWM statement (Section 3.10 is an unaudited prototype result); that the
 method is the first of its kind (`AGENTS.md`, Section 3.1, rule 7).

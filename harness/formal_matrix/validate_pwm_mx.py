@@ -85,10 +85,13 @@ def main(d, out=None, quiet=False):
         name = pathlib.Path(vcd).name
         tr, s = V.convert(vcd)
         consts = top_values(vcd)
-        # The covers are evaluated one step after the horizon step: the last line of the VCD is that
-        # later step, whose pin value no model has judged.  The witness is the trace up to the horizon line.
-        tr = T.Trace(dict(tr.cfg), list(tr.cycles)[:-1])
-        last = dict(s[-2]); last.update(consts)
+        # opp is registered from opp_now (horizon step h) and the covers are clocked: the cover
+        # condition holds on step h + 1 and SBY reports it on step h + 2.  The VCD therefore holds TWO
+        # samples after the horizon line; no latched verdict of the machine covers either of them.
+        # The witness is the trace up to and including the horizon line (docs/AUDIT_E09.md Section 10:
+        # revision 1 of this validator cut one sample and judged a line the solver chooses freely).
+        tr = T.Trace(dict(tr.cfg), list(tr.cycles)[:-2])
+        last = dict(s[-3]); last.update(consts)
         cn = [c for c, _ in cov.get(name, [])]
         f = d / "engine_0" / name.replace(".vcd", ".txt")
         T.write(f, tr)
