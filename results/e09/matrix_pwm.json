@@ -1,0 +1,1675 @@
+{
+ "meta": {
+  "stage": "pw_m_plain",
+  "status": "DONE",
+  "wall_s": 1897.7,
+  "depth": 52,
+  "params": [
+   "H=7",
+   "MAX_CLK_DIV=0",
+   "MAX_DC_RESN=1",
+   "MIN_SKEW=3",
+   "MAX_SKEW=4"
+  ],
+  "c_clean": 22,
+  "c_cmp0": 22,
+  "horizon_pulse_cycles": 7,
+  "last_base_step": 22,
+  "controls": {},
+  "witness_kinds": {
+   "CONFIRMED ESCAPE": 2,
+   "DETECTED": 7,
+   "ESCAPE AT HORIZON ONLY": 4,
+   "NOT CONFIRMED": 7,
+   "OTHER": 1
+  },
+  "sha256": {
+   "harness/formal_matrix/pwm_matrix.sv": "e300378bdaf7e4cdcde2ab2576fadc7f0f62d71eaafb46e5483f8da138858b98",
+   "spec/pwm_spec_oracle.sv": "3ea2a8e6aee05f9180ea5853a1192fd1361d17a8f9cddab4449ac873adc77270",
+   "checker_models/pwm_checker_master.sv": "61384109f11a192399b519f7fae76e0dad5da37995a1c44d554e3b573a01f2ea"
+  }
+ },
+ "cells": {
+  "A01": {
+   "e_step": null,
+   "v_step": null,
+   "verdict": "EMPTY"
+  },
+  "A02": {
+   "e_step": null,
+   "v_step": null,
+   "verdict": "EMPTY"
+  },
+  "A03": {
+   "e_step": 22,
+   "v_step": 22,
+   "verdict": "NOT DECIDED (escape at horizon only)",
+   "witness": {
+    "trace_file": "pw_m_plain_trace1.txt",
+    "cfg": {
+     "clk_div": 0,
+     "dc_resn": 0,
+     "en": 1,
+     "invert": 0,
+     "phase_delay": 49151,
+     "blink_en": 0,
+     "htbt_en": 0,
+     "dc_a": 65535,
+     "dc_b": 0,
+     "blink_x": 0,
+     "blink_y": 0
+    },
+    "oracle_spec": [
+     "REQ-03",
+     "REQ-06",
+     "REQ-07",
+     "REQ-09",
+     "REQ-12",
+     "REQ-14"
+    ],
+    "first_viol": 2,
+    "uvm": {
+     "verdict": "ACCEPT",
+     "n_items": 4,
+     "n_compared": 0,
+     "n_matched": 0,
+     "n_ignored": 4,
+     "n_checker_err": 0,
+     "completed": 1,
+     "reports": []
+    },
+    "twin": null,
+    "extension": {
+     "lines": 63,
+     "status": "INCONSISTENT: Python checker port rejects; real UVM classes: REJECT",
+     "uvm": {
+      "verdict": "REJECT",
+      "n_items": 5,
+      "n_compared": 1,
+      "n_matched": 0,
+      "n_ignored": 4,
+      "n_checker_err": 1,
+      "completed": 0,
+      "reports": [
+       "CHECKER_REPORT cycle=21 sev=FATAL id=uvm_test_top.env.scoreboard msg=PWM :: Channel = [0] did not MATCH"
+      ]
+     },
+     "oracle_spec": [
+      "REQ-03",
+      "REQ-06",
+      "REQ-07",
+      "REQ-09",
+      "REQ-12",
+      "REQ-14"
+     ],
+     "twin_spec": null
+    },
+    "kind": "ESCAPE AT HORIZON ONLY",
+    "why_not": [
+     "extension: INCONSISTENT: Python checker port rejects; real UVM classes: REJECT"
+    ],
+    "cfg_at": 5,
+    "pwm_en_at": 5,
+    "lines": 21
+   }
+  },
+  "A04": {
+   "e_step": null,
+   "v_step": null,
+   "verdict": "EMPTY"
+  },
+  "A05": {
+   "e_step": null,
+   "v_step": null,
+   "verdict": "EMPTY"
+  },
+  "A06": {
+   "e_step": 22,
+   "v_step": 22,
+   "verdict": "NOT DECIDED (escape at horizon only)",
+   "witness": {
+    "trace_file": "pw_m_plain_trace1.txt",
+    "cfg": {
+     "clk_div": 0,
+     "dc_resn": 0,
+     "en": 1,
+     "invert": 0,
+     "phase_delay": 49151,
+     "blink_en": 0,
+     "htbt_en": 0,
+     "dc_a": 65535,
+     "dc_b": 0,
+     "blink_x": 0,
+     "blink_y": 0
+    },
+    "oracle_spec": [
+     "REQ-03",
+     "REQ-06",
+     "REQ-07",
+     "REQ-09",
+     "REQ-12",
+     "REQ-14"
+    ],
+    "first_viol": 2,
+    "uvm": {
+     "verdict": "ACCEPT",
+     "n_items": 4,
+     "n_compared": 0,
+     "n_matched": 0,
+     "n_ignored": 4,
+     "n_checker_err": 0,
+     "completed": 1,
+     "reports": []
+    },
+    "twin": null,
+    "extension": {
+     "lines": 63,
+     "status": "INCONSISTENT: Python checker port rejects; real UVM classes: REJECT",
+     "uvm": {
+      "verdict": "REJECT",
+      "n_items": 5,
+      "n_compared": 1,
+      "n_matched": 0,
+      "n_ignored": 4,
+      "n_checker_err": 1,
+      "completed": 0,
+      "reports": [
+       "CHECKER_REPORT cycle=21 sev=FATAL id=uvm_test_top.env.scoreboard msg=PWM :: Channel = [0] did not MATCH"
+      ]
+     },
+     "oracle_spec": [
+      "REQ-03",
+      "REQ-06",
+      "REQ-07",
+      "REQ-09",
+      "REQ-12",
+      "REQ-14"
+     ],
+     "twin_spec": null
+    },
+    "kind": "ESCAPE AT HORIZON ONLY",
+    "why_not": [
+     "extension: INCONSISTENT: Python checker port rejects; real UVM classes: REJECT"
+    ],
+    "cfg_at": 5,
+    "pwm_en_at": 5,
+    "lines": 21
+   }
+  },
+  "A07": {
+   "e_step": 22,
+   "v_step": 22,
+   "verdict": "NOT DECIDED (escape at horizon only)",
+   "witness": {
+    "trace_file": "pw_m_plain_trace1.txt",
+    "cfg": {
+     "clk_div": 0,
+     "dc_resn": 0,
+     "en": 1,
+     "invert": 0,
+     "phase_delay": 49151,
+     "blink_en": 0,
+     "htbt_en": 0,
+     "dc_a": 65535,
+     "dc_b": 0,
+     "blink_x": 0,
+     "blink_y": 0
+    },
+    "oracle_spec": [
+     "REQ-03",
+     "REQ-06",
+     "REQ-07",
+     "REQ-09",
+     "REQ-12",
+     "REQ-14"
+    ],
+    "first_viol": 2,
+    "uvm": {
+     "verdict": "ACCEPT",
+     "n_items": 4,
+     "n_compared": 0,
+     "n_matched": 0,
+     "n_ignored": 4,
+     "n_checker_err": 0,
+     "completed": 1,
+     "reports": []
+    },
+    "twin": null,
+    "extension": {
+     "lines": 63,
+     "status": "INCONSISTENT: Python checker port rejects; real UVM classes: REJECT",
+     "uvm": {
+      "verdict": "REJECT",
+      "n_items": 5,
+      "n_compared": 1,
+      "n_matched": 0,
+      "n_ignored": 4,
+      "n_checker_err": 1,
+      "completed": 0,
+      "reports": [
+       "CHECKER_REPORT cycle=21 sev=FATAL id=uvm_test_top.env.scoreboard msg=PWM :: Channel = [0] did not MATCH"
+      ]
+     },
+     "oracle_spec": [
+      "REQ-03",
+      "REQ-06",
+      "REQ-07",
+      "REQ-09",
+      "REQ-12",
+      "REQ-14"
+     ],
+     "twin_spec": null
+    },
+    "kind": "ESCAPE AT HORIZON ONLY",
+    "why_not": [
+     "extension: INCONSISTENT: Python checker port rejects; real UVM classes: REJECT"
+    ],
+    "cfg_at": 5,
+    "pwm_en_at": 5,
+    "lines": 21
+   }
+  },
+  "A08": {
+   "e_step": 36,
+   "v_step": 36,
+   "verdict": "NOT DECIDED (escape at horizon only)",
+   "witness": {
+    "trace_file": "pw_m_plain_trace16.txt",
+    "cfg": {
+     "clk_div": 0,
+     "dc_resn": 1,
+     "en": 1,
+     "invert": 0,
+     "phase_delay": 17176,
+     "blink_en": 0,
+     "htbt_en": 0,
+     "dc_a": 19128,
+     "dc_b": 32767,
+     "blink_x": 0,
+     "blink_y": 0
+    },
+    "oracle_spec": [
+     "REQ-03",
+     "REQ-06",
+     "REQ-07",
+     "REQ-08",
+     "REQ-09",
+     "REQ-12",
+     "REQ-14"
+    ],
+    "first_viol": 2,
+    "uvm": {
+     "verdict": "ACCEPT",
+     "n_items": 6,
+     "n_compared": 2,
+     "n_matched": 2,
+     "n_ignored": 4,
+     "n_checker_err": 0,
+     "completed": 1,
+     "reports": []
+    },
+    "twin": null,
+    "extension": {
+     "lines": 119,
+     "status": "INCONSISTENT: Python checker port rejects; real UVM classes: REJECT",
+     "uvm": {
+      "verdict": "REJECT",
+      "n_items": 7,
+      "n_compared": 3,
+      "n_matched": 2,
+      "n_ignored": 4,
+      "n_checker_err": 1,
+      "completed": 0,
+      "reports": [
+       "CHECKER_REPORT cycle=35 sev=FATAL id=uvm_test_top.env.scoreboard msg=PWM :: Channel = [0] did not MATCH"
+      ]
+     },
+     "oracle_spec": [
+      "REQ-03",
+      "REQ-06",
+      "REQ-07",
+      "REQ-08",
+      "REQ-09",
+      "REQ-12",
+      "REQ-14"
+     ],
+     "twin_spec": null
+    },
+    "kind": "ESCAPE AT HORIZON ONLY",
+    "why_not": [
+     "extension: INCONSISTENT: Python checker port rejects; real UVM classes: REJECT"
+    ],
+    "cfg_at": 5,
+    "pwm_en_at": 5,
+    "lines": 35
+   }
+  },
+  "A09": {
+   "e_step": 22,
+   "v_step": 22,
+   "verdict": "NOT DECIDED (escape at horizon only)",
+   "witness": {
+    "trace_file": "pw_m_plain_trace1.txt",
+    "cfg": {
+     "clk_div": 0,
+     "dc_resn": 0,
+     "en": 1,
+     "invert": 0,
+     "phase_delay": 49151,
+     "blink_en": 0,
+     "htbt_en": 0,
+     "dc_a": 65535,
+     "dc_b": 0,
+     "blink_x": 0,
+     "blink_y": 0
+    },
+    "oracle_spec": [
+     "REQ-03",
+     "REQ-06",
+     "REQ-07",
+     "REQ-09",
+     "REQ-12",
+     "REQ-14"
+    ],
+    "first_viol": 2,
+    "uvm": {
+     "verdict": "ACCEPT",
+     "n_items": 4,
+     "n_compared": 0,
+     "n_matched": 0,
+     "n_ignored": 4,
+     "n_checker_err": 0,
+     "completed": 1,
+     "reports": []
+    },
+    "twin": null,
+    "extension": {
+     "lines": 63,
+     "status": "INCONSISTENT: Python checker port rejects; real UVM classes: REJECT",
+     "uvm": {
+      "verdict": "REJECT",
+      "n_items": 5,
+      "n_compared": 1,
+      "n_matched": 0,
+      "n_ignored": 4,
+      "n_checker_err": 1,
+      "completed": 0,
+      "reports": [
+       "CHECKER_REPORT cycle=21 sev=FATAL id=uvm_test_top.env.scoreboard msg=PWM :: Channel = [0] did not MATCH"
+      ]
+     },
+     "oracle_spec": [
+      "REQ-03",
+      "REQ-06",
+      "REQ-07",
+      "REQ-09",
+      "REQ-12",
+      "REQ-14"
+     ],
+     "twin_spec": null
+    },
+    "kind": "ESCAPE AT HORIZON ONLY",
+    "why_not": [
+     "extension: INCONSISTENT: Python checker port rejects; real UVM classes: REJECT"
+    ],
+    "cfg_at": 5,
+    "pwm_en_at": 5,
+    "lines": 21
+   }
+  },
+  "A10": {
+   "e_step": 22,
+   "v_step": 22,
+   "verdict": "NOT DECIDED (escape at horizon only)",
+   "witness": {
+    "trace_file": "pw_m_plain_trace4.txt",
+    "cfg": {
+     "clk_div": 0,
+     "dc_resn": 0,
+     "en": 1,
+     "invert": 0,
+     "phase_delay": 10368,
+     "blink_en": 0,
+     "htbt_en": 0,
+     "dc_a": 3,
+     "dc_b": 0,
+     "blink_x": 0,
+     "blink_y": 0
+    },
+    "oracle_spec": [
+     "REQ-03",
+     "REQ-10",
+     "REQ-12",
+     "REQ-14"
+    ],
+    "first_viol": 2,
+    "uvm": {
+     "verdict": "ACCEPT",
+     "n_items": 4,
+     "n_compared": 0,
+     "n_matched": 0,
+     "n_ignored": 4,
+     "n_checker_err": 0,
+     "completed": 1,
+     "reports": []
+    },
+    "twin": null,
+    "extension": {
+     "lines": 63,
+     "status": "INCONSISTENT: Python checker port rejects; real UVM classes: REJECT",
+     "uvm": {
+      "verdict": "REJECT",
+      "n_items": 5,
+      "n_compared": 1,
+      "n_matched": 0,
+      "n_ignored": 4,
+      "n_checker_err": 1,
+      "completed": 0,
+      "reports": [
+       "CHECKER_REPORT cycle=22 sev=FATAL id=uvm_test_top.env.scoreboard msg=PWM :: Channel = [0] did not MATCH"
+      ]
+     },
+     "oracle_spec": [
+      "REQ-03",
+      "REQ-10",
+      "REQ-12",
+      "REQ-14"
+     ],
+     "twin_spec": null
+    },
+    "kind": "ESCAPE AT HORIZON ONLY",
+    "why_not": [
+     "extension: INCONSISTENT: Python checker port rejects; real UVM classes: REJECT"
+    ],
+    "cfg_at": 5,
+    "pwm_en_at": 5,
+    "lines": 21
+   }
+  },
+  "A11": {
+   "e_step": 36,
+   "v_step": 36,
+   "verdict": "NOT DECIDED (escape at horizon only)",
+   "witness": {
+    "trace_file": "pw_m_plain_trace17.txt",
+    "cfg": {
+     "clk_div": 0,
+     "dc_resn": 1,
+     "en": 1,
+     "invert": 0,
+     "phase_delay": 36160,
+     "blink_en": 0,
+     "htbt_en": 0,
+     "dc_a": 59381,
+     "dc_b": 32768,
+     "blink_x": 0,
+     "blink_y": 0
+    },
+    "oracle_spec": [
+     "REQ-03",
+     "REQ-06",
+     "REQ-08",
+     "REQ-09",
+     "REQ-11",
+     "REQ-12",
+     "REQ-14"
+    ],
+    "first_viol": 3,
+    "uvm": {
+     "verdict": "ACCEPT",
+     "n_items": 5,
+     "n_compared": 1,
+     "n_matched": 1,
+     "n_ignored": 4,
+     "n_checker_err": 0,
+     "completed": 1,
+     "reports": []
+    },
+    "twin": null,
+    "extension": {
+     "lines": 119,
+     "status": "INCONSISTENT: Python checker port rejects; real UVM classes: REJECT",
+     "uvm": {
+      "verdict": "REJECT",
+      "n_items": 6,
+      "n_compared": 2,
+      "n_matched": 1,
+      "n_ignored": 4,
+      "n_checker_err": 1,
+      "completed": 0,
+      "reports": [
+       "CHECKER_REPORT cycle=36 sev=FATAL id=uvm_test_top.env.scoreboard msg=PWM :: Channel = [0] did not MATCH"
+      ]
+     },
+     "oracle_spec": [
+      "REQ-03",
+      "REQ-06",
+      "REQ-08",
+      "REQ-09",
+      "REQ-11",
+      "REQ-12",
+      "REQ-14"
+     ],
+     "twin_spec": null
+    },
+    "kind": "ESCAPE AT HORIZON ONLY",
+    "why_not": [
+     "extension: INCONSISTENT: Python checker port rejects; real UVM classes: REJECT"
+    ],
+    "cfg_at": 5,
+    "pwm_en_at": 5,
+    "lines": 35
+   }
+  },
+  "A12": {
+   "e_step": 22,
+   "v_step": 22,
+   "verdict": "NOT DECIDED (escape at horizon only)",
+   "witness": {
+    "trace_file": "pw_m_plain_trace1.txt",
+    "cfg": {
+     "clk_div": 0,
+     "dc_resn": 0,
+     "en": 1,
+     "invert": 0,
+     "phase_delay": 49151,
+     "blink_en": 0,
+     "htbt_en": 0,
+     "dc_a": 65535,
+     "dc_b": 0,
+     "blink_x": 0,
+     "blink_y": 0
+    },
+    "oracle_spec": [
+     "REQ-03",
+     "REQ-06",
+     "REQ-07",
+     "REQ-09",
+     "REQ-12",
+     "REQ-14"
+    ],
+    "first_viol": 2,
+    "uvm": {
+     "verdict": "ACCEPT",
+     "n_items": 4,
+     "n_compared": 0,
+     "n_matched": 0,
+     "n_ignored": 4,
+     "n_checker_err": 0,
+     "completed": 1,
+     "reports": []
+    },
+    "twin": null,
+    "extension": {
+     "lines": 63,
+     "status": "INCONSISTENT: Python checker port rejects; real UVM classes: REJECT",
+     "uvm": {
+      "verdict": "REJECT",
+      "n_items": 5,
+      "n_compared": 1,
+      "n_matched": 0,
+      "n_ignored": 4,
+      "n_checker_err": 1,
+      "completed": 0,
+      "reports": [
+       "CHECKER_REPORT cycle=21 sev=FATAL id=uvm_test_top.env.scoreboard msg=PWM :: Channel = [0] did not MATCH"
+      ]
+     },
+     "oracle_spec": [
+      "REQ-03",
+      "REQ-06",
+      "REQ-07",
+      "REQ-09",
+      "REQ-12",
+      "REQ-14"
+     ],
+     "twin_spec": null
+    },
+    "kind": "ESCAPE AT HORIZON ONLY",
+    "why_not": [
+     "extension: INCONSISTENT: Python checker port rejects; real UVM classes: REJECT"
+    ],
+    "cfg_at": 5,
+    "pwm_en_at": 5,
+    "lines": 21
+   }
+  },
+  "A13": {
+   "e_step": 27,
+   "v_step": 27,
+   "verdict": "NOT DECIDED (not confirmed)",
+   "witness": {
+    "trace_file": "pw_m_plain_trace9.txt",
+    "cfg": {
+     "clk_div": 0,
+     "dc_resn": 0,
+     "en": 1,
+     "invert": 1,
+     "phase_delay": 43008,
+     "blink_en": 0,
+     "htbt_en": 0,
+     "dc_a": 51455,
+     "dc_b": 0,
+     "blink_x": 0,
+     "blink_y": 0
+    },
+    "oracle_spec": [
+     "REQ-06",
+     "REQ-09",
+     "REQ-12",
+     "REQ-13",
+     "REQ-14"
+    ],
+    "first_viol": 9,
+    "uvm": {
+     "verdict": "REJECT",
+     "n_items": 6,
+     "n_compared": 2,
+     "n_matched": 1,
+     "n_ignored": 4,
+     "n_checker_err": 1,
+     "completed": 0,
+     "reports": [
+      "CHECKER_REPORT cycle=25 sev=FATAL id=uvm_test_top.env.scoreboard msg=PWM :: Channel = [0] did not MATCH"
+     ]
+    },
+    "twin": null,
+    "extension": null,
+    "kind": "NOT CONFIRMED",
+    "why_not": [
+     "INCONSISTENT: Python checker port rejects; real UVM classes: REJECT"
+    ],
+    "cfg_at": 5,
+    "pwm_en_at": 9,
+    "lines": 26
+   }
+  },
+  "A14": {
+   "e_step": 22,
+   "v_step": 22,
+   "verdict": "NOT DECIDED (escape at horizon only)",
+   "witness": {
+    "trace_file": "pw_m_plain_trace1.txt",
+    "cfg": {
+     "clk_div": 0,
+     "dc_resn": 0,
+     "en": 1,
+     "invert": 0,
+     "phase_delay": 49151,
+     "blink_en": 0,
+     "htbt_en": 0,
+     "dc_a": 65535,
+     "dc_b": 0,
+     "blink_x": 0,
+     "blink_y": 0
+    },
+    "oracle_spec": [
+     "REQ-03",
+     "REQ-06",
+     "REQ-07",
+     "REQ-09",
+     "REQ-12",
+     "REQ-14"
+    ],
+    "first_viol": 2,
+    "uvm": {
+     "verdict": "ACCEPT",
+     "n_items": 4,
+     "n_compared": 0,
+     "n_matched": 0,
+     "n_ignored": 4,
+     "n_checker_err": 0,
+     "completed": 1,
+     "reports": []
+    },
+    "twin": null,
+    "extension": {
+     "lines": 63,
+     "status": "INCONSISTENT: Python checker port rejects; real UVM classes: REJECT",
+     "uvm": {
+      "verdict": "REJECT",
+      "n_items": 5,
+      "n_compared": 1,
+      "n_matched": 0,
+      "n_ignored": 4,
+      "n_checker_err": 1,
+      "completed": 0,
+      "reports": [
+       "CHECKER_REPORT cycle=21 sev=FATAL id=uvm_test_top.env.scoreboard msg=PWM :: Channel = [0] did not MATCH"
+      ]
+     },
+     "oracle_spec": [
+      "REQ-03",
+      "REQ-06",
+      "REQ-07",
+      "REQ-09",
+      "REQ-12",
+      "REQ-14"
+     ],
+     "twin_spec": null
+    },
+    "kind": "ESCAPE AT HORIZON ONLY",
+    "why_not": [
+     "extension: INCONSISTENT: Python checker port rejects; real UVM classes: REJECT"
+    ],
+    "cfg_at": 5,
+    "pwm_en_at": 5,
+    "lines": 21
+   }
+  },
+  "A15": {
+   "e_step": null,
+   "v_step": null,
+   "verdict": "EMPTY"
+  },
+  "A16": {
+   "e_step": null,
+   "v_step": null,
+   "verdict": "EMPTY"
+  },
+  "A17": {
+   "e_step": null,
+   "v_step": null,
+   "verdict": "EMPTY"
+  },
+  "A18": {
+   "e_step": null,
+   "v_step": null,
+   "verdict": "EMPTY"
+  },
+  "A19": {
+   "e_step": null,
+   "v_step": null,
+   "verdict": "EMPTY"
+  },
+  "A20": {
+   "e_step": null,
+   "v_step": null,
+   "verdict": "EMPTY"
+  },
+  "A21": {
+   "e_step": null,
+   "v_step": null,
+   "verdict": "EMPTY"
+  },
+  "A22": {
+   "e_step": null,
+   "v_step": null,
+   "verdict": "EMPTY"
+  },
+  "A23": {
+   "e_step": null,
+   "v_step": null,
+   "verdict": "EMPTY"
+  },
+  "A24": {
+   "e_step": null,
+   "v_step": null,
+   "verdict": "EMPTY"
+  },
+  "A25": {
+   "e_step": null,
+   "v_step": null,
+   "verdict": "EMPTY"
+  },
+  "A26": {
+   "e_step": null,
+   "v_step": null,
+   "verdict": "EMPTY"
+  },
+  "P_RESN": {
+   "e_step": 44,
+   "v_step": 44,
+   "verdict": "ESCAPE",
+   "witness": {
+    "trace_file": "pw_m_plain_trace19.txt",
+    "cfg": {
+     "clk_div": 0,
+     "dc_resn": 0,
+     "en": 1,
+     "invert": 1,
+     "phase_delay": 11611,
+     "blink_en": 0,
+     "htbt_en": 0,
+     "dc_a": 65532,
+     "dc_b": 49151,
+     "blink_x": 0,
+     "blink_y": 0
+    },
+    "oracle_spec": [
+     "REQ-03",
+     "REQ-06",
+     "REQ-07",
+     "REQ-09",
+     "REQ-13"
+    ],
+    "first_viol": 12,
+    "uvm": {
+     "verdict": "ACCEPT",
+     "n_items": 15,
+     "n_compared": 11,
+     "n_matched": 11,
+     "n_ignored": 4,
+     "n_checker_err": 0,
+     "completed": 1,
+     "reports": []
+    },
+    "twin": {
+     "parameter": "RESN",
+     "changed": {
+      "dc_resn": [
+       0,
+       1
+      ]
+     },
+     "spec": [],
+     "first": null,
+     "silent": []
+    },
+    "extension": {
+     "lines": 127,
+     "status": "CONFIRMED",
+     "uvm": {
+      "verdict": "ACCEPT",
+      "n_items": 57,
+      "n_compared": 53,
+      "n_matched": 53,
+      "n_ignored": 4,
+      "n_checker_err": 0,
+      "completed": 1,
+      "reports": []
+     },
+     "oracle_spec": [
+      "REQ-03",
+      "REQ-06",
+      "REQ-07",
+      "REQ-09",
+      "REQ-13"
+     ],
+     "twin_spec": []
+    },
+    "kind": "CONFIRMED ESCAPE",
+    "why_not": [],
+    "cfg_at": 5,
+    "pwm_en_at": 6,
+    "lines": 43
+   }
+  },
+  "P_RESN_lt": {
+   "e_step": null,
+   "v_step": 46,
+   "controls": {
+    "vacuity_step": 46,
+    "vacuity_replay": "REJECT",
+    "vacuity_trace": "pw_m_plain_trace20.txt",
+    "planted_steps": {}
+   },
+   "verdict": "NOT DECIDED (control missing)"
+  },
+  "P_RESN_gt": {
+   "e_step": 44,
+   "v_step": 44,
+   "verdict": "ESCAPE",
+   "witness": {
+    "trace_file": "pw_m_plain_trace19.txt",
+    "cfg": {
+     "clk_div": 0,
+     "dc_resn": 0,
+     "en": 1,
+     "invert": 1,
+     "phase_delay": 11611,
+     "blink_en": 0,
+     "htbt_en": 0,
+     "dc_a": 65532,
+     "dc_b": 49151,
+     "blink_x": 0,
+     "blink_y": 0
+    },
+    "oracle_spec": [
+     "REQ-03",
+     "REQ-06",
+     "REQ-07",
+     "REQ-09",
+     "REQ-13"
+    ],
+    "first_viol": 12,
+    "uvm": {
+     "verdict": "ACCEPT",
+     "n_items": 15,
+     "n_compared": 11,
+     "n_matched": 11,
+     "n_ignored": 4,
+     "n_checker_err": 0,
+     "completed": 1,
+     "reports": []
+    },
+    "twin": {
+     "parameter": "RESN",
+     "changed": {
+      "dc_resn": [
+       0,
+       1
+      ]
+     },
+     "spec": [],
+     "first": null,
+     "silent": []
+    },
+    "extension": {
+     "lines": 127,
+     "status": "CONFIRMED",
+     "uvm": {
+      "verdict": "ACCEPT",
+      "n_items": 57,
+      "n_compared": 53,
+      "n_matched": 53,
+      "n_ignored": 4,
+      "n_checker_err": 0,
+      "completed": 1,
+      "reports": []
+     },
+     "oracle_spec": [
+      "REQ-03",
+      "REQ-06",
+      "REQ-07",
+      "REQ-09",
+      "REQ-13"
+     ],
+     "twin_spec": []
+    },
+    "kind": "CONFIRMED ESCAPE",
+    "why_not": [],
+    "cfg_at": 5,
+    "pwm_en_at": 6,
+    "lines": 43
+   }
+  },
+  "PD_RESN": {
+   "e_step": 44,
+   "v_step": 44,
+   "verdict": "ESCAPE",
+   "witness": {
+    "trace_file": "pw_m_plain_trace19.txt",
+    "cfg": {
+     "clk_div": 0,
+     "dc_resn": 0,
+     "en": 1,
+     "invert": 1,
+     "phase_delay": 11611,
+     "blink_en": 0,
+     "htbt_en": 0,
+     "dc_a": 65532,
+     "dc_b": 49151,
+     "blink_x": 0,
+     "blink_y": 0
+    },
+    "oracle_spec": [
+     "REQ-03",
+     "REQ-06",
+     "REQ-07",
+     "REQ-09",
+     "REQ-13"
+    ],
+    "first_viol": 12,
+    "uvm": {
+     "verdict": "ACCEPT",
+     "n_items": 15,
+     "n_compared": 11,
+     "n_matched": 11,
+     "n_ignored": 4,
+     "n_checker_err": 0,
+     "completed": 1,
+     "reports": []
+    },
+    "twin": {
+     "parameter": "RESN",
+     "changed": {
+      "dc_resn": [
+       0,
+       1
+      ]
+     },
+     "spec": [],
+     "first": null,
+     "silent": []
+    },
+    "extension": {
+     "lines": 127,
+     "status": "CONFIRMED",
+     "uvm": {
+      "verdict": "ACCEPT",
+      "n_items": 57,
+      "n_compared": 53,
+      "n_matched": 53,
+      "n_ignored": 4,
+      "n_checker_err": 0,
+      "completed": 1,
+      "reports": []
+     },
+     "oracle_spec": [
+      "REQ-03",
+      "REQ-06",
+      "REQ-07",
+      "REQ-09",
+      "REQ-13"
+     ],
+     "twin_spec": []
+    },
+    "kind": "CONFIRMED ESCAPE",
+    "why_not": [],
+    "cfg_at": 5,
+    "pwm_en_at": 6,
+    "lines": 43
+   }
+  },
+  "PD_RESN_lt": {
+   "e_step": null,
+   "v_step": 46,
+   "controls": {
+    "vacuity_step": 46,
+    "vacuity_replay": "REJECT",
+    "vacuity_trace": "pw_m_plain_trace20.txt",
+    "planted_steps": {}
+   },
+   "verdict": "NOT DECIDED (control missing)"
+  },
+  "PD_RESN_gt": {
+   "e_step": 44,
+   "v_step": 44,
+   "verdict": "ESCAPE",
+   "witness": {
+    "trace_file": "pw_m_plain_trace19.txt",
+    "cfg": {
+     "clk_div": 0,
+     "dc_resn": 0,
+     "en": 1,
+     "invert": 1,
+     "phase_delay": 11611,
+     "blink_en": 0,
+     "htbt_en": 0,
+     "dc_a": 65532,
+     "dc_b": 49151,
+     "blink_x": 0,
+     "blink_y": 0
+    },
+    "oracle_spec": [
+     "REQ-03",
+     "REQ-06",
+     "REQ-07",
+     "REQ-09",
+     "REQ-13"
+    ],
+    "first_viol": 12,
+    "uvm": {
+     "verdict": "ACCEPT",
+     "n_items": 15,
+     "n_compared": 11,
+     "n_matched": 11,
+     "n_ignored": 4,
+     "n_checker_err": 0,
+     "completed": 1,
+     "reports": []
+    },
+    "twin": {
+     "parameter": "RESN",
+     "changed": {
+      "dc_resn": [
+       0,
+       1
+      ]
+     },
+     "spec": [],
+     "first": null,
+     "silent": []
+    },
+    "extension": {
+     "lines": 127,
+     "status": "CONFIRMED",
+     "uvm": {
+      "verdict": "ACCEPT",
+      "n_items": 57,
+      "n_compared": 53,
+      "n_matched": 53,
+      "n_ignored": 4,
+      "n_checker_err": 0,
+      "completed": 1,
+      "reports": []
+     },
+     "oracle_spec": [
+      "REQ-03",
+      "REQ-06",
+      "REQ-07",
+      "REQ-09",
+      "REQ-13"
+     ],
+     "twin_spec": []
+    },
+    "kind": "CONFIRMED ESCAPE",
+    "why_not": [],
+    "cfg_at": 5,
+    "pwm_en_at": 6,
+    "lines": 43
+   }
+  },
+  "P_PHASE": {
+   "e_step": null,
+   "v_step": 30,
+   "controls": {
+    "vacuity_step": 30,
+    "vacuity_replay": null,
+    "vacuity_trace": null,
+    "planted_steps": {}
+   },
+   "verdict": "NOT DECIDED (control missing)"
+  },
+  "PD_PHASE": {
+   "e_step": null,
+   "v_step": 30,
+   "controls": {
+    "vacuity_step": 30,
+    "vacuity_replay": null,
+    "vacuity_trace": null,
+    "planted_steps": {}
+   },
+   "verdict": "NOT DECIDED (control missing)"
+  },
+  "P_DUTY": {
+   "e_step": null,
+   "v_step": 30,
+   "controls": {
+    "vacuity_step": 30,
+    "vacuity_replay": "REJECT",
+    "vacuity_trace": "pw_m_plain_trace12.txt",
+    "planted_steps": {}
+   },
+   "verdict": "NOT DECIDED (control missing)"
+  },
+  "P_DUTY_lt": {
+   "e_step": null,
+   "v_step": 30,
+   "controls": {
+    "vacuity_step": 30,
+    "vacuity_replay": "REJECT",
+    "vacuity_trace": "pw_m_plain_trace12.txt",
+    "planted_steps": {}
+   },
+   "verdict": "NOT DECIDED (control missing)"
+  },
+  "P_DUTY_gt": {
+   "e_step": null,
+   "v_step": 30,
+   "controls": {
+    "vacuity_step": 30,
+    "vacuity_replay": "REJECT",
+    "vacuity_trace": "pw_m_plain_trace13.txt",
+    "planted_steps": {}
+   },
+   "verdict": "NOT DECIDED (control missing)"
+  },
+  "PD_DUTY": {
+   "e_step": null,
+   "v_step": 30,
+   "controls": {
+    "vacuity_step": 30,
+    "vacuity_replay": "REJECT",
+    "vacuity_trace": "pw_m_plain_trace12.txt",
+    "planted_steps": {}
+   },
+   "verdict": "NOT DECIDED (control missing)"
+  },
+  "PD_DUTY_lt": {
+   "e_step": null,
+   "v_step": 30,
+   "controls": {
+    "vacuity_step": 30,
+    "vacuity_replay": "REJECT",
+    "vacuity_trace": "pw_m_plain_trace12.txt",
+    "planted_steps": {}
+   },
+   "verdict": "NOT DECIDED (control missing)"
+  },
+  "PD_DUTY_gt": {
+   "e_step": null,
+   "v_step": 30,
+   "controls": {
+    "vacuity_step": 30,
+    "vacuity_replay": "REJECT",
+    "vacuity_trace": "pw_m_plain_trace13.txt",
+    "planted_steps": {}
+   },
+   "verdict": "NOT DECIDED (control missing)"
+  },
+  "P_INVERT": {
+   "e_step": 22,
+   "v_step": 22,
+   "verdict": "NOT DECIDED (not confirmed)",
+   "witness": {
+    "trace_file": "pw_m_plain_trace5.txt",
+    "cfg": {
+     "clk_div": 0,
+     "dc_resn": 0,
+     "en": 1,
+     "invert": 0,
+     "phase_delay": 55167,
+     "blink_en": 0,
+     "htbt_en": 0,
+     "dc_a": 65532,
+     "dc_b": 0,
+     "blink_x": 0,
+     "blink_y": 0
+    },
+    "oracle_spec": [
+     "REQ-03",
+     "REQ-06",
+     "REQ-07",
+     "REQ-09",
+     "REQ-12",
+     "REQ-14"
+    ],
+    "first_viol": 4,
+    "uvm": {
+     "verdict": "REJECT",
+     "n_items": 5,
+     "n_compared": 1,
+     "n_matched": 0,
+     "n_ignored": 4,
+     "n_checker_err": 1,
+     "completed": 0,
+     "reports": [
+      "CHECKER_REPORT cycle=20 sev=FATAL id=uvm_test_top.env.scoreboard msg=PWM :: Channel = [0] did not MATCH"
+     ]
+    },
+    "twin": {
+     "parameter": "INVERT",
+     "changed": {
+      "invert": [
+       0,
+       1
+      ]
+     },
+     "spec": [
+      "REQ-03",
+      "REQ-07",
+      "REQ-09",
+      "REQ-13"
+     ],
+     "first": 20,
+     "silent": []
+    },
+    "extension": null,
+    "kind": "NOT CONFIRMED",
+    "why_not": [
+     "INCONSISTENT: Python checker port rejects; real UVM classes: REJECT",
+     "python twin not clean"
+    ],
+    "cfg_at": 5,
+    "pwm_en_at": 5,
+    "lines": 21
+   }
+  },
+  "P_INVERT_to1": {
+   "e_step": 22,
+   "v_step": 22,
+   "verdict": "NOT DECIDED (not confirmed)",
+   "witness": {
+    "trace_file": "pw_m_plain_trace5.txt",
+    "cfg": {
+     "clk_div": 0,
+     "dc_resn": 0,
+     "en": 1,
+     "invert": 0,
+     "phase_delay": 55167,
+     "blink_en": 0,
+     "htbt_en": 0,
+     "dc_a": 65532,
+     "dc_b": 0,
+     "blink_x": 0,
+     "blink_y": 0
+    },
+    "oracle_spec": [
+     "REQ-03",
+     "REQ-06",
+     "REQ-07",
+     "REQ-09",
+     "REQ-12",
+     "REQ-14"
+    ],
+    "first_viol": 4,
+    "uvm": {
+     "verdict": "REJECT",
+     "n_items": 5,
+     "n_compared": 1,
+     "n_matched": 0,
+     "n_ignored": 4,
+     "n_checker_err": 1,
+     "completed": 0,
+     "reports": [
+      "CHECKER_REPORT cycle=20 sev=FATAL id=uvm_test_top.env.scoreboard msg=PWM :: Channel = [0] did not MATCH"
+     ]
+    },
+    "twin": {
+     "parameter": "INVERT",
+     "changed": {
+      "invert": [
+       0,
+       1
+      ]
+     },
+     "spec": [
+      "REQ-03",
+      "REQ-07",
+      "REQ-09",
+      "REQ-13"
+     ],
+     "first": 20,
+     "silent": []
+    },
+    "extension": null,
+    "kind": "NOT CONFIRMED",
+    "why_not": [
+     "INCONSISTENT: Python checker port rejects; real UVM classes: REJECT",
+     "python twin not clean"
+    ],
+    "cfg_at": 5,
+    "pwm_en_at": 5,
+    "lines": 21
+   }
+  },
+  "P_INVERT_to0": {
+   "e_step": 27,
+   "v_step": 27,
+   "verdict": "ESCAPE",
+   "witness": {
+    "trace_file": "pw_m_plain_trace10.txt",
+    "cfg": {
+     "clk_div": 0,
+     "dc_resn": 0,
+     "en": 1,
+     "invert": 1,
+     "phase_delay": 21633,
+     "blink_en": 0,
+     "htbt_en": 0,
+     "dc_a": 19712,
+     "dc_b": 24575,
+     "blink_x": 0,
+     "blink_y": 0
+    },
+    "oracle_spec": [
+     "REQ-03",
+     "REQ-09",
+     "REQ-10",
+     "REQ-12",
+     "REQ-13",
+     "REQ-14"
+    ],
+    "first_viol": 9,
+    "uvm": {
+     "verdict": "ACCEPT",
+     "n_items": 7,
+     "n_compared": 3,
+     "n_matched": 3,
+     "n_ignored": 4,
+     "n_checker_err": 0,
+     "completed": 1,
+     "reports": []
+    },
+    "twin": {
+     "parameter": "INVERT",
+     "changed": {
+      "invert": [
+       1,
+       0
+      ]
+     },
+     "spec": [],
+     "first": null,
+     "silent": []
+    },
+    "extension": {
+     "lines": 68,
+     "status": "CONFIRMED",
+     "uvm": {
+      "verdict": "ACCEPT",
+      "n_items": 28,
+      "n_compared": 24,
+      "n_matched": 24,
+      "n_ignored": 4,
+      "n_checker_err": 0,
+      "completed": 1,
+      "reports": []
+     },
+     "oracle_spec": [
+      "REQ-03",
+      "REQ-09",
+      "REQ-10",
+      "REQ-12",
+      "REQ-13",
+      "REQ-14"
+     ],
+     "twin_spec": []
+    },
+    "kind": "CONFIRMED ESCAPE",
+    "why_not": [],
+    "cfg_at": 5,
+    "pwm_en_at": 6,
+    "lines": 26
+   }
+  },
+  "PD_INVERT": {
+   "e_step": 22,
+   "v_step": 22,
+   "verdict": "NOT DECIDED (not confirmed)",
+   "witness": {
+    "trace_file": "pw_m_plain_trace5.txt",
+    "cfg": {
+     "clk_div": 0,
+     "dc_resn": 0,
+     "en": 1,
+     "invert": 0,
+     "phase_delay": 55167,
+     "blink_en": 0,
+     "htbt_en": 0,
+     "dc_a": 65532,
+     "dc_b": 0,
+     "blink_x": 0,
+     "blink_y": 0
+    },
+    "oracle_spec": [
+     "REQ-03",
+     "REQ-06",
+     "REQ-07",
+     "REQ-09",
+     "REQ-12",
+     "REQ-14"
+    ],
+    "first_viol": 4,
+    "uvm": {
+     "verdict": "REJECT",
+     "n_items": 5,
+     "n_compared": 1,
+     "n_matched": 0,
+     "n_ignored": 4,
+     "n_checker_err": 1,
+     "completed": 0,
+     "reports": [
+      "CHECKER_REPORT cycle=20 sev=FATAL id=uvm_test_top.env.scoreboard msg=PWM :: Channel = [0] did not MATCH"
+     ]
+    },
+    "twin": {
+     "parameter": "INVERT",
+     "changed": {
+      "invert": [
+       0,
+       1
+      ]
+     },
+     "spec": [
+      "REQ-03",
+      "REQ-07",
+      "REQ-09",
+      "REQ-13"
+     ],
+     "first": 20,
+     "silent": []
+    },
+    "extension": null,
+    "kind": "NOT CONFIRMED",
+    "why_not": [
+     "INCONSISTENT: Python checker port rejects; real UVM classes: REJECT",
+     "python twin not clean"
+    ],
+    "cfg_at": 5,
+    "pwm_en_at": 5,
+    "lines": 21
+   }
+  },
+  "PD_INVERT_to1": {
+   "e_step": 22,
+   "v_step": 22,
+   "verdict": "NOT DECIDED (not confirmed)",
+   "witness": {
+    "trace_file": "pw_m_plain_trace5.txt",
+    "cfg": {
+     "clk_div": 0,
+     "dc_resn": 0,
+     "en": 1,
+     "invert": 0,
+     "phase_delay": 55167,
+     "blink_en": 0,
+     "htbt_en": 0,
+     "dc_a": 65532,
+     "dc_b": 0,
+     "blink_x": 0,
+     "blink_y": 0
+    },
+    "oracle_spec": [
+     "REQ-03",
+     "REQ-06",
+     "REQ-07",
+     "REQ-09",
+     "REQ-12",
+     "REQ-14"
+    ],
+    "first_viol": 4,
+    "uvm": {
+     "verdict": "REJECT",
+     "n_items": 5,
+     "n_compared": 1,
+     "n_matched": 0,
+     "n_ignored": 4,
+     "n_checker_err": 1,
+     "completed": 0,
+     "reports": [
+      "CHECKER_REPORT cycle=20 sev=FATAL id=uvm_test_top.env.scoreboard msg=PWM :: Channel = [0] did not MATCH"
+     ]
+    },
+    "twin": {
+     "parameter": "INVERT",
+     "changed": {
+      "invert": [
+       0,
+       1
+      ]
+     },
+     "spec": [
+      "REQ-03",
+      "REQ-07",
+      "REQ-09",
+      "REQ-13"
+     ],
+     "first": 20,
+     "silent": []
+    },
+    "extension": null,
+    "kind": "NOT CONFIRMED",
+    "why_not": [
+     "INCONSISTENT: Python checker port rejects; real UVM classes: REJECT",
+     "python twin not clean"
+    ],
+    "cfg_at": 5,
+    "pwm_en_at": 5,
+    "lines": 21
+   }
+  },
+  "PD_INVERT_to0": {
+   "e_step": 27,
+   "v_step": 27,
+   "verdict": "ESCAPE",
+   "witness": {
+    "trace_file": "pw_m_plain_trace10.txt",
+    "cfg": {
+     "clk_div": 0,
+     "dc_resn": 0,
+     "en": 1,
+     "invert": 1,
+     "phase_delay": 21633,
+     "blink_en": 0,
+     "htbt_en": 0,
+     "dc_a": 19712,
+     "dc_b": 24575,
+     "blink_x": 0,
+     "blink_y": 0
+    },
+    "oracle_spec": [
+     "REQ-03",
+     "REQ-09",
+     "REQ-10",
+     "REQ-12",
+     "REQ-13",
+     "REQ-14"
+    ],
+    "first_viol": 9,
+    "uvm": {
+     "verdict": "ACCEPT",
+     "n_items": 7,
+     "n_compared": 3,
+     "n_matched": 3,
+     "n_ignored": 4,
+     "n_checker_err": 0,
+     "completed": 1,
+     "reports": []
+    },
+    "twin": {
+     "parameter": "INVERT",
+     "changed": {
+      "invert": [
+       1,
+       0
+      ]
+     },
+     "spec": [],
+     "first": null,
+     "silent": []
+    },
+    "extension": {
+     "lines": 68,
+     "status": "CONFIRMED",
+     "uvm": {
+      "verdict": "ACCEPT",
+      "n_items": 28,
+      "n_compared": 24,
+      "n_matched": 24,
+      "n_ignored": 4,
+      "n_checker_err": 0,
+      "completed": 1,
+      "reports": []
+     },
+     "oracle_spec": [
+      "REQ-03",
+      "REQ-09",
+      "REQ-10",
+      "REQ-12",
+      "REQ-13",
+      "REQ-14"
+     ],
+     "twin_spec": []
+    },
+    "kind": "CONFIRMED ESCAPE",
+    "why_not": [],
+    "cfg_at": 5,
+    "pwm_en_at": 6,
+    "lines": 26
+   }
+  }
+ }
+}

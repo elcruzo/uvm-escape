@@ -1,0 +1,3313 @@
+{
+ "n_witnesses": 98,
+ "k1_not_in_an_escape_cell": [],
+ "k2_inside_bounds_in_a_sound_cell": [],
+ "by_mechanism": {
+  "K1a": {
+   "witnesses": 16,
+   "in_escape_cell": 16,
+   "tierA": [
+    "A01",
+    "A02",
+    "A03",
+    "A04",
+    "A05",
+    "A06",
+    "A10",
+    "A11"
+   ],
+   "tierP": [],
+   "sound": []
+  },
+  "K1b": {
+   "witnesses": 4,
+   "in_escape_cell": 4,
+   "tierA": [
+    "A08"
+   ],
+   "tierP": [],
+   "sound": []
+  },
+  "K1c": {
+   "witnesses": 9,
+   "in_escape_cell": 9,
+   "tierA": [
+    "A03",
+    "A04",
+    "A05",
+    "A06",
+    "A09"
+   ],
+   "tierP": [],
+   "sound": []
+  },
+  "K1c/K3b": {
+   "witnesses": 6,
+   "in_escape_cell": 6,
+   "tierA": [
+    "A07"
+   ],
+   "tierP": [],
+   "sound": []
+  },
+  "K1d": {
+   "witnesses": 7,
+   "in_escape_cell": 7,
+   "tierA": [
+    "A09"
+   ],
+   "tierP": [],
+   "sound": []
+  },
+  "K1d/K4a": {
+   "witnesses": 12,
+   "in_escape_cell": 12,
+   "tierA": [
+    "A07",
+    "A12"
+   ],
+   "tierP": [],
+   "sound": []
+  },
+  "K2a": {
+   "witnesses": 10,
+   "in_escape_cell": 10,
+   "tierA": [
+    "A01",
+    "A02",
+    "A10"
+   ],
+   "tierP": [],
+   "sound": []
+  },
+  "K2b": {
+   "witnesses": 2,
+   "in_escape_cell": 2,
+   "tierA": [
+    "A03",
+    "A04",
+    "A05",
+    "A06"
+   ],
+   "tierP": [],
+   "sound": []
+  },
+  "K3a": {
+   "witnesses": 10,
+   "in_escape_cell": 10,
+   "tierA": [
+    "A01",
+    "A02",
+    "A03",
+    "A04",
+    "A05",
+    "A06",
+    "A07",
+    "A10",
+    "A11"
+   ],
+   "tierP": [],
+   "sound": []
+  },
+  "K4a": {
+   "witnesses": 6,
+   "in_escape_cell": 6,
+   "tierA": [
+    "A01",
+    "A02",
+    "A04",
+    "A07",
+    "A10",
+    "A11"
+   ],
+   "tierP": [],
+   "sound": []
+  },
+  "K5a": {
+   "witnesses": 16,
+   "in_escape_cell": 16,
+   "tierA": [
+    "A01",
+    "A02",
+    "A03",
+    "A04",
+    "A05",
+    "A06",
+    "A10",
+    "A13"
+   ],
+   "tierP": [
+    "PQ_DONE",
+    "P_DONE"
+   ],
+   "sound": []
+  }
+ },
+ "rows": [
+  {
+   "stage": "c1n_m_reg",
+   "version": "master",
+   "trace": "c1n_m_reg_trace0.txt",
+   "e06_cells": [
+    "DONE_PREEN"
+   ],
+   "mechanism": [
+    "K5a"
+   ],
+   "inside": true,
+   "spec": [
+    "REQ-13"
+   ],
+   "cells": {
+    "A13": "ESCAPE",
+    "AQ13": "ESCAPE",
+    "AN13": "ESCAPE",
+    "PQ_DONE": "ESCAPE",
+    "P_DONE": "ESCAPE"
+   },
+   "escape_cells": [
+    "A13",
+    "AN13",
+    "AQ13",
+    "PQ_DONE",
+    "P_DONE"
+   ],
+   "sound_cells": [],
+   "other": {}
+  },
+  {
+   "stage": "c1n_m_reg",
+   "version": "master",
+   "trace": "c1n_m_reg_trace1.txt",
+   "e06_cells": [
+    "DONE_WAIT"
+   ],
+   "mechanism": [
+    "K5a"
+   ],
+   "inside": true,
+   "spec": [
+    "REQ-01",
+    "REQ-02",
+    "REQ-10",
+    "REQ-13"
+   ],
+   "cells": {
+    "A01": "ESCAPE",
+    "A02": "ESCAPE",
+    "A10": "ESCAPE",
+    "A13": "ESCAPE",
+    "AN01": "ESCAPE",
+    "AN02": "ESCAPE",
+    "AN10": "ESCAPE",
+    "AN13": "ESCAPE"
+   },
+   "escape_cells": [
+    "A01",
+    "A02",
+    "A10",
+    "A13",
+    "AN01",
+    "AN02",
+    "AN10",
+    "AN13"
+   ],
+   "sound_cells": [],
+   "other": {}
+  },
+  {
+   "stage": "c1n_m_reg",
+   "version": "master",
+   "trace": "c1n_m_reg_trace10.txt",
+   "e06_cells": [
+    "DIS_AFTERDIS"
+   ],
+   "mechanism": [
+    "K1d/K4a"
+   ],
+   "inside": true,
+   "spec": [
+    "REQ-12"
+   ],
+   "cells": {
+    "A12": "ESCAPE"
+   },
+   "escape_cells": [
+    "A12"
+   ],
+   "sound_cells": [],
+   "other": {}
+  },
+  {
+   "stage": "c1n_m_reg",
+   "version": "master",
+   "trace": "c1n_m_reg_trace11.txt",
+   "e06_cells": [
+    "IDLE_AFTERDIS"
+   ],
+   "mechanism": [
+    "K1d"
+   ],
+   "inside": true,
+   "spec": [
+    "REQ-09"
+   ],
+   "cells": {
+    "A09": "ESCAPE"
+   },
+   "escape_cells": [
+    "A09"
+   ],
+   "sound_cells": [],
+   "other": {}
+  },
+  {
+   "stage": "c1n_m_reg",
+   "version": "master",
+   "trace": "c1n_m_reg_trace12.txt",
+   "e06_cells": [
+    "END_WAIT"
+   ],
+   "mechanism": [
+    "K1c/K3b"
+   ],
+   "inside": true,
+   "spec": [
+    "REQ-07"
+   ],
+   "cells": {
+    "A07": "ESCAPE"
+   },
+   "escape_cells": [
+    "A07"
+   ],
+   "sound_cells": [],
+   "other": {}
+  },
+  {
+   "stage": "c1n_m_reg",
+   "version": "master",
+   "trace": "c1n_m_reg_trace13.txt",
+   "e06_cells": [
+    "START_POST"
+   ],
+   "mechanism": [
+    "K4a"
+   ],
+   "inside": true,
+   "spec": [
+    "REQ-04",
+    "REQ-07",
+    "REQ-10",
+    "REQ-11"
+   ],
+   "cells": {
+    "A04": "ESCAPE",
+    "A07": "ESCAPE",
+    "A10": "ESCAPE",
+    "A11": "ESCAPE",
+    "AQ04": "ESCAPE",
+    "AQ07": "ESCAPE",
+    "AQ10": "ESCAPE",
+    "AQ11": "ESCAPE",
+    "AN04": "ESCAPE",
+    "AN07": "ESCAPE",
+    "AN10": "ESCAPE",
+    "AN11": "ESCAPE"
+   },
+   "escape_cells": [
+    "A04",
+    "A07",
+    "A10",
+    "A11",
+    "AN04",
+    "AN07",
+    "AN10",
+    "AN11",
+    "AQ04",
+    "AQ07",
+    "AQ10",
+    "AQ11"
+   ],
+   "sound_cells": [],
+   "other": {}
+  },
+  {
+   "stage": "c1n_m_reg",
+   "version": "master",
+   "trace": "c1n_m_reg_trace14.txt",
+   "e06_cells": [
+    "DIS_AFTERDIS"
+   ],
+   "mechanism": [
+    "K1d/K4a"
+   ],
+   "inside": true,
+   "spec": [
+    "REQ-12"
+   ],
+   "cells": {
+    "A12": "ESCAPE",
+    "AQ12": "ESCAPE",
+    "AN12": "ESCAPE"
+   },
+   "escape_cells": [
+    "A12",
+    "AN12",
+    "AQ12"
+   ],
+   "sound_cells": [],
+   "other": {}
+  },
+  {
+   "stage": "c1n_m_reg",
+   "version": "master",
+   "trace": "c1n_m_reg_trace15.txt",
+   "e06_cells": [
+    "END_POST"
+   ],
+   "mechanism": [
+    "K1d/K4a"
+   ],
+   "inside": true,
+   "spec": [
+    "REQ-07"
+   ],
+   "cells": {
+    "A07": "ESCAPE",
+    "AN07": "ESCAPE"
+   },
+   "escape_cells": [
+    "A07",
+    "AN07"
+   ],
+   "sound_cells": [],
+   "other": {}
+  },
+  {
+   "stage": "c1n_m_reg",
+   "version": "master",
+   "trace": "c1n_m_reg_trace16.txt",
+   "e06_cells": [
+    "CLK_COLLECT"
+   ],
+   "mechanism": [
+    "K1a"
+   ],
+   "inside": true,
+   "spec": [
+    "REQ-01",
+    "REQ-02"
+   ],
+   "cells": {
+    "A01": "ESCAPE",
+    "A02": "ESCAPE",
+    "AQ01": "ESCAPE",
+    "AQ02": "ESCAPE"
+   },
+   "escape_cells": [
+    "A01",
+    "A02",
+    "AQ01",
+    "AQ02"
+   ],
+   "sound_cells": [],
+   "other": {}
+  },
+  {
+   "stage": "c1n_m_reg",
+   "version": "master",
+   "trace": "c1n_m_reg_trace17.txt",
+   "e06_cells": [
+    "DATA_COLLECT"
+   ],
+   "mechanism": [
+    "K1a"
+   ],
+   "inside": true,
+   "spec": [
+    "REQ-03",
+    "REQ-04",
+    "REQ-05",
+    "REQ-06"
+   ],
+   "cells": {
+    "A03": "ESCAPE",
+    "A04": "ESCAPE",
+    "A05": "ESCAPE",
+    "A06": "ESCAPE",
+    "AQ03": "ESCAPE",
+    "AQ04": "ESCAPE",
+    "AQ05": "ESCAPE",
+    "AQ06": "ESCAPE"
+   },
+   "escape_cells": [
+    "A03",
+    "A04",
+    "A05",
+    "A06",
+    "AQ03",
+    "AQ04",
+    "AQ05",
+    "AQ06"
+   ],
+   "sound_cells": [],
+   "other": {}
+  },
+  {
+   "stage": "c1n_m_reg",
+   "version": "master",
+   "trace": "c1n_m_reg_trace18.txt",
+   "e06_cells": [
+    "DATA_WAIT"
+   ],
+   "mechanism": [
+    "K1c"
+   ],
+   "inside": true,
+   "spec": [
+    "REQ-03",
+    "REQ-04",
+    "REQ-05",
+    "REQ-06"
+   ],
+   "cells": {
+    "A03": "ESCAPE",
+    "A04": "ESCAPE",
+    "A05": "ESCAPE",
+    "A06": "ESCAPE"
+   },
+   "escape_cells": [
+    "A03",
+    "A04",
+    "A05",
+    "A06"
+   ],
+   "sound_cells": [],
+   "other": {}
+  },
+  {
+   "stage": "c1n_m_reg",
+   "version": "master",
+   "trace": "c1n_m_reg_trace19.txt",
+   "e06_cells": [
+    "CLK_WAIT"
+   ],
+   "mechanism": [
+    "K3a"
+   ],
+   "inside": true,
+   "spec": [
+    "REQ-01",
+    "REQ-02",
+    "REQ-03",
+    "REQ-04",
+    "REQ-05",
+    "REQ-06"
+   ],
+   "cells": {
+    "A01": "ESCAPE",
+    "A02": "ESCAPE",
+    "A03": "ESCAPE",
+    "A04": "ESCAPE",
+    "A05": "ESCAPE",
+    "A06": "ESCAPE"
+   },
+   "escape_cells": [
+    "A01",
+    "A02",
+    "A03",
+    "A04",
+    "A05",
+    "A06"
+   ],
+   "sound_cells": [],
+   "other": {}
+  },
+  {
+   "stage": "c1n_m_reg",
+   "version": "master",
+   "trace": "c1n_m_reg_trace2.txt",
+   "e06_cells": [
+    "DONE_COLLECT"
+   ],
+   "mechanism": [
+    "K5a"
+   ],
+   "inside": true,
+   "spec": [
+    "REQ-01",
+    "REQ-02",
+    "REQ-10",
+    "REQ-13"
+   ],
+   "cells": {
+    "A01": "ESCAPE",
+    "A02": "ESCAPE",
+    "A10": "ESCAPE",
+    "A13": "ESCAPE",
+    "AN01": "ESCAPE",
+    "AN02": "ESCAPE",
+    "AN10": "ESCAPE",
+    "AN13": "ESCAPE"
+   },
+   "escape_cells": [
+    "A01",
+    "A02",
+    "A10",
+    "A13",
+    "AN01",
+    "AN02",
+    "AN10",
+    "AN13"
+   ],
+   "sound_cells": [],
+   "other": {}
+  },
+  {
+   "stage": "c1n_m_reg",
+   "version": "master",
+   "trace": "c1n_m_reg_trace20.txt",
+   "e06_cells": [
+    "END_WAIT"
+   ],
+   "mechanism": [
+    "K1c/K3b"
+   ],
+   "inside": true,
+   "spec": [
+    "REQ-07"
+   ],
+   "cells": {
+    "A07": "ESCAPE",
+    "AQ07": "ESCAPE",
+    "AN07": "ESCAPE"
+   },
+   "escape_cells": [
+    "A07",
+    "AN07",
+    "AQ07"
+   ],
+   "sound_cells": [],
+   "other": {}
+  },
+  {
+   "stage": "c1n_m_reg",
+   "version": "master",
+   "trace": "c1n_m_reg_trace22.txt",
+   "e06_cells": [
+    "DATA_COLLECT"
+   ],
+   "mechanism": [
+    "K1a"
+   ],
+   "inside": true,
+   "spec": [
+    "REQ-03",
+    "REQ-04",
+    "REQ-05",
+    "REQ-06"
+   ],
+   "cells": {
+    "A03": "ESCAPE",
+    "A04": "ESCAPE",
+    "A05": "ESCAPE",
+    "A06": "ESCAPE",
+    "AN03": "ESCAPE",
+    "AN04": "ESCAPE",
+    "AN05": "ESCAPE",
+    "AN06": "ESCAPE"
+   },
+   "escape_cells": [
+    "A03",
+    "A04",
+    "A05",
+    "A06",
+    "AN03",
+    "AN04",
+    "AN05",
+    "AN06"
+   ],
+   "sound_cells": [],
+   "other": {}
+  },
+  {
+   "stage": "c1n_m_reg",
+   "version": "master",
+   "trace": "c1n_m_reg_trace23.txt",
+   "e06_cells": [
+    "CLK_COLLECT"
+   ],
+   "mechanism": [
+    "K1a"
+   ],
+   "inside": true,
+   "spec": [
+    "REQ-01",
+    "REQ-02",
+    "REQ-03",
+    "REQ-04",
+    "REQ-05",
+    "REQ-06"
+   ],
+   "cells": {
+    "A01": "ESCAPE",
+    "A02": "ESCAPE",
+    "A03": "ESCAPE",
+    "A04": "ESCAPE",
+    "A05": "ESCAPE",
+    "A06": "ESCAPE",
+    "AN01": "ESCAPE",
+    "AN02": "ESCAPE",
+    "AN03": "ESCAPE",
+    "AN04": "ESCAPE",
+    "AN05": "ESCAPE",
+    "AN06": "ESCAPE"
+   },
+   "escape_cells": [
+    "A01",
+    "A02",
+    "A03",
+    "A04",
+    "A05",
+    "A06",
+    "AN01",
+    "AN02",
+    "AN03",
+    "AN04",
+    "AN05",
+    "AN06"
+   ],
+   "sound_cells": [],
+   "other": {}
+  },
+  {
+   "stage": "c1n_m_reg",
+   "version": "master",
+   "trace": "c1n_m_reg_trace24.txt",
+   "e06_cells": [
+    "CLK_WAIT"
+   ],
+   "mechanism": [
+    "K3a"
+   ],
+   "inside": true,
+   "spec": [
+    "REQ-01",
+    "REQ-02",
+    "REQ-03",
+    "REQ-04",
+    "REQ-05",
+    "REQ-06"
+   ],
+   "cells": {
+    "A01": "ESCAPE",
+    "A02": "ESCAPE",
+    "A03": "ESCAPE",
+    "A04": "ESCAPE",
+    "A05": "ESCAPE",
+    "A06": "ESCAPE",
+    "AN01": "ESCAPE",
+    "AN02": "ESCAPE",
+    "AN03": "ESCAPE",
+    "AN04": "ESCAPE",
+    "AN05": "ESCAPE",
+    "AN06": "ESCAPE"
+   },
+   "escape_cells": [
+    "A01",
+    "A02",
+    "A03",
+    "A04",
+    "A05",
+    "A06",
+    "AN01",
+    "AN02",
+    "AN03",
+    "AN04",
+    "AN05",
+    "AN06"
+   ],
+   "sound_cells": [],
+   "other": {}
+  },
+  {
+   "stage": "c1n_m_reg",
+   "version": "master",
+   "trace": "c1n_m_reg_trace25.txt",
+   "e06_cells": [
+    "DATA_WAIT"
+   ],
+   "mechanism": [
+    "K1c"
+   ],
+   "inside": true,
+   "spec": [
+    "REQ-03",
+    "REQ-04",
+    "REQ-05",
+    "REQ-06"
+   ],
+   "cells": {
+    "A03": "ESCAPE",
+    "A04": "ESCAPE",
+    "A05": "ESCAPE",
+    "A06": "ESCAPE",
+    "AN03": "ESCAPE",
+    "AN04": "ESCAPE",
+    "AN05": "ESCAPE",
+    "AN06": "ESCAPE"
+   },
+   "escape_cells": [
+    "A03",
+    "A04",
+    "A05",
+    "A06",
+    "AN03",
+    "AN04",
+    "AN05",
+    "AN06"
+   ],
+   "sound_cells": [],
+   "other": {}
+  },
+  {
+   "stage": "c1n_m_reg",
+   "version": "master",
+   "trace": "c1n_m_reg_trace26.txt",
+   "e06_cells": [
+    "CLK_SAMPLED"
+   ],
+   "mechanism": [
+    "K2a"
+   ],
+   "inside": true,
+   "spec": [
+    "REQ-01",
+    "REQ-02"
+   ],
+   "cells": {
+    "A01": "ESCAPE",
+    "A02": "ESCAPE",
+    "AQ01": "ESCAPE",
+    "AQ02": "ESCAPE"
+   },
+   "escape_cells": [
+    "A01",
+    "A02",
+    "AQ01",
+    "AQ02"
+   ],
+   "sound_cells": [],
+   "other": {}
+  },
+  {
+   "stage": "c1n_m_reg",
+   "version": "master",
+   "trace": "c1n_m_reg_trace27.txt",
+   "e06_cells": [
+    "CLK_SAMPLED"
+   ],
+   "mechanism": [
+    "K2a"
+   ],
+   "inside": true,
+   "spec": [
+    "REQ-01",
+    "REQ-02"
+   ],
+   "cells": {
+    "A01": "ESCAPE",
+    "A02": "ESCAPE",
+    "AQ01": "ESCAPE",
+    "AQ02": "ESCAPE",
+    "AN01": "ESCAPE",
+    "AN02": "ESCAPE"
+   },
+   "escape_cells": [
+    "A01",
+    "A02",
+    "AN01",
+    "AN02",
+    "AQ01",
+    "AQ02"
+   ],
+   "sound_cells": [],
+   "other": {}
+  },
+  {
+   "stage": "c1n_m_reg",
+   "version": "master",
+   "trace": "c1n_m_reg_trace3.txt",
+   "e06_cells": [
+    "DONE_SAMPLED"
+   ],
+   "mechanism": [
+    "K5a"
+   ],
+   "inside": true,
+   "spec": [
+    "REQ-01",
+    "REQ-02",
+    "REQ-10",
+    "REQ-13"
+   ],
+   "cells": {
+    "A01": "ESCAPE",
+    "A02": "ESCAPE",
+    "A10": "ESCAPE",
+    "A13": "ESCAPE",
+    "AQ01": "ESCAPE",
+    "AQ02": "ESCAPE",
+    "AQ10": "ESCAPE",
+    "AQ13": "ESCAPE",
+    "AN01": "ESCAPE",
+    "AN02": "ESCAPE",
+    "AN10": "ESCAPE",
+    "AN13": "ESCAPE"
+   },
+   "escape_cells": [
+    "A01",
+    "A02",
+    "A10",
+    "A13",
+    "AN01",
+    "AN02",
+    "AN10",
+    "AN13",
+    "AQ01",
+    "AQ02",
+    "AQ10",
+    "AQ13"
+   ],
+   "sound_cells": [],
+   "other": {}
+  },
+  {
+   "stage": "c1n_m_reg",
+   "version": "master",
+   "trace": "c1n_m_reg_trace4.txt",
+   "e06_cells": [
+    "START_WAIT"
+   ],
+   "mechanism": [
+    "K3a"
+   ],
+   "inside": true,
+   "spec": [
+    "REQ-04",
+    "REQ-10",
+    "REQ-11"
+   ],
+   "cells": {
+    "A04": "ESCAPE",
+    "A10": "ESCAPE",
+    "A11": "ESCAPE",
+    "AN04": "ESCAPE",
+    "AN10": "ESCAPE",
+    "AN11": "ESCAPE"
+   },
+   "escape_cells": [
+    "A04",
+    "A10",
+    "A11",
+    "AN04",
+    "AN10",
+    "AN11"
+   ],
+   "sound_cells": [],
+   "other": {}
+  },
+  {
+   "stage": "c1n_m_reg",
+   "version": "master",
+   "trace": "c1n_m_reg_trace5.txt",
+   "e06_cells": [
+    "START_SAMPLED"
+   ],
+   "mechanism": [
+    "K2a"
+   ],
+   "inside": true,
+   "spec": [
+    "REQ-01",
+    "REQ-02",
+    "REQ-10"
+   ],
+   "cells": {
+    "A01": "ESCAPE",
+    "A02": "ESCAPE",
+    "A10": "ESCAPE",
+    "AN01": "ESCAPE",
+    "AN02": "ESCAPE",
+    "AN10": "ESCAPE"
+   },
+   "escape_cells": [
+    "A01",
+    "A02",
+    "A10",
+    "AN01",
+    "AN02",
+    "AN10"
+   ],
+   "sound_cells": [],
+   "other": {}
+  },
+  {
+   "stage": "c1n_m_reg",
+   "version": "master",
+   "trace": "c1n_m_reg_trace6.txt",
+   "e06_cells": [
+    "START_COLLECT"
+   ],
+   "mechanism": [
+    "K1a"
+   ],
+   "inside": true,
+   "spec": [
+    "REQ-04",
+    "REQ-10",
+    "REQ-11"
+   ],
+   "cells": {
+    "A04": "ESCAPE",
+    "A10": "ESCAPE",
+    "A11": "ESCAPE",
+    "AN04": "ESCAPE",
+    "AN10": "ESCAPE",
+    "AN11": "ESCAPE"
+   },
+   "escape_cells": [
+    "A04",
+    "A10",
+    "A11",
+    "AN04",
+    "AN10",
+    "AN11"
+   ],
+   "sound_cells": [],
+   "other": {}
+  },
+  {
+   "stage": "c1n_m_reg",
+   "version": "master",
+   "trace": "c1n_m_reg_trace7.txt",
+   "e06_cells": [
+    "END_POST"
+   ],
+   "mechanism": [
+    "K1d/K4a"
+   ],
+   "inside": true,
+   "spec": [
+    "REQ-07"
+   ],
+   "cells": {
+    "A07": "ESCAPE"
+   },
+   "escape_cells": [
+    "A07"
+   ],
+   "sound_cells": [],
+   "other": {}
+  },
+  {
+   "stage": "c1n_m_reg",
+   "version": "master",
+   "trace": "c1n_m_reg_trace8.txt",
+   "e06_cells": [
+    "IDLE_PREEN"
+   ],
+   "mechanism": [
+    "K1b"
+   ],
+   "inside": true,
+   "spec": [
+    "REQ-08"
+   ],
+   "cells": {
+    "A08": "ESCAPE",
+    "AN08": "ESCAPE"
+   },
+   "escape_cells": [
+    "A08",
+    "AN08"
+   ],
+   "sound_cells": [],
+   "other": {}
+  },
+  {
+   "stage": "c1n_m_reg",
+   "version": "master",
+   "trace": "c1n_m_reg_trace9.txt",
+   "e06_cells": [
+    "START_POST"
+   ],
+   "mechanism": [
+    "K4a"
+   ],
+   "inside": true,
+   "spec": [
+    "REQ-04",
+    "REQ-07",
+    "REQ-10",
+    "REQ-11"
+   ],
+   "cells": {
+    "A04": "ESCAPE",
+    "A07": "ESCAPE",
+    "A10": "ESCAPE",
+    "A11": "ESCAPE"
+   },
+   "escape_cells": [
+    "A04",
+    "A07",
+    "A10",
+    "A11"
+   ],
+   "sound_cells": [],
+   "other": {}
+  },
+  {
+   "stage": "c5_m_reg",
+   "version": "master",
+   "trace": "c5_m_reg_trace0.txt",
+   "e06_cells": [
+    "DONE_PREEN"
+   ],
+   "mechanism": [
+    "K5a"
+   ],
+   "inside": false,
+   "spec": [
+    "REQ-13"
+   ],
+   "cells": {
+    "A13": "ESCAPE",
+    "AQ13": "ESCAPE",
+    "AN13": "ESCAPE",
+    "PQ_DONE": "ESCAPE",
+    "P_DONE": "ESCAPE"
+   },
+   "escape_cells": [
+    "A13",
+    "AN13",
+    "AQ13",
+    "PQ_DONE",
+    "P_DONE"
+   ],
+   "sound_cells": [],
+   "other": {}
+  },
+  {
+   "stage": "c5_m_reg",
+   "version": "master",
+   "trace": "c5_m_reg_trace1.txt",
+   "e06_cells": [
+    "DONE_COLLECT"
+   ],
+   "mechanism": [
+    "K5a"
+   ],
+   "inside": false,
+   "spec": [
+    "REQ-13"
+   ],
+   "cells": {
+    "A13": "ESCAPE",
+    "AN13": "ESCAPE"
+   },
+   "escape_cells": [
+    "A13",
+    "AN13"
+   ],
+   "sound_cells": [],
+   "other": {}
+  },
+  {
+   "stage": "c5_m_reg",
+   "version": "master",
+   "trace": "c5_m_reg_trace10.txt",
+   "e06_cells": [
+    "DIS_AFTERDIS"
+   ],
+   "mechanism": [
+    "K1d/K4a"
+   ],
+   "inside": false,
+   "spec": [
+    "REQ-12"
+   ],
+   "cells": {
+    "A12": "ESCAPE"
+   },
+   "escape_cells": [
+    "A12"
+   ],
+   "sound_cells": [],
+   "other": {}
+  },
+  {
+   "stage": "c5_m_reg",
+   "version": "master",
+   "trace": "c5_m_reg_trace11.txt",
+   "e06_cells": [
+    "END_POST"
+   ],
+   "mechanism": [
+    "K1d/K4a"
+   ],
+   "inside": false,
+   "spec": [
+    "REQ-07"
+   ],
+   "cells": {
+    "A07": "ESCAPE",
+    "AQ07": "ESCAPE"
+   },
+   "escape_cells": [
+    "A07",
+    "AQ07"
+   ],
+   "sound_cells": [],
+   "other": {}
+  },
+  {
+   "stage": "c5_m_reg",
+   "version": "master",
+   "trace": "c5_m_reg_trace12.txt",
+   "e06_cells": [
+    "START_POST"
+   ],
+   "mechanism": [
+    "K4a"
+   ],
+   "inside": false,
+   "spec": [
+    "REQ-04",
+    "REQ-07",
+    "REQ-10",
+    "REQ-11"
+   ],
+   "cells": {
+    "A04": "ESCAPE",
+    "A07": "ESCAPE",
+    "A10": "ESCAPE",
+    "A11": "ESCAPE"
+   },
+   "escape_cells": [
+    "A04",
+    "A07",
+    "A10",
+    "A11"
+   ],
+   "sound_cells": [],
+   "other": {}
+  },
+  {
+   "stage": "c5_m_reg",
+   "version": "master",
+   "trace": "c5_m_reg_trace13.txt",
+   "e06_cells": [
+    "CLK_WAIT"
+   ],
+   "mechanism": [
+    "K3a"
+   ],
+   "inside": false,
+   "spec": [
+    "REQ-01",
+    "REQ-02"
+   ],
+   "cells": {
+    "A01": "ESCAPE",
+    "A02": "ESCAPE"
+   },
+   "escape_cells": [
+    "A01",
+    "A02"
+   ],
+   "sound_cells": [],
+   "other": {}
+  },
+  {
+   "stage": "c5_m_reg",
+   "version": "master",
+   "trace": "c5_m_reg_trace14.txt",
+   "e06_cells": [
+    "DATA_WAIT"
+   ],
+   "mechanism": [
+    "K1c"
+   ],
+   "inside": false,
+   "spec": [
+    "REQ-03",
+    "REQ-04",
+    "REQ-05",
+    "REQ-06"
+   ],
+   "cells": {
+    "A03": "ESCAPE",
+    "A04": "ESCAPE",
+    "A05": "ESCAPE",
+    "A06": "ESCAPE"
+   },
+   "escape_cells": [
+    "A03",
+    "A04",
+    "A05",
+    "A06"
+   ],
+   "sound_cells": [],
+   "other": {}
+  },
+  {
+   "stage": "c5_m_reg",
+   "version": "master",
+   "trace": "c5_m_reg_trace15.txt",
+   "e06_cells": [
+    "END_WAIT"
+   ],
+   "mechanism": [
+    "K1c/K3b"
+   ],
+   "inside": false,
+   "spec": [
+    "REQ-07"
+   ],
+   "cells": {
+    "A07": "ESCAPE"
+   },
+   "escape_cells": [
+    "A07"
+   ],
+   "sound_cells": [],
+   "other": {}
+  },
+  {
+   "stage": "c5_m_reg",
+   "version": "master",
+   "trace": "c5_m_reg_trace16.txt",
+   "e06_cells": [
+    "START_WAIT"
+   ],
+   "mechanism": [
+    "K3a"
+   ],
+   "inside": false,
+   "spec": [
+    "REQ-04",
+    "REQ-07",
+    "REQ-10",
+    "REQ-11"
+   ],
+   "cells": {
+    "A04": "ESCAPE",
+    "A07": "ESCAPE",
+    "A10": "ESCAPE",
+    "A11": "ESCAPE"
+   },
+   "escape_cells": [
+    "A04",
+    "A07",
+    "A10",
+    "A11"
+   ],
+   "sound_cells": [],
+   "other": {}
+  },
+  {
+   "stage": "c5_m_reg",
+   "version": "master",
+   "trace": "c5_m_reg_trace17.txt",
+   "e06_cells": [
+    "CLK_SAMPLED"
+   ],
+   "mechanism": [
+    "K2a"
+   ],
+   "inside": false,
+   "spec": [
+    "REQ-01",
+    "REQ-02"
+   ],
+   "cells": {
+    "A01": "ESCAPE",
+    "A02": "ESCAPE"
+   },
+   "escape_cells": [
+    "A01",
+    "A02"
+   ],
+   "sound_cells": [],
+   "other": {}
+  },
+  {
+   "stage": "c5_m_reg",
+   "version": "master",
+   "trace": "c5_m_reg_trace18.txt",
+   "e06_cells": [
+    "DATA_SAMPLED"
+   ],
+   "mechanism": [
+    "K2b"
+   ],
+   "inside": false,
+   "spec": [
+    "REQ-03",
+    "REQ-04",
+    "REQ-05",
+    "REQ-06"
+   ],
+   "cells": {
+    "A03": "ESCAPE",
+    "A04": "ESCAPE",
+    "A05": "ESCAPE",
+    "A06": "ESCAPE"
+   },
+   "escape_cells": [
+    "A03",
+    "A04",
+    "A05",
+    "A06"
+   ],
+   "sound_cells": [],
+   "other": {}
+  },
+  {
+   "stage": "c5_m_reg",
+   "version": "master",
+   "trace": "c5_m_reg_trace2.txt",
+   "e06_cells": [
+    "DONE_SAMPLED"
+   ],
+   "mechanism": [
+    "K5a"
+   ],
+   "inside": false,
+   "spec": [
+    "REQ-01",
+    "REQ-02",
+    "REQ-10",
+    "REQ-13"
+   ],
+   "cells": {
+    "A01": "ESCAPE",
+    "A02": "ESCAPE",
+    "A10": "ESCAPE",
+    "A13": "ESCAPE",
+    "AQ01": "ESCAPE",
+    "AQ02": "ESCAPE",
+    "AQ10": "ESCAPE",
+    "AQ13": "ESCAPE",
+    "AN01": "ESCAPE",
+    "AN02": "ESCAPE",
+    "AN10": "ESCAPE",
+    "AN13": "ESCAPE"
+   },
+   "escape_cells": [
+    "A01",
+    "A02",
+    "A10",
+    "A13",
+    "AN01",
+    "AN02",
+    "AN10",
+    "AN13",
+    "AQ01",
+    "AQ02",
+    "AQ10",
+    "AQ13"
+   ],
+   "sound_cells": [],
+   "other": {}
+  },
+  {
+   "stage": "c5_m_reg",
+   "version": "master",
+   "trace": "c5_m_reg_trace3.txt",
+   "e06_cells": [
+    "START_COLLECT"
+   ],
+   "mechanism": [
+    "K1a"
+   ],
+   "inside": false,
+   "spec": [
+    "REQ-04",
+    "REQ-10",
+    "REQ-11"
+   ],
+   "cells": {
+    "A04": "ESCAPE",
+    "A10": "ESCAPE",
+    "A11": "ESCAPE",
+    "AN04": "ESCAPE",
+    "AN10": "ESCAPE",
+    "AN11": "ESCAPE"
+   },
+   "escape_cells": [
+    "A04",
+    "A10",
+    "A11",
+    "AN04",
+    "AN10",
+    "AN11"
+   ],
+   "sound_cells": [],
+   "other": {}
+  },
+  {
+   "stage": "c5_m_reg",
+   "version": "master",
+   "trace": "c5_m_reg_trace4.txt",
+   "e06_cells": [
+    "IDLE_PREEN"
+   ],
+   "mechanism": [
+    "K1b"
+   ],
+   "inside": false,
+   "spec": [
+    "REQ-08"
+   ],
+   "cells": {
+    "A08": "ESCAPE",
+    "AN08": "ESCAPE"
+   },
+   "escape_cells": [
+    "A08",
+    "AN08"
+   ],
+   "sound_cells": [],
+   "other": {}
+  },
+  {
+   "stage": "c5_m_reg",
+   "version": "master",
+   "trace": "c5_m_reg_trace5.txt",
+   "e06_cells": [
+    "START_SAMPLED"
+   ],
+   "mechanism": [
+    "K2a"
+   ],
+   "inside": false,
+   "spec": [
+    "REQ-01",
+    "REQ-02",
+    "REQ-10"
+   ],
+   "cells": {
+    "A01": "ESCAPE",
+    "A02": "ESCAPE",
+    "A10": "ESCAPE",
+    "AN01": "ESCAPE",
+    "AN02": "ESCAPE",
+    "AN10": "ESCAPE"
+   },
+   "escape_cells": [
+    "A01",
+    "A02",
+    "A10",
+    "AN01",
+    "AN02",
+    "AN10"
+   ],
+   "sound_cells": [],
+   "other": {}
+  },
+  {
+   "stage": "c5_m_reg",
+   "version": "master",
+   "trace": "c5_m_reg_trace6.txt",
+   "e06_cells": [
+    "CLK_COLLECT"
+   ],
+   "mechanism": [
+    "K1a"
+   ],
+   "inside": false,
+   "spec": [
+    "REQ-01",
+    "REQ-02",
+    "REQ-03",
+    "REQ-04",
+    "REQ-05",
+    "REQ-06"
+   ],
+   "cells": {
+    "A01": "ESCAPE",
+    "A02": "ESCAPE",
+    "A03": "ESCAPE",
+    "A04": "ESCAPE",
+    "A05": "ESCAPE",
+    "A06": "ESCAPE"
+   },
+   "escape_cells": [
+    "A01",
+    "A02",
+    "A03",
+    "A04",
+    "A05",
+    "A06"
+   ],
+   "sound_cells": [],
+   "other": {}
+  },
+  {
+   "stage": "c5_m_reg",
+   "version": "master",
+   "trace": "c5_m_reg_trace7.txt",
+   "e06_cells": [
+    "DATA_COLLECT"
+   ],
+   "mechanism": [
+    "K1a"
+   ],
+   "inside": false,
+   "spec": [
+    "REQ-03",
+    "REQ-04",
+    "REQ-05",
+    "REQ-06"
+   ],
+   "cells": {
+    "A03": "ESCAPE",
+    "A04": "ESCAPE",
+    "A05": "ESCAPE",
+    "A06": "ESCAPE"
+   },
+   "escape_cells": [
+    "A03",
+    "A04",
+    "A05",
+    "A06"
+   ],
+   "sound_cells": [],
+   "other": {}
+  },
+  {
+   "stage": "c5_m_reg",
+   "version": "master",
+   "trace": "c5_m_reg_trace8.txt",
+   "e06_cells": [
+    "DONE_WAIT"
+   ],
+   "mechanism": [
+    "K5a"
+   ],
+   "inside": false,
+   "spec": [
+    "REQ-03",
+    "REQ-04",
+    "REQ-05",
+    "REQ-06",
+    "REQ-13"
+   ],
+   "cells": {
+    "A03": "ESCAPE",
+    "A04": "ESCAPE",
+    "A05": "ESCAPE",
+    "A06": "ESCAPE",
+    "A13": "ESCAPE"
+   },
+   "escape_cells": [
+    "A03",
+    "A04",
+    "A05",
+    "A06",
+    "A13"
+   ],
+   "sound_cells": [],
+   "other": {}
+  },
+  {
+   "stage": "c5_m_reg",
+   "version": "master",
+   "trace": "c5_m_reg_trace9.txt",
+   "e06_cells": [
+    "IDLE_AFTERDIS"
+   ],
+   "mechanism": [
+    "K1d"
+   ],
+   "inside": false,
+   "spec": [
+    "REQ-09"
+   ],
+   "cells": {
+    "A09": "ESCAPE"
+   },
+   "escape_cells": [
+    "A09"
+   ],
+   "sound_cells": [],
+   "other": {}
+  },
+  {
+   "stage": "c1n_e_reg",
+   "version": "eg",
+   "trace": "c1n_e_reg_trace0.txt",
+   "e06_cells": [
+    "DONE_PREEN"
+   ],
+   "mechanism": [
+    "K5a"
+   ],
+   "inside": true,
+   "spec": [
+    "REQ-13"
+   ],
+   "cells": {
+    "A13": "ESCAPE",
+    "AQ13": "ESCAPE",
+    "AN13": "ESCAPE",
+    "PQ_DONE": "ESCAPE",
+    "P_DONE": "ESCAPE"
+   },
+   "escape_cells": [
+    "A13",
+    "AN13",
+    "AQ13",
+    "PQ_DONE",
+    "P_DONE"
+   ],
+   "sound_cells": [],
+   "other": {}
+  },
+  {
+   "stage": "c1n_e_reg",
+   "version": "eg",
+   "trace": "c1n_e_reg_trace1.txt",
+   "e06_cells": [
+    "DONE_WAIT"
+   ],
+   "mechanism": [
+    "K5a"
+   ],
+   "inside": true,
+   "spec": [
+    "REQ-01",
+    "REQ-02",
+    "REQ-10",
+    "REQ-13"
+   ],
+   "cells": {
+    "A01": "ESCAPE",
+    "A02": "ESCAPE",
+    "A10": "ESCAPE",
+    "A13": "ESCAPE",
+    "AN01": "ESCAPE",
+    "AN02": "ESCAPE",
+    "AN10": "ESCAPE",
+    "AN13": "ESCAPE"
+   },
+   "escape_cells": [
+    "A01",
+    "A02",
+    "A10",
+    "A13",
+    "AN01",
+    "AN02",
+    "AN10",
+    "AN13"
+   ],
+   "sound_cells": [],
+   "other": {}
+  },
+  {
+   "stage": "c1n_e_reg",
+   "version": "eg",
+   "trace": "c1n_e_reg_trace10.txt",
+   "e06_cells": [
+    "DIS_AFTERDIS"
+   ],
+   "mechanism": [
+    "K1d/K4a"
+   ],
+   "inside": true,
+   "spec": [
+    "REQ-12"
+   ],
+   "cells": {
+    "A12": "ESCAPE"
+   },
+   "escape_cells": [
+    "A12"
+   ],
+   "sound_cells": [],
+   "other": {}
+  },
+  {
+   "stage": "c1n_e_reg",
+   "version": "eg",
+   "trace": "c1n_e_reg_trace11.txt",
+   "e06_cells": [
+    "IDLE_PREEN"
+   ],
+   "mechanism": [
+    "K1b"
+   ],
+   "inside": true,
+   "spec": [
+    "REQ-08"
+   ],
+   "cells": {
+    "A08": "ESCAPE",
+    "AN08": "ESCAPE"
+   },
+   "escape_cells": [
+    "A08",
+    "AN08"
+   ],
+   "sound_cells": [],
+   "other": {}
+  },
+  {
+   "stage": "c1n_e_reg",
+   "version": "eg",
+   "trace": "c1n_e_reg_trace12.txt",
+   "e06_cells": [
+    "IDLE_POST"
+   ],
+   "mechanism": [
+    "K1d"
+   ],
+   "inside": true,
+   "spec": [
+    "REQ-09"
+   ],
+   "cells": {
+    "A09": "ESCAPE"
+   },
+   "escape_cells": [
+    "A09"
+   ],
+   "sound_cells": [],
+   "other": {}
+  },
+  {
+   "stage": "c1n_e_reg",
+   "version": "eg",
+   "trace": "c1n_e_reg_trace13.txt",
+   "e06_cells": [
+    "END_WAIT"
+   ],
+   "mechanism": [
+    "K1c/K3b"
+   ],
+   "inside": true,
+   "spec": [
+    "REQ-07"
+   ],
+   "cells": {
+    "A07": "ESCAPE"
+   },
+   "escape_cells": [
+    "A07"
+   ],
+   "sound_cells": [],
+   "other": {}
+  },
+  {
+   "stage": "c1n_e_reg",
+   "version": "eg",
+   "trace": "c1n_e_reg_trace14.txt",
+   "e06_cells": [
+    "DIS_AFTERDIS"
+   ],
+   "mechanism": [
+    "K1d/K4a"
+   ],
+   "inside": true,
+   "spec": [
+    "REQ-12"
+   ],
+   "cells": {
+    "A12": "ESCAPE",
+    "AQ12": "ESCAPE",
+    "AN12": "ESCAPE"
+   },
+   "escape_cells": [
+    "A12",
+    "AN12",
+    "AQ12"
+   ],
+   "sound_cells": [],
+   "other": {}
+  },
+  {
+   "stage": "c1n_e_reg",
+   "version": "eg",
+   "trace": "c1n_e_reg_trace15.txt",
+   "e06_cells": [
+    "END_POST"
+   ],
+   "mechanism": [
+    "K1d/K4a"
+   ],
+   "inside": true,
+   "spec": [
+    "REQ-07"
+   ],
+   "cells": {
+    "A07": "ESCAPE",
+    "AN07": "ESCAPE"
+   },
+   "escape_cells": [
+    "A07",
+    "AN07"
+   ],
+   "sound_cells": [],
+   "other": {}
+  },
+  {
+   "stage": "c1n_e_reg",
+   "version": "eg",
+   "trace": "c1n_e_reg_trace16.txt",
+   "e06_cells": [
+    "IDLE_POST"
+   ],
+   "mechanism": [
+    "K1d"
+   ],
+   "inside": true,
+   "spec": [
+    "REQ-09"
+   ],
+   "cells": {
+    "A09": "ESCAPE",
+    "AQ09": "ESCAPE",
+    "AN09": "ESCAPE"
+   },
+   "escape_cells": [
+    "A09",
+    "AN09",
+    "AQ09"
+   ],
+   "sound_cells": [],
+   "other": {}
+  },
+  {
+   "stage": "c1n_e_reg",
+   "version": "eg",
+   "trace": "c1n_e_reg_trace17.txt",
+   "e06_cells": [
+    "START_POST"
+   ],
+   "mechanism": [
+    "K4a"
+   ],
+   "inside": true,
+   "spec": [
+    "REQ-01",
+    "REQ-02",
+    "REQ-04",
+    "REQ-07",
+    "REQ-10",
+    "REQ-11"
+   ],
+   "cells": {
+    "A01": "ESCAPE",
+    "A02": "ESCAPE",
+    "A04": "ESCAPE",
+    "A07": "ESCAPE",
+    "A10": "ESCAPE",
+    "A11": "ESCAPE",
+    "AN01": "ESCAPE",
+    "AN02": "ESCAPE",
+    "AN04": "ESCAPE",
+    "AN07": "ESCAPE",
+    "AN10": "ESCAPE",
+    "AN11": "ESCAPE"
+   },
+   "escape_cells": [
+    "A01",
+    "A02",
+    "A04",
+    "A07",
+    "A10",
+    "A11",
+    "AN01",
+    "AN02",
+    "AN04",
+    "AN07",
+    "AN10",
+    "AN11"
+   ],
+   "sound_cells": [],
+   "other": {}
+  },
+  {
+   "stage": "c1n_e_reg",
+   "version": "eg",
+   "trace": "c1n_e_reg_trace18.txt",
+   "e06_cells": [
+    "DATA_WAIT"
+   ],
+   "mechanism": [
+    "K1c"
+   ],
+   "inside": true,
+   "spec": [
+    "REQ-03",
+    "REQ-04",
+    "REQ-05",
+    "REQ-06"
+   ],
+   "cells": {
+    "A03": "ESCAPE",
+    "A04": "ESCAPE",
+    "A05": "ESCAPE",
+    "A06": "ESCAPE"
+   },
+   "escape_cells": [
+    "A03",
+    "A04",
+    "A05",
+    "A06"
+   ],
+   "sound_cells": [],
+   "other": {}
+  },
+  {
+   "stage": "c1n_e_reg",
+   "version": "eg",
+   "trace": "c1n_e_reg_trace19.txt",
+   "e06_cells": [
+    "IDLE_WAIT"
+   ],
+   "mechanism": [
+    "K1c"
+   ],
+   "inside": true,
+   "spec": [
+    "REQ-09"
+   ],
+   "cells": {
+    "A09": "ESCAPE"
+   },
+   "escape_cells": [
+    "A09"
+   ],
+   "sound_cells": [],
+   "other": {}
+  },
+  {
+   "stage": "c1n_e_reg",
+   "version": "eg",
+   "trace": "c1n_e_reg_trace2.txt",
+   "e06_cells": [
+    "DONE_COLLECT"
+   ],
+   "mechanism": [
+    "K5a"
+   ],
+   "inside": true,
+   "spec": [
+    "REQ-01",
+    "REQ-02",
+    "REQ-10",
+    "REQ-13"
+   ],
+   "cells": {
+    "A01": "ESCAPE",
+    "A02": "ESCAPE",
+    "A10": "ESCAPE",
+    "A13": "ESCAPE",
+    "AN01": "ESCAPE",
+    "AN02": "ESCAPE",
+    "AN10": "ESCAPE",
+    "AN13": "ESCAPE"
+   },
+   "escape_cells": [
+    "A01",
+    "A02",
+    "A10",
+    "A13",
+    "AN01",
+    "AN02",
+    "AN10",
+    "AN13"
+   ],
+   "sound_cells": [],
+   "other": {}
+  },
+  {
+   "stage": "c1n_e_reg",
+   "version": "eg",
+   "trace": "c1n_e_reg_trace20.txt",
+   "e06_cells": [
+    "END_WAIT"
+   ],
+   "mechanism": [
+    "K1c/K3b"
+   ],
+   "inside": true,
+   "spec": [
+    "REQ-07"
+   ],
+   "cells": {
+    "A07": "ESCAPE",
+    "AQ07": "ESCAPE",
+    "AN07": "ESCAPE"
+   },
+   "escape_cells": [
+    "A07",
+    "AN07",
+    "AQ07"
+   ],
+   "sound_cells": [],
+   "other": {}
+  },
+  {
+   "stage": "c1n_e_reg",
+   "version": "eg",
+   "trace": "c1n_e_reg_trace21.txt",
+   "e06_cells": [
+    "CLK_COLLECT"
+   ],
+   "mechanism": [
+    "K1a"
+   ],
+   "inside": true,
+   "spec": [
+    "REQ-01",
+    "REQ-02"
+   ],
+   "cells": {
+    "A01": "ESCAPE",
+    "A02": "ESCAPE"
+   },
+   "escape_cells": [
+    "A01",
+    "A02"
+   ],
+   "sound_cells": [],
+   "other": {}
+  },
+  {
+   "stage": "c1n_e_reg",
+   "version": "eg",
+   "trace": "c1n_e_reg_trace22.txt",
+   "e06_cells": [
+    "DATA_COLLECT"
+   ],
+   "mechanism": [
+    "K1a"
+   ],
+   "inside": true,
+   "spec": [
+    "REQ-03",
+    "REQ-04",
+    "REQ-05",
+    "REQ-06"
+   ],
+   "cells": {
+    "A03": "ESCAPE",
+    "A04": "ESCAPE",
+    "A05": "ESCAPE",
+    "A06": "ESCAPE"
+   },
+   "escape_cells": [
+    "A03",
+    "A04",
+    "A05",
+    "A06"
+   ],
+   "sound_cells": [],
+   "other": {}
+  },
+  {
+   "stage": "c1n_e_reg",
+   "version": "eg",
+   "trace": "c1n_e_reg_trace23.txt",
+   "e06_cells": [
+    "CLK_WAIT"
+   ],
+   "mechanism": [
+    "K3a"
+   ],
+   "inside": true,
+   "spec": [
+    "REQ-01",
+    "REQ-02",
+    "REQ-03",
+    "REQ-04",
+    "REQ-05",
+    "REQ-06"
+   ],
+   "cells": {
+    "A01": "ESCAPE",
+    "A02": "ESCAPE",
+    "A03": "ESCAPE",
+    "A04": "ESCAPE",
+    "A05": "ESCAPE",
+    "A06": "ESCAPE"
+   },
+   "escape_cells": [
+    "A01",
+    "A02",
+    "A03",
+    "A04",
+    "A05",
+    "A06"
+   ],
+   "sound_cells": [],
+   "other": {}
+  },
+  {
+   "stage": "c1n_e_reg",
+   "version": "eg",
+   "trace": "c1n_e_reg_trace25.txt",
+   "e06_cells": [
+    "IDLE_WAIT"
+   ],
+   "mechanism": [
+    "K1c"
+   ],
+   "inside": true,
+   "spec": [
+    "REQ-09"
+   ],
+   "cells": {
+    "A09": "ESCAPE",
+    "AQ09": "ESCAPE",
+    "AN09": "ESCAPE"
+   },
+   "escape_cells": [
+    "A09",
+    "AN09",
+    "AQ09"
+   ],
+   "sound_cells": [],
+   "other": {}
+  },
+  {
+   "stage": "c1n_e_reg",
+   "version": "eg",
+   "trace": "c1n_e_reg_trace26.txt",
+   "e06_cells": [
+    "CLK_COLLECT"
+   ],
+   "mechanism": [
+    "K1a"
+   ],
+   "inside": true,
+   "spec": [
+    "REQ-01",
+    "REQ-02",
+    "REQ-03",
+    "REQ-04",
+    "REQ-05",
+    "REQ-06"
+   ],
+   "cells": {
+    "A01": "ESCAPE",
+    "A02": "ESCAPE",
+    "A03": "ESCAPE",
+    "A04": "ESCAPE",
+    "A05": "ESCAPE",
+    "A06": "ESCAPE",
+    "AQ01": "ESCAPE",
+    "AQ02": "ESCAPE",
+    "AQ03": "ESCAPE",
+    "AQ04": "ESCAPE",
+    "AQ05": "ESCAPE",
+    "AQ06": "ESCAPE",
+    "AN01": "ESCAPE",
+    "AN02": "ESCAPE",
+    "AN03": "ESCAPE",
+    "AN04": "ESCAPE",
+    "AN05": "ESCAPE",
+    "AN06": "ESCAPE"
+   },
+   "escape_cells": [
+    "A01",
+    "A02",
+    "A03",
+    "A04",
+    "A05",
+    "A06",
+    "AN01",
+    "AN02",
+    "AN03",
+    "AN04",
+    "AN05",
+    "AN06",
+    "AQ01",
+    "AQ02",
+    "AQ03",
+    "AQ04",
+    "AQ05",
+    "AQ06"
+   ],
+   "sound_cells": [],
+   "other": {}
+  },
+  {
+   "stage": "c1n_e_reg",
+   "version": "eg",
+   "trace": "c1n_e_reg_trace27.txt",
+   "e06_cells": [
+    "DATA_COLLECT"
+   ],
+   "mechanism": [
+    "K1a"
+   ],
+   "inside": true,
+   "spec": [
+    "REQ-03",
+    "REQ-04",
+    "REQ-05",
+    "REQ-06"
+   ],
+   "cells": {
+    "A03": "ESCAPE",
+    "A04": "ESCAPE",
+    "A05": "ESCAPE",
+    "A06": "ESCAPE",
+    "AQ03": "ESCAPE",
+    "AQ04": "ESCAPE",
+    "AQ05": "ESCAPE",
+    "AQ06": "ESCAPE",
+    "AN03": "ESCAPE",
+    "AN04": "ESCAPE",
+    "AN05": "ESCAPE",
+    "AN06": "ESCAPE"
+   },
+   "escape_cells": [
+    "A03",
+    "A04",
+    "A05",
+    "A06",
+    "AN03",
+    "AN04",
+    "AN05",
+    "AN06",
+    "AQ03",
+    "AQ04",
+    "AQ05",
+    "AQ06"
+   ],
+   "sound_cells": [],
+   "other": {}
+  },
+  {
+   "stage": "c1n_e_reg",
+   "version": "eg",
+   "trace": "c1n_e_reg_trace28.txt",
+   "e06_cells": [
+    "DATA_WAIT"
+   ],
+   "mechanism": [
+    "K1c"
+   ],
+   "inside": true,
+   "spec": [
+    "REQ-03",
+    "REQ-04",
+    "REQ-05",
+    "REQ-06"
+   ],
+   "cells": {
+    "A03": "ESCAPE",
+    "A04": "ESCAPE",
+    "A05": "ESCAPE",
+    "A06": "ESCAPE",
+    "AN03": "ESCAPE",
+    "AN04": "ESCAPE",
+    "AN05": "ESCAPE",
+    "AN06": "ESCAPE"
+   },
+   "escape_cells": [
+    "A03",
+    "A04",
+    "A05",
+    "A06",
+    "AN03",
+    "AN04",
+    "AN05",
+    "AN06"
+   ],
+   "sound_cells": [],
+   "other": {}
+  },
+  {
+   "stage": "c1n_e_reg",
+   "version": "eg",
+   "trace": "c1n_e_reg_trace29.txt",
+   "e06_cells": [
+    "CLK_WAIT"
+   ],
+   "mechanism": [
+    "K3a"
+   ],
+   "inside": true,
+   "spec": [
+    "REQ-01",
+    "REQ-02",
+    "REQ-03",
+    "REQ-04",
+    "REQ-05",
+    "REQ-06"
+   ],
+   "cells": {
+    "A01": "ESCAPE",
+    "A02": "ESCAPE",
+    "A03": "ESCAPE",
+    "A04": "ESCAPE",
+    "A05": "ESCAPE",
+    "A06": "ESCAPE",
+    "AN01": "ESCAPE",
+    "AN02": "ESCAPE",
+    "AN03": "ESCAPE",
+    "AN04": "ESCAPE",
+    "AN05": "ESCAPE",
+    "AN06": "ESCAPE"
+   },
+   "escape_cells": [
+    "A01",
+    "A02",
+    "A03",
+    "A04",
+    "A05",
+    "A06",
+    "AN01",
+    "AN02",
+    "AN03",
+    "AN04",
+    "AN05",
+    "AN06"
+   ],
+   "sound_cells": [],
+   "other": {}
+  },
+  {
+   "stage": "c1n_e_reg",
+   "version": "eg",
+   "trace": "c1n_e_reg_trace3.txt",
+   "e06_cells": [
+    "DONE_SAMPLED"
+   ],
+   "mechanism": [
+    "K5a"
+   ],
+   "inside": true,
+   "spec": [
+    "REQ-01",
+    "REQ-02",
+    "REQ-10",
+    "REQ-13"
+   ],
+   "cells": {
+    "A01": "ESCAPE",
+    "A02": "ESCAPE",
+    "A10": "ESCAPE",
+    "A13": "ESCAPE",
+    "AQ01": "ESCAPE",
+    "AQ02": "ESCAPE",
+    "AQ10": "ESCAPE",
+    "AQ13": "ESCAPE",
+    "AN01": "ESCAPE",
+    "AN02": "ESCAPE",
+    "AN10": "ESCAPE",
+    "AN13": "ESCAPE"
+   },
+   "escape_cells": [
+    "A01",
+    "A02",
+    "A10",
+    "A13",
+    "AN01",
+    "AN02",
+    "AN10",
+    "AN13",
+    "AQ01",
+    "AQ02",
+    "AQ10",
+    "AQ13"
+   ],
+   "sound_cells": [],
+   "other": {}
+  },
+  {
+   "stage": "c1n_e_reg",
+   "version": "eg",
+   "trace": "c1n_e_reg_trace30.txt",
+   "e06_cells": [
+    "CLK_SAMPLED"
+   ],
+   "mechanism": [
+    "K2a"
+   ],
+   "inside": true,
+   "spec": [
+    "REQ-01",
+    "REQ-02"
+   ],
+   "cells": {
+    "A01": "ESCAPE",
+    "A02": "ESCAPE"
+   },
+   "escape_cells": [
+    "A01",
+    "A02"
+   ],
+   "sound_cells": [],
+   "other": {}
+  },
+  {
+   "stage": "c1n_e_reg",
+   "version": "eg",
+   "trace": "c1n_e_reg_trace31.txt",
+   "e06_cells": [
+    "CLK_SAMPLED"
+   ],
+   "mechanism": [
+    "K2a"
+   ],
+   "inside": true,
+   "spec": [
+    "REQ-01",
+    "REQ-02"
+   ],
+   "cells": {
+    "A01": "ESCAPE",
+    "A02": "ESCAPE",
+    "AQ01": "ESCAPE",
+    "AQ02": "ESCAPE",
+    "AN01": "ESCAPE",
+    "AN02": "ESCAPE"
+   },
+   "escape_cells": [
+    "A01",
+    "A02",
+    "AN01",
+    "AN02",
+    "AQ01",
+    "AQ02"
+   ],
+   "sound_cells": [],
+   "other": {}
+  },
+  {
+   "stage": "c1n_e_reg",
+   "version": "eg",
+   "trace": "c1n_e_reg_trace4.txt",
+   "e06_cells": [
+    "START_WAIT"
+   ],
+   "mechanism": [
+    "K3a"
+   ],
+   "inside": true,
+   "spec": [
+    "REQ-04",
+    "REQ-10",
+    "REQ-11"
+   ],
+   "cells": {
+    "A04": "ESCAPE",
+    "A10": "ESCAPE",
+    "A11": "ESCAPE",
+    "AN04": "ESCAPE",
+    "AN10": "ESCAPE",
+    "AN11": "ESCAPE"
+   },
+   "escape_cells": [
+    "A04",
+    "A10",
+    "A11",
+    "AN04",
+    "AN10",
+    "AN11"
+   ],
+   "sound_cells": [],
+   "other": {}
+  },
+  {
+   "stage": "c1n_e_reg",
+   "version": "eg",
+   "trace": "c1n_e_reg_trace5.txt",
+   "e06_cells": [
+    "START_SAMPLED"
+   ],
+   "mechanism": [
+    "K2a"
+   ],
+   "inside": true,
+   "spec": [
+    "REQ-01",
+    "REQ-02",
+    "REQ-10"
+   ],
+   "cells": {
+    "A01": "ESCAPE",
+    "A02": "ESCAPE",
+    "A10": "ESCAPE",
+    "AN01": "ESCAPE",
+    "AN02": "ESCAPE",
+    "AN10": "ESCAPE"
+   },
+   "escape_cells": [
+    "A01",
+    "A02",
+    "A10",
+    "AN01",
+    "AN02",
+    "AN10"
+   ],
+   "sound_cells": [],
+   "other": {}
+  },
+  {
+   "stage": "c1n_e_reg",
+   "version": "eg",
+   "trace": "c1n_e_reg_trace6.txt",
+   "e06_cells": [
+    "START_COLLECT"
+   ],
+   "mechanism": [
+    "K1a"
+   ],
+   "inside": true,
+   "spec": [
+    "REQ-04",
+    "REQ-10",
+    "REQ-11"
+   ],
+   "cells": {
+    "A04": "ESCAPE",
+    "A10": "ESCAPE",
+    "A11": "ESCAPE",
+    "AN04": "ESCAPE",
+    "AN10": "ESCAPE",
+    "AN11": "ESCAPE"
+   },
+   "escape_cells": [
+    "A04",
+    "A10",
+    "A11",
+    "AN04",
+    "AN10",
+    "AN11"
+   ],
+   "sound_cells": [],
+   "other": {}
+  },
+  {
+   "stage": "c1n_e_reg",
+   "version": "eg",
+   "trace": "c1n_e_reg_trace7.txt",
+   "e06_cells": [
+    "IDLE_AFTERDIS"
+   ],
+   "mechanism": [
+    "K1d"
+   ],
+   "inside": true,
+   "spec": [
+    "REQ-09"
+   ],
+   "cells": {
+    "A09": "ESCAPE"
+   },
+   "escape_cells": [
+    "A09"
+   ],
+   "sound_cells": [],
+   "other": {}
+  },
+  {
+   "stage": "c1n_e_reg",
+   "version": "eg",
+   "trace": "c1n_e_reg_trace8.txt",
+   "e06_cells": [
+    "END_POST"
+   ],
+   "mechanism": [
+    "K1d/K4a"
+   ],
+   "inside": true,
+   "spec": [
+    "REQ-07"
+   ],
+   "cells": {
+    "A07": "ESCAPE"
+   },
+   "escape_cells": [
+    "A07"
+   ],
+   "sound_cells": [],
+   "other": {}
+  },
+  {
+   "stage": "c1n_e_reg",
+   "version": "eg",
+   "trace": "c1n_e_reg_trace9.txt",
+   "e06_cells": [
+    "START_POST"
+   ],
+   "mechanism": [
+    "K4a"
+   ],
+   "inside": true,
+   "spec": [
+    "REQ-04",
+    "REQ-07",
+    "REQ-10",
+    "REQ-11"
+   ],
+   "cells": {
+    "A04": "ESCAPE",
+    "A07": "ESCAPE",
+    "A10": "ESCAPE",
+    "A11": "ESCAPE"
+   },
+   "escape_cells": [
+    "A04",
+    "A07",
+    "A10",
+    "A11"
+   ],
+   "sound_cells": [],
+   "other": {}
+  },
+  {
+   "stage": "c5_e_reg",
+   "version": "eg",
+   "trace": "c5_e_reg_trace0.txt",
+   "e06_cells": [
+    "DONE_PREEN"
+   ],
+   "mechanism": [
+    "K5a"
+   ],
+   "inside": false,
+   "spec": [
+    "REQ-13"
+   ],
+   "cells": {
+    "A13": "ESCAPE",
+    "AQ13": "ESCAPE",
+    "AN13": "ESCAPE",
+    "PQ_DONE": "ESCAPE",
+    "P_DONE": "ESCAPE"
+   },
+   "escape_cells": [
+    "A13",
+    "AN13",
+    "AQ13",
+    "PQ_DONE",
+    "P_DONE"
+   ],
+   "sound_cells": [],
+   "other": {}
+  },
+  {
+   "stage": "c5_e_reg",
+   "version": "eg",
+   "trace": "c5_e_reg_trace1.txt",
+   "e06_cells": [
+    "DONE_COLLECT"
+   ],
+   "mechanism": [
+    "K5a"
+   ],
+   "inside": false,
+   "spec": [
+    "REQ-13"
+   ],
+   "cells": {
+    "A13": "ESCAPE",
+    "AN13": "ESCAPE"
+   },
+   "escape_cells": [
+    "A13",
+    "AN13"
+   ],
+   "sound_cells": [],
+   "other": {}
+  },
+  {
+   "stage": "c5_e_reg",
+   "version": "eg",
+   "trace": "c5_e_reg_trace10.txt",
+   "e06_cells": [
+    "IDLE_POST"
+   ],
+   "mechanism": [
+    "K1d"
+   ],
+   "inside": false,
+   "spec": [
+    "REQ-09"
+   ],
+   "cells": {
+    "A09": "ESCAPE"
+   },
+   "escape_cells": [
+    "A09"
+   ],
+   "sound_cells": [],
+   "other": {}
+  },
+  {
+   "stage": "c5_e_reg",
+   "version": "eg",
+   "trace": "c5_e_reg_trace11.txt",
+   "e06_cells": [
+    "START_POST"
+   ],
+   "mechanism": [
+    "K4a"
+   ],
+   "inside": false,
+   "spec": [
+    "REQ-04",
+    "REQ-07",
+    "REQ-10",
+    "REQ-11"
+   ],
+   "cells": {
+    "A04": "ESCAPE",
+    "A07": "ESCAPE",
+    "A10": "ESCAPE",
+    "A11": "ESCAPE"
+   },
+   "escape_cells": [
+    "A04",
+    "A07",
+    "A10",
+    "A11"
+   ],
+   "sound_cells": [],
+   "other": {}
+  },
+  {
+   "stage": "c5_e_reg",
+   "version": "eg",
+   "trace": "c5_e_reg_trace12.txt",
+   "e06_cells": [
+    "DIS_AFTERDIS"
+   ],
+   "mechanism": [
+    "K1d/K4a"
+   ],
+   "inside": false,
+   "spec": [
+    "REQ-12"
+   ],
+   "cells": {
+    "A12": "ESCAPE"
+   },
+   "escape_cells": [
+    "A12"
+   ],
+   "sound_cells": [],
+   "other": {}
+  },
+  {
+   "stage": "c5_e_reg",
+   "version": "eg",
+   "trace": "c5_e_reg_trace13.txt",
+   "e06_cells": [
+    "IDLE_AFTERDIS"
+   ],
+   "mechanism": [
+    "K1d"
+   ],
+   "inside": false,
+   "spec": [
+    "REQ-09"
+   ],
+   "cells": {
+    "A09": "ESCAPE"
+   },
+   "escape_cells": [
+    "A09"
+   ],
+   "sound_cells": [],
+   "other": {}
+  },
+  {
+   "stage": "c5_e_reg",
+   "version": "eg",
+   "trace": "c5_e_reg_trace14.txt",
+   "e06_cells": [
+    "DATA_WAIT"
+   ],
+   "mechanism": [
+    "K1c"
+   ],
+   "inside": false,
+   "spec": [
+    "REQ-03",
+    "REQ-04",
+    "REQ-05",
+    "REQ-06"
+   ],
+   "cells": {
+    "A03": "ESCAPE",
+    "A04": "ESCAPE",
+    "A05": "ESCAPE",
+    "A06": "ESCAPE"
+   },
+   "escape_cells": [
+    "A03",
+    "A04",
+    "A05",
+    "A06"
+   ],
+   "sound_cells": [],
+   "other": {}
+  },
+  {
+   "stage": "c5_e_reg",
+   "version": "eg",
+   "trace": "c5_e_reg_trace15.txt",
+   "e06_cells": [
+    "CLK_WAIT"
+   ],
+   "mechanism": [
+    "K3a"
+   ],
+   "inside": false,
+   "spec": [
+    "REQ-01",
+    "REQ-02",
+    "REQ-03",
+    "REQ-04",
+    "REQ-05",
+    "REQ-06"
+   ],
+   "cells": {
+    "A01": "ESCAPE",
+    "A02": "ESCAPE",
+    "A03": "ESCAPE",
+    "A04": "ESCAPE",
+    "A05": "ESCAPE",
+    "A06": "ESCAPE"
+   },
+   "escape_cells": [
+    "A01",
+    "A02",
+    "A03",
+    "A04",
+    "A05",
+    "A06"
+   ],
+   "sound_cells": [],
+   "other": {}
+  },
+  {
+   "stage": "c5_e_reg",
+   "version": "eg",
+   "trace": "c5_e_reg_trace16.txt",
+   "e06_cells": [
+    "END_WAIT"
+   ],
+   "mechanism": [
+    "K1c/K3b"
+   ],
+   "inside": false,
+   "spec": [
+    "REQ-07"
+   ],
+   "cells": {
+    "A07": "ESCAPE",
+    "AQ07": "ESCAPE"
+   },
+   "escape_cells": [
+    "A07",
+    "AQ07"
+   ],
+   "sound_cells": [],
+   "other": {}
+  },
+  {
+   "stage": "c5_e_reg",
+   "version": "eg",
+   "trace": "c5_e_reg_trace17.txt",
+   "e06_cells": [
+    "CLK_SAMPLED"
+   ],
+   "mechanism": [
+    "K2a"
+   ],
+   "inside": false,
+   "spec": [
+    "REQ-01",
+    "REQ-02"
+   ],
+   "cells": {
+    "A01": "ESCAPE",
+    "A02": "ESCAPE",
+    "AQ01": "ESCAPE",
+    "AQ02": "ESCAPE"
+   },
+   "escape_cells": [
+    "A01",
+    "A02",
+    "AQ01",
+    "AQ02"
+   ],
+   "sound_cells": [],
+   "other": {}
+  },
+  {
+   "stage": "c5_e_reg",
+   "version": "eg",
+   "trace": "c5_e_reg_trace18.txt",
+   "e06_cells": [
+    "START_WAIT"
+   ],
+   "mechanism": [
+    "K3a"
+   ],
+   "inside": false,
+   "spec": [
+    "REQ-01",
+    "REQ-02",
+    "REQ-04",
+    "REQ-10",
+    "REQ-11"
+   ],
+   "cells": {
+    "A01": "ESCAPE",
+    "A02": "ESCAPE",
+    "A04": "ESCAPE",
+    "A10": "ESCAPE",
+    "A11": "ESCAPE"
+   },
+   "escape_cells": [
+    "A01",
+    "A02",
+    "A04",
+    "A10",
+    "A11"
+   ],
+   "sound_cells": [],
+   "other": {}
+  },
+  {
+   "stage": "c5_e_reg",
+   "version": "eg",
+   "trace": "c5_e_reg_trace19.txt",
+   "e06_cells": [
+    "IDLE_WAIT"
+   ],
+   "mechanism": [
+    "K1c"
+   ],
+   "inside": false,
+   "spec": [
+    "REQ-09"
+   ],
+   "cells": {
+    "A09": "ESCAPE"
+   },
+   "escape_cells": [
+    "A09"
+   ],
+   "sound_cells": [],
+   "other": {}
+  },
+  {
+   "stage": "c5_e_reg",
+   "version": "eg",
+   "trace": "c5_e_reg_trace2.txt",
+   "e06_cells": [
+    "DONE_SAMPLED"
+   ],
+   "mechanism": [
+    "K5a"
+   ],
+   "inside": false,
+   "spec": [
+    "REQ-01",
+    "REQ-02",
+    "REQ-10",
+    "REQ-13"
+   ],
+   "cells": {
+    "A01": "ESCAPE",
+    "A02": "ESCAPE",
+    "A10": "ESCAPE",
+    "A13": "ESCAPE",
+    "AQ01": "ESCAPE",
+    "AQ02": "ESCAPE",
+    "AQ10": "ESCAPE",
+    "AQ13": "ESCAPE",
+    "AN01": "ESCAPE",
+    "AN02": "ESCAPE",
+    "AN10": "ESCAPE",
+    "AN13": "ESCAPE"
+   },
+   "escape_cells": [
+    "A01",
+    "A02",
+    "A10",
+    "A13",
+    "AN01",
+    "AN02",
+    "AN10",
+    "AN13",
+    "AQ01",
+    "AQ02",
+    "AQ10",
+    "AQ13"
+   ],
+   "sound_cells": [],
+   "other": {}
+  },
+  {
+   "stage": "c5_e_reg",
+   "version": "eg",
+   "trace": "c5_e_reg_trace20.txt",
+   "e06_cells": [
+    "DATA_SAMPLED"
+   ],
+   "mechanism": [
+    "K2b"
+   ],
+   "inside": false,
+   "spec": [
+    "REQ-03",
+    "REQ-04",
+    "REQ-05",
+    "REQ-06"
+   ],
+   "cells": {
+    "A03": "ESCAPE",
+    "A04": "ESCAPE",
+    "A05": "ESCAPE",
+    "A06": "ESCAPE"
+   },
+   "escape_cells": [
+    "A03",
+    "A04",
+    "A05",
+    "A06"
+   ],
+   "sound_cells": [],
+   "other": {}
+  },
+  {
+   "stage": "c5_e_reg",
+   "version": "eg",
+   "trace": "c5_e_reg_trace3.txt",
+   "e06_cells": [
+    "START_COLLECT"
+   ],
+   "mechanism": [
+    "K1a"
+   ],
+   "inside": false,
+   "spec": [
+    "REQ-04",
+    "REQ-10",
+    "REQ-11"
+   ],
+   "cells": {
+    "A04": "ESCAPE",
+    "A10": "ESCAPE",
+    "A11": "ESCAPE",
+    "AN04": "ESCAPE",
+    "AN10": "ESCAPE",
+    "AN11": "ESCAPE"
+   },
+   "escape_cells": [
+    "A04",
+    "A10",
+    "A11",
+    "AN04",
+    "AN10",
+    "AN11"
+   ],
+   "sound_cells": [],
+   "other": {}
+  },
+  {
+   "stage": "c5_e_reg",
+   "version": "eg",
+   "trace": "c5_e_reg_trace4.txt",
+   "e06_cells": [
+    "IDLE_PREEN"
+   ],
+   "mechanism": [
+    "K1b"
+   ],
+   "inside": false,
+   "spec": [
+    "REQ-08"
+   ],
+   "cells": {
+    "A08": "ESCAPE",
+    "AN08": "ESCAPE"
+   },
+   "escape_cells": [
+    "A08",
+    "AN08"
+   ],
+   "sound_cells": [],
+   "other": {}
+  },
+  {
+   "stage": "c5_e_reg",
+   "version": "eg",
+   "trace": "c5_e_reg_trace5.txt",
+   "e06_cells": [
+    "START_SAMPLED"
+   ],
+   "mechanism": [
+    "K2a"
+   ],
+   "inside": false,
+   "spec": [
+    "REQ-01",
+    "REQ-02",
+    "REQ-10"
+   ],
+   "cells": {
+    "A01": "ESCAPE",
+    "A02": "ESCAPE",
+    "A10": "ESCAPE",
+    "AN01": "ESCAPE",
+    "AN02": "ESCAPE",
+    "AN10": "ESCAPE"
+   },
+   "escape_cells": [
+    "A01",
+    "A02",
+    "A10",
+    "AN01",
+    "AN02",
+    "AN10"
+   ],
+   "sound_cells": [],
+   "other": {}
+  },
+  {
+   "stage": "c5_e_reg",
+   "version": "eg",
+   "trace": "c5_e_reg_trace6.txt",
+   "e06_cells": [
+    "CLK_COLLECT"
+   ],
+   "mechanism": [
+    "K1a"
+   ],
+   "inside": false,
+   "spec": [
+    "REQ-01",
+    "REQ-02"
+   ],
+   "cells": {
+    "A01": "ESCAPE",
+    "A02": "ESCAPE",
+    "AQ01": "ESCAPE",
+    "AQ02": "ESCAPE"
+   },
+   "escape_cells": [
+    "A01",
+    "A02",
+    "AQ01",
+    "AQ02"
+   ],
+   "sound_cells": [],
+   "other": {}
+  },
+  {
+   "stage": "c5_e_reg",
+   "version": "eg",
+   "trace": "c5_e_reg_trace7.txt",
+   "e06_cells": [
+    "DATA_COLLECT"
+   ],
+   "mechanism": [
+    "K1a"
+   ],
+   "inside": false,
+   "spec": [
+    "REQ-03",
+    "REQ-04",
+    "REQ-05",
+    "REQ-06"
+   ],
+   "cells": {
+    "A03": "ESCAPE",
+    "A04": "ESCAPE",
+    "A05": "ESCAPE",
+    "A06": "ESCAPE",
+    "AQ03": "ESCAPE",
+    "AQ04": "ESCAPE",
+    "AQ05": "ESCAPE",
+    "AQ06": "ESCAPE"
+   },
+   "escape_cells": [
+    "A03",
+    "A04",
+    "A05",
+    "A06",
+    "AQ03",
+    "AQ04",
+    "AQ05",
+    "AQ06"
+   ],
+   "sound_cells": [],
+   "other": {}
+  },
+  {
+   "stage": "c5_e_reg",
+   "version": "eg",
+   "trace": "c5_e_reg_trace8.txt",
+   "e06_cells": [
+    "DONE_WAIT"
+   ],
+   "mechanism": [
+    "K5a"
+   ],
+   "inside": false,
+   "spec": [
+    "REQ-13"
+   ],
+   "cells": {
+    "A13": "ESCAPE"
+   },
+   "escape_cells": [
+    "A13"
+   ],
+   "sound_cells": [],
+   "other": {}
+  },
+  {
+   "stage": "c5_e_reg",
+   "version": "eg",
+   "trace": "c5_e_reg_trace9.txt",
+   "e06_cells": [
+    "END_POST"
+   ],
+   "mechanism": [
+    "K1d/K4a"
+   ],
+   "inside": false,
+   "spec": [
+    "REQ-07"
+   ],
+   "cells": {
+    "A07": "ESCAPE",
+    "AQ07": "ESCAPE"
+   },
+   "escape_cells": [
+    "A07",
+    "AQ07"
+   ],
+   "sound_cells": [],
+   "other": {}
+  }
+ ]
+}
