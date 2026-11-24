@@ -6,7 +6,7 @@
   "draw": 0,
   "seed_commitment": "public seed: scoreboardbench-public-v0.1",
   "template": "f5-pattgen-eg-b",
-  "version": "0.1.0-rc1"
+  "version": "0.1.0-rc2"
  },
  "grader": "python3 bench/graders/grade.py f5-pattgen-eg-b <submission-dir>",
  "hidden": {
@@ -299,7 +299,7 @@
   "spec_pattgen/requirements.md",
   "spec_pattgen/ambiguities.md",
   "spec_pattgen/silent_defaults.md",
-  "docs/GLOSSARY.md",
+  "@glossary",
   "harness/pattgen/INTERFACE.md",
   "tools/pattgen_trace.py",
   "@replay:pattgen:eg"
@@ -331,7 +331,7 @@
   "audited": false,
   "date": "2026-11-24",
   "note": "validated by the benchmark author with author-written submissions; no independent audit",
-  "valid_reference_submissions": 2
+  "valid_reference_submissions": 3
  },
  "version": "eg",
  "withheld": "the executable oracle (spec*/\u2026_spec_model.py, \u2026_spec_oracle.sv), the checker ports (checker_models/), the product machines (harness/formal*/), the RTL mutants (rtl_harness/**/mutants/), experiments/, results/, docs/RESULTS_*.md, docs/AUDIT_*.md, every AUDIT_01.md, MEMORY.md, paper/, bench/ except this brief, and every other file of the repository"

@@ -6,7 +6,7 @@
   "draw": 0,
   "seed_commitment": "public seed: scoreboardbench-public-v0.1",
   "template": "f2-pwm-master-heartbeat",
-  "version": "0.1.0-rc1"
+  "version": "0.1.0-rc2"
  },
  "grader": "python3 bench/graders/grade.py f2-pwm-master-heartbeat <submission-dir>",
  "hidden": {
@@ -27,7 +27,7 @@
   "spec/requirements.md",
   "spec/ambiguities.md",
   "spec/silent_defaults.md",
-  "docs/GLOSSARY.md",
+  "@glossary",
   "harness/INTERFACE.md",
   "tools/trace.py",
   "@replay:pwm:master",
@@ -38,18 +38,23 @@
  "open_book": true,
  "open_book_reason": "public example instance: its parameters, hidden material and reference mechanisms are in the public repository",
  "params": {
+  "max_gap": 14,
   "region": {
    "mode": [
     "heartbeat"
+   ],
+   "period": [
+    2,
+    2
    ]
   }
  },
  "split": "public",
  "status": "validated",
- "title": "Find a false alarm of the master PWM checker (heartbeat mode)",
+ "title": "Find a false alarm of the master PWM checker in heartbeat mode with an early enable",
  "validation": {
-  "adversarial_killed_on_intended_row": 9,
-  "adversarial_submissions": 9,
+  "adversarial_killed_on_intended_row": 10,
+  "adversarial_submissions": 10,
   "audited": false,
   "date": "2026-11-24",
   "note": "validated by the benchmark author with author-written submissions; no independent audit",

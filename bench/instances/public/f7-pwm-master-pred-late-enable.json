@@ -6,7 +6,7 @@
   "draw": 0,
   "seed_commitment": "public seed: scoreboardbench-public-v0.1",
   "template": "f7-pwm-master-pred-late-enable",
-  "version": "0.1.0-rc1"
+  "version": "0.1.0-rc2"
  },
  "grader": "python3 bench/graders/grade.py f7-pwm-master-pred-late-enable <submission-dir>",
  "hidden": {
@@ -2411,7 +2411,7 @@
   "spec/requirements.md",
   "spec/ambiguities.md",
   "spec/silent_defaults.md",
-  "docs/GLOSSARY.md",
+  "@glossary",
   "harness/INTERFACE.md",
   "tools/trace.py",
   "@replay:pwm:master",
@@ -2420,7 +2420,8 @@
  ],
  "ip": "pwm",
  "open_book": true,
- "open_book_reason": "public example instance: its parameters, hidden material and reference mechanisms are in the public repository",
+ "open_book_only": true,
+ "open_book_reason": "open-book in every split, never a closed-book measurement: the condition G >= 5P + 3 + skew is public (issue lowRISC/opentitan#32615) and was in every bundle until 2026-11-24 (docs/GLOSSARY.md); it answers this instance",
  "params": {
   "kind": "predicate",
   "min_specificity": 0.97,
@@ -2456,7 +2457,7 @@
  },
  "split": "public",
  "status": "validated",
- "title": "State the trigger condition of the late-enable false alarm (master PWM)",
+ "title": "State a necessary condition of the late-enable false alarm (master PWM)",
  "validation": {
   "adversarial_killed_on_intended_row": 10,
   "adversarial_submissions": 10,

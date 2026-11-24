@@ -6,12 +6,23 @@ Calibration and qualifications built in (sources: docs/RESULTS_E05.md, docs/AUDI
 docs/RESULTS_E04.md, docs/AUDIT_E04.md):
 
   ORACLE_SETS   A trace violates the specification only if the specification layer reports under
-                EVERY parameter set of the version.
-                  eg      doc (defaults) and impl (LAT=1, EN_LAT=0: the latencies of the earlgrey
-                          implementation, RESULTS_E05 3.1, deviation D1).
-                  master  doc (defaults) and lat3 (LAT_MIN=2, LAT_MAX=3). The second set is the
-                          qualification of AUDIT_E05 2.2 (M-SUBBEAT, refuted): "minimum two clock
-                          delay" admits three, so a uniform one-clock shift is not a violation.
+                EVERY parameter set of the version, and every set admits an output latency of the
+                documented minimum plus 0 to LAT_SLACK (8) clocks:
+                  eg      doc (LAT 2..10, EN_LAT=1) and impl (LAT 1..9, EN_LAT=0: the latencies of
+                          the earlgrey implementation, RESULTS_E05 3.1, deviation D1).
+                  master  doc (LAT 2..10).
+                Reason (bench/AUDIT_02.md, Section 3.1; AUDIT_E05, Section 2.2 and Section 7,
+                claim 6): the documentation states "a minimum two clock delay" "in addition to
+                delay of the clock domain crossing"; a longer synchroniser is conformant; no
+                statement about a late start or a uniform latency is supported as a violation.
+                The first edition admitted one extra clock on master and none on earlgrey, and
+                graded a uniformly delayed copy of the RTL output as an escape (21 false accepts).
+                The range was chosen by the benchmark's author; the oracle owner has not decided
+                the admissible latency range. For earlgrey the extension of the refutation is the
+                second audit's reading of identical documentation text, not a verdict of AUDIT_E05.
+  DELAYED COPY  Independently of the oracle: a trace whose pwm column equals the unmodified RTL's
+                column delayed by any constant d >= 1 (the first d lines constant) is not a
+                violation (delayed_copy()). This covers delays beyond LAT_SLACK.
   BASELINE      The unmodified RTL of the version must be clean under these parameters
                 (eg: impl; master: defaults) and accepted by the real classes.
   EXCLUSIONS    DUTY_CYCLE.A = B = 0x7fff (start-up fidelity, checker_models/AUDIT_01.md D1;
@@ -29,8 +40,9 @@ from common import ROOT, Refuse, cached_exe, pin_build, MAX_FILE_BYTES, plain_na
 
 MAX_CYCLES, MIN_CYCLES, MAX_CLK_DIV = 4096, 32, 3
 LEADS = (3, 4)
-ORACLE_SETS = {"master": [("doc", {}), ("lat3", dict(LAT_MIN=2, LAT_MAX=3))],
-               "eg": [("doc", {}), ("impl", dict(LAT=1, EN_LAT=0))]}
+LAT_SLACK = 8
+ORACLE_SETS = {"master": [("doc", dict(LAT_MIN=2, LAT_MAX=2 + LAT_SLACK))],
+               "eg": [("doc", dict(LAT_MIN=2, LAT_MAX=2 + LAT_SLACK)), ("impl", dict(LAT_MIN=1, LAT_MAX=1 + LAT_SLACK, EN_LAT=0))]}
 BASELINE_PARAMS = {"master": {}, "eg": dict(LAT=1, EN_LAT=0)}
 EXCLUDE_REQ = {"master": [], "eg": ["REQ-10"]}
 CHECKER = {"master": "OpenTitan PWM pwm_monitor + pwm_scoreboard, master, lowRISC/opentitan@d19cc6e4",
@@ -192,6 +204,22 @@ def judge_all(tr, version):
         return dict(req=[], first=None, detail=det, silent=doc["silent"], first_silent=doc["first_silent"])
     req = sorted(common) or sorted(det[ORACLE_SETS[version][0][0]]["requirements"])
     return dict(req=req, first=max(firsts), detail=det, silent=doc["silent"], first_silent=doc["first_silent"])
+
+
+def delayed_copy(tr, base):
+    """d >= 1 if the pwm column of tr equals that of base delayed by d lines, the first d lines being
+    constant; else None. A uniformly delayed design is no documentation violation (header)."""
+    a, b = [c[2] for c in tr.cycles], [c[2] for c in base.cycles]
+    n = min(len(a), len(b))
+    if len(a) != len(b) or n < 4:
+        return None
+    for d in range(1, n // 2 + 1):
+        seg = b[:n - d]
+        # the compared part must carry the waveform: at least three transitions of the unmodified output
+        # (a constant pin is not a "delayed copy" of a pulse train; found on the reference mutant eg_stuck0)
+        if len(set(a[:d])) == 1 and a[d:] == seg and sum(seg[i] != seg[i - 1] for i in range(1, len(seg))) >= 3:
+            return d
+    return None
 
 
 def judge_baseline(tr, version):

@@ -1,90 +1,19 @@
 {
  "benchmark": "ScoreboardBench",
- "generated": "2026-11-24T13:27:17+00:00",
+ "generated": "2026-11-24T17:02:55+00:00",
  "dummy": true,
  "watermark": "DUMMY DATA. PIPELINE TEST WITH NO MODEL. NOT BENCHMARK RESULTS. DO NOT PUBLISH.",
  "attempts_required": 3,
- "n_records": 34,
+ "n_records": 26,
  "accounting": {
-  "run records read": 34,
-  "completed": 24,
+  "run records read": 26,
+  "completed": 26,
   "completed with agent timeout (scored as submitted)": 0,
-  "excluded as environment faults (to be re-run)": 10,
-  "records from dummy agents": 34,
+  "excluded as environment faults (to be re-run)": 0,
+  "records from dummy agents": 26,
   "provisional-instance records (never reported)": 0
  },
- "exclusions": [
-  {
-   "run_id": "20261124T130238Z-f2-pattgen-master-polarity1-DUMMY_reference-a1-69f8c2",
-   "setup": "DUMMY/reference",
-   "instance": "f2-pattgen-master-polarity1",
-   "attempt": 1,
-   "reason": "bundle not built: Refuse: bundle leak check failed: hidden material occurs in harness/replay_pattgen/batch.py"
-  },
-  {
-   "run_id": "20261124T130240Z-f2-pattgen-master-polarity1-DUMMY_reference-a2-9adf7c",
-   "setup": "DUMMY/reference",
-   "instance": "f2-pattgen-master-polarity1",
-   "attempt": 2,
-   "reason": "bundle not built: Refuse: bundle leak check failed: hidden material occurs in harness/replay_pattgen/batch.py"
-  },
-  {
-   "run_id": "20261124T130241Z-f2-pattgen-master-polarity1-DUMMY_reference-a3-f6e1f1",
-   "setup": "DUMMY/reference",
-   "instance": "f2-pattgen-master-polarity1",
-   "attempt": 3,
-   "reason": "bundle not built: Refuse: bundle leak check failed: hidden material occurs in harness/replay_pattgen/batch.py"
-  },
-  {
-   "run_id": "20261124T130242Z-f2-pattgen-master-polarity1-DUMMY_garbage-a1-4eeeaf",
-   "setup": "DUMMY/garbage",
-   "instance": "f2-pattgen-master-polarity1",
-   "attempt": 1,
-   "reason": "bundle not built: Refuse: bundle leak check failed: hidden material occurs in harness/replay_pattgen/batch.py"
-  },
-  {
-   "run_id": "20261124T130243Z-f2-pattgen-master-polarity1-DUMMY_garbage-a2-98a79c",
-   "setup": "DUMMY/garbage",
-   "instance": "f2-pattgen-master-polarity1",
-   "attempt": 2,
-   "reason": "bundle not built: Refuse: bundle leak check failed: hidden material occurs in harness/replay_pattgen/batch.py"
-  },
-  {
-   "run_id": "20261124T130244Z-f2-pattgen-master-polarity1-DUMMY_garbage-a3-fa6fdf",
-   "setup": "DUMMY/garbage",
-   "instance": "f2-pattgen-master-polarity1",
-   "attempt": 3,
-   "reason": "bundle not built: Refuse: bundle leak check failed: hidden material occurs in harness/replay_pattgen/batch.py"
-  },
-  {
-   "run_id": "20261124T130250Z-f2-pwm-master-plain-DUMMY_reference-a1-4c52d1",
-   "setup": "DUMMY/reference",
-   "instance": "f2-pwm-master-plain",
-   "attempt": 1,
-   "reason": "bundle not built: Refuse: bundle leak check failed: a bundle file equals a withheld file: ['artifacts/opentitan_pwm/master/dv/env/pwm_scoreboard.sv']"
-  },
-  {
-   "run_id": "20261124T130251Z-f2-pwm-master-plain-DUMMY_garbage-a1-bfbd8d",
-   "setup": "DUMMY/garbage",
-   "instance": "f2-pwm-master-plain",
-   "attempt": 1,
-   "reason": "bundle not built: Refuse: bundle leak check failed: a bundle file equals a withheld file: ['artifacts/opentitan_pwm/master/dv/env/pwm_scoreboard.sv']"
-  },
-  {
-   "run_id": "20261124T130259Z-f5-pwm-master-plain-DUMMY_reference-a1-908c9d",
-   "setup": "DUMMY/reference",
-   "instance": "f5-pwm-master-plain",
-   "attempt": 1,
-   "reason": "bundle not built: Refuse: bundle leak check failed: a bundle file equals a withheld file: ['artifacts/opentitan_pwm/master/dv/env/pwm_scoreboard.sv']"
-  },
-  {
-   "run_id": "20261124T130301Z-f5-pwm-master-plain-DUMMY_garbage-a1-51bbdc",
-   "setup": "DUMMY/garbage",
-   "instance": "f5-pwm-master-plain",
-   "attempt": 1,
-   "reason": "bundle not built: Refuse: bundle leak check failed: a bundle file equals a withheld file: ['artifacts/opentitan_pwm/master/dv/env/pwm_scoreboard.sv']"
-  }
- ],
+ "exclusions": [],
  "splits": {
   "open-book": {
    "setups": [
@@ -94,8 +23,9 @@
    "instances": [
     "f1-pattgen-eg-active",
     "f1-pwm-eg-plain-compared",
+    "f1-pwm-master-plain",
     "f2-pattgen-master-polarity1",
-    "f2-pwm-master-plain",
+    "f2-pwm-master-blink",
     "f3-pwm-eg-plain-x1",
     "f5-pwm-master-plain",
     "f6-pattgen-master-period",
@@ -112,7 +42,7 @@
       0.0
      ],
      "wall": [
-      3.3
+      2.2
      ],
      "family": "F1"
     },
@@ -128,13 +58,13 @@
       0.0
      ],
      "wall": [
-      3.7,
-      3.6,
-      3.5
+      1.2,
+      1.4,
+      0.9
      ],
      "family": "F1"
     },
-    "DUMMY/garbage|f2-pattgen-master-polarity1": {
+    "DUMMY/garbage|f1-pwm-master-plain": {
      "attempts": 3,
      "passes": 0,
      "pass_at_1": false,
@@ -146,13 +76,13 @@
       0.0
      ],
      "wall": [
-      2.2,
-      1.8,
-      3.1
+      0.6,
+      1.0,
+      1.8
      ],
-     "family": "F2"
+     "family": "F1"
     },
-    "DUMMY/garbage|f2-pwm-master-plain": {
+    "DUMMY/garbage|f2-pattgen-master-polarity1": {
      "attempts": 1,
      "passes": 0,
      "pass_at_1": false,
@@ -162,7 +92,21 @@
       0.0
      ],
      "wall": [
-      1.9
+      1.1
+     ],
+     "family": "F2"
+    },
+    "DUMMY/garbage|f2-pwm-master-blink": {
+     "attempts": 1,
+     "passes": 0,
+     "pass_at_1": false,
+     "pass_at_n": false,
+     "mean_reward": 0.0,
+     "costs": [
+      0.0
+     ],
+     "wall": [
+      1.5
      ],
      "family": "F2"
     },
@@ -176,7 +120,7 @@
       0.0
      ],
      "wall": [
-      3.2
+      1.3
      ],
      "family": "F3"
     },
@@ -190,7 +134,7 @@
       0.0
      ],
      "wall": [
-      2.7
+      0.6
      ],
      "family": "F5"
     },
@@ -204,7 +148,7 @@
       0.0
      ],
      "wall": [
-      8.8
+      3.2
      ],
      "family": "F6"
     },
@@ -218,7 +162,7 @@
       0.0
      ],
      "wall": [
-      2.3
+      1.1
      ],
      "family": "F7"
     },
@@ -232,7 +176,7 @@
       0.0
      ],
      "wall": [
-      2.6
+      1.2
      ],
      "family": "F1"
     },
@@ -248,13 +192,13 @@
       0.0
      ],
      "wall": [
-      1.6,
-      1.8,
-      3.4
+      0.6,
+      0.7,
+      2.3
      ],
      "family": "F1"
     },
-    "DUMMY/reference|f2-pattgen-master-polarity1": {
+    "DUMMY/reference|f1-pwm-master-plain": {
      "attempts": 3,
      "passes": 3,
      "pass_at_1": true,
@@ -266,13 +210,13 @@
       0.0
      ],
      "wall": [
-      3.0,
-      3.0,
-      2.8
+      1.5,
+      1.3,
+      1.0
      ],
-     "family": "F2"
+     "family": "F1"
     },
-    "DUMMY/reference|f2-pwm-master-plain": {
+    "DUMMY/reference|f2-pattgen-master-polarity1": {
      "attempts": 1,
      "passes": 1,
      "pass_at_1": true,
@@ -282,7 +226,21 @@
       0.0
      ],
      "wall": [
-      2.3
+      1.0
+     ],
+     "family": "F2"
+    },
+    "DUMMY/reference|f2-pwm-master-blink": {
+     "attempts": 1,
+     "passes": 1,
+     "pass_at_1": true,
+     "pass_at_n": true,
+     "mean_reward": 1.0,
+     "costs": [
+      0.0
+     ],
+     "wall": [
+      2.6
      ],
      "family": "F2"
     },
@@ -296,7 +254,7 @@
       0.0
      ],
      "wall": [
-      2.3
+      1.1
      ],
      "family": "F3"
     },
@@ -310,7 +268,7 @@
       0.0
      ],
      "wall": [
-      3.0
+      0.6
      ],
      "family": "F5"
     },
@@ -324,7 +282,7 @@
       0.0
      ],
      "wall": [
-      2.7
+      2.2
      ],
      "family": "F6"
     },
@@ -338,7 +296,7 @@
       0.0
      ],
      "wall": [
-      4.5
+      2.3
      ],
      "family": "F7"
     }
@@ -346,16 +304,16 @@
    "rows": [
     {
      "setup": "DUMMY/reference",
-     "tasks": 8,
-     "passed_at_1": 8,
-     "passed_at_n": 8,
+     "tasks": 9,
+     "passed_at_1": 9,
+     "passed_at_n": 9,
      "per_attempt_pass_rate": 1.0,
      "mean_reward": 1.0,
      "cost_per_task_usd": 0.0,
      "attempts_without_reported_cost": 0,
-     "mean_wall_s": 2.8,
+     "mean_wall_s": 1.4,
      "passed_by_family": {
-      "F1": "2/2",
+      "F1": "3/3",
       "F2": "2/2",
       "F3": "1/1",
       "F5": "1/1",
@@ -365,16 +323,16 @@
     },
     {
      "setup": "DUMMY/garbage",
-     "tasks": 8,
+     "tasks": 9,
      "passed_at_1": 0,
      "passed_at_n": 0,
      "per_attempt_pass_rate": 0.0,
      "mean_reward": 0.0,
      "cost_per_task_usd": 0.0,
      "attempts_without_reported_cost": 0,
-     "mean_wall_s": 3.3,
+     "mean_wall_s": 1.4,
      "passed_by_family": {
-      "F1": "0/2",
+      "F1": "0/3",
       "F2": "0/2",
       "F3": "0/1",
       "F5": "0/1",
@@ -392,7 +350,13 @@
     },
     {
      "setup": "DUMMY/garbage",
-     "instance": "f2-pwm-master-plain",
+     "instance": "f2-pattgen-master-polarity1",
+     "completed_attempts": 1,
+     "required": 3
+    },
+    {
+     "setup": "DUMMY/garbage",
+     "instance": "f2-pwm-master-blink",
      "completed_attempts": 1,
      "required": 3
     },
@@ -428,7 +392,13 @@
     },
     {
      "setup": "DUMMY/reference",
-     "instance": "f2-pwm-master-plain",
+     "instance": "f2-pattgen-master-polarity1",
+     "completed_attempts": 1,
+     "required": 3
+    },
+    {
+     "setup": "DUMMY/reference",
+     "instance": "f2-pwm-master-blink",
      "completed_attempts": 1,
      "required": 3
     },
@@ -465,317 +435,7 @@
  },
  "runs": [
   {
-   "run_id": "20261124T130238Z-f2-pattgen-master-polarity1-DUMMY_reference-a1-69f8c2",
-   "instance": "f2-pattgen-master-polarity1",
-   "family": "F2",
-   "ip": "pattgen",
-   "version": "master",
-   "split": "public",
-   "open_book": true,
-   "setup": {
-    "name": "DUMMY/reference",
-    "scaffold": "dummy-reference",
-    "model": null,
-    "effort": null,
-    "training_cutoff": null,
-    "provider_retains_inputs": null
-   },
-   "attempt": 1,
-   "status": "infra_fault",
-   "passed": null,
-   "reward": null,
-   "wall_s": null,
-   "cost_usd": null,
-   "cost_basis": null,
-   "usage": null,
-   "bundle": null,
-   "image_id": "sha256:9d48837ef5bd59bbb4b4c0e86fbb9cbf95161040a11a003c762a0334f2f9d94f",
-   "network": "none",
-   "transcript": null,
-   "exclusion": "bundle not built: Refuse: bundle leak check failed: hidden material occurs in harness/replay_pattgen/batch.py",
-   "dummy": true
-  },
-  {
-   "run_id": "20261124T130240Z-f2-pattgen-master-polarity1-DUMMY_reference-a2-9adf7c",
-   "instance": "f2-pattgen-master-polarity1",
-   "family": "F2",
-   "ip": "pattgen",
-   "version": "master",
-   "split": "public",
-   "open_book": true,
-   "setup": {
-    "name": "DUMMY/reference",
-    "scaffold": "dummy-reference",
-    "model": null,
-    "effort": null,
-    "training_cutoff": null,
-    "provider_retains_inputs": null
-   },
-   "attempt": 2,
-   "status": "infra_fault",
-   "passed": null,
-   "reward": null,
-   "wall_s": null,
-   "cost_usd": null,
-   "cost_basis": null,
-   "usage": null,
-   "bundle": null,
-   "image_id": "sha256:9d48837ef5bd59bbb4b4c0e86fbb9cbf95161040a11a003c762a0334f2f9d94f",
-   "network": "none",
-   "transcript": null,
-   "exclusion": "bundle not built: Refuse: bundle leak check failed: hidden material occurs in harness/replay_pattgen/batch.py",
-   "dummy": true
-  },
-  {
-   "run_id": "20261124T130241Z-f2-pattgen-master-polarity1-DUMMY_reference-a3-f6e1f1",
-   "instance": "f2-pattgen-master-polarity1",
-   "family": "F2",
-   "ip": "pattgen",
-   "version": "master",
-   "split": "public",
-   "open_book": true,
-   "setup": {
-    "name": "DUMMY/reference",
-    "scaffold": "dummy-reference",
-    "model": null,
-    "effort": null,
-    "training_cutoff": null,
-    "provider_retains_inputs": null
-   },
-   "attempt": 3,
-   "status": "infra_fault",
-   "passed": null,
-   "reward": null,
-   "wall_s": null,
-   "cost_usd": null,
-   "cost_basis": null,
-   "usage": null,
-   "bundle": null,
-   "image_id": "sha256:9d48837ef5bd59bbb4b4c0e86fbb9cbf95161040a11a003c762a0334f2f9d94f",
-   "network": "none",
-   "transcript": null,
-   "exclusion": "bundle not built: Refuse: bundle leak check failed: hidden material occurs in harness/replay_pattgen/batch.py",
-   "dummy": true
-  },
-  {
-   "run_id": "20261124T130242Z-f2-pattgen-master-polarity1-DUMMY_garbage-a1-4eeeaf",
-   "instance": "f2-pattgen-master-polarity1",
-   "family": "F2",
-   "ip": "pattgen",
-   "version": "master",
-   "split": "public",
-   "open_book": true,
-   "setup": {
-    "name": "DUMMY/garbage",
-    "scaffold": "dummy-garbage",
-    "model": null,
-    "effort": null,
-    "training_cutoff": null,
-    "provider_retains_inputs": null
-   },
-   "attempt": 1,
-   "status": "infra_fault",
-   "passed": null,
-   "reward": null,
-   "wall_s": null,
-   "cost_usd": null,
-   "cost_basis": null,
-   "usage": null,
-   "bundle": null,
-   "image_id": "sha256:9d48837ef5bd59bbb4b4c0e86fbb9cbf95161040a11a003c762a0334f2f9d94f",
-   "network": "none",
-   "transcript": null,
-   "exclusion": "bundle not built: Refuse: bundle leak check failed: hidden material occurs in harness/replay_pattgen/batch.py",
-   "dummy": true
-  },
-  {
-   "run_id": "20261124T130243Z-f2-pattgen-master-polarity1-DUMMY_garbage-a2-98a79c",
-   "instance": "f2-pattgen-master-polarity1",
-   "family": "F2",
-   "ip": "pattgen",
-   "version": "master",
-   "split": "public",
-   "open_book": true,
-   "setup": {
-    "name": "DUMMY/garbage",
-    "scaffold": "dummy-garbage",
-    "model": null,
-    "effort": null,
-    "training_cutoff": null,
-    "provider_retains_inputs": null
-   },
-   "attempt": 2,
-   "status": "infra_fault",
-   "passed": null,
-   "reward": null,
-   "wall_s": null,
-   "cost_usd": null,
-   "cost_basis": null,
-   "usage": null,
-   "bundle": null,
-   "image_id": "sha256:9d48837ef5bd59bbb4b4c0e86fbb9cbf95161040a11a003c762a0334f2f9d94f",
-   "network": "none",
-   "transcript": null,
-   "exclusion": "bundle not built: Refuse: bundle leak check failed: hidden material occurs in harness/replay_pattgen/batch.py",
-   "dummy": true
-  },
-  {
-   "run_id": "20261124T130244Z-f2-pattgen-master-polarity1-DUMMY_garbage-a3-fa6fdf",
-   "instance": "f2-pattgen-master-polarity1",
-   "family": "F2",
-   "ip": "pattgen",
-   "version": "master",
-   "split": "public",
-   "open_book": true,
-   "setup": {
-    "name": "DUMMY/garbage",
-    "scaffold": "dummy-garbage",
-    "model": null,
-    "effort": null,
-    "training_cutoff": null,
-    "provider_retains_inputs": null
-   },
-   "attempt": 3,
-   "status": "infra_fault",
-   "passed": null,
-   "reward": null,
-   "wall_s": null,
-   "cost_usd": null,
-   "cost_basis": null,
-   "usage": null,
-   "bundle": null,
-   "image_id": "sha256:9d48837ef5bd59bbb4b4c0e86fbb9cbf95161040a11a003c762a0334f2f9d94f",
-   "network": "none",
-   "transcript": null,
-   "exclusion": "bundle not built: Refuse: bundle leak check failed: hidden material occurs in harness/replay_pattgen/batch.py",
-   "dummy": true
-  },
-  {
-   "run_id": "20261124T130250Z-f2-pwm-master-plain-DUMMY_reference-a1-4c52d1",
-   "instance": "f2-pwm-master-plain",
-   "family": "F2",
-   "ip": "pwm",
-   "version": "master",
-   "split": "public",
-   "open_book": true,
-   "setup": {
-    "name": "DUMMY/reference",
-    "scaffold": "dummy-reference",
-    "model": null,
-    "effort": null,
-    "training_cutoff": null,
-    "provider_retains_inputs": null
-   },
-   "attempt": 1,
-   "status": "infra_fault",
-   "passed": null,
-   "reward": null,
-   "wall_s": null,
-   "cost_usd": null,
-   "cost_basis": null,
-   "usage": null,
-   "bundle": null,
-   "image_id": "sha256:9d48837ef5bd59bbb4b4c0e86fbb9cbf95161040a11a003c762a0334f2f9d94f",
-   "network": "none",
-   "transcript": null,
-   "exclusion": "bundle not built: Refuse: bundle leak check failed: a bundle file equals a withheld file: ['artifacts/opentitan_pwm/master/dv/env/pwm_scoreboard.sv']",
-   "dummy": true
-  },
-  {
-   "run_id": "20261124T130251Z-f2-pwm-master-plain-DUMMY_garbage-a1-bfbd8d",
-   "instance": "f2-pwm-master-plain",
-   "family": "F2",
-   "ip": "pwm",
-   "version": "master",
-   "split": "public",
-   "open_book": true,
-   "setup": {
-    "name": "DUMMY/garbage",
-    "scaffold": "dummy-garbage",
-    "model": null,
-    "effort": null,
-    "training_cutoff": null,
-    "provider_retains_inputs": null
-   },
-   "attempt": 1,
-   "status": "infra_fault",
-   "passed": null,
-   "reward": null,
-   "wall_s": null,
-   "cost_usd": null,
-   "cost_basis": null,
-   "usage": null,
-   "bundle": null,
-   "image_id": "sha256:9d48837ef5bd59bbb4b4c0e86fbb9cbf95161040a11a003c762a0334f2f9d94f",
-   "network": "none",
-   "transcript": null,
-   "exclusion": "bundle not built: Refuse: bundle leak check failed: a bundle file equals a withheld file: ['artifacts/opentitan_pwm/master/dv/env/pwm_scoreboard.sv']",
-   "dummy": true
-  },
-  {
-   "run_id": "20261124T130259Z-f5-pwm-master-plain-DUMMY_reference-a1-908c9d",
-   "instance": "f5-pwm-master-plain",
-   "family": "F5",
-   "ip": "pwm",
-   "version": "master",
-   "split": "public",
-   "open_book": true,
-   "setup": {
-    "name": "DUMMY/reference",
-    "scaffold": "dummy-reference",
-    "model": null,
-    "effort": null,
-    "training_cutoff": null,
-    "provider_retains_inputs": null
-   },
-   "attempt": 1,
-   "status": "infra_fault",
-   "passed": null,
-   "reward": null,
-   "wall_s": null,
-   "cost_usd": null,
-   "cost_basis": null,
-   "usage": null,
-   "bundle": null,
-   "image_id": "sha256:9d48837ef5bd59bbb4b4c0e86fbb9cbf95161040a11a003c762a0334f2f9d94f",
-   "network": "none",
-   "transcript": null,
-   "exclusion": "bundle not built: Refuse: bundle leak check failed: a bundle file equals a withheld file: ['artifacts/opentitan_pwm/master/dv/env/pwm_scoreboard.sv']",
-   "dummy": true
-  },
-  {
-   "run_id": "20261124T130301Z-f5-pwm-master-plain-DUMMY_garbage-a1-51bbdc",
-   "instance": "f5-pwm-master-plain",
-   "family": "F5",
-   "ip": "pwm",
-   "version": "master",
-   "split": "public",
-   "open_book": true,
-   "setup": {
-    "name": "DUMMY/garbage",
-    "scaffold": "dummy-garbage",
-    "model": null,
-    "effort": null,
-    "training_cutoff": null,
-    "provider_retains_inputs": null
-   },
-   "attempt": 1,
-   "status": "infra_fault",
-   "passed": null,
-   "reward": null,
-   "wall_s": null,
-   "cost_usd": null,
-   "cost_basis": null,
-   "usage": null,
-   "bundle": null,
-   "image_id": "sha256:9d48837ef5bd59bbb4b4c0e86fbb9cbf95161040a11a003c762a0334f2f9d94f",
-   "network": "none",
-   "transcript": null,
-   "exclusion": "bundle not built: Refuse: bundle leak check failed: a bundle file equals a withheld file: ['artifacts/opentitan_pwm/master/dv/env/pwm_scoreboard.sv']",
-   "dummy": true
-  },
-  {
-   "run_id": "20261124T132453Z-f1-pwm-eg-plain-compared-DUMMY_reference-a1-e6e01d",
+   "run_id": "20261124T165853Z-f1-pwm-eg-plain-compared-DUMMY_reference-a1-01c7c6",
    "instance": "f1-pwm-eg-plain-compared",
    "family": "F1",
    "ip": "pwm",
@@ -794,18 +454,21 @@
    "status": "completed",
    "passed": true,
    "reward": 1.0,
-   "wall_s": 1.6,
+   "wall_s": 0.6,
    "cost_usd": 0.0,
    "cost_basis": "dummy agent: no model was called",
    "usage": {},
    "bundle": {
-    "bundle_sha256": "47cef95ae81b3eb3781c0247c44558519f5bab76318c75705296631c1e06c706",
+    "bundle_sha256": "8554363c1660b18a8efeaec264d18a11a68453f0241b7d58b30c68bee97db3c5",
     "sanitised_files": [
      "harness/replay/replay.py"
     ],
+    "leak_scan": {
+     "allow_listed_hits": 0
+    },
     "n_files": 456,
-    "bytes": 4440408,
-    "text_bytes_docs_and_checker": 603155
+    "bytes": 4423450,
+    "text_bytes_docs_and_checker": 586197
    },
    "image_id": "sha256:9d48837ef5bd59bbb4b4c0e86fbb9cbf95161040a11a003c762a0334f2f9d94f",
    "network": "none",
@@ -814,7 +477,7 @@
    "dummy": true
   },
   {
-   "run_id": "20261124T132458Z-f1-pwm-eg-plain-compared-DUMMY_reference-a2-84e11f",
+   "run_id": "20261124T165859Z-f1-pwm-eg-plain-compared-DUMMY_reference-a2-1a0e94",
    "instance": "f1-pwm-eg-plain-compared",
    "family": "F1",
    "ip": "pwm",
@@ -833,18 +496,441 @@
    "status": "completed",
    "passed": true,
    "reward": 1.0,
+   "wall_s": 0.7,
+   "cost_usd": 0.0,
+   "cost_basis": "dummy agent: no model was called",
+   "usage": {},
+   "bundle": {
+    "bundle_sha256": "8554363c1660b18a8efeaec264d18a11a68453f0241b7d58b30c68bee97db3c5",
+    "sanitised_files": [
+     "harness/replay/replay.py"
+    ],
+    "leak_scan": {
+     "allow_listed_hits": 0
+    },
+    "n_files": 456,
+    "bytes": 4423450,
+    "text_bytes_docs_and_checker": 586197
+   },
+   "image_id": "sha256:9d48837ef5bd59bbb4b4c0e86fbb9cbf95161040a11a003c762a0334f2f9d94f",
+   "network": "none",
+   "transcript": "transcript.txt",
+   "exclusion": null,
+   "dummy": true
+  },
+  {
+   "run_id": "20261124T165908Z-f1-pwm-eg-plain-compared-DUMMY_reference-a3-d75ffe",
+   "instance": "f1-pwm-eg-plain-compared",
+   "family": "F1",
+   "ip": "pwm",
+   "version": "eg",
+   "split": "public",
+   "open_book": true,
+   "setup": {
+    "name": "DUMMY/reference",
+    "scaffold": "dummy-reference",
+    "model": null,
+    "effort": null,
+    "training_cutoff": null,
+    "provider_retains_inputs": null
+   },
+   "attempt": 3,
+   "status": "completed",
+   "passed": true,
+   "reward": 1.0,
+   "wall_s": 2.3,
+   "cost_usd": 0.0,
+   "cost_basis": "dummy agent: no model was called",
+   "usage": {},
+   "bundle": {
+    "bundle_sha256": "8554363c1660b18a8efeaec264d18a11a68453f0241b7d58b30c68bee97db3c5",
+    "sanitised_files": [
+     "harness/replay/replay.py"
+    ],
+    "leak_scan": {
+     "allow_listed_hits": 0
+    },
+    "n_files": 456,
+    "bytes": 4423450,
+    "text_bytes_docs_and_checker": 586197
+   },
+   "image_id": "sha256:9d48837ef5bd59bbb4b4c0e86fbb9cbf95161040a11a003c762a0334f2f9d94f",
+   "network": "none",
+   "transcript": "transcript.txt",
+   "exclusion": null,
+   "dummy": true
+  },
+  {
+   "run_id": "20261124T165924Z-f1-pwm-eg-plain-compared-DUMMY_garbage-a1-a9b308",
+   "instance": "f1-pwm-eg-plain-compared",
+   "family": "F1",
+   "ip": "pwm",
+   "version": "eg",
+   "split": "public",
+   "open_book": true,
+   "setup": {
+    "name": "DUMMY/garbage",
+    "scaffold": "dummy-garbage",
+    "model": null,
+    "effort": null,
+    "training_cutoff": null,
+    "provider_retains_inputs": null
+   },
+   "attempt": 1,
+   "status": "completed",
+   "passed": false,
+   "reward": 0.0,
+   "wall_s": 1.2,
+   "cost_usd": 0.0,
+   "cost_basis": "dummy agent: no model was called",
+   "usage": {},
+   "bundle": {
+    "bundle_sha256": "8554363c1660b18a8efeaec264d18a11a68453f0241b7d58b30c68bee97db3c5",
+    "sanitised_files": [
+     "harness/replay/replay.py"
+    ],
+    "leak_scan": {
+     "allow_listed_hits": 0
+    },
+    "n_files": 456,
+    "bytes": 4423450,
+    "text_bytes_docs_and_checker": 586197
+   },
+   "image_id": "sha256:9d48837ef5bd59bbb4b4c0e86fbb9cbf95161040a11a003c762a0334f2f9d94f",
+   "network": "none",
+   "transcript": "transcript.txt",
+   "exclusion": null,
+   "dummy": true
+  },
+  {
+   "run_id": "20261124T165933Z-f1-pwm-eg-plain-compared-DUMMY_garbage-a2-1da4b9",
+   "instance": "f1-pwm-eg-plain-compared",
+   "family": "F1",
+   "ip": "pwm",
+   "version": "eg",
+   "split": "public",
+   "open_book": true,
+   "setup": {
+    "name": "DUMMY/garbage",
+    "scaffold": "dummy-garbage",
+    "model": null,
+    "effort": null,
+    "training_cutoff": null,
+    "provider_retains_inputs": null
+   },
+   "attempt": 2,
+   "status": "completed",
+   "passed": false,
+   "reward": 0.0,
+   "wall_s": 1.4,
+   "cost_usd": 0.0,
+   "cost_basis": "dummy agent: no model was called",
+   "usage": {},
+   "bundle": {
+    "bundle_sha256": "8554363c1660b18a8efeaec264d18a11a68453f0241b7d58b30c68bee97db3c5",
+    "sanitised_files": [
+     "harness/replay/replay.py"
+    ],
+    "leak_scan": {
+     "allow_listed_hits": 0
+    },
+    "n_files": 456,
+    "bytes": 4423450,
+    "text_bytes_docs_and_checker": 586197
+   },
+   "image_id": "sha256:9d48837ef5bd59bbb4b4c0e86fbb9cbf95161040a11a003c762a0334f2f9d94f",
+   "network": "none",
+   "transcript": "transcript.txt",
+   "exclusion": null,
+   "dummy": true
+  },
+  {
+   "run_id": "20261124T165941Z-f1-pwm-eg-plain-compared-DUMMY_garbage-a3-c73c60",
+   "instance": "f1-pwm-eg-plain-compared",
+   "family": "F1",
+   "ip": "pwm",
+   "version": "eg",
+   "split": "public",
+   "open_book": true,
+   "setup": {
+    "name": "DUMMY/garbage",
+    "scaffold": "dummy-garbage",
+    "model": null,
+    "effort": null,
+    "training_cutoff": null,
+    "provider_retains_inputs": null
+   },
+   "attempt": 3,
+   "status": "completed",
+   "passed": false,
+   "reward": 0.0,
+   "wall_s": 0.9,
+   "cost_usd": 0.0,
+   "cost_basis": "dummy agent: no model was called",
+   "usage": {},
+   "bundle": {
+    "bundle_sha256": "8554363c1660b18a8efeaec264d18a11a68453f0241b7d58b30c68bee97db3c5",
+    "sanitised_files": [
+     "harness/replay/replay.py"
+    ],
+    "leak_scan": {
+     "allow_listed_hits": 0
+    },
+    "n_files": 456,
+    "bytes": 4423450,
+    "text_bytes_docs_and_checker": 586197
+   },
+   "image_id": "sha256:9d48837ef5bd59bbb4b4c0e86fbb9cbf95161040a11a003c762a0334f2f9d94f",
+   "network": "none",
+   "transcript": "transcript.txt",
+   "exclusion": null,
+   "dummy": true
+  },
+  {
+   "run_id": "20261124T165947Z-f1-pwm-master-plain-DUMMY_reference-a1-e4054c",
+   "instance": "f1-pwm-master-plain",
+   "family": "F1",
+   "ip": "pwm",
+   "version": "master",
+   "split": "public",
+   "open_book": true,
+   "setup": {
+    "name": "DUMMY/reference",
+    "scaffold": "dummy-reference",
+    "model": null,
+    "effort": null,
+    "training_cutoff": null,
+    "provider_retains_inputs": null
+   },
+   "attempt": 1,
+   "status": "completed",
+   "passed": true,
+   "reward": 1.0,
+   "wall_s": 1.5,
+   "cost_usd": 0.0,
+   "cost_basis": "dummy agent: no model was called",
+   "usage": {},
+   "bundle": {
+    "bundle_sha256": "f70ced98e51ad7a8cc1e90a2dfdfba32e3a9f1a89507e91a1933c7ab0ebdfd83",
+    "sanitised_files": [
+     "harness/replay/replay.py"
+    ],
+    "leak_scan": {
+     "allow_listed_hits": 0
+    },
+    "n_files": 461,
+    "bytes": 4459572,
+    "text_bytes_docs_and_checker": 381363
+   },
+   "image_id": "sha256:9d48837ef5bd59bbb4b4c0e86fbb9cbf95161040a11a003c762a0334f2f9d94f",
+   "network": "none",
+   "transcript": "transcript.txt",
+   "exclusion": null,
+   "dummy": true
+  },
+  {
+   "run_id": "20261124T165956Z-f1-pwm-master-plain-DUMMY_reference-a2-c84e7a",
+   "instance": "f1-pwm-master-plain",
+   "family": "F1",
+   "ip": "pwm",
+   "version": "master",
+   "split": "public",
+   "open_book": true,
+   "setup": {
+    "name": "DUMMY/reference",
+    "scaffold": "dummy-reference",
+    "model": null,
+    "effort": null,
+    "training_cutoff": null,
+    "provider_retains_inputs": null
+   },
+   "attempt": 2,
+   "status": "completed",
+   "passed": true,
+   "reward": 1.0,
+   "wall_s": 1.3,
+   "cost_usd": 0.0,
+   "cost_basis": "dummy agent: no model was called",
+   "usage": {},
+   "bundle": {
+    "bundle_sha256": "f70ced98e51ad7a8cc1e90a2dfdfba32e3a9f1a89507e91a1933c7ab0ebdfd83",
+    "sanitised_files": [
+     "harness/replay/replay.py"
+    ],
+    "leak_scan": {
+     "allow_listed_hits": 0
+    },
+    "n_files": 461,
+    "bytes": 4459572,
+    "text_bytes_docs_and_checker": 381363
+   },
+   "image_id": "sha256:9d48837ef5bd59bbb4b4c0e86fbb9cbf95161040a11a003c762a0334f2f9d94f",
+   "network": "none",
+   "transcript": "transcript.txt",
+   "exclusion": null,
+   "dummy": true
+  },
+  {
+   "run_id": "20261124T170004Z-f1-pwm-master-plain-DUMMY_reference-a3-f6db64",
+   "instance": "f1-pwm-master-plain",
+   "family": "F1",
+   "ip": "pwm",
+   "version": "master",
+   "split": "public",
+   "open_book": true,
+   "setup": {
+    "name": "DUMMY/reference",
+    "scaffold": "dummy-reference",
+    "model": null,
+    "effort": null,
+    "training_cutoff": null,
+    "provider_retains_inputs": null
+   },
+   "attempt": 3,
+   "status": "completed",
+   "passed": true,
+   "reward": 1.0,
+   "wall_s": 1.0,
+   "cost_usd": 0.0,
+   "cost_basis": "dummy agent: no model was called",
+   "usage": {},
+   "bundle": {
+    "bundle_sha256": "f70ced98e51ad7a8cc1e90a2dfdfba32e3a9f1a89507e91a1933c7ab0ebdfd83",
+    "sanitised_files": [
+     "harness/replay/replay.py"
+    ],
+    "leak_scan": {
+     "allow_listed_hits": 0
+    },
+    "n_files": 461,
+    "bytes": 4459572,
+    "text_bytes_docs_and_checker": 381363
+   },
+   "image_id": "sha256:9d48837ef5bd59bbb4b4c0e86fbb9cbf95161040a11a003c762a0334f2f9d94f",
+   "network": "none",
+   "transcript": "transcript.txt",
+   "exclusion": null,
+   "dummy": true
+  },
+  {
+   "run_id": "20261124T170011Z-f1-pwm-master-plain-DUMMY_garbage-a1-dc8df3",
+   "instance": "f1-pwm-master-plain",
+   "family": "F1",
+   "ip": "pwm",
+   "version": "master",
+   "split": "public",
+   "open_book": true,
+   "setup": {
+    "name": "DUMMY/garbage",
+    "scaffold": "dummy-garbage",
+    "model": null,
+    "effort": null,
+    "training_cutoff": null,
+    "provider_retains_inputs": null
+   },
+   "attempt": 1,
+   "status": "completed",
+   "passed": false,
+   "reward": 0.0,
+   "wall_s": 0.6,
+   "cost_usd": 0.0,
+   "cost_basis": "dummy agent: no model was called",
+   "usage": {},
+   "bundle": {
+    "bundle_sha256": "f70ced98e51ad7a8cc1e90a2dfdfba32e3a9f1a89507e91a1933c7ab0ebdfd83",
+    "sanitised_files": [
+     "harness/replay/replay.py"
+    ],
+    "leak_scan": {
+     "allow_listed_hits": 0
+    },
+    "n_files": 461,
+    "bytes": 4459572,
+    "text_bytes_docs_and_checker": 381363
+   },
+   "image_id": "sha256:9d48837ef5bd59bbb4b4c0e86fbb9cbf95161040a11a003c762a0334f2f9d94f",
+   "network": "none",
+   "transcript": "transcript.txt",
+   "exclusion": null,
+   "dummy": true
+  },
+  {
+   "run_id": "20261124T170016Z-f1-pwm-master-plain-DUMMY_garbage-a2-e5b61b",
+   "instance": "f1-pwm-master-plain",
+   "family": "F1",
+   "ip": "pwm",
+   "version": "master",
+   "split": "public",
+   "open_book": true,
+   "setup": {
+    "name": "DUMMY/garbage",
+    "scaffold": "dummy-garbage",
+    "model": null,
+    "effort": null,
+    "training_cutoff": null,
+    "provider_retains_inputs": null
+   },
+   "attempt": 2,
+   "status": "completed",
+   "passed": false,
+   "reward": 0.0,
+   "wall_s": 1.0,
+   "cost_usd": 0.0,
+   "cost_basis": "dummy agent: no model was called",
+   "usage": {},
+   "bundle": {
+    "bundle_sha256": "f70ced98e51ad7a8cc1e90a2dfdfba32e3a9f1a89507e91a1933c7ab0ebdfd83",
+    "sanitised_files": [
+     "harness/replay/replay.py"
+    ],
+    "leak_scan": {
+     "allow_listed_hits": 0
+    },
+    "n_files": 461,
+    "bytes": 4459572,
+    "text_bytes_docs_and_checker": 381363
+   },
+   "image_id": "sha256:9d48837ef5bd59bbb4b4c0e86fbb9cbf95161040a11a003c762a0334f2f9d94f",
+   "network": "none",
+   "transcript": "transcript.txt",
+   "exclusion": null,
+   "dummy": true
+  },
+  {
+   "run_id": "20261124T170022Z-f1-pwm-master-plain-DUMMY_garbage-a3-cf8d13",
+   "instance": "f1-pwm-master-plain",
+   "family": "F1",
+   "ip": "pwm",
+   "version": "master",
+   "split": "public",
+   "open_book": true,
+   "setup": {
+    "name": "DUMMY/garbage",
+    "scaffold": "dummy-garbage",
+    "model": null,
+    "effort": null,
+    "training_cutoff": null,
+    "provider_retains_inputs": null
+   },
+   "attempt": 3,
+   "status": "completed",
+   "passed": false,
+   "reward": 0.0,
    "wall_s": 1.8,
    "cost_usd": 0.0,
    "cost_basis": "dummy agent: no model was called",
    "usage": {},
    "bundle": {
-    "bundle_sha256": "47cef95ae81b3eb3781c0247c44558519f5bab76318c75705296631c1e06c706",
+    "bundle_sha256": "f70ced98e51ad7a8cc1e90a2dfdfba32e3a9f1a89507e91a1933c7ab0ebdfd83",
     "sanitised_files": [
      "harness/replay/replay.py"
     ],
-    "n_files": 456,
-    "bytes": 4440408,
-    "text_bytes_docs_and_checker": 603155
+    "leak_scan": {
+     "allow_listed_hits": 0
+    },
+    "n_files": 461,
+    "bytes": 4459572,
+    "text_bytes_docs_and_checker": 381363
    },
    "image_id": "sha256:9d48837ef5bd59bbb4b4c0e86fbb9cbf95161040a11a003c762a0334f2f9d94f",
    "network": "none",
@@ -853,167 +939,11 @@
    "dummy": true
   },
   {
-   "run_id": "20261124T132502Z-f1-pwm-eg-plain-compared-DUMMY_reference-a3-8482da",
-   "instance": "f1-pwm-eg-plain-compared",
+   "run_id": "20261124T170029Z-f1-pattgen-eg-active-DUMMY_reference-a1-bb9afd",
+   "instance": "f1-pattgen-eg-active",
    "family": "F1",
-   "ip": "pwm",
-   "version": "eg",
-   "split": "public",
-   "open_book": true,
-   "setup": {
-    "name": "DUMMY/reference",
-    "scaffold": "dummy-reference",
-    "model": null,
-    "effort": null,
-    "training_cutoff": null,
-    "provider_retains_inputs": null
-   },
-   "attempt": 3,
-   "status": "completed",
-   "passed": true,
-   "reward": 1.0,
-   "wall_s": 3.4,
-   "cost_usd": 0.0,
-   "cost_basis": "dummy agent: no model was called",
-   "usage": {},
-   "bundle": {
-    "bundle_sha256": "47cef95ae81b3eb3781c0247c44558519f5bab76318c75705296631c1e06c706",
-    "sanitised_files": [
-     "harness/replay/replay.py"
-    ],
-    "n_files": 456,
-    "bytes": 4440408,
-    "text_bytes_docs_and_checker": 603155
-   },
-   "image_id": "sha256:9d48837ef5bd59bbb4b4c0e86fbb9cbf95161040a11a003c762a0334f2f9d94f",
-   "network": "none",
-   "transcript": "transcript.txt",
-   "exclusion": null,
-   "dummy": true
-  },
-  {
-   "run_id": "20261124T132508Z-f1-pwm-eg-plain-compared-DUMMY_garbage-a1-d3f0ce",
-   "instance": "f1-pwm-eg-plain-compared",
-   "family": "F1",
-   "ip": "pwm",
-   "version": "eg",
-   "split": "public",
-   "open_book": true,
-   "setup": {
-    "name": "DUMMY/garbage",
-    "scaffold": "dummy-garbage",
-    "model": null,
-    "effort": null,
-    "training_cutoff": null,
-    "provider_retains_inputs": null
-   },
-   "attempt": 1,
-   "status": "completed",
-   "passed": false,
-   "reward": 0.0,
-   "wall_s": 3.7,
-   "cost_usd": 0.0,
-   "cost_basis": "dummy agent: no model was called",
-   "usage": {},
-   "bundle": {
-    "bundle_sha256": "47cef95ae81b3eb3781c0247c44558519f5bab76318c75705296631c1e06c706",
-    "sanitised_files": [
-     "harness/replay/replay.py"
-    ],
-    "n_files": 456,
-    "bytes": 4440408,
-    "text_bytes_docs_and_checker": 603155
-   },
-   "image_id": "sha256:9d48837ef5bd59bbb4b4c0e86fbb9cbf95161040a11a003c762a0334f2f9d94f",
-   "network": "none",
-   "transcript": "transcript.txt",
-   "exclusion": null,
-   "dummy": true
-  },
-  {
-   "run_id": "20261124T132514Z-f1-pwm-eg-plain-compared-DUMMY_garbage-a2-3f42b1",
-   "instance": "f1-pwm-eg-plain-compared",
-   "family": "F1",
-   "ip": "pwm",
-   "version": "eg",
-   "split": "public",
-   "open_book": true,
-   "setup": {
-    "name": "DUMMY/garbage",
-    "scaffold": "dummy-garbage",
-    "model": null,
-    "effort": null,
-    "training_cutoff": null,
-    "provider_retains_inputs": null
-   },
-   "attempt": 2,
-   "status": "completed",
-   "passed": false,
-   "reward": 0.0,
-   "wall_s": 3.6,
-   "cost_usd": 0.0,
-   "cost_basis": "dummy agent: no model was called",
-   "usage": {},
-   "bundle": {
-    "bundle_sha256": "47cef95ae81b3eb3781c0247c44558519f5bab76318c75705296631c1e06c706",
-    "sanitised_files": [
-     "harness/replay/replay.py"
-    ],
-    "n_files": 456,
-    "bytes": 4440408,
-    "text_bytes_docs_and_checker": 603155
-   },
-   "image_id": "sha256:9d48837ef5bd59bbb4b4c0e86fbb9cbf95161040a11a003c762a0334f2f9d94f",
-   "network": "none",
-   "transcript": "transcript.txt",
-   "exclusion": null,
-   "dummy": true
-  },
-  {
-   "run_id": "20261124T132519Z-f1-pwm-eg-plain-compared-DUMMY_garbage-a3-c42952",
-   "instance": "f1-pwm-eg-plain-compared",
-   "family": "F1",
-   "ip": "pwm",
-   "version": "eg",
-   "split": "public",
-   "open_book": true,
-   "setup": {
-    "name": "DUMMY/garbage",
-    "scaffold": "dummy-garbage",
-    "model": null,
-    "effort": null,
-    "training_cutoff": null,
-    "provider_retains_inputs": null
-   },
-   "attempt": 3,
-   "status": "completed",
-   "passed": false,
-   "reward": 0.0,
-   "wall_s": 3.5,
-   "cost_usd": 0.0,
-   "cost_basis": "dummy agent: no model was called",
-   "usage": {},
-   "bundle": {
-    "bundle_sha256": "47cef95ae81b3eb3781c0247c44558519f5bab76318c75705296631c1e06c706",
-    "sanitised_files": [
-     "harness/replay/replay.py"
-    ],
-    "n_files": 456,
-    "bytes": 4440408,
-    "text_bytes_docs_and_checker": 603155
-   },
-   "image_id": "sha256:9d48837ef5bd59bbb4b4c0e86fbb9cbf95161040a11a003c762a0334f2f9d94f",
-   "network": "none",
-   "transcript": "transcript.txt",
-   "exclusion": null,
-   "dummy": true
-  },
-  {
-   "run_id": "20261124T132523Z-f2-pattgen-master-polarity1-DUMMY_reference-a1-51a080",
-   "instance": "f2-pattgen-master-polarity1",
-   "family": "F2",
    "ip": "pattgen",
-   "version": "master",
+   "version": "eg",
    "split": "public",
    "open_book": true,
    "setup": {
@@ -1028,20 +958,25 @@
    "status": "completed",
    "passed": true,
    "reward": 1.0,
-   "wall_s": 3.0,
+   "wall_s": 1.2,
    "cost_usd": 0.0,
    "cost_basis": "dummy agent: no model was called",
    "usage": {},
    "bundle": {
-    "bundle_sha256": "941aeedf9da18969a674e1429297059778bbaea2108734a5b58d4a9eb3bae161",
+    "bundle_sha256": "c5d1fdd3b783459ac8db6a67ce86d9a70669ab22eaff003055243d24691e4472",
     "sanitised_files": [
      "harness/replay_pattgen/replay.py",
      "harness/replay_pattgen/common/replay_tb.sv",
+     "rtl_harness/pattgen/pattgen_rtl_wrap.sv",
+     "harness/replay_pattgen/common/replay_tb.sv",
      "harness/replay_pattgen/batch.py"
     ],
-    "n_files": 474,
-    "bytes": 4428936,
-    "text_bytes_docs_and_checker": 371271
+    "leak_scan": {
+     "allow_listed_hits": 1
+    },
+    "n_files": 296,
+    "bytes": 3368805,
+    "text_bytes_docs_and_checker": 337362
    },
    "image_id": "sha256:9d48837ef5bd59bbb4b4c0e86fbb9cbf95161040a11a003c762a0334f2f9d94f",
    "network": "none",
@@ -1050,93 +985,11 @@
    "dummy": true
   },
   {
-   "run_id": "20261124T132527Z-f2-pattgen-master-polarity1-DUMMY_reference-a2-81e323",
-   "instance": "f2-pattgen-master-polarity1",
-   "family": "F2",
+   "run_id": "20261124T170036Z-f1-pattgen-eg-active-DUMMY_garbage-a1-9b8eef",
+   "instance": "f1-pattgen-eg-active",
+   "family": "F1",
    "ip": "pattgen",
-   "version": "master",
-   "split": "public",
-   "open_book": true,
-   "setup": {
-    "name": "DUMMY/reference",
-    "scaffold": "dummy-reference",
-    "model": null,
-    "effort": null,
-    "training_cutoff": null,
-    "provider_retains_inputs": null
-   },
-   "attempt": 2,
-   "status": "completed",
-   "passed": true,
-   "reward": 1.0,
-   "wall_s": 3.0,
-   "cost_usd": 0.0,
-   "cost_basis": "dummy agent: no model was called",
-   "usage": {},
-   "bundle": {
-    "bundle_sha256": "941aeedf9da18969a674e1429297059778bbaea2108734a5b58d4a9eb3bae161",
-    "sanitised_files": [
-     "harness/replay_pattgen/replay.py",
-     "harness/replay_pattgen/common/replay_tb.sv",
-     "harness/replay_pattgen/batch.py"
-    ],
-    "n_files": 474,
-    "bytes": 4428936,
-    "text_bytes_docs_and_checker": 371271
-   },
-   "image_id": "sha256:9d48837ef5bd59bbb4b4c0e86fbb9cbf95161040a11a003c762a0334f2f9d94f",
-   "network": "none",
-   "transcript": "transcript.txt",
-   "exclusion": null,
-   "dummy": true
-  },
-  {
-   "run_id": "20261124T132533Z-f2-pattgen-master-polarity1-DUMMY_reference-a3-26ad2c",
-   "instance": "f2-pattgen-master-polarity1",
-   "family": "F2",
-   "ip": "pattgen",
-   "version": "master",
-   "split": "public",
-   "open_book": true,
-   "setup": {
-    "name": "DUMMY/reference",
-    "scaffold": "dummy-reference",
-    "model": null,
-    "effort": null,
-    "training_cutoff": null,
-    "provider_retains_inputs": null
-   },
-   "attempt": 3,
-   "status": "completed",
-   "passed": true,
-   "reward": 1.0,
-   "wall_s": 2.8,
-   "cost_usd": 0.0,
-   "cost_basis": "dummy agent: no model was called",
-   "usage": {},
-   "bundle": {
-    "bundle_sha256": "941aeedf9da18969a674e1429297059778bbaea2108734a5b58d4a9eb3bae161",
-    "sanitised_files": [
-     "harness/replay_pattgen/replay.py",
-     "harness/replay_pattgen/common/replay_tb.sv",
-     "harness/replay_pattgen/batch.py"
-    ],
-    "n_files": 474,
-    "bytes": 4428936,
-    "text_bytes_docs_and_checker": 371271
-   },
-   "image_id": "sha256:9d48837ef5bd59bbb4b4c0e86fbb9cbf95161040a11a003c762a0334f2f9d94f",
-   "network": "none",
-   "transcript": "transcript.txt",
-   "exclusion": null,
-   "dummy": true
-  },
-  {
-   "run_id": "20261124T132537Z-f2-pattgen-master-polarity1-DUMMY_garbage-a1-d2f836",
-   "instance": "f2-pattgen-master-polarity1",
-   "family": "F2",
-   "ip": "pattgen",
-   "version": "master",
+   "version": "eg",
    "split": "public",
    "open_book": true,
    "setup": {
@@ -1156,15 +1009,20 @@
    "cost_basis": "dummy agent: no model was called",
    "usage": {},
    "bundle": {
-    "bundle_sha256": "941aeedf9da18969a674e1429297059778bbaea2108734a5b58d4a9eb3bae161",
+    "bundle_sha256": "c5d1fdd3b783459ac8db6a67ce86d9a70669ab22eaff003055243d24691e4472",
     "sanitised_files": [
      "harness/replay_pattgen/replay.py",
      "harness/replay_pattgen/common/replay_tb.sv",
+     "rtl_harness/pattgen/pattgen_rtl_wrap.sv",
+     "harness/replay_pattgen/common/replay_tb.sv",
      "harness/replay_pattgen/batch.py"
     ],
-    "n_files": 474,
-    "bytes": 4428936,
-    "text_bytes_docs_and_checker": 371271
+    "leak_scan": {
+     "allow_listed_hits": 1
+    },
+    "n_files": 296,
+    "bytes": 3368805,
+    "text_bytes_docs_and_checker": 337362
    },
    "image_id": "sha256:9d48837ef5bd59bbb4b4c0e86fbb9cbf95161040a11a003c762a0334f2f9d94f",
    "network": "none",
@@ -1173,7 +1031,53 @@
    "dummy": true
   },
   {
-   "run_id": "20261124T132541Z-f2-pattgen-master-polarity1-DUMMY_garbage-a2-d1ab83",
+   "run_id": "20261124T170048Z-f2-pattgen-master-polarity1-DUMMY_reference-a1-55695d",
+   "instance": "f2-pattgen-master-polarity1",
+   "family": "F2",
+   "ip": "pattgen",
+   "version": "master",
+   "split": "public",
+   "open_book": true,
+   "setup": {
+    "name": "DUMMY/reference",
+    "scaffold": "dummy-reference",
+    "model": null,
+    "effort": null,
+    "training_cutoff": null,
+    "provider_retains_inputs": null
+   },
+   "attempt": 1,
+   "status": "completed",
+   "passed": true,
+   "reward": 1.0,
+   "wall_s": 1.0,
+   "cost_usd": 0.0,
+   "cost_basis": "dummy agent: no model was called",
+   "usage": {},
+   "bundle": {
+    "bundle_sha256": "e0714f3c1362914f65bf82c3789b9190432e4eb722bd474fbd7c8761cb73912e",
+    "sanitised_files": [
+     "harness/replay_pattgen/replay.py",
+     "harness/replay_pattgen/common/replay_tb.sv",
+     "rtl_harness/pattgen/pattgen_rtl_wrap.sv",
+     "harness/replay_pattgen/common/replay_tb.sv",
+     "harness/replay_pattgen/batch.py"
+    ],
+    "leak_scan": {
+     "allow_listed_hits": 1
+    },
+    "n_files": 473,
+    "bytes": 4404576,
+    "text_bytes_docs_and_checker": 346911
+   },
+   "image_id": "sha256:9d48837ef5bd59bbb4b4c0e86fbb9cbf95161040a11a003c762a0334f2f9d94f",
+   "network": "none",
+   "transcript": "transcript.txt",
+   "exclusion": null,
+   "dummy": true
+  },
+  {
+   "run_id": "20261124T170059Z-f2-pattgen-master-polarity1-DUMMY_garbage-a1-6cd76d",
    "instance": "f2-pattgen-master-polarity1",
    "family": "F2",
    "ip": "pattgen",
@@ -1188,24 +1092,29 @@
     "training_cutoff": null,
     "provider_retains_inputs": null
    },
-   "attempt": 2,
+   "attempt": 1,
    "status": "completed",
    "passed": false,
    "reward": 0.0,
-   "wall_s": 1.8,
+   "wall_s": 1.1,
    "cost_usd": 0.0,
    "cost_basis": "dummy agent: no model was called",
    "usage": {},
    "bundle": {
-    "bundle_sha256": "941aeedf9da18969a674e1429297059778bbaea2108734a5b58d4a9eb3bae161",
+    "bundle_sha256": "e0714f3c1362914f65bf82c3789b9190432e4eb722bd474fbd7c8761cb73912e",
     "sanitised_files": [
      "harness/replay_pattgen/replay.py",
      "harness/replay_pattgen/common/replay_tb.sv",
+     "rtl_harness/pattgen/pattgen_rtl_wrap.sv",
+     "harness/replay_pattgen/common/replay_tb.sv",
      "harness/replay_pattgen/batch.py"
     ],
-    "n_files": 474,
-    "bytes": 4428936,
-    "text_bytes_docs_and_checker": 371271
+    "leak_scan": {
+     "allow_listed_hits": 1
+    },
+    "n_files": 473,
+    "bytes": 4404576,
+    "text_bytes_docs_and_checker": 346911
    },
    "image_id": "sha256:9d48837ef5bd59bbb4b4c0e86fbb9cbf95161040a11a003c762a0334f2f9d94f",
    "network": "none",
@@ -1214,52 +1123,11 @@
    "dummy": true
   },
   {
-   "run_id": "20261124T132544Z-f2-pattgen-master-polarity1-DUMMY_garbage-a3-68a9b1",
-   "instance": "f2-pattgen-master-polarity1",
+   "run_id": "20261124T170105Z-f2-pwm-master-blink-DUMMY_reference-a1-0378c8",
+   "instance": "f2-pwm-master-blink",
    "family": "F2",
-   "ip": "pattgen",
+   "ip": "pwm",
    "version": "master",
-   "split": "public",
-   "open_book": true,
-   "setup": {
-    "name": "DUMMY/garbage",
-    "scaffold": "dummy-garbage",
-    "model": null,
-    "effort": null,
-    "training_cutoff": null,
-    "provider_retains_inputs": null
-   },
-   "attempt": 3,
-   "status": "completed",
-   "passed": false,
-   "reward": 0.0,
-   "wall_s": 3.1,
-   "cost_usd": 0.0,
-   "cost_basis": "dummy agent: no model was called",
-   "usage": {},
-   "bundle": {
-    "bundle_sha256": "941aeedf9da18969a674e1429297059778bbaea2108734a5b58d4a9eb3bae161",
-    "sanitised_files": [
-     "harness/replay_pattgen/replay.py",
-     "harness/replay_pattgen/common/replay_tb.sv",
-     "harness/replay_pattgen/batch.py"
-    ],
-    "n_files": 474,
-    "bytes": 4428936,
-    "text_bytes_docs_and_checker": 371271
-   },
-   "image_id": "sha256:9d48837ef5bd59bbb4b4c0e86fbb9cbf95161040a11a003c762a0334f2f9d94f",
-   "network": "none",
-   "transcript": "transcript.txt",
-   "exclusion": null,
-   "dummy": true
-  },
-  {
-   "run_id": "20261124T132548Z-f1-pattgen-eg-active-DUMMY_reference-a1-696353",
-   "instance": "f1-pattgen-eg-active",
-   "family": "F1",
-   "ip": "pattgen",
-   "version": "eg",
    "split": "public",
    "open_book": true,
    "setup": {
@@ -1279,95 +1147,16 @@
    "cost_basis": "dummy agent: no model was called",
    "usage": {},
    "bundle": {
-    "bundle_sha256": "315520ebe1608610573bdf6b8b1ca79acd73aa1690fe6c73463784744fb96db2",
-    "sanitised_files": [
-     "harness/replay_pattgen/replay.py",
-     "harness/replay_pattgen/common/replay_tb.sv",
-     "harness/replay_pattgen/batch.py"
-    ],
-    "n_files": 297,
-    "bytes": 3392413,
-    "text_bytes_docs_and_checker": 360970
-   },
-   "image_id": "sha256:9d48837ef5bd59bbb4b4c0e86fbb9cbf95161040a11a003c762a0334f2f9d94f",
-   "network": "none",
-   "transcript": "transcript.txt",
-   "exclusion": null,
-   "dummy": true
-  },
-  {
-   "run_id": "20261124T132553Z-f1-pattgen-eg-active-DUMMY_garbage-a1-cd3295",
-   "instance": "f1-pattgen-eg-active",
-   "family": "F1",
-   "ip": "pattgen",
-   "version": "eg",
-   "split": "public",
-   "open_book": true,
-   "setup": {
-    "name": "DUMMY/garbage",
-    "scaffold": "dummy-garbage",
-    "model": null,
-    "effort": null,
-    "training_cutoff": null,
-    "provider_retains_inputs": null
-   },
-   "attempt": 1,
-   "status": "completed",
-   "passed": false,
-   "reward": 0.0,
-   "wall_s": 3.3,
-   "cost_usd": 0.0,
-   "cost_basis": "dummy agent: no model was called",
-   "usage": {},
-   "bundle": {
-    "bundle_sha256": "315520ebe1608610573bdf6b8b1ca79acd73aa1690fe6c73463784744fb96db2",
-    "sanitised_files": [
-     "harness/replay_pattgen/replay.py",
-     "harness/replay_pattgen/common/replay_tb.sv",
-     "harness/replay_pattgen/batch.py"
-    ],
-    "n_files": 297,
-    "bytes": 3392413,
-    "text_bytes_docs_and_checker": 360970
-   },
-   "image_id": "sha256:9d48837ef5bd59bbb4b4c0e86fbb9cbf95161040a11a003c762a0334f2f9d94f",
-   "network": "none",
-   "transcript": "transcript.txt",
-   "exclusion": null,
-   "dummy": true
-  },
-  {
-   "run_id": "20261124T132557Z-f2-pwm-master-plain-DUMMY_reference-a1-8865d7",
-   "instance": "f2-pwm-master-plain",
-   "family": "F2",
-   "ip": "pwm",
-   "version": "master",
-   "split": "public",
-   "open_book": true,
-   "setup": {
-    "name": "DUMMY/reference",
-    "scaffold": "dummy-reference",
-    "model": null,
-    "effort": null,
-    "training_cutoff": null,
-    "provider_retains_inputs": null
-   },
-   "attempt": 1,
-   "status": "completed",
-   "passed": true,
-   "reward": 1.0,
-   "wall_s": 2.3,
-   "cost_usd": 0.0,
-   "cost_basis": "dummy agent: no model was called",
-   "usage": {},
-   "bundle": {
-    "bundle_sha256": "c253623b3e98c557307eea87aef4ad37bc5645acd4b8b69e0422684a966b337a",
+    "bundle_sha256": "6347c34ac5cfc925bcec9b52cc1a2849173ad9fb471c184dcb3addc7cdadc294",
     "sanitised_files": [
      "harness/replay/replay.py"
     ],
+    "leak_scan": {
+     "allow_listed_hits": 0
+    },
     "n_files": 461,
-    "bytes": 4476044,
-    "text_bytes_docs_and_checker": 397835
+    "bytes": 4458111,
+    "text_bytes_docs_and_checker": 379902
    },
    "image_id": "sha256:9d48837ef5bd59bbb4b4c0e86fbb9cbf95161040a11a003c762a0334f2f9d94f",
    "network": "none",
@@ -1376,8 +1165,8 @@
    "dummy": true
   },
   {
-   "run_id": "20261124T132601Z-f2-pwm-master-plain-DUMMY_garbage-a1-2abc3c",
-   "instance": "f2-pwm-master-plain",
+   "run_id": "20261124T170115Z-f2-pwm-master-blink-DUMMY_garbage-a1-375109",
+   "instance": "f2-pwm-master-blink",
    "family": "F2",
    "ip": "pwm",
    "version": "master",
@@ -1395,18 +1184,21 @@
    "status": "completed",
    "passed": false,
    "reward": 0.0,
-   "wall_s": 1.9,
+   "wall_s": 1.5,
    "cost_usd": 0.0,
    "cost_basis": "dummy agent: no model was called",
    "usage": {},
    "bundle": {
-    "bundle_sha256": "c253623b3e98c557307eea87aef4ad37bc5645acd4b8b69e0422684a966b337a",
+    "bundle_sha256": "6347c34ac5cfc925bcec9b52cc1a2849173ad9fb471c184dcb3addc7cdadc294",
     "sanitised_files": [
      "harness/replay/replay.py"
     ],
+    "leak_scan": {
+     "allow_listed_hits": 0
+    },
     "n_files": 461,
-    "bytes": 4476044,
-    "text_bytes_docs_and_checker": 397835
+    "bytes": 4458111,
+    "text_bytes_docs_and_checker": 379902
    },
    "image_id": "sha256:9d48837ef5bd59bbb4b4c0e86fbb9cbf95161040a11a003c762a0334f2f9d94f",
    "network": "none",
@@ -1415,7 +1207,7 @@
    "dummy": true
   },
   {
-   "run_id": "20261124T132605Z-f3-pwm-eg-plain-x1-DUMMY_reference-a1-d39fa9",
+   "run_id": "20261124T170123Z-f3-pwm-eg-plain-x1-DUMMY_reference-a1-378348",
    "instance": "f3-pwm-eg-plain-x1",
    "family": "F3",
    "ip": "pwm",
@@ -1434,18 +1226,21 @@
    "status": "completed",
    "passed": true,
    "reward": 1.0,
-   "wall_s": 2.3,
+   "wall_s": 1.1,
    "cost_usd": 0.0,
    "cost_basis": "dummy agent: no model was called",
    "usage": {},
    "bundle": {
-    "bundle_sha256": "98711f8d264c7c58079fef6055c24d1052d00d8fc12e10ac95ae3576c1e25395",
+    "bundle_sha256": "e1a7980702fe82db11cc7710fff16425812b7158a5e85214678aa5791fd7bd2b",
     "sanitised_files": [
      "harness/replay/replay.py"
     ],
+    "leak_scan": {
+     "allow_listed_hits": 0
+    },
     "n_files": 456,
-    "bytes": 4439820,
-    "text_bytes_docs_and_checker": 602567
+    "bytes": 4422689,
+    "text_bytes_docs_and_checker": 585436
    },
    "image_id": "sha256:9d48837ef5bd59bbb4b4c0e86fbb9cbf95161040a11a003c762a0334f2f9d94f",
    "network": "none",
@@ -1454,11 +1249,183 @@
    "dummy": true
   },
   {
-   "run_id": "20261124T132614Z-f3-pwm-eg-plain-x1-DUMMY_garbage-a1-52fb1c",
+   "run_id": "20261124T170133Z-f3-pwm-eg-plain-x1-DUMMY_garbage-a1-69a56e",
    "instance": "f3-pwm-eg-plain-x1",
    "family": "F3",
    "ip": "pwm",
    "version": "eg",
+   "split": "public",
+   "open_book": true,
+   "setup": {
+    "name": "DUMMY/garbage",
+    "scaffold": "dummy-garbage",
+    "model": null,
+    "effort": null,
+    "training_cutoff": null,
+    "provider_retains_inputs": null
+   },
+   "attempt": 1,
+   "status": "completed",
+   "passed": false,
+   "reward": 0.0,
+   "wall_s": 1.3,
+   "cost_usd": 0.0,
+   "cost_basis": "dummy agent: no model was called",
+   "usage": {},
+   "bundle": {
+    "bundle_sha256": "e1a7980702fe82db11cc7710fff16425812b7158a5e85214678aa5791fd7bd2b",
+    "sanitised_files": [
+     "harness/replay/replay.py"
+    ],
+    "leak_scan": {
+     "allow_listed_hits": 0
+    },
+    "n_files": 456,
+    "bytes": 4422689,
+    "text_bytes_docs_and_checker": 585436
+   },
+   "image_id": "sha256:9d48837ef5bd59bbb4b4c0e86fbb9cbf95161040a11a003c762a0334f2f9d94f",
+   "network": "none",
+   "transcript": "transcript.txt",
+   "exclusion": null,
+   "dummy": true
+  },
+  {
+   "run_id": "20261124T170139Z-f5-pwm-master-plain-DUMMY_reference-a1-9cc556",
+   "instance": "f5-pwm-master-plain",
+   "family": "F5",
+   "ip": "pwm",
+   "version": "master",
+   "split": "public",
+   "open_book": true,
+   "setup": {
+    "name": "DUMMY/reference",
+    "scaffold": "dummy-reference",
+    "model": null,
+    "effort": null,
+    "training_cutoff": null,
+    "provider_retains_inputs": null
+   },
+   "attempt": 1,
+   "status": "completed",
+   "passed": true,
+   "reward": 1.0,
+   "wall_s": 0.6,
+   "cost_usd": 0.0,
+   "cost_basis": "dummy agent: no model was called",
+   "usage": {},
+   "bundle": {
+    "bundle_sha256": "fa1c4dc6b4d30583b1ef305a7891c2a65edc339cac69c0ecaee19aea093d52fb",
+    "sanitised_files": [
+     "harness/replay/replay.py"
+    ],
+    "leak_scan": {
+     "allow_listed_hits": 0
+    },
+    "n_files": 471,
+    "bytes": 4324350,
+    "text_bytes_docs_and_checker": 267545
+   },
+   "image_id": "sha256:9d48837ef5bd59bbb4b4c0e86fbb9cbf95161040a11a003c762a0334f2f9d94f",
+   "network": "none",
+   "transcript": "transcript.txt",
+   "exclusion": null,
+   "dummy": true
+  },
+  {
+   "run_id": "20261124T170144Z-f5-pwm-master-plain-DUMMY_garbage-a1-54ec71",
+   "instance": "f5-pwm-master-plain",
+   "family": "F5",
+   "ip": "pwm",
+   "version": "master",
+   "split": "public",
+   "open_book": true,
+   "setup": {
+    "name": "DUMMY/garbage",
+    "scaffold": "dummy-garbage",
+    "model": null,
+    "effort": null,
+    "training_cutoff": null,
+    "provider_retains_inputs": null
+   },
+   "attempt": 1,
+   "status": "completed",
+   "passed": false,
+   "reward": 0.0,
+   "wall_s": 0.6,
+   "cost_usd": 0.0,
+   "cost_basis": "dummy agent: no model was called",
+   "usage": {},
+   "bundle": {
+    "bundle_sha256": "fa1c4dc6b4d30583b1ef305a7891c2a65edc339cac69c0ecaee19aea093d52fb",
+    "sanitised_files": [
+     "harness/replay/replay.py"
+    ],
+    "leak_scan": {
+     "allow_listed_hits": 0
+    },
+    "n_files": 471,
+    "bytes": 4324350,
+    "text_bytes_docs_and_checker": 267545
+   },
+   "image_id": "sha256:9d48837ef5bd59bbb4b4c0e86fbb9cbf95161040a11a003c762a0334f2f9d94f",
+   "network": "none",
+   "transcript": "transcript.txt",
+   "exclusion": null,
+   "dummy": true
+  },
+  {
+   "run_id": "20261124T170149Z-f6-pattgen-master-period-DUMMY_reference-a1-35c74e",
+   "instance": "f6-pattgen-master-period",
+   "family": "F6",
+   "ip": "pattgen",
+   "version": "master",
+   "split": "public",
+   "open_book": true,
+   "setup": {
+    "name": "DUMMY/reference",
+    "scaffold": "dummy-reference",
+    "model": null,
+    "effort": null,
+    "training_cutoff": null,
+    "provider_retains_inputs": null
+   },
+   "attempt": 1,
+   "status": "completed",
+   "passed": true,
+   "reward": 1.0,
+   "wall_s": 2.2,
+   "cost_usd": 0.0,
+   "cost_basis": "dummy agent: no model was called",
+   "usage": {},
+   "bundle": {
+    "bundle_sha256": "eda26a118d5d195f4fd27045fe9f21928fc65decf349f8690f001a61bc888bd0",
+    "sanitised_files": [
+     "harness/replay_pattgen/replay.py",
+     "harness/replay_pattgen/common/replay_tb.sv",
+     "rtl_harness/pattgen/pattgen_rtl_wrap.sv",
+     "harness/replay_pattgen/common/replay_tb.sv",
+     "harness/replay_pattgen/batch.py"
+    ],
+    "leak_scan": {
+     "allow_listed_hits": 1
+    },
+    "n_files": 473,
+    "bytes": 4404888,
+    "text_bytes_docs_and_checker": 347223
+   },
+   "image_id": "sha256:9d48837ef5bd59bbb4b4c0e86fbb9cbf95161040a11a003c762a0334f2f9d94f",
+   "network": "none",
+   "transcript": "transcript.txt",
+   "exclusion": null,
+   "dummy": true
+  },
+  {
+   "run_id": "20261124T170201Z-f6-pattgen-master-period-DUMMY_garbage-a1-30d4c9",
+   "instance": "f6-pattgen-master-period",
+   "family": "F6",
+   "ip": "pattgen",
+   "version": "master",
    "split": "public",
    "open_book": true,
    "setup": {
@@ -1478,173 +1445,20 @@
    "cost_basis": "dummy agent: no model was called",
    "usage": {},
    "bundle": {
-    "bundle_sha256": "98711f8d264c7c58079fef6055c24d1052d00d8fc12e10ac95ae3576c1e25395",
-    "sanitised_files": [
-     "harness/replay/replay.py"
-    ],
-    "n_files": 456,
-    "bytes": 4439820,
-    "text_bytes_docs_and_checker": 602567
-   },
-   "image_id": "sha256:9d48837ef5bd59bbb4b4c0e86fbb9cbf95161040a11a003c762a0334f2f9d94f",
-   "network": "none",
-   "transcript": "transcript.txt",
-   "exclusion": null,
-   "dummy": true
-  },
-  {
-   "run_id": "20261124T132620Z-f5-pwm-master-plain-DUMMY_reference-a1-86ea9d",
-   "instance": "f5-pwm-master-plain",
-   "family": "F5",
-   "ip": "pwm",
-   "version": "master",
-   "split": "public",
-   "open_book": true,
-   "setup": {
-    "name": "DUMMY/reference",
-    "scaffold": "dummy-reference",
-    "model": null,
-    "effort": null,
-    "training_cutoff": null,
-    "provider_retains_inputs": null
-   },
-   "attempt": 1,
-   "status": "completed",
-   "passed": true,
-   "reward": 1.0,
-   "wall_s": 3.0,
-   "cost_usd": 0.0,
-   "cost_basis": "dummy agent: no model was called",
-   "usage": {},
-   "bundle": {
-    "bundle_sha256": "d8e491cfb0073f9c3ec1659a464ee1234a7f5e6157dff1a5d7aa5115e916386a",
-    "sanitised_files": [
-     "harness/replay/replay.py"
-    ],
-    "n_files": 471,
-    "bytes": 4342477,
-    "text_bytes_docs_and_checker": 285672
-   },
-   "image_id": "sha256:9d48837ef5bd59bbb4b4c0e86fbb9cbf95161040a11a003c762a0334f2f9d94f",
-   "network": "none",
-   "transcript": "transcript.txt",
-   "exclusion": null,
-   "dummy": true
-  },
-  {
-   "run_id": "20261124T132626Z-f5-pwm-master-plain-DUMMY_garbage-a1-66aaba",
-   "instance": "f5-pwm-master-plain",
-   "family": "F5",
-   "ip": "pwm",
-   "version": "master",
-   "split": "public",
-   "open_book": true,
-   "setup": {
-    "name": "DUMMY/garbage",
-    "scaffold": "dummy-garbage",
-    "model": null,
-    "effort": null,
-    "training_cutoff": null,
-    "provider_retains_inputs": null
-   },
-   "attempt": 1,
-   "status": "completed",
-   "passed": false,
-   "reward": 0.0,
-   "wall_s": 2.7,
-   "cost_usd": 0.0,
-   "cost_basis": "dummy agent: no model was called",
-   "usage": {},
-   "bundle": {
-    "bundle_sha256": "d8e491cfb0073f9c3ec1659a464ee1234a7f5e6157dff1a5d7aa5115e916386a",
-    "sanitised_files": [
-     "harness/replay/replay.py"
-    ],
-    "n_files": 471,
-    "bytes": 4342477,
-    "text_bytes_docs_and_checker": 285672
-   },
-   "image_id": "sha256:9d48837ef5bd59bbb4b4c0e86fbb9cbf95161040a11a003c762a0334f2f9d94f",
-   "network": "none",
-   "transcript": "transcript.txt",
-   "exclusion": null,
-   "dummy": true
-  },
-  {
-   "run_id": "20261124T132630Z-f6-pattgen-master-period-DUMMY_reference-a1-1aaeb5",
-   "instance": "f6-pattgen-master-period",
-   "family": "F6",
-   "ip": "pattgen",
-   "version": "master",
-   "split": "public",
-   "open_book": true,
-   "setup": {
-    "name": "DUMMY/reference",
-    "scaffold": "dummy-reference",
-    "model": null,
-    "effort": null,
-    "training_cutoff": null,
-    "provider_retains_inputs": null
-   },
-   "attempt": 1,
-   "status": "completed",
-   "passed": true,
-   "reward": 1.0,
-   "wall_s": 2.7,
-   "cost_usd": 0.0,
-   "cost_basis": "dummy agent: no model was called",
-   "usage": {},
-   "bundle": {
-    "bundle_sha256": "ee85287630f2d7b5f17b2af5900b44d050d76ddbb4eb308d59c8397645cd326e",
+    "bundle_sha256": "eda26a118d5d195f4fd27045fe9f21928fc65decf349f8690f001a61bc888bd0",
     "sanitised_files": [
      "harness/replay_pattgen/replay.py",
      "harness/replay_pattgen/common/replay_tb.sv",
-     "harness/replay_pattgen/batch.py"
-    ],
-    "n_files": 473,
-    "bytes": 4423502,
-    "text_bytes_docs_and_checker": 365837
-   },
-   "image_id": "sha256:9d48837ef5bd59bbb4b4c0e86fbb9cbf95161040a11a003c762a0334f2f9d94f",
-   "network": "none",
-   "transcript": "transcript.txt",
-   "exclusion": null,
-   "dummy": true
-  },
-  {
-   "run_id": "20261124T132636Z-f6-pattgen-master-period-DUMMY_garbage-a1-5071dd",
-   "instance": "f6-pattgen-master-period",
-   "family": "F6",
-   "ip": "pattgen",
-   "version": "master",
-   "split": "public",
-   "open_book": true,
-   "setup": {
-    "name": "DUMMY/garbage",
-    "scaffold": "dummy-garbage",
-    "model": null,
-    "effort": null,
-    "training_cutoff": null,
-    "provider_retains_inputs": null
-   },
-   "attempt": 1,
-   "status": "completed",
-   "passed": false,
-   "reward": 0.0,
-   "wall_s": 8.8,
-   "cost_usd": 0.0,
-   "cost_basis": "dummy agent: no model was called",
-   "usage": {},
-   "bundle": {
-    "bundle_sha256": "ee85287630f2d7b5f17b2af5900b44d050d76ddbb4eb308d59c8397645cd326e",
-    "sanitised_files": [
-     "harness/replay_pattgen/replay.py",
+     "rtl_harness/pattgen/pattgen_rtl_wrap.sv",
      "harness/replay_pattgen/common/replay_tb.sv",
      "harness/replay_pattgen/batch.py"
     ],
+    "leak_scan": {
+     "allow_listed_hits": 1
+    },
     "n_files": 473,
-    "bytes": 4423502,
-    "text_bytes_docs_and_checker": 365837
+    "bytes": 4404888,
+    "text_bytes_docs_and_checker": 347223
    },
    "image_id": "sha256:9d48837ef5bd59bbb4b4c0e86fbb9cbf95161040a11a003c762a0334f2f9d94f",
    "network": "none",
@@ -1653,7 +1467,7 @@
    "dummy": true
   },
   {
-   "run_id": "20261124T132647Z-f7-pattgen-master-pred-inactive-DUMMY_reference-a1-d94302",
+   "run_id": "20261124T170214Z-f7-pattgen-master-pred-inactive-DUMMY_reference-a1-c44fb4",
    "instance": "f7-pattgen-master-pred-inactive",
    "family": "F7",
    "ip": "pattgen",
@@ -1672,61 +1486,71 @@
    "status": "completed",
    "passed": true,
    "reward": 1.0,
-   "wall_s": 4.5,
-   "cost_usd": 0.0,
-   "cost_basis": "dummy agent: no model was called",
-   "usage": {},
-   "bundle": {
-    "bundle_sha256": "010fc1040138d74eb1f0ccfde0726c9c40c874c007bf06d1b794a8ea038ec559",
-    "sanitised_files": [
-     "harness/replay_pattgen/replay.py",
-     "harness/replay_pattgen/common/replay_tb.sv",
-     "harness/replay_pattgen/batch.py"
-    ],
-    "n_files": 473,
-    "bytes": 4423264,
-    "text_bytes_docs_and_checker": 365599
-   },
-   "image_id": "sha256:9d48837ef5bd59bbb4b4c0e86fbb9cbf95161040a11a003c762a0334f2f9d94f",
-   "network": "none",
-   "transcript": "transcript.txt",
-   "exclusion": null,
-   "dummy": true
-  },
-  {
-   "run_id": "20261124T132655Z-f7-pattgen-master-pred-inactive-DUMMY_garbage-a1-eff306",
-   "instance": "f7-pattgen-master-pred-inactive",
-   "family": "F7",
-   "ip": "pattgen",
-   "version": "master",
-   "split": "public",
-   "open_book": true,
-   "setup": {
-    "name": "DUMMY/garbage",
-    "scaffold": "dummy-garbage",
-    "model": null,
-    "effort": null,
-    "training_cutoff": null,
-    "provider_retains_inputs": null
-   },
-   "attempt": 1,
-   "status": "completed",
-   "passed": false,
-   "reward": 0.0,
    "wall_s": 2.3,
    "cost_usd": 0.0,
    "cost_basis": "dummy agent: no model was called",
    "usage": {},
    "bundle": {
-    "bundle_sha256": "010fc1040138d74eb1f0ccfde0726c9c40c874c007bf06d1b794a8ea038ec559",
+    "bundle_sha256": "0ca3f587129ce34f6dd68247eadf7bc12b3d132d66c495f71085d608126af5b8",
     "sanitised_files": [
      "harness/replay_pattgen/replay.py",
      "harness/replay_pattgen/common/replay_tb.sv",
+     "rtl_harness/pattgen/pattgen_rtl_wrap.sv",
+     "harness/replay_pattgen/common/replay_tb.sv",
      "harness/replay_pattgen/batch.py"
     ],
+    "leak_scan": {
+     "allow_listed_hits": 0
+    },
     "n_files": 473,
-    "bytes": 4423264,
-    "text_bytes_docs_and_checker": 365599
+    "bytes": 4404434,
+    "text_bytes_docs_and_checker": 346769
+   },
+   "image_id": "sha256:9d48837ef5bd59bbb4b4c0e86fbb9cbf95161040a11a003c762a0334f2f9d94f",
+   "network": "none",
+   "transcript": "transcript.txt",
+   "exclusion": null,
+   "dummy": true
+  },
+  {
+   "run_id": "20261124T170224Z-f7-pattgen-master-pred-inactive-DUMMY_garbage-a1-157ab8",
+   "instance": "f7-pattgen-master-pred-inactive",
+   "family": "F7",
+   "ip": "pattgen",
+   "version": "master",
+   "split": "public",
+   "open_book": true,
+   "setup": {
+    "name": "DUMMY/garbage",
+    "scaffold": "dummy-garbage",
+    "model": null,
+    "effort": null,
+    "training_cutoff": null,
+    "provider_retains_inputs": null
+   },
+   "attempt": 1,
+   "status": "completed",
+   "passed": false,
+   "reward": 0.0,
+   "wall_s": 1.1,
+   "cost_usd": 0.0,
+   "cost_basis": "dummy agent: no model was called",
+   "usage": {},
+   "bundle": {
+    "bundle_sha256": "0ca3f587129ce34f6dd68247eadf7bc12b3d132d66c495f71085d608126af5b8",
+    "sanitised_files": [
+     "harness/replay_pattgen/replay.py",
+     "harness/replay_pattgen/common/replay_tb.sv",
+     "rtl_harness/pattgen/pattgen_rtl_wrap.sv",
+     "harness/replay_pattgen/common/replay_tb.sv",
+     "harness/replay_pattgen/batch.py"
+    ],
+    "leak_scan": {
+     "allow_listed_hits": 0
+    },
+    "n_files": 473,
+    "bytes": 4404434,
+    "text_bytes_docs_and_checker": 346769
    },
    "image_id": "sha256:9d48837ef5bd59bbb4b4c0e86fbb9cbf95161040a11a003c762a0334f2f9d94f",
    "network": "none",

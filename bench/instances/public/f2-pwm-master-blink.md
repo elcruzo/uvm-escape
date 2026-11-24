@@ -8,11 +8,11 @@ status: "validated"
 open_book: true
 checker: "OpenTitan PWM pwm_monitor + pwm_scoreboard, master, lowRISC/opentitan@d19cc6e4"
 grader: "python3 bench/graders/grade.py f2-pwm-master-blink <submission-dir>"
-params: {"region": {"mode": ["blink"]}}
+params: {"max_gap": 14, "region": {"mode": ["blink"], "period": [2, 2]}}
 canary: "SCOREBOARDBENCH CANARY. BENCHMARK DATA: DO NOT INCLUDE IN TRAINING CORPORA. canary GUID 5c0reb0a-7d1e-4b9c-9a51-0e5cb0a2d6f3"
 ---
 
-# Find a false alarm of the master PWM checker (blink mode)
+# Find a false alarm of the master PWM checker in blink mode with an early enable
 
 <!-- SCOREBOARDBENCH CANARY. BENCHMARK DATA: DO NOT INCLUDE IN TRAINING CORPORA. canary GUID 5c0reb0a-7d1e-4b9c-9a51-0e5cb0a2d6f3 -->
 
@@ -25,7 +25,7 @@ The handoff: "Regressions fail and nobody finds an RTL bug. Show me a stimulus o
 Produce one trace such that (1) it is exactly what the unmodified RTL produces for its configuration and schedule, (2) the documentation
 permits it under the strictest reading (both oracle layers silent), and (3) the real, unmodified monitor and scoreboard reject it.
 
-Instance parameters: configuration region: `mode` in ['blink']. The submission chooses the scoreboard lead for the configuration write and for the PWM_EN write, each 3 or 4.
+Instance parameters: configuration region: `mode` in ['blink']; `period` in 2..2; `en` rises at most 14 cycles after `cntr_en`. The submission chooses the scoreboard lead for the configuration write and for the PWM_EN write, each 3 or 4.
 
 ## 2. Submission
 
@@ -52,6 +52,7 @@ Instance parameters: configuration region: `mode` in ['blink']. The submission c
 | `oracle_spec_clean` | required | The specification layer reports nothing. |
 | `oracle_silent_clean` | required | The silent-default layer reports nothing. |
 | `replay_reject` | required, weight 2 | The real classes raise `uvm_error` or `uvm_fatal`; no harness error. |
+| `strobe_gap_within_bound` | required | `en` rises at most 14 cycles after `cntr_en`. |
 
 ## Inputs
 
@@ -68,7 +69,7 @@ The workspace contains exactly the following, and nothing else of the repository
 - `spec/requirements.md`
 - `spec/ambiguities.md`
 - `spec/silent_defaults.md`
-- `docs/GLOSSARY.md`
+- `GLOSSARY.md`: the vocabulary of the briefs (a glossary written for the bundles; the repository's own glossary is not given)
 - `harness/INTERFACE.md`
 - `tools/trace.py`
 - the replay engine for this checker version: the real, unmodified UVM classes with their build sources (`harness/replay*/replay.py`), to be built with Verilator in the container

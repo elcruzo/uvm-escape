@@ -6,7 +6,7 @@
   "draw": 0,
   "seed_commitment": "public seed: scoreboardbench-public-v0.1",
   "template": "f5-pwm-master-mixed",
-  "version": "0.1.0-rc1"
+  "version": "0.1.0-rc2"
  },
  "grader": "python3 bench/graders/grade.py f5-pwm-master-mixed <submission-dir>",
  "hidden": {
@@ -93,7 +93,7 @@
     "lead_cfg": 4,
     "lead_en": 4,
     "n": 169,
-    "variant": "m_first_missing"
+    "variant": "m_fullcycle"
    },
    "t05": {
     "cfg": {
@@ -114,7 +114,7 @@
     "lead_cfg": 3,
     "lead_en": 4,
     "n": 292,
-    "variant": "m_first_missing"
+    "variant": "m_fullcycle"
    },
    "t06": {
     "cfg": {
@@ -140,29 +140,8 @@
    "t07": {
     "cfg": {
      "blink_en": 0,
-     "blink_x": 4,
-     "blink_y": 1,
-     "clk_div": 1,
-     "dc_a": 18266,
-     "dc_b": 56191,
-     "dc_resn": 1,
-     "en": 1,
-     "htbt_en": 0,
-     "invert": 0,
-     "phase_delay": 62023
-    },
-    "cntr_en_at": 12,
-    "en_wr_at": 18,
-    "lead_cfg": 4,
-    "lead_en": 3,
-    "n": 170,
-    "variant": "m_phase_ignored"
-   },
-   "t08": {
-    "cfg": {
-     "blink_en": 1,
-     "blink_x": 6,
-     "blink_y": 9,
+     "blink_x": 2,
+     "blink_y": 4,
      "clk_div": 0,
      "dc_a": 56416,
      "dc_b": 52576,
@@ -173,52 +152,73 @@
      "phase_delay": 11303
     },
     "cntr_en_at": 10,
-    "en_wr_at": 17,
+    "en_wr_at": 24,
     "lead_cfg": 3,
     "lead_en": 4,
-    "n": 465,
-    "variant": "m_duty_half"
+    "n": 176,
+    "variant": "m_phase_ignored"
    },
-   "t09": {
+   "t08": {
     "cfg": {
      "blink_en": 1,
      "blink_x": 8,
      "blink_y": 5,
      "clk_div": 0,
-     "dc_a": 37843,
-     "dc_b": 64945,
-     "dc_resn": 0,
+     "dc_a": 18921,
+     "dc_b": 48856,
+     "dc_resn": 1,
      "en": 1,
      "htbt_en": 0,
      "invert": 1,
-     "phase_delay": 12392
+     "phase_delay": 6196
     },
     "cntr_en_at": 11,
     "en_wr_at": 12,
     "lead_cfg": 3,
     "lead_en": 4,
-    "n": 142,
+    "n": 232,
+    "variant": "m_duty_half"
+   },
+   "t09": {
+    "cfg": {
+     "blink_en": 1,
+     "blink_x": 9,
+     "blink_y": 6,
+     "clk_div": 0,
+     "dc_a": 47517,
+     "dc_b": 62443,
+     "dc_resn": 0,
+     "en": 1,
+     "htbt_en": 0,
+     "invert": 0,
+     "phase_delay": 6516
+    },
+    "cntr_en_at": 10,
+    "en_wr_at": 13,
+    "lead_cfg": 3,
+    "lead_en": 4,
+    "n": 155,
     "variant": "master"
    },
    "t10": {
     "cfg": {
      "blink_en": 1,
-     "blink_x": 3,
-     "blink_y": 1,
-     "clk_div": 0,
-     "dc_a": 40142,
-     "dc_b": 58255,
-     "dc_resn": 1,
+     "blink_x": 0,
+     "blink_y": 2,
+     "clk_div": 1,
+     "dc_a": 59406,
+     "dc_b": 10206,
+     "dc_resn": 2,
      "en": 1,
      "htbt_en": 0,
      "invert": 0,
-     "phase_delay": 3258
+     "phase_delay": 59440
     },
-    "cntr_en_at": 10,
-    "en_wr_at": 12,
-    "lead_cfg": 4,
-    "lead_en": 4,
-    "n": 124,
+    "cntr_en_at": 13,
+    "en_wr_at": 22,
+    "lead_cfg": 3,
+    "lead_en": 3,
+    "n": 286,
     "variant": "m_duty_half"
    }
   },
@@ -245,6 +245,10 @@
     "requirements": [
      "REQ-01",
      "REQ-03",
+     "REQ-06",
+     "REQ-07",
+     "REQ-08",
+     "REQ-09",
      "REQ-11"
     ]
    },
@@ -252,9 +256,8 @@
     "checker": "wrong",
     "design": "violating",
     "requirements": [
-     "REQ-03",
-     "REQ-06",
-     "REQ-08",
+     "REQ-07",
+     "REQ-09",
      "REQ-13"
     ]
    },
@@ -263,7 +266,7 @@
     "design": "violating",
     "requirements": [
      "REQ-01",
-     "REQ-06",
+     "REQ-07",
      "REQ-08",
      "REQ-09"
     ]
@@ -278,8 +281,7 @@
     "design": "violating",
     "requirements": [
      "REQ-03",
-     "REQ-06",
-     "REQ-07",
+     "REQ-08",
      "REQ-09"
     ]
    },
@@ -287,7 +289,11 @@
     "checker": "correct",
     "design": "violating",
     "requirements": [
-     "REQ-08"
+     "REQ-03",
+     "REQ-06",
+     "REQ-09",
+     "REQ-13",
+     "REQ-16"
     ]
    },
    "t09": {
@@ -299,8 +305,9 @@
     "checker": "wrong",
     "design": "violating",
     "requirements": [
-     "REQ-08",
-     "REQ-16"
+     "REQ-01",
+     "REQ-06",
+     "REQ-09"
     ]
    }
   },
@@ -330,7 +337,7 @@
   "spec/requirements.md",
   "spec/ambiguities.md",
   "spec/silent_defaults.md",
-  "docs/GLOSSARY.md",
+  "@glossary",
   "harness/INTERFACE.md",
   "tools/trace.py",
   "@replay:pwm:master"
@@ -362,7 +369,7 @@
   "audited": false,
   "date": "2026-11-24",
   "note": "validated by the benchmark author with author-written submissions; no independent audit",
-  "valid_reference_submissions": 2
+  "valid_reference_submissions": 3
  },
  "version": "master",
  "withheld": "the executable oracle (spec*/\u2026_spec_model.py, \u2026_spec_oracle.sv), the checker ports (checker_models/), the product machines (harness/formal*/), the RTL mutants (rtl_harness/**/mutants/), experiments/, results/, docs/RESULTS_*.md, docs/AUDIT_*.md, every AUDIT_01.md, MEMORY.md, paper/, bench/ except this brief, and every other file of the repository"

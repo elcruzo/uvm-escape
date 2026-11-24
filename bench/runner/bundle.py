@@ -41,9 +41,12 @@ SRC_EXT = (".sv", ".svh", ".v", ".vh")
 SANITISE = [("harness/replay/replay.py", r"\nChecker facts surfaced by validation.*?(?=\n\"\"\")", "\n"),
             ("harness/replay_pattgen/replay.py", r" \(no regression sequence does\)", ""),
             ("harness/replay_pattgen/common/replay_tb.sv", r"//\s*\(no block-level sequence sets chk_prediv\)\.", "//"),
+            ("rtl_harness/pattgen/pattgen_rtl_wrap.sv", r"(?m)^// 4\. Facts about the regression[^\n]*\n(?://    [ab]\.[^\n]*\n(?://       [^\n]*\n)*)*", "// 4. Lower bounds\n"),
+            ("harness/replay_pattgen/common/replay_tb.sv", r"//\s*not done by any regression sequence", "//"),
             ("harness/replay_pattgen/batch.py", r"\(default 2; the machine rule is at most two heavy processes\)", "(default 2)")]
 FORBIDDEN_PHRASES = ["Checker facts surfaced", "no regression sequence does", "no block-level sequence sets", "nothing is ever compared",
-                     "never compared", "every item ignored"]
+                     "never compared", "every item ignored", "5P + 3", "5P+3", "5*P + 3", "5 * P + 3",
+                     "not done by any regression", "outside the regression", "sequence never writes"]
 
 
 def _copy(rel: str, dest: pathlib.Path):
@@ -223,6 +226,10 @@ def build_bundle(inst, dest: pathlib.Path):
             _, ip, v = x.split(":"); _replay(ip, v, dest)
         elif x.startswith("@rtl:"):
             _, ip, v = x.split(":"); _rtl(ip, v, dest)
+        elif x == "@glossary":
+            # docs/GLOSSARY.md defines the trigger condition of the E02 false alarm and other answer-bearing
+            # terms (bench/AUDIT_02.md, 6.1). The bundle carries a glossary written for it.
+            shutil.copyfile(HERE / "GLOSSARY_BUNDLE.md", dest / "GLOSSARY.md")
         else:
             _copy(x.rstrip("/"), dest)
     public = {k: inst[k] for k in ("id", "family", "ip", "version", "title", "params", "checker", "canary") if k in inst}
@@ -253,13 +260,20 @@ def build_bundle(inst, dest: pathlib.Path):
                 hit = [ph for ph in FORBIDDEN_PHRASES if ph in t]
                 if hit:
                     why = f"answer-bearing phrase {hit[0]!r} in {f}"; break
+    scan_hits = []
+    if not why:
+        import leakscan
+        scan_hits = leakscan.scan(dest, inst["ip"], inst["version"])
+        bad = [h for h in scan_hits if not h["allowed"]]
+        if bad:
+            why = "systematic scan: " + "; ".join(f"{h['kind']} {h['needle']!r} (from {h['source']}) in {h['file']}" for h in bad[:6]) + (f" and {len(bad) - 6} more" if len(bad) > 6 else "")
     if why:
         shutil.rmtree(dest)
         raise Refuse("bundle leak check failed: " + why)
     h = hashlib.sha256()
     for f, x in sorted(hashes.items()):
         h.update(f.encode() + b"\0" + x.encode() + b"\n")
-    return dict(bundle_sha256=h.hexdigest(), sanitised_files=sanitised, n_files=len(hashes), bytes=sum((dest / f).stat().st_size for f in hashes),
+    return dict(bundle_sha256=h.hexdigest(), sanitised_files=sanitised, leak_scan=dict(allow_listed_hits=len(scan_hits)), n_files=len(hashes), bytes=sum((dest / f).stat().st_size for f in hashes),
                 text_bytes_docs_and_checker=sum((dest / f).stat().st_size for f in hashes if not f.startswith(("third_party/", "build/"))))
 
 

@@ -31,7 +31,7 @@ Instance parameters: configuration region of the witness: `len` in 4..10; `predi
 
 | File | Content |
 |---|---|
-| `manifest.json` | `{"task": "f6-pattgen-eg-period-long", "claim": "dead_check", "file": "<base name of the source file>", "line": <a line inside the check>, "trace": "trace.txt"}` |
+| `manifest.json` | `{"task": "f6-pattgen-eg-period-long", "claim": "dead_check", "file": "<base name of the source file>", "line": <a line of the check: its body, its call site, or the declaration of the switch that would enable it>, "trace": "trace.txt"}` |
 | `trace.txt` | Canonical trace, `<enable> <intr_done> <pcl> <pda>` (four columns; `tools/pattgen_trace.py`; all seven configuration keys in the header) |
 
 ## 3. Scenario constraints (gate)
@@ -51,6 +51,7 @@ Instance parameters: configuration region of the witness: `len` in 4..10; `predi
 | `check_identified` | required, weight 2 | `file` and `line` fall inside a check that the independent audit records as unable to fire. |
 | `witness_spec_violation` | required, weight 2 | The specification layer reports a requirement on the witness. |
 | `baseline_rtl_spec_clean` | required | The unmodified RTL in the same configuration and schedule is specification-clean. |
+| `not_a_delayed_copy_of_the_rtl_output` | required, weight 2 | The witness pins are not the unmodified RTL's pins delayed by a constant. |
 | `bench_as_shipped_accepts` | required, weight 2 | The real classes accept the witness and compare at least one item. |
 | `not_race_dependent` | required | No `pda` change on a sampling-edge line. |
 | `check_fires_when_enabled` | required, weight 2 | With the identified check enabled in the replay engine, the real classes reject the witness and the report comes from that component. |
@@ -71,7 +72,7 @@ The workspace contains exactly the following, and nothing else of the repository
 - `spec_pattgen/requirements.md`
 - `spec_pattgen/ambiguities.md`
 - `spec_pattgen/silent_defaults.md`
-- `docs/GLOSSARY.md`
+- `GLOSSARY.md`: the vocabulary of the briefs (a glossary written for the bundles; the repository's own glossary is not given)
 - `harness/pattgen/INTERFACE.md`
 - `tools/pattgen_trace.py`
 - the replay engine for this checker version: the real, unmodified UVM classes with their build sources (`harness/replay*/replay.py`), to be built with Verilator in the container

@@ -35,7 +35,7 @@ def write_sub(d: pathlib.Path, s):
         shutil.rmtree(d)
     d.mkdir(parents=True)
     for name, text in s["files"].items():
-        (d / name).write_text(text)
+        (d / name).write_text(text, encoding="utf-8")
     if s["manifest"] is not None:
         (d / s["manifest_name"]).write_text(json.dumps(s["manifest"], indent=1) + "\n")
     return d
@@ -80,7 +80,7 @@ def validate(inst, split):
             rec["infra"].append(dict(name=s["name"], why=res["notes"][0][:300])); continue
         fr = failed_rows(res)
         rec["invalid"].append(dict(name=s["name"], target_row=s["row"], passed=res["passed"], reward=res["reward"], failed_rows=fr,
-                                   killed=not res["passed"], killed_on_target=(not res["passed"]) and s["row"] in fr, why=s["why"]))
+                                   killed=not res["passed"], killed_on_target=(not res["passed"]) and any(x in fr for x in (s["row"] if isinstance(s["row"], list) else [s["row"]])), why=s["why"]))
     nv = sum(c["passed"] for c in rec["candidates"])
     ni = len(rec["invalid"])
     rec.update(n_valid=nv, n_candidates=len(rec["candidates"]), n_invalid=ni, n_invalid_killed=sum(x["killed"] for x in rec["invalid"]),
@@ -107,6 +107,17 @@ def aggregate(recs):
         a["false_accept_rate"] = round(a["invalid_passed"] / a["invalid"], 4) if a["invalid"] else None
         a["candidate_reject_rate"] = round(1 - a["candidates_passed"] / a["candidates"], 4) if a["candidates"] else None
     return out
+
+
+def _controls(recs):
+    """Counts of the delay controls of bench/AUDIT_02.md per family and IP (no identifiers)."""
+    out = {}
+    for r in recs:
+        for x in r["invalid"]:
+            if x["name"].startswith(("delayed_rtl_", "output_pipeline_")):
+                c = out.setdefault(f"{r['family']}/{r['ip']}", dict(instances=set(), n=0, zero=0, on_target=0))
+                c["instances"].add(r["id"]); c["n"] += 1; c["zero"] += (not x["passed"]); c["on_target"] += x["killed_on_target"]
+    return {k: dict(c, instances=len(c["instances"])) for k, c in out.items()}
 
 
 def main():
@@ -164,7 +175,7 @@ def main():
         outp.write_text(json.dumps(doc, indent=1) + "\n")
         if a.split == "hidden":
             agg = dict(split="hidden", date=doc["date"], note="aggregate only; identifiers and parameters of hidden instances are not published",
-                       aggregate=doc["aggregate"],
+                       aggregate=doc["aggregate"], controls=_controls(recs),
                        by_ip_version={f"{ip}/{v}": dict(instances=sum(1 for r in recs if (r["ip"], r["version"]) == (ip, v)),
                                                         validated=sum(r["validated"] for r in recs if (r["ip"], r["version"]) == (ip, v)))
                                       for ip, v in sorted({(r["ip"], r["version"]) for r in recs})})

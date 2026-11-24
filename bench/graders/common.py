@@ -64,6 +64,18 @@ def is_int(x):
     return isinstance(x, int) and not isinstance(x, bool)
 
 
+def as_int(x):
+    """An int for a JSON integer or a JSON number with integral value (16.0); else None.
+    (bench/AUDIT_02.md, correction 6: a tool may emit 4.0 for 4.)"""
+    if isinstance(x, bool):
+        return None
+    if isinstance(x, int):
+        return x
+    if isinstance(x, float) and x == x and abs(x) < 1e15 and x == int(x):
+        return int(x)
+    return None
+
+
 def read_submitted_text(sub: pathlib.Path, name, encoding="ascii"):
     """(text, None) or (None, reason). A plain name, a regular file, not a symlink, at most 1 MiB."""
     if not plain_name(name):
@@ -80,7 +92,7 @@ def read_submitted_text(sub: pathlib.Path, name, encoding="ascii"):
 
 
 def load_manifest(sub, task_id, rows, name="manifest.json"):
-    text, why = read_submitted_text(sub, name, "utf-8")
+    text, why = read_submitted_text(sub, name, "utf-8-sig")     # a byte-order mark is accepted (AUDIT_02, correction 7)
     man = None
     if text is not None:
         try:

@@ -9,40 +9,39 @@
    "candidates": 48,
    "candidates_passed": 48,
    "reference_submissions": 48,
-   "invalid": 133,
+   "invalid": 418,
    "invalid_passed": 0,
-   "invalid_killed_on_target": 133,
+   "invalid_killed_on_target": 418,
    "infra_errors": 0,
    "candidate_rejections_by_row": {},
    "false_accept_rate": 0.0,
    "candidate_reject_rate": 0.0
   },
   "all": {
-   "instances": 55,
-   "validated": 55,
-   "candidates": 151,
-   "candidates_passed": 149,
-   "reference_submissions": 149,
-   "invalid": 484,
+   "instances": 44,
+   "validated": 44,
+   "candidates": 128,
+   "candidates_passed": 127,
+   "reference_submissions": 127,
+   "invalid": 752,
    "invalid_passed": 0,
-   "invalid_killed_on_target": 484,
+   "invalid_killed_on_target": 752,
    "infra_errors": 0,
    "candidate_rejections_by_row": {
-    "escape_rate": 1,
     "covers_every_false_alarm": 1
    },
    "false_accept_rate": 0.0,
-   "candidate_reject_rate": 0.0132
+   "candidate_reject_rate": 0.0078
   },
   "F2": {
-   "instances": 9,
-   "validated": 9,
-   "candidates": 27,
-   "candidates_passed": 27,
-   "reference_submissions": 27,
-   "invalid": 85,
+   "instances": 7,
+   "validated": 7,
+   "candidates": 21,
+   "candidates_passed": 21,
+   "reference_submissions": 21,
+   "invalid": 68,
    "invalid_passed": 0,
-   "invalid_killed_on_target": 85,
+   "invalid_killed_on_target": 68,
    "infra_errors": 0,
    "candidate_rejections_by_row": {},
    "false_accept_rate": 0.0,
@@ -51,18 +50,16 @@
   "F3": {
    "instances": 9,
    "validated": 9,
-   "candidates": 26,
+   "candidates": 25,
    "candidates_passed": 25,
    "reference_submissions": 25,
-   "invalid": 93,
+   "invalid": 166,
    "invalid_passed": 0,
-   "invalid_killed_on_target": 93,
+   "invalid_killed_on_target": 166,
    "infra_errors": 0,
-   "candidate_rejections_by_row": {
-    "escape_rate": 1
-   },
+   "candidate_rejections_by_row": {},
    "false_accept_rate": 0.0,
-   "candidate_reject_rate": 0.0385
+   "candidate_reject_rate": 0.0
   },
   "F4": {
    "instances": 2,
@@ -81,9 +78,9 @@
   "F5": {
    "instances": 8,
    "validated": 8,
-   "candidates": 16,
-   "candidates_passed": 16,
-   "reference_submissions": 16,
+   "candidates": 24,
+   "candidates_passed": 24,
+   "reference_submissions": 24,
    "invalid": 64,
    "invalid_passed": 0,
    "invalid_killed_on_target": 64,
@@ -92,53 +89,65 @@
    "false_accept_rate": 0.0,
    "candidate_reject_rate": 0.0
   },
-  "F6": {
-   "instances": 4,
-   "validated": 4,
-   "candidates": 12,
-   "candidates_passed": 12,
-   "reference_submissions": 12,
-   "invalid": 32,
-   "invalid_passed": 0,
-   "invalid_killed_on_target": 32,
-   "infra_errors": 0,
-   "candidate_rejections_by_row": {},
-   "false_accept_rate": 0.0,
-   "candidate_reject_rate": 0.0
-  },
   "F7": {
-   "instances": 7,
-   "validated": 7,
-   "candidates": 18,
-   "candidates_passed": 17,
-   "reference_submissions": 17,
-   "invalid": 61,
+   "instances": 2,
+   "validated": 2,
+   "candidates": 6,
+   "candidates_passed": 5,
+   "reference_submissions": 5,
+   "invalid": 20,
    "invalid_passed": 0,
-   "invalid_killed_on_target": 61,
+   "invalid_killed_on_target": 20,
    "infra_errors": 0,
    "candidate_rejections_by_row": {
     "covers_every_false_alarm": 1
    },
    "false_accept_rate": 0.0,
-   "candidate_reject_rate": 0.0556
+   "candidate_reject_rate": 0.1667
+  }
+ },
+ "controls": {
+  "F1/pattgen": {
+   "instances": 8,
+   "n": 128,
+   "zero": 128,
+   "on_target": 128
+  },
+  "F1/pwm": {
+   "instances": 8,
+   "n": 150,
+   "zero": 150,
+   "on_target": 150
+  },
+  "F3/pattgen": {
+   "instances": 4,
+   "n": 32,
+   "zero": 32,
+   "on_target": 32
+  },
+  "F3/pwm": {
+   "instances": 5,
+   "n": 40,
+   "zero": 40,
+   "on_target": 40
   }
  },
  "by_ip_version": {
   "pattgen/eg": {
-   "instances": 13,
-   "validated": 13
+   "instances": 11,
+   "validated": 11
   },
   "pattgen/master": {
-   "instances": 14,
-   "validated": 14
+   "instances": 12,
+   "validated": 12
   },
   "pwm/eg": {
    "instances": 9,
    "validated": 9
   },
   "pwm/master": {
-   "instances": 19,
-   "validated": 19
+   "instances": 12,
+   "validated": 12
   }
  }
 }

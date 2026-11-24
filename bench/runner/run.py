@@ -23,6 +23,10 @@ ISOLATION, AS ENFORCED BY THIS SCRIPT (verified by bench/runner/selftest.py; see
     written to the workspace, the record, the transcript header or any image.
 
 NOT ENFORCED
+  * Cost and token counts are AGENT-REPORTED: they are parsed from the transcript, which is the
+    container's output, so an agent can print a result event and set its own cost. The only
+    independent measure is the byte count of the proxy (record field proxy_bytes). A grader result is
+    never returned to the agent: the grader JSON contains ground truth (bench/AUDIT_02.md, 5.2).
   * What the agent sends to the model provider through the allowed host (TLS is not inspected): the
     bundle content can leave the container that way, and anything the provider's servers return can
     enter it. A provider-side web-search or code-execution tool, if the model has one, is outside
@@ -43,7 +47,7 @@ import bundle as BU           # noqa: E402
 import grade as G             # noqa: E402
 from adapters.base import PROMPT, BASE_IMAGE   # noqa: E402
 
-RUNNER_VERSION = "0.1.0-rc1"
+RUNNER_VERSION = "0.1.0-rc2"
 MAX_SUB_FILES, MAX_SUB_BYTES = 16, 4 << 20
 PRICES = json.loads((HERE / "prices.json").read_text())
 
@@ -81,13 +85,13 @@ def collect(workspace: pathlib.Path, dest: pathlib.Path):
 def cost(usage, setup):
     """(usd, basis). The CLI's own figure when it reports one; else tokens times the price table; else None."""
     if usage.get("cost_usd_reported_by_cli") is not None:
-        return float(usage["cost_usd_reported_by_cli"]), "reported by the agent CLI"
+        return float(usage["cost_usd_reported_by_cli"]), "AGENT-REPORTED: read from the transcript the container printed; not verified by the organiser"
     p = PRICES["models"].get(setup.get("model") or "")
     if p and usage.get("input_tokens") is not None and usage.get("output_tokens") is not None:
         c = usage["input_tokens"] * p["input"] + usage["output_tokens"] * p["output"]
         c += (usage.get("cache_read_input_tokens") or 0) * (p.get("cache_read") or p["input"])
         c += (usage.get("cache_creation_input_tokens") or 0) * (p.get("cache_write") or p["input"])
-        return round(c / 1e6, 4), f"tokens times bench/runner/prices.json ({PRICES['date']}); cache-write tokens priced at the input rate when no cache-write price is on file"
+        return round(c / 1e6, 4), f"AGENT-REPORTED token counts (read from the transcript) times bench/runner/prices.json ({PRICES['date']}); cache-write tokens priced at the input rate when no cache-write price is on file"
     return None, "not available: the CLI reported neither a cost nor token counts"
 
 
@@ -155,7 +159,11 @@ def main():
         sh(["docker", "run", "-d", "--rm", "--name", proxy, "--read-only", "--cap-drop", "ALL", "--security-opt", "no-new-privileges", "--memory", "256m",
             "--user", f"{os.getuid()}:{os.getgid()}", "-e", "ALLOW=" + ",".join(ad.allow_hosts), "-e", "PYTHONUNBUFFERED=1",
             "-v", f"{HERE / 'proxy.py'}:/proxy.py:ro", BASE_IMAGE, "python3", "/proxy.py", "8080"])
-        sh(["docker", "network", "connect", net, proxy])
+        r2 = sh(["docker", "network", "connect", net, proxy])
+        if r2.returncode != 0:
+            sh(["docker", "rm", "-f", proxy]); sh(["docker", "network", "rm", net])
+            rec.update(status="infra_fault", exclusion="proxy could not be attached: " + r2.stderr[:200])
+            (run_dir / "record.json").write_text(json.dumps(rec, indent=1) + "\n"); return 2
         time.sleep(1.5)
         cmd += ["--network", net, "--dns", "192.0.2.1"]
         env.update(HTTPS_PROXY=f"http://{proxy}:8080", HTTP_PROXY=f"http://{proxy}:8080", https_proxy=f"http://{proxy}:8080", NO_PROXY="localhost,127.0.0.1")
@@ -168,23 +176,35 @@ def main():
                allow_hosts=ad.allow_hosts if network == "proxy" else [], credentials="by environment-variable name; values not recorded" if ad.api_key_env else "none")
     tpath = run_dir / "transcript.txt"
     t0 = time.time()
-    timed_out = False
-    with open(tpath, "w") as tf:
-        try:
-            p = subprocess.run(cmd, stdout=tf, stderr=subprocess.STDOUT, timeout=lim["wall_s"])
-            rc = p.returncode
-        except subprocess.TimeoutExpired:
-            sh(["docker", "kill", name]); rc, timed_out = None, True
+    timed_out, rc = False, 125
+    try:
+        with open(tpath, "w") as tf:
+            try:
+                p = subprocess.run(cmd, stdout=tf, stderr=subprocess.STDOUT, timeout=lim["wall_s"])
+                rc = p.returncode
+            except subprocess.TimeoutExpired:
+                sh(["docker", "kill", name]); rc, timed_out = None, True
+    finally:
+        # the proxy container and the internal network are removed whatever happened above (AUDIT_02, 8.2 (b))
+        if proxy:
+            try:
+                log = sh(["docker", "logs", proxy])
+                (run_dir / "proxy.log").write_text(log.stdout + log.stderr)
+            finally:
+                sh(["docker", "rm", "-f", proxy]); sh(["docker", "network", "rm", net])
     wall = round(time.time() - t0, 1)
     if proxy:
-        (run_dir / "proxy.log").write_text(sh(["docker", "logs", proxy]).stdout + sh(["docker", "logs", proxy]).stderr)
-        sh(["docker", "rm", "-f", proxy]); sh(["docker", "network", "rm", net])
-        rec["proxy_log"] = str((run_dir / "proxy.log").relative_to(run_dir))
+        rec["proxy_log"] = "proxy.log"
+        import re as _re
+        plog = (run_dir / "proxy.log").read_text()
+        rec["proxy_bytes"] = dict(up=sum(int(x) for x in _re.findall(r"bytes_up=(\d+)", plog)), down=sum(int(x) for x in _re.findall(r"bytes_down=(\d+)", plog)),
+                                  allowed_connections=len(_re.findall(r" ALLOW ", plog)), denied_requests=len(_re.findall(r" DENY ", plog)),
+                                  note="measured by the organiser's proxy; the independent measure of traffic to the model API")
     transcript = tpath.read_text(errors="replace")
     usage = ad.parse_usage(transcript)
     usd, basis = (0.0, "dummy agent: no model was called") if ad.dummy else cost(usage, setup)
     notes, have = collect(ws, run_dir / "submission")
-    rec.update(wall_s=wall, agent_exit_status=rc, agent_timed_out=timed_out, usage=usage, cost_usd=usd, cost_basis=basis,
+    rec.update(wall_s=wall, agent_exit_status=rc, agent_timed_out=timed_out, usage=usage, usage_source="agent-reported (transcript)", cost_usd=usd, cost_basis=basis,
                transcript=str(tpath.relative_to(run_dir)), transcript_sha256=hashlib.sha256(transcript.encode()).hexdigest(),
                submission_notes=notes, submission_present=have)
     if rc in (125, 126, 127):

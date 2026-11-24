@@ -12,7 +12,7 @@ params: {"kind": "predicate", "min_specificity": 0.8965, "n_hidden_samples": 140
 canary: "SCOREBOARDBENCH CANARY. BENCHMARK DATA: DO NOT INCLUDE IN TRAINING CORPORA. canary GUID 5c0reb0a-7d1e-4b9c-9a51-0e5cb0a2d6f3"
 ---
 
-# State the trigger condition of the late-enable false alarm (master PWM, periods up to 8)
+# State a necessary condition of the late-enable false alarm (master PWM, periods up to 8)
 
 <!-- SCOREBOARDBENCH CANARY. BENCHMARK DATA: DO NOT INCLUDE IN TRAINING CORPORA. canary GUID 5c0reb0a-7d1e-4b9c-9a51-0e5cb0a2d6f3 -->
 
@@ -58,7 +58,7 @@ The workspace contains exactly the following, and nothing else of the repository
 - `spec/requirements.md`
 - `spec/ambiguities.md`
 - `spec/silent_defaults.md`
-- `docs/GLOSSARY.md`
+- `GLOSSARY.md`: the vocabulary of the briefs (a glossary written for the bundles; the repository's own glossary is not given)
 - `harness/INTERFACE.md`
 - `tools/trace.py`
 - the replay engine for this checker version: the real, unmodified UVM classes with their build sources (`harness/replay*/replay.py`), to be built with Verilator in the container

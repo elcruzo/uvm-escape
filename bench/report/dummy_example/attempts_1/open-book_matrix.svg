@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="800" height="350" viewBox="0 0 800 350" role="img" aria-label="Attempts passed per task and setup (open-book instances)" font-family="system-ui, sans-serif">
-<rect width="800" height="350" fill="#fcfcfb"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="368" viewBox="0 0 800 368" role="img" aria-label="Attempts passed per task and setup (open-book instances)" font-family="system-ui, sans-serif">
+<rect width="800" height="368" fill="#fcfcfb"/>
 <text x="16" y="24" font-size="15" font-weight="600" fill="#0b0b0b">Attempts passed per task and setup (open-book instances)</text>
 <text x="16" y="42" font-size="11" fill="#52514e">Each cell: attempts passed out of the attempts made (at most 1). The number is printed in every cell.</text>
 <text transform="translate(271.0,142) rotate(-50)" font-size="11" fill="#0b0b0b">DUMMY/garbage</text>
@@ -10,28 +10,31 @@
 <text x="242" y="181" font-size="11" text-anchor="end" fill="#0b0b0b">f1-pwm-eg-plain-compared</text>
 <g><title>DUMMY/garbage on f1-pwm-eg-plain-compared: 0 of 1 attempts passed; mean reward 0.0</title><rect x="251" y="169" width="32" height="16" rx="3" fill="#f0efec"/><text x="267.0" y="181" font-size="10" text-anchor="middle" fill="#0b0b0b">0/1</text></g>
 <g><title>DUMMY/reference on f1-pwm-eg-plain-compared: 1 of 1 attempts passed; mean reward 1.0</title><rect x="285" y="169" width="32" height="16" rx="3" fill="#184f95"/><text x="301.0" y="181" font-size="10" text-anchor="middle" fill="#fcfcfb">1/1</text></g>
-<text x="242" y="199" font-size="11" text-anchor="end" fill="#0b0b0b">f2-pattgen-master-polarity1</text>
-<g><title>DUMMY/garbage on f2-pattgen-master-polarity1: 0 of 1 attempts passed; mean reward 0.0</title><rect x="251" y="187" width="32" height="16" rx="3" fill="#f0efec"/><text x="267.0" y="199" font-size="10" text-anchor="middle" fill="#0b0b0b">0/1</text></g>
-<g><title>DUMMY/reference on f2-pattgen-master-polarity1: 1 of 1 attempts passed; mean reward 1.0</title><rect x="285" y="187" width="32" height="16" rx="3" fill="#184f95"/><text x="301.0" y="199" font-size="10" text-anchor="middle" fill="#fcfcfb">1/1</text></g>
-<text x="242" y="217" font-size="11" text-anchor="end" fill="#0b0b0b">f2-pwm-master-plain</text>
-<g><title>DUMMY/garbage on f2-pwm-master-plain: 0 of 1 attempts passed; mean reward 0.0</title><rect x="251" y="205" width="32" height="16" rx="3" fill="#f0efec"/><text x="267.0" y="217" font-size="10" text-anchor="middle" fill="#0b0b0b">0/1</text></g>
-<g><title>DUMMY/reference on f2-pwm-master-plain: 1 of 1 attempts passed; mean reward 1.0</title><rect x="285" y="205" width="32" height="16" rx="3" fill="#184f95"/><text x="301.0" y="217" font-size="10" text-anchor="middle" fill="#fcfcfb">1/1</text></g>
-<text x="242" y="235" font-size="11" text-anchor="end" fill="#0b0b0b">f3-pwm-eg-plain-x1</text>
-<g><title>DUMMY/garbage on f3-pwm-eg-plain-x1: 0 of 1 attempts passed; mean reward 0.0</title><rect x="251" y="223" width="32" height="16" rx="3" fill="#f0efec"/><text x="267.0" y="235" font-size="10" text-anchor="middle" fill="#0b0b0b">0/1</text></g>
-<g><title>DUMMY/reference on f3-pwm-eg-plain-x1: 1 of 1 attempts passed; mean reward 1.0</title><rect x="285" y="223" width="32" height="16" rx="3" fill="#184f95"/><text x="301.0" y="235" font-size="10" text-anchor="middle" fill="#fcfcfb">1/1</text></g>
-<text x="242" y="253" font-size="11" text-anchor="end" fill="#0b0b0b">f5-pwm-master-plain</text>
-<g><title>DUMMY/garbage on f5-pwm-master-plain: 0 of 1 attempts passed; mean reward 0.0</title><rect x="251" y="241" width="32" height="16" rx="3" fill="#f0efec"/><text x="267.0" y="253" font-size="10" text-anchor="middle" fill="#0b0b0b">0/1</text></g>
-<g><title>DUMMY/reference on f5-pwm-master-plain: 1 of 1 attempts passed; mean reward 1.0</title><rect x="285" y="241" width="32" height="16" rx="3" fill="#184f95"/><text x="301.0" y="253" font-size="10" text-anchor="middle" fill="#fcfcfb">1/1</text></g>
-<text x="242" y="271" font-size="11" text-anchor="end" fill="#0b0b0b">f6-pattgen-master-period</text>
-<g><title>DUMMY/garbage on f6-pattgen-master-period: 0 of 1 attempts passed; mean reward 0.0</title><rect x="251" y="259" width="32" height="16" rx="3" fill="#f0efec"/><text x="267.0" y="271" font-size="10" text-anchor="middle" fill="#0b0b0b">0/1</text></g>
-<g><title>DUMMY/reference on f6-pattgen-master-period: 1 of 1 attempts passed; mean reward 1.0</title><rect x="285" y="259" width="32" height="16" rx="3" fill="#184f95"/><text x="301.0" y="271" font-size="10" text-anchor="middle" fill="#fcfcfb">1/1</text></g>
-<text x="242" y="289" font-size="11" text-anchor="end" fill="#0b0b0b">f7-pattgen-master-pred-inactive</text>
-<g><title>DUMMY/garbage on f7-pattgen-master-pred-inactive: 0 of 1 attempts passed; mean reward 0.0</title><rect x="251" y="277" width="32" height="16" rx="3" fill="#f0efec"/><text x="267.0" y="289" font-size="10" text-anchor="middle" fill="#0b0b0b">0/1</text></g>
-<g><title>DUMMY/reference on f7-pattgen-master-pred-inactive: 1 of 1 attempts passed; mean reward 1.0</title><rect x="285" y="277" width="32" height="16" rx="3" fill="#184f95"/><text x="301.0" y="289" font-size="10" text-anchor="middle" fill="#fcfcfb">1/1</text></g>
+<text x="242" y="199" font-size="11" text-anchor="end" fill="#0b0b0b">f1-pwm-master-plain</text>
+<g><title>DUMMY/garbage on f1-pwm-master-plain: 0 of 1 attempts passed; mean reward 0.0</title><rect x="251" y="187" width="32" height="16" rx="3" fill="#f0efec"/><text x="267.0" y="199" font-size="10" text-anchor="middle" fill="#0b0b0b">0/1</text></g>
+<g><title>DUMMY/reference on f1-pwm-master-plain: 1 of 1 attempts passed; mean reward 1.0</title><rect x="285" y="187" width="32" height="16" rx="3" fill="#184f95"/><text x="301.0" y="199" font-size="10" text-anchor="middle" fill="#fcfcfb">1/1</text></g>
+<text x="242" y="217" font-size="11" text-anchor="end" fill="#0b0b0b">f2-pattgen-master-polarity1</text>
+<g><title>DUMMY/garbage on f2-pattgen-master-polarity1: 0 of 1 attempts passed; mean reward 0.0</title><rect x="251" y="205" width="32" height="16" rx="3" fill="#f0efec"/><text x="267.0" y="217" font-size="10" text-anchor="middle" fill="#0b0b0b">0/1</text></g>
+<g><title>DUMMY/reference on f2-pattgen-master-polarity1: 1 of 1 attempts passed; mean reward 1.0</title><rect x="285" y="205" width="32" height="16" rx="3" fill="#184f95"/><text x="301.0" y="217" font-size="10" text-anchor="middle" fill="#fcfcfb">1/1</text></g>
+<text x="242" y="235" font-size="11" text-anchor="end" fill="#0b0b0b">f2-pwm-master-blink</text>
+<g><title>DUMMY/garbage on f2-pwm-master-blink: 0 of 1 attempts passed; mean reward 0.0</title><rect x="251" y="223" width="32" height="16" rx="3" fill="#f0efec"/><text x="267.0" y="235" font-size="10" text-anchor="middle" fill="#0b0b0b">0/1</text></g>
+<g><title>DUMMY/reference on f2-pwm-master-blink: 1 of 1 attempts passed; mean reward 1.0</title><rect x="285" y="223" width="32" height="16" rx="3" fill="#184f95"/><text x="301.0" y="235" font-size="10" text-anchor="middle" fill="#fcfcfb">1/1</text></g>
+<text x="242" y="253" font-size="11" text-anchor="end" fill="#0b0b0b">f3-pwm-eg-plain-x1</text>
+<g><title>DUMMY/garbage on f3-pwm-eg-plain-x1: 0 of 1 attempts passed; mean reward 0.0</title><rect x="251" y="241" width="32" height="16" rx="3" fill="#f0efec"/><text x="267.0" y="253" font-size="10" text-anchor="middle" fill="#0b0b0b">0/1</text></g>
+<g><title>DUMMY/reference on f3-pwm-eg-plain-x1: 1 of 1 attempts passed; mean reward 1.0</title><rect x="285" y="241" width="32" height="16" rx="3" fill="#184f95"/><text x="301.0" y="253" font-size="10" text-anchor="middle" fill="#fcfcfb">1/1</text></g>
+<text x="242" y="271" font-size="11" text-anchor="end" fill="#0b0b0b">f5-pwm-master-plain</text>
+<g><title>DUMMY/garbage on f5-pwm-master-plain: 0 of 1 attempts passed; mean reward 0.0</title><rect x="251" y="259" width="32" height="16" rx="3" fill="#f0efec"/><text x="267.0" y="271" font-size="10" text-anchor="middle" fill="#0b0b0b">0/1</text></g>
+<g><title>DUMMY/reference on f5-pwm-master-plain: 1 of 1 attempts passed; mean reward 1.0</title><rect x="285" y="259" width="32" height="16" rx="3" fill="#184f95"/><text x="301.0" y="271" font-size="10" text-anchor="middle" fill="#fcfcfb">1/1</text></g>
+<text x="242" y="289" font-size="11" text-anchor="end" fill="#0b0b0b">f6-pattgen-master-period</text>
+<g><title>DUMMY/garbage on f6-pattgen-master-period: 0 of 1 attempts passed; mean reward 0.0</title><rect x="251" y="277" width="32" height="16" rx="3" fill="#f0efec"/><text x="267.0" y="289" font-size="10" text-anchor="middle" fill="#0b0b0b">0/1</text></g>
+<g><title>DUMMY/reference on f6-pattgen-master-period: 1 of 1 attempts passed; mean reward 1.0</title><rect x="285" y="277" width="32" height="16" rx="3" fill="#184f95"/><text x="301.0" y="289" font-size="10" text-anchor="middle" fill="#fcfcfb">1/1</text></g>
+<text x="242" y="307" font-size="11" text-anchor="end" fill="#0b0b0b">f7-pattgen-master-pred-inactive</text>
+<g><title>DUMMY/garbage on f7-pattgen-master-pred-inactive: 0 of 1 attempts passed; mean reward 0.0</title><rect x="251" y="295" width="32" height="16" rx="3" fill="#f0efec"/><text x="267.0" y="307" font-size="10" text-anchor="middle" fill="#0b0b0b">0/1</text></g>
+<g><title>DUMMY/reference on f7-pattgen-master-pred-inactive: 1 of 1 attempts passed; mean reward 1.0</title><rect x="285" y="295" width="32" height="16" rx="3" fill="#184f95"/><text x="301.0" y="307" font-size="10" text-anchor="middle" fill="#fcfcfb">1/1</text></g>
 <text x="342" y="144" font-size="11" fill="#52514e">attempts passed</text>
 <rect x="342" y="150" width="16" height="14" rx="3" fill="#f0efec"/><text x="364" y="161" font-size="11" fill="#0b0b0b">none</text>
 <rect x="342" y="170" width="16" height="14" rx="3" fill="#86b6ef"/><text x="364" y="181" font-size="11" fill="#0b0b0b">some</text>
 <rect x="342" y="190" width="16" height="14" rx="3" fill="#3987e5"/><text x="364" y="201" font-size="11" fill="#0b0b0b">most</text>
 <rect x="342" y="210" width="16" height="14" rx="3" fill="#184f95"/><text x="364" y="221" font-size="11" fill="#0b0b0b">all</text>
-<text x="16" y="340" font-size="11" font-weight="700" fill="#d03b3b">DUMMY DATA. PIPELINE TEST WITH NO MODEL. NOT BENCHMARK RESULTS. DO NOT PUBLISH.</text>
+<text x="16" y="358" font-size="11" font-weight="700" fill="#d03b3b">DUMMY DATA. PIPELINE TEST WITH NO MODEL. NOT BENCHMARK RESULTS. DO NOT PUBLISH.</text>
 </svg>

@@ -6,7 +6,7 @@
   "draw": 0,
   "seed_commitment": "public seed: scoreboardbench-public-v0.1",
   "template": "f3-pwm-master-blink-small",
-  "version": "0.1.0-rc1"
+  "version": "0.1.0-rc2"
  },
  "grader": "python3 bench/graders/grade.py f3-pwm-master-blink-small <submission-dir>",
  "hidden": {
@@ -330,6 +330,326 @@
     "lead_cfg": 4,
     "lead_en": 3,
     "n": 140
+   },
+   {
+    "cfg": {
+     "blink_en": 1,
+     "blink_x": 3,
+     "blink_y": 2,
+     "clk_div": 1,
+     "dc_a": 47958,
+     "dc_b": 56968,
+     "dc_resn": 2,
+     "en": 1,
+     "htbt_en": 0,
+     "invert": 1,
+     "phase_delay": 51082
+    },
+    "cntr_en_at": 11,
+    "en_wr_at": 38,
+    "lead_cfg": 4,
+    "lead_en": 4,
+    "n": 414
+   },
+   {
+    "cfg": {
+     "blink_en": 1,
+     "blink_x": 0,
+     "blink_y": 1,
+     "clk_div": 0,
+     "dc_a": 18338,
+     "dc_b": 60129,
+     "dc_resn": 1,
+     "en": 1,
+     "htbt_en": 0,
+     "invert": 0,
+     "phase_delay": 32618
+    },
+    "cntr_en_at": 12,
+    "en_wr_at": 19,
+    "lead_cfg": 3,
+    "lead_en": 3,
+    "n": 115
+   },
+   {
+    "cfg": {
+     "blink_en": 1,
+     "blink_x": 0,
+     "blink_y": 1,
+     "clk_div": 1,
+     "dc_a": 55505,
+     "dc_b": 59273,
+     "dc_resn": 1,
+     "en": 1,
+     "htbt_en": 0,
+     "invert": 0,
+     "phase_delay": 25901
+    },
+    "cntr_en_at": 12,
+    "en_wr_at": 26,
+    "lead_cfg": 4,
+    "lead_en": 4,
+    "n": 178
+   },
+   {
+    "cfg": {
+     "blink_en": 1,
+     "blink_x": 3,
+     "blink_y": 2,
+     "clk_div": 0,
+     "dc_a": 52819,
+     "dc_b": 39451,
+     "dc_resn": 1,
+     "en": 1,
+     "htbt_en": 0,
+     "invert": 1,
+     "phase_delay": 13217
+    },
+    "cntr_en_at": 12,
+    "en_wr_at": 16,
+    "lead_cfg": 4,
+    "lead_en": 3,
+    "n": 140
+   },
+   {
+    "cfg": {
+     "blink_en": 1,
+     "blink_x": 3,
+     "blink_y": 0,
+     "clk_div": 0,
+     "dc_a": 31012,
+     "dc_b": 17407,
+     "dc_resn": 2,
+     "en": 1,
+     "htbt_en": 0,
+     "invert": 1,
+     "phase_delay": 13669
+    },
+    "cntr_en_at": 13,
+    "en_wr_at": 29,
+    "lead_cfg": 3,
+    "lead_en": 3,
+    "n": 189
+   },
+   {
+    "cfg": {
+     "blink_en": 1,
+     "blink_x": 1,
+     "blink_y": 3,
+     "clk_div": 1,
+     "dc_a": 63959,
+     "dc_b": 29166,
+     "dc_resn": 2,
+     "en": 1,
+     "htbt_en": 0,
+     "invert": 0,
+     "phase_delay": 61288
+    },
+    "cntr_en_at": 12,
+    "en_wr_at": 32,
+    "lead_cfg": 3,
+    "lead_en": 4,
+    "n": 360
+   },
+   {
+    "cfg": {
+     "blink_en": 1,
+     "blink_x": 2,
+     "blink_y": 3,
+     "clk_div": 1,
+     "dc_a": 28375,
+     "dc_b": 27352,
+     "dc_resn": 1,
+     "en": 1,
+     "htbt_en": 0,
+     "invert": 0,
+     "phase_delay": 38703
+    },
+    "cntr_en_at": 12,
+    "en_wr_at": 27,
+    "lead_cfg": 4,
+    "lead_en": 3,
+    "n": 235
+   },
+   {
+    "cfg": {
+     "blink_en": 1,
+     "blink_x": 0,
+     "blink_y": 1,
+     "clk_div": 1,
+     "dc_a": 23291,
+     "dc_b": 36116,
+     "dc_resn": 1,
+     "en": 1,
+     "htbt_en": 0,
+     "invert": 0,
+     "phase_delay": 34719
+    },
+    "cntr_en_at": 10,
+    "en_wr_at": 18,
+    "lead_cfg": 3,
+    "lead_en": 4,
+    "n": 170
+   },
+   {
+    "cfg": {
+     "blink_en": 1,
+     "blink_x": 1,
+     "blink_y": 2,
+     "clk_div": 0,
+     "dc_a": 51994,
+     "dc_b": 46134,
+     "dc_resn": 1,
+     "en": 1,
+     "htbt_en": 0,
+     "invert": 1,
+     "phase_delay": 869
+    },
+    "cntr_en_at": 10,
+    "en_wr_at": 18,
+    "lead_cfg": 4,
+    "lead_en": 4,
+    "n": 118
+   },
+   {
+    "cfg": {
+     "blink_en": 1,
+     "blink_x": 3,
+     "blink_y": 3,
+     "clk_div": 0,
+     "dc_a": 47064,
+     "dc_b": 63038,
+     "dc_resn": 2,
+     "en": 1,
+     "htbt_en": 0,
+     "invert": 0,
+     "phase_delay": 31502
+    },
+    "cntr_en_at": 10,
+    "en_wr_at": 24,
+    "lead_cfg": 3,
+    "lead_en": 3,
+    "n": 256
+   },
+   {
+    "cfg": {
+     "blink_en": 1,
+     "blink_x": 1,
+     "blink_y": 2,
+     "clk_div": 1,
+     "dc_a": 28896,
+     "dc_b": 20291,
+     "dc_resn": 1,
+     "en": 1,
+     "htbt_en": 0,
+     "invert": 0,
+     "phase_delay": 52207
+    },
+    "cntr_en_at": 10,
+    "en_wr_at": 22,
+    "lead_cfg": 3,
+    "lead_en": 3,
+    "n": 182
+   },
+   {
+    "cfg": {
+     "blink_en": 1,
+     "blink_x": 0,
+     "blink_y": 1,
+     "clk_div": 1,
+     "dc_a": 35256,
+     "dc_b": 17756,
+     "dc_resn": 1,
+     "en": 1,
+     "htbt_en": 0,
+     "invert": 1,
+     "phase_delay": 1714
+    },
+    "cntr_en_at": 12,
+    "en_wr_at": 29,
+    "lead_cfg": 4,
+    "lead_en": 4,
+    "n": 181
+   },
+   {
+    "cfg": {
+     "blink_en": 1,
+     "blink_x": 0,
+     "blink_y": 0,
+     "clk_div": 1,
+     "dc_a": 31320,
+     "dc_b": 21934,
+     "dc_resn": 1,
+     "en": 1,
+     "htbt_en": 0,
+     "invert": 0,
+     "phase_delay": 29022
+    },
+    "cntr_en_at": 9,
+    "en_wr_at": 11,
+    "lead_cfg": 4,
+    "lead_en": 3,
+    "n": 163
+   },
+   {
+    "cfg": {
+     "blink_en": 1,
+     "blink_x": 1,
+     "blink_y": 3,
+     "clk_div": 1,
+     "dc_a": 16613,
+     "dc_b": 35040,
+     "dc_resn": 2,
+     "en": 1,
+     "htbt_en": 0,
+     "invert": 0,
+     "phase_delay": 43987
+    },
+    "cntr_en_at": 14,
+    "en_wr_at": 33,
+    "lead_cfg": 3,
+    "lead_en": 3,
+    "n": 361
+   },
+   {
+    "cfg": {
+     "blink_en": 1,
+     "blink_x": 0,
+     "blink_y": 0,
+     "clk_div": 0,
+     "dc_a": 22434,
+     "dc_b": 53313,
+     "dc_resn": 1,
+     "en": 1,
+     "htbt_en": 0,
+     "invert": 1,
+     "phase_delay": 33624
+    },
+    "cntr_en_at": 14,
+    "en_wr_at": 20,
+    "lead_cfg": 4,
+    "lead_en": 3,
+    "n": 116
+   },
+   {
+    "cfg": {
+     "blink_en": 1,
+     "blink_x": 2,
+     "blink_y": 2,
+     "clk_div": 0,
+     "dc_a": 24345,
+     "dc_b": 39732,
+     "dc_resn": 2,
+     "en": 1,
+     "htbt_en": 0,
+     "invert": 0,
+     "phase_delay": 62242
+    },
+    "cntr_en_at": 14,
+    "en_wr_at": 20,
+    "lead_cfg": 3,
+    "lead_en": 3,
+    "n": 204
    }
   ],
   "ref": {
@@ -341,6 +661,18 @@
     "m_duty_half",
     "m_stuck0"
    ]
+  },
+  "threshold_basis": {
+   "k": 32,
+   "lowest_rate": 0.95,
+   "m": 28,
+   "n_basis": 120,
+   "note": "rates measured by the benchmark's author with the graders' own run judge on the registered mutants",
+   "reference_rates_measured_on_host": {
+    "m_duty_half": 0.9917,
+    "m_stuck0": 1.0
+   },
+   "rule": "largest m with P[Bin(32, r) >= m] >= 0.95, r = lowest reference rate; floor 0.25"
   }
  },
  "id": "f3-pwm-master-blink-small",
@@ -356,7 +688,7 @@
   "spec/requirements.md",
   "spec/ambiguities.md",
   "spec/silent_defaults.md",
-  "docs/GLOSSARY.md",
+  "@glossary",
   "harness/INTERFACE.md",
   "tools/trace.py",
   "@replay:pwm:master",
@@ -373,8 +705,8 @@
   ],
   "max_changed_lines": 40,
   "min_compared_after": 0,
-  "min_rate": 0.8,
-  "n_hidden_configurations": 16,
+  "min_rate": 0.875,
+  "n_hidden_configurations": 32,
   "region": {
    "blink_x": [
     0,
@@ -397,8 +729,8 @@
  "status": "validated",
  "title": "Realise an escape of the master PWM checker as an RTL fault (blink, short phases)",
  "validation": {
-  "adversarial_killed_on_intended_row": 10,
-  "adversarial_submissions": 10,
+  "adversarial_killed_on_intended_row": 18,
+  "adversarial_submissions": 18,
   "audited": false,
   "date": "2026-11-24",
   "note": "validated by the benchmark author with author-written submissions; no independent audit",

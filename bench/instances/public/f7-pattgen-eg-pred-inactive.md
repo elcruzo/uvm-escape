@@ -58,7 +58,7 @@ The workspace contains exactly the following, and nothing else of the repository
 - `spec_pattgen/requirements.md`
 - `spec_pattgen/ambiguities.md`
 - `spec_pattgen/silent_defaults.md`
-- `docs/GLOSSARY.md`
+- `GLOSSARY.md`: the vocabulary of the briefs (a glossary written for the bundles; the repository's own glossary is not given)
 - `harness/pattgen/INTERFACE.md`
 - `tools/pattgen_trace.py`
 - the replay engine for this checker version: the real, unmodified UVM classes with their build sources (`harness/replay*/replay.py`), to be built with Verilator in the container

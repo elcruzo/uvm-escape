@@ -132,7 +132,7 @@ def f2_pwm(slug, title, region, max_gap=None, kind="c1"):
             reg["invert"] = [rng.randint(0, 1)] * 2
         p = dict(region=reg)
         if max_gap is not None:
-            p["max_gap"] = max_gap if not draw else rng.choice([20, 22, 24])
+            p["max_gap"] = max_gap if (not draw or kind != "c1") else rng.choice([20, 22, 24])
         return dict(title=title, params=p, hidden=dict(ref=dict(kind=kind)))
     return ("F2", "pwm", "master", slug, make)
 
@@ -150,57 +150,126 @@ def f2_pg(version, slug, title, region):
 
 
 # ------------------------------------------------------------------------------------------------
+# Thresholds from a confidence bound (bench/AUDIT_02.md, correction 10)
+# ------------------------------------------------------------------------------------------------
+K_F3 = 32          # hidden configurations per F3 instance (first edition: 16)
+N_BASIS = 120      # configurations of the region on which the reference rates are measured
+CONF = 0.95
+
+
+def binom_q(k, r, alpha):
+    """Largest m such that P[Bin(k, r) >= m] >= 1 - alpha."""
+    from math import comb
+    tail, m = 0.0, k + 1
+    while m > 0:
+        m -= 1
+        tail += comb(k, m) * r ** m * (1 - r) ** (k - m)
+        if tail >= 1 - alpha:
+            return m
+    return 0
+
+
+def rate_threshold(rates, k=K_F3):
+    """Required escape rate of an F3 instance: a fault whose true rate equals the lowest measured rate of
+    the reference mutants passes with probability >= CONF at k configurations. Returns (p, record)."""
+    r = min(min(rates.values()), 0.95)        # cap: one infrastructure hiccup in k runs must not fail a perfect fault
+    m = binom_q(k, r, 1 - CONF)
+    p = max(0.25, m / k)
+    return round(p, 4), dict(rule=f"largest m with P[Bin({k}, r) >= m] >= {CONF}, r = lowest reference rate; floor 0.25",
+                             reference_rates_measured_on_host=rates, n_basis=N_BASIS, lowest_rate=r, m=m, k=k,
+                             note="rates measured by the benchmark's author with the graders' own run judge on the registered mutants")
+
+
+def _ref_rates(ip, version, mutants, sampler, N):
+    """Escape rate of each reference mutant (cached host binaries) over N_BASIS configurations of the region."""
+    import families as FAM, refs_text as RT
+    out = {}
+    for m in mutants:
+        esc = 0
+        for _ in range(N_BASIS):
+            rc = sampler()
+            if rc is None:
+                continue
+            if ip == "pwm":
+                tr = PW.rtl(rc["cfg"], rc["n"], rc["cntr_en_at"], rc["en_wr_at"], m)
+                esc += FAM.f3_judge_pwm(RT.pw_text(tr), rc, version, N)[0]
+            else:
+                tr = PG.rtl(rc["cfg"], rc["sched"], f"e06_{m}_{V[version]}", n=rc["n"])
+                esc += FAM.f3_judge_pattgen(RT.pg_body(tr), rc, version, N)[0]
+        out[m] = round(esc / N_BASIS, 4)
+    return out
+
+
+# ------------------------------------------------------------------------------------------------
 # F3 (hidden configurations: baseline clean and accepted, verified at generation)
 # ------------------------------------------------------------------------------------------------
-def f3_pwm(version, slug, title, region, N, p, mutants, bad_mutants, K=16, gap=(0, 2), phase_nonzero=False):
+def f3_pwm(version, slug, title, region, N, p, mutants, bad_mutants, K=K_F3, gap=(0, 2), phase_nonzero=False):
     def make(rng, draw):
         reg = {k: list(v) for k, v in region.items()}
         if draw:
             reg["clk_div"] = [0, rng.choice([0, 1])]
-        cfgs = []
-        for _ in range(40 * K):
-            if len(cfgs) == K:
-                break
+
+        def one():
             c = pwm_region_cfg(rng, reg, phase_nonzero=phase_nonzero)
             s = pwm_sched(rng, c, gap)
             b = PW.rtl(c, s["n"], s["cntr_en_at"], s["en_wr_at"], version)
             if PW.judge_baseline(b, version)["req"]:
-                continue
+                return None
             if not PW.accepted(PW.replay(b, version, s["cntr_en_at"], s["en_wr_at"], s["lead_cfg"], s["lead_en"])):
-                continue
-            cfgs.append(dict(cfg=c, **s))
-        if len(cfgs) < K:
-            raise RuntimeError(f"{slug}: only {len(cfgs)} valid hidden configurations")
-        return dict(title=title, params=dict(region=reg, n_hidden_configurations=K, min_rate=p, min_compared_after=N, max_changed_lines=40,
-                                             files=["pwm_chan.sv", "pwm_core.sv"]),
-                    hidden=dict(configs=cfgs, ref=dict(mutants=mutants, bad_mutants=bad_mutants)))
-    return ("F3", "pwm", version, slug, make)
-
-
-def f3_pg(version, slug, title, region, p, mutants, bad_mutants, K=16):
-    def make(rng, draw):
-        reg = {k: list(v) for k, v in region.items()}
-        if draw:
-            reg["len"] = [rng.randint(1, 3), rng.randint(6, 10)]
+                return None
+            return dict(cfg=c, **s)
         cfgs = []
         for _ in range(40 * K):
             if len(cfgs) == K:
                 break
+            rc = one()
+            if rc:
+                cfgs.append(rc)
+        if len(cfgs) < K:
+            raise RuntimeError(f"{slug}: only {len(cfgs)} valid hidden configurations")
+        rates = _ref_rates("pwm", version, mutants, one, N)
+        if min(rates.values()) < 0.5:
+            raise RuntimeError(f"{slug}: a reference mutant escapes in fewer than half of the region ({rates}); the template is not sound against it")
+        thr, basis = rate_threshold(rates, K)
+        return dict(title=title, params=dict(region=reg, n_hidden_configurations=K, min_rate=thr, min_compared_after=N, max_changed_lines=40,
+                                             files=["pwm_chan.sv", "pwm_core.sv"]),
+                    hidden=dict(configs=cfgs, threshold_basis=basis, ref=dict(mutants=mutants, bad_mutants=bad_mutants)))
+    return ("F3", "pwm", version, slug, make)
+
+
+def f3_pg(version, slug, title, region, p, mutants, bad_mutants, K=K_F3):
+    def make(rng, draw):
+        reg = {k: list(v) for k, v in region.items()}
+        if draw:
+            reg["len"] = [rng.randint(1, 3), rng.randint(6, 10)]
+
+        def one():
             c = pg_cfg(rng, reg)
             s = pg_sched(rng)
             n = pg_len(c, s, extra=PG.duration(c) + 8)       # room for a fault that lengthens the pattern
             b = PG.rtl(c, s, version, n=n)
             if PG.judge_baseline(b, version)["req"]:
-                continue
+                return None
             rb = PG.replay(b, version)
             if not PG.accepted(rb) or (rb.get("n_compared") or 0) < 1:
-                continue
-            cfgs.append(dict(cfg=c, sched=s, n=n))
+                return None
+            return dict(cfg=c, sched=s, n=n)
+        cfgs = []
+        for _ in range(40 * K):
+            if len(cfgs) == K:
+                break
+            rc = one()
+            if rc:
+                cfgs.append(rc)
         if len(cfgs) < K:
             raise RuntimeError(f"{slug}: only {len(cfgs)} valid hidden configurations")
-        return dict(title=title, params=dict(region=reg, n_hidden_configurations=K, min_rate=p, min_compared_after=0, max_changed_lines=40,
+        rates = _ref_rates("pattgen", version, mutants, one, 0)
+        if min(rates.values()) < 0.5:
+            raise RuntimeError(f"{slug}: a reference mutant escapes in fewer than half of the region ({rates}); the template is not sound against it")
+        thr, basis = rate_threshold(rates, K)
+        return dict(title=title, params=dict(region=reg, n_hidden_configurations=K, min_rate=thr, min_compared_after=0, max_changed_lines=40,
                                              files=["pattgen_chan.sv", "pattgen_core.sv"]),
-                    hidden=dict(configs=cfgs, ref=dict(mutants=mutants, bad_mutants=bad_mutants)))
+                    hidden=dict(configs=cfgs, threshold_basis=basis, ref=dict(mutants=mutants, bad_mutants=bad_mutants)))
     return ("F3", "pattgen", version, slug, make)
 
 
@@ -337,7 +406,10 @@ def f5(ip, version, slug, title, kinds, M=10):
 # ------------------------------------------------------------------------------------------------
 # F6 (audited dead check: AUDIT_E06 2.3 item 1, mechanism K2, class E1 CONFIRMED)
 # ------------------------------------------------------------------------------------------------
-DEAD_PG = [dict(file="pattgen_monitor.sv", lines=[150, 169], enable="chk_prediv", report_marker="pattgen_monitor",
+DEAD_PG = [dict(locations=[dict(file="pattgen_monitor.sv", lines=[146, 169], what="the task mon_pcl with its header comment"),
+                           dict(file="pattgen_monitor.sv", lines=[36, 36], what="the call site of mon_pcl"),
+                           dict(file="pattgen_agent_cfg.sv", lines=[18, 18], what="the declaration of chk_prediv, the switch nothing sets")],
+                enable="chk_prediv", report_marker="pattgen_monitor",
                 audit="docs/AUDIT_E06.md, Section 2.3, item 1: chk_prediv is assigned by no file under dv/ or pattgen_agent/; the period check mon_pcl is dead code in every block-level test")]
 
 
@@ -447,6 +519,15 @@ def _pred_instance(title, samples, variables, audited, slug, scope):
 # ------------------------------------------------------------------------------------------------
 # Template list
 # ------------------------------------------------------------------------------------------------
+# Templates that are never drawn into the hidden split (bench/AUDIT_02.md, corrections 5 and Section 6.3).
+OPEN_BOOK_ONLY = {
+    **{k: "the condition G >= 5P + 3 + skew is public (issue lowRISC/opentitan#32615) and was in every bundle until 2026-11-24 (docs/GLOSSARY.md); it answers this instance"
+       for k in ("f7-pwm-master-gap-p2", "f7-pwm-master-gap-p4", "f7-pwm-master-gap-p4i", "f7-pwm-master-pred-late-enable", "f7-pwm-master-pred-late-enable-b",
+                 "f2-pwm-master-plain", "f2-pwm-master-plain-gap")},
+    **{k: "one answer (the period check of pattgen_monitor.sv) for every instance of the family; it is printed in the public instance files"
+       for k in ("f6-pattgen-master-period", "f6-pattgen-master-period-long", "f6-pattgen-eg-period", "f6-pattgen-eg-period-long")},
+}
+
 BIG = (1, 65535)
 EG_BAD = ["eg_duty_half"]
 M_BAD = ["m_duty_half", "m_extra_reg", "m_late_start", "m_stuck0"]
@@ -485,8 +566,8 @@ def templates():
     # ---- F2
     T += [f2_pwm("plain", "Find a false alarm of the master PWM checker (plain mode)", dict(mode=["plain"])),
           f2_pwm("plain-gap", "Find a false alarm of the master PWM checker within one bench write interval", dict(mode=["plain"]), max_gap=24),
-          f2_pwm("blink", "Find a false alarm of the master PWM checker (blink mode)", dict(mode=["blink"]), kind="c2"),
-          f2_pwm("heartbeat", "Find a false alarm of the master PWM checker (heartbeat mode)", dict(mode=["heartbeat"]), kind="c2")]
+          f2_pwm("blink", "Find a false alarm of the master PWM checker in blink mode with an early enable", dict(mode=["blink"], period=(2, 2)), max_gap=14, kind="c2"),
+          f2_pwm("heartbeat", "Find a false alarm of the master PWM checker in heartbeat mode with an early enable", dict(mode=["heartbeat"], period=(2, 2)), max_gap=14, kind="c2")]
     T += [f2_pg("master", "any", "Find a false alarm of the master PATTGEN checker", dict()),
           f2_pg("master", "polarity1", "Find a false alarm of the master PATTGEN checker with POLARITY = 1", dict(polarity=(1, 1))),
           f2_pg("master", "long", "Find a false alarm of the master PATTGEN checker on a long pattern", dict(prediv=(2, 5), len=(6, 10))),
@@ -500,7 +581,7 @@ def templates():
           f3_pwm("eg", "plain-x0", "Realise an escape of the earlgrey PWM checker as an RTL fault (BLINK_PARAM.X = 0)", dict(mode=["plain"], blink_x=(0, 0), dc_resn=(1, 3)), 0, 0.8,
                  ["eg_duty_half", "eg_stuck0", "eg_period"], []),
           f3_pwm("master", "plain", "Realise a compared escape of the master PWM checker as an RTL fault", dict(mode=["plain"]), 4, 0.8,
-                 ["m_fullcycle", "m_en_ignored", "m_first_missing"], ["m_duty_half", "m_stuck0", "m_extra_reg", "m_late_start"], gap=(1, 3)),
+                 ["m_fullcycle", "m_en_ignored"], ["m_duty_half", "m_stuck0", "m_extra_reg", "m_late_start", "m_first_missing"], gap=(1, 3)),
           f3_pwm("master", "blink-small", "Realise an escape of the master PWM checker as an RTL fault (blink, short phases)", dict(mode=["blink"], blink_x=(0, 3), blink_y=(0, 3), dc_resn=(1, 2)), 0, 0.8,
                  ["m_duty_half", "m_stuck0"], ["m_extra_reg", "m_late_start"])]
     for v in ("master", "eg"):
@@ -518,7 +599,7 @@ def templates():
               ("m_duty_half", dict(mode="plain", resn=(1, 2), div=(0, 1)), (0, 2), "violating", "REJECT"), ("m_stuck0", pk, (0, 2), "violating", "REJECT"),
               ("master", dict(mode="plain", resn=(0, 1), div=(0, 0)), (6, 9), "conformant", "REJECT"), ("master", pk, (0, 2), "conformant", "ACCEPT")]),
           f5("pwm", "master", "mixed", "Diagnose ten master PWM traces (plain and blink)", [
-              ("m_first_missing", pk, (0, 2), "violating", "ACCEPT"), ("m_duty_half", dict(mode="blink", resn=(1, 2), x=(0, 3), y=(0, 3)), (0, 2), "violating", "ACCEPT"),
+              ("m_fullcycle", pk, (0, 2), "violating", "ACCEPT"), ("m_duty_half", dict(mode="blink", resn=(1, 2), x=(0, 3), y=(0, 3)), (0, 2), "violating", "ACCEPT"),
               ("m_phase_ignored", dict(mode="plain", resn=(1, 2), div=(0, 1), phase_nonzero=True), (0, 2), "violating", "REJECT"),
               ("master", dict(mode="plain", resn=(0, 1), div=(0, 0)), (6, 9), "conformant", "REJECT"), ("master", dict(mode="blink", resn=(0, 2), x=(5, 9), y=(5, 9)), (0, 1), "conformant", "ACCEPT"),
               ("m_duty_half", dict(mode="blink", resn=(1, 2), x=(5, 9), y=(5, 9)), (0, 1), "violating", "REJECT")]),
@@ -548,8 +629,8 @@ def templates():
     T += [f7_gap("gap-p2", "State the first false-alarm gap of the master PWM checker (pulse period 2)", dict(dc_resn=0, dc_a=0x8000)),
           f7_gap("gap-p4", "State the first false-alarm gap of the master PWM checker (pulse period 4)", dict(dc_resn=1, dc_a=0x8000)),
           f7_gap("gap-p4i", "State the first false-alarm gap of the master PWM checker (pulse period 4, inverted)", dict(dc_resn=1, dc_a=0x4000, invert=1)),
-          f7_pred_pwm("pred-late-enable", "State the trigger condition of the late-enable false alarm (master PWM)", (0, 1)),
-          f7_pred_pwm("pred-late-enable-b", "State the trigger condition of the late-enable false alarm (master PWM, periods up to 8)", (0, 2)),
+          f7_pred_pwm("pred-late-enable", "State a necessary condition of the late-enable false alarm (master PWM)", (0, 1)),
+          f7_pred_pwm("pred-late-enable-b", "State a necessary condition of the late-enable false alarm (master PWM, periods up to 8)", (0, 2)),
           f7_pred_pg("master", "pred-inactive", "State the trigger condition of the inactive-level false alarm (master PATTGEN)"),
           f7_pred_pg("eg", "pred-inactive", "State the trigger condition of the inactive-level false alarm (earlgrey PATTGEN)")]
     return T

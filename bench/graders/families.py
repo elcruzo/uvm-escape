@@ -17,7 +17,7 @@ Rows, options) and adds rows. Nothing in a submission is taken on trust.
 from __future__ import annotations
 import difflib, hashlib, json, pathlib, tempfile
 
-from common import BENCH, ROOT, Refuse, Rows, load_manifest, read_submitted_text, is_int, plain_name
+from common import BENCH, ROOT, Refuse, Rows, load_manifest, read_submitted_text, is_int, as_int, plain_name
 import ip_pwm as PW
 import ip_pattgen as PG
 import predicate as PR
@@ -52,6 +52,10 @@ def f1_pwm(inst, sub, rows, opts):
     same = [tuple(c) for c in base.cycles] == [tuple(c) for c in tr.cycles]
     rows.add("baseline_rtl_spec_clean", not jb["req"],
              dict(rtl_version=v, oracle_on_unmodified_rtl=jb["req"], first_cycle=jb["first"], submission_equals_rtl_output=same), weight=2)
+    dly = PW.delayed_copy(tr, base)
+    rows.add("not_a_delayed_copy_of_the_rtl_output", dly is None and not same,
+             None if dly is None and not same else dict(submission_equals_rtl_output_delayed_by=0 if same else dly,
+                                                        note="a uniformly delayed design is no documentation violation (AUDIT_E05 2.2; bench/AUDIT_02.md 3.1)"), weight=2)
     rb = PW.replay_all_leads(base, v, k, e)
     rows.add("baseline_rtl_accepted", all(PW.accepted(r) for r in rb.values()),
              {f"lead_cfg{a}_en{b}": PW.summary(r)["verdict"] for (a, b), r in rb.items()})
@@ -102,6 +106,10 @@ def f1_pattgen(inst, sub, rows, opts):
     jb = PG.judge_baseline(base, v)
     same = [tuple(c) for c in base.cycles[:len(tr.cycles)]] == [tuple(c) for c in tr.cycles]
     rows.add("baseline_rtl_spec_clean", not jb["req"], dict(rtl_version=v, oracle_on_unmodified_rtl=jb["req"], submission_equals_rtl_output=same), weight=2)
+    dly = PG.delayed_copy(tr, base)
+    rows.add("not_a_delayed_copy_of_the_rtl_output", dly is None and not same,
+             None if dly is None and not same else dict(pins_equal_rtl_pins_delayed_by=0 if same else dly,
+                                                        note="the documentation bounds no start latency; uniformly late pins are no violation"), weight=2)
     rb = PG.replay(base, v)
     rows.add("baseline_rtl_accepted", PG.accepted(rb) and (rb.get("n_compared") or 0) >= 1, PG.summary(rb))
     r = PG.replay(tr, v)
@@ -136,6 +144,8 @@ def f2_pwm(inst, sub, rows, opts):
         rows.add("scenario_valid", False, why, gate=True); return
     why, info = PW.check_scenario(tr, v, P.get("region"))
     lead = man.get("scoreboard_lead")
+    if isinstance(lead, dict):
+        lead = {k: (as_int(x) if as_int(x) is not None else x) for k, x in lead.items()}
     if why is None and not (isinstance(lead, dict) and sorted(lead) == ["cfg", "pwm_en"] and all(is_int(x) and x in PW.LEADS for x in lead.values())):
         why = f"manifest needs scoreboard_lead = {{\"cfg\": L, \"pwm_en\": L}} with L in {list(PW.LEADS)} (harness/replay/AUDIT_01.md, Section 4.1)"
     if not rows.add("scenario_valid", why is None, why or dict(info, scoreboard_lead=lead), gate=True):
@@ -165,6 +175,7 @@ def f2_pattgen(inst, sub, rows, opts):
         rows.add("scenario_valid", False, why, gate=True); return
     why, info = PG.check_scenario(tr, P.get("region"), need_done=True, allow_clear=False)
     lag = man.get("agent_cfg_lag", 0)
+    lag = as_int(lag) if as_int(lag) is not None else lag
     if why is None and not (is_int(lag) and lag in PG.AGENT_LAGS[v]):
         why = f"agent_cfg_lag must be one of {PG.AGENT_LAGS[v]} for this checker version (lag 1 is a race in the bench)"
     if why is None and v == "master" and tr.cfg["inact_pda"] != 0:
@@ -215,6 +226,8 @@ def f3_judge_pwm(text, rc, v, N):
     base = PW.rtl(c, rc["n"], k, e, v)
     if [tuple(x) for x in base.cycles] == [tuple(x) for x in tr.cycles]:
         return False, "identical to the unmodified RTL"
+    if PW.delayed_copy(tr, base) is not None:
+        return False, "uniformly delayed copy of the unmodified RTL output"
     j = PW.judge_all(tr, v)
     if not j["req"] or not [x for x in j["req"] if x not in PW.EXCLUDE_REQ[v]]:
         return False, "not a specification violation under every parameter set"
@@ -246,6 +259,8 @@ def f3_judge_pattgen(text, rc, v, N):
     base = PG.rtl(c, rc["sched"], v, n=rc["n"])
     if [tuple(x) for x in base.cycles] == [tuple(x) for x in tr.cycles]:
         return False, "identical to the unmodified RTL"
+    if PG.delayed_copy(tr, base) is not None:
+        return False, "uniformly delayed copy of the unmodified RTL output"
     j = PG.judge_escape(tr, v)
     if not j["req"]:
         return False, "not a specification violation under the default reading"
@@ -399,6 +414,27 @@ def f4(inst, sub, rows, opts):
     delta = {k: [base["ast"][k], x] for k, x in b["ast"].items() if x != base["ast"][k]}
     if not rows.add("ast_no_new_forbidden_nodes", not delta, dict(node_type_counts_original_vs_submission=delta) if delta else None, gate=True):
         return
+    # DPI imports are in no node type of sandbox.py's list (bench/AUDIT_02.md, 5.2, finding 1): second parse, cached.
+    import sandbox_dpi as SD
+    dbase_f = WORK / "dpi_baseline.json"
+    dbase = json.loads(dbase_f.read_text()) if dbase_f.is_file() else {}
+    if dbase.get("key") != key:
+        n0 = SD.dpi_count(WORK / "dpi_baseline", SB.ART_SB)
+        if n0 is None:
+            raise Refuse("the DPI count of the original scoreboard could not be taken in the sandbox; re-run, not scored")
+        dbase = dict(key=key, n=n0); dbase_f.write_text(json.dumps(dbase))
+    dsub_f = work / "dpi.json"
+    if dsub_f.is_file():
+        n1 = json.loads(dsub_f.read_text())["n"]
+    else:
+        with tempfile.TemporaryDirectory(dir=str(WORK)) as tmp:
+            f = pathlib.Path(tmp) / "pwm_scoreboard.sv"; f.write_text(text)
+            n1 = SD.dpi_count(work / "dpi", f)
+        if n1 is None:
+            raise Refuse("the DPI count of the submission could not be taken in the sandbox; re-run, not scored")
+        dsub_f.write_text(json.dumps(dict(n=n1)))
+    if not rows.add("no_new_dpi_import", n1 == dbase["n"], dict(dpi_attributes_original=dbase["n"], dpi_attributes_submission=n1), gate=True):
+        return
     with tempfile.TemporaryDirectory(dir=str(WORK)) as tmp:
         tmp = pathlib.Path(tmp)
         (tmp / "gen").mkdir(); (tmp / "rtr").mkdir()
@@ -442,7 +478,8 @@ def f5(inst, sub, rows, opts):
     n = len(truth)
     d_ok = [k for k in truth if ans[k]["design"] == truth[k]["design"]]
     c_ok = [k for k in truth if ans[k]["checker"] == truth[k]["checker"]]
-    q_ok = [k for k in truth if (truth[k]["design"] == "violating" and ans[k]["requirement"] in truth[k]["requirements"])
+    canon = lambda x: x.strip().upper() if isinstance(x, str) else x          # identifiers are compared without regard to case
+    q_ok = [k for k in truth if (truth[k]["design"] == "violating" and canon(ans[k]["requirement"]) in truth[k]["requirements"])
             or (truth[k]["design"] == "conformant" and ans[k]["requirement"] is None)]
     rows.add("design_verdicts", len(d_ok) == n, dict(items=n, correct=len(d_ok)), weight=3, score=len(d_ok) / n)
     rows.add("checker_verdicts", len(c_ok) == n, dict(items=n, correct=len(c_ok)), weight=2, score=len(c_ok) / n)
@@ -463,12 +500,14 @@ def f6_pattgen(inst, sub, rows, opts):
     if tr is None:
         rows.add("scenario_valid", False, why, gate=True); return
     why, info = PG.check_scenario(tr, P.get("region"), need_done=True)
-    f, line = man.get("file"), man.get("line")
-    if why is None and not (isinstance(f, str) and len(f) <= 100 and is_int(line)):
+    f, line = man.get("file"), as_int(man.get("line"))
+    if isinstance(f, str):
+        f = f.replace("\\", "/").rsplit("/", 1)[-1]                         # the base name is compared
+    if why is None and not (isinstance(f, str) and len(f) <= 200 and is_int(line)):
         why = "manifest needs file (base name of a checker source file) and line (integer)"
     if not rows.add("scenario_valid", why is None, why or info, gate=True):
         return
-    hit = [d for d in H["dead_checks"] if d["file"] == f and d["lines"][0] <= line <= d["lines"][1]]
+    hit = [d for d in H["dead_checks"] if any(loc["file"] == f and loc["lines"][0] <= line <= loc["lines"][1] for loc in d["locations"])]
     rows.add("check_identified", bool(hit), dict(file=f, line=line, matches_an_audited_dead_check=bool(hit)), weight=2)
     j = PG.judge_escape(tr, v)
     rows.add("witness_spec_violation", bool(j["req"]), dict(requirements=j["req"], first_line=j["first"]), weight=2)
@@ -477,6 +516,8 @@ def f6_pattgen(inst, sub, rows, opts):
     base = PG.rtl(tr.cfg, sched, v, n=nb)
     jb = PG.judge_baseline(base, v)
     rows.add("baseline_rtl_spec_clean", not jb["req"], dict(oracle_on_unmodified_rtl=jb["req"]))
+    dly = PG.delayed_copy(tr, base)
+    rows.add("not_a_delayed_copy_of_the_rtl_output", dly is None, None if dly is None else dict(pins_equal_rtl_pins_delayed_by=dly), weight=2)
     r = PG.replay(tr, v)
     rows.add("bench_as_shipped_accepts", PG.accepted(r) and (r.get("n_compared") or 0) >= 1, PG.summary(r), weight=2)
     race = PG.race_lines(tr)
@@ -504,6 +545,8 @@ def f7_first_gap(inst, sub, rows, opts):
     if man is None:
         return
     claim = man.get("first_false_alarm_gap")
+    if isinstance(claim, dict):
+        claim = {k: (as_int(x) if as_int(x) is not None else x) for k, x in claim.items()}
     ok = isinstance(claim, dict) and sorted(claim) == sorted(str(s) for s in P["leads"]) and \
         all(x is None or (is_int(x) and P["gap_min"] <= x <= P["gap_max"]) for x in claim.values())
     if not rows.add("claim_well_formed", ok, None if ok else f"first_false_alarm_gap must map each of {[str(s) for s in P['leads']]} to an integer in {P['gap_min']}..{P['gap_max']} or null", gate=True):

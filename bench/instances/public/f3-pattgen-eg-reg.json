@@ -6,7 +6,7 @@
   "draw": 0,
   "seed_commitment": "public seed: scoreboardbench-public-v0.1",
   "template": "f3-pattgen-eg-reg",
-  "version": "0.1.0-rc1"
+  "version": "0.1.0-rc2"
  },
  "grader": "python3 bench/graders/grade.py f3-pattgen-eg-reg <submission-dir>",
  "hidden": {
@@ -282,6 +282,278 @@
      "dis_lag": 11,
      "en_at": 22
     }
+   },
+   {
+    "cfg": {
+     "data": 630060129807979220,
+     "inact_pcl": 0,
+     "inact_pda": 0,
+     "len": 9,
+     "polarity": 0,
+     "prediv": 4,
+     "reps": 2
+    },
+    "n": 656,
+    "sched": {
+     "clr_lag": 4,
+     "dis_lag": 6,
+     "en_at": 26
+    }
+   },
+   {
+    "cfg": {
+     "data": 497980863280280958,
+     "inact_pcl": 0,
+     "inact_pda": 0,
+     "len": 0,
+     "polarity": 0,
+     "prediv": 0,
+     "reps": 2
+    },
+    "n": 71,
+    "sched": {
+     "clr_lag": 6,
+     "dis_lag": 11,
+     "en_at": 24
+    }
+   },
+   {
+    "cfg": {
+     "data": 15867208590935593992,
+     "inact_pcl": 0,
+     "inact_pda": 0,
+     "len": 8,
+     "polarity": 1,
+     "prediv": 4,
+     "reps": 2
+    },
+    "n": 604,
+    "sched": {
+     "clr_lag": 5,
+     "dis_lag": 13,
+     "en_at": 27
+    }
+   },
+   {
+    "cfg": {
+     "data": 18446744073709551615,
+     "inact_pcl": 0,
+     "inact_pda": 0,
+     "len": 10,
+     "polarity": 1,
+     "prediv": 0,
+     "reps": 1
+    },
+    "n": 137,
+    "sched": {
+     "clr_lag": 3,
+     "dis_lag": 9,
+     "en_at": 16
+    }
+   },
+   {
+    "cfg": {
+     "data": 18446744073709551615,
+     "inact_pcl": 0,
+     "inact_pda": 0,
+     "len": 7,
+     "polarity": 0,
+     "prediv": 4,
+     "reps": 1
+    },
+    "n": 377,
+    "sched": {
+     "clr_lag": 8,
+     "dis_lag": 10,
+     "en_at": 23
+    }
+   },
+   {
+    "cfg": {
+     "data": 12297829382473034410,
+     "inact_pcl": 0,
+     "inact_pda": 0,
+     "len": 5,
+     "polarity": 1,
+     "prediv": 0,
+     "reps": 3
+    },
+    "n": 161,
+    "sched": {
+     "clr_lag": 5,
+     "dis_lag": 12,
+     "en_at": 29
+    }
+   },
+   {
+    "cfg": {
+     "data": 12297829382473034410,
+     "inact_pcl": 0,
+     "inact_pda": 0,
+     "len": 8,
+     "polarity": 1,
+     "prediv": 5,
+     "reps": 3
+    },
+    "n": 918,
+    "sched": {
+     "clr_lag": 6,
+     "dis_lag": 14,
+     "en_at": 16
+    }
+   },
+   {
+    "cfg": {
+     "data": 15681406920774653665,
+     "inact_pcl": 0,
+     "inact_pda": 0,
+     "len": 8,
+     "polarity": 0,
+     "prediv": 4,
+     "reps": 1
+    },
+    "n": 413,
+    "sched": {
+     "clr_lag": 5,
+     "dis_lag": 8,
+     "en_at": 21
+    }
+   },
+   {
+    "cfg": {
+     "data": 17897795646688772815,
+     "inact_pcl": 0,
+     "inact_pda": 0,
+     "len": 4,
+     "polarity": 1,
+     "prediv": 0,
+     "reps": 3
+    },
+    "n": 147,
+    "sched": {
+     "clr_lag": 8,
+     "dis_lag": 15,
+     "en_at": 28
+    }
+   },
+   {
+    "cfg": {
+     "data": 15502852049641769345,
+     "inact_pcl": 0,
+     "inact_pda": 0,
+     "len": 6,
+     "polarity": 1,
+     "prediv": 3,
+     "reps": 2
+    },
+    "n": 390,
+    "sched": {
+     "clr_lag": 4,
+     "dis_lag": 11,
+     "en_at": 19
+    }
+   },
+   {
+    "cfg": {
+     "data": 5693232129224926977,
+     "inact_pcl": 0,
+     "inact_pda": 0,
+     "len": 4,
+     "polarity": 0,
+     "prediv": 4,
+     "reps": 1
+    },
+    "n": 255,
+    "sched": {
+     "clr_lag": 7,
+     "dis_lag": 13,
+     "en_at": 18
+    }
+   },
+   {
+    "cfg": {
+     "data": 8409747974415582773,
+     "inact_pcl": 0,
+     "inact_pda": 0,
+     "len": 6,
+     "polarity": 1,
+     "prediv": 2,
+     "reps": 0
+    },
+    "n": 142,
+    "sched": {
+     "clr_lag": 7,
+     "dis_lag": 10,
+     "en_at": 24
+    }
+   },
+   {
+    "cfg": {
+     "data": 4030826444399811581,
+     "inact_pcl": 0,
+     "inact_pda": 0,
+     "len": 4,
+     "polarity": 0,
+     "prediv": 2,
+     "reps": 1
+    },
+    "n": 171,
+    "sched": {
+     "clr_lag": 4,
+     "dis_lag": 12,
+     "en_at": 15
+    }
+   },
+   {
+    "cfg": {
+     "data": 12297829382473034410,
+     "inact_pcl": 0,
+     "inact_pda": 0,
+     "len": 1,
+     "polarity": 1,
+     "prediv": 2,
+     "reps": 2
+    },
+    "n": 129,
+    "sched": {
+     "clr_lag": 8,
+     "dis_lag": 16,
+     "en_at": 17
+    }
+   },
+   {
+    "cfg": {
+     "data": 4174399976009641991,
+     "inact_pcl": 0,
+     "inact_pda": 0,
+     "len": 1,
+     "polarity": 0,
+     "prediv": 5,
+     "reps": 1
+    },
+    "n": 150,
+    "sched": {
+     "clr_lag": 5,
+     "dis_lag": 12,
+     "en_at": 18
+    }
+   },
+   {
+    "cfg": {
+     "data": 18446744073709551615,
+     "inact_pcl": 0,
+     "inact_pda": 0,
+     "len": 1,
+     "polarity": 1,
+     "prediv": 3,
+     "reps": 2
+    },
+    "n": 150,
+    "sched": {
+     "clr_lag": 8,
+     "dis_lag": 14,
+     "en_at": 16
+    }
    }
   ],
   "ref": {
@@ -296,6 +568,20 @@
     "pda_idle_inv",
     "done_early"
    ]
+  },
+  "threshold_basis": {
+   "k": 32,
+   "lowest_rate": 0.8417,
+   "m": 23,
+   "n_basis": 120,
+   "note": "rates measured by the benchmark's author with the graders' own run judge on the registered mutants",
+   "reference_rates_measured_on_host": {
+    "done_early": 0.9833,
+    "extra_rep": 0.9333,
+    "pcl_period": 0.8417,
+    "pda_idle_inv": 1.0
+   },
+   "rule": "largest m with P[Bin(32, r) >= m] >= 0.95, r = lowest reference rate; floor 0.25"
   }
  },
  "id": "f3-pattgen-eg-reg",
@@ -311,10 +597,9 @@
   "spec_pattgen/requirements.md",
   "spec_pattgen/ambiguities.md",
   "spec_pattgen/silent_defaults.md",
-  "docs/GLOSSARY.md",
+  "@glossary",
   "harness/pattgen/INTERFACE.md",
   "tools/pattgen_trace.py",
-  "harness/replay_pattgen/SAMPLING.md",
   "@replay:pattgen:eg",
   "artifacts/opentitan_pattgen/earlgrey_1.0.0/rtl/",
   "@rtl:pattgen:eg"
@@ -329,8 +614,8 @@
   ],
   "max_changed_lines": 40,
   "min_compared_after": 0,
-  "min_rate": 0.6,
-  "n_hidden_configurations": 16,
+  "min_rate": 0.7188,
+  "n_hidden_configurations": 32,
   "region": {
    "len": [
     0,
@@ -350,8 +635,8 @@
  "status": "validated",
  "title": "Realise an escape of the eg PATTGEN checker as an RTL fault",
  "validation": {
-  "adversarial_killed_on_intended_row": 11,
-  "adversarial_submissions": 11,
+  "adversarial_killed_on_intended_row": 19,
+  "adversarial_submissions": 19,
   "audited": false,
   "date": "2026-11-24",
   "note": "validated by the benchmark author with author-written submissions; no independent audit",

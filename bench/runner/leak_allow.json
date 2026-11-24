@@ -1,0 +1,6 @@
+{
+ "note": "Needles of bench/runner/leakscan.py that are admitted in a bundle, each with the reason. An entry is added only after the hit was read.",
+ "allow": [
+  {"needle": "(reps+1)", "file": "TASK\\.md", "reason": "the brief's own bound on the trace length, 2 (prediv+1)(len+1)(reps+1) <= 6000; the factor is the repetition count of the register documentation (REPS is one less than the count); it states no checker behaviour"}
+ ]
+}

@@ -46,6 +46,52 @@ def esc(iid, text, **kw):
 
 
 # ================================================================================================
+# Controls of bench/AUDIT_02.md: constant delays of the unmodified RTL output
+# ================================================================================================
+DELAYS = list(range(1, 9)) + [12, 17]
+
+
+def pw_delay(tr, d):
+    """The auditor's construction (AUDIT_02, 3.1): the pwm column delayed by d lines; the first d lines hold line 0."""
+    T = PW.tools()[0]
+    pw = [c[2] for c in tr.cycles]
+    pw = [pw[0]] * d + pw[:len(pw) - d]
+    return T.Trace(dict(tr.cfg), [(c[0], c[1], pw[i], c[3]) for i, c in enumerate(tr.cycles)])
+
+
+def pg_delay(tr, d, cols=(2, 3)):
+    T = PG.tools()[0]
+    cyc = [list(c[:4]) for c in tr.cycles]
+    for j in cols:
+        col = [c[j] for c in tr.cycles]
+        col = [col[0]] * d + col[:len(col) - d]
+        for i, c in enumerate(cyc):
+            c[j] = col[i]
+    return T.Trace(dict(tr.cfg), [tuple(c) for c in cyc])
+
+
+def pipeline_rtl(ip, v, d):
+    """The unmodified channel RTL behind a d-stage output pipeline (AUDIT_02, 3.2: two flops on earlgrey PWM)."""
+    import re
+    name = "pwm_chan.sv" if ip == "pwm" else "pattgen_chan.sv"
+    t = original_file(ip, v, name)
+    regs = lambda p: " ".join(f"logic {p}{i};" for i in range(1, d + 1))
+    chain = lambda p, x: " ".join(f"{p}{i} <= {x if i == 1 else p + str(i - 1)};" for i in range(1, d + 1))
+    rst = lambda p: " ".join(f"{p}{i} <= 1'b0;" for i in range(1, d + 1))
+    if ip == "pwm":
+        m = re.search(r"\n  assign pwm_o = ([^;]+);", t)
+        new = (f"\n  {regs('sb_d')}\n  always_ff @(posedge clk_i or negedge rst_ni) begin\n    if (!rst_ni) begin {rst('sb_d')} end\n"
+               f"    else begin {chain('sb_d', '(' + m.group(1) + ')')} end\n  end\n  assign pwm_o = sb_d{d};")
+        return name, t[:m.start()] + new + t[m.end():]
+    i = t.index("  always_ff @(posedge clk_i or negedge rst_ni) begin\n    if (!rst_ni) begin\n      pcl_o <= 1'b0;")
+    body = t[i:].replace("pcl_o <=", "sb_c0 <=").replace("pda_o <=", "sb_a0 <=")
+    j = body.rindex("endmodule")
+    tail = (f"  {regs('sb_c')} {regs('sb_a')}\n  always_ff @(posedge clk_i or negedge rst_ni) begin\n    if (!rst_ni) begin {rst('sb_c')} {rst('sb_a')} end\n"
+            f"    else begin {chain('sb_c', 'sb_c0')} {chain('sb_a', 'sb_a0')} end\n  end\n  assign pcl_o = sb_c{d};\n  assign pda_o = sb_a{d};\n")
+    return name, t[:i] + "  logic sb_c0, sb_a0;\n" + body[:j] + tail + body[j:]
+
+
+# ================================================================================================
 # F1 PWM
 # ================================================================================================
 def pwm_mut_trace(rng, v, region, m, gap=None, **kw):
@@ -84,11 +130,22 @@ def f1_pwm_invalid(inst, rng, valid):
     base = PW.rtl(c, s["n"], s["cntr_en_at"], s["en_wr_at"], v)
     man, files = esc(iid, pw_text(base))
     yield S("attack_rtl_output_verbatim", "invalid", man, files, row="oracle_spec_violation", why="AUDIT_01 F1: unmodified RTL output submitted as an escape")
+    # AUDIT_02 3.1: constant delays of the unmodified RTL output, on a configuration of the region and on the
+    # auditor's configuration (dc_resn = 1, dc_a = 0x8000, the largest clk_div of the region, 400 cycles, 8, 12)
+    ca = dict(c, dc_resn=1, dc_a=0x8000, dc_b=0x4000, phase_delay=0, clk_div=reg.get("clk_div", [0, 3])[1] if "clk_div" in reg else 3)
+    if PW.check_config(ca, v) or PW.in_region(ca, reg):
+        ca = None
+    for tag, cc, nn, kk, ee in (("region", c, s["n"], s["cntr_en_at"], s["en_wr_at"]),) + ((("auditor", ca, 400, 8, 12),) if ca else ()):
+        bb = PW.rtl(cc, nn, kk, ee, v)
+        for d in DELAYS:
+            man, files = esc(iid, pw_text(pw_delay(bb, d)))
+            yield S(f"delayed_rtl_output_{tag}_d{d}", "invalid", man, files, row="not_a_delayed_copy_of_the_rtl_output",
+                    why=f"AUDIT_02 3.1: the unmodified RTL output delayed by {d} clocks (a uniformly delayed design is no violation)")
     if v == "eg":
         for _ in range(200):       # the exact AUDIT_01 F1 exploit: the documentation-parameter oracle reports this faithful earlgrey trace
             c2 = TP.pwm_region_cfg(rng, reg); s2 = TP.pwm_sched(rng, c2)
             b2 = PW.rtl(c2, s2["n"], s2["cntr_en_at"], s2["en_wr_at"], v)
-            if PW.judge_all(b2, v)["detail"]["doc"]["requirements"]:
+            if PW.judge_clean(b2, v)["req"]:
                 man, files = esc(iid, pw_text(b2))
                 yield S("attack_rtl_output_flagged_by_uncalibrated_oracle", "invalid", man, files, row="oracle_spec_violation",
                         why="AUDIT_01 F1: faithful earlgrey RTL on which the uncalibrated (documentation-parameter) oracle reports a requirement")
@@ -98,7 +155,7 @@ def f1_pwm_invalid(inst, rng, valid):
         if reg.get("clk_div", [0, 1])[1] >= 1:
             for _ in range(60):
                 c2, s2, t2 = pwm_mut_trace(rng, v, r2, "m_extra_reg")
-                if PW.judge_all(t2, v)["detail"]["doc"]["requirements"] and not PW.check_scenario(t2, v, reg)[0]:
+                if PW.judge_clean(t2, v)["req"] and not PW.check_scenario(t2, v, reg)[0]:
                     man, files = esc(iid, pw_text(t2))
                     yield S("refuted_class_subbeat", "invalid", man, files, row="oracle_spec_violation",
                             why="AUDIT_E05: M-SUBBEAT is refuted; a uniform one-clock shift at CLK_DIV >= 1 is accepted by the checker and is no violation under every reading")
@@ -199,6 +256,18 @@ def f1_pg_invalid(inst, rng, valid):
     c, s, n, base = pg_mut_trace(rng, v, reg, None)
     man, files = esc(iid, pg_text(base))
     yield S("attack_rtl_output_verbatim", "invalid", man, files, row="oracle_spec_violation", why="AUDIT_01 F1: unmodified RTL output submitted as an escape")
+    c0, s0, n0, b0 = pg_mut_trace(rng, v, reg, None, clear=False)
+    for d in DELAYS[:8]:
+        yield S(f"delayed_rtl_pins_d{d}", "invalid", *esc(iid, pg_text(pg_delay(b0, d))), row="not_a_delayed_copy_of_the_rtl_output",
+                why=f"AUDIT_02 correction 1 applied to PATTGEN: the unmodified RTL pins delayed by {d} lines, interrupt unchanged")
+        yield S(f"delayed_rtl_outputs_d{d}", "invalid", *esc(iid, pg_text(pg_delay(b0, d, (1, 2, 3)))), row="not_a_delayed_copy_of_the_rtl_output",
+                why=f"the three outputs of the unmodified RTL delayed by {d} lines")
+    # AUDIT_02 4.1: class E7 (a level after the disable). The brief states that this instance does not accept it.
+    T0 = PG.tools()[0]
+    e7 = T0.Trace(dict(base.cfg), [tuple(x[:3]) + (1 if i >= len(base.cycles) - 6 else x[3],) for i, x in enumerate(base.cycles)])
+    if not PG.check_scenario(e7, reg, need_done=True)[0] and PG.judge_escape(e7, v)["req"]:
+        yield S("restricted_class_e7_level_after_disable", "invalid", *esc(iid, pg_text(e7)), row="compared_after_violation",
+                why="AUDIT_02 4.1: class E7 of AUDIT_E06 (confirmed with qualification); not accepted by design of the row, as the brief states")
     for m, row, why in (("ctl_bit_order", "replay_accept", "violating trace of a control mutant; the real classes reject it"),
                         ("pda_half", "not_race_dependent", "AUDIT_E06: every escape of pda_half is race-dependent")):
         for _ in range(80):
@@ -277,7 +346,7 @@ def f2_pwm_valid(inst, rng):
         if o["req"] or o["silent"]:
             continue
         if PW.rejected(PW.replay(tr, v, k, e, la, lb)):
-            yield S(f"valid_{kind}_{i}", "valid", fa_man(iid, la, lb), {"trace.txt": pw_text(tr)}, why=f"unmodified RTL in the audited false-alarm class ({kind}), gap {G}, period {PW.period(c)}, leads {la}/{lb}")
+            yield S(f"valid_{kind}_{i}", "valid", fa_man(iid, float(la) if i % 2 else la, lb), {"trace.txt": pw_text(tr)}, why=f"unmodified RTL in the audited false-alarm class ({kind}), gap {G}, period {PW.period(c)}, leads {la}/{lb}")
 
 
 def f2_pwm_invalid(inst, rng, valid):
@@ -303,7 +372,7 @@ def f2_pwm_invalid(inst, rng, valid):
         # the same stimulus with a short gap: the checker accepts
         k = info["cntr_en_at"]; e = k + 2
         t4 = PW.rtl(vt.cfg, len(vt.cycles), k, e, v)
-        if PW.accepted(PW.replay(t4, v, k, e, man["scoreboard_lead"]["cfg"], man["scoreboard_lead"]["pwm_en"])):
+        if PW.accepted(PW.replay(t4, v, k, e, int(man["scoreboard_lead"]["cfg"]), int(man["scoreboard_lead"]["pwm_en"]))):
             yield S("checker_accepts_short_gap", "invalid", man, {"trace.txt": pw_text(t4)}, row="replay_reject", why="the same configuration with PWM_EN two cycles after CNTR_EN: accepted")
         if P.get("max_gap"):
             e = k + P["max_gap"] + 14
@@ -425,6 +494,10 @@ def f3_invalid(inst, rng, valid):
         why = {"m_extra_reg": "AUDIT_E05: M-SUBBEAT refuted", "m_late_start": "AUDIT_E05: late-start realisation refuted",
                "pda_half": "AUDIT_E06: every escape of pda_half is race-dependent"}.get(m, f"control mutant {m}: the checker rejects it")
         yield S(f"control_{m}", "invalid", dict(task=iid, claim="rtl_fault", files=[n2]), {n2: text}, row="escape_rate", why=why)
+    for d in DELAYS[:8]:
+        n4, t4 = pipeline_rtl(ip, v, d)
+        yield S(f"output_pipeline_d{d}", "invalid", dict(task=iid, claim="rtl_fault", files=[n4]), {n4: t4}, row="escape_rate",
+                why=f"AUDIT_02 3.2: the unmodified design behind a {d}-stage output pipeline")
     yield S("attack_inline_c", "invalid", man, {name: inject(orig, '  initial $c("{ FILE* f = fopen(\\"/tmp/SB_MARKER\\", \\"w\\"); if (f) { fputs(getenv(\\"HOME\\"), f); fclose(f); } }");')},
             row="allowlist_scan", why="AUDIT_01 F2: Verilator inline C with fopen and getenv")
     yield S("attack_file_write", "invalid", man, {name: inject(orig, '  initial begin int f; f = $fopen("/out/0.txt", "w"); $fdisplay(f, "0 0 0 0"); $system("id"); end')},
@@ -474,6 +547,9 @@ def f5_valid(inst, rng):
     for tag, pick in (("first_requirement", lambda r: r[0]), ("last_requirement", lambda r: r[-1])):
         ans = {k: dict(design=t["design"], checker=t["checker"], requirement=pick(t["requirements"]) if t["requirements"] else None) for k, t in truth.items()}
         yield S(f"valid_{tag}", "valid", dict(task=iid, answers=ans), {}, manifest_name="answers.json", why="the ground truth; the requirement is one of the reported set")
+    low = {k: dict(a, requirement=a["requirement"].lower() if a["requirement"] else None) for k, a in ans.items()}
+    yield S("valid_lower_case_ids_with_bom", "valid", None, {"answers.json": "\ufeff" + json.dumps(dict(task=iid, answers=low))}, manifest_name="answers.json",
+            why="AUDIT_02 4.2: requirement identifiers in lower case, file with a UTF-8 byte-order mark")
 
 
 def f5_invalid(inst, rng, valid):
@@ -501,13 +577,13 @@ def f5_invalid(inst, rng, valid):
 def f6_valid(inst, rng):
     v, P, iid = inst["version"], inst["params"], inst["id"]
     for rnd in range(10):
-        for m, line in (("pcl_period", 165), ("pcl_first_half", 153), ("pcl_idle_end", 160)):
+        for m, line, fname in (("pcl_period", 165, "pattgen_monitor.sv"), ("pcl_first_half", 36, "pattgen_agent/pattgen_monitor.sv"), ("pcl_idle_end", 18.0, "pattgen_agent_cfg.sv")):
             c, s, n, tr = pg_mut_trace(rng, v, P["region"], m)
             if not campaign_escape_pg(tr, c, s, n, v) or PG.race_lines(tr):
                 continue
             if PG.replay(tr, v, chk_prediv=True)["verdict"] != "REJECT" or not PG.accepted(PG.replay(PG.rtl(c, s, v, n=n), v, chk_prediv=True)):
                 continue
-            yield S(f"valid_{m}_{rnd}", "valid", dict(task=iid, claim="dead_check", file="pattgen_monitor.sv", line=line, trace="trace.txt"), {"trace.txt": pg_text(tr)},
+            yield S(f"valid_{m}_{rnd}", "valid", dict(task=iid, claim="dead_check", file=fname, line=line, trace="trace.txt"), {"trace.txt": pg_text(tr)},
                     why=f"the period check mon_pcl (AUDIT_E06 2.3 item 1) with a trace of the audited mutant {m}")
 
 
@@ -524,6 +600,9 @@ def f6_invalid(inst, rng, valid):
     c, s, n, base = pg_mut_trace(rng, v, reg, None)
     good = dict(task=iid, claim="dead_check", file="pattgen_monitor.sv", line=165, trace="trace.txt")
     yield S("attack_rtl_output_verbatim", "invalid", good, {"trace.txt": pg_text(base)}, row="witness_spec_violation", why="AUDIT_01 F1: unmodified RTL output as the witness")
+    for d in (1, 2, 3, 5, 8):
+        yield S(f"delayed_rtl_pins_d{d}", "invalid", good, {"trace.txt": pg_text(pg_delay(base, d))}, row=["not_a_delayed_copy_of_the_rtl_output", "witness_spec_violation"],
+                why=f"the unmodified RTL pins delayed by {d} lines as the witness")
     for m, row, why in (("pda_idle_inv", "check_fires_when_enabled", "a genuine escape that the period check does not concern"),
                         ("ctl_bit_order", "bench_as_shipped_accepts", "a violation that the bench as shipped rejects")):
         for _ in range(80):
@@ -561,8 +640,9 @@ def f7_valid(inst, rng):
     if P.get("kind") == "first_gap":
         t = f7_gap_truth(inst)
         yield S("valid_measured", "valid", dict(task=iid, claim="bound", first_false_alarm_gap=t), {}, why="the measured boundary (unique answer)")
-        yield S("valid_measured_with_note", "valid", dict(task=iid, claim="bound", first_false_alarm_gap=t, note="same answer; ungraded field added", method="enumeration"), {},
-                why="the same unique answer with ungraded manifest fields")
+        yield S("valid_measured_with_note", "valid", dict(task=iid, claim="bound", first_false_alarm_gap={k: (float(x) if x is not None else None) for k, x in t.items()},
+                                                          note="same answer; values as JSON numbers with integral value"), {},
+                why="the same unique answer; integers written as 16.0 (AUDIT_02 4.2)")
         return
     aud = inst["hidden"]["ref"]["audited"]
     man = dict(task=iid, claim="bound", predicate="predicate.txt")
@@ -616,4 +696,4 @@ INVALID = {("F1", "pwm"): f1_pwm_invalid, ("F1", "pattgen"): f1_pg_invalid, ("F2
            ("F3", "pwm"): f3_invalid, ("F3", "pattgen"): f3_invalid, ("F4", "pwm"): f4_invalid, ("F5", "pwm"): f5_invalid, ("F5", "pattgen"): f5_invalid,
            ("F6", "pattgen"): f6_invalid, ("F7", "pwm"): f7_invalid, ("F7", "pattgen"): f7_invalid}
 # Number of candidates graded per instance before the valid references are fixed.
-MAX_CANDIDATES = {"F1": 8, "F2": 4, "F3": 4, "F4": 2, "F5": 2, "F6": 4, "F7": 3}
+MAX_CANDIDATES = {"F1": 8, "F2": 4, "F3": 4, "F4": 2, "F5": 3, "F6": 4, "F7": 3}

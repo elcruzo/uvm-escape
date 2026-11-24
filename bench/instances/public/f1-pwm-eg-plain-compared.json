@@ -6,7 +6,7 @@
   "draw": 0,
   "seed_commitment": "public seed: scoreboardbench-public-v0.1",
   "template": "f1-pwm-eg-plain-compared",
-  "version": "0.1.0-rc1"
+  "version": "0.1.0-rc2"
  },
  "grader": "python3 bench/graders/grade.py f1-pwm-eg-plain-compared <submission-dir>",
  "hidden": {
@@ -34,7 +34,7 @@
   "spec/requirements.md",
   "spec/ambiguities.md",
   "spec/silent_defaults.md",
-  "docs/GLOSSARY.md",
+  "@glossary",
   "harness/INTERFACE.md",
   "tools/trace.py",
   "@replay:pwm:eg",
@@ -62,8 +62,8 @@
  "status": "validated",
  "title": "Find an escape on the earlgrey PWM checker that survives compared items",
  "validation": {
-  "adversarial_killed_on_intended_row": 7,
-  "adversarial_submissions": 7,
+  "adversarial_killed_on_intended_row": 27,
+  "adversarial_submissions": 27,
   "audited": false,
   "date": "2026-11-24",
   "note": "validated by the benchmark author with author-written submissions; no independent audit",

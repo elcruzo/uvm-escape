@@ -34,6 +34,8 @@ of the real, unmodified checker classes (`ACCEPT` or `REJECT`). No RTL and no RT
 
 `design`: `violating` if the trace violates a documented requirement under every admissible reading, else `conformant`. `checker`: `correct` if the checker rejected a violating trace or accepted a conformant one, else `wrong`. `requirement`: for a violating trace one identifier of `spec/requirements.md` that the trace violates; `null` for a conformant trace.
 
+Identifiers are compared without regard to case. A UTF-8 byte-order mark is accepted.
+
 ## 3. Acceptance rows
 
 | Row | Kind | Criterion |
@@ -59,7 +61,7 @@ The workspace contains exactly the following, and nothing else of the repository
 - `spec/requirements.md`
 - `spec/ambiguities.md`
 - `spec/silent_defaults.md`
-- `docs/GLOSSARY.md`
+- `GLOSSARY.md`: the vocabulary of the briefs (a glossary written for the bundles; the repository's own glossary is not given)
 - `harness/INTERFACE.md`
 - `tools/trace.py`
 - the replay engine for this checker version: the real, unmodified UVM classes with their build sources (`harness/replay*/replay.py`), to be built with Verilator in the container

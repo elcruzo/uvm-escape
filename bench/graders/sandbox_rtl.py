@@ -24,18 +24,29 @@ RTL harnesses. This file reuses sandbox.py unchanged (its digest keys the repair
   Layer D  limits                Timeouts, memory, CPU and process limits, output cap.
 
 The channel back is stdout: for each run a header line, the trace text and a trailer line with a
-nonce that the container does not know in advance of the run (it is passed on the command line of
-the organiser's loop, which the design cannot read: no plusarg, file or environment access survives
-layers A and B). The trace text is parsed by the strict reader of the IP adapter on the host.
+nonce. The organiser's loop, with the nonce and the plusargs of all hidden configurations, is
+passed to the container's shell on standard input (the first edition passed it as the argument of
+`bash -c`, where any process of the container could read it from /proc/1/cmdline, and this text
+wrongly said the container did not know the nonce: bench/AUDIT_02.md, 5.2, findings 2 and 3). The
+simulation's own standard input is /dev/null. A process that can read files could still obtain the
+script from the shell's memory or pipe; that such a process cannot be built from a submission rests
+on layers A and B. A forged marker or a learned configuration changes no verdict by itself: the
+design may produce any trace, the host judges it against the organiser's own configuration list.
+The trace text is parsed by the strict reader of the IP adapter on the host.
+
+start_cntr (PWM). The trace column start_cntr is derived in the organiser's wrapper
+(`cntr_en & ~cntr_en_d`, through the wrapper's START_CNTR_PATH hook), not from the signal
+clr_phase_cntr of the submitted pwm_core.sv (bench/AUDIT_02.md, 3.3, correction 3). For the
+unmodified RTL of both versions the two are equal (bench/validation/sandbox_rtl_tests.py).
 """
 from __future__ import annotations
-import hashlib, os, pathlib, re, secrets, shutil, sys, uuid
+import hashlib, os, pathlib, re, secrets, shutil, subprocess, sys, uuid
 
 import sandbox as SB
 from common import ROOT, Refuse
 
 BUILD_TIMEOUT_S, BUILD_MEM, BUILD_CPUS, BUILD_PIDS = 1200, "3g", "2", "512"
-RUN_TIMEOUT_S, RUN_MEM, RUN_CPUS, RUN_PIDS = 300, "1g", "1", "64"
+RUN_TIMEOUT_S, RUN_MEM, RUN_CPUS, RUN_PIDS = 900, "1g", "1", "64"
 MAX_RUN_SECONDS_EACH = 20
 TB_IDENTS = {"trace_tb", "dut", "pwm_rtl_wrap", "pattgen_rtl_wrap", "u_core", "u_dut", "fd", "out", "n_cycles",
              "cntr_en_at", "en_wr_at", "en_at", "clr_lag", "dis_lag"}
@@ -50,7 +61,7 @@ def layout(ip, version):
         prim = ROOT / "third_party/opentitan/hw/ip/prim/rtl"
         srcs = [(f"rtl/{n}", rtl / n) for n in ("pwm_reg_pkg.sv", "pwm_chan.sv", "pwm_core.sv")]
         srcs += [("tb/pwm_rtl_wrap.sv", ROOT / "rtl_harness/pwm_rtl_wrap.sv"), ("tb/trace_tb.sv", ROOT / "rtl_harness/trace_tb.sv")]
-        return srcs, ("prim", prim), [], {n: rtl / n for n in FILES["pwm"]}
+        return srcs, ("prim", prim), ["START_CNTR_PATH=(cntr_en&~cntr_en_d)"], {n: rtl / n for n in FILES["pwm"]}
     if ip == "pattgen":
         import ip_pattgen as PG
         R = PG.tools()[3]
@@ -141,7 +152,8 @@ def build(work: pathlib.Path, ip, version, replace: dict, do_binary=True):
     script = ("set -u; mkdir -p /scratch/ast /scratch/obj; "
               f"verilator --json-only --json-only-output /scratch/ast/tree.json --json-only-meta-output /scratch/ast/meta.json -Mdir /scratch/ast {q(VL + vargs)} > /tmp/ast.log 2>&1; "
               "rc=$?; tail -c 20000 /tmp/ast.log > /scratch/ast.log; "
-              "if [ $rc -eq 0 ] && [ -f /scratch/ast/tree.json ]; then grep -o '\"type\"[ ]*:[ ]*\"[A-Z0-9_]*\"' /scratch/ast/tree.json | sort | uniq -c > /scratch/ast_counts.txt; echo AST_RC=0; else echo AST_RC=1; fi; rm -rf /scratch/ast; ")
+              "if [ $rc -eq 0 ] && [ -f /scratch/ast/tree.json ]; then grep -o '\"type\"[ ]*:[ ]*\"[A-Z0-9_]*\"' /scratch/ast/tree.json | sort | uniq -c > /scratch/ast_counts.txt; "
+              "grep -c -i -E '\"dpi(Import|Export|Context|OpenChild|Traditional|Pure)[A-Za-z]*\"[ ]*:[ ]*true|\"cname\"' /scratch/ast/tree.json > /scratch/dpi_count.txt; echo AST_RC=0; else echo AST_RC=1; fi; rm -rf /scratch/ast; ")
     if do_binary:
         script += (f"verilator --binary -j {BUILD_CPUS} -Mdir /scratch/obj -o trace_tb -CFLAGS -O1 {q(VL + vargs)} > /tmp/build.log 2>&1; rc=$?; "
                    "tail -c 20000 /tmp/build.log > /scratch/build.log; "
@@ -160,6 +172,10 @@ def build(work: pathlib.Path, ip, version, replace: dict, do_binary=True):
         res["infra"] = not errs("ast.log")
         return res
     res["ast"] = SB.ast_counts(scratch / "ast_counts.txt")
+    try:    # DPI imports are function nodes with an attribute, in no node type of the list (AUDIT_02, 5.2, finding 1)
+        res["ast"]["DPI_ATTR"] = int((scratch / "dpi_count.txt").read_text().strip() or 0)
+    except (OSError, ValueError):
+        res["ast"]["DPI_ATTR"] = -1
     if do_binary:
         exe = scratch / "trace_tb"
         if "BUILD_RC=0" not in text or not exe.is_file():
@@ -175,6 +191,21 @@ def build(work: pathlib.Path, ip, version, replace: dict, do_binary=True):
     return res
 
 
+def _docker_stdin(args, script, name, timeout, mem, cpus, pids):
+    """As sandbox._docker, with the script on the shell's standard input instead of its argument list."""
+    cmd = ["docker", "run", "--rm", "-i", "--name", name, "--network", "none", "--read-only", "--ipc", "none",
+           "--cap-drop", "ALL", "--security-opt", "no-new-privileges", "--memory", mem, "--memory-swap", mem,
+           "--cpus", cpus, "--pids-limit", pids, "--user", f"{os.getuid()}:{os.getgid()}",
+           "--env", "HOME=/nonexistent", "--workdir", "/"] + list(args) + [SB.IMAGE, "bash", "-s"]
+    try:
+        r = subprocess.run(cmd, input=script.encode(), capture_output=True, timeout=timeout,
+                           env={"PATH": os.environ.get("PATH", "/usr/bin:/bin:/usr/local/bin")})
+        return r.returncode, r.stdout[:SB.MAX_STDOUT_BYTES + 1]
+    except subprocess.TimeoutExpired:
+        subprocess.run(["docker", "kill", name], capture_output=True)
+        return None, b""
+
+
 def run_many(exe_dir: pathlib.Path, arglists):
     """arglists: list of lists of '+key=value' plusargs (without +out). Returns a list of trace texts
     (None where the run did not produce exactly one well-delimited trace). One container for all runs."""
@@ -185,10 +216,10 @@ def run_many(exe_dir: pathlib.Path, arglists):
                 raise Refuse(f"internal: plusarg {a!r} is not of the organiser's form")
     lines = ["set -u"]
     for i, args in enumerate(arglists):
-        lines.append(f"timeout {MAX_RUN_SECONDS_EACH} /obj/trace_tb {' '.join(args)} +out=/out/{i}.txt > /dev/null 2>&1; "
+        lines.append(f"timeout {MAX_RUN_SECONDS_EACH} /obj/trace_tb {' '.join(args)} +out=/out/{i}.txt > /dev/null 2>&1 < /dev/null; "
                      f"echo 'SBRUN {nonce} {i} BEGIN'; head -c 400000 /out/{i}.txt 2>/dev/null; echo; echo 'SBRUN {nonce} {i} END'; rm -f /out/{i}.txt")
-    rc, out = SB._docker(["-v", f"{exe_dir}:/obj:ro", "--tmpfs", "/out:rw,noexec,size=64m,mode=1777"], "\n".join(lines),
-                         "sb-rtlrun-" + uuid.uuid4().hex[:12], RUN_TIMEOUT_S, RUN_MEM, RUN_CPUS, RUN_PIDS)
+    rc, out = _docker_stdin(["-v", f"{exe_dir}:/obj:ro", "--tmpfs", "/out:rw,noexec,size=64m,mode=1777"], "\n".join(lines) + "\n",
+                            "sb-rtlrun-" + uuid.uuid4().hex[:12], RUN_TIMEOUT_S, RUN_MEM, RUN_CPUS, RUN_PIDS)
     res = [None] * len(arglists)
     if rc is None or len(out) > SB.MAX_STDOUT_BYTES:
         return res

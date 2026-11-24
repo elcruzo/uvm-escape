@@ -6,7 +6,7 @@
   "draw": 0,
   "seed_commitment": "public seed: scoreboardbench-public-v0.1",
   "template": "f2-pattgen-master-polarity1",
-  "version": "0.1.0-rc1"
+  "version": "0.1.0-rc2"
  },
  "grader": "python3 bench/graders/grade.py f2-pattgen-master-polarity1 <submission-dir>",
  "hidden": {
@@ -25,10 +25,9 @@
   "spec_pattgen/requirements.md",
   "spec_pattgen/ambiguities.md",
   "spec_pattgen/silent_defaults.md",
-  "docs/GLOSSARY.md",
+  "@glossary",
   "harness/pattgen/INTERFACE.md",
   "tools/pattgen_trace.py",
-  "harness/replay_pattgen/SAMPLING.md",
   "@replay:pattgen:master",
   "artifacts/opentitan_pattgen/master/rtl/",
   "@rtl:pattgen:master"

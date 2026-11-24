@@ -1,6 +1,6 @@
 # ScoreboardBench agent runner
 
-Date: 2026-11-24. Status: implemented; verified end to end with dummy agents (no model, no cost).
+Date: 2026-11-24, second edition after `bench/AUDIT_02.md` (runner: fit with listed corrections; corrections 4, 14 and 15 applied here, not re-audited). Status: implemented; verified end to end with dummy agents (no model, no cost).
 **No agent, model or scaffold has been evaluated.** The Claude Code adapter has never been run
 against a model. Nothing here is audited.
 
@@ -39,11 +39,17 @@ Verified on 2026-11-24 by `python3 bench/runner/selftest.py` (record: `VERIFICAT
 | No capability, no privilege gain, non-root, memory, CPU and process limits, wall-clock limit. | `--cap-drop ALL`, `no-new-privileges`, `--user`, `--memory`, `--cpus`, `--pids-limit`; host timeout and `docker kill` | By construction of the command; not attacked. |
 | Network `none`: loopback only. | `--network none` | Probe: every connection and name lookup fails. |
 | Network `proxy`: HTTPS to the model API host only. | Docker `--internal` network; sidecar `proxy.py` admits `CONNECT` to the adapter's allow-list; container DNS forwarder set to an unroutable address | Probe: external name not resolved; direct TCP to 1.1.1.1:443 blocked; `CONNECT api.anthropic.com:443` tunnels and the TLS certificate verifies (unauthenticated `GET /` answered 404); `CONNECT example.com:443` and `github.com:443` answered 403. The proxy log shows one ALLOW and two DENY lines. |
-| No hidden material in the bundle. | `bundle.py: leak_check`: withheld path patterns; byte equality with any file of the withheld trees, the hidden directory or the secret seed; hidden reference material and answer-bearing phrases in text files | A planted mutant file and a planted hidden reference are detected (`VERIFICATION.json`). Two false alarms of the check were found by the dummy runs and corrected. |
+| No hidden material in the bundle. | `bundle.py: leak_check`: withheld path patterns; byte equality with any file of the withheld trees, the hidden directory or the secret seed; hidden reference material and answer-bearing phrases in text files; the systematic scan of `leakscan.py` (Section 2.1) | A planted mutant file and a planted hidden reference are detected (`VERIFICATION.json`). Two false alarms of the check were found by the dummy runs and corrected. |
 | No credential in an image, a file or a record. | The adapter names environment variables; `docker run -e NAME` takes the value from the runner's environment; the record stores names only | By reading; no key was used. |
 
 **Not enforced.**
 
+0. **Cost and token counts are agent-reported.** They are parsed from the transcript, which is
+   the container's output; an agent can print a `result` event and set its own cost. Every record
+   labels them so (`usage_source`, `cost_basis`). The independent measure is the proxy's byte
+   count per run (`proxy_bytes`: bytes up, bytes down, allowed connections, denied requests).
+   A cost figure of a report is therefore a claim of the agent CLI, bounded only by
+   `--max-budget-usd` on the vendor's side and by the proxy counts.
 1. What the agent sends through the allowed host. TLS is not inspected. Bundle content can leave
    that way, and anything the provider returns can enter. A provider-side tool (web search, code
    execution), if the model is given one by the provider, is outside this control.
@@ -65,6 +71,33 @@ Verified on 2026-11-24 by `python3 bench/runner/selftest.py` (record: `VERIFICAT
    root, `python3 rtl_harness/run_rtl.py --variant master ...` built and ran in 40 s (2026-11-24).
 4. Tool sources in the bundle were sanitised of four answer-bearing comments (`bundle.py: SANITISE`).
    No systematic search for further hints in the vendored sources was made.
+
+**A grader result is never returned to an agent.** The grader JSON contains ground truth: the
+measured boundary (F7), the outcome histogram over hidden configurations (F3), whether a location
+matches an audited dead check (F6), the oracle's requirement identifiers (F1). It is written to
+the run record on the organiser's side only. Three attempts are three independent runs from a
+fresh bundle; no attempt sees the result of another. A protocol that gives feedback between
+attempts would need a redacted result (pass or fail only) and is not implemented.
+
+The proxy container and the internal network are removed in a `finally` block; a failure to
+attach the proxy ends the run as `infra_fault` after removing both.
+
+### 2.1 Systematic scan of a bundle for answers (`leakscan.py`)
+
+The second audit found the trigger condition of the PWM late-enable false alarm in every bundle
+(`docs/GLOSSARY.md`, row "Trigger condition"); the phrase list of the first edition could not
+find it. Since then:
+
+| Step | Content |
+|---|---|
+| Glossary | `docs/GLOSSARY.md` is no longer an input. A bundle carries `GLOSSARY.md`, written for the bundles (`bench/runner/GLOSSARY_BUNDLE.md`): vocabulary only, no trigger condition, no mutant, no class. |
+| Needles | Extracted mechanically from the answer documents (results E0n, audits E0n, glossary, self-reviews, `MEMORY.md`, `README.md`, every `AUDIT_01.md` and `FIDELITY.md`, hypotheses, `upstream/`, `bench/*.md`, the reference builder, the templates): (N1) every comparison with an arithmetic side over a symbol, and that side alone, normalised; (N2) mechanism, class, exclusion and partition-cell names and the names of all registered mutants; (N3) citations of checker source lines in the notation of the results documents. 258 needles on 2026-11-24. |
+| Scanned | Every text file of the bundle that is not a byte-identical vendored upstream file and not one of the oracle's written documents. |
+| Exempt | Needles that occur in the IP documentation or the oracle's written documents of the instance; the entries of `leak_allow.json`, each with a reason (one entry). |
+| Test on the first edition's bundle | With `docs/GLOSSARY.md` put back: 3 hits, among them `g>=5p+3+skew` and `5p+3+skew`. The breach of the audit is detected. |
+| Found beyond the audit | A comment block of `rtl_harness/pattgen/pattgen_rtl_wrap.sv` ("Facts about the regression": the master sequence never writes `INACTIVE_LEVEL_PDA`; inactive levels are constrained to 0 outside one sequence that disables the scoreboard), found through its source-line citation; a comment of the PATTGEN replay testbench ("not done by any regression sequence"). Both are removed from the bundle copies (`bundle.py: SANITISE`, six rules). |
+| Read | The comments and docstrings of all organiser-authored files of the bundles (42 files, 56 kB) were extracted and filtered for statements about checker or regression behaviour (keywords: never, ignore, skip, dead, regression, outside, constrain, limitation, not checked and others); the lines found were read. The unfiltered remainder was not read line by line. |
+| Not covered | An answer stated in words without a formula, name, citation or keyword; answers in vendored upstream comments (they are part of the artifact under test, for example `TODO(#23219)`); the public issue `lowRISC/opentitan#32615`, which states the PWM condition outside the repository. |
 
 ## 3. Adapters
 

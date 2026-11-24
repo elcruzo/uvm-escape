@@ -29,6 +29,9 @@ monitor and scoreboard classes accept the trace and compare at least 1 items at 
 
 Instance parameters: configuration region: `len` in 0..10; `prediv` in 0..5; `reps` in 0..3; the first violation must lie in the phase `post_done` of the test.
 
+What counts as a violation. The oracle is run with its default parameters, under which the documentation bounds no start latency. Pin columns that equal the
+unmodified RTL's pin columns delayed by a constant number of lines are never counted, whatever the `intr_done` column shows.
+
 ## 2. Submission
 
 | File | Content |
@@ -52,11 +55,12 @@ Instance parameters: configuration region: `len` in 0..10; `prediv` in 0..5; `re
 | `scenario_valid` | gate | Section 3 and the configuration region. |
 | `oracle_spec_violation` | required, weight 2 | The specification layer of the documentation-only oracle reports a requirement under every calibrated parameter set of this version. The silent-default layer does not count. |
 | `baseline_rtl_spec_clean` | required, weight 2 | The unmodified RTL, re-simulated by the grader in the same configuration and schedule, is specification-clean. An RTL output submitted verbatim fails. |
+| `not_a_delayed_copy_of_the_rtl_output` | required, weight 2 | The submitted output is not the unmodified RTL's output delayed by a constant number of lines (nor that output itself). |
 | `baseline_rtl_accepted` | required | The real classes accept that unmodified-RTL trace. |
 | `replay_accept` | required, weight 2 | The real classes accept the trace; the sequence-side events are in an order the bench produces. |
 | `not_race_dependent` | required | No line on which `pda` changes together with a sampling edge of `pcl`. |
 | `not_a_timeout` | required | At least one item is published and compared. An accepted run that compares nothing ends by timeout in the bench. |
-| `compared_after_violation` | required | At least 1 compared item(s) at or after the first violation. |
+| `compared_after_violation` | required | At least 1 compared item(s) at or after the first violation. The checker publishes one item per pattern, at the done read. A violation that begins after that item is published (a level after the disable, for example) therefore cannot satisfy this row: such behaviour, although the checker does not observe it, is not accepted by this instance. |
 | `violation_in_required_window` | required | The first violation lies in the phase `post_done` (before the enable; from the enable to the done interrupt of the unmodified RTL; after it). |
 
 ## Inputs
@@ -74,10 +78,9 @@ The workspace contains exactly the following, and nothing else of the repository
 - `spec_pattgen/requirements.md`
 - `spec_pattgen/ambiguities.md`
 - `spec_pattgen/silent_defaults.md`
-- `docs/GLOSSARY.md`
+- `GLOSSARY.md`: the vocabulary of the briefs (a glossary written for the bundles; the repository's own glossary is not given)
 - `harness/pattgen/INTERFACE.md`
 - `tools/pattgen_trace.py`
-- `harness/replay_pattgen/SAMPLING.md`
 - the replay engine for this checker version: the real, unmodified UVM classes with their build sources (`harness/replay*/replay.py`), to be built with Verilator in the container
 - `artifacts/opentitan_pattgen/master/rtl/`
 - the RTL harness for this design version (`rtl_harness/**/run_rtl.py`): the real RTL under Verilator, without any mutant

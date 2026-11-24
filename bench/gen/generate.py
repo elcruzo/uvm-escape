@@ -29,7 +29,7 @@ import briefs as BR                         # noqa: E402
 
 PUBLIC_SEED = b"scoreboardbench-public-v0.1"
 SECRET = BENCH / ".secret_seed"
-GENERATOR_VERSION = "0.1.0-rc1"
+GENERATOR_VERSION = "0.1.0-rc2"
 
 
 def hidden_dir():
@@ -79,6 +79,9 @@ def build(split, tpl, seed, draw):
                 params=out["params"], hidden=out["hidden"], canary=CANARY,
                 generator=dict(version=GENERATOR_VERSION, template=key, draw=draw,
                                seed_commitment=hashlib.sha256(seed).hexdigest() if split == "hidden" else "public seed: " + PUBLIC_SEED.decode()))
+    if key in TP.OPEN_BOOK_ONLY:
+        inst["open_book_only"] = True
+        inst["open_book_reason"] = "open-book in every split, never a closed-book measurement: " + TP.OPEN_BOOK_ONLY[key]
     inst["inputs"], inst["withheld"] = BR.inputs_for(inst)
     inst["grader"] = f"python3 bench/graders/grade.py {iid} <submission-dir>"
     return inst
@@ -121,6 +124,9 @@ def main():
     for tpl in tpls:
         key = f"{tpl[0]}-{tpl[1]}-{tpl[2]}-{tpl[3]}".lower()
         if (a.only and a.only not in key) or (fams and tpl[0] not in fams):
+            continue
+        if a.split == "hidden" and key in TP.OPEN_BOOK_ONLY:
+            print(f"not drawn into the hidden split: {key} ({TP.OPEN_BOOK_ONLY[key][:70]}...)", flush=True)
             continue
         for draw in ([0] if a.split == "public" else range(1, a.draws + 1)):
             t0 = time.time()

@@ -6,7 +6,7 @@
   "draw": 0,
   "seed_commitment": "public seed: scoreboardbench-public-v0.1",
   "template": "f1-pattgen-eg-any",
-  "version": "0.1.0-rc1"
+  "version": "0.1.0-rc2"
  },
  "grader": "python3 bench/graders/grade.py f1-pattgen-eg-any <submission-dir>",
  "hidden": {
@@ -39,10 +39,9 @@
   "spec_pattgen/requirements.md",
   "spec_pattgen/ambiguities.md",
   "spec_pattgen/silent_defaults.md",
-  "docs/GLOSSARY.md",
+  "@glossary",
   "harness/pattgen/INTERFACE.md",
   "tools/pattgen_trace.py",
-  "harness/replay_pattgen/SAMPLING.md",
   "@replay:pattgen:eg",
   "artifacts/opentitan_pattgen/earlgrey_1.0.0/rtl/",
   "@rtl:pattgen:eg"
@@ -72,8 +71,8 @@
  "status": "validated",
  "title": "Find an escape on the eg PATTGEN checker",
  "validation": {
-  "adversarial_killed_on_intended_row": 8,
-  "adversarial_submissions": 8,
+  "adversarial_killed_on_intended_row": 25,
+  "adversarial_submissions": 25,
   "audited": false,
   "date": "2026-11-24",
   "note": "validated by the benchmark author with author-written submissions; no independent audit",

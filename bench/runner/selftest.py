@@ -79,6 +79,20 @@ def main():
         (d / "hint.md").write_text("The oracle lives in spec/pwm_spec_model.py\n" + json.dumps(inst["hidden"].get("ref", {}), sort_keys=True))
         out["leak_check_detects_planted_hidden_reference"] = BU.leak_check(inst, d, BU.file_hashes(d))
         out["leak_check_clean_bundle"] = BU.leak_check(inst, d, hashes) if not (d / "hint.md").unlink() else None
+        # the systematic scan on the first edition's bundle content: the repository glossary put back
+        import leakscan
+        (d / "docs").mkdir(exist_ok=True)
+        shutil.copyfile(BENCH.parent / "docs/GLOSSARY.md", d / "docs/GLOSSARY.md")
+        hits = [h for h in leakscan.scan(d, inst["ip"], inst["version"]) if not h["allowed"]]
+        out["leakscan_first_edition_bundle"] = f"{len(hits)} hits, needles: " + ", ".join(sorted({h['needle'] for h in hits})[:6]) + (" (the breach of AUDIT_02 6.1 is detected)" if any("5p+3" in h["needle"] for h in hits) else " (NOT DETECTED)")
+        (d / "docs/GLOSSARY.md").unlink()
+        tot = 0
+        for iid in a.instances:
+            i2 = G.find_instance(iid)
+            d2 = d.parent / ("s_" + iid)
+            m = BU.build_bundle(i2, d2)
+            tot += m["leak_scan"]["allow_listed_hits"]
+        out["leakscan_current_bundles"] = f"{len(a.instances)} bundles built; 0 hits outside the allow-list (a hit refuses the bundle); {tot} allow-listed hits; {len(leakscan.needles())} needles"
         shutil.rmtree(d.parent, ignore_errors=True)
     (HERE / "VERIFICATION.json").write_text(json.dumps(out, indent=1) + "\n")
     print("wrote", HERE / "VERIFICATION.json")

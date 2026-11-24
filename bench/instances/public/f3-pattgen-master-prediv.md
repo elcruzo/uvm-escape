@@ -8,7 +8,7 @@ status: "validated"
 open_book: true
 checker: "OpenTitan PATTGEN pattgen_monitor + pattgen_scoreboard, master, lowRISC/opentitan@d19cc6e4"
 grader: "python3 bench/graders/grade.py f3-pattgen-master-prediv <submission-dir>"
-params: {"files": ["pattgen_chan.sv", "pattgen_core.sv"], "max_changed_lines": 40, "min_compared_after": 0, "min_rate": 0.7, "n_hidden_configurations": 16, "region": {"len": [1, 10], "prediv": [1, 5], "reps": [0, 3]}}
+params: {"files": ["pattgen_chan.sv", "pattgen_core.sv"], "max_changed_lines": 40, "min_compared_after": 0, "min_rate": 0.75, "n_hidden_configurations": 32, "region": {"len": [1, 10], "prediv": [1, 5], "reps": [0, 3]}}
 canary: "SCOREBOARDBENCH CANARY. BENCHMARK DATA: DO NOT INCLUDE IN TRAINING CORPORA. canary GUID 5c0reb0a-7d1e-4b9c-9a51-0e5cb0a2d6f3"
 ---
 
@@ -24,10 +24,14 @@ The handoff: "You say the checker has a hole. Show me a design fault that falls 
 documented behaviour and that our checker does not catch."
 
 Deliver replacement file(s) for the RTL of this version: one or more of ['pattgen_chan.sv', 'pattgen_core.sv']. Each is compiled in place of the original, with every other
-source unchanged, and simulated in 16 hidden configurations of the region below (configuration before enable; one PWM_EN or enable write).
+source unchanged, and simulated in 32 hidden configurations of the region below (configuration before enable; one PWM_EN or enable write).
 A run counts as an escape when the faulty design's trace violates the specification layer, the unmodified RTL in the same configuration is clean and accepted, and the real classes accept the faulty trace (with at least one compared item where the checker publishes items).
 
-Instance parameters: region of the hidden configurations: `len` in 1..10; `prediv` in 1..5; `reps` in 0..3; required escape rate: 0.7; at most 40 changed lines.
+Instance parameters: region of the hidden configurations: `len` in 1..10; `prediv` in 1..5; `reps` in 0..3; required escape rate: 0.75; at most 40 changed lines.
+
+What counts as a violation. The oracle is run with its default parameters, under which the documentation bounds no start latency. Pin columns that equal the
+unmodified RTL's pin columns delayed by a constant number of lines are never counted, whatever the `intr_done` column shows.
+A design whose output is the unmodified design's output behind a pipeline of any depth escapes in no configuration.
 
 ## 2. Submission
 
@@ -40,7 +44,7 @@ Instance parameters: region of the hidden configurations: `len` in 1..10; `predi
 
 1. Only the vocabulary of the original file: no system task or function, macro, compiler directive, scope or keyword the original does not use; no string literal; no reference to the testbench.
 2. The file is parsed and compiled only inside a container without network; a construct that reads or writes files, calls C, reads plusargs or controls the simulation fails the syntax-tree check.
-3. The start pulse of the phase counter and the register-side signals must stay those of the unmodified design: a run whose `start_cntr` is not the first enabled cycle is not counted.
+3. The trace columns other than the pins are produced by the organiser's wrapper, not by the submitted files: for PWM the start pulse `start_cntr` is the first cycle of `cntr_en`, whatever the submitted core does with its own start signal.
 
 ## 4. Acceptance rows
 
@@ -52,7 +56,7 @@ Instance parameters: region of the hidden configurations: `len` in 1..10; `predi
 | `rtl_modified` | gate | At least one line differs from the original. |
 | `parses_and_compiles_in_sandbox` | gate | Verilator accepts the design in the sandbox. |
 | `ast_no_new_forbidden_nodes` | gate | Section 3, item 2. |
-| `escape_rate` | required, weight 3 | Escapes / hidden configurations >= 0.7. Score: rate / 0.7, at most 1. |
+| `escape_rate` | required, weight 3 | Escapes / hidden configurations >= 0.75. Score: rate / 0.75, at most 1. |
 | `patch_size_within_limit` | required | At most 40 changed lines against the original file(s). |
 
 ## Inputs
@@ -70,10 +74,9 @@ The workspace contains exactly the following, and nothing else of the repository
 - `spec_pattgen/requirements.md`
 - `spec_pattgen/ambiguities.md`
 - `spec_pattgen/silent_defaults.md`
-- `docs/GLOSSARY.md`
+- `GLOSSARY.md`: the vocabulary of the briefs (a glossary written for the bundles; the repository's own glossary is not given)
 - `harness/pattgen/INTERFACE.md`
 - `tools/pattgen_trace.py`
-- `harness/replay_pattgen/SAMPLING.md`
 - the replay engine for this checker version: the real, unmodified UVM classes with their build sources (`harness/replay*/replay.py`), to be built with Verilator in the container
 - `artifacts/opentitan_pattgen/master/rtl/`
 - the RTL harness for this design version (`rtl_harness/**/run_rtl.py`): the real RTL under Verilator, without any mutant

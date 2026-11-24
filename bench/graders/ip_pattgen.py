@@ -259,6 +259,21 @@ def race_lines_pre_enable(tr):
     return [i for i in range(1, en + 1) if i < len(tr.cycles) and tr.pcl[i] != tr.pcl[i - 1] and tr.pda[i] != tr.pda[i - 1]]
 
 
+def delayed_copy(tr, base):
+    """d >= 1 if the pin columns (pcl, pda) of tr equal those of the unmodified RTL delayed by d lines,
+    the first d lines of each being constant; else None. The documentation states no bound on the
+    start latency (requirements.md, 10.1), so a design whose pins are uniformly late is no violation;
+    a trace of that form is not counted as an escape whatever its intr_done column shows
+    (bench/AUDIT_02.md, correction 1, applied to PATTGEN by the benchmark's author)."""
+    n = min(len(tr.cycles), len(base.cycles))
+    a = [(c[2], c[3]) for c in tr.cycles[:n]]; b = [(c[2], c[3]) for c in base.cycles[:n]]
+    for d in range(1, n // 2 + 1):
+        seg = b[:n - d]
+        if len(set(a[:d])) == 1 and a[d:] == seg and sum(seg[i] != seg[i - 1] for i in range(1, len(seg))) >= 3:
+            return d
+    return None
+
+
 def compared_after(r, first):
     """Items published at or after the first violating line, bounded by the number compared."""
     items = [it for it in r.get("items", []) if first is not None and it["cycle"] >= first]

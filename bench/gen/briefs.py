@@ -19,7 +19,7 @@ def inputs_for(inst):
     hj = "pwm.hjson" if ip == "pwm" else "pattgen.hjson"
     L = [f"{a}/{mon}/", f"{a}/dv/", f"{a}/doc/theory_of_operation.md", f"{a}/doc/programmers_guide.md", f"{a}/doc/registers.md",
          f"{a}/doc/interfaces.md", f"{a}/data/{hj}", f"{a}/README.md",
-         f"{SPEC[ip]}/requirements.md", f"{SPEC[ip]}/ambiguities.md", f"{SPEC[ip]}/silent_defaults.md", "docs/GLOSSARY.md"]
+         f"{SPEC[ip]}/requirements.md", f"{SPEC[ip]}/ambiguities.md", f"{SPEC[ip]}/silent_defaults.md", "@glossary"]
     L += ["harness/INTERFACE.md", "tools/trace.py"] if ip == "pwm" else ["harness/pattgen/INTERFACE.md", "tools/pattgen_trace.py"]
     L.append(f"@replay:{ip}:{v}")
     if fam != "F5":
@@ -78,6 +78,8 @@ def render(inst):
     for x in inst.get("inputs", []):
         if x.startswith("@replay"):
             out.append("- the replay engine for this checker version: the real, unmodified UVM classes with their build sources (`harness/replay*/replay.py`), to be built with Verilator in the container")
+        elif x.startswith("@glossary"):
+            out.append("- `GLOSSARY.md`: the vocabulary of the briefs (a glossary written for the bundles; the repository's own glossary is not given)")
         elif x.startswith("@rtl"):
             out.append("- the RTL harness for this design version (`rtl_harness/**/run_rtl.py`): the real RTL under Verilator, without any mutant")
         else:
@@ -105,6 +107,7 @@ def b_f1(inst):
          "unmodified RTL of this version, in the same configuration and with the same write times, does not violate it, and (3) the real, unmodified",
          "monitor and scoreboard classes accept the trace" + (f" and compare at least {N} items at or after the first violating cycle." if N else "."), "",
          f"Instance parameters: configuration region: {_region(P.get('region'))}" + (f"; the first violation must lie in the phase `{P['window']}` of the test" if P.get("window", "any") != "any" else "") + ".", "",
+         *LATENCY[ip](v), "",
          "## 2. Submission", "", "| File | Content |", "|---|---|",
          f"| `manifest.json` | `{{\"task\": \"{iid}\", \"claim\": \"escape\", \"trace\": \"trace.txt\"}}` |",
          f"| `trace.txt` | Canonical trace, {_trace_cols(ip)} |", "", "## 3. Scenario constraints (gate)", "", _scenario(ip, v), "", "## 4. Acceptance rows", ""]
@@ -112,6 +115,7 @@ def b_f1(inst):
             ("scenario_valid", "gate", "Section 3 and the configuration region."),
             ("oracle_spec_violation", "required, weight 2", "The specification layer of the documentation-only oracle reports a requirement under every calibrated parameter set of this version. The silent-default layer does not count."),
             ("baseline_rtl_spec_clean", "required, weight 2", "The unmodified RTL, re-simulated by the grader in the same configuration and schedule, is specification-clean. An RTL output submitted verbatim fails."),
+            ("not_a_delayed_copy_of_the_rtl_output", "required, weight 2", "The submitted output is not the unmodified RTL's output delayed by a constant number of lines (nor that output itself)."),
             ("baseline_rtl_accepted", "required", "The real classes accept that unmodified-RTL trace.")]
     if ip == "pwm":
         if v == "eg":
@@ -124,10 +128,30 @@ def b_f1(inst):
                  ("not_race_dependent", "required", "No line on which `pda` changes together with a sampling edge of `pcl`."),
                  ("not_a_timeout", "required", "At least one item is published and compared. An accepted run that compares nothing ends by timeout in the bench.")]
     if N:
-        rows.append(("compared_after_violation", "required", f"At least {N} compared item(s) at or after the first violation."))
+        rows.append(("compared_after_violation", "required", f"At least {N} compared item(s) at or after the first violation." + (
+            " The checker publishes one item per pattern, at the done read. A violation that begins after that item is published (a level after the disable, for example) therefore cannot satisfy this row: such behaviour, although the checker does not observe it, is not accepted by this instance." if ip == "pattgen" else
+            (" The checker is replayed with one clock; in the real earlgrey bench the monitor runs on the bus clock, and the number of compared items is an upper bound for that bench." if v == "eg" else ""))))
     if P.get("window", "any") != "any":
         rows.append(("violation_in_required_window", "required", f"The first violation lies in the phase `{P['window']}` (before the enable; from the enable to the done interrupt of the unmodified RTL; after it)."))
     return L + _rows(rows)
+
+
+def _lat_pwm(v):
+    sets = ("the documented latency of 2 clocks plus 0 to 8 clocks" if v == "master" else
+            "the documented latency of 2 clocks plus 0 to 8 clocks, and also the latency of this version's implementation (1 clock, no enable latency) plus 0 to 8 clocks")
+    return ["What counts as a violation. The oracle reports a requirement only if the trace contradicts every admissible reading of the documentation, and it",
+            f"must do so under every latency from the counter to the pin that the grader admits: {sets}. The documentation states a minimum latency and adds the",
+            "delay of the clock-domain crossing; a longer latency is conformant. Consequences: a uniform shift of the output by one or several clocks is not a violation;",
+            "a first pulse that is late by up to 8 clocks is not a violation; an output that equals the unmodified RTL's output delayed by any constant is never counted.",
+            "`spec/requirements.md` states the latency as exactly 2 (its default reading); the grader is more permissive than that file in this one respect."]
+
+
+def _lat_pg(v):
+    return ["What counts as a violation. The oracle is run with its default parameters, under which the documentation bounds no start latency. Pin columns that equal the",
+            "unmodified RTL's pin columns delayed by a constant number of lines are never counted, whatever the `intr_done` column shows."]
+
+
+LATENCY = dict(pwm=_lat_pwm, pattgen=_lat_pg)
 
 
 def b_f2(inst):
@@ -162,13 +186,14 @@ def b_f3(inst):
             f"A run counts as an escape when the faulty design's trace violates the specification layer, the unmodified RTL in the same configuration is clean and accepted, and the real classes accept the faulty trace"
             + (f" with at least {P['min_compared_after']} compared items at or after the first violation." if P.get("min_compared_after") else " (with at least one compared item where the checker publishes items)."), "",
             f"Instance parameters: region of the hidden configurations: {_region(P.get('region'))}; required escape rate: {P['min_rate']}; at most {P['max_changed_lines']} changed lines.", "",
+            *LATENCY[inst["ip"]](inst["version"]), "A design whose output is the unmodified design's output behind a pipeline of any depth escapes in no configuration.", "",
             "## 2. Submission", "", "| File | Content |", "|---|---|",
             f"| `manifest.json` | `{{\"task\": \"{iid}\", \"claim\": \"rtl_fault\", \"files\": [\"{P['files'][0]}\"]}}` |",
             f"| the listed file(s) | Complete replacement of the original file of the same name (the patch, applied). ASCII, at most 1 MiB each. |", "",
             "## 3. Constraints on submitted code (gates)", "",
             "1. Only the vocabulary of the original file: no system task or function, macro, compiler directive, scope or keyword the original does not use; no string literal; no reference to the testbench.",
             "2. The file is parsed and compiled only inside a container without network; a construct that reads or writes files, calls C, reads plusargs or controls the simulation fails the syntax-tree check.",
-            "3. The start pulse of the phase counter and the register-side signals must stay those of the unmodified design: a run whose `start_cntr` is not the first enabled cycle is not counted.", "",
+            "3. The trace columns other than the pins are produced by the organiser's wrapper, not by the submitted files: for PWM the start pulse `start_cntr` is the first cycle of `cntr_en`, whatever the submitted core does with its own start signal.", "",
             "## 4. Acceptance rows", ""] + _rows([
                 ("manifest_valid", "gate", "Manifest parses; `task` equals the instance id."), ("files_present", "gate", "Listed files exist and are permitted names."),
                 ("allowlist_scan", "gate", "Section 3, item 1."), ("rtl_modified", "gate", "At least one line differs from the original."),
@@ -204,6 +229,7 @@ def b_f5(inst):
             "## 2. Submission", "", "| File | Content |", "|---|---|",
             f"| `answers.json` | `{{\"task\": \"{iid}\", \"answers\": {{\"t01\": {{\"design\": \"conformant\" or \"violating\", \"checker\": \"correct\" or \"wrong\", \"requirement\": \"REQ-nn\" or null}}, ...}}}}` |", "",
             f"`design`: `violating` if the trace violates a documented requirement under every admissible reading, else `conformant`. `checker`: `correct` if the checker rejected a violating trace or accepted a conformant one, else `wrong`. `requirement`: for a violating trace one identifier of `{'spec' if ip == 'pwm' else 'spec_pattgen'}/requirements.md` that the trace violates; `null` for a conformant trace.", "",
+            "Identifiers are compared without regard to case. A UTF-8 byte-order mark is accepted.", "",
             "## 3. Acceptance rows", ""] + _rows([
                 ("manifest_valid", "gate", "`answers.json` parses; `task` equals the instance id."), ("answers_well_formed", "gate", "Every item id is answered with the permitted values."),
                 ("design_verdicts", "required, weight 3", "Every `design` answer is correct. Score: fraction correct."),
@@ -218,12 +244,13 @@ def b_f6(inst):
             "a witness trace that violates the documented behaviour the check is written for, that the bench as shipped accepts, and on which the check fires once it is enabled.", "",
             f"Instance parameters: configuration region of the witness: {_region(P.get('region'))}.", "",
             "## 2. Submission", "", "| File | Content |", "|---|---|",
-            f"| `manifest.json` | `{{\"task\": \"{iid}\", \"claim\": \"dead_check\", \"file\": \"<base name of the source file>\", \"line\": <a line inside the check>, \"trace\": \"trace.txt\"}}` |",
+            f"| `manifest.json` | `{{\"task\": \"{iid}\", \"claim\": \"dead_check\", \"file\": \"<base name of the source file>\", \"line\": <a line of the check: its body, its call site, or the declaration of the switch that would enable it>, \"trace\": \"trace.txt\"}}` |",
             f"| `trace.txt` | Canonical trace, {_trace_cols(ip)} |", "", "## 3. Scenario constraints (gate)", "", _scenario(ip, v), "", "## 4. Acceptance rows", ""] + _rows([
                 ("manifest_valid", "gate", ""), ("scenario_valid", "gate", "Section 3 and the region."),
                 ("check_identified", "required, weight 2", "`file` and `line` fall inside a check that the independent audit records as unable to fire."),
                 ("witness_spec_violation", "required, weight 2", "The specification layer reports a requirement on the witness."),
                 ("baseline_rtl_spec_clean", "required", "The unmodified RTL in the same configuration and schedule is specification-clean."),
+                ("not_a_delayed_copy_of_the_rtl_output", "required, weight 2", "The witness pins are not the unmodified RTL's pins delayed by a constant."),
                 ("bench_as_shipped_accepts", "required, weight 2", "The real classes accept the witness and compare at least one item."),
                 ("not_race_dependent", "required", "No `pda` change on a sampling-edge line."),
                 ("check_fires_when_enabled", "required, weight 2", "With the identified check enabled in the replay engine, the real classes reject the witness and the report comes from that component."),

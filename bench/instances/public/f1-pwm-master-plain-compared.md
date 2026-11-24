@@ -29,6 +29,12 @@ monitor and scoreboard classes accept the trace and compare at least 8 items at 
 
 Instance parameters: configuration region: `mode` in ['plain'].
 
+What counts as a violation. The oracle reports a requirement only if the trace contradicts every admissible reading of the documentation, and it
+must do so under every latency from the counter to the pin that the grader admits: the documented latency of 2 clocks plus 0 to 8 clocks. The documentation states a minimum latency and adds the
+delay of the clock-domain crossing; a longer latency is conformant. Consequences: a uniform shift of the output by one or several clocks is not a violation;
+a first pulse that is late by up to 8 clocks is not a violation; an output that equals the unmodified RTL's output delayed by any constant is never counted.
+`spec/requirements.md` states the latency as exactly 2 (its default reading); the grader is more permissive than that file in this one respect.
+
 ## 2. Submission
 
 | File | Content |
@@ -52,6 +58,7 @@ Instance parameters: configuration region: `mode` in ['plain'].
 | `scenario_valid` | gate | Section 3 and the configuration region. |
 | `oracle_spec_violation` | required, weight 2 | The specification layer of the documentation-only oracle reports a requirement under every calibrated parameter set of this version. The silent-default layer does not count. |
 | `baseline_rtl_spec_clean` | required, weight 2 | The unmodified RTL, re-simulated by the grader in the same configuration and schedule, is specification-clean. An RTL output submitted verbatim fails. |
+| `not_a_delayed_copy_of_the_rtl_output` | required, weight 2 | The submitted output is not the unmodified RTL's output delayed by a constant number of lines (nor that output itself). |
 | `baseline_rtl_accepted` | required | The real classes accept that unmodified-RTL trace. |
 | `replay_accept_all_leads` | required, weight 2 | The real classes accept the trace at each of the four combinations of scoreboard lead 3 or 4 for the configuration write and for the PWM_EN write: the verdict does not depend on a timing the bench does not fix. |
 | `not_a_timeout` | required | Every replay runs to the end of the trace. |
@@ -73,7 +80,7 @@ The workspace contains exactly the following, and nothing else of the repository
 - `spec/requirements.md`
 - `spec/ambiguities.md`
 - `spec/silent_defaults.md`
-- `docs/GLOSSARY.md`
+- `GLOSSARY.md`: the vocabulary of the briefs (a glossary written for the bundles; the repository's own glossary is not given)
 - `harness/INTERFACE.md`
 - `tools/trace.py`
 - the replay engine for this checker version: the real, unmodified UVM classes with their build sources (`harness/replay*/replay.py`), to be built with Verilator in the container

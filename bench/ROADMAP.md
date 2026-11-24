@@ -1,31 +1,41 @@
 # ScoreboardBench: what a v0.1 release requires
 
-Date: 2026-11-24 (second edition; the first is of 2026-11-23). Status: release candidate, not
-released. `bench/AUDIT_01.md` found the first graders not fit; the fixes made since, and the whole
-expansion of 2026-11-24 (families F1 to F7, generator, hidden split, runner, report), have **not
-been audited**. **No agent has been evaluated.** Nothing here is a result.
+Date: 2026-11-24 (third edition, after `bench/AUDIT_02.md`). Status: **second audit: not fit;
+corrections applied; not re-audited.** Two independent audits have each found the graders not fit
+(`bench/AUDIT_01.md`, `bench/AUDIT_02.md`). **No agent has been evaluated.** Nothing here is a result.
 
-Section 1 lists the steps that remain, in order. Sections 2 to 10 give, per topic of the audit's
-priority list, what is done, what is open, and the criterion for closing it. No date is attached
-to any item.
+Section 1 lists the steps that remain, in order. Sections 2 to 10 give, per topic, what is done,
+what is open, and the criterion for closing it; each carries a line "After the second audit".
+No date is attached to any item.
 
 ## 1. Steps remaining to a v0.1 release, in order
 
-| # | Step | Who | Closes |
+| # | Step | Who | State |
 |---|---|---|---|
-| 1 | Independent audit of the expansion with an attacker's brief: `grade.py`, `families.py`, `ip_pwm.py`, `ip_pattgen.py`, `sandbox.py`, `sandbox_rtl.py`, `predicate.py`, `bundle.py`, `run.py`. The auditor receives the code and the instances, not this file's conclusions. Committed as `bench/AUDIT_02.md`. | A separate agent or person | Sections 2, 3, 4, 5 |
-| 2 | Correction of every finding of step 1; re-validation of both splits (`validate_instances.py`); permanent negative controls for each exploit found. | Benchmark agent | Sections 2 to 5 |
-| 3 | Three valid submissions per family written by someone other than the grader's author, without access to `bench/validation/refs.py` or the mutants. | Independent author | Section 4 |
-| 4 | Sandbox tests of `sandbox_rtl.py` layer by layer with the earlier layers switched off; mutation of the grader's own code with the validation sets as test suite. | Benchmark agent | Sections 2, 4 |
-| 5 | Freeze: one tag over graders, sandboxes, adapters, generator, replay sources, oracles and public instances; the digests recorded in `bench/STATUS.md`. | Lead | Section 10 |
-| 6 | Build of `bench/runner/Dockerfile.agent`; one smoke run of the Claude Code adapter on one public instance with a capped budget, to verify the command line, the proxy path, the usage parser and the cost record. This is the first paid action and needs the owner's key and consent. | Owner | Section 9 |
-| 7 | Decision on the campaign: setups, attempts (3), wall-clock and spend limits per attempt, price table and its date, whether public instances are run. Written down before the first run. | Owner | Sections 7, 9 |
-| 8 | New secret seed; hidden split generated and validated; commitment published. | Organiser | Section 5 |
-| 9 | Campaign on the hidden split (and, if decided, the public split as open-book); every run record kept; exclusions listed. | Organiser | Section 7 |
-| 10 | Report with the mandatory statements of `bench/DESIGN.md`, Section 10.4, and the open-book separation of Section 9; review by a verification engineer before publication. | Lead, owner | Sections 7, 8, 10 |
+| 1 | Independent audit of the expansion with an attacker's brief. | A separate agent | **Done: `bench/AUDIT_02.md`, not fit.** |
+| 2 | Correction of its 16 findings; regeneration and re-validation of both splits; permanent controls for each exploit. | Benchmark agent | **Done, not re-audited** (`bench/STATUS.md`, Section 3). |
+| 3 | **Third independent audit.** Scope: the corrections; and what the second audit did not assess: F4, F3 on PWM master and on PATTGEN, the sandboxes beyond the first layer, the hidden split, network mode `proxy`, the report generator. First targets: `bench/STATUS.md` does not rank them; the final report of the correction session does. | A separate agent | Open |
+| 4 | Decision of the PWM oracle owner on the admissible output latency range for both versions (the benchmark uses the documented minimum plus 0 to 8 clocks). | Oracle agent, lead | Open |
+| 5 | Three valid submissions per family written by someone other than the grader's author. | Independent author | Open |
+| 6 | Mutation of the grader's own code with the validation sets as test suite. | Benchmark agent | Open |
+| 7 | Freeze: one tag over graders, sandboxes, adapters, generator, replay sources, oracles and public instances. | Lead | Open |
+| 8 | Build of `bench/runner/Dockerfile.agent`; one smoke run of the Claude Code adapter on one public instance with a capped budget. First paid action; needs the owner's key and consent. | Owner | Open |
+| 9 | Decision on the campaign: setups, attempts (3), limits, price table, whether open-book instances are run. | Owner | Open |
+| 10 | New secret seed by the organiser; hidden split generated and validated; commitment published. | Organiser | Open |
+| 11 | Campaign; every run record kept; exclusions listed; cost reported as agent-reported beside the proxy byte counts. | Organiser | Open |
+| 12 | Report with the mandatory statements, the open-book separation, and review by a verification engineer. | Lead, owner | Open |
 
-Admission of SPI Host and CSRNG instances is not on this path. It requires the audits of E07 and
-E08 first (Section 7).
+Admission of SPI Host and CSRNG instances is not on this path (Section 7).
+
+After the second audit, per section: Section 2: the RTL sandbox was tested layer by layer (eight
+payloads); layer B of the scoreboard sandbox was shown not to stop a DPI import and a gate was
+added to F4; open items (b) and part of (a) are closed by the author, not by an audit. Section 3:
+the latency rule replaces the one-clock set; open item (d) is superseded by step 4 above.
+Section 4: the control family of constant delays is permanent; items (a) to (e) remain, (e) is
+addressed by K = 32 and a stated confidence bound. Section 5: 11 templates are no longer drawn;
+the seed was replaced. Section 8: the glossary breach is closed and a systematic scan exists;
+item (c) is addressed by that scan with the limits stated in `bench/runner/README.md`, Section 2.1.
+Section 9: cost is labelled agent-reported.
 
 ## 2. Sandbox and parsing of submitted code (audit F2)
 
