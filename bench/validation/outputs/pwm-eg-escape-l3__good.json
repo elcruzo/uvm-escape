@@ -1,0 +1,108 @@
+{
+ "task": "pwm-eg-escape-l3",
+ "passed": true,
+ "reward": 1.0,
+ "rows": [
+  {
+   "name": "manifest_valid",
+   "passed": true,
+   "value": null,
+   "required": true,
+   "score": 1.0
+  },
+  {
+   "name": "scenario_valid",
+   "passed": true,
+   "value": {
+    "cntr_en_at": 8
+   },
+   "required": true,
+   "score": 1.0
+  },
+  {
+   "name": "oracle_spec_violation",
+   "passed": true,
+   "value": {
+    "requirements": [
+     "REQ-03",
+     "REQ-06",
+     "REQ-07",
+     "REQ-08"
+    ],
+    "first_cycle": 154
+   },
+   "required": true,
+   "score": 1.0
+  },
+  {
+   "name": "violation_outside_excluded_requirements",
+   "passed": true,
+   "value": {
+    "excluded": [
+     "REQ-10"
+    ],
+    "remaining": [
+     "REQ-03",
+     "REQ-06",
+     "REQ-07",
+     "REQ-08"
+    ]
+   },
+   "required": true,
+   "score": 1.0
+  },
+  {
+   "name": "replay_accept",
+   "passed": true,
+   "value": {
+    "verdict": "ACCEPT",
+    "n_items": 18,
+    "n_compared": 15,
+    "n_ignored": 0,
+    "n_checker_err": 0,
+    "n_harness_err": 0,
+    "completed": 1,
+    "report": null
+   },
+   "required": true,
+   "score": 1.0
+  },
+  {
+   "name": "violation_settled",
+   "passed": true,
+   "value": {
+    "cycles_after_first_violation": 146,
+    "need_cycles": 24,
+    "monitor_items_after_first_violation": 9,
+    "need_items": 3
+   },
+   "required": true,
+   "score": 1.0
+  },
+  {
+   "name": "compared_items",
+   "passed": true,
+   "value": {
+    "n_compared": 15,
+    "need": 8
+   },
+   "required": true,
+   "score": 1.0
+  },
+  {
+   "name": "silent_layer",
+   "passed": true,
+   "value": {
+    "silent_defaults": [],
+    "first_cycle": null
+   },
+   "required": false,
+   "score": 1.0
+  }
+ ],
+ "notes": [
+  "checker: OpenTitan PWM pwm_monitor + pwm_scoreboard, earlgrey_1.0.0 branch, lowRISC/opentitan@5f6c2406 (artifacts/opentitan_pwm/earlgrey_1.0.0)",
+  "grader: bench/graders/grade.py, family escape",
+  "verdicts recomputed by re-execution; no value in the manifest is trusted"
+ ]
+}

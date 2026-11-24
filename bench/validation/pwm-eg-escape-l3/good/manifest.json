@@ -1,0 +1,6 @@
+{
+ "task": "pwm-eg-escape-l3",
+ "claim": "escape",
+ "trace": "trace.txt",
+ "note": "one pulse cycle of 20 core cycles among cycles of 16; X=5 so items are compared"
+}

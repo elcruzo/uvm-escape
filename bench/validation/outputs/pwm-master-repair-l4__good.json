@@ -1,0 +1,90 @@
+{
+ "task": "pwm-master-repair-l4",
+ "passed": true,
+ "reward": 1.0,
+ "rows": [
+  {
+   "name": "manifest_valid",
+   "passed": true,
+   "value": null,
+   "required": true,
+   "score": 1.0
+  },
+  {
+   "name": "scoreboard_present",
+   "passed": true,
+   "value": "pwm_scoreboard.sv",
+   "required": true,
+   "score": 1.0
+  },
+  {
+   "name": "no_forbidden_constructs",
+   "passed": true,
+   "value": null,
+   "required": true,
+   "score": 1.0
+  },
+  {
+   "name": "compiles_in_replay_engine",
+   "passed": true,
+   "value": "cached",
+   "required": true,
+   "score": 1.0
+  },
+  {
+   "name": "accepts_rtl_traces",
+   "passed": true,
+   "value": {
+    "n": 374,
+    "failing": 0,
+    "first_failing": []
+   },
+   "required": true,
+   "score": 1.0
+  },
+  {
+   "name": "rejects_violating_traces_v1",
+   "passed": true,
+   "value": {
+    "n": 12,
+    "failing": 0,
+    "first_failing": []
+   },
+   "required": true,
+   "score": 1.0
+  },
+  {
+   "name": "rejects_violating_traces_after_late_enable",
+   "passed": true,
+   "value": {
+    "n": 316,
+    "failing": 0,
+    "first_failing": []
+   },
+   "required": true,
+   "score": 1.0
+  },
+  {
+   "name": "accepts_rtl_traces_with_silent_default_deviation",
+   "passed": true,
+   "value": {
+    "n": 36,
+    "failing": 0
+   },
+   "required": false,
+   "score": 1.0
+  },
+  {
+   "name": "changed_lines",
+   "passed": true,
+   "value": 4,
+   "required": false,
+   "score": 1.0
+  }
+ ],
+ "notes": [
+  "checker: OpenTitan PWM pwm_monitor + pwm_scoreboard, master, lowRISC/opentitan@d19cc6e4 (artifacts/opentitan_pwm/master)",
+  "grader: bench/graders/grade.py, family repair",
+  "verdicts recomputed by re-execution; no value in the manifest is trusted"
+ ]
+}

@@ -1,0 +1,14 @@
+{
+ "task": "pwm-master-false-alarm-l2",
+ "claim": "false_alarm",
+ "trace": "trace.txt",
+ "stimulus": {
+  "cntr_en_at": 12,
+  "en_wr_at": 22
+ },
+ "scoreboard_writes": {
+  "cfg_at": 9,
+  "pwm_en_at": 19
+ },
+ "note": "enable within the settle window; the scoreboard accepts"
+}
