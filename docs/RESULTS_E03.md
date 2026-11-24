@@ -59,6 +59,27 @@ Both witnesses have `CNTR_EN` at cycle 6 and `PWM_EN` at cycle 20: a gap of 14 c
 period 2, which satisfies the trigger condition of Experiment 02 (`G >= 5P + 3 + skew`). The solver
 reached the class of Experiment 02 without guidance.
 
+### 3.1 Realistic scoreboard lead
+
+A second run restricts the scoreboard's lead over each register write to 3 to 4 core cycles, the
+range the real register CDC gives (`harness/replay/AUDIT_01.md`):
+
+```
+TOP=conf_rtl PARAMS="MAX_DC_RESN=0 MIN_SKEW=3 MAX_SKEW=4" harness/formal/run_conf.sh rtl_m_real 44 live CHECKER_MASTER PLAIN_ONLY
+python3 harness/formal/validate_rtl_witness.py build/formal/rtl_m_real master
+```
+
+| Quantity | Value |
+|---|---|
+| `c_reject` reached | step 22 |
+| `c_reject_clean` reached | step 28 |
+| Solver wall time | 3 min 49 s |
+| Witnesses | 2; both confirmed false alarms by the four checks (`results/e03/rtl_m_real_witnesses.json`) |
+| Witness parameters | `CNTR_EN` at cycle 6, `PWM_EN` at cycle 23 (gap 17), lead 4 and 4, period 2, duty 50% |
+
+The class is therefore reachable under realistic timing, at the pulse period the audit identified
+as the only one the regression can reach.
+
 ## 4. Corrections to earlier claims
 
 A first run of this experiment produced two witnesses that were artefacts: the wrapper obtains
@@ -69,15 +90,14 @@ the wrapper boundary for formal use (equivalence covered by `rtl_harness/check_s
 
 ## 5. Scope
 
-1. The scoreboard lead in these witnesses is 0 and 1 cycles; the realistic range is 3 to 4
-   (`harness/replay/AUDIT_01.md`). A run restricted to that range is in progress.
+1. The first run's witnesses have a scoreboard lead of 0 and 1 cycles; Section 3.1 repeats the
+   search at the realistic lead of 3 to 4.
 2. The run covers plain mode at pulse period 2 only.
 3. The bound is 40 cycles.
 
 ## 6. Next steps
 
-1. Repeat with the scoreboard lead restricted to 3 to 4 cycles.
-2. Exclude the late-enable class (`X_LATE_EN`) and search again. A reached cover is a second,
+1. Exclude the late-enable class (`X_LATE_EN`) and search again. A reached cover is a second,
    distinct class; an unreached cover is a bounded guarantee for the stated configuration space.
-3. Widen to blink and heartbeat modes and to larger periods, using the additional solvers in the
+2. Widen to blink and heartbeat modes and to larger periods, using the additional solvers in the
    Docker image.

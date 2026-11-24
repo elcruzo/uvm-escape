@@ -296,21 +296,10 @@ classes; until then it is labelled *hypothesis*.
 
 ## 12. Licence and attribution
 
-**Licence: to be decided by the owner.** Apache-2.0 is suggested, matching the vendored
-OpenTitan sources. Until a top-level licence file is added, no licence is granted for the
-original material in this repository.
-
-The files under `artifacts/opentitan_pwm/` are copied from
-[lowRISC/opentitan](https://github.com/lowRISC/opentitan), copyright lowRISC contributors,
-licensed under Apache-2.0. The licence text is
-[artifacts/opentitan_pwm/LICENSE](artifacts/opentitan_pwm/LICENSE) and the commits are recorded
-in [artifacts/opentitan_pwm/PROVENANCE.txt](artifacts/opentitan_pwm/PROVENANCE.txt). The master
-files are OpenTitan templates rendered with `module_instance_name=pwm`; they are otherwise
-unmodified.
-
-This project is not affiliated with or endorsed by lowRISC, the OpenTitan project, Accellera,
-or the authors of openTPU. "UVM" refers to the Universal Verification Methodology
-(IEEE 1800.2).
+Apache License 2.0 ([LICENSE](LICENSE), [NOTICE](NOTICE)). The vendored OpenTitan sources under
+`artifacts/opentitan_pwm/` are copyright lowRISC contributors, also Apache-2.0; their provenance is
+recorded in `artifacts/opentitan_pwm/PROVENANCE.txt`. This project is not affiliated with or
+endorsed by lowRISC, the OpenTitan project, or Accellera.
 
 ## 13. How to cite
 
