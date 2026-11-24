@@ -10,7 +10,8 @@ Models:
   py        executable derived model, corrected binding, kernel order fifo
   py_lifo   the same, kernel order lifo
   py_split  the same with the faulty binding of the first version (one process per action)
-  sv        the generated SystemVerilog model, simulated (tools/extract/svsim.py)
+  sv        the generated SystemVerilog micro-step model, simulated (tools/extract/svsim.py)
+  svp       the generated phase-level model (tools/extract/lower_phase.py), simulated
 Ground truth: harness/replay_pattgen/batch.py (cached replay binary).
 Compared per run: verdict, n_items, n_compared, n_ignored, first-error line stamp, every item.
 A run is "flagged" for a model if the model raises an out-of-scenario or bound flag; flagged
@@ -49,6 +50,7 @@ def main():
     ap.add_argument("--orig", action="append", default=[], help="SEED:NCFG of diff_derived.make_jobs")
     ap.add_argument("--models", default="py,py_lifo,py_split")
     ap.add_argument("--jobs", type=int, default=2)
+    ap.add_argument("--k", help="micro-steps per phase for the model sv (A,B,C,D,E,F)")
     ap.add_argument("--cap", help="L,R: draw 85 %% of the configurations with len <= L, reps <= R")
     ap.add_argument("--tag", required=True)
     a = ap.parse_args()
@@ -64,12 +66,15 @@ def main():
     reps = [RD.digest(r) for r in BATCH.run_many([dict(trace=j[2], chk_prediv=j[4], **j[3]) for j in jobs],
                                                  version=a.version, jobs=a.jobs, items=True)]
     t_replay = time.time() - t0
-    sv = None
+    sv = svp = None
     if "sv" in models:
         import svsim
-        sv = svsim.run_many(a.version, jobs)
+        sv = svsim.run_many(a.version, jobs, k=[int(v) for v in a.k.split(",")] if a.k else None)
+    if "svp" in models:
+        import svsim
+        svp = svsim.run_many(a.version, jobs, model="phase")
     stats, dis, timing, flagsets = collections.OrderedDict(), [], collections.Counter(), collections.Counter()
-    flagcls = collections.Counter()
+    flagcls, clsn, clsu = collections.Counter(), collections.Counter(), collections.Counter()
     for i, ((cname, grp, t, kw, chkp), rr) in enumerate(zip(jobs, reps)):
         s = stats.setdefault(grp, collections.Counter())
         s["n"] += 1
@@ -80,14 +85,17 @@ def main():
         s["acc" if rr["verdict"] == "ACCEPT" else "rej"] += 1
         for m in models:
             tm = time.time()
-            d = sv[i] if m == "sv" else py_model(a.version, t, kw, chkp, "lifo" if m == "py_lifo" else "fifo", m == "py_split")
+            d = sv[i] if m == "sv" else svp[i] if m == "svp" else py_model(a.version, t, kw, chkp, "lifo" if m == "py_lifo" else "fifo", m == "py_split")
             timing[m] += time.time() - tm
             flagged = bool(d.get("flags"))
-            keys = [k for k in KEYS if k in d] if m == "sv" else KEYS
+            keys = [k for k in KEYS if k in d] if m in ("sv", "svp") else KEYS
             full = all(d.get(k) == rr[k] for k in keys)
             vd = d.get("verdict") == rr["verdict"]
             s[f"{m}_flagged"] += flagged
-            if m == "sv":
+            if m in ("sv", "svp"):
+                clsn[f"{cname}{'+chk_prediv' if chkp else ''}"] += 1
+                if not flagged:
+                    clsu[f"{cname}{'+chk_prediv' if chkp else ''}"] += 1
                 flagsets[",".join(sorted(d.get("flags") or [])) or "none"] += 1
                 for fl in d.get("flags") or []:
                     flagcls[f"{fl}:{cname}{'+chk_prediv' if chkp else ''}"] += 1
@@ -117,7 +125,7 @@ def main():
     out = ROOT / f"results/extraction/dm_{a.version}_{a.tag}.json"
     out.write_text(json.dumps(dict(version=a.version, seed=a.seed, scale=a.scale, orig=a.orig, runs=len(jobs), models=models,
                                    stats={g: dict(s) for g, s in stats.items()}, total=dict(tot), disagreements=dis[:400],
-                                   n_disagreements=len(dis), replay_seconds=round(t_replay, 1), sv_flag_sets=dict(flagsets), sv_flag_classes=dict(flagcls),
+                                   n_disagreements=len(dis), replay_seconds=round(t_replay, 1), sv_flag_sets=dict(flagsets), sv_flag_classes=dict(flagcls), class_runs=dict(clsn), class_unflagged=dict(clsu),
                                    model_seconds={m: round(v, 1) for m, v in timing.items()}), indent=1) + "\n")
     for f in work.iterdir():
         f.unlink()

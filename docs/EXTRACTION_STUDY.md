@@ -20,6 +20,7 @@ written.
 7. Open questions
 8. Lowering to a transition system: design of stage 1
 9. Corrections after the independent audit
+10. Corrections after the audit of stage 1 (`docs/AUDIT_E10.md`)
 
 ## 1. Question and method
 
@@ -873,7 +874,7 @@ every transition is therefore the same translated statement that the executable 
 
 One clock cycle is one trace line. The phases reproduce `replay_tb.sv`:
 
-| Phase | Content | Micro-steps provided (measured maximum of slices on 1,640 traces) |
+| Phase | Content | Micro-steps provided (largest count of slices observed on 1,640 traces; not a maximum, see the note below the table) |
 |---|---|---|
 | A | Rising clock edge: delays due at the edge are released; processes waiting for the clock run. | 4 (2) |
 | B | The two pin flops take the values of the line (NBA region); woken processes run. | 18 (14) |
@@ -881,6 +882,12 @@ One clock cycle is one trace line. The phases reproduce `replay_tb.sv`:
 | D | `#1` delays issued in A or B are released, after the actions (the testbench resumes first). | 4 (1) |
 | X | End of test, if `eot`: `check_phase`. | - |
 | E, F | Delays issued in C or D; falling clock edge. | 2 (0), 2 (0) |
+
+Correction (2026-11-24, `docs/AUDIT_E10.md` Section 5.2): the figures in parentheses were called
+"measured maximum". The audit observed 16 slices in phase B (and 14 to 15 in phase C) on its own
+runs; the margin of phase B is 2. No upper bound on the number of slices per phase is established:
+the counts are observations, and the only protection is `flag_sched`. "133 lines" in the heading is
+the length of the template in `emit.py:26-158`; the tool reports 132.
 
 Where the standard fixes the order, the schedule follows it: statements of one process are
 sequential; children of `join_none` start after the parent suspends; pin updates follow the
@@ -926,7 +933,8 @@ combinational within a cycle and has one register stage.
 |---|---|---|
 | Binding (PATTGEN) | 507 | `derived_pattgen.py` (332: construction, reset sequence, pins, the fourteen actions, report classification, scenario flag, and the driver of the executable model); the imported plan and order tables of `replay.py` (77); entry points (9); container and input annotations of `lower.py` (11); adapter to the hand port's port list `sv/pgd_port.sv` (78). |
 | Scheduler | 372 | The kernel of the executable model (`rt.py` Part 2, 239) and the within-cycle schedule of the lowered model (`emit.py`, `TOP_TEMPLATE`, 133). |
-| Library stubs | 299 | `rt.py` Part 3. |
+| Library stubs | 299 | `rt.py` Part 3. Correction (2026-11-24): the stubs contain checker decisions: the item comparison, the analysis FIFO and the register mirror (Section 10.1). |
+| Testbench of T2 (correction of 2026-11-24: omitted from this table at first) | 168 | `svsim.py`: two instances and the `order_dep` flag, the `repeated` and `multi_item` flags, the end-of-test cycle. With it the hand-written model parts are 1,346 lines, above the budget of 1,250. |
 | Generic tools (no PATTGEN identifier) | 2,585 | `sv2py.py` (813), `astlib.py` (85), `rt.py` Part 1 (128), `sym.py` (331), `lower.py` (738), `emit.py` (490). The examine-and-select logic of the micro-step module is printed by `emit.py`. |
 | Generated | 13,655 (master) | `build/extract_sv/pg_derived_master.sv` without the template. |
 
@@ -1023,15 +1031,38 @@ lowering of Section 8: Section 8.6.
 |---|---|
 | T1 | Pass, both versions: Yosys 0.71 reports 0 problems and no latch. |
 | T2 | Pass, both versions: on 1,800 fresh runs each, every unflagged run (1,565 master, 1,546 earlgrey) agrees with the real classes in all compared quantities; the other runs carry a flag. |
-| T3 | **Fail.** The miter against the hand port completed 4 of 40 steps in one hour (yices). No counterexample up to that depth. |
+| T3 | **Fail.** The miter against the hand port completed solver steps 0 to 3 in one hour (yices), which is three trace lines because step 0 is the reset cycle (corrected on 2026-11-24; the row read "4 of 40 steps"). No counterexample up to that depth. The adapter of the miter is not validated against the real classes. |
 | T4 | Pass: earlgrey with the unchanged generator. |
-| T5 | 1,178 hand-written lines (binding 507, scheduler 372, stubs 299) against a budget of 1,250 (the hand ports of both versions): within the budget, without a saving for PATTGEN alone. |
+| T5 | 1,178 hand-written lines (binding 507, scheduler 372, stubs 299) against a budget of 1,250 (the hand ports of both versions): within the budget, without a saving for PATTGEN alone. Correction (2026-11-24): the count excludes the testbench `svsim.py` (168 lines); with it the total is 1,346, above the budget. |
 
 Consequence for Section 6. The no-go rule of Section 6.3 applies: the lowering as designed in
 Section 8 (the scheduler unrolled inside the transition relation) is stopped; the generated model
 is not usable in the project's bounded model checking flow. Hybrid E2 stands with a stronger
 instrument than before: the generated SystemVerilog model, simulated, is a reference for the hand
-ports within its bounds and flags. The change of design that T3 calls for (evaluation of the
+ports within its bounds and flags. (Correction, 2026-11-24: the bounds exclude the first audit's
+classes B1 and B2, which are flagged in every run; the model does not cover them.) The change of design that T3 calls for (evaluation of the
 scheduler at generation time, one guarded update per phase) is described in
 `docs/RESULTS_E10.md` Section 3.5 and is not started.
 
+## 10. Corrections after the audit of stage 1 (2026-11-24, `docs/AUDIT_E10.md`)
+
+The corrections are made in place where the earlier text stands (Sections 8.3, 8.6, 9.4) and are
+recorded in full in `docs/RESULTS_E10.md` Sections 9 to 12.
+
+### 10.1 What "derived" covers
+
+| Statement of this study | Correction |
+|---|---|
+| 784 translated statements, "none by hand" (Sections 5.2, 6, 9.2) | 445 are statements of the five checker classes; 149 of the generated register model; 44 of base classes; 58 translate hand-written stubs of the replay engine; 88 are member initialisers. The count is 834 for the same source with one more include directory. |
+| The trusted base is kernel, stubs, binding and annotations (Section 9.3, C3) | It contains checker decisions: the comparison operator of two items, the analysis FIFO, the register mirror, the classification of reports into verdicts, the order within a clock cycle, and the sequence-side actions (`docs/RESULTS_E10.md` Section 10.2, with file and line). |
+| Not stated | At commit `d2166a6` a change of the item's field-automation flags (`UVM_NOCOMPARE`) left the generated model byte-identical and wrong on 218 of 986 runs, without any signal; a rewrite through the register field interface failed loudly (audit Section 3.3). |
+
+### 10.2 State after revision 2
+
+| Item | State | Label |
+|---|---|---|
+| Field list of the item comparison | Read from the `UVM_COMPARE` arm of the syntax tree, flags included; unsupported forms stop the generation. | verified on 450 runs of one modified item class (`results/extraction/t6_M6.json`) |
+| Boundary call without a stub | Stops the generation. | verified on one control (`t6.py gen X1`) |
+| Regeneration test T6 (added to the tests of Section 6.3) | Five of six modifications followed by both models; the sixth (M3) by the executable model only. | verified; incomplete |
+| Scheduler evaluated at generation time (`lower_phase.py`) | Implemented for master: 50,871 cells and 470 state bits against 128,163 and 621. T3 on it and a formal search with it: not run. | verified (size); not established (tractability) |
+| Recommendation of Section 6 | Unchanged: no formal use of a generated model is established; hybrid E2 (the generated model as a simulated reference within its flags) stands, without the classes B1 and B2. | - |

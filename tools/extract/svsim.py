@@ -76,21 +76,27 @@ endmodule
 '''
 
 
-def build(version, force=False):
-    sv = ROOT / f"build/extract_sv/pg_derived_{version}.sv"
-    mdir = ROOT / f"build/extract_sv/sim_{version}"
+def build(version, force=False, model="derived", k=None):
+    """model: "derived" (micro-step model of lower.py) or "phase" (lower_phase.py).
+    k: micro-steps per phase A..F for the micro-step model (default: the generated values)."""
+    version, vbase = version.replace("@", "_"), version.split("@")[0]
+    sv = ROOT / f"build/extract_sv/pg_{model}_{version}.sv"
+    mdir = ROOT / f"build/extract_sv/sim_{version}" if (model == "derived" and not k) else \
+        ROOT / f"build/extract_sv/sim_{version}_{model}{'_k' + '_'.join(map(str, k)) if k else ''}"
     exe = mdir / "pgd_tb"
     if exe.exists() and exe.stat().st_mtime > sv.stat().st_mtime and not force:
         return exe
     mdir.mkdir(parents=True, exist_ok=True)
-    nact = len(replay.ORDER[version])
+    nact = len(replay.ORDER[vbase])
     import json
     st = json.load(open(ROOT / f"results/extraction/lower_{version}.json"))
     bw = 16
     tb = mdir / "pgd_tb.sv"
     tb.write_text(TB.replace("NACT", str(nact)).replace("LW", str(bw.bit_length())).replace("BW", str(bw))
-                  .replace("`MODEL", f"pg_derived_{version}"))
-    cmd = ["verilator", "--binary", "--timing", "-j", "2", "-fno-inline", "-fno-gate", "-fno-dfg", "-Wno-fatal", "-Wno-lint", "-Wno-style", "-Wno-WIDTH", "-Wno-UNOPTFLAT",
+                  .replace("#(.REV(0))", "#(.REV(0)" + "".join(f", .K{ph}({v})" for ph, v in zip("ABCDEF", k or [])) + ")")
+                  .replace("#(.REV(1))", "#(.REV(1)" + "".join(f", .K{ph}({v})" for ph, v in zip("ABCDEF", k or [])) + ")")
+                  .replace("`MODEL", f"pg_{model}_{version}"))
+    cmd = ["verilator", "--binary", "--timing", "-j", "1", "-fno-inline", "-fno-gate", "-fno-dfg", "-Wno-fatal", "-Wno-lint", "-Wno-style", "-Wno-WIDTH", "-Wno-UNOPTFLAT",
            "-Wno-ALWNEVER", "--top-module", "pgd_tb", "-Mdir", str(mdir), "-o", "pgd_tb", "-CFLAGS", "-O1", str(tb), str(sv)]
     r = subprocess.run(cmd, capture_output=True, text=True)
     (mdir / "build.log").write_text(" ".join(cmd) + "\n" + r.stdout + r.stderr)
@@ -104,6 +110,7 @@ BOUND = (3, 3)      # max len, max reps of the generated model (results/extracti
 
 def stimulus_text(version, jobs):
     """Stimulus file and, per run, the number of lines and the pre-flags."""
+    version = version.split("@")[0]
     order = replay.ORDER[version]
     out, meta = [], []
     for rid, (_cls, _grp, t, kw, chkp) in enumerate(jobs):
@@ -128,8 +135,8 @@ def stimulus_text(version, jobs):
     return "\n".join(out) + "\n", meta
 
 
-def run_many(version, jobs):
-    exe = build(version)
+def run_many(version, jobs, model="derived", k=None):
+    exe = build(version, model=model, k=k)
     text, meta = stimulus_text(version, jobs)
     with tempfile.NamedTemporaryFile("w", suffix=".stim", delete=False, dir=exe.parent) as f:
         f.write(text)

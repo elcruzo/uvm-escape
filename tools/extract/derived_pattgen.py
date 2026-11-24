@@ -29,10 +29,10 @@ SPLIT_ACTIONS = False                    # True: the faulty per-action settle of
 
 def gen(version):
     if version not in _GEN:
-        path = ROOT / f"build/extract_ast/gen_{version}.py"
+        path = ROOT / f"build/extract_ast/gen_{version.replace('@', '_')}.py"
         if not path.exists():
             raise SystemExit(f"{path} missing: run tools/extract/dump_ast.py and tools/extract/sv2py.py")
-        spec = importlib.util.spec_from_file_location(f"gen_{version}", path)
+        spec = importlib.util.spec_from_file_location(f"gen_{version.replace('@', '_')}", path)
         m = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(m)
         _GEN[version] = m
@@ -276,7 +276,7 @@ def scenario_flags(actions, version):
 
 
 def run(version, trace, plan_kw=None, chk_prediv=False, order="fifo", full=False, snapshot=None):
-    actions, n, _sched = replay.plan(trace, version, **(plan_kw or {}))
+    actions, n, _sched = replay.plan(trace, version.split("@")[0], **(plan_kw or {}))
     b = Bench(version, trace.cfg, chk_prediv, order)
     sim = b.sim
     by_line = {}
@@ -312,7 +312,7 @@ def run(version, trace, plan_kw=None, chk_prediv=False, order="fifo", full=False
                n_ignored=sum("drop exp_item" in r["msg"] for r in scb_msgs if r["sev"] == "INFO"),
                first_err=min((r["stamp"] for r in chk), default=None), items=list(b.logger.items),
                files=sorted({r["file"] for r in chk}), multi_wake=sim.multi_wake,
-               oos=scenario_flags(actions, version))
+               oos=scenario_flags(actions, version.split("@")[0]))
     if full:
         res["reports"] = [r for r in sim.reports if r["sev"] != "INFO"]
         res["sim"] = sim

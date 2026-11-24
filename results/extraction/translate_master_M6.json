@@ -1,0 +1,1126 @@
+{
+ "version": "master@M6",
+ "functions": [
+  {
+   "owner": "pattgen_monitor",
+   "name": "new",
+   "loc": "pattgen_monitor.sv:11",
+   "kind": "FUNC",
+   "statements": 1,
+   "suspension_points": []
+  },
+  {
+   "owner": "pattgen_monitor",
+   "name": "build_phase",
+   "loc": "pattgen_monitor.sv:18",
+   "kind": "TASK",
+   "statements": 9,
+   "suspension_points": []
+  },
+  {
+   "owner": "pattgen_monitor",
+   "name": "run_phase",
+   "loc": "pattgen_monitor.sv:25",
+   "kind": "TASK",
+   "statements": 2,
+   "suspension_points": [
+    "WAIT pattgen_monitor.sv:26"
+   ]
+  },
+  {
+   "owner": "pattgen_scoreboard",
+   "name": "new",
+   "loc": "pattgen_scoreboard.sv:50",
+   "kind": "FUNC",
+   "statements": 1,
+   "suspension_points": []
+  },
+  {
+   "owner": "pattgen_scoreboard",
+   "name": "build_phase",
+   "loc": "pattgen_scoreboard.sv:54",
+   "kind": "TASK",
+   "statements": 9,
+   "suspension_points": []
+  },
+  {
+   "owner": "pattgen_scoreboard",
+   "name": "run_phase",
+   "loc": "pattgen_scoreboard.sv:62",
+   "kind": "TASK",
+   "statements": 12,
+   "suspension_points": [
+    "FORK pattgen_scoreboard.sv:65",
+    "WAITFORK pattgen_scoreboard.sv:70"
+   ]
+  },
+  {
+   "owner": "pattgen_scoreboard",
+   "name": "check_phase",
+   "loc": "pattgen_scoreboard.sv:73",
+   "kind": "TASK",
+   "statements": 27,
+   "suspension_points": []
+  },
+  {
+   "owner": "pattgen_scoreboard",
+   "name": "process_tl_access",
+   "loc": "pattgen_scoreboard.sv:91",
+   "kind": "TASK",
+   "statements": 150,
+   "suspension_points": [
+    "FORK pattgen_scoreboard.sv:183"
+   ]
+  },
+  {
+   "owner": "pattgen_scoreboard",
+   "name": "reset",
+   "loc": "pattgen_scoreboard.sv:290",
+   "kind": "TASK",
+   "statements": 11,
+   "suspension_points": []
+  },
+  {
+   "owner": "cip_base_scoreboard__pi4",
+   "name": "tl_write",
+   "loc": "cip_base_pkg.sv:99",
+   "kind": "TASK",
+   "statements": 8,
+   "suspension_points": []
+  },
+  {
+   "owner": "cip_base_scoreboard__pi4",
+   "name": "tl_read",
+   "loc": "cip_base_pkg.sv:111",
+   "kind": "TASK",
+   "statements": 8,
+   "suspension_points": []
+  },
+  {
+   "owner": "pattgen_item",
+   "name": "new",
+   "loc": "pattgen_item.sv:12",
+   "kind": "FUNC",
+   "statements": 1,
+   "suspension_points": []
+  },
+  {
+   "owner": "pattgen_agent_cfg",
+   "name": "new",
+   "loc": "pattgen_agent_cfg.sv:30",
+   "kind": "FUNC",
+   "statements": 1,
+   "suspension_points": []
+  },
+  {
+   "owner": "pattgen_channel_cfg",
+   "name": "new",
+   "loc": "pattgen_channel_cfg.sv:7",
+   "kind": "FUNC",
+   "statements": 1,
+   "suspension_points": []
+  },
+  {
+   "owner": "pattgen_reg_block",
+   "name": "new",
+   "loc": "pattgen_ral_pkg.sv:582",
+   "kind": "FUNC",
+   "statements": 1,
+   "suspension_points": []
+  },
+  {
+   "owner": "pattgen_reg_block",
+   "name": "build",
+   "loc": "pattgen_ral_pkg.sv:587",
+   "kind": "TASK",
+   "statements": 86,
+   "suspension_points": []
+  },
+  {
+   "owner": "dv_base_monitor__pi26",
+   "name": "new",
+   "loc": "dv_base_monitor.sv:23",
+   "kind": "FUNC",
+   "statements": 1,
+   "suspension_points": []
+  },
+  {
+   "owner": "dv_base_monitor__pi26",
+   "name": "build_phase",
+   "loc": "dv_base_monitor.sv:25",
+   "kind": "TASK",
+   "statements": 2,
+   "suspension_points": []
+  },
+  {
+   "owner": "pattgen_monitor",
+   "name": "collect_trans",
+   "loc": "pattgen_monitor.sv:30",
+   "kind": "TASK",
+   "statements": 14,
+   "suspension_points": [
+    "FORK pattgen_monitor.sv:32"
+   ]
+  },
+  {
+   "owner": "cip_base_scoreboard__pi4",
+   "name": "new",
+   "loc": "cip_base_pkg.sv:62",
+   "kind": "FUNC",
+   "statements": 1,
+   "suspension_points": []
+  },
+  {
+   "owner": "dv_base_scoreboard__pi13",
+   "name": "build_phase",
+   "loc": "dv_base_scoreboard.sv:19",
+   "kind": "TASK",
+   "statements": 2,
+   "suspension_points": []
+  },
+  {
+   "owner": "dv_base_scoreboard__pi13",
+   "name": "run_phase",
+   "loc": "dv_base_scoreboard.sv:24",
+   "kind": "TASK",
+   "statements": 6,
+   "suspension_points": [
+    "FORK dv_base_scoreboard.sv:26"
+   ]
+  },
+  {
+   "owner": "pattgen_scoreboard",
+   "name": "compare_trans",
+   "loc": "pattgen_scoreboard.sv:238",
+   "kind": "TASK",
+   "statements": 9,
+   "suspension_points": [
+    "WAIT pattgen_scoreboard.sv:239",
+    "FORK pattgen_scoreboard.sv:240",
+    "FORK pattgen_scoreboard.sv:241",
+    "WAIT pattgen_scoreboard.sv:242"
+   ]
+  },
+  {
+   "owner": "tl_seq_item",
+   "name": "is_write",
+   "loc": "tl_agent_pkg.sv:39",
+   "kind": "FUNC",
+   "statements": 2,
+   "suspension_points": []
+  },
+  {
+   "owner": "dv_base_reg_pkg",
+   "name": "get_field_val",
+   "loc": "dv_base_reg_pkg.sv:106",
+   "kind": "FUNC",
+   "statements": 4,
+   "suspension_points": []
+  },
+  {
+   "owner": "pattgen_channel_cfg",
+   "name": "convert2string",
+   "loc": "pattgen_channel_cfg.sv:40",
+   "kind": "FUNC",
+   "statements": 15,
+   "suspension_points": []
+  },
+  {
+   "owner": "pattgen_scoreboard",
+   "name": "generate_exp_items",
+   "loc": "pattgen_scoreboard.sv:268",
+   "kind": "TASK",
+   "statements": 33,
+   "suspension_points": []
+  },
+  {
+   "owner": "cip_cov_sampler_stub",
+   "name": "sample",
+   "loc": "cip_base_pkg.sv:47",
+   "kind": "TASK",
+   "statements": 0,
+   "suspension_points": []
+  },
+  {
+   "owner": "clk_rst_if",
+   "name": "wait_clks",
+   "loc": "clk_rst_if.sv:12",
+   "kind": "TASK",
+   "statements": 6,
+   "suspension_points": [
+    "EVENTCONTROL clk_rst_if.sv:13"
+   ]
+  },
+  {
+   "owner": "dv_base_scoreboard__pi13",
+   "name": "reset",
+   "loc": "dv_base_scoreboard.sv:54",
+   "kind": "TASK",
+   "statements": 7,
+   "suspension_points": []
+  },
+  {
+   "owner": "pattgen_channel_cfg",
+   "name": "reset_channel_config",
+   "loc": "pattgen_channel_cfg.sv:27",
+   "kind": "TASK",
+   "statements": 10,
+   "suspension_points": []
+  },
+  {
+   "owner": "tl_seq_item",
+   "name": "new",
+   "loc": "tl_agent_pkg.sv:35",
+   "kind": "FUNC",
+   "statements": 1,
+   "suspension_points": []
+  },
+  {
+   "owner": "cip_base_scoreboard__pi4",
+   "name": "process_tl_a_item",
+   "loc": "cip_base_pkg.sv:69",
+   "kind": "TASK",
+   "statements": 4,
+   "suspension_points": []
+  },
+  {
+   "owner": "cip_base_scoreboard__pi4",
+   "name": "process_tl_d_item",
+   "loc": "cip_base_pkg.sv:74",
+   "kind": "TASK",
+   "statements": 15,
+   "suspension_points": []
+  },
+  {
+   "owner": "pattgen_reg_intr_state",
+   "name": "new",
+   "loc": "pattgen_ral_pkg.sv:34",
+   "kind": "FUNC",
+   "statements": 1,
+   "suspension_points": []
+  },
+  {
+   "owner": "pattgen_reg_intr_state",
+   "name": "build",
+   "loc": "pattgen_ral_pkg.sv:40",
+   "kind": "TASK",
+   "statements": 4,
+   "suspension_points": []
+  },
+  {
+   "owner": "pattgen_reg_intr_enable",
+   "name": "new",
+   "loc": "pattgen_ral_pkg.sv:81",
+   "kind": "FUNC",
+   "statements": 1,
+   "suspension_points": []
+  },
+  {
+   "owner": "pattgen_reg_intr_enable",
+   "name": "build",
+   "loc": "pattgen_ral_pkg.sv:87",
+   "kind": "TASK",
+   "statements": 4,
+   "suspension_points": []
+  },
+  {
+   "owner": "pattgen_reg_intr_test",
+   "name": "new",
+   "loc": "pattgen_ral_pkg.sv:128",
+   "kind": "FUNC",
+   "statements": 1,
+   "suspension_points": []
+  },
+  {
+   "owner": "pattgen_reg_intr_test",
+   "name": "build",
+   "loc": "pattgen_ral_pkg.sv:134",
+   "kind": "TASK",
+   "statements": 5,
+   "suspension_points": []
+  },
+  {
+   "owner": "pattgen_reg_alert_test",
+   "name": "new",
+   "loc": "pattgen_ral_pkg.sv:176",
+   "kind": "FUNC",
+   "statements": 1,
+   "suspension_points": []
+  },
+  {
+   "owner": "pattgen_reg_alert_test",
+   "name": "build",
+   "loc": "pattgen_ral_pkg.sv:182",
+   "kind": "TASK",
+   "statements": 5,
+   "suspension_points": []
+  },
+  {
+   "owner": "pattgen_reg_ctrl",
+   "name": "new",
+   "loc": "pattgen_ral_pkg.sv:230",
+   "kind": "FUNC",
+   "statements": 1,
+   "suspension_points": []
+  },
+  {
+   "owner": "pattgen_reg_ctrl",
+   "name": "build",
+   "loc": "pattgen_ral_pkg.sv:236",
+   "kind": "TASK",
+   "statements": 18,
+   "suspension_points": []
+  },
+  {
+   "owner": "pattgen_reg_prediv_ch0",
+   "name": "new",
+   "loc": "pattgen_ral_pkg.sv:370",
+   "kind": "FUNC",
+   "statements": 1,
+   "suspension_points": []
+  },
+  {
+   "owner": "pattgen_reg_prediv_ch0",
+   "name": "build",
+   "loc": "pattgen_ral_pkg.sv:376",
+   "kind": "TASK",
+   "statements": 2,
+   "suspension_points": []
+  },
+  {
+   "owner": "pattgen_reg_prediv_ch1",
+   "name": "new",
+   "loc": "pattgen_ral_pkg.sv:401",
+   "kind": "FUNC",
+   "statements": 1,
+   "suspension_points": []
+  },
+  {
+   "owner": "pattgen_reg_prediv_ch1",
+   "name": "build",
+   "loc": "pattgen_ral_pkg.sv:407",
+   "kind": "TASK",
+   "statements": 2,
+   "suspension_points": []
+  },
+  {
+   "owner": "pattgen_reg_data_ch0",
+   "name": "new",
+   "loc": "pattgen_ral_pkg.sv:432",
+   "kind": "FUNC",
+   "statements": 1,
+   "suspension_points": []
+  },
+  {
+   "owner": "pattgen_reg_data_ch0",
+   "name": "build",
+   "loc": "pattgen_ral_pkg.sv:438",
+   "kind": "TASK",
+   "statements": 2,
+   "suspension_points": []
+  },
+  {
+   "owner": "pattgen_reg_data_ch1",
+   "name": "new",
+   "loc": "pattgen_ral_pkg.sv:463",
+   "kind": "FUNC",
+   "statements": 1,
+   "suspension_points": []
+  },
+  {
+   "owner": "pattgen_reg_data_ch1",
+   "name": "build",
+   "loc": "pattgen_ral_pkg.sv:469",
+   "kind": "TASK",
+   "statements": 2,
+   "suspension_points": []
+  },
+  {
+   "owner": "pattgen_reg_size",
+   "name": "new",
+   "loc": "pattgen_ral_pkg.sv:497",
+   "kind": "FUNC",
+   "statements": 1,
+   "suspension_points": []
+  },
+  {
+   "owner": "pattgen_reg_size",
+   "name": "build",
+   "loc": "pattgen_ral_pkg.sv:503",
+   "kind": "TASK",
+   "statements": 8,
+   "suspension_points": []
+  },
+  {
+   "owner": "pattgen_monitor",
+   "name": "collect_channel_trans",
+   "loc": "pattgen_monitor.sv:41",
+   "kind": "TASK",
+   "statements": 45,
+   "suspension_points": [
+    "WAIT pattgen_monitor.sv:47",
+    "FORK pattgen_monitor.sv:52",
+    "FORK pattgen_monitor.sv:54",
+    "WAIT pattgen_monitor.sv:58",
+    "WAIT pattgen_monitor.sv:68",
+    "EVENTCONTROL pattgen_monitor.sv:80"
+   ]
+  },
+  {
+   "owner": "pattgen_monitor",
+   "name": "reset_thread",
+   "loc": "pattgen_monitor.sv:90",
+   "kind": "TASK",
+   "statements": 9,
+   "suspension_points": [
+    "EVENTCONTROL pattgen_monitor.sv:92",
+    "EVENTCONTROL pattgen_monitor.sv:98"
+   ]
+  },
+  {
+   "owner": "pattgen_monitor",
+   "name": "mon_pcl",
+   "loc": "pattgen_monitor.sv:152",
+   "kind": "TASK",
+   "statements": 28,
+   "suspension_points": [
+    "WAIT pattgen_monitor.sv:155",
+    "FORK pattgen_monitor.sv:159",
+    "EVENTCONTROL pattgen_monitor.sv:161",
+    "DELAY pattgen_monitor.sv:166"
+   ]
+  },
+  {
+   "owner": "dv_base_scoreboard__pi13",
+   "name": "new",
+   "loc": "dv_base_scoreboard.sv:17",
+   "kind": "FUNC",
+   "statements": 1,
+   "suspension_points": []
+  },
+  {
+   "owner": "dv_base_scoreboard__pi13",
+   "name": "monitor_reset",
+   "loc": "dv_base_scoreboard.sv:32",
+   "kind": "TASK",
+   "statements": 21,
+   "suspension_points": [
+    "EVENTCONTROL dv_base_scoreboard.sv:45",
+    "EVENTCONTROL dv_base_scoreboard.sv:37"
+   ]
+  },
+  {
+   "owner": "dv_base_scoreboard__pi13",
+   "name": "sample_resets",
+   "loc": "dv_base_scoreboard.sv:50",
+   "kind": "TASK",
+   "statements": 0,
+   "suspension_points": []
+  },
+  {
+   "owner": "pattgen_scoreboard",
+   "name": "compare_trans_",
+   "loc": "pattgen_scoreboard.sv:249",
+   "kind": "TASK",
+   "statements": 20,
+   "suspension_points": [
+    "WAIT pattgen_scoreboard.sv:255"
+   ]
+  },
+  {
+   "owner": "cip_base_scoreboard__pi4",
+   "name": "process_tl_access",
+   "loc": "cip_base_pkg.sv:65",
+   "kind": "TASK",
+   "statements": 5,
+   "suspension_points": []
+  },
+  {
+   "owner": "cip_base_scoreboard__pi4",
+   "name": "do_read_check",
+   "loc": "cip_base_pkg.sv:89",
+   "kind": "TASK",
+   "statements": 8,
+   "suspension_points": []
+  },
+  {
+   "owner": "pattgen_monitor",
+   "name": "get_pattgen_bit",
+   "loc": "pattgen_monitor.sv:122",
+   "kind": "TASK",
+   "statements": 24,
+   "suspension_points": [
+    "FORK pattgen_monitor.sv:128",
+    "FORK pattgen_monitor.sv:130",
+    "EVENTCONTROL pattgen_monitor.sv:138"
+   ]
+  },
+  {
+   "owner": "pattgen_monitor",
+   "name": "error_channel_process",
+   "loc": "pattgen_monitor.sv:103",
+   "kind": "TASK",
+   "statements": 8,
+   "suspension_points": [
+    "EVENTCONTROL pattgen_monitor.sv:104",
+    "EVENTCONTROL pattgen_monitor.sv:108"
+   ]
+  },
+  {
+   "owner": "pattgen_monitor",
+   "name": "get_pcl_edge",
+   "loc": "pattgen_monitor.sv:174",
+   "kind": "TASK",
+   "statements": 5,
+   "suspension_points": [
+    "EVENTCONTROL pattgen_monitor.sv:176",
+    "EVENTCONTROL pattgen_monitor.sv:178"
+   ]
+  }
+ ],
+ "totals": {
+  "statements": 784,
+  "functions": 66,
+  "loops": 24,
+  "suspension_points": 33,
+  "factory_create": 42,
+  "forks": 11,
+  "skipped_randomization_statements": 2,
+  "delays": 1,
+  "boundary_base_member_vars": 701,
+  "member_vars": 78,
+  "member_initialisers_not_evaluated": 12
+ },
+ "classes_emitted": [
+  "dv_base_scoreboard__pi13",
+  "cip_base_scoreboard__pi4",
+  "cip_cov_sampler_stub",
+  "dv_base_monitor__pi26",
+  "pattgen_agent_cfg",
+  "pattgen_channel_cfg",
+  "pattgen_item",
+  "pattgen_monitor",
+  "pattgen_reg_alert_test",
+  "pattgen_reg_block",
+  "pattgen_reg_ctrl",
+  "pattgen_reg_data_ch0",
+  "pattgen_reg_data_ch1",
+  "pattgen_reg_intr_enable",
+  "pattgen_reg_intr_state",
+  "pattgen_reg_intr_test",
+  "pattgen_reg_prediv_ch0",
+  "pattgen_reg_prediv_ch1",
+  "pattgen_reg_size",
+  "pattgen_scoreboard",
+  "tl_seq_item",
+  "clk_rst_if"
+ ],
+ "boundary_calls": {
+  "csr_excl_item::add_excl": 4,
+  "csr_excl_item::new": 1,
+  "csr_utils_pkg::clear_outstanding_access": 1,
+  "dv_base_agent_cfg::new": 1,
+  "dv_base_env_cfg__Tz12::reset_asserted": 1,
+  "dv_base_env_cfg__Tz12::reset_deasserted": 1,
+  "dv_base_reg::get_predicted_mask": 1,
+  "dv_base_reg::new": 10,
+  "dv_base_reg::set_is_ext_reg": 2,
+  "dv_base_reg_block::build": 1,
+  "dv_base_reg_block::create_cov": 1,
+  "dv_base_reg_block::get_word_aligned_addr": 1,
+  "dv_base_reg_block::new": 1,
+  "dv_base_reg_field::configure": 24,
+  "dv_base_reg_field::new": 24,
+  "uvm_analysis_port__Tz7::new": 2,
+  "uvm_analysis_port__Tz7::write": 1,
+  "uvm_component::build_phase": 2,
+  "uvm_component::check_phase": 1,
+  "uvm_component::get_full_name": 76,
+  "uvm_component::new": 1,
+  "uvm_component::run_phase": 1,
+  "uvm_monitor::new": 1,
+  "uvm_object::compare": 1,
+  "uvm_object::get_name": 2,
+  "uvm_object::new": 1,
+  "uvm_object::sprint": 9,
+  "uvm_pkg::uvm_report_enabled": 8,
+  "uvm_pkg::uvm_report_error": 5,
+  "uvm_pkg::uvm_report_fatal": 3,
+  "uvm_reg::add_hdl_path_slice": 26,
+  "uvm_reg::configure": 12,
+  "uvm_reg::get_full_name": 6,
+  "uvm_reg::get_mirrored_value": 16,
+  "uvm_reg::predict": 2,
+  "uvm_reg_block::create_map": 1,
+  "uvm_reg_block::get_default_map": 2,
+  "uvm_reg_block::get_parent": 1,
+  "uvm_reg_block::reset": 1,
+  "uvm_reg_block::set_hdl_path_root": 2,
+  "uvm_reg_field::get_full_name": 2,
+  "uvm_reg_field::get_lsb_pos": 1,
+  "uvm_reg_field::get_n_bits": 1,
+  "uvm_reg_map::add_reg": 12,
+  "uvm_reg_map::get_reg_by_offset": 2,
+  "uvm_reg_map::get_root_map": 1,
+  "uvm_report_object::get_report_action": 20,
+  "uvm_report_object::get_report_verbosity_level": 20,
+  "uvm_report_object::uvm_get_report_object": 40,
+  "uvm_report_object::uvm_report_error": 1,
+  "uvm_report_object::uvm_report_fatal": 4,
+  "uvm_report_object::uvm_report_info": 15,
+  "uvm_sequence_item::new": 2,
+  "uvm_tlm_analysis_fifo__Tz7::new": 1,
+  "uvm_tlm_fifo__Tz7::flush": 1,
+  "uvm_tlm_fifo__Tz7::get": 1,
+  "uvm_tlm_fifo__Tz7::try_get": 1
+ },
+ "node_types": {
+  "ADD": 13,
+  "AND": 11,
+  "ARRAYSEL": 77,
+  "ASSIGN": 329,
+  "ASSOCSEL": 4,
+  "BEGIN": 155,
+  "CASE": 2,
+  "CASTDYNAMIC": 1,
+  "CMETHODHARD": 10,
+  "CONCATN": 12,
+  "CONST": 1177,
+  "CRESET": 27,
+  "CVTPACKSTRING": 80,
+  "DELAY": 1,
+  "DISABLEFORK": 3,
+  "EQ": 9,
+  "EQN": 1,
+  "EQWILD": 2,
+  "EVENTCONTROL": 12,
+  "EXTEND": 30,
+  "EXTENDS": 3,
+  "FORK": 11,
+  "FUNCREF": 126,
+  "GT": 8,
+  "GTS": 1,
+  "IF": 56,
+  "INITARRAY": 1,
+  "INITIALAUTOMATICSTMT": 51,
+  "JUMPBLOCK": 3,
+  "JUMPGO": 3,
+  "LOGAND": 26,
+  "LOGNOT": 1,
+  "LOOP": 24,
+  "LOOPTEST": 17,
+  "LT": 1,
+  "LTE": 2,
+  "LTES": 23,
+  "LTS": 2,
+  "MEMBERSEL": 126,
+  "METHODCALL": 213,
+  "MUL": 1,
+  "NEQ": 24,
+  "NEW": 5,
+  "NOT": 13,
+  "OR": 2,
+  "REDOR": 8,
+  "SEL": 96,
+  "SFORMATF": 41,
+  "SHIFTL": 1,
+  "SHIFTR": 1,
+  "STMTEXPR": 196,
+  "SUB": 5,
+  "TASKREF": 66,
+  "THISREF": 39,
+  "VAR": 38,
+  "VARREF": 646,
+  "WAIT": 8,
+  "WAITFORK": 1
+ },
+ "untranslated": [],
+ "state": [
+  {
+   "owner": "pattgen_monitor",
+   "name": "reset_asserted",
+   "kind": "member",
+   "type": "1 bit",
+   "loc": "pattgen_monitor.sv:13"
+  },
+  {
+   "owner": "pattgen_monitor",
+   "name": "item_port",
+   "kind": "member",
+   "type": "array[2] of handle uvm_analysis_port__Tz7",
+   "loc": "pattgen_monitor.sv:16"
+  },
+  {
+   "owner": "pattgen_monitor::collect_trans",
+   "name": "channel",
+   "kind": "task local",
+   "type": "32 bit",
+   "loc": "pattgen_monitor.sv:33"
+  },
+  {
+   "owner": "pattgen_monitor::collect_trans",
+   "name": "i",
+   "kind": "task local",
+   "type": "32 bit",
+   "loc": "pattgen_monitor.sv:31"
+  },
+  {
+   "owner": "pattgen_monitor::collect_channel_trans",
+   "name": "dut_item",
+   "kind": "task local",
+   "type": "handle pattgen_item",
+   "loc": "pattgen_monitor.sv:45"
+  },
+  {
+   "owner": "pattgen_monitor::collect_channel_trans",
+   "name": "bit_cnt",
+   "kind": "task local",
+   "type": "32 bit",
+   "loc": "pattgen_monitor.sv:43"
+  },
+  {
+   "owner": "pattgen_monitor::collect_channel_trans",
+   "name": "bit_data",
+   "kind": "task local",
+   "type": "1 bit",
+   "loc": "pattgen_monitor.sv:42"
+  },
+  {
+   "owner": "pattgen_monitor::get_pattgen_bit",
+   "name": "bit_v",
+   "kind": "task local",
+   "type": "1 bit",
+   "loc": "pattgen_monitor.sv:124"
+  },
+  {
+   "owner": "pattgen_monitor::get_pattgen_bit",
+   "name": "stop_thread",
+   "kind": "task local",
+   "type": "1 bit",
+   "loc": "pattgen_monitor.sv:123"
+  },
+  {
+   "owner": "pattgen_monitor::mon_pcl",
+   "name": "skip_one_cyc",
+   "kind": "task local",
+   "type": "32 bit",
+   "loc": "pattgen_monitor.sv:153"
+  },
+  {
+   "owner": "pattgen_monitor::mon_pcl",
+   "name": "free_run_cnt",
+   "kind": "task local",
+   "type": "32 bit",
+   "loc": "pattgen_monitor.sv:153"
+  },
+  {
+   "owner": "pattgen_scoreboard",
+   "name": "item_fifo",
+   "kind": "member",
+   "type": "array[2] of handle uvm_tlm_analysis_fifo__Tz7",
+   "loc": "pattgen_scoreboard.sv:11"
+  },
+  {
+   "owner": "pattgen_scoreboard",
+   "name": "exp_item_q",
+   "kind": "member",
+   "type": "array[2] of queue (unbounded) of ?",
+   "loc": "pattgen_scoreboard.sv:15"
+  },
+  {
+   "owner": "pattgen_scoreboard",
+   "name": "intr_exp",
+   "kind": "member",
+   "type": "2 bit",
+   "loc": "pattgen_scoreboard.sv:18"
+  },
+  {
+   "owner": "pattgen_scoreboard",
+   "name": "channel_cfg",
+   "kind": "member",
+   "type": "array[2] of handle pattgen_channel_cfg",
+   "loc": "pattgen_scoreboard.sv:22"
+  },
+  {
+   "owner": "pattgen_scoreboard::run_phase",
+   "name": "channel",
+   "kind": "task local",
+   "type": "32 bit",
+   "loc": "pattgen_scoreboard.sv:66"
+  },
+  {
+   "owner": "pattgen_scoreboard::run_phase",
+   "name": "i",
+   "kind": "task local",
+   "type": "32 bit",
+   "loc": "pattgen_scoreboard.sv:64"
+  },
+  {
+   "owner": "pattgen_scoreboard::process_tl_access",
+   "name": "i",
+   "kind": "task local",
+   "type": "32 bit",
+   "loc": "pattgen_scoreboard.sv:212"
+  },
+  {
+   "owner": "pattgen_scoreboard::process_tl_access",
+   "name": "i",
+   "kind": "task local",
+   "type": "32 bit",
+   "loc": "pattgen_scoreboard.sv:209"
+  },
+  {
+   "owner": "pattgen_scoreboard::process_tl_access",
+   "name": "intr_en",
+   "kind": "task local",
+   "type": "32 bit",
+   "loc": "pattgen_scoreboard.sv:201"
+  },
+  {
+   "owner": "pattgen_scoreboard::process_tl_access",
+   "name": "intr",
+   "kind": "task local",
+   "type": "enum, 32 bit",
+   "loc": "pattgen_scoreboard.sv:200"
+  },
+  {
+   "owner": "pattgen_scoreboard::process_tl_access",
+   "name": "pre_intr",
+   "kind": "task local",
+   "type": "2 bit",
+   "loc": "pattgen_scoreboard.sv:184"
+  },
+  {
+   "owner": "pattgen_scoreboard::process_tl_access",
+   "name": "intr_wdata",
+   "kind": "task local",
+   "type": "32 bit",
+   "loc": "pattgen_scoreboard.sv:182"
+  },
+  {
+   "owner": "pattgen_scoreboard::process_tl_access",
+   "name": "i",
+   "kind": "task local",
+   "type": "32 bit",
+   "loc": "pattgen_scoreboard.sv:172"
+  },
+  {
+   "owner": "pattgen_scoreboard::process_tl_access",
+   "name": "intr",
+   "kind": "task local",
+   "type": "enum, 32 bit",
+   "loc": "pattgen_scoreboard.sv:171"
+  },
+  {
+   "owner": "pattgen_scoreboard::process_tl_access",
+   "name": "intr_en",
+   "kind": "task local",
+   "type": "32 bit",
+   "loc": "pattgen_scoreboard.sv:168"
+  },
+  {
+   "owner": "pattgen_scoreboard::process_tl_access",
+   "name": "i",
+   "kind": "task local",
+   "type": "32 bit",
+   "loc": "pattgen_scoreboard.sv:152"
+  },
+  {
+   "owner": "pattgen_scoreboard::process_tl_access",
+   "name": "csr_addr",
+   "kind": "task local",
+   "type": "64 bit",
+   "loc": "pattgen_scoreboard.sv:102"
+  },
+  {
+   "owner": "pattgen_scoreboard::process_tl_access",
+   "name": "data_phase_read",
+   "kind": "task local",
+   "type": "1 bit",
+   "loc": "pattgen_scoreboard.sv:100"
+  },
+  {
+   "owner": "pattgen_scoreboard::process_tl_access",
+   "name": "addr_phase_write",
+   "kind": "task local",
+   "type": "1 bit",
+   "loc": "pattgen_scoreboard.sv:99"
+  },
+  {
+   "owner": "pattgen_scoreboard::process_tl_access",
+   "name": "write",
+   "kind": "task local",
+   "type": "1 bit",
+   "loc": "pattgen_scoreboard.sv:97"
+  },
+  {
+   "owner": "pattgen_scoreboard::process_tl_access",
+   "name": "do_read_check",
+   "kind": "task local",
+   "type": "1 bit",
+   "loc": "pattgen_scoreboard.sv:96"
+  },
+  {
+   "owner": "pattgen_scoreboard::process_tl_access",
+   "name": "reg_value",
+   "kind": "task local",
+   "type": "32 bit",
+   "loc": "pattgen_scoreboard.sv:95"
+  },
+  {
+   "owner": "pattgen_scoreboard::process_tl_access",
+   "name": "csr",
+   "kind": "task local",
+   "type": "handle uvm_reg",
+   "loc": "pattgen_scoreboard.sv:94"
+  },
+  {
+   "owner": "pattgen_scoreboard::compare_trans_",
+   "name": "dut_item",
+   "kind": "task local",
+   "type": "handle pattgen_item",
+   "loc": "pattgen_scoreboard.sv:251"
+  },
+  {
+   "owner": "pattgen_scoreboard::compare_trans_",
+   "name": "exp_item",
+   "kind": "task local",
+   "type": "handle pattgen_item",
+   "loc": "pattgen_scoreboard.sv:250"
+  },
+  {
+   "owner": "pattgen_item",
+   "name": "data_q",
+   "kind": "member",
+   "type": "queue (unbounded) of ?",
+   "loc": "pattgen_item.sv:6"
+  },
+  {
+   "owner": "pattgen_agent_cfg",
+   "name": "en_monitor",
+   "kind": "member",
+   "type": "1 bit",
+   "loc": "pattgen_agent_cfg.sv:6"
+  },
+  {
+   "owner": "pattgen_agent_cfg",
+   "name": "vif",
+   "kind": "member",
+   "type": "virtual interface pattgen_if",
+   "loc": "pattgen_agent_cfg.sv:9"
+  },
+  {
+   "owner": "pattgen_agent_cfg",
+   "name": "error_injected",
+   "kind": "member",
+   "type": "2 bit",
+   "loc": "pattgen_agent_cfg.sv:11"
+  },
+  {
+   "owner": "pattgen_agent_cfg",
+   "name": "channel_done",
+   "kind": "member",
+   "type": "2 bit",
+   "loc": "pattgen_agent_cfg.sv:12"
+  },
+  {
+   "owner": "pattgen_agent_cfg",
+   "name": "polarity",
+   "kind": "member",
+   "type": "2 bit",
+   "loc": "pattgen_agent_cfg.sv:13"
+  },
+  {
+   "owner": "pattgen_agent_cfg",
+   "name": "length",
+   "kind": "member",
+   "type": "array[2] of 32 bit",
+   "loc": "pattgen_agent_cfg.sv:15"
+  },
+  {
+   "owner": "pattgen_agent_cfg",
+   "name": "chk_prediv",
+   "kind": "member",
+   "type": "2 bit",
+   "loc": "pattgen_agent_cfg.sv:18"
+  },
+  {
+   "owner": "pattgen_agent_cfg",
+   "name": "div",
+   "kind": "member",
+   "type": "array[2] of 32 bit",
+   "loc": "pattgen_agent_cfg.sv:22"
+  },
+  {
+   "owner": "pattgen_channel_cfg",
+   "name": "start",
+   "kind": "member",
+   "type": "1 bit",
+   "loc": "pattgen_channel_cfg.sv:9"
+  },
+  {
+   "owner": "pattgen_channel_cfg",
+   "name": "stop",
+   "kind": "member",
+   "type": "1 bit",
+   "loc": "pattgen_channel_cfg.sv:10"
+  },
+  {
+   "owner": "pattgen_channel_cfg",
+   "name": "enable",
+   "kind": "member",
+   "type": "1 bit",
+   "loc": "pattgen_channel_cfg.sv:11"
+  },
+  {
+   "owner": "pattgen_channel_cfg",
+   "name": "polarity",
+   "kind": "member",
+   "type": "1 bit",
+   "loc": "pattgen_channel_cfg.sv:13"
+  },
+  {
+   "owner": "pattgen_channel_cfg",
+   "name": "inactive_level_pcl",
+   "kind": "member",
+   "type": "1 bit",
+   "loc": "pattgen_channel_cfg.sv:14"
+  },
+  {
+   "owner": "pattgen_channel_cfg",
+   "name": "inactive_level_pda",
+   "kind": "member",
+   "type": "1 bit",
+   "loc": "pattgen_channel_cfg.sv:15"
+  },
+  {
+   "owner": "pattgen_channel_cfg",
+   "name": "prediv",
+   "kind": "member",
+   "type": "32 bit",
+   "loc": "pattgen_channel_cfg.sv:16"
+  },
+  {
+   "owner": "pattgen_channel_cfg",
+   "name": "data",
+   "kind": "member",
+   "type": "64 bit",
+   "loc": "pattgen_channel_cfg.sv:17"
+  },
+  {
+   "owner": "pattgen_channel_cfg",
+   "name": "len",
+   "kind": "member",
+   "type": "6 bit",
+   "loc": "pattgen_channel_cfg.sv:18"
+  },
+  {
+   "owner": "pattgen_channel_cfg",
+   "name": "reps",
+   "kind": "member",
+   "type": "10 bit",
+   "loc": "pattgen_channel_cfg.sv:19"
+  }
+ ],
+ "generated_lines": 2147
+}

@@ -323,6 +323,7 @@ class Explorer:
         self.max_paths = 5000
         self.hi = {}                               # static variable -> assumed upper bound (range invariant)
         self.widen = collections.Counter()
+        self.mask = {}                             # static variable -> bits that can be 1 (range invariant)
 
     # -- concrete start ---------------------------------------------------------------------
     def bench(self):
@@ -398,7 +399,7 @@ class Explorer:
                 if c.name in self.static_names and c.name not in self.nonconst:
                     c.set(self.init.get(c.name, 0))
                 else:
-                    c.set(sym.var(c.name, c.w, hi=self.hi.get(c.name)))
+                    c.set(sym.var(c.name, c.w, hi=self.hi.get(c.name), mask=self.mask.get(c.name)))
                 return
             wl = c.cap.bit_length()
             nl, nb = c.name + ".len", c.name + ".bits"
@@ -425,6 +426,9 @@ class Explorer:
                 top = min(v.hi, (1 << w) - 1)
                 if top > self.hi.get(name, self.init.get(name, 0)):
                     self.new_hi[name] = max(self.new_hi.get(name, 0), top)
+                mk_ = (v.m | self.init.get(name, 0)) & ((1 << w) - 1)      # possible-ones mask, same fixed point
+                if mk_ & ~self.mask.get(name, self.init.get(name, 0)):
+                    self.new_mask[name] = self.new_mask.get(name, 0) | mk_
             if static_const:
                 if not (v.is_const() and v.val == self.init.get(name, 0)):
                     self.new_nonconst.add(name)
@@ -655,7 +659,7 @@ class Explorer:
         self.pcs.clear(); self.trans.clear(); self.env.clear()
         self.static_names = set()
         self.slots, self.todo = [], collections.deque()
-        self.new_nonconst, self.unmod_notes, self.new_hi = set(), collections.Counter(), {}
+        self.new_nonconst, self.unmod_notes, self.new_hi, self.new_mask = set(), collections.Counter(), {}, {}
         b = self.bench()
         # reset values and the static variable names
         for c in self.cells(b):
@@ -682,7 +686,7 @@ class Explorer:
         steps = collections.OrderedDict()
         steps["clk1"] = lambda bb: bb.set_clk(1)
         steps["pins"] = lambda bb: bb.set_pins(self.inputs["pcl"], self.inputs["pda"])
-        for a in DP.replay.ORDER[self.version]:
+        for a in DP.replay.ORDER[astlib.base(self.version)]:
             steps["act_" + a] = (lambda name: (lambda bb: bb.action_gen(name)))(a)
         steps["clk0"] = lambda bb: bb.set_clk(0)
         steps["eot"] = lambda bb: bb.scb.check_phase(None)
@@ -716,8 +720,10 @@ class Explorer:
             self.explore()
             print(f"  round {rounds}: {len(self.slots)} slots, {len(self.pcs)} pcs, {self.stats['paths']} paths, "
                   f"{len(self.new_nonconst)} new non-constant static variables, {len(self.new_hi)} raised bounds, {time.time() - t0:.0f} s", flush=True)
-            if not self.new_nonconst and not self.new_hi:
+            if not self.new_nonconst and not self.new_hi and not self.new_mask:
                 break
+            for name, mk_ in self.new_mask.items():
+                self.mask[name] = self.mask.get(name, self.init.get(name, 0)) | mk_
             self.nonconst |= self.new_nonconst
             for name, top in self.new_hi.items():
                 self.widen[name] += 1

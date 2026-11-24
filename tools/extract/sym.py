@@ -16,7 +16,7 @@ CMPS = ("eq", "ne", "lt", "le", "gt", "ge")
 
 
 class E:
-    __slots__ = ("op", "args", "hi", "lo", "uid")
+    __slots__ = ("op", "args", "hi", "lo", "uid", "m")     # m: mask of the bits that can be 1
     sv_sym = True
 
     @property
@@ -159,8 +159,12 @@ def lift(x):
     return _new("const", (x,), x, x)
 
 
-def var(name, w, hi=None):
-    return _new("var", (name, w), (1 << w) - 1 if hi is None else hi, 0)
+def var(name, w, hi=None, mask=None):
+    e = _new("var", (name, w), (1 << w) - 1 if hi is None else hi, 0)
+    if mask is not None:
+        e.m &= mask
+        e.hi = min(e.hi, e.m)
+    return e
 
 
 def _new(op, args, hi, lo):
@@ -168,7 +172,25 @@ def _new(op, args, hi, lo):
     e = _TABLE.get(key)
     if e is None:
         e = E.__new__(E)
-        e.op, e.args, e.hi, e.lo, e.uid = op, args, hi, lo, len(_TABLE) + 1
+        e.op, e.args, e.lo, e.uid = op, args, lo, len(_TABLE) + 1
+        a = [x for x in args if isinstance(x, E)]
+        full = (1 << max(1, hi.bit_length())) - 1 if hi else 0
+        if op == "const":
+            m = hi
+        elif op in ("and", "andn"):
+            m = a[0].m & (a[1].m if op == "and" else full)
+        elif op in ("or", "xor"):
+            m = a[0].m | a[1].m
+        elif op == "shl" and a[1].is_const():
+            m = a[0].m << a[1].val
+        elif op == "shr" and a[1].is_const():
+            m = a[0].m >> a[1].val
+        elif op == "ite":
+            m = a[1].m | a[2].m
+        else:
+            m = full
+        e.m = m & full if op != "const" else m
+        e.hi = min(hi, e.m)
         _TABLE[key] = e
     return e
 
@@ -192,7 +214,8 @@ def mk(op, *a):
         if all(c): return lift(v[0] & v[1])
         if c[0]: a, c, v = (a[1], a[0]), (c[1], c[0]), (v[1], v[0])
         if c[1]:
-            if v[1] == 0 or a[0].hi == 0: return lift(0)
+            if v[1] == 0 or a[0].hi == 0 or (a[0].m & v[1]) == 0: return lift(0)
+            if a[0].m & ~v[1] == 0: return a[0]
             full = (1 << a[0].w) - 1
             if v[1] & full == full: return a[0]
             if a[0].op == "and" and a[0].args[1].is_const():          # (x & m1) & m2

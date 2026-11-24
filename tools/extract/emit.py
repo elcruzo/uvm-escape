@@ -161,7 +161,7 @@ TEMPLATE_LINES = TOP_TEMPLATE.count("\n")
 
 class Emitter:
     def __init__(self, ex, K=None):
-        self.ex, self.v = ex, ex.version
+        self.ex, self.v = ex, ex.version.replace("@", "_")
         self.K = dict(K_DEFAULT, **(K or {}))
         self.order = ex.steps and [n[4:] for n in ex.steps if n.startswith("act_")]
         self.slots = list(ex.slots)
@@ -359,12 +359,11 @@ class Emitter:
                     st.append(f"if (c_o_cyc == 2'd0) begin n_o_ilen = {self.sl(ln, self.lw)}; "
                               f"n_o_ibits = {self.sl(bits, self.cap_bits)}; n_o_item_early = early; end")
                 nitem += 1
-        if ncmp:
-            st.append(f"n_o_ncmp = c_o_ncmp + 8'd{ncmp};")
-        if ndrop:
-            st.append(f"n_o_ndrop = c_o_ndrop + 8'd{ndrop};")
+        # observation counters: 8 bits, saturating; reaching the limit raises flag_ovf (a bound)
+        for cnt, k in (("o_ncmp", ncmp), ("o_ndrop", ndrop), ("o_nitem", nitem)):
+            if k:
+                st.append(f"if (c_{cnt} > 8'd{255 - k}) begin n_{cnt} = 8'd255; n_f_ovf = 1'b1; end else n_{cnt} = c_{cnt} + 8'd{k};")
         if nitem:
-            st.append(f"n_o_nitem = c_o_nitem + 8'd{nitem};")
             st.append(f"n_o_cyc = (c_o_cyc > 2'd{3 - nitem}) ? 2'd3 : c_o_cyc + 2'd{nitem};")
         # control
         for k in p.kill:
@@ -608,7 +607,7 @@ def write(ex, K=None):
     L += em.top() + ["`default_nettype wire"]
     out = ROOT / "build/extract_sv"
     out.mkdir(parents=True, exist_ok=True)
-    (out / f"pg_derived_{ex.version}.sv").write_text("\n".join(L) + "\n")
+    (out / f"pg_derived_{em.v}.sv").write_text("\n".join(L) + "\n")
     stats = dict(version=ex.version, max_len=ex.max_len, max_reps=ex.max_reps, rounds=ex.rounds, slots=len(ex.slots),
                  pcs=len(ex.pcs), paths=sum(len(p) for p in ex.trans.values()), env_paths={n: len(p) for n, p in ex.env.items()},
                  state_bits=em.ns, live_variables=len(em.live), constant_variables=len(em.const), dead_variables=len(em.dead),
@@ -617,7 +616,7 @@ def write(ex, K=None):
                  micro_steps=em.K, generated_lines=n_generated, template_lines=TEMPLATE_LINES, sv_lines=len(L),
                  unmodelled_paths=dict(ex.unmod_notes), action_order=em.order,
                  wake_kinds=dict(collections.Counter(i["wake"]["kind"] if i["wake"] else "entry" for i in ex.pcs.values())))
-    (ROOT / f"results/extraction/lower_{ex.version}.json").write_text(json.dumps(stats, indent=1) + "\n")
-    print(f"build/extract_sv/pg_derived_{ex.version}.sv: {len(L)} lines ({n_generated} generated, {TEMPLATE_LINES} schedule template); "
+    (ROOT / f"results/extraction/lower_{em.v}.json").write_text(json.dumps(stats, indent=1) + "\n")
+    print(f"build/extract_sv/pg_derived_{em.v}.sv: {len(L)} lines ({n_generated} generated, {TEMPLATE_LINES} schedule template); "
           f"{em.ns} state bits, {len(em.live)} live data variables, {len(em.const)} constant, {len(em.dead)} dead; "
           f"{len(ex.slots)} slots, {len(ex.pcs)} pcs")

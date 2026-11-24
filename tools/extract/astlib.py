@@ -68,9 +68,19 @@ class Ast:
         return d
 
 
+def tag(version):
+    """File-name form of a model name.  "master@M3" is the master version regenerated from the
+    changed sources of variant M3 (tools/extract/t6.py)."""
+    return version.replace("@", "_")
+
+
+def base(version):
+    return version.split("@")[0]
+
+
 def load(version="master"):
     d = ROOT / "build/extract_ast"
-    return Ast(json.load(open(d / f"{version}.tree.json")), json.load(open(d / f"{version}.tree.meta.json")))
+    return Ast(json.load(open(d / f"{tag(version)}.tree.json")), json.load(open(d / f"{tag(version)}.tree.meta.json")))
 
 
 def show(n, ind=0, maxd=40, out=print):

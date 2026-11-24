@@ -2,7 +2,7 @@
 """Dump the Verilator AST of the PATTGEN replay build (original monitor and scoreboard classes
 as elaborated with the real UVM library) to build/extract_ast/<version>.tree.json.
 
-  .venv/bin/python tools/extract/dump_ast.py [master|eg]
+  .venv/bin/python tools/extract/dump_ast.py [master|eg|master@<variant of t6.py>]
 
 The source list, include path and defines are those of harness/replay_pattgen/replay.py
 (version_sources); the patched monitor copy is produced by replay.patched_monitor in the private
@@ -17,10 +17,14 @@ import replay  # noqa: E402
 
 def main(version="master"):
     out = ROOT / "build/extract_ast"
-    mdir = out / version
+    name, version = version.replace("@", "_"), version.split("@")[0]
+    mdir = out / name
     mdir.mkdir(parents=True, exist_ok=True)
     defines, incdirs, files = replay.version_sources(version)
     incdirs = [replay.patched_monitor(version, mdir)] + incdirs
+    if name != version:      # changed sources of a T6 variant come first in the include path
+        incdirs = [ROOT / "build/extract_t6" / name.split("_", 1)[1] / "src"] + incdirs
+    version = name
     cmd = ["verilator", "--json-only", "--timing", "--timescale", "1ns/1ps", "-Wno-fatal", "-Wno-lint",
            "-Wno-style", "--top-module", "replay_tb", "-Mdir", str(mdir), "-DUVM", "-DUVM_NO_DPI",
            "--json-only-output", str(out / f"{version}.tree.json"),

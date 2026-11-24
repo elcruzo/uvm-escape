@@ -26,15 +26,18 @@ ENGINES = {"yices": "smtbmc yices", "bitwuzla": "smtbmc bitwuzla", "z3": "smtbmc
            "btor": "btor btormc"}
 
 
+MODEL = "derived"      # "derived": micro-step model (lower.py); "phase": phase-level model (lower_phase.py)
+
+
 def prepare(version, name, depth, solver, opt=False, k=None):
     d = ROOT / f"build/extract_sv/t3_{name}"
     shutil.rmtree(d, ignore_errors=True)
     d.mkdir(parents=True)
-    for f in [ROOT / f"build/extract_sv/pg_derived_{version}.sv", HERE / "sv/pgd_port.sv", HERE / "sv/pgd_miter.sv",
+    for f in [ROOT / f"build/extract_sv/pg_{MODEL}_{version}.sv", HERE / "sv/pgd_port.sv", HERE / "sv/pgd_miter.sv",
               ROOT / f"checker_models/pattgen/pattgen_checker_{version}.sv"]:
         shutil.copy(f, d / f.name)
     if k:      # micro-steps per phase A..F (default: the values printed by emit.py); flag_sched guards the bound
-        f = d / f"pg_derived_{version}.sv"
+        f = d / f"pg_{MODEL}_{version}.sv"
         t = f.read_text()
         for ph, v in zip("ABCDEF", k.split(",")):
             t = re.sub(rf"parameter K{ph} = \d+", f"parameter K{ph} = {int(v)}", t)
@@ -49,16 +52,64 @@ depth {depth}
 {ENGINES[solver]}
 
 [script]
-read_verilog -sv -formal -DPGD_MODEL=pg_derived_{version} -DPGD_HAND=pattgen_checker_{version} {par} pg_derived_{version}.sv pgd_port.sv pgd_miter.sv pattgen_checker_{version}.sv
+read_verilog -sv -formal -DPGD_MODEL=pg_{MODEL}_{version} -DPGD_HAND=pattgen_checker_{version} {par} pg_{MODEL}_{version}.sv pgd_port.sv pgd_miter.sv pattgen_checker_{version}.sv
 prep -top pgd_miter
 {"flatten" + chr(10) + "opt -full" + chr(10) + "wreduce" + chr(10) + "opt_clean" if opt else ""}
 
 [files]
-pg_derived_{version}.sv
+pg_{MODEL}_{version}.sv
 pgd_port.sv
 pgd_miter.sv
 pattgen_checker_{version}.sv
 """)
+    return d
+
+
+WRAP = r"""
+// Hand-written (binding): the generated model under the module name and port list of the hand
+// port, so that the product machine harness/formal_pattgen/pg_conf_free.sv instantiates it
+// unchanged (run_pg.py --checker-dir).  Not available from the generated model and tied to 0:
+// the monitor-state outputs mon_bit_valid and mon_wait_done (the cell of an escape is therefore
+// not attributed), the debug outputs, scn_oob.  cfg_oob carries the model's flags.
+module pattgen_checker_@V@ #(parameter bit EN_SCB = 1'b1, parameter bit PDA_PREV = 1'b0, parameter bit SEQ_FIRST = 1'b0,
+                              parameter bit DEBUG = 1'b1) (
+  input  wire clk, input wire rst_n, input wire [31:0] prediv, input wire [5:0] len, input wire [9:0] reps,
+  input  wire [63:0] data, input wire polarity, input wire inact_pcl, input wire inact_pda, input wire enable,
+  input  wire intr_done, input wire pcl, input wire pda, input wire done_seen, input wire eot, input wire en_tl,
+  input  wire dis_tl, input wire cfg_upd, input wire done_clr, input wire err_inj, input wire rd0_seen,
+  output wire chk_err, output wire [31:0] n_compared, output wire [31:0] n_ignored, output wire item_valid,
+  output wire [16:0] item_len, output wire [63:0] item_bits, output wire item_match, output wire [16:0] exp_len,
+  output wire [63:0] exp_pat, output wire cmp_valid, output wire cmp_match, output wire err_cmp, output wire err_eot_exp,
+  output wire err_eot_fifo, output wire [31:0] n_mon_dropped, output wire mon_bit_valid, output wire mon_bit,
+  output wire mon_wait_done, output wire sb_start, output wire sb_stop, output wire [3:0] exp_q_cnt,
+  output wire [2:0] dut_q_cnt, output wire cfg_oob, output wire scn_oob
+);
+  wire [7:0] nc, ni;
+  pgd_port u (.clk(clk), .rst_n(rst_n), .prediv(prediv), .len(len), .reps(reps), .data(data), .polarity(polarity),
+    .inact_pcl(inact_pcl), .inact_pda(inact_pda), .enable(enable), .intr_done(intr_done), .pcl(pcl), .pda(pda),
+    .done_seen(done_seen), .eot(eot), .en_tl(en_tl), .dis_tl(dis_tl), .cfg_upd(cfg_upd), .done_clr(done_clr),
+    .err_inj(err_inj), .rd0_seen(rd0_seen), .chk_err(chk_err), .n_compared(nc), .n_ignored(ni), .item_valid(item_valid),
+    .oos(cfg_oob));
+  assign n_compared = {24'd0, nc};
+  assign n_ignored = {24'd0, ni};
+  assign {item_len, item_bits, item_match, exp_len, exp_pat, cmp_valid, cmp_match, err_cmp, err_eot_exp, err_eot_fifo,
+          n_mon_dropped, mon_bit_valid, mon_bit, mon_wait_done, sb_start, sb_stop, exp_q_cnt, dut_q_cnt, scn_oob} = 0;
+endmodule
+"""
+
+
+def e2e_dir(version):
+    """Directory for run_pg.py --checker-dir: pattgen_checker_<version>.sv is the generated model
+    with its adapter; the other version's file is the unmodified hand port (unused)."""
+    d = ROOT / f"build/extract_sv/e2e_{version}"
+    d.mkdir(parents=True, exist_ok=True)
+    order = json.load(open(ROOT / f"results/extraction/lower_{version}.json"))["action_order"]
+    defs = "".join(f"`define A_{a.upper()}_IDX {i}\n" for i, a in enumerate(order)) + f"`define PGD_MODEL pg_{MODEL}_{version}\n"
+    text = defs + (ROOT / f"build/extract_sv/pg_{MODEL}_{version}.sv").read_text() + (HERE / "sv/pgd_port.sv").read_text() + \
+        "`default_nettype none\n" + WRAP.replace("@V@", version) + "`default_nettype wire\n"
+    (d / f"pattgen_checker_{version}.sv").write_text(text)
+    other = "eg" if version == "master" else "master"
+    shutil.copy(ROOT / f"checker_models/pattgen/pattgen_checker_{other}.sv", d / f"pattgen_checker_{other}.sv")
     return d
 
 
@@ -165,8 +216,14 @@ if __name__ == "__main__":
     ap.add_argument("--name")
     ap.add_argument("--opt", action="store_true", help="flatten and optimise with Yosys before the solver")
     ap.add_argument("--k", help="micro-steps per phase, A,B,C,D,E,F")
+    ap.add_argument("--model", default="derived", choices=["derived", "phase"])
+    ap.add_argument("--e2e", action="store_true", help="write the drop-in checker directory for run_pg.py and exit")
     ap.add_argument("--replay")
     a = ap.parse_args()
+    MODEL = a.model
+    if a.e2e:
+        print(e2e_dir(a.version))
+        sys.exit(0)
     if a.replay:
         print(json.dumps(replay_cex(a.version, pathlib.Path(a.replay).resolve()), indent=1))
         sys.exit(0)

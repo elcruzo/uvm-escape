@@ -1,0 +1,14 @@
+{
+ "variant": "M3",
+ "change": "dv/env/pattgen_scoreboard.sv",
+ "seed": 6600001,
+ "scale": 1,
+ "generation_seconds": 15.3,
+ "runs": 450,
+ "changed": 169,
+ "changed_verdict": 38,
+ "py_agree": 450,
+ "py_agree_changed": 169,
+ "examples": [],
+ "outcome": "followed"
+}

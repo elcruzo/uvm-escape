@@ -14,22 +14,22 @@
   "act_prediv": 1,
   "act_data0": 1,
   "act_data1": 1,
-  "act_ctrl": 24,
+  "act_ctrl": 3,
   "act_agent": 2,
-  "act_en": 24,
-  "act_rd0": 4,
-  "act_rd1": 98,
+  "act_en": 3,
+  "act_rd0": 2,
+  "act_rd1": 49,
   "act_cd1": 1,
   "act_clr": 1,
-  "act_dis": 24,
+  "act_dis": 3,
   "act_cd0": 1,
   "clk0": 1,
   "eot": 49
  },
- "state_bits": 621,
- "live_variables": 39,
- "constant_variables": 40,
- "dead_variables": 43,
+ "state_bits": 620,
+ "live_variables": 38,
+ "constant_variables": 45,
+ "dead_variables": 39,
  "variables": {
   "ac.channel_done": {
    "sv": "v0",
@@ -156,73 +156,68 @@
    "width": 1,
    "reset": 0
   },
-  "scb.channel_cfg[1].start": {
-   "sv": "v25",
-   "width": 1,
-   "reset": 0
-  },
   "scb.exp_item_q[0].len": {
-   "sv": "v26",
+   "sv": "v25",
    "width": 2,
    "reset": 0
   },
   "scb.exp_item_q[0].s0.data_q.bits": {
-   "sv": "v27",
+   "sv": "v26",
    "width": 16,
    "reset": 0
   },
   "scb.exp_item_q[0].s0.data_q.len": {
-   "sv": "v28",
+   "sv": "v27",
    "width": 5,
    "reset": 0
   },
   "scb.exp_item_q[0].s1.data_q.bits": {
-   "sv": "v29",
+   "sv": "v28",
    "width": 16,
    "reset": 0
   },
   "scb.exp_item_q[0].s1.data_q.len": {
-   "sv": "v30",
+   "sv": "v29",
    "width": 5,
    "reset": 0
   },
   "scb.item_fifo[0].q.len": {
-   "sv": "v31",
+   "sv": "v30",
    "width": 2,
    "reset": 0
   },
   "scb.item_fifo[0].q.s0.data_q.bits": {
-   "sv": "v32",
+   "sv": "v31",
    "width": 16,
    "reset": 0
   },
   "scb.item_fifo[0].q.s0.data_q.len": {
-   "sv": "v33",
+   "sv": "v32",
    "width": 5,
    "reset": 0
   },
   "scb.item_fifo[0].q.s1.data_q.bits": {
-   "sv": "v34",
+   "sv": "v33",
    "width": 16,
    "reset": 0
   },
   "scb.item_fifo[0].q.s1.data_q.len": {
-   "sv": "v35",
+   "sv": "v34",
    "width": 5,
    "reset": 0
   },
   "scb.item_fifo[0].q.s2.data_q.bits": {
-   "sv": "v36",
+   "sv": "v35",
    "width": 16,
    "reset": 0
   },
   "scb.item_fifo[0].q.s2.data_q.len": {
-   "sv": "v37",
+   "sv": "v36",
    "width": 5,
    "reset": 0
   },
   "scb.item_fifo[1].q.len": {
-   "sv": "v38",
+   "sv": "v37",
    "width": 2,
    "reset": 0
   }
@@ -412,9 +407,9 @@
   "E": 2,
   "F": 2
  },
- "generated_lines": 13655,
+ "generated_lines": 12944,
  "template_lines": 132,
- "sv_lines": 13814,
+ "sv_lines": 13103,
  "unmodelled_paths": {
   "env: IndexError: pop from empty list": 1,
   "scoreboard.run_phase/pattgen_scoreboard.sv:65.0/pattgen_scoreboard.sv:240.0/pattgen_scoreboard.sv:241.1: IndexError: pop from empty list": 20,

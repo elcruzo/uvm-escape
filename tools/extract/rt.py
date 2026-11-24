@@ -518,12 +518,20 @@ class TlmAnalysisFifo(UvmComponent):
         return int(not self.q)
 
 
-class Tolerant:
-    """Calls that only configure library features outside the model are counted and ignored."""
+# Library calls that only configure features outside the model (HDL paths for backdoor access,
+# coverage objects, CSR exclusion lists, reset bookkeeping of the environment configuration).
+# They are counted and ignored.  Every other call that has no stub is an error: at generation
+# time (sv2py.py checks every boundary call against the stubs and this list) and at run time.
+IGNORED_CALLS = {"add_hdl_path_slice", "set_hdl_path_root", "set_is_ext_reg", "create_cov", "set_original_access",
+                 "add_excl", "reset_asserted", "reset_deasserted", "build"}
 
+
+class Tolerant:
     def __getattr__(self, name):
         if name.startswith("_"):
             raise AttributeError(name)
+        if name not in IGNORED_CALLS:
+            raise AttributeError(f"{type(self).__name__} has no stub for '{name}' (not in rt.IGNORED_CALLS)")
 
         def ignore(*a, **k):
             SIM.ignored_calls[f"{type(self).__name__}.{name}"] += 1
@@ -536,6 +544,7 @@ class RegField(Tolerant, UvmObject):
         self.mirror = reset
         parent._fields.append(self)
 
+    def get_mirrored_value(self, fname="", lineno=0): return self.mirror
     def get_lsb_pos(self): return self.lsb
     def get_n_bits(self): return self.size
     def get_full_name(self): return f"{self.parent.get_full_name()}.{self._name}"
@@ -663,9 +672,27 @@ def new(cname, *a, **k):
 def super_call(_owner, _name, _self, *a, **k):
     fn = getattr(stub_class(_owner), _name, None)
     if fn is None:
+        if _name not in IGNORED_CALLS:
+            raise AttributeError(f"no stub for super call {_owner}::{_name}")
         SIM.ignored_calls[f"super {_owner}::{_name}"] += 1
         return None
     return fn(_self, *a, **k)
+
+
+PKG_FUNCS = {"uvm_report_enabled", "uvm_report_info", "uvm_report_warning", "uvm_report_error", "uvm_report_fatal",
+             "clear_outstanding_access"}
+STATIC_FUNCS = {("uvm_config_db", "get")}
+
+
+def has_stub(owner, name):
+    """Generation-time check of one boundary call target (owner class or package, function)."""
+    if name in PKG_FUNCS or name in IGNORED_CALLS or any(owner.startswith(o) and name == n for o, n in STATIC_FUNCS):
+        return True
+    try:
+        cls = stub_class(owner)
+    except NotImplementedError:
+        return False
+    return hasattr(cls, name)
 
 
 def static_call(owner, name, *a, **k):  # noqa: C901
