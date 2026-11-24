@@ -48,3 +48,98 @@ formal scoreboard data integrity checking formal verification "scoreboard" abstr
 ChipAgents "The Current Open RTL Benchmarks Are Finished"
 benchmark agents find bugs in testbench OR scoreboard OR "verification environment" defects "testbench repair" hardware LLM 2026
 Siemens Questa One Agentic Toolkit announcement 2026 verification agents
+# ---- Novelty search for docs/NOVELTY_SEARCH.md. Run: 2026-11-24. Lines above this comment are the first scan and are unchanged.
+# Block N-A. Engine: the WebSearch tool, mode "standard" (the last line of the block: mode "extended").
+"Beyond Mutation Coverage" "Auditing Verdict Reliability in RTL Generation Benchmarks" Huang
+Vikash Kumar 806 seeded bugs 25 designs LLM verification sign-off arXiv
+Vikash Kumar "hand-seeded" OR "806" bugs "25" designs AI verification "declared sign-off" Claude Opus GPT GLM study linkedin OR medium OR github
+"Yu-Hui Huang" RTLLM "verdict" OR "positional binding" OR "vacuous execution" testbench audit github artifacts
+formal verification of testbench checker "scoreboard" model checking "false alarm" OR "false failure" testbench bugs "verifying the verification environment"
+"synthesizable" UVM testbench scoreboard formal verification reuse "formal" "UVM" monitor checker synthesizable emulation DVCon paper
+"Verification of test suites" Jard Jéron Morel TestCom 2000 soundness hand-written test cases ioco
+"Test oracle assessment and improvement" Jahangirova Clark Harman Tonella false positives false negatives assertion oracle ISSTA 2016
+"reusing testbench components in a hybrid simulation formal environment" DVCon
+symbolic execution OR "model checking" of UVM testbench SystemVerilog classes formal model "UVM" "transition system" OR "formal semantics" paper
+"design intent coverage" formal property verification Dasgupta Basu Chakrabarti coverage of architectural properties by RTL properties
+IEEE Xplore "testbench" formal verification "checker" correctness "verification environment" bugs "formal" testbench qualification "false negatives" scoreboard reference model verified against specification
+"synthesizable testbench" OR "testbench synthesis" UVM emulation acceleration "SystemVerilog classes" compile transactors Veloce TBX Palladium ZeBu behavioral testbench compiler paper
+monitor "soundness" "completeness" runtime verification "verified monitor" correctness of monitors with respect to specification Francalanza Aceto "sound and complete monitors"
+LLM translate UVM testbench to formal testbench OR "formal properties" "UVM-to-formal" OR "simulation to formal" scoreboard monitor SVA conversion 2025 2026 arXiv
+"validation of test cases" OR "test case validation" OR "test suite verification" TTCN model checking against formal specification SDL "test case" correctness soundness
+specification ambiguity "multiple interpretations" natural language hardware specification formalization assertions "under all interpretations" OR "ambiguity-aware" OR "underspecified" SVA LLM
+formal verification "verification IP" OR "protocol monitor" OR "protocol checker" proof "detects all" violations completeness of checker "formally verified" monitor against protocol specification hardware
+"testbench" "symbolic execution" SystemVerilog class-based testbench OR UVM "symbolic" analysis of testbench code checker bugs "verification code" defects study
+thesis dissertation "formal verification" of "verification environment" OR "testbench" correctness "scoreboard" "reference model" verified against specification model checking testbench components
+ACM "hardware" "test oracle" problem scoreboard "oracle" quality "testbench oracle" assessment mutation checker "oracle deficiencies" RTL verification
+"requirement" "detection" matrix checker "per requirement" formal proof testbench "requirement coverage" "checker" detects violation "specification-based" coverage metric assertions completeness "property completeness"
+Bauer Leucker Schallhart "Runtime Verification for LTL and TLTL" pdf three-valued semantics "inconclusive"
+Jard Jéron Morel "Verification of test suites" pdf TGV "test cases" "written by hand" correctness formal specification inria
+Cimatti Micheli Narasamdya Roveri "Verifying SystemC: a software model checking approach" pdf FMCAD 2010
+Katz Grumberg Geist "Have I written enough properties" method of comparison between specification and implementation pdf
+formal counterexample replay in simulation UVM testbench "counterexample" "replay" formal to simulation directed test generation from formal trace DVCon
+C-to-RTL formal equivalence "reference model" from UVM testbench scoreboard reused formal "transaction equivalence" DPV OR Hector OR SLEC "testbench reference model" bugs found in model
+Verification Horizons scoreboard OR "reference model" formal verification "predictor" bugs "is your testbench" checkers "trust your testbench" OR "who verifies the testbench"
+compile SystemVerilog classes UVM into synthesizable hardware OR "formal model" "class" "dynamic objects" synthesis research paper "SystemVerilog classes" synthesizable object-oriented translation
+"scoreboard" "checker" formal proof "detects" every violation OR "bounded proof" testbench checker sound "requirement" matrix "checker coverage" specification-grounded metric hardware verification paper
+"admissible" interpretations OR "all plausible interpretations" specification oracle "violation" only if "every interpretation" documentation silent "unspecified behavior" separate verdict conformance checking hardware documentation
+"pseudo-tested methods" Niedermayr OR Vera-Pérez Descartes "extreme mutation" test oracle weakness paper
+ZeBu OR Palladium OR Veloce "behavioral" testbench compiler "non-synthesizable" SystemVerilog testbench constructs compiled to emulator "ZEMI-3" OR "TBX" OR "XRTL" class support limitations
+vacuity detection temporal logic model checking Beer Ben-David Eisner Rodeh "vacuity" under-specification formal specification "coverage metrics for formal verification" Chockler Kupferman Vardi
+"Verification of Test Suites" Jard Jéron Morel 2000 abstract "test cases" "manually" OR "hand-written" OR "ioco" "false" verdicts "unbiased" TGV
+# Block N-B. Engine: IEEE Xplore search service (POST https://ieeexplore.ieee.org/rest/search, field queryText, 25 rows, metadata search).
+"testbench qualification"
+"scoreboard" AND "formal verification" AND testbench
+"verification environment" AND ("checker" OR "scoreboard") AND ("false alarm" OR "false failure" OR "false negative") AND simulation AND RTL
+("formal verification of testbench" OR "verification of the testbench" OR "verifying the testbench" OR "testbench verification" OR "verify the verification environment")
+"UVM" AND ("formal semantics" OR "model checking" OR "symbolic execution" OR "formal model")
+("synthesizable testbench" OR "testbench synthesis" OR "synthesizable UVM" OR "synthesizable verification environment")
+("checker soundness" OR "checker completeness" OR "monitor correctness" OR "correctness of checkers" OR "checker qualification")
+(testbench OR "verification environment") AND "oracle problem" AND hardware
+"symbolic simulation" AND testbench AND (checker OR "reference model")
+("specification ambiguity" OR "ambiguous specification" OR "ambiguities in the specification") AND (formal OR assertion) AND (hardware OR RTL OR protocol)
+("verification IP" OR "verification component") AND (qualification OR "formally verified" OR "verification of the verification")
+"design intent coverage"
+("false alarm" OR "false alarms" OR "false failures") AND (testbench OR scoreboard) AND verification AND RTL
+scoreboard AND ("bug escape" OR "escapes" OR soundness OR "missed bugs")
+("property completeness" OR "completeness of properties" OR "have I written enough properties" OR "gap-free verification" OR "completeness checker")
+(UVM OR "SystemVerilog testbench" OR "class-based testbench") AND (translation OR extraction OR compile) AND ("formal model" OR "transition system" OR "model checker" OR SMT)
+"SystemC" AND "model checking" AND (TLM OR testbench) AND (translation OR "formal model")
+("monitor" OR "checker") AND "formally verified" AND (PSL OR SVA) AND (synthesis OR generation) AND correct
+"conformance" AND ("inconclusive" OR "three-valued") AND verdict AND (hardware OR protocol) AND test
+("test oracle" OR "oracle") AND ("false positive" AND "false negative") AND (assertion OR checker) AND (mutation) AND (hardware OR RTL OR Verilog)
+("counterexample" AND (replay OR reproduce OR validation) AND simulation AND (UVM OR testbench) AND formal)
+(testbench OR "verification environment" OR scoreboard) AND "reference model" AND ("formal verification" OR "equivalence checking") AND ("model bug" OR "reference model bugs" OR "bugs in the reference model")
+("requirements coverage" OR "requirement coverage" OR "specification coverage") AND (checker OR assertion OR monitor) AND (formal OR "model checking") AND hardware
+("three-valued" OR "multi-valued" OR "inconclusive") AND (checker OR monitor OR scoreboard) AND (specification) AND (RTL OR hardware) AND simulation
+("oracle") AND ("hardware fuzzing" OR "RTL fuzzing") AND ("false positive" OR "false positives") AND ("reference model" OR "golden model")
+# Block N-C. Engine: DVCon proceedings archive keyword search (https://dvcon-proceedings.org/?s=<term>). The last three lines are title look-ups.
+scoreboard
+qualification
+checker
+false
+synthesizable
+formal reuse
+counterexample
+reference model
+mutation
+testbench bug
+hybrid
+equivalence C RTL
+escape
+oracle
+symbolic
+CompMon
+Combining Simulation with Formal Techniques
+Off to the Races
+# Block N-D. Engine: arXiv API (https://export.arxiv.org/api/query?search_query=<query>, 10 results, sorted by relevance). The first three lines are item-specific.
+au:"Vikash Kumar" AND (all:verification OR all:RTL OR all:UVM)
+all:"seeded bugs" AND all:"sign-off" AND all:verification
+ti:"Beyond Mutation Coverage"
+all:scoreboard AND all:UVM AND (all:formal OR all:"model checking" OR all:symbolic)
+all:UVM AND (all:"formal semantics" OR all:"transition system" OR all:"formal model" OR all:"symbolic execution")
+(all:testbench OR all:"verification environment") AND (all:"false alarm" OR all:"false alarms" OR all:"false failure") AND all:RTL
+all:"test oracle" AND (all:hardware OR all:RTL OR all:Verilog) AND (all:soundness OR all:"false positive")
+all:checker AND all:specification AND (all:underspecified OR all:"multiple interpretations" OR all:"admissible") AND (all:hardware OR all:RTL)
+(all:"verify the verifier" OR all:"who checks the checker" OR all:"who watches the watchmen") AND (all:hardware OR all:RTL OR all:testbench)
+all:UVM AND (all:synthesizable OR all:emulation) AND (all:scoreboard OR all:monitor) AND all:formal
+all:"reference model" AND all:specification AND all:conformance AND all:RTL AND (all:"model checking" OR all:"bounded model")
