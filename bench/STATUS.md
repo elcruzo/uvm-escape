@@ -29,7 +29,7 @@ uncommitted.
 | `bench/validation/<task-id>/<name>/` | The submissions | Organiser-side; contain solutions |
 | `bench/validation/outputs/*.json` | Grader output per submission | Recorded |
 | `bench/VALIDATION.md` | Commands and outputs | Written |
-| `bench/NAMING.md` | Working title, its collision, three alternatives | Written; collision check of the alternatives not performed |
+| `bench/NAMING.md` | Name decision (ScoreboardBench), the rejected working title and alternatives | Written; GitHub repository search run for the chosen name only |
 | `bench/.work/` | Replay binaries built for repair submissions | Generated; not versioned |
 
 ## 3. Tasks
@@ -59,7 +59,10 @@ uncommitted.
    calibrated against the earlgrey RTL (`bench/VALIDATION.md`, Section 9).
 7. The oracle in use (revision 2) has no recorded independent audit; the audit on file examined
    revision 1 (`spec/AUDIT_01.md`).
-8. The working title collides with an existing benchmark name (`bench/NAMING.md`).
+8. Name: the benchmark is named ScoreboardBench (decided 2026-11-23, `bench/NAMING.md`). The former
+   working title "EscapeBench", which collides with an existing LLM benchmark, still occurs in
+   the headings and prose of `bench/` and in the prefix `EB_`; files and task identifiers are not
+   renamed.
 9. The repair gate against forbidden constructs is a textual check.
 10. No false-reject rate of any grader has been measured: one known-good submission per task.
 
@@ -115,6 +118,8 @@ stated list of setups. Each item below is open.
 
 ### 5.5 Naming and licence
 
-1. A name without the collision, checked by the method of `docs/NAMING.md`, Section 5.
+1. Name: decided, ScoreboardBench (`bench/NAMING.md`). Open: replacement of the former working
+   title in the files of `bench/` and `paper/`; the checks listed as not run in `bench/NAMING.md`,
+   Section 5.
 2. A statement of the licence of the task files and validation material. The repository
    licence is Apache-2.0 (`LICENSE`).

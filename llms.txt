@@ -1,30 +1,79 @@
 # uvm-escape
 
-> Active formal conformance checking of UVM scoreboards and monitors. A production UVM checker is the artifact under verification: its accept/reject decisions are compared against a specification oracle formalised from documentation only, and bounded model checking (SymbiYosys, Yosys, Z3) searches for traces where the checker accepts spec-illegal behaviour (scoreboard escape) or rejects legal behaviour (false alarm). First target: OpenTitan PWM at two pinned commits. Status 2026-11-23: inputs pinned and real RTL simulating under Verilator; spec oracle, checker models and UVM replay engine in progress; no conformance results exist.
+> Active formal conformance checking of UVM scoreboards and monitors, by Tapeout Labs. A production UVM checker is the artifact under verification: its accept/reject decisions are compared against a specification oracle formalised from documentation only, and bounded model checking (SymbiYosys, Yosys, Z3) searches for traces where the checker accepts spec-illegal behaviour (scoreboard escape) or rejects legal behaviour (false alarm). First target: OpenTitan PWM at two pinned commits. Status 2026-11-23: oracle (revision 2), checker ports, replay engine on the real UVM classes, container image and product machines delivered; three results recorded (E01 calibration; E02 a false alarm of the master PWM scoreboard, confirmed on the unmodified classes in a reduced environment under the trigger condition G >= 5P + 3 + skew, nearly unreachable by the regression and not reproduced in the full dvsim bench; E03 the formal search finds that class unguided). In progress: PWM closure in both directions (E04, E05), PATTGEN, benchmark grader audit. Not started: SPI Host, CSRNG, openTPU, agent evaluation.
 
-All paths are relative to the repository root. Evidence labels used throughout: verified, secondhand, hypothesis.
+All paths are relative to the repository root. Evidence labels used throughout: verified, secondhand, hypothesis. Licence: Apache-2.0. Author: Ayomide Caleb Adekoya.
 
 ## Start here
 
-- [README.md](README.md): overview, product-machine diagram, status table, quickstart, repository map, prior art, threats to validity
-- [AGENTS.md](AGENTS.md): operating manual for coding agents: ground rules, oracle access list, environment, canonical commands, directory ownership, writing standard
+- [README.md](README.md): overview, product machines, status (components, results, in progress, not started), quickstart, repository map, prior art, threats to validity, benchmark, paper
+- [AGENTS.md](AGENTS.md): operating manual for coding agents: ground rules, lessons learned, oracle access list, environment, canonical commands, directory ownership, writing standard
 - [MEMORY.md](MEMORY.md): dated decisions with reasons, known pitfalls, open questions
+
+## Results
+
+- [docs/RESULTS_E01.md](docs/RESULTS_E01.md): E01, the real master RTL judged by the documentation-only oracle; 142 disagreements attributed to five documented ambiguities
+- [docs/RESULTS_E02.md](docs/RESULTS_E02.md): E02, the master PWM scoreboard rejects a legal late enable; 990 replay runs; trigger condition; regression reachability; scope of the claim
+- [docs/RESULTS_E03.md](docs/RESULTS_E03.md): E03, bounded model checking with the real RTL in the loop reaches the E02 class unguided, also at the realistic scoreboard lead
+- [results/e02_late_enable.json](results/e02_late_enable.json): stored E02 runs; traces under results/e02_traces/
+- [results/e03/rtl_m_witnesses.json](results/e03/rtl_m_witnesses.json): E03 witnesses and their four checks; realistic-lead run in results/e03/rtl_m_real_witnesses.json
+
+## Audits
+
+- [harness/replay/AUDIT_01.md](harness/replay/AUDIT_01.md): adversarial audit of E02; verdict CONFIRMED WITH QUALIFICATION; checker-source integrity, stub fidelity, skew, trigger condition, reachability estimate
+- [spec/AUDIT_01.md](spec/AUDIT_01.md): audit of the oracle, revision 1; verdict fit with listed corrections; defaults that convert documentation silence into violations
+- [checker_models/AUDIT_01.md](checker_models/AUDIT_01.md): audit of the checker ports; verdict fit with listed corrections; finding D1
+- [docs/SELF_REVIEW_01.md](docs/SELF_REVIEW_01.md): audit of the first session; errors corrected, assumptions re-tested, methodological limitations
 
 ## Method
 
-- [docs/RESEARCH_PLAN.md](docs/RESEARCH_PLAN.md): research question, positioning, method, fidelity chain, success criteria
-- [docs/SELF_REVIEW_01.md](docs/SELF_REVIEW_01.md): audit of the first session; errors corrected, assumptions re-tested, methodological weaknesses
-- [harness/INTERFACE.md](harness/INTERFACE.md): shared port list, scenario v1 and v2, unsound/incomplete queries, sampling convention
-- [docs/GLOSSARY.md](docs/GLOSSARY.md): definitions (scoreboard escape, unsound, incomplete, oracle anchoring, conformance, BMC)
+- [docs/RESEARCH_PLAN.md](docs/RESEARCH_PLAN.md): research question, positioning, method, fidelity chain, success criteria (original plan)
+- [harness/INTERFACE.md](harness/INTERFACE.md): shared PWM port list, scenario v1 and v2, unsound/incomplete queries, sampling convention
+- [docs/GLOSSARY.md](docs/GLOSSARY.md): definitions (scoreboard escape, false alarm, admissible reading, specification-silent default, product machine, replay engine, closure, bounded guarantee, scoreboard lead, trigger condition)
+
+## Oracle
+
+- [spec/requirements.md](spec/requirements.md): numbered requirements with documentation quotes
+- [spec/ambiguities.md](spec/ambiguities.md): documented ambiguities and admissible readings
+- [spec/silent_defaults.md](spec/silent_defaults.md): defaults adopted where the documentation is silent (second verdict layer)
+- [spec/pwm_spec_oracle.sv](spec/pwm_spec_oracle.sv): synthesizable oracle, revision 2
+- [spec/pwm_spec_model.py](spec/pwm_spec_model.py): Python oracle model; judge_trace
+- [spec/INDEPENDENCE_LOG.md](spec/INDEPENDENCE_LOG.md): record of the oracle author's exposures
+
+## Checker ports and replay
+
+- [checker_models/pwm_checker_master.sv](checker_models/pwm_checker_master.sv): port of the master monitor and scoreboard
+- [checker_models/pwm_checker_eg.sv](checker_models/pwm_checker_eg.sv): port of the earlgrey_1.0.0 monitor and scoreboard
+- [checker_models/pwm_checker_model.py](checker_models/pwm_checker_model.py): Python ports
+- [checker_models/FIDELITY.md](checker_models/FIDELITY.md): deviations of the ports and their justification
+- [harness/replay/replay.py](harness/replay/replay.py): replays a trace through the real, unmodified UVM monitor and scoreboard; flags --version master|eg --pwm-en-at --cfg-at --items
+- [harness/replay/validate.py](harness/replay/validate.py): replay validation set; results in harness/replay/validation/RESULTS.txt
+
+## Formal search
+
+- [harness/formal/run_conf.sh](harness/formal/run_conf.sh): run_conf.sh <name> <depth> <model-dir|live> <defines...>; environment TOP, PARAMS, SOLVER, DOCKER; aborts on an undriven or implicitly declared wire
+- [harness/formal/conf_top2.sv](harness/formal/conf_top2.sv): product machine, scenario v2, free pin
+- [harness/formal/conf_rtl.sv](harness/formal/conf_rtl.sv): product machine, scenario v2, real master RTL in the loop
+- [harness/formal/conf_top.sv](harness/formal/conf_top.sv): product machine, scenario v1 (frozen)
+- [harness/formal/validate_rtl_witness.py](harness/formal/validate_rtl_witness.py): four checks on each conf_rtl witness
+- [rtl_harness/check_sv2v.py](rtl_harness/check_sv2v.py): checks the sv2v translation of the RTL against the Verilator simulation of the original sources
+
+## Experiments
+
+- [experiments/e01_rtl_vs_oracle.py](experiments/e01_rtl_vs_oracle.py): E01
+- [experiments/e01b_triage_enable.py](experiments/e01b_triage_enable.py): E01 triage of disagreements
+- [experiments/e02_late_enable.py](experiments/e02_late_enable.py): E02 (990 replay runs; long)
 
 ## Code
 
-- [Makefile](Makefile): targets setup, rtl-trace, lint, clean
-- [scripts/setup.sh](scripts/setup.sh): recreates third_party/, .venv and build/ipgen from pinned commits
+- [Makefile](Makefile): targets help, setup, rtl-trace, lint, clean
+- [scripts/setup.sh](scripts/setup.sh): recreates third_party/opentitan, .venv and build/ipgen from pinned commits
 - [rtl_harness/run_rtl.py](rtl_harness/run_rtl.py): builds and runs the real OpenTitan pwm_core under Verilator; flags --out --variant master|eg --n-cycles --cntr-en-at --en-wr-at key=value
 - [rtl_harness/pwm_rtl_wrap.sv](rtl_harness/pwm_rtl_wrap.sv): wrapper that drives pwm_core with emulated register writes
 - [rtl_harness/trace_tb.sv](rtl_harness/trace_tb.sv): testbench that writes the canonical trace
 - [tools/trace.py](tools/trace.py): canonical trace format reader, writer, printer
+- [tools/vcd2trace.py](tools/vcd2trace.py): converts a formal witness to a canonical trace
+- [docker/README.md](docker/README.md): pinned toolchain image tapeout-toolchain:20261123 (linux/arm64); docker/VALIDATION.md is its validation record
 
 ## Inputs
 
@@ -33,17 +82,50 @@ All paths are relative to the repository root. Evidence labels used throughout: 
 - [artifacts/opentitan_pwm/master/pwm_monitor/pwm_monitor.sv](artifacts/opentitan_pwm/master/pwm_monitor/pwm_monitor.sv): master monitor under study
 - [artifacts/opentitan_pwm/earlgrey_1.0.0/dv/env/pwm_scoreboard.sv](artifacts/opentitan_pwm/earlgrey_1.0.0/dv/env/pwm_scoreboard.sv): earlgrey_1.0.0 scoreboard under study
 - [artifacts/opentitan_pwm/master/doc/theory_of_operation.md](artifacts/opentitan_pwm/master/doc/theory_of_operation.md): specification text the oracle is derived from
+- [artifacts/opentitan_pattgen/PROVENANCE.txt](artifacts/opentitan_pattgen/PROVENANCE.txt): pinned PATTGEN files, two versions
 - [artifacts/opentitan_pwm/LICENSE](artifacts/opentitan_pwm/LICENSE): Apache-2.0 licence of the vendored files
 
-## In progress (not yet reviewed)
+## Prior art
 
-- spec/: spec oracle derived from documentation only
-- checker_models/: synthesizable ports of the monitors and scoreboards
-- harness/replay/: replay of traces through the real UVM classes
+- [docs/PRIOR_ART_VERIFIED.md](docs/PRIOR_ART_VERIFIED.md): line-by-line record of arXiv:2611.26588 (Verify the Verifier); what is not to be claimed as new
+- [docs/PRIOR_ART_CORRECTIONS.md](docs/PRIOR_ART_CORRECTIONS.md): corrections that record required in other documents
+- [docs/LANDSCAPE.md](docs/LANDSCAPE.md): search record of similar work, 66 entries; closest neighbours; gaps; implications for a benchmark
+- [docs/TARGET_SURVEY.md](docs/TARGET_SURVEY.md): survey of PATTGEN, SPI Host, CSRNG and openTPU; ranked recommendation
+
+## Benchmark (ScoreboardBench; no agent evaluated)
+
+- [bench/DESIGN.md](bench/DESIGN.md): task families, levels, submission format, grading, anti-gaming rules, reporting
+- [bench/STATUS.md](bench/STATUS.md): state, known defects, requirements for a release
+- [bench/VALIDATION.md](bench/VALIDATION.md): grader validation on 17 constructed submissions
+- [bench/graders/grade.py](bench/graders/grade.py): single grader entry point, grade.py <task-id> <submission-dir>
+- [bench/NAMING.md](bench/NAMING.md): name decision; the files still carry the former working title EscapeBench
+- bench/tasks/: six task specifications (pwm-eg-escape-l1, pwm-eg-escape-l3, pwm-master-false-alarm-l2, pwm-master-false-alarm-l2r, pwm-master-repair-l4, pwm-master-bound-l5)
+
+## Paper (first draft, marked gaps)
+
+- [paper/README.md](paper/README.md): build, rules of the draft, the 25 marked gaps
+- [paper/main.tex](paper/main.tex): the draft
+- [paper/check_quotes.py](paper/check_quotes.py): checks prior-art quotations against docs/PRIOR_ART_VERIFIED.md and lists the marked gaps
+
+## Upstream report (drafted, not filed)
+
+- [upstream/ISSUE_DRAFT.md](upstream/ISSUE_DRAFT.md): draft issue for lowRISC/opentitan on the E02 false alarm
+- [upstream/CHECKLIST.md](upstream/CHECKLIST.md): decisions for the owner, existing-issue search, fix evaluation, points that weaken the case
+- [upstream/repro/README.md](upstream/repro/README.md): self-contained reproducer
+
+## In progress (not audited; no result)
+
+- experiments/e04_scout.py, results/e04/: E04, closure of the master PWM scoreboard, incomplete direction
+- experiments/e05_eg_baseline.py, harness/formal/run_unsound.sh, results/e05/: E05, escape search on both PWM scoreboards
+- spec_pattgen/: PATTGEN documentation-only oracle
+- checker_models/pattgen/: PATTGEN checker ports
+- rtl_harness/pattgen/, harness/replay_pattgen/, tools/pattgen_trace.py: PATTGEN RTL harness, replay engine and trace format
+- [harness/pattgen/INTERFACE.md](harness/pattgen/INTERFACE.md): PATTGEN conformance interface (v1)
 
 ## Optional
 
 - [CONTRIBUTING.md](CONTRIBUTING.md): contribution rules
-- [CITATION.cff](CITATION.cff): citation metadata (author placeholder)
-- [docs/NAMING.md](docs/NAMING.md): name candidates and collision check
+- [CITATION.cff](CITATION.cff): citation metadata
+- [LICENSE](LICENSE), [NOTICE](NOTICE): Apache-2.0
+- [docs/NAMING.md](docs/NAMING.md): project and benchmark name decisions, collision checks
 - [docs/REPORT_TEMPLATE.md](docs/REPORT_TEMPLATE.md): fixed skeleton for session reports

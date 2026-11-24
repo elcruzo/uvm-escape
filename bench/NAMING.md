@@ -1,20 +1,29 @@
 # Benchmark name
 
-Date: 2026-11-23. Status: working title in use; decision belongs to the owner.
+Date: 2026-11-23. Status: decided. The benchmark is named **ScoreboardBench**, by Tapeout Labs.
 
-## 1. Working title
+## 1. Decision
 
-**EscapeBench v0.**
+| Item | Value |
+|---|---|
+| Name | **ScoreboardBench** |
+| Organisation | Tapeout Labs |
+| Form in a results table | `ScoreboardBench v0` (the present design), `ScoreboardBench v0.1` (first release, not made) |
+| Subtitle for contexts without hardware vocabulary | "soundness and completeness of UVM monitors and scoreboards" |
+| Date of decision | 2026-11-23 |
+| Former working title | EscapeBench v0 (Section 2) |
 
-Known collision: `docs/NAMING.md`, Section 5, records a GitHub search of 2026-11-23 in which the
-name `escapebench` returned `qiancheng0/EscapeBench` (18 stars), an LLM benchmark paper
-repository, and rejected the name for the project on that ground. The working title therefore
-collides with an existing LLM benchmark of the same name. It should not be published unchanged.
+## 2. Former working title and its collision
 
-A second weakness: the name describes one of the four answer types (escape). False alarms,
-bounded claims and repairs are not in it.
+The working title was "EscapeBench v0". It is rejected for two reasons.
 
-## 2. Criteria
+1. Collision. `docs/NAMING.md`, Section 5, records a GitHub search of 2026-11-23 in which the
+   name `escapebench` returned `qiancheng0/EscapeBench` (18 stars), an LLM benchmark paper
+   repository. The working title is the name of an existing LLM benchmark.
+2. Scope. The name describes one of the four answer types (escape). False alarms, bounded claims
+   and repairs are not in it.
+
+## 3. Criteria
 
 | # | Criterion |
 |---|---|
@@ -24,22 +33,33 @@ bounded claims and repairs are not in it.
 | N4 | Short; usable as `<Name> v0.1` in a results table. |
 | N5 | Does not imply affiliation with lowRISC, OpenTitan, Accellera or Simra AI (TapeoutBench). |
 
-## 3. Alternatives
+## 4. Candidates
 
-| Rank | Name | For | Against |
+| Name | Outcome | For | Against |
 |---|---|---|---|
-| 1 | **CheckerBench** | N1 and N2: the checker is the object, in either direction. N4. Pairs with the paper title "Checking the Checker". | "Checker" is a generic word in software testing; without the subtitle "UVM monitors and scoreboards" the hardware context is absent. |
-| 2 | **ScoreboardBench** | N1: names the artifact every verification engineer recognises. N4. | "Scoreboard" alone attracts sports results (the same observation as `docs/NAMING.md`, rank 2). The monitor is half of the checker and is not named. |
-| 3 | **UVM-EscapeBench** | Continuity with the repository name `uvm-escape`; the prefix separates it from the existing EscapeBench. | Fails N2 as the working title does. Still contains the colliding string. "UVM" is the name of the Accellera / IEEE 1800.2 methodology; the benchmark is intended to extend to checkers that are not UVM (`docs/TARGET_SURVEY.md`, Section 5). |
+| **ScoreboardBench** | **Chosen** | N1: names the artifact every verification engineer recognises. N2: the name states the object, not a direction. N4. | "Scoreboard" alone attracts sports results (the same observation as `docs/NAMING.md`, Section 2, rank 2). The monitor is half of the checker and is not named. |
+| CheckerBench | Rejected | N1 and N2: the checker is the object, in either direction. N4. Pairs with the paper's working title "Checking the Checker". | "Checker" is a generic word in software testing; without a subtitle the hardware context is absent. |
+| UVM-EscapeBench | Rejected | Continuity with the repository name `uvm-escape`; the prefix separates it from the existing EscapeBench. | Fails N2 as the working title does. Still contains the colliding string. "UVM" is the name of the Accellera / IEEE 1800.2 methodology; the benchmark is intended to extend to checkers that are not UVM (`docs/TARGET_SURVEY.md`, Section 5). |
+| EscapeBench | Rejected | Was in use as the working title. | Section 2. |
 
-## 4. Collision check
+## 5. Collision check
 
-Not performed for the three alternatives. No GitHub, web, PyPI or trademark search was run for
-`CheckerBench`, `ScoreboardBench` or `UVM-EscapeBench`. The method of `docs/NAMING.md`, Section 5,
-applies and is to be run before a name is adopted.
+| Check | Date | Result |
+|---|---|---|
+| GitHub repository search for `ScoreboardBench`, by the method of `docs/NAMING.md`, Section 5 | 2026-11-23 | No repository of this name found. |
 
-## 5. Renaming cost
+Not checked for `ScoreboardBench`: web search engines, PyPI, npm, Hugging Face datasets, arXiv
+titles, trademark registers. No collision check of any kind was run for `CheckerBench` or
+`UVM-EscapeBench`.
 
-The working title occurs in the headings and prose of `bench/*.md`, in the docstring of
-`bench/graders/grade.py`, in the environment variable prefix `EB_`, and in `paper/main.tex`,
-Section 8. Task identifiers (`pwm-eg-escape-l1`, ...) do not contain it.
+## 6. Renaming cost and state
+
+The decision is recorded here, in `docs/NAMING.md`, in `bench/STATUS.md` and in `README.md`.
+The former working title still occurs in the following places; none has been changed.
+
+| Place | Occurrence | Action |
+|---|---|---|
+| Headings and prose of `bench/DESIGN.md`, `bench/STATUS.md`, `bench/VALIDATION.md`, `bench/tasks/*.md` | "EscapeBench" | Replace by "ScoreboardBench" in a single pass, by the owner of those files. |
+| `bench/graders/grade.py` | Docstring; environment variable prefix `EB_` | The prefix is an interface. It is kept or changed together with the grader freeze (`bench/STATUS.md`, Section 5.1, item 5). |
+| `paper/main.tex`, Section 8 | "EscapeBench" | Replace at the next edit of the draft. |
+| File names and task identifiers (`pwm-eg-escape-l1`, ...) | Do not contain the working title | No change. Files and task identifiers are not renamed. |

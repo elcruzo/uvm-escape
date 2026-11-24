@@ -12,5 +12,6 @@ earlgrey_1.0.0/
   lowRISC/opentitan@5f6c2406208a86f0c9e5b9fc4893ed08c0912d1f (committed 2026-10-01).
   NOTE: "earlgrey_1.0.0" is a release BRANCH, not a tag (no tag of that name exists). This commit
   is on that branch, 424 commits behind the branch head as of 2026-11-23. It is the commit that
-  arXiv:2611.26588 is reported to cite; that attribution comes from an automated summary of the
-  paper's HTML and has not been checked against the paper text by a human.
+  arXiv:2611.26588 cites. Verified against the paper text (docs/PRIOR_ART_VERIFIED.md, C15, C16):
+  the paper writes "(tag earlgrey_1.0.0)" in Sec. V-A and, in its reference [13], "release tag
+  earlgrey_1.0.0, commit 5f6c2406". The designation "tag" is the paper's; upstream it is a branch.

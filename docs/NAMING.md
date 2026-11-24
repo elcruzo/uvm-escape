@@ -1,7 +1,8 @@
 # Naming
 
-Date: 2026-11-23. Status: name proposed; the GitHub repository and the local directory have not
-been renamed. The rename is performed by the project lead.
+Date: 2026-11-23. Status: decided and applied. The GitHub repository is `elcruzo/uvm-escape`
+(`git remote -v`, 2026-11-23; `CITATION.cff`). The local directory keeps its earlier name; no
+file depends on it. The benchmark name is decided in Section 7.
 
 ## 1. Criteria
 
@@ -71,9 +72,29 @@ tool": no project of that name. A second query for `scoreproof`, `openScoreboard
 
 Not checked: PyPI, npm and trademark registers.
 
-## 6. Actions for the lead after renaming
+## 6. Actions after renaming
 
-1. Rename the GitHub repository and update `remote.origin.url`.
-2. Update `repository-code` and `url` in `CITATION.cff`.
-3. No other file depends on the directory or repository name: every path in the documentation
-   is repository-relative.
+| # | Action | State on 2026-11-23 |
+|---|---|---|
+| 1 | Rename the GitHub repository and update `remote.origin.url`. | Done: `origin` is `https://github.com/elcruzo/uvm-escape.git`. |
+| 2 | Update `repository-code` and `url` in `CITATION.cff`. | Done. |
+| 3 | Other files. | None depends on the directory or repository name: every path in the documentation is repository-relative. |
+
+## 7. Benchmark name
+
+The benchmark under `bench/` is named **ScoreboardBench**, by Tapeout Labs. Decision date:
+2026-11-23. The full record, with criteria, is `bench/NAMING.md`.
+
+| Name | Outcome | Reason |
+|---|---|---|
+| ScoreboardBench | Chosen | Names the artifact under test without naming a direction. A GitHub repository search on 2026-11-23, by the method of Section 5, found no repository of this name. |
+| EscapeBench (working title) | Rejected | Collides with `qiancheng0/EscapeBench`, an existing LLM benchmark (Section 5). Names the escape direction only. |
+| CheckerBench | Rejected | "Checker" is generic in software testing; the hardware context is absent without a subtitle. No collision check was run. |
+| UVM-EscapeBench | Rejected | Contains the colliding string; names the escape direction only; ties the benchmark to UVM. No collision check was run. |
+
+Not checked for `ScoreboardBench`: web search engines, PyPI, npm, Hugging Face datasets, arXiv
+titles, trademark registers.
+
+Files, task identifiers and the environment variable prefix `EB_` are not renamed. The former
+working title still occurs in `bench/*.md`, `bench/graders/grade.py` and `paper/main.tex`
+(`bench/NAMING.md`, Section 6).
