@@ -1,4 +1,4 @@
-% Checking the Checker -- third draft, 2026-11-24.
+% Checking the Checker -- fourth draft, 2026-11-24 (corrections of paper/AUDIT_02.md applied).
 %
 % RULES OF THIS FILE (see paper/README.md):
 %  1. Every number is followed by a comment "% src: <file in this repository>" naming the file that backs it.
@@ -18,7 +18,8 @@
 %     in the method (audit step), in the scope list of the results, in "What the audits changed" and in T0.
 %  7. Related work and the contribution statement use only docs/NOVELTY_SEARCH.md (revision 2), Section 6.2,
 %     as corrected by docs/AUDIT_NOVELTY_SEARCH.md, and docs/PRIOR_ART_VERIFIED.md. No claim of priority.
-%     Only works that the novelty audit confirmed are cited.
+%     Each cited work is cited at the reading depth that the novelty record or its audit records, and
+%     the depth is stated in the text (certitude, beyondmutation, jard2000, clarke2000: abstract or mention only).
 %  8. Every claim from E04 to E08 carries its audit status (confirmed / confirmed with qualification / refuted).
 %     The ceiling for each claim is the section "claims a paper may make" of docs/AUDIT_E04.md (6),
 %     docs/AUDIT_E05.md (7), docs/AUDIT_E06.md (8), docs/AUDIT_E07.md (10) and docs/AUDIT_E08.md (8).
@@ -90,15 +91,16 @@ from deviations where the documentation is silent; a bounded model checker searc
 on which the two verdicts differ, in the escape direction with free pins and in the false-alarm
 direction with the unmodified RTL in the loop; and a candidate counts only after replay on the
 checker's own classes. Formal verification of a production checker in both directions is prior
-work, dating from CompMon (DVCon U.S. 2011) for synthesizable assertion monitors; no claim of
-priority is made.
+work, published by 2011 for synthesizable assertion monitors (CompMon, DVCon U.S. 2011); no
+claim of priority is made.
 % src: docs/NOVELTY_SEARCH.md, Section 6.2 items 1, 2, 4 and Section 6.3 item 1
 We apply the method to four OpenTitan IPs (PWM, PATTGEN, SPI Host, CSRNG), each at two pinned
 commits, in small slices. Every component, experiment and audit was produced by AI agents
 (Claude models) under one human-directed lead. Five experiments were each audited once, in
-their first revision, by a separately instantiated agent with a refutation brief; over the
-items they ruled on, the audits returned 26 confirmed, 44 confirmed with qualification and 9
-refuted, and each audited result is stated here as corrected.
+their first revision, by a separately instantiated agent with a refutation brief; over the 79
+items they ruled on, which are of differing kinds, the audits returned 26 confirmed, 44
+confirmed with qualification and 9 refuted, and each audited result is stated here as
+corrected.
 % src: docs/AUDIT_E04.md, Section 2.1; docs/AUDIT_E05.md, Sections 2.1, 2.2; docs/AUDIT_E06.md, Section 2.1; docs/AUDIT_E07.md, Section 10; docs/AUDIT_E08.md, Section 8
 At that standing: escape mechanisms are confirmed on both checker versions of all four IPs,
 among them, on the current PWM monitor, a pulse cycle of 100\% duty that is compared and
@@ -151,10 +153,12 @@ $\mathit{chk\_err} \wedge \neg\mathit{spec\_viol}$ & the checker is incomplete &
 \end{center}
 We call a checker \emph{unsound} if it accepts a trace that violates the specification and
 \emph{incomplete} if it rejects a trace that the specification permits, following the usage of
-test-oracle assessment \cite{jahangirova2016}. Runtime verification uses the terms
-differently: there a false alarm is a soundness failure and a missed violation a failure of
-violation-completeness \cite{francalanza2017}; CompMon calls the missed violation an
-incompleteness bug and the false alarm an inconsistency bug \cite{compmon}.
+test-oracle assessment \cite{jahangirova2016}. Incompleteness is the property; a false alarm
+(Section~\ref{sec:background}) is its witness on unmodified RTL. Runtime verification uses the
+terms differently: there a false alarm is a soundness failure and a missed violation a failure
+of detection completeness \cite{francalanza2017}, or violation-completeness \cite{aceto2019};
+CompMon calls the missed violation an incompleteness bug and the false alarm an inconsistency
+bug \cite{compmon}.
 % src: docs/NOVELTY_SEARCH.md, Section 6.2 item 5; docs/AUDIT_NOVELTY_SEARCH.md, Section 6
 
 \paragraph{Position.} Posing both error directions of a checker formally is prior work. Adler
@@ -195,20 +199,20 @@ and scoreboards of OpenTitan PWM, PATTGEN, SPI Host and CSRNG at two commits eac
 verdict of an adversarial audit attached to each claim and the refuted claims reported
 (Table~\ref{tab:cross}).
 \item \emph{An account of what the audits changed} (Section~\ref{sec:overstate}): counts of
-claims confirmed, qualified and refuted per experiment; four kinds of overstatement that
-recurred in the authoring agents' reports; and what a refutation audit by agents of the same
+claims confirmed, qualified and refuted per experiment; five kinds of overstatement found in
+the authoring agents' reports; and what a refutation audit by agents of the same
 model family does and does not protect against.
 \item \emph{One upstream report} with a public reproducer, an evaluation of the change it
 suggests, a follow-up comment and a correction of that comment
 (Section~\ref{sec:upstream}).
-\item \emph{An open-source implementation} (Yosys, SymbiYosys, Yices, Z3, Verilator, sv2v;
-Section~\ref{sec:setup}).
+\item \emph{An implementation on open-source tools} (Yosys, SymbiYosys, Yices, Z3, Verilator,
+sv2v; Section~\ref{sec:setup}). The repository is private at the time of writing (see the
+artifact statement).
 \end{enumerate}
 Section~\ref{sec:prelim} reports work that is not at the standing of the audited results and is
-not a contribution of this paper: a per-requirement soundness matrix; an executable checker
-model generated from the compiler's syntax tree beside 318 and 523 hand-written lines; a pilot
-of a mutant corpus; and a benchmark on which no agent has been evaluated.
-% src: docs/AUDIT_EXTRACTION.md, Section 9 (hand-written line counts)
+not a contribution of this paper: a per-requirement soundness matrix; a study of generating an
+executable checker model from the compiler's syntax tree, which retains hand-written parts; a
+first pilot of a mutant corpus; and a benchmark on which no agent has been evaluated.
 % src: docs/NOVELTY_SEARCH.md, Section 6.3 items 9, 10
 
 \paragraph{What is not claimed.} The limitations of Section~\ref{sec:scope} hold for every
@@ -240,15 +244,16 @@ The checker \emph{rejects} a trace if the real scoreboard raises \code{uvm_error
 % src: docs/GLOSSARY.md
 
 A \emph{scoreboard escape} is a trace that violates the specification and that the checker
-accepts. The term and its first definition are due to \cite{verifytheverifier}: \pquote{We define
+accepts. The term is taken from \cite{verifytheverifier}, which defines it: \pquote{We define
 a scoreboard escape as a bug that passes the full regression yet still violates a specification
 requirement.} That definition is relative to a bug in a design and to a given regression. The
 definition used here is a property of the checker over traces. A \emph{false alarm} is a trace
 that is legal under the specification and that the checker rejects; in this paper it is counted
 only when the trace is produced by the unmodified RTL, the oracle is clean in both of its
 layers, and the rejection is observed on the real classes. A checker with an escape is
-\emph{unsound} and a checker with a false alarm \emph{incomplete}, in the usage fixed in the
-introduction.
+unsound. A checker that rejects a trace the specification permits is incomplete; a false alarm
+in the sense just given is one witness of incompleteness, and a rejection of a legal trace that
+the unmodified RTL does not produce is incompleteness without a false alarm.
 % src: docs/GLOSSARY.md, entries "False alarm", "Escape"
 
 \subsection{Oracle anchoring}
@@ -261,8 +266,7 @@ computed from the period by the same formula in the monitor and in the scoreboar
 % src: docs/SELF_REVIEW_01.md, E4 (verified by reading pwm_monitor.sv:59-61 and pwm_scoreboard.sv:436)
 In the master version the monitor's time reference is the DUT-internal signal
 \code{clr_phase_cntr}, and the time of that pulse appears in no item the scoreboard receives.
-The first draft of this paper recorded as an untested hypothesis that a fault which displaces
-the counter start and the output together passes the checker. It has since been tested
+A fault that displaces the counter start and the output together was tested
 (Appendix~\ref{app:pwmesc}, class M-START): the mechanism is confirmed, and its only realisation
 that is a documentation violation, a mid-run restart of the counter, is accepted in part of the
 cases.
@@ -282,7 +286,7 @@ unmodified classes of $C$.
 \section{Method}
 \label{sec:method}
 
-The method has six parts. Each is described here once; its instantiation per target is in
+The method has seven parts. Each is described here once; its instantiation per target is in
 Section~\ref{sec:setup}, and the audits of the individual components are tabulated in
 Appendix~\ref{app:audits}.
 
@@ -491,9 +495,10 @@ that is the minimum of the bus adapter; scoreboard lead 0 (one clock).
 & A second pattern (except one replay-only experiment); channel~1; error injection; a reset
 inside the trace; the end-of-test watchdog of the monitor.
 & Monitor (one line changed, two added for Verilator; found behaviour-preserving by its audit)
-and scoreboard; TL-UL agent, sequences and base scoreboard are stubs. 20 requirements, 12 silent
+and scoreboard; TL-UL agent, sequences and base scoreboard are stubs. 19 requirements, 12 silent
 defaults. \\
-% src: docs/AUDIT_E06.md, Sections 1 item 5, 2.3 item 5, 8; harness/replay_pattgen/AUDIT_01.md, Sections 2, 3, 8; spec_pattgen/requirements.md (REQ ids, grep); spec_pattgen/silent_defaults.md (S-01..S-12)
+% src: docs/AUDIT_E06.md, Sections 1 item 5, 2.3 item 5, 8; harness/replay_pattgen/AUDIT_01.md, Sections 2, 3, 8; spec_pattgen/requirements.md (REQ-01..REQ-19; grep -o 'REQ-[0-9][0-9]*' | sort -u);
+%      spec_pattgen/silent_defaults.md (S-01..S-12); docs/RESULTS_E06.md, Section 3.4.2 (the replay-only second-pattern experiment)
 SPI Host
 & Standard mode; one chip-select; one or two single-segment commands; \code{LEN} in
 $\{0, 1, 3\}$; \code{CLKDIV} 0 to 1; the three chip-select timing fields 0 to 3.
@@ -543,14 +548,15 @@ given with each target in Section~\ref{sec:results}. For CSRNG the calibration i
 only.
 
 \paragraph{Tools.} Table~\ref{tab:tools}. Experiments E01 to E03 ran on the host. The formal
-runs of E04 to E06 use Yices in a container image that is pinned by digest and by a dated
-package snapshot and was validated to build and to reproduce twelve host simulation traces byte
-for byte; those of E07 use the \code{abc bmc3} engine in the image, and those of E08 the same
+runs of E04 to E06 use Yices in a container image whose base image is pinned by digest and
+whose tool suite is pinned by checksum (the image itself is a local tag and is not
+bit-reproducible), and which was validated to build and to reproduce twelve host simulation
+traces byte for byte; those of E07 use the \code{abc bmc3} engine in the image, and those of E08 the same
 engine on the host.
-% src: docker/VALIDATION.md, Sections 4.4, 6; docs/RESULTS_E04.md, Section 3.4; docs/RESULTS_E07.md, Section 2 item 2 ("Solver"); docs/RESULTS_E08.md, Section 2 item 6
+% src: docker/README.md, Sections 2, 7; docker/VALIDATION.md, Sections 4.4, 6; docs/RESULTS_E04.md, Section 3.4; docs/RESULTS_E07.md, Section 2 item 2 ("Solver"); docs/RESULTS_E08.md, Section 2 item 6
 The image contains no sv2v, so the translation of the RTL is generated on the host:
 \todo{add sv2v to the image}. The host's SymbiYosys prints no version:
-\todo{record the SymbiYosys commit used for E03}.
+\todo{record the SymbiYosys commit used on the host for E03 and E08}.
 % src: docs/RESULTS_E04.md, Section 3.5; docs/FACT_CHECK_LEDGER.md, XB-036
 
 \begin{table}[!htb]
@@ -579,21 +585,21 @@ UVM library & \multicolumn{2}{l}{Verilator fork of the Accellera library, commit
 % src (UVM row): docs/FACT_CHECK_LEDGER.md, XB-037 (clone of github.com/verilator/uvm at 656f20d; kit version and build flag not confirmed)
 
 \paragraph{Scale.} The case studies comprise 4 targets at 2 checker versions each, 8
-experiments (E01 to E08), and the mechanisms of Table~\ref{tab:cross}. The escape classes are
-realised by 19 PWM mutant directories, 12 PATTGEN mutations, 13 SPI Host mutations and 7 CSRNG
+experiments (E01 to E08; E09 is reported in Section~\ref{sec:prelim}), and the mechanisms of
+Table~\ref{tab:cross}. The mutants comprise 19 PWM mutant directories (three of them for
+refuted items or a control), 12 PATTGEN mutations, 13 SPI Host mutations and 7 CSRNG
 mutations, the last three applied to both versions. The stored witness and example traces of
 E02 to E08 number 1432 files.
 % src: ls rtl_harness/mutants; docs/RESULTS_E06.md, Section 2 item 6; docs/AUDIT_E07.md, Section 4; docs/AUDIT_E08.md, Section 4.2;
 %      paper/README.md, Section 4 (trace-file count at commit 2577408: E02 198, E03 3, E04 86, E05 93, E06 579, E07 174, E08 299)
 The audits add their own executions: among others, re-replay of 8, 31 and 157 stored witnesses
 (E04, E05, E06), 120 fresh configurations for each of 27 PWM mutant campaigns, 100 fresh
-configurations per PATTGEN mutant and version, 100 fresh SPI Host configurations per version,
+configurations per PATTGEN mutant and version (40 for two of the mutants), 100 fresh SPI Host configurations per version,
 and 60 fresh CSRNG command streams per version.
 % src: docs/AUDIT_E04.md, Section 1.2; docs/AUDIT_E05.md, Section 1 item 3; build/audit_e06/rewit.json (157 records; docs/FACT_CHECK_LEDGER.md, S-052);
 %      docs/AUDIT_E06.md, Section 4; docs/AUDIT_E07.md, Section 1.3; docs/AUDIT_E08.md, Section 1 item 4
 These numbers describe four slices of four IPs. They support no statement about UVM scoreboards
-in general. An inventory of the stored files is in Table~\ref{tab:plan}; their size in bytes is
-not a measure of evidence.
+in general.
 
 \paragraph{Cost.} Recorded solver wall times are 3~min~54~s and 3~min~49~s for the two E03 runs
 (Z3), 33~s to 5600~s per E04 job, 34~s to 761~s per E05 stage and 41~s to 1053~s per E06
@@ -639,6 +645,7 @@ use; the revisions in use are not re-audited.
 AI agents of one model family under one human-directed lead (Sections~\ref{sec:audits}
 and~\ref{sec:overstate}).
 \end{enumerate}
+% src (item 9, model family): statement of the author; CLAUDE.md and AGENTS.md, Section 3.4, describe the agent protocol and do not name the model
 % src: docs/AUDIT_E04.md, Sections 1.3, 6; docs/AUDIT_E05.md, Sections 1 item 4, 7 items 8-9; docs/AUDIT_E06.md, Sections 1 item 5, 8;
 %      docs/AUDIT_E07.md and docs/AUDIT_E08.md (sections on surviving claims); AGENTS.md, Sections 3.4, 7
 
@@ -692,16 +699,16 @@ SPI Host, earlgrey & 3 / 8 & none found
 & 1: stability assertions dead
 & 1, the same & the same 3 \\
 % src: docs/AUDIT_E07.md, Sections 3.3, 5 (D3), 6.5
-CSRNG, master & 3 mechanisms C; 1 further Q & 1 (C), off-regression
+CSRNG, master & 3 mechanisms C (one as scoreboard acceptance only); 1 further Q & 1 (C), off-regression
 & 4 accepted runs compare no item; no end-of-test check in the scoreboard (by inspection)
 & 3 (Q), oracle and port without RTL &
-``No false alarm''; ``bench-silent''; sequence-producibility counts; one universal statement;
-one mutant label \\
+Refuted: ``no false alarm''; sequence-producibility counts; one universal statement; one mutant
+label. Not supported: ``bench-silent'' \\
 % src: docs/AUDIT_E08.md, Section 2 rows 1-7, Section 3.3, Sections 5.1, 5.3, Section 8 ("Count of verdicts"; "Not supported"), Section 9.1 (R14); checker_models/csrng/AUDIT_01.md, Section 2.2 (S12)
 CSRNG, earlgrey & as master & 1 (C), off-regression
 & no end-of-test check (by inspection)
-& 3 (Q) & as master \\
-% src: docs/AUDIT_E08.md, Sections 2, 3.3, 5.1, 8
+& 3 (Q); one of them from the stored run, not reproduced by the audit & as master \\
+% src: docs/AUDIT_E08.md, Sections 2, 3.3, 5.1, 5.5, 8
 \bottomrule
 \end{tabularx}
 \end{table}
@@ -726,14 +733,16 @@ Against the \code{earlgrey_1.0.0} RTL the oracle with its documentation paramete
 violation in 164 and 172 of 300 configurations (two write orders); with the two latencies of
 the earlgrey implementation, in 2 and 4. Three discrepancies between that RTL and its
 documentation account for this; one of them, a missing output register, is stated by the prior
-art~\cite{verifytheverifier}, and the other two are confirmed by the audit in a wording
-narrower than the authoring agent's. All three are corrected on master. Earlgrey verdicts
+art~\cite{verifytheverifier}; of the other two, one is confirmed by the audit as stated and one
+in a wording narrower than the authoring agent's. All three are corrected on master. Earlgrey verdicts
 require a violation under both parameter sets.
 % src: docs/RESULTS_E05.md, Section 3.1; docs/AUDIT_E05.md, Section 5(d)
 
-\paragraph{False alarms of the current scoreboard.} The unmodified master monitor and
-scoreboard raise \code{uvm_fatal} on the output of the unmodified RTL in five trigger classes
-with four root causes (audit: one class confirmed, four confirmed with qualification).
+\paragraph{False alarms of the current scoreboard.} In the reduced replay environment the
+unmodified master monitor and scoreboard classes raise \code{uvm_fatal} on the output of the
+unmodified RTL in five trigger classes with four root causes (audit: one class confirmed, four
+confirmed with qualification; none reproduced in the full dvsim bench; the first class is
+stated with its four-part qualification under (A)).
 % src: docs/AUDIT_E04.md, Sections 2.1, 6
 (A)~\emph{Late enable} (C1): idle items before the channel enable set a flag that voids the
 settle window after it; \qual.
@@ -764,8 +773,9 @@ that as worded}: the covers end unreached under assumptions much broader than th
 Five bounded statements stand for the checker port. Three cover plain mode at one
 configuration of pulse period 2 and two of period 4, with at least three compared items on
 each trace. Two cover blink and heartbeat mode at period 2 only where the channel enable
-follows the counter enable by at most 5 core cycles, which excludes the typical regression
-timing, and are vacuous where the blink parameter is 3 or less.
+follows the counter enable by at most 5 core cycles, which by the audit's reading of the bus
+agent excludes the typical regression timing, and are vacuous where the blink parameter is 3 or
+less.
 % src: docs/AUDIT_E04.md, Sections 4.2, 4.4, 4.7
 
 Regression rates per seed were estimated by reading the sequences; none is measured
@@ -781,7 +791,8 @@ regions accept behaviour that violates the documentation (five regions confirmed
 confirmed with qualification). Three are the blind spots that the prior art states for this
 scoreboard: \pquote{never measures the phase delay, skips pulses with 0\% and 100\% duty
 cycles, and silently discards any pulse whose period differs from the expected one}. A witness
-of each was returned by a query without a class-specific term, from a partition whose cells
+of each was returned by a query without a class-specific term (the 100\% half needed a modified
+query), from a partition whose cells
 were written from the checker source with those statements known; the audit found the authoring
 agent's ``rediscovered without guidance'' overstated. In six of the nine regions nothing is
 compared. The replay models the bus and core clocks as equal; by the audit's reading they
@@ -806,8 +817,10 @@ report itself exhibits accepted traces that the oracle flags.
 \subsection{PATTGEN}
 \label{sec:pattgen}
 
-Detailed tables are in Appendix~\ref{app:pattgen}. Each statement is for one pattern on
-channel~0, the first after reset.
+Detailed tables are in Appendix~\ref{app:pattgen}. Each statement is for the unmodified monitor
+and scoreboard classes in the reduced replay environment, for one pattern on channel~0, the
+first after reset; none is established in the full bench.
+% src: docs/AUDIT_E06.md, Section 8 (preamble)
 
 \paragraph{Calibration.} On 300 regression-range and 300 off-regression configurations per
 version the unmodified RTL shows no specification-layer disagreement with the oracle under
@@ -816,9 +829,9 @@ either latency setting (0 of 1200); the audit's own 340 baselines agree.
 The calibration is clean with two defects of the oracle in view, both found by execution: a
 settling rule that condemns the unmodified RTL at a write spacing the bus cannot produce and
 passes it with zero margin at the bus minimum, and a rule by which a wrong static level before
-the enable is not judged. The second makes the oracle under-report. Three corrections are
-requested and not applied.
-% src: docs/AUDIT_E06.md, Sections 6.1-6.3, 9.2
+the enable is not judged. The second makes the oracle under-report. Two corrections requested
+by the audit, and a third stated by the second revision (not audited), are not applied.
+% src: docs/AUDIT_E06.md, Sections 6.1-6.3, 9.2 (items 1, 2); docs/RESULTS_E06.md, Section 3.1 ("Requested oracle corrections", item 3; revision 2)
 
 \paragraph{False alarms.} The checker rejects the unmodified RTL when the inactive level of the
 clock output is 1 and the polarity is 0 (both versions), and in master also with polarity 1 and
@@ -845,10 +858,10 @@ regression-range configurations per version with the complete pattern compared, 
 that sends the pattern once too often likewise; the oracle counts 77\% and 72\% to 81\% of
 these traces as violations under every admitted reading.
 % src: docs/AUDIT_E06.md, Section 8 items 2-3
-These are single-pattern acceptance rates and not regression escape rates: a regression test
-sends 10 to 30 patterns over two channels, and the monitor carries state between patterns. One
-mutant of the first revision was withdrawn because each of its escapes depends on a simulator
-race. Five of the eight classes are the states of the monitor, an axis of the search partition
+These are single-pattern acceptance rates and not regression escape rates: the smoke sequence
+sends 10 to 30 patterns over two channels (other sequences 2 to 6), and the monitor carries
+state between patterns. One mutant of the first revision was removed from the count of
+realisations because each of its escapes depends on a simulator race. Five of the eight classes are the states of the monitor, an axis of the search partition
 chosen before the search; the search shows that each state is inhabited and does not discover
 the classes.
 % src: docs/AUDIT_E06.md, Sections 2.3 item 3, 3.2 item 1, 4 item 3
@@ -858,10 +871,13 @@ spots are reproduced on the real classes by a query that does not encode them; t
 classification and the mutants were informed by candidates named beforehand.
 % src: docs/PRIOR_ART_VERIFIED.md, Section 3.6; docs/AUDIT_E06.md, Section 7 items 2-3
 
-\paragraph{Bounded statements.} Five statements stand for the checker port in the false-alarm
-direction, for $\code{PREDIV} \le 1$ or 3, $\code{LEN} \le 3$ or 1 and $\code{REPS} \le 1$
+\paragraph{Bounded statements.} Four statements per version stand (five labels, G1 to G5, of
+which G1 is the master and G2 the earlgrey form of one sentence). Three per version are for the
+checker port in the false-alarm direction, for $\code{PREDIV} \le 1$ or 3, $\code{LEN} \le 3$ or 1 and $\code{REPS} \le 1$
 or 0: within them, and outside the two configuration regions of the false alarms, the
-port does not reject the unmodified RTL and each trace ends with one item compared. The
+port does not reject the unmodified RTL and each trace ends with one item compared. The fourth
+(G5) is a statement about the oracle, which reports no violation of the unmodified RTL in those
+spaces and inside the two regions. The
 regression draws $\code{PREDIV}$ up to 20, $\code{LEN}$ up to 10 and $\code{REPS}$ up to 30;
 the first revision's ``inside the regression range'' was corrected by the audit to a small
 corner of it. In the escape direction the first revision reported a ``closure by exclusion'',
@@ -892,8 +908,9 @@ No false alarm was found (audit: confirmed).
 % src: docs/AUDIT_E07.md, Section 8.1 (claim B), Section 10 (S2)
 Master rejects a design whose trail is one half period longer than the unmodified design's
 (audit: 60 of 60 configurations), although the documentation gives a minimum (confirmed with
-qualification). A specification-legal alternative implementation is rejected; this is not a
-false alarm, which requires a trace of the unmodified RTL.
+qualification). The master checker is incomplete against a legal alternative implementation;
+this is not a false alarm in the sense of Section~\ref{sec:background}, which requires a trace
+of the unmodified RTL.
 % src: docs/AUDIT_E07.md, Section 7 (O1), Section 10 (S10)
 
 \paragraph{Escapes.} Table~\ref{tab:spik} lists the mechanisms that stand under the default
@@ -914,16 +931,20 @@ directly, by reading. The checker facts stand: the behaviours are accepted on fr
 % src: docs/AUDIT_E07.md, Sections 3.3 (K4a, K6c, K7b), 3.5
 
 \paragraph{Dead and vacuous checks.} Five entries (three confirmed, two with qualification;
-Appendix~\ref{app:spi}). Master's lead comparison divides nanoseconds by picoseconds and cannot
-fire (the time unit of the upstream bench is secondhand); with consistent units it rejects the
-unmodified RTL in 7 of 7 recordings with \code{CPHA} = 0. The bound stability assertions are
+Appendix~\ref{app:spi}). Master's lead comparison divides nanoseconds by picoseconds and is
+vacuous for each lead in the slice (the time unit of the upstream bench is secondhand); in a
+control build with consistent units it rejects the unmodified RTL in 7 of 7 recordings with
+\code{CPHA} = 0, which is a defect of the check as written and not a non-conformance of the
+design. The bound stability assertions are
 dead in both versions. Master's stall flag is sticky and unreachable in the slice.
 % src: docs/AUDIT_E07.md, Section 5 (D1 to D5), Section 10 (S8)
 
 \paragraph{Bounded statement.} One (confirmed with qualification: a single corner; the port, not
 the real classes; wording in Appendix~\ref{app:spi}): with the divider, the three timing fields
-and \code{LEN} at 0 and one command, the port does not reject the unmodified RTL and the oracle
-reports no violation within 94 solver steps, both versions. Nothing bounded is established for \code{LEN} = 3, a non-zero
+and \code{LEN} at 0 and one command, the port composed with the sv2v translation of the RTL,
+2-state, with a device model and the request times in the windows of Appendix~\ref{app:spi},
+does not reject the unmodified RTL and the oracle reports no violation within 94 solver steps,
+both versions. Nothing bounded is established for \code{LEN} = 3, a non-zero
 timing field, \code{CLKDIV} = 1, two commands, or the regression-exact sub-slice.
 % src: docs/AUDIT_E07.md, Sections 6.5, 6.6
 
@@ -1006,22 +1027,24 @@ record leaves open, and both designs take the other; the audit set it aside.
 \paragraph{False alarms.} The first revision counted none; the audit refuted this as an
 artefact of that default. Recounted, the scoreboard class rejects documented behaviour of the
 unmodified RTL on streams with an erroneous command, in 35 (master) and 40 (earlgrey) of 66
-stored streams and 28 and 30 of 46 fresh ones, through an expected status that is not restored.
+stored streams and 28 and 30 of 46 fresh ones, most through an expected status that is not
+restored and the remainder on the data comparison.
 The regression sends such streams only with the scoreboard disconnected (confirmed, by
 reading): a false-alarm class of the scoreboard code, not of the bench as used.
 % src: docs/AUDIT_E08.md, Section 3.3 (tables, "Required statement") and Section 8 claim 8
 
 \paragraph{Escapes.} The monitor counts rising edges of \code{genbits_valid} inside a window
-and does not read \code{genbits_ready}. Table~\ref{tab:csrng} gives the mechanisms at their
-audited standing. The strongest is a Generate acknowledged while its last word still waits: the
+and does not read \code{genbits_ready}. Table~\ref{tab:csrng} gives the mechanisms and two
+observations that are not escapes, at their audited standing. The strongest is a Generate acknowledged while its last word still waits: the
 fault changes neither state nor data, and no other layer examined by reading reports it.
 % src: docs/AUDIT_E08.md, Section 2 rows 1-7 and Section 8 claims 2-7
 
 The first revision called three mechanisms ``bench-silent''. The audit found that label not
 established: it was the output of a Python sequence model and of a reading that both stop
 before the sequence's end-of-test path, where the regression compares the internal state of the
-design with the model; the replay does not evaluate that comparison. The term is withdrawn.
-% src: docs/AUDIT_E08.md, Section 2 rows 3, 8; Section 8 ("Not supported"); Section 9.1 (R3); "three": git log d1dc4a0 (subject line of the first revision's commit)
+design with the model; the replay does not evaluate that comparison. The second revision (not
+audited) withdraws the term.
+% src: docs/AUDIT_E08.md, Section 2 rows 3, 8; Section 8 ("Not supported"); Section 9.1 (R3); docs/RESULTS_E08.md, Section 4 (withdrawal; revision 2); "three": git log d1dc4a0 (subject line of the first revision's commit)
 
 \paragraph{Vacuous items and bounded statements.} Four accepted master runs compare no item and
 are vacuous. Three bounded statements (each confirmed with qualification) concern oracle and
@@ -1047,7 +1070,9 @@ hypotheses and a candidate list preceded the search (second revision; not audite
 % src: docs/PRIOR_ART_VERIFIED.md, Section 3.6; docs/AUDIT_E08.md, Section 7.2; docs/RESULTS_E08.md, Section 3.3.3 limit 4 (revision 2, not audited)
 
 \begin{table}[!htb]
-\caption{CSRNG, both checker versions: mechanisms at audited standing. Entries are
+\caption{CSRNG, both checker versions: mechanisms and observations at audited standing. Mutant
+counts are per stream of the harness generator on one interface and are not regression escape
+rates. Entries are
 master / earlgrey on the audit's fresh streams. ``$a$ of $n$; $e$'': perturbed RTL traces
 accepted by the real classes, and those among them with a compared item at or after the
 violation. Executed layer: monitor and scoreboard classes in the reduced replay environment.
@@ -1086,7 +1111,7 @@ bench \\
 % src: docs/AUDIT_E08.md, Section 2 row 6
 Arbiter index 1 or 2: scoreboard stays in its seed wait
 & 12 of 12 / 12 of 12 \code{TIMEOUT}
-& Q: trace-column edit, not design output \\
+& Q: not an escape (specification-clean traces); trace-column edit, not design output \\
 % src: docs/AUDIT_E08.md, Section 2 row 10
 \bottomrule
 \end{tabularx}
@@ -1114,22 +1139,21 @@ false alarms \qualshort{} and 30 with a silent-default deviation) become accepta
 acceptances remain acceptances.
 % src: upstream/fix_eval/summary.txt; upstream/CHECKLIST.md, Section 3
 In the one blink configuration of that dataset the scoreboard compares no item in the 115 runs
-outside the trigger condition, with or without the change, so its 45 rejections disappear
-because nothing is compared. E04 then showed the extent of the change: \emph{it removes the
-late-enable class and none of the others.} In the audit's private build the stored witness of
+outside the trigger condition, with or without the change, so its 45 rejections, which belong
+to the late-enable class \qualshort, disappear because nothing is compared. E04 then showed the extent of the change: \emph{it removes the
+late-enable class and none of the others.} In a separate build made by the audit the stored witness of
 that class is accepted with the change, and the witnesses of the other four classes are
 rejected at the same cycles as before; of five fresh late-enable traces in blink configurations
 in which items are compared, three remain rejected.
 % src: upstream/fix_eval/summary.txt (115 runs with n_compared = 0); docs/AUDIT_E04.md, Section 5.2 and Section 6 item 6; docs/FACT_CHECK_LEDGER.md, P-103
 
 \paragraph{The follow-up and its correction.} One comment was posted on the issue on the same
-day, on the instruction of the project owner. It states that the suggested change addresses
+day. It states that the suggested change addresses
 only the late-enable case, describes the blink and heartbeat cases, the equal-duty heartbeat
 case and the start-up case with line numbers, and gives rate estimates from source reading with
-a request to be told if the current nightly regression shows no such failures. The audit of E04
-had advised that such a comment not be posted before a run of the full bench or an inspection
-of the nightly record; the record was inspected and found unable to test the predictions, and
-the comment says so. The predictions therefore stand in public, untested.
+a request to be told if the current nightly regression shows no such failures. The predictions
+of that comment stand in public, untested; the public nightly record cannot test them, and the
+comment says so.
 % src: upstream/FILED.md ("Follow-up comment 1"); upstream/COMMENT_01_FILED.md; docs/AUDIT_E04.md, Section 7.2
 A repository-wide fact check then found five statements of that comment wrong or too narrow,
 and a second comment, posted on 24 November 2026, corrects them: (1)~the start-up rejection
@@ -1182,17 +1206,22 @@ Total & 79 & 26 & 44 & 9 \\
 
 The table understates what the audits removed, because the most consequential refutations were
 of statements \emph{about} the classes and are not items of it: the closure of a direction
-(E04), bounded statements for the escape direction (E05), a closure by exclusion (E06), and a
-label that called three mechanisms silent in the whole bench (E08). In each experiment the
-classes that survive exist and are reproduced on fresh traces; what changed is their stated
-extent.
-% src: docs/AUDIT_E04.md, Section 4.2; docs/AUDIT_E05.md, Section 3.2; docs/AUDIT_E06.md, Section 3.3; docs/AUDIT_E08.md, Section 8 ("Not supported")
+(E04), bounded statements for the escape direction (E05) and a closure by exclusion (E06). A
+label of E08 that called three mechanisms silent in the whole bench is likewise outside the
+counts: the audit rules it not supported, not refuted. In each experiment the classes that
+survive are reproduced by the audit in the reduced replay environment, on fresh or constructed
+traces; what changed is their stated extent. The unit of the counts is not uniform, and five of
+the nine confirmed items of E07 state that something is not an escape or is a dead check, so 26
+confirmed items are not 26 confirmed findings against a checker.
+% src: docs/AUDIT_E04.md, Section 4.2; docs/AUDIT_E05.md, Section 3.2; docs/AUDIT_E06.md, Section 3.3; docs/AUDIT_E08.md, Section 8 ("Not supported"); "three": git log d1dc4a0 (subject line);
+%      docs/AUDIT_E07.md, Section 10 (verdict count; five confirmed items are non-escapes or dead checks: paper/AUDIT_02.md, Section 3.1 item 3)
 
 \subsection{Recurring overstatements}
 
-Four kinds of overstatement were found in the first revisions (Table~\ref{tab:overstate}).
+Five kinds of overstatement were found in the first revisions (Table~\ref{tab:overstate}).
 Kinds (iii) and (iv) occur in each of the five reports; kind (i) in the first three; kind (ii)
-in two. A fifth kind appears in the two later reports.
+in two; kind (v) in the two later reports.
+% src: Table tab:overstate (sources in its comment)
 
 \begin{table}[!htb]
 \caption{Kinds of overstatement in the first revisions of the five results documents, as each
@@ -1206,16 +1235,16 @@ audit found them. ``---'': the audit made no such finding.}
 Kind & E04 & E05 & E06 & E07 & E08 \\
 \midrule
 (i) Closure of an enumeration
-& ``Closure of the false alarm direction''; refuted as worded: assumptions much broader than
-the classes
+& A closure of the false-alarm direction was claimed; refuted as worded: assumptions much
+broader than the classes
 & Unreached chains presented as bounded statements; withdrawn: unreached by construction
 & ``Closure by exclusion''; true by construction; 24 or more of 56 cells empty by construction
-& --- (the report disclaimed it; the count of mechanisms was corrected)
+& --- (the count of mechanisms was corrected)
 & --- \\
 (ii) Absence of guidance
 & ---
 & ``Rediscovered without guidance''; overstated
-& ``Found without guidance''; not accurate
+& Classes described as found unguided; not accurate
 & --- (the report claimed none)
 & --- \\
 (iii) Regression reachability
@@ -1233,7 +1262,7 @@ one scoreboard gap presented as an escape of the bench \\
 understated
 & ``No further compared-and-matched escape''; no bounded guarantee exists
 & ``Inside the regression range''; a small corner of it
-& Bounded statements restated as one corner, about the port
+& The bounded statement restated as one corner, about the port
 & Statements hold where their own escape mechanism is assumed away; stopped runs reported as
 partial results \\
 (v) A layer not executed presented as checked
@@ -1254,11 +1283,13 @@ property of the assumptions (Section~\ref{sec:exclusion}). Kind (ii) is the same
 about the start state: a query that names no class is not a search without guidance when its
 partition, its exclusions and its mutants were written by an agent that had read the checker
 and the prior art. Kinds (iii) and (v) are statements about the full bench made from an
-environment that is not the full bench. In each case the data were sound and the sentence built
-on them claimed more than the data covered. The reports of E07 and E08 were written after the
+environment that is not the full bench. In most cases the stored data reproduce and the
+sentence built on them claimed more than the data covered; the exceptions are a mutant rate
+that is an artefact of the harness generator (E08) and a mutant whose escapes depend on a
+simulator race (E06). The reports of E07 and E08 were written after the
 first three audits and did not make claims of kinds (i) and (ii); whether that is an effect of
 the earlier audits was not examined.
-% src: docs/AUDIT_E07.md, Section 9.4; docs/AUDIT_E08.md (no finding on closure or guidance)
+% src: docs/AUDIT_E07.md, Section 9.4; docs/AUDIT_E08.md, Section 2 row 3 (and no finding on closure or guidance); docs/AUDIT_E06.md, Section 4 item 3
 
 Not every correction lowered a claim. The audit of E04 showed a class to hold for blink phases
 of any length where the report had restricted it to short ones; the audit of E05 widened the
@@ -1277,10 +1308,7 @@ residual cover to be the disjunction of cells already reported; the observation 
 data pin returns to its correct value on each sampling line; a reading of the end-of-test path
 that a label had ignored.
 % src: docs/AUDIT_E04.md, Section 2.3 item 2; docs/AUDIT_E05.md, Sections 2.4, 2.2 (M-SUBBEAT); docs/AUDIT_E06.md, Sections 3.3 item 1, 4 item 3; docs/AUDIT_E08.md, Section 2 rows 3, 8
-An agent that produces a result also produces its summary, and the summary drifts toward the
-objective it was given; the assignment of E04 asked for a closure and its report delivered the
-word. A second agent with a brief to refute, the artifacts, and no access to the author's
-reasoning does not share that objective. The step converts ``the search ended'' into ``the
+In E04 the assignment asked for a closure and the report delivered the word. The step converts ``the search ended'' into ``the
 search ended under these assumptions, which remove this region''.
 % src: docs/RESULTS_E04.md, Section 1 ("The assignment asked for a closure")
 
@@ -1301,9 +1329,8 @@ No oracle revision in use has been audited.
 \item \emph{The audits err.} A later fact check of the repository found errors in the audits
 themselves: one states 154 re-executed witnesses where its data hold 157; one states 14
 template substitutions where the count is 17; one is the origin of a ranking of the false-alarm
-classes by rarity that its own estimates contradict. The sweeps of one audit shared a trace
-file between two threads and returned two spurious verdicts in 2832 cross-checked runs, which
-it reports; the same audit found no rejection of class C2 at pulse periods 4 and 8 in 1632
+classes by rarity that its own estimates contradict. Two of 2832 cross-checked runs of one
+audit returned a spurious verdict, which it reports; the same audit found no rejection of class C2 at pulse periods 4 and 8 in 1632
 runs, where the second revision of the experiment reports twelve at period 4.
 % src: docs/FACT_CHECK_LEDGER.md, S-052, E2-02, E4-11; docs/AUDIT_E04.md, Sections 1.3 item 3, 2.3 item 1; docs/RESULTS_E04.md, Section 3.3
 \item \emph{The correction is not audited.} Each second revision was written by the authoring
@@ -1328,33 +1355,25 @@ verification engineer}.
 \FloatBarrier
 
 % ====================================================================================================
-% Fragment: Preliminary work (E09 matrix; extraction study; mutant-corpus pilot; ScoreboardBench).
-% Written 2026-11-24 from the working tree. Ceilings:
-%   E09        : NOT AUDITED (docs/AUDIT_E09.md does not exist). Nothing stronger than "the authoring agent reports".
-%   Extraction : docs/AUDIT_EXTRACTION.md, Sections 9 and 10. The audit examined commit 47d58d8 of
-%                docs/EXTRACTION_STUDY.md; the working-tree file carries later, uncommitted in-place corrections
-%                (they cite Sections 8 and 9 of the study, which the file does not contain). Not audited, not used.
-%   Pilot      : docs/AUDIT_SCALE_PILOT.md, Sections 10 and 11.
-%   Benchmark  : bench/AUDIT_01.md (initial graders only); bench/STATUS.md and bench/ROADMAP.md for the rest.
-% docs/RESULTS_E10.md does not exist.
-% ====================================================================================================
+% Preliminary work: E09 at the ceiling of docs/AUDIT_E09.md (audit not reviewed); extraction at the ceiling of
+% docs/AUDIT_EXTRACTION.md; first corpus pilot at the ceiling of docs/AUDIT_SCALE_PILOT.md; benchmark unaudited since bench/AUDIT_01.md.
 \section{Preliminary work}
 \label{sec:prelim}
 
 Nothing in this section has the standing of the audited results of this paper. It reports four
-pieces of work, each at the standing it has on 2026-11-24 (Table~\ref{tab:prelim-standing}).
+pieces of work, each at the standing its audit gives it (Table~\ref{tab:prelim-standing}).
 The limits of the audited results apply: statements concern the monitor and scoreboard classes
 in the reduced replay environment, or ports of them in small bounded spaces; nothing is
 reproduced in the full dvsim bench; authors and auditors are AI agents under one human-directed
 lead.
-% src: docs/RESULTS_E09.md, Status and Section 7; docs/AUDIT_EXTRACTION.md, Section 1; docs/AUDIT_SCALE_PILOT.md, Sections 1 and 11; bench/STATUS.md, Section 7
+% src: docs/AUDIT_E09.md, Section 11; docs/AUDIT_EXTRACTION.md, Section 1; docs/AUDIT_SCALE_PILOT.md, Sections 1 and 11; bench/STATUS.md, Section 7
 
 \begin{table}[!htb]
 \caption{Standing of the four items of this section.}
 \label{tab:prelim-standing}
 \footnotesize
-% src (row 1): docs/RESULTS_E09.md, Status, Sections 3.2, 3.6, 5 item 8; docs/AUDIT_E09.md absent
-% src (row 2): docs/AUDIT_EXTRACTION.md, Sections 2.2, 9; docs/RESULTS_E10.md absent
+% src (row 1): docs/AUDIT_E09.md, header, Sections 11.1, 11.2
+% src (row 2): docs/AUDIT_EXTRACTION.md, Sections 2.2, 9; docs/RESULTS_E10.md, header (draft; not audited)
 % src (row 3): docs/AUDIT_SCALE_PILOT.md, Sections 10.1, 10.2, 11; docs/SCALE_PLAN.md, Section 10
 % src (row 4): bench/STATUS.md, Sections 1, 2; bench/AUDIT_01.md, Sections 1, 2; bench/ROADMAP.md, Section 1
 \begin{tabularx}{\textwidth}{@{}p{2.5cm}LLL@{}}
@@ -1362,81 +1381,90 @@ lead.
 Item & What exists & Audit status & Pending \\
 \midrule
 Soundness matrix (E09) &
-Design document; PATTGEN matrix on both versions (117 cells, 6 stages, 489 replayed witnesses);
-PWM prototype with no decided cell &
-Not audited &
-\todo{adversarial audit of E09 in progress; the matrix, its SOUND cells and its witness counts are
-the authoring agent's report until an audit exists} \\
+Design document; PATTGEN matrix on both versions; PWM prototype with no decided cell &
+Audited once (audit not reviewed): four PATTGEN cells confirmed with qualification; the summary
+metric refuted as stated; PWM undecided &
+\todo{corrected E09 with a pre-registered grid, in progress} \\
 Derived checker model &
 Translator from Verilator's syntax tree to an executable Python model of the PATTGEN checker,
 both versions &
 Audited: derivation confirmed with qualification; agreement refuted as a general statement &
-\todo{results of the synthesizable back end (E10): no results document exists} \\
-Mutant corpus, pilot &
-1{,}852 mutants in 24 configurations each, 44{,}352 mutant runs, PWM and PATTGEN, labelled by
-tools &
+\todo{results of the synthesizable back end (E10): a draft results document exists, in
+progress and not audited} \\
+Mutant corpus, first pilot &
+1{,}848 compiled mutants (of 1{,}852) in 24 configurations each, 44{,}352 mutant runs, PWM and
+PATTGEN, labelled by tools &
 Audited: pipeline fit after twelve listed corrections; of 12 headline claims, 4 confirmed, 6
 confirmed with qualification, 2 refuted in their interpretation &
-\todo{figures of the corrected rerun of the pilot (run isolation, relabelled time-outs, rates
-per distinct behaviour)} \\
+\todo{figures of the rerun of the pilot, in progress (run isolation, relabelled time-outs,
+rates per distinct behaviour)} \\
 ScoreboardBench &
-7 task families; 53 validated public instances of 55 generated; runner and report generator &
-Initial graders audited: not fit (two critical findings). Nothing changed or added since is
-audited &
-\todo{audit of the expanded benchmark}; \todo{agent results}; \todo{human baseline} \\
+7 task families, 55 instance templates; runner and report generator &
+Initial graders audited: not fit (two critical findings). The expansion is validated by its
+author only &
+\todo{audit of the expanded benchmark, in progress}; \todo{agent results};
+\todo{human baseline} \\
 \bottomrule
 \end{tabularx}
 \end{table}
 
 % ----------------------------------------------------------------------------------------------------
-\subsection{A per-requirement soundness matrix (E09; unaudited)}
+\subsection{A per-requirement soundness matrix (E09; audited once)}
 \label{sec:e09}
 
-\paragraph{Standing.} E09 has no audit. This subsection states what the authoring agent reports;
-none of it is a result of this paper: \todo{adversarial audit of E09 in progress; restate under
-the audit's surviving claims}.
-% src: docs/RESULTS_E09.md, Status and Section 5 item 8
+\paragraph{Standing.} E09 was audited once by a separately instantiated agent; the audit file
+carries the status ``not reviewed''. This subsection states E09 at the ceiling of that audit's
+list of justified sentences. A corrected experiment with a refinement grid fixed before any run
+is in progress and is not anticipated here: \todo{results of the corrected E09 with a
+pre-registered grid, and their audit}.
+% src: docs/AUDIT_E09.md, header ("Status of this file: not reviewed"), Sections 11.3 item 4, 11.4
 
 \paragraph{Query.} The matrix is a query design for the escape direction in which the partition
-of the trace space is taken from the specification: by rule, a cell reads no checker signal.
-Tier~A cells collect the traces whose earliest violation the oracle attributes to one
-requirement. Tier~P cells use a second oracle instance whose configuration differs from the
-programmed one in a single documented parameter: a trace is in the cell if it is clean for that
-instance and violates the specification for the programmed configuration, as the output of a
-design that misreads the parameter would; the narrowest of three nested levels admits only the
-documentation's default reading. A cell is ESCAPE if a witness is accepted by the real classes
-in the reduced replay environment. It is SOUND within the bounds if its escape cover is
-unreached in a finished run, a witness of the cell without the checker's verdict is rejected by
-the real classes, and a copy of the port with one check removed makes the cell reachable.
-% src: docs/DESIGN_SOUNDNESS_MATRIX.md, Sections 1, 4, 5.1, 8
+of the trace space is taken from the specification. A cell holds the traces that are legal for
+a second oracle instance whose configuration differs from the programmed one in a single
+documented parameter and that violate the specification for the programmed configuration, as
+the output of a design that misreads the parameter would. The cell predicates read no checker
+signal; two assumptions of the machine derive from the checker (a port output that flags
+out-of-scenario runs, and the monitor's sampling instant). The restriction of both
+inactive-level fields to 0 is the range to which the bench confines its scoreboard-enabled
+tests; the further restriction to \code{POLARITY} = 0 and one of the refinement levels were
+introduced after exploratory runs.
+% src: docs/AUDIT_E09.md, Sections 2.2, 11.2, 11.4 (sentence 6); docs/DESIGN_SOUNDNESS_MATRIX.md, Sections 1, 4
 
-\paragraph{PATTGEN, as reported.} The space holds one pattern on channel~0 with \code{PREDIV},
-\code{LEN} and \code{REPS} at most 1, at depth 36. Six stages (two versions, three
-configuration spaces) decide 117 cells, and 489 witnesses were replayed: 312 escapes accepted by
-the real classes, 165 vacuity witnesses rejected by them, and 12 control witnesses
-(Table~\ref{tab:app-e09-stages}).
-% src: docs/RESULTS_E09.md, Section 2 item 3, Section 3.2
-The authoring agent reports that in the unrestricted space, for both versions, the cell of
-each of the 13 requirements in scope in tier~A and of each of the 10 in tier~P is ESCAPE.
-With both inactive levels programmed to 0, three default-reading cells are SOUND within the
-bounds for the checker port: a design that follows the default timing and uses another data
-word, a smaller \code{LEN} or a smaller \code{REPS} is rejected. Tier~A has 0 SOUND cells of 13.
-The 98 escape witnesses of the E06 reference stages lie in ESCAPE cells.
-% src: docs/RESULTS_E09.md, Sections 3.3.3, 3.4, 3.5, 3.8 (R1 to R5)
+\paragraph{What the audit confirms (four cells, each confirmed with qualification).} For the
+SystemVerilog ports of the PATTGEN monitor and scoreboard at both pinned versions, with one
+pattern on channel~0, both inactive-level fields 0, \code{PREDIV}, \code{LEN} and \code{REPS}
+at most 1, the enable on line 1 or 2 and the done interrupt by line 22: when the pins carry
+exactly the documentation's default waveform of a configuration that differs from the
+programmed one in the data word alone, or has \code{LEN} 0 instead of 1, or \code{REPS} 0
+instead of 1, and the oracle judges the trace a violation, the port reports an error by the end
+of the test, for each admitted time of the done interrupt and each schedule in the range. The
+three classes hold at most 112, 32 and 24 waveforms per enable line. With \code{POLARITY} = 0
+in addition, the same holds for each reading of the changed data word that the oracle admits
+with bounded latency and with both pins at 0 before the enable (the fourth cell).
+% src: docs/AUDIT_E09.md, Section 11.1 (four cells: CONFIRMED WITH QUALIFICATION) and Section 11.4 (sentences 1, 2)
+On the real classes in the reduced replay environment, 214 traces of these classes that the
+audit constructed without the product machine, 52 of them outside the bounds, were rejected.
+The detection of a pattern that is too short rests on the end-of-test report of the
+expectation queue and on no other statement.
+% src: docs/AUDIT_E09.md, Section 11.4 (sentences 3, 4)
 
-\paragraph{Limits stated by the report.} A SOUND cell is a property of the triple (port, oracle,
-space); it is not established for the real classes beyond the replayed vacuity witnesses, nor
-for wider \code{LEN}. The two restricted configuration spaces were fixed after exploratory runs
-had shown the unrestricted space to be ESCAPE throughout. Two escape mechanisms recorded in E06
-have no tier~P cell, so the matrix does not enumerate deviations.
-% src: docs/RESULTS_E09.md, Section 5 items 1 to 3, Section 7 items 1, 2, 8, Section 8 (last paragraph)
+\paragraph{What the cells are not.} The statements are about ports, in a corner that holds
+0.11\% of the regression's range of the three parameters, for the first pattern on channel~0.
+The audit finds that the sub-spaces restate known blind spots: each refinement is the
+complement of the escape mechanism one level up, and what remains is the nominal waveform. The
+selection of the classes reported as sound was guided by the checker's escapes. Outside these
+classes the matrix is ESCAPE: in the unrestricted space each non-empty cell, and with inactive
+levels 0 each cell attributed by requirement and each cell at the widest level. The report's
+summary metric, a count of sound requirements, was refuted by the audit as stated and is not
+reported here; a sound cell is a statement about one fault model and not about a requirement.
+% src: docs/AUDIT_E09.md, Sections 8 (item 4), 9, 11.2, 11.3 (items 2, 3), 11.4 (sentence 5 and "Not justified")
 
-\paragraph{PWM.} The PWM instantiation is a prototype in which no cell is decided: in its second
-run 7 of 21 witnesses were not confirmed by the validation. No PWM statement is made.
-% src: docs/RESULTS_E09.md, Section 3.6
+\paragraph{PWM.} No PWM cell is decided, and no PWM statement is made.
+% src: docs/AUDIT_E09.md, Sections 10, 11.2
 
 % ----------------------------------------------------------------------------------------------------
-\subsection{Mechanical derivation of a checker model (audited: confirmed with qualification)}
+\subsection{Derivation of a checker model (audited: derivation confirmed with qualification; agreement refuted in general)}
 \label{sec:extract}
 
 A study asked whether a checker model can be derived from the UVM source instead of being
@@ -1485,24 +1513,25 @@ the original classes); the PATTGEN port validations of this paper carry that lim
 \paragraph{Not established.} The model is executable Python. When audited, no transition system
 had been generated and no model checking had been run on a derived model (confirmed). The audit
 admits no statement about SPI Host, CSRNG or PWM, about effort per IP, or about equivalence.
-Code and stored outputs of a synthesizable back end are in the working tree without a results
-document and are not reported: \todo{results of the synthesizable back
-end (E10), at the standing its results document and audit give it}.
-% src: docs/AUDIT_EXTRACTION.md, Section 9 (R3), Section 10 (sentence 7; excluded sentences 4, 5); docs/RESULTS_E10.md absent; git status (tools/extract/lower.py, emit.py, results/extraction/lower_*.json untracked)
+A synthesizable back end (E10) is work in progress: a draft results document exists, is not
+audited, and is not reported here: \todo{results of the synthesizable back end (E10), at the
+standing its results document and audit give it}.
+% src: docs/AUDIT_EXTRACTION.md, Section 9 (R3), Section 10 (sentence 7; excluded sentences 4, 5); docs/RESULTS_E10.md, header (draft; not audited)
 
 % ----------------------------------------------------------------------------------------------------
-\subsection{A tool-labelled mutant corpus: pilot}
+\subsection{A tool-labelled mutant corpus: first pilot}
 \label{sec:pilot}
 
-\paragraph{What was run (confirmed).} The pilot comprises 1{,}852 mutants of the PWM and PATTGEN
-RTL at both pinned versions: 1{,}830 generated by single-edit source operators or by Yosys
-netlist mutation, and 22 planted controls. Each was simulated in 24 configurations, giving
-44{,}352 mutant runs, each labelled by tools from the documentation oracle, the real classes in
+\paragraph{What was run (confirmed).} The figures of this subsection are those of the first
+pilot; a rerun is in progress. The pilot comprises 1{,}852 mutants of the PWM and PATTGEN RTL at
+both pinned versions: 1{,}830 generated by single-edit source operators or by Yosys netlist
+mutation, and 22 planted controls. The 1{,}848 that compile were each simulated in 24
+configurations, giving 44{,}352 mutant runs, each labelled by tools from the documentation oracle, the real classes in
 the reduced replay environment, and the checker port. The run count is not a measure of
 evidence: 24{,}940 runs do not differ from the unmodified design. Of the 1{,}826 generated
 mutants that compile, 1{,}194 change a sampled trace, and these show 639 distinct behaviours
 (Table~\ref{tab:app-pilot-campaigns}).
-% src: docs/AUDIT_SCALE_PILOT.md, Sections 3.1, 4.3, 10.2 (claim 1), 10.3 (sentence 1); docs/RESULTS_SCALE_PILOT.md, Section 3.1 (1,830 generated and 22 planted)
+% src: docs/AUDIT_SCALE_PILOT.md, Sections 3.1, 4.3, 10.2 (claim 1: 1848 compile; 1848 x 24 = 44 352), 10.3 (sentence 1); docs/RESULTS_SCALE_PILOT.md, Section 3.1 (1,830 generated and 22 planted)
 
 \paragraph{Audit.} An independent agent re-derived labels with a different simulator and
 separately written rules: of 144 sampled runs, the 129 that have a stored trace agree (the other
@@ -1511,7 +1540,11 @@ separately written rules: of 144 sampled runs, the 129 that have a stored trace 
 Its verdict on the pipeline is \emph{fit after the listed corrections}, of which it lists twelve
 (Table~\ref{tab:app-pilot-corr}), and not fit to scale as delivered.
 % src: docs/AUDIT_SCALE_PILOT.md, Sections 10.1, 11 (R1 to R12)
-Three defects carry that verdict.
+The verdict names four reasons: state that leaks between the runs of a batch, rates quoted over
+a subset selected by the mutant, behavioural duplicates among nearly half of the activated
+mutants (555 of 1{,}194), and a manifest that does not identify the pipeline code. Three of the
+defects bear on the figures below.
+% src: docs/AUDIT_SCALE_PILOT.md, Sections 10.1, 4.3
 \begin{enumerate}
 \item \emph{Run isolation.} The pilot simulated the 24 configurations of a mutant in one
 simulator process, so a mutant that drops a reset assignment keeps register state from the
@@ -1533,8 +1566,9 @@ traces the scoreboard did not compare that item and compared a later one.
 
 \paragraph{Rates.} Table~\ref{tab:pilot-denoms} gives the escape-labelled fraction under the
 denominators the audit computed. No single rate summarises the pilot, and none is stated in
-prose. The PWM figures are stable across the run-level denominators and rise per distinct
-behaviour and per distinct trace; the PATTGEN figures move by a factor of 2.2 to 2.8 with the
+prose. The PWM figures are stable across the run-level denominators; per distinct behaviour and
+per distinct trace the PWM source figures rise and the PWM netlist figure does not; the PATTGEN
+figures move by a factor of 2.2 to 2.8 with the
 denominator. The pilot's intervals are conditional on one draw of 24 configurations.
 % src: docs/AUDIT_SCALE_PILOT.md, Section 3.3 (items 1 to 3), Section 3.4 (items 3, 4)
 No pilot rate is comparable with a figure of the
@@ -1542,7 +1576,7 @@ mutant study of prior work: the mutant sets, the stimulus and the unit differ.
 % src: docs/AUDIT_SCALE_PILOT.md, Section 9 (items 2, 3)
 
 \begin{table}[!htb]
-\caption{Pilot: escape-labelled runs as a fraction under several denominators (audit's
+\caption{First pilot: escape-labelled runs as a fraction under several denominators (audit's
 reconstruction). The counts are confirmed. The PWM rates are confirmed with qualification. The
 PATTGEN D0 rate is confirmed as arithmetic and refuted as an escape rate of activated or
 specification-violating runs. The numerator of the PWM master source row contains at least 6
@@ -1572,7 +1606,7 @@ S: one representative mutant per distinct behaviour, numerator and denominator r
 distinct pairs of configuration and trace, recounted.
 \end{table}
 
-\paragraph{Planned.} \todo{corrected rerun of the pilot, in progress: labels that change under
+\paragraph{Planned.} \todo{rerun of the pilot, in progress: labels that change under
 run isolation, time-outs relabelled, rates under D0 to D3 and per distinct behaviour,
 covering-item disposition of each escape}. The larger campaign (more configurations per mutant,
 then SPI Host and CSRNG) is planned and has not started.
@@ -1594,20 +1628,15 @@ because the oracle had not been calibrated for that version; and a submitted sco
 containing inline C executed native code during grading and scored full reward.
 % src: bench/AUDIT_01.md, Sections 1, 2, 4, 5.1, 5.2
 
-\paragraph{State (not audited).} The benchmark's author has since added a baseline rule and the
-calibrated earlgrey oracle parameters to the escape graders, a four-layer sandbox for submitted
-code, and an expansion to 7 task families over PWM and PATTGEN at both versions
-(Table~\ref{tab:bench-fam}): 55 public instances generated from 55 templates, of which 53 are
-validated, and a hidden split with 53 validated of 55 generated. The two earlgrey escape tasks
-of the initial version are suspended and superseded by instances of family F1. Ten drafts for
-SPI Host and CSRNG are in no count.
-% src: bench/STATUS.md, Sections 1, 2, 5
-``Validated'' means that at least two reference submissions pass and at least four adversarial
-submissions fail on the row they target, the submissions being written by the benchmark's
-author. On the public split 146 of 147 reference candidates pass and 468 of 468 adversarial
-submissions fail. The audit broke graders whose self-audit figures were of this kind. Each
-instance is a known-mechanism, open-book task.
-% src: bench/STATUS.md, Sections 2, 3, 7 item 2
+\paragraph{State (validated by its author only; audit in progress).} The benchmark's author has
+since added a baseline rule and the calibrated earlgrey oracle parameters to the escape
+graders, a sandbox for submitted code, and an expansion to 7 task families over PWM and PATTGEN
+at both versions (Table~\ref{tab:bench-fam}), with public and hidden instances generated from
+55 templates. Instance counts are not stated here: validation means that reference submissions
+written by the benchmark's author pass and adversarial submissions written by the same author
+fail, and the audit of the initial version broke graders whose self-audit figures were of that
+kind. Each instance is a known-mechanism, open-book task.
+% src: bench/STATUS.md (third edition; git log 2b183ec), Sections 1, 2; bench/AUDIT_01.md, Sections 1, 2
 No instance has the answer ``no escape exists within the bound''.
 % src: bench/ROADMAP.md, Section 6
 
@@ -1620,24 +1649,21 @@ is unknown: \todo{human baseline}.
 % src: bench/STATUS.md, Sections 1, 4; bench/ROADMAP.md, Section 1
 
 \begin{table}[!htb]
-\caption{ScoreboardBench families, public split: instances validated by the benchmark's author
-/ generated. Not audited.}
+\caption{ScoreboardBench task families. Not audited.}
 \label{tab:bench-fam}
 \small
 % src: bench/STATUS.md, Sections 1, 2 (row ``All''); bench/DESIGN.md, Section 4 (family table)
-\begin{tabularx}{\textwidth}{@{}p{2.6cm}Lr@{}}
+\begin{tabularx}{\textwidth}{@{}p{2.6cm}L@{}}
 \toprule
-Family & Object required & Validated / generated \\
+Family & Object required \\
 \midrule
-F1 escape & A pin trace the documentation forbids and the checker accepts & 16 / 16 \\
-F2 false alarm & An unmodified-RTL trace the documentation permits and the checker rejects & 9 / 9 \\
-F3 RTL fault & Replacement RTL whose traces escape in a fraction of hidden configurations & 9 / 9 \\
-F4 repair & A replacement scoreboard judged on hidden accept and reject sets & 0 / 2 \\
-F5 diagnose & Per trace: design conformant or not, checker correct or not, requirement & 8 / 8 \\
-F6 dead check & A check that cannot fire in the bench as shipped, with a witness & 4 / 4 \\
-F7 bound & The trigger condition of a false-alarm class & 7 / 7 \\
-\midrule
-Total & & 53 / 55 \\
+F1 escape & A pin trace the documentation forbids and the checker accepts \\
+F2 false alarm & An unmodified-RTL trace the documentation permits and the checker rejects \\
+F3 RTL fault & Replacement RTL whose traces escape in a fraction of hidden configurations \\
+F4 repair & A replacement scoreboard judged on hidden accept and reject sets \\
+F5 diagnose & Per trace: design conformant or not, checker correct or not, requirement \\
+F6 dead check & A check that cannot fire in the bench as shipped, with a witness \\
+F7 bound & The trigger condition of a false-alarm class \\
 \bottomrule
 \end{tabularx}
 \end{table}
@@ -1649,6 +1675,22 @@ Total & & 53 / 55 \\
 
 The scope list of Section~\ref{sec:scope} states the standing limitations. This section adds
 their consequences and the threats that are specific to parts of the work.
+
+\paragraph{The three weakest points.} An audit of the previous draft of this paper names three,
+and we state them as limitations of the work. (1)~\emph{Nothing is reproduced in the full dvsim
+bench.} Each finding is a verdict of checker classes compiled under Verilator among stubs; the
+paper cannot say that one regression test would pass or fail differently, and its one testable
+prediction is untested (T1, T2). (2)~\emph{The oracles, the ports and the audits share one
+origin, and the oracle revisions in use are unaudited.} The specification against which a
+violation is judged was written by an agent and revised after its only audit; the experiment
+audits found readings in it that are not forced and defects in it; authors and auditors are
+instances of one model family under one lead, so agreement between them is not independent
+confirmation; and no verification engineer has read an oracle (T0, T3, T4). (3)~\emph{The
+slices are small, and estimates stand beside measurements.} One channel, one pattern, one or two
+commands, one generated word; bounded statements that cover corners; regression rates that are
+readings and moved by two orders of magnitude between author and auditor; mutant acceptance
+rates that are rates of a harness generator (T6, T7).
+% src: paper/AUDIT_02.md, Section 6.2
 
 \begin{description}
 \item[T0. Authors and auditors are AI agents of one model family under one lead.] Separation of
@@ -1686,10 +1728,11 @@ is an escape of the executed layers.
 and is used in a later one. The audits of the experiments found oracle readings that are not
 forced (PWM latency; three SPI Host requirements), one silent default that follows the less
 faithful reading (PWM heartbeat), one that the unmodified CSRNG designs do not follow on any
-in-grammar trace, and two PATTGEN defects that make the oracle under-report. The PATTGEN and
-PWM corrections are requested and not made.
+in-grammar trace, and two PATTGEN oracle defects, one of which makes the oracle under-report
+while the other condemns the unmodified RTL at a write spacing the bus cannot produce. The
+PATTGEN and PWM corrections are requested and not made.
 \todo{independent audit of the four oracle revisions in use}.
-% src: docs/AUDIT_E05.md, Section 2.2; docs/AUDIT_E07.md, Section 3.5; docs/AUDIT_E04.md, Section 3.3; docs/AUDIT_E08.md, Sections 3.1, 3.2; docs/AUDIT_E06.md, Sections 6.3, 9.2
+% src: docs/AUDIT_E05.md, Section 2.2; docs/AUDIT_E07.md, Section 3.5; docs/AUDIT_E04.md, Section 3.3; docs/AUDIT_E08.md, Sections 3.1, 3.2; docs/AUDIT_E06.md, Sections 6.1-6.3, 9.2
 
 \item[T4. The oracle is independent of the checker, not of the design.] The documentation was
 written by the RTL authors, and the briefs by a lead who had read the RTL. Agreement between an
@@ -1740,10 +1783,11 @@ explicitly.
 \cite{verifytheverifier} were read in the paper text; that paper announces no artifact and its
 record contains no per-mutant description. The record of related work was compiled by agents
 from web searches, a metadata search of IEEE Xplore and a keyword search of the DVCon archive,
-and was audited once. The ACM Digital Library, Google Scholar and DBLP were not searched, and
-one work \cite{beyondmutation} was read as an abstract only. An item the record did not return
-may exist.
-% src: docs/PRIOR_ART_VERIFIED.md, row C23; docs/NOVELTY_SEARCH.md, Sections 1.4, 1.6, 6.3 item 1
+and was audited once. The ACM Digital Library, Google Scholar and DBLP were not searched. Three
+cited works are known by their abstracts only \cite{beyondmutation,jard2000,clarke2000}, one
+was read in part \cite{jahangirova2016}, and one is known through the prior art's reference
+list \cite{certitude}. An item the record did not return may exist.
+% src: docs/PRIOR_ART_VERIFIED.md, row C23; docs/NOVELTY_SEARCH.md, Sections 1.4, 1.6, 4.2, 6.3 item 1; docs/AUDIT_NOVELTY_SEARCH.md, Section 5
 
 \item[T11. No mutation baseline.] No mutation-based qualification tool was run on any of the
 scoreboards, so the paper cannot say which of its escape observations such a tool would also
@@ -1766,9 +1810,7 @@ baseline}.
 % The author of this section read no primary source. Reading depth is stated per work as those records
 % state it. A \pquote is verbatim from PRIOR_ART_VERIFIED.md or from a quotation of NOVELTY_SEARCH.md that
 % the search agent or the audit read in the fetched source.
-% NOTE for the lead: paper/check_quotes.py matches \pquote against PRIOR_ART_VERIFIED.md only; the
-% quotations of CompMon, Scaria et al., Jahangirova et al. and Cerisier et al. below are in
-% docs/NOVELTY_SEARCH.md, which the script needs as a second reference text.
+% paper/check_quotes.py matches each \pquote against PRIOR_ART_VERIFIED.md, NOVELTY_SEARCH.md and AUDIT_NOVELTY_SEARCH.md.
 
 The search record behind this section and its audit were written by two separately instantiated
 AI agents. The audit found the record accurate with fourteen corrections; the revision that
@@ -1777,7 +1819,7 @@ applies them is not audited. The depth to which each work was read is stated wit
 
 \paragraph{Formal verification of a production checker in two directions.} Formal verification
 of a production checker against its specification, in both error directions and without mutants,
-is prior work and dates from 2011. Adler et al.\ \cite{compmon} (read in full by the audit)
+is prior work, published by 2011. Adler et al.\ \cite{compmon} (read in full by the audit)
 verify a deployed compliance monitor for an Intel-internal interconnect protocol, with the goal
 that it \pquote{would raise a red flag when checking a waveform if and only if the waveform
 violates some of the rules in the specification}. The monitor is verified by itself with a
@@ -1788,7 +1830,8 @@ reachability of listed legal scenarios, which shows that some waveform of each k
 Scaria, Sood and Seligman \cite{scaria2018} (read in full by the search agent and by the audit)
 continue this for assertion-based verification IPs: cover points for the false-alarm direction,
 fault injection into an RTL model under a formal tool for the escape direction (1515 faults
-injected, 4 not detected), and a stated limit: \pquote{we have no formal proof that our
+injected, 136 not activated, 4 not detected), and a stated limit, quoted from the search
+record's reading and not re-checked by the audit: \pquote{we have no formal proof that our
 Consistency covers are sufficient, or that our Completeness process injected sufficient faults}.
 % src: docs/AUDIT_NOVELTY_SEARCH.md, Sections 1.4 rows 2 and 6, 3.1, 3.2, 7 row 1; docs/NOVELTY_SEARCH.md, Section 3.4 rows 1 and 2
 Four differences are supported. (1)~Those checkers are synthesizable SVA rule monitors and
@@ -1812,9 +1855,10 @@ suites against a formal protocol specification (abstract only).
 \paragraph{Scoreboards under hybrid formal tools.} Agarwal and Gupta \cite{agarwal2010} and Chi
 and Chen \cite{chichen2010} (both read in full by the audit) reuse the monitors and scoreboard
 of a simulation testbench in a hybrid simulation-formal tool on the real design. The testbench
-code is hidden from the formal engines and executes in the tool's simulator, on stimulus the
-engines generate and on replayed formal traces; the engines target the assertions and coverage
-of the design. Agarwal and Gupta report one mismatch with the reference model and do not
+code is kept apart from the formal engines and executes in the tool's simulator on stimulus the
+engines generate; for Agarwal and Gupta the record also shows the command that hides the
+testbench from the engines and the replay of formal traces through monitors and scoreboard. The
+engines target the assertions and coverage of the design. Agarwal and Gupta report one mismatch with the reference model and do not
 classify it as a design or a checker error; Chi and Chen report no discrepancy. Here the checker
 model is inside the product machine, its rejection is the target of the model checker, and an
 oracle classifies the witness.
@@ -1886,12 +1930,12 @@ direction: Jahangirova et al.\ use mutants for false negatives and Scaria et al.
 their properties miss, and both use another means for false alarms. Cerisier et al.\ state why
 mutants do not serve a requirement-indexed qualification: \pquote{it is very difficult to map
 the result to a requirement-based approach}. No mutation analysis was run on the scoreboards
-studied here (Section~\ref{sec:threats}, T12).
+studied here (Section~\ref{sec:threats}, T11).
 % src: docs/PRIOR_ART_VERIFIED.md, Section 3.8, Section 5.1 item 8; docs/AUDIT_NOVELTY_SEARCH.md, Sections 4.4, 4.5, 7 row 1
 
 \paragraph{Both directions for benchmark testbenches.} Huang \cite{beyondmutation} measures both
 verdict-error directions of the testbenches of an RTL generation benchmark against a reference
-design, on model outputs. The work is known by its abstract only; per that abstract it has no
+design, on model outputs. The work is known by its abstract only; its abstract describes no
 formal model of a checker, no search and no documentation-derived oracle. Of two benchmark items
 that bear on Section~\ref{sec:bench}, a vendor benchmark of verification collateral was read in
 its site text by the search agent (not re-checked by the audit): language-model raters grade
@@ -1905,8 +1949,9 @@ the specification (a scoreboard escape) and \emph{incomplete} if it rejects a tr
 specification permits (a false alarm), following test-oracle assessment, where soundness means
 \pquote{no missed faults (no false negatives)} \cite{jahangirova2016}. Runtime verification uses
 the words in the opposite sense: a monitor is sound when its rejections are justified, so that a
-false alarm is a soundness failure and a missed violation a failure of violation-completeness
-\cite{francalanza2017,aceto2019} (definitions read by the audit). CompMon's naming also differs
+false alarm is a soundness failure and a missed violation a failure of detection completeness
+\cite{francalanza2017}, or violation-completeness \cite{aceto2019} (definitions read by the
+audit). CompMon's naming also differs
 from ours: \pquote{Any yellow-but-not-green behavior (bug) indicates an incompleteness bug, and
 any green-but-not-yellow behavior (ladybug) indicates an inconsistency bug}; the record and its
 audit read the first as the escape and the second as the false alarm. The word ``incomplete''
@@ -1917,15 +1962,17 @@ matters.
 
 \paragraph{Limits of the search.} One named work that bears on the two-direction question
 remains unread in full: \cite{beyondmutation}, whose OpenReview forum returned an access
-challenge to the search agent and to the audit. Three databases were searched by neither: the
-ACM Digital Library, Google Scholar and DBLP. IEEE Xplore was searched by metadata only; the
-audit's citation-forward search used one index whose coverage of DVCon is partial; patents,
-vendor tool documentation and dissertations were not searched. This paper therefore makes no
-statement of priority. Three statements have the form ``not found in this search'': the
+challenge to the search agent and to the audit. Two further cited works are known by their
+abstracts only \cite{jard2000,clarke2000}, and one was read in part (pages 1 to 4 of
+\cite{jahangirova2016}). Three databases were searched by neither agent: the ACM Digital
+Library, Google Scholar and DBLP. IEEE Xplore was searched by metadata only; the audit's
+citation-forward search used one index whose coverage of DVCon is partial; vendor tool
+documentation was not searched, and dissertations by one web query only. This paper therefore
+makes no statement of priority. Two statements have the form ``not found in this search'': the
 two-direction question posed for a class-based UVM monitor and scoreboard of an existing IP
-against a total documentation-derived oracle, by one bounded search per direction; a reported
-false alarm of a production UVM scoreboard found by formal search; and a described procedure
-that validates a hand-written formal port of a UVM checker against the unmodified classes.
+against a total documentation-derived oracle, by one bounded search per direction; and a
+described procedure that validates a hand-written formal port of a UVM checker against the
+unmodified classes. Both are statements about the search.
 % src: docs/NOVELTY_SEARCH.md, Sections 1.6 (items 1-5, 8, 10), 2.3, 3.1, 3.3, 3.4 (paragraphs "Not found in this search"), Section 5 (items 1-3, 11-13), Section 6.3 item 1; docs/AUDIT_NOVELTY_SEARCH.md, Section 7 rows 5-7, Section 9.2 item 1
 
 % ====================================================================================================
@@ -1937,8 +1984,8 @@ A larger campaign is planned. \emph{It has not been run.} Table~\ref{tab:plan} s
 exists from what is planned or pending; no entry of the right-hand column is a result.
 
 \begin{table}[!htb]
-\caption{Done and planned. ``Done'' is measured at repository commit \code{2577408}. File
-counts and sizes are an inventory, not a measure of evidence.}
+\caption{Done and planned. ``Done'' is measured at repository commit \code{eb59b61}, the commit
+that precedes this draft.}
 \label{tab:plan}
 \small
 \begin{tabularx}{\textwidth}{@{}p{2.8cm}LL@{}}
@@ -1949,16 +1996,17 @@ Targets & 4 IPs, 2 checker versions each, in the slices of Table~\ref{tab:slices
 & Wider slices: multi-channel PWM, several PATTGEN patterns, multi-segment SPI Host commands,
 longer CSRNG Generates; further IPs \\
 % src: Table tab:slices sources
-Experiments & 8 (E01 to E08): 5 with an experiment audit of the first revision (E04 to E08), 1
-audited in an earlier 640-run form (E02), 2 with no independent audit (E01, E03)
+Experiments & 8 case-study experiments (E01 to E08): 5 with an experiment audit of the first
+revision (E04 to E08), 1 audited in an earlier 640-run form (E02), 2 with no independent audit
+(E01, E03). One preliminary experiment (E09), audited once
 & \todo{large-scale campaign: size, targets and stopping rule to be fixed in a pre-registered
 plan} \\
-% src: docs/AUDIT_E04.md to docs/AUDIT_E08.md; harness/replay/AUDIT_01.md; docs/RESULTS_E03.md, status line
-Audits & 12 component audits and 5 experiment audits, each of a first revision; audits of the
-benchmark graders, of two preliminary studies, of the novelty record and of the first draft of
-this paper; one repository-wide fact check
-& \todo{re-audit of the oracle revisions in use and of the second revisions of E04 to E08};
-\todo{adversarial audit of E09} \\
+% src: docs/AUDIT_E04.md to docs/AUDIT_E09.md; harness/replay/AUDIT_01.md; docs/RESULTS_E03.md, status line
+Audits & 12 component audits and 6 experiment audits (E04 to E09), each of a first revision;
+audits of the first benchmark graders, of the extraction study, of the first corpus pilot, of
+the novelty record and of the first and third drafts of this paper; one repository-wide fact
+check
+& \todo{re-audit of the oracle revisions in use and of the second revisions of E04 to E08} \\
 % src: ls spec*/AUDIT_01.md checker_models/AUDIT_01.md checker_models/*/AUDIT_01.md harness/replay*/AUDIT_01.md (12 files); docs/AUDIT_E0[4-8].md;
 %      bench/AUDIT_01.md; docs/AUDIT_EXTRACTION.md; docs/AUDIT_SCALE_PILOT.md; docs/AUDIT_NOVELTY_SEARCH.md; paper/AUDIT_01.md; docs/SELF_REVIEW_02.md
 Results & Table~\ref{tab:cross}
@@ -1969,13 +2017,7 @@ mutations on each version
 & Natural single faults for the classes that have only a contrived mutant or pin-level
 evidence \\
 % src: ls rtl_harness/mutants; docs/RESULTS_E06.md, Section 2 item 6; docs/AUDIT_E07.md, Section 4; docs/AUDIT_E08.md, Section 4.2
-Stored files, audited experiments (E04 to E08) & 1722 files, 88\,457\,495 bytes
-& --- \\
-Stored files, other (E01 to E03, E09, extraction, corpus pilot, one public report) & 779
-files, 5\,220\,689 bytes
-& --- \\
-% src: paper/README.md, Section 4 (git ls-tree -r -l 2577408 results/, summed per directory)
-Mutant corpus & Pilot on two IPs (Section~\ref{sec:pilot}); audited once
+Mutant corpus & First pilot on two IPs (Section~\ref{sec:pilot}); audited once
 & \todo{corrected rerun of the pilot}; the campaign of \code{docs/SCALE_PLAN.md}, stages 2 and
 3, not started \\
 % src: docs/AUDIT_SCALE_PILOT.md, Section 10.1; docs/SCALE_PLAN.md, header
@@ -2012,6 +2054,7 @@ searched by bounded model checking with free pins or with the unmodified RTL in 
 each candidate replayed on the checker's own classes in a reduced environment. Formal
 verification of a production checker in both directions is prior work; the combination above,
 for a UVM scoreboard, is what this paper reports.
+% src: docs/NOVELTY_SEARCH.md, Section 6.2 items 1, 4
 
 On four OpenTitan IPs at two commits each, in small slices, the method produced escape
 mechanisms confirmed by an adversarial audit on each checker version, checks that are dead or
@@ -2021,9 +2064,10 @@ statements exist for checker ports in exact small spaces. None of this is reprod
 full dvsim bench; no list of classes is complete; no class was found without guidance; each
 regression rate is an estimate from source reading, and the largest of them predicts failures
 of the upstream nightly regression that the public record can neither confirm nor refute.
+% src: Table tab:cross (sources in its comments); docs/AUDIT_E04.md, Sections 3.8, 4.7; docs/EVIDENCE_NIGHTLY.md
 
-The audits changed the results. Over the items they ruled on they confirmed 26, qualified 44
-and refuted 9, and they removed claims of closure, of absence of guidance, of regression
+The audits changed the results. Over the 79 items they ruled on, which are of differing kinds,
+they confirmed 26, qualified 44 and refuted 9, and they removed claims of closure, of absence of guidance, of regression
 reachability and of guarantees that the first revisions had made. A refutation audit by a
 separately instantiated agent, with execution of its own, is necessary to the method as
 practised here and is not sufficient: authors and auditors are AI agents of one model family
@@ -2031,23 +2075,33 @@ under one lead, the audits take the oracles as given and err themselves, the cor
 revisions are not re-audited, and no verification engineer has reviewed any of it. One upstream
 report has been filed for the late-enable class \qualshort{}, followed by one comment and one
 correction of that comment; no response is recorded.
+% src: Table tab:verdicts (sources in its comment); upstream/FILED.md
 
 \section*{Artifact statement}
 
-The repository \cite{uvmescape} is private at the time of writing. It contains the vendored
+The repository \cite{uvmescape} is private at the time of writing. A reader can reproduce
+today one result only: the late-enable rejection \qualshort, from the reproducer gist linked
+from the upstream issue, with Verilator 5.0 or later and Python~3. No other result of this
+paper can be reproduced without access to the repository, and the container image is a local
+tag that no registry holds. The measures of this draft were taken at repository commit
+\code{eb59b61}.
+% src: upstream/ISSUE_FILED.md (reproducer requirements); upstream/FILED.md; docker/README.md, Section 7; git log (eb59b61)
+The repository contains the vendored
 OpenTitan files of the four IPs with their provenance; the oracles, checker ports, replay
 engines, formal harnesses, RTL mutants, experiment scripts, result files and traces cited
-above; the audits of the components, of experiments E04 to E08, of the preliminary studies, of
-the novelty record and of the first draft of this paper; the fact-check ledger; and the
+above; the audits of the components, of experiments E04 to E09, of the extraction study, of the
+first corpus pilot, of the novelty record and of the first and third drafts of this paper; the
+fact-check ledger; and the
 upstream issue and both follow-up comments as filed. The public artefacts are the upstream
 issue \texttt{lowRISC/opentitan\#32615} with its two comments and the reproducer gist linked
 from it.
 % src: upstream/FILED.md (issue and gist URLs); git remote (private repository; owner's statement)
-Original material is licensed under Apache-2.0; the vendored OpenTitan files are copyright
-lowRISC contributors under the same licence.
-% src: LICENSE; NOTICE; artifacts/opentitan_pwm/LICENSE
-The setup script does not create two directories used by the replay engines or the six
-extracted source trees of PATTGEN, SPI Host and CSRNG:
+The vendored OpenTitan files are copyright lowRISC contributors under the Apache-2.0 licence;
+the licence of the original material will be stated when the repository is released.
+% src: NOTICE; artifacts/opentitan_pwm/LICENSE
+The setup script does not create two directories used by the replay engines, the six
+extracted source trees of PATTGEN, SPI Host and CSRNG, or the sources that separate fetch
+scripts obtain:
 \todo{make the replay engines reproducible from \code{scripts/setup.sh}}.
 % src: AGENTS.md, Section 4; docs/FACT_CHECK_LEDGER.md, M-07, XA-024
 No archival snapshot exists: \todo{archive a tagged release and cite its identifier}.
@@ -2085,8 +2139,8 @@ PWM checker ports, interface v1
 & 21 constructs confirmed faithful. One major discrepancy (D1): the master scoreboard's duty
 cycle after a skipped register write, established by reading. On 16 master scenarios the Python
 port agrees with the replay of the real classes; the earlgrey port was assessed by hand tracing
-only. \\
-% src: checker_models/AUDIT_01.md, Sections 2, 3.1, 3.4, 6
+only. The v2 ports used by E02 to E05 have no audit of their own. \\
+% src: checker_models/AUDIT_01.md, header (interface v1), Sections 2, 3.1, 3.4, 6
 PWM replay engine and E02 (640-run dataset)
 & Confirmed with qualification
 & Checker sources compiled unmodified; fifteen constructs compared between the real bench and
@@ -2216,8 +2270,7 @@ E07 (SPI Host), revision~1
 & Of 19 mechanism rows: 6 C, 10 Q, 3 R. Of 5 dead-check entries: 3 C, 2 Q. Two strictness
 observations and the one bounded statement: Q. Calibration and the configuration sweep: C. The
 three refutations share one ground: a requirement that the oracle's own audit classes as a
-reasonable reading was counted as a forced violation. Parts written jointly by two instances of
-the authoring agent were found real and reproducible. Revision~2 applies the corrections and is
+reasonable reading was counted as a forced violation. Revision~2 applies the corrections and is
 not re-audited. \\
 % src: docs/AUDIT_E07.md, Sections 2.1, 3.4, 3.5, 10 (verdict count); docs/RESULTS_E07.md, header (revision 2 not re-audited)
 
@@ -2240,7 +2293,11 @@ Derivation of a checker model
 & Derivation: Q. Agreement: C on the study's stimulus, R as a general statement
 & Section~\ref{sec:extract}. \\
 % src: docs/AUDIT_EXTRACTION.md, Section 9
-Mutant corpus, pilot
+Soundness matrix (E09)
+& Four PATTGEN cells: Q. Summary metric: R as stated. PWM: not decided
+& Section~\ref{sec:e09}. The audit file has the status ``not reviewed''. \\
+% src: docs/AUDIT_E09.md, header, Sections 11.1, 11.2
+Mutant corpus, first pilot
 & Pipeline fit after twelve listed corrections
 & Section~\ref{sec:pilot}. \\
 % src: docs/AUDIT_SCALE_PILOT.md, Sections 10.1, 11
@@ -2340,8 +2397,10 @@ made in E05 and is reported with the escape results (Section~\ref{sec:egcal}).
 \subsection{Overview of the false-alarm classes}
 
 Three experiments bear on this direction. E02 found one class, the late-enable false alarm, by
-directed simulation \qualshort. E03 reached the same class by the formal query with the real
-RTL in the loop and has no independent audit. E04 excluded that class and repeated the query in plain, blink and heartbeat
+directed simulation \qualshort. E03 reached the same class, to which the same four-part
+qualification applies (reduced environment; trigger condition $G \ge 5P + 3 + \mathit{skew}$;
+nearly unreachable by the regression; not reproduced in the full dvsim bench), by the formal
+query with the real RTL in the loop, and has no independent audit. E04 excluded that class and repeated the query in plain, blink and heartbeat
 mode; it reported five classes and a closure of the direction, and its audit confirmed the
 classes, with qualification in four cases, and refuted the closure as worded.
 % src: docs/RESULTS_E02.md; docs/RESULTS_E03.md; docs/AUDIT_E04.md, summary verdict
@@ -2355,8 +2414,8 @@ RTL's output. The behaviour is permitted by the documentation for four classes a
 for the fifth (audit: C1 confirmed; C2, C3, C4 and S1 confirmed with qualification).
 % src: docs/AUDIT_E04.md, Section 6 item 1 and Section 2.1
 The five classes reduce to four root causes (Table~\ref{tab:fa}). Two of the causes account for
-the three classes that are documentation-backed checker defects without a condition: a flag set
-by idle items before the enable (C1), and an expectation that starts at the bus write and runs
+the three classes that are documentation-backed checker defects: a flag set by idle items
+before the enable (C1, the late-enable class \qualshort), and an expectation that starts at the bus write and runs
 ahead of the design (C2 and C3, one defect for the purpose of a fix).
 % src: docs/AUDIT_E04.md, Section 6 item 2 and Section 2.4
 
@@ -2370,7 +2429,8 @@ heartbeat mode; $\varphi$ is 1 when the phase delay masked to the resolution is 
 
 \begin{table}[!htb]
 \caption{PWM master scoreboard: root causes and trigger classes of rejection of the unmodified
-RTL. Mechanisms are hand-traced by the audit through the original sources. Verdicts:
+RTL in the reduced replay environment; class C1 is the late-enable class \qualshort. Mechanisms
+are hand-traced by the audit through the original sources. Verdicts:
 \code{docs/AUDIT_E04.md}, Section 2.1.}
 \label{tab:fa}
 \small
@@ -2564,19 +2624,20 @@ the full dvsim bench.
 % src: docs/AUDIT_E04.md, Section 2.1 (row C1)
 
 \paragraph{The formal search with the real RTL in the loop reaches the class (E03; no independent audit).}
-E02 found its class by directed simulation after a sweep of the checker port had raised the
-hypothesis. E03 asks whether the bounded search finds a rejection of the real RTL when given only
+E02 found its class \qualshort{} by directed simulation after a sweep of the checker port had
+raised the hypothesis. E03 asks whether the bounded search finds a rejection of the real RTL when given only
 the checker port, the real design and the oracle. The class was known from E02 when the query
 was written, and the configuration space of the query was restricted to plain mode at pulse
 period~2, the period at which the class is reachable. The query contains no term that names the
 class; the search is not described as a search without guidance, a description that the results
-document withdrew on 2026-11-24.
-% src: docs/RESULTS_E03.md, correction note of 2026-11-24 The machine is the real-RTL completeness query
-in plain mode at pulse period~2.
+document withdrew on 2026-11-24. The machine is the real-RTL completeness query in plain mode
+at pulse period~2.
+% src: docs/RESULTS_E03.md, correction note of 2026-11-24
 % src: docs/RESULTS_E03.md, Sections 1, 2
 
 \begin{table}[!htb]
-\caption{E03: real-RTL-in-the-loop completeness query, plain mode, pulse period 2, solver Z3.
+\caption{E03 (no independent audit): real-RTL-in-the-loop completeness query, plain mode, pulse
+period 2, solver Z3, for the late-enable class \qualshort.
 ``Reject'' is reached when the checker port rejects the real design; ``clean reject'' when the
 oracle additionally reports neither layer for six further cycles.}
 \label{tab:e03}
@@ -2613,8 +2674,8 @@ configurations on 2026-11-24 was identical on all 25.
 % src: docs/FACT_CHECK_LEDGER.md, RR-07
 % src: docs/RESULTS_E03.md, Sections 3, 3.1
 The second column is the search restricted to the physical scoreboard lead of 3 to 4 cycles: it
-reaches the class at the pulse period the audit identified as the only one the regression can
-reach, with a gap of 17 and a lead of 4. One of its two witness traces is not stored.
+reaches the class \qualshort{} at the pulse period the audit identified as the only one the
+regression can reach, with a gap of 17 and a lead of 4. One of its two witness traces is not stored.
 % src: docs/RESULTS_E03.md, Section 3.1; results/e03/ (three trace files for four witnesses)
 E03 has not been audited. A later correction
 applies to the table: the solver reports a clocked cover one step after the step in which its
@@ -2651,7 +2712,7 @@ agent was necessary and not sufficient, and wrongly limited to short phases. On 
 at $P = 2$ the audit measured two regimes for C2. With $X$ and $Y$ between 4 and 6, a trace is
 rejected when the masked phase delay is non-zero at every gap of 6 or more, or when it is zero
 with $k_e = 4$ and an even gap of 8 or more (144 of 360 sweep runs). With $X$ and $Y$ of 7 or
-more, including values of several thousand, a trace is rejected when the masked phase delay is
+more, including the one pair of larger values tested (1000 and 3000), a trace is rejected when the masked phase delay is
 non-zero, $k_e = 4$ and the gap is even and at least 8 (32 of 320 runs with gaps 6 to 15 in each
 of two blink sweeps; 16 of 160 heartbeat runs with an observable ramp). Three fresh traces with
 the duty values, phase delay and blink ranges of the regression sequence \code{pwm_phase_vseq}
@@ -2697,7 +2758,7 @@ The qualification is a condition. The rejection is the start-up discrepancy D1 o
 audit, exactly. It exists only if the scoreboard's reset branch does not execute in the full
 bench, which is established by reading the base classes and has been executed only in the
 reduced environment, whose start-up was changed to follow that reading
-(Section~\ref{sec:replay}). With the register write forced, or with the earlier start-up, the
+(Section~\ref{sec:startup}). With the register write forced, or with the earlier start-up, the
 same witness is accepted.
 % src: docs/AUDIT_E04.md, Section 2.3 item 4 and Section 2.1 ("ACCEPT with --force-writes; ACCEPT with --legacy-reset"); docs/RESULTS_E04.md, Section 3.2
 By the audit's reading, each regression sequence writes the duty cycle through a call that skips a write equal to the
@@ -2748,7 +2809,8 @@ figure, the auditor's figure, and the figure of the second revision where it dif
 
 \begin{table}[!htb]
 \caption{PWM master false alarms: estimated rate per regression seed, from source reading. No
-rate has been measured. ``$q$'' is the unmeasured probability that the scoreboard lead is 4 and
+rate has been measured. The last column holds figures of the second revision, which is not
+audited. ``$q$'' is the unmeasured probability that the scoreboard lead is 4 and
 the gap is even and at least 8.}
 \label{tab:rates}
 \small
@@ -2778,7 +2840,9 @@ S1 & \code{pwm_perf} & $2\times10^{-3}$ ($P$ in 2, 4, 8) & $3.1\times10^{-3}$ ($
 
 Three remarks qualify the table. First, the authoring agent's estimate for C2 was too low by
 about two orders of magnitude, because it had restricted the class to short phases; the audit
-refuted that restriction on the real classes. Second, C2 is reachable only at $P = 2$, one of
+refuted that restriction on the real classes. Second, C2 by its window-expiry branch is
+reachable only at $P = 2$ (the second revision reports 12 rejections at $P = 4$ through another
+branch; not audited), one of
 240 values of the configuration register that the sequences draw, and the second revision's
 $q$ assumes a gap uniform on 4 to 24 where the audit of E02 gives ``at most about 24, typically
 7''; if the gap is concentrated at 7 all three C2 rates are lower. Third, the staggered-enable
@@ -2817,20 +2881,20 @@ this is the gap marked under T1 (Section~\ref{sec:threats}).
 \subsection{Bounded statements, and the refuted closure}
 \label{sec:pwmbound}
 
-The first revision of E04 concluded that the search was ``a closure of the false alarm
-direction'', covering ``every class of trace on which the checker rejects''. \emph{The audit
+The first revision of E04 concluded, as its audit quotes it, that the search was a closure of
+the false-alarm direction covering each class of trace on which the checker rejects. \emph{The audit
 refuted that conclusion as worded.} The covers that end unreached do so under assumptions that
 exclude the classes, and each assumption is broader than its class. In blink and heartbeat mode
 the two assumptions that stand for C2 and C3 remove every trace in which \code{PWM_EN} takes
-effect 6 or more core cycles after the counter enable. The typical gap of the regression is
-about 7. The region removed is unexplored by the formal search; the audit found no further class
+effect 6 or more core cycles after the counter enable. By the reading of the E02 audit the
+typical gap of the regression is about 7. The region removed is unexplored by the formal search; the audit found no further class
 in it by simulation, which is not a proof. The second revision withdraws the word and states, as
 this paper does, that the search does not establish that the five classes are all classes.
 % src: docs/AUDIT_E04.md, Sections 4.1, 4.2; docs/RESULTS_E04.md, status line, Section 1 and Section 4 (A1)
 
 What the audit left standing are five bounded statements, quoted here in its wording
 (Table~\ref{tab:pwmg}). Each is a statement about the checker \emph{port} with default
-parameters and the start-up reading of Section~\ref{sec:replay}, composed with the sv2v
+parameters and the start-up reading of Section~\ref{sec:startup}, composed with the sv2v
 translation of the unmodified \code{pwm_core} and \code{pwm_chan}. Common to all: one clock; one
 channel; a constant configuration; one write of the configuration register and one of
 \code{PWM_EN}; $e > c$; $k_c, k_e \in \{3,4\}$; $e - k_e > c - k_c$; the inversion bit and the
@@ -2892,7 +2956,7 @@ meaningful for 12 pairs of duty values, two step sizes and gaps 1 to 5.
 
 \paragraph{Controls and provenance.} A defect planted in a copy of the port is reached by the
 same query (step 20), and a query with the C1 bound relaxed by one cycle reaches a rejection
-of class C1 in the reduced environment (step 22; the class with its qualification as above), so the C1 bound is tight at $P = 2$; no tightness control exists at
+of class C1 (step 22; the late-enable class \qualshort), so the C1 bound is tight at $P = 2$; no tightness control exists at
 $P = 4$. The audit recorded two provenance defects: the machine source was edited after every
 closed run, and one stored command line differed from the run. The second revision froze and
 hashed the source and reran the 15 jobs behind G1 to G5, the vacuity results and the controls;
@@ -3038,8 +3102,8 @@ favourable to the checker. When the core clock is slower, the monitor counts bus
 prediction counts core cycles; the periods differ and the period filter drops every item. The
 audit emulated integer ratios of 2 and 3 by repeating every core cycle: the unmodified RTL is
 accepted with no item compared, and a halved duty, rejected in 6 of 6 configurations at equal
-clocks, is accepted in 6 of 6. The second revision repeats the emulation on 20 configurations
-with the same outcome.
+clocks, is accepted in 6 of 6. The second revision (not audited) repeats the emulation on 20
+configurations with the same outcome.
 % src: docs/AUDIT_E05.md, Section 2.3 items 3-5; docs/RESULTS_E05.md, Section 3.5; results/e05/eg_clockratio.json
 Consequently every non-zero compare count reported for the earlgrey checker is an upper bound on
 what the real bench compares. No region is lost at unequal clocks; regions 1, 3 and 6 lose
@@ -3047,7 +3111,7 @@ their comparisons and collapse into region 4. The statement is verified in the r
 integer ratios and rests on reading for the real bench, whose ratio is fractional.
 % src: docs/AUDIT_E05.md, Section 2.3 item 5
 
-\subsection{The current checker: six classes, one refuted}
+\subsection{The current checker: seven entries, six surviving classes and one refuted}
 \label{sec:mesc}
 
 \begin{table}[!htb]
@@ -3175,12 +3239,14 @@ configurations and counts a run only if the unmodified RTL is oracle-clean and a
 mutant violates the specification layer under every parameter set (``flagged''), and the real
 classes are replayed at a lead of 3 or 4 with the channel enable after the counter enable. The
 rate is accepted over flagged. The label is the audit's judgement of the fault from its
-difference against the unmodified source.
+difference against the unmodified source. These are acceptance rates of single-channel traces
+within the trigger region of each class and are not regression escape rates.
 % src: docs/AUDIT_E05.md, Section 4 (preamble); docs/RESULTS_E05.md, Section 3.7.2
 
 \begin{table}[!htb]
 \caption{PWM mutant campaigns: accepted / flagged and rate, as reported by the authoring agent
-(200 configurations, second revision) and as re-measured by the audit (120 fresh
+(200 configurations, second revision, not audited; the row at $X, Y \le 3$ exists in that
+revision only) and as re-measured by the audit (120 fresh
 configurations). ``Contrived'': a state machine, a tuned constant or an injected glitch built
 to fit a window.}
 \label{tab:mut}
@@ -3232,7 +3298,9 @@ the 4 of 7 pin-level traces. In the regions where nothing is compared the compar
 every accepted run. The contrived mutants demonstrate that some RTL reaches the region; they do
 not demonstrate that a natural fault escapes.
 % src: docs/AUDIT_E05.md, Section 4 items 1-3; docs/RESULTS_E05.md, Section 3.7.2 item 1
-The acceptance rates on fresh samples for the qualified master classes lie between 0.69 and 1.0.
+The acceptance rates on fresh samples for four qualified master classes (M-UNOBSERVED,
+M-IGNORED, M-FIRSTACT, M-RESYNC) lie between 0.69 and 1.0; for M-START the audit's figure is 4
+of 7 pin-level traces.
 % src: docs/AUDIT_E05.md, Section 7 item 5
 
 \subsection{No bounded guarantee exists for the escape direction}
@@ -3278,19 +3346,18 @@ again (all reproduce the stored verdict, compare count and requirement ids), re-
 mutants on fresh configurations, constructed 60 escape traces and 30 false-alarm traces from
 fresh simulations of the unmodified RTL, and reproduced four formal stages privately.
 % src: build/audit_e06/rewit.json (157 records; docs/AUDIT_E06.md, Section 1 item 3, states 154 and is uncorrected: docs/FACT_CHECK_LEDGER.md, S-052); docs/AUDIT_E06.md, Section 1 item 3 ( 12 F1 and 18 F2 traces; 60 constructed escape traces; four stages)
-Every claim of this subsection is for the unmodified monitor and scoreboard classes in the
+Every claim of this appendix is for the unmodified monitor and scoreboard classes in the
 reduced replay environment, with the TL-UL agent, the sequences and the base scoreboard stubbed,
 for one pattern on channel~0. None is established in the full bench.
 % src: docs/AUDIT_E06.md, Section 8 (preamble)
 
 \subsection{Components}
-\subsection{Instantiation for PATTGEN}
 \label{sec:pgmethod}
 
-The same components were built for the OpenTitan pattern generator. The oracle is derived from
+The components of Section~\ref{sec:method} were built for the OpenTitan pattern generator. The oracle is derived from
 the documentation of each version separately (the two differ in the level of the outputs after
-completion) and has 20 numbered requirements and twelve silent defaults in its second revision;
-% src: spec_pattgen/requirements.md (REQ ids counted with grep -o 'REQ-[0-9]*' | sort -u); spec_pattgen/silent_defaults.md (S-01..S-12); spec_pattgen/AUDIT_01.md, Section 5
+completion) and has 19 numbered requirements and twelve silent defaults in its second revision;
+% src: spec_pattgen/requirements.md (REQ-01..REQ-19; grep -o 'REQ-[0-9][0-9]*' | sort -u); spec_pattgen/silent_defaults.md (S-01..S-12); spec_pattgen/AUDIT_01.md, Section 5
 a start latency that no sentence bounds is carried as a parameter, and every result is given
 under two settings of it, an open-ended default and an interpreted bound.
 % src: docs/RESULTS_E06.md, Section 3.0 ("Oracle settings")
@@ -3313,7 +3380,8 @@ escape is assigned to one of 56 cells (the requirement group of the oracle's fir
 times the monitor's state on the violating line).
 % src: docs/RESULTS_E06.md, Sections 3.0, 3.3.1
 The scenario is one pattern on channel~0, the first after reset. The register path of this IP
-has one clock, so the scoreboard's lead over a register write is zero.
+has one clock, so by reading the scoreboard's lead over a register write is zero; this is a
+hypothesis for the full bench.
 % src: docs/RESULTS_E06.md, Section 3.0 ("Timing the real bench produces"); harness/replay_pattgen/README.md, Section 5.1
 
 
@@ -3347,9 +3415,10 @@ disabled channel. The oracle under-reports; the effect on the results is conserv
 escapes are missed and none is invented.
 % src: docs/AUDIT_E06.md, Section 6.3
 \end{enumerate}
-Three corrections of the oracle were requested as a result (settling inside the latency
-interval; a wrong level before the enable as a violation; one rule for both intervals), with
-further items on the wording of two requirements. \emph{None has been applied.} The oracle's
+The audit requested two corrections of the oracle as a result (settling inside the latency
+interval; a wrong level before the enable as a violation) and the second revision states a
+third (one rule for both intervals; not audited), with further items on the wording of two
+requirements. \emph{None has been applied.} The oracle's
 second revision, which is the one in use, has no independent audit; the two defects above were
 found by execution in the audit of the experiment and are not a substitute for one:
 this is part of the gap marked under T3 (Section~\ref{sec:threats}).
@@ -3478,8 +3547,8 @@ schedule is specification-clean and accepted, and the real classes accept the mu
 with at least one item compared. In every escape of the audit the compared item is the
 complete expected pattern: the acceptance is compared-and-passed, not vacuous. \emph{The rates
 are single-pattern acceptance rates in regression-range configurations. They are not regression
-escape rates:} a regression test sends 10 to 30 patterns over two channels, and the monitor
-carries state from one pattern to the next.
+escape rates:} the smoke sequence sends 10 to 30 patterns over two channels (other sequences 2
+to 6), and the monitor carries state from one pattern to the next.
 % src: docs/AUDIT_E06.md, Section 4 (conditions; item 1), Section 2.3 item 3, Section 8 ("Claims a paper may not make")
 
 \begin{table}[!htb]
@@ -3487,7 +3556,9 @@ carries state from one pattern to the next.
 under the bounded-latency setting, per 200 configurations (report) and per 100 or 40 fresh
 configurations (audit). ``Second pattern'': fate of the single-pattern escapes among 100
 configurations per version when a second pattern with the same configuration follows on the
-same channel (second revision; replay only; not audited).}
+same channel (second revision; replay only; not audited). The row of the data glitch on the
+last line of a bit slot is a second-revision mutant, not audited. One of the 152 master escapes
+of the early-done mutant is race-dependent and is excluded by the source.}
 \label{tab:pgmut}
 \small
 % src: docs/AUDIT_E06.md, Section 4 (table; items 3, 4, 6); docs/RESULTS_E06.md, Section 3.4.1 (table) and Section 3.4.2 (table and results 2-5);
@@ -3525,8 +3596,8 @@ data inverted while the clock is low & K1 & contrived; \emph{every escape race-d
 
 \paragraph{The race-dependent mutant and its replacement.} The idle-clock mutant implements the reading of the earlgrey documentation
 and is no violation of it, hence its earlgrey zeros; on master with the agent update on line 14
-it yields no escape under the default setting and 5 of 200 (audit: 3 of 100) under the bounded
-setting, a qualification the first revision had omitted. The first revision realised the
+it yields no escape under the default setting and 5 of 200 (second revision, not audited;
+audit: 3 of 100) under the bounded setting, a qualification the first revision had omitted. The first revision realised the
 off-edge data glitch by a mutant that inverts the data pin while the internal clock is low. The
 audit found that this pin then returns to the correct value on the very line of every sampling
 edge, so that by the report's own criterion every one of its escapes is race-dependent (39 of
@@ -3559,7 +3630,8 @@ is untested.
 \subsection{Bounded statements: a corner of the regression range}
 \label{sec:pgbound}
 
-For the false-alarm direction the audit accepted five statements. It reproduced privately one
+For the false-alarm direction the audit accepted four sentences under five labels (G1 and G2
+are the master and earlgrey forms of one sentence; G5 is a statement about the oracle). It reproduced privately one
 closed stage (G4, earlgrey) and one planted-defect control (at the bounds of G2, earlgrey), and
 re-read the stored results of the others. Each is
 about the SystemVerilog checker port composed with the sv2v translation of the unmodified RTL.
@@ -3837,8 +3909,10 @@ in a one- or two-command slice and are not regression escape rates.
 % src: docs/AUDIT_E07.md, Sections 4.2, 4.3
 
 \begin{table}[!htb]
-\caption{SPI Host mutants, master / earlgrey. ``Report'': escapes over violating configurations
-among 200 per version. ``Audit'': the same among 60 fresh configurations per version. ``Later'':
+\caption{SPI Host mutants, master / earlgrey. ``Report'': accepted over violating
+configurations among 200 per version; for the three rows marked class~R or K7b the violation
+holds under a reading that is not forced, and the row is not an escape under each admissible
+reading. ``Audit'': the same among 60 fresh configurations per version. ``Later'':
 escapes of the audit in which a monitored byte is compared at or after the violating line (a
 lower bound). The plausibility label is the audit's.}
 \label{tab:spimut}
@@ -4017,9 +4091,9 @@ repository; that the bounded statement covers more than its corner.
 \end{enumerate}
 
 \paragraph{Not audited.} Revision~2 of the results document adds a measurement of comparisons
-after the violation for the directed classes and 30 replays per class and version with a status
-read (30 of 30 accepted). These postdate the audit and are not audited; the tables above use the
-audit's own measurements of the same kind.
+after the violation for the directed classes and replays with a status read. These postdate the
+audit and are not audited, and their figures are not reported; the tables above use the audit's
+own measurements of the same kind.
 % src: docs/RESULTS_E07.md, header, Section 2 item 11, Section 3.3.1 note 7, Section 3.3.3 (K7a)
 
 
@@ -4126,10 +4200,12 @@ Stimulus in the regression's grammar; needs a faulty design. \\
 % src: docs/AUDIT_E08.md, Section 2 row 1
 2 & Confirmed & As row 1. \\
 % src: docs/AUDIT_E08.md, Section 2 row 2
+% src (row 3, generator): rtl_harness/csrng/run_rtl.py:284-285; docs/FACT_CHECK_LEDGER.md, T-048; docs/AUDIT_E08.md, Sections 2 (row 3), 5.4
 3 & Confirmed with qualification & Every escape, fresh (9, 9) and stored (14, 22), is a stream
 with exactly one Generate; the comparison at or after the violation is a status comparison of a
 later item, not a data comparison. The rate is the share of single-Generate streams of the
-harness generator (0 to 6 commands; the regression's sequence draws up to 20 per interface),
+harness generator (1 to 8 commands per stream; by the audit, the regression's sequence draws up
+to 20 per interface, or 21 with the first),
 not a property of the checker. The regression's end-of-test comparison of the internal state is
 not evaluated by the replay; 1 of 14 and 6 of 22 stored escapes do not end with Uninstantiate
 and leave a diverged state for it (by reading). \\
@@ -4359,16 +4435,18 @@ reproduced; no original sequence class was executed.
 \label{app:prelim}
 
 The tables of this appendix belong to Section~\ref{sec:prelim} and have the standing stated
-there. Table~\ref{tab:app-e09-stages} is the authoring agent's report and is not audited.
+there. Table~\ref{tab:app-e09-stages} gives the stage counts of the first revision of E09; the
+by-requirement summary table of that revision is withdrawn, its metric having been refuted by
+the audit.
 
 \begin{table}[!htb]
-\caption{E09 (not audited): the six definitive PATTGEN stages as reported by the authoring
-agent. ``reg'': both inactive levels 0; ``reg, pol.\ 0'': in addition POLARITY $=0$.
+\caption{E09, first revision: the six PATTGEN stages as reported by the authoring agent (the
+cover counts of the last row are from the stored stage record, which the report misstates). ``reg'': both inactive levels 0; ``reg, pol.\ 0'': in addition POLARITY $=0$.
 Witness columns: escapes accepted by the real classes in the reduced replay environment /
 vacuity witnesses rejected by them / control witnesses / not confirmed.}
 \label{tab:app-e09-stages}
 \small
-% src: docs/RESULTS_E09.md, Section 3.2 (stage table)
+% src: docs/RESULTS_E09.md, Section 3.2 (stage table); results/e09/stages/mx_e_reg_p0.json (n_reached 186, n_unreached 52)
 \begin{tabularx}{\textwidth}{@{}lLrrr@{}}
 \toprule
 Version & Space & Covers reached & Covers unreached & Witnesses \\
@@ -4378,33 +4456,11 @@ master   & reg          & 197 & 41 & 53 / 30 / 2 / 0 \\
 master   & reg, pol.\ 0 & 186 & 52 & 42 / 21 / 2 / 0 \\
 earlgrey & unrestricted & 212 & 26 & 60 / 34 / 2 / 0 \\
 earlgrey & reg          & 199 & 39 & 52 / 24 / 2 / 0 \\
-earlgrey & reg, pol.\ 0 & 187 & 51 & 44 / 25 / 2 / 0 \\
+earlgrey & reg, pol.\ 0 & 186 & 52 & 44 / 25 / 2 / 0 \\
 \bottomrule
 \end{tabularx}
 \end{table}
 
-\begin{table}[!htb]
-\caption{E09 (not audited): requirements with a SOUND base cell, as reported, for both PATTGEN
-versions. A figure is a property of the triple (port, oracle, space).}
-\label{tab:app-e09-cov}
-\small
-% src: docs/RESULTS_E09.md, Section 3.4 (table and note 1)
-\begin{tabularx}{\textwidth}{@{}llrLr@{}}
-\toprule
-Space & Level & In scope & SOUND base cell & ESCAPE base cell \\
-\midrule
-unrestricted & A          & 13 & 0 & 13 \\
-unrestricted & P, PQ, PD  & 10 & 0 & 10 \\
-reg          & A          & 13 & 0 & 13 \\
-reg          & P, PQ      & 10 & 0 & 10 \\
-reg          & PD         & 10 & 2 (the two data requirements; one cell) & 8 \\
-reg, pol.\ 0 & A          & 12 & 0 & 12 \\
-reg, pol.\ 0 & P          & 10 & 0 & 10 \\
-reg, pol.\ 0 & PQ         & 10 & 2 (the same cell) & 8 \\
-reg, pol.\ 0 & PD         & 10 & 2 (the same cell) & 8 \\
-\bottomrule
-\end{tabularx}
-\end{table}
 
 \begin{table}[!htb]
 \caption{Derived PATTGEN checker model: generated and hand-written parts, as counted by the

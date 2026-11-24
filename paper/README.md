@@ -1,33 +1,45 @@
-# paper/: third draft of the project paper
+# paper/: fourth draft of the project paper
 
-Date: 2026-11-24. Status: third draft. It reports four targets (E04 to E08, each as corrected to
-its audit), applies the items of `docs/SELF_REVIEW_02.md` and `docs/FACT_CHECK_LEDGER.md` that
-concern `paper/`, and takes related work and the contribution statement from
-`docs/NOVELTY_SEARCH.md` (revision 2) and `docs/AUDIT_NOVELTY_SEARCH.md`. The first draft was
-audited (`paper/AUDIT_01.md`); the second was fact-checked; this draft is neither audited nor
-fact-checked. Not submitted anywhere. Author: Ayomide Caleb Adekoya, Tapeout Labs.
+Date: 2026-11-24. Status: fourth draft. It applies the corrections of `paper/AUDIT_02.md` (audit
+of the third draft: ready after listed corrections) and states E09 at the ceiling of
+`docs/AUDIT_E09.md`. The fourth draft is not audited. Not submitted anywhere. Author: Ayomide
+Caleb Adekoya, Tapeout Labs.
 
 ## 1. Files
 
 | File | Content |
 |---|---|
-| `main.tex` | The paper: main text, bibliography, seven appendices. |
-| `refs.bib` | Sixteen entries. Only works whose existence and bibliographic data the novelty audit confirmed, with the fields the record holds; eleven entries of the previous draft that the audit did not examine were removed. |
-| `AUDIT_01.md` | Audit of the first draft. Not edited here. |
-| `check_quotes.py` | Checks every `\pquote` against `docs/PRIOR_ART_VERIFIED.md`, `docs/NOVELTY_SEARCH.md` and `docs/AUDIT_NOVELTY_SEARCH.md`; lists every marked gap. Changed in this draft: the two novelty files were added as admitted sources. It counts `\qual` occurrences and does not check that each stating sentence has one. |
-| `main.pdf` | Build output of 2026-11-24. |
+| `main.tex`, `main.pdf` | The full paper: main text, bibliography, seven appendices. |
+| `main_conf.tex`, `main_conf.pdf` | Conference-length version after the cut plan of `AUDIT_02.md`, Section 6.4. Its body is written separately; its appendices are the sections of `main.tex` (method, setup, results per target, audits, preliminary work, threats, related work, planned versus done) and the appendices of `main.tex`, copied by script. Every number of its body occurs in `main.tex` (checked mechanically on numeric tokens). After an edit of `main.tex` the appendix part must be regenerated. |
+| `refs.bib` | Sixteen entries; unchanged in this draft. |
+| `AUDIT_01.md`, `AUDIT_02.md` | Audits of the first and third drafts. Not edited here. |
+| `check_quotes.py` | Checks every `\pquote` against `docs/PRIOR_ART_VERIFIED.md`, `docs/NOVELTY_SEARCH.md` and `docs/AUDIT_NOVELTY_SEARCH.md`; lists every marked gap; counts `\qual`. Changed in this draft: optional file argument; the docstring no longer announces a check the code does not make. It does not test attribution or plain-quoted strings. |
 
 ## 2. Build
 
 ```
 cd paper
-tectonic main.tex            # tectonic 0.16.9; the only TeX engine on the reference workstation
-python3 check_quotes.py      # exit 0: every quotation found; prints the marked gaps
+tectonic main.tex && tectonic main_conf.tex
+python3 check_quotes.py && python3 check_quotes.py main_conf.tex
 ```
 
-Build status on 2026-11-24: succeeds, 71 pages (A4, 11 pt): main text pages 1 to 31,
-references pages 32 to 33, appendices pages 34 to 71 (38 pages). No undefined reference or
-citation, no overfull box. `check_quotes.py`: 17 of 17 quotations found, exit 0; 36 marked gaps.
+Build status on 2026-11-24, tectonic 0.16.9, no undefined reference, no overfull box:
+
+| File | Pages | Main text | References | Appendices | `check_quotes.py` |
+|---|---|---|---|---|---|
+| `main.pdf` | 72 | 1 to 32 | 33 | 34 to 72 (39 pages) | 17 of 17 quotations, exit 0; 35 marked gaps |
+| `main_conf.pdf` | 75 | 1 to 10 | 11 | 12 to 75 (64 pages) | 16 of 16 quotations, exit 0; 33 marked gaps |
+
+## 2a. Corrections of `paper/AUDIT_02.md`, Section 9: state
+
+Applied: items 1 to 18, 20 to 34, 36 to 39, and of item 35 the reference targets, the empty
+subsection, the heading and the CSRNG generator wording. Item 19 (benchmark instance counts):
+the counts are omitted, since `bench/STATUS.md` (commit `2b183ec`) now states 55 of 55 validated
+by the author and the audit is in progress. Item 15 (E10): stated as work in progress without
+numbers. Item 40: partly (see `check_quotes.py` above). Not done: Section 5.3, item 3 of the
+audit (labels and tables that are never referenced); the title (Section 6.5; the owner's
+decision). The late-enable finding carries `\qualshort` or `\qual` in each sentence the audit
+lists (D1 to D8); the five sentences the audit rules compliant by context are unchanged.
 
 ## 3. Structure
 
@@ -39,7 +51,7 @@ citation, no overfull box. `check_quotes.py`: 17 of 17 quotations found, exit 0;
 | 4 Experimental setup | Four IPs at two commits; slices table; port validation; tools; scale; cost |
 | 5 Results | Scope of every result (stated once); consolidated cross-target table; PWM; PATTGEN; SPI Host; CSRNG; upstream report |
 | 6 What the audits changed | Verdict counts of the five audits; kinds of overstatement; what the step protects against and what it does not |
-| 7 Preliminary work | Soundness matrix (E09, unaudited); derived checker model; mutant-corpus pilot; ScoreboardBench |
+| 7 Preliminary work | Soundness matrix (E09, audited once; audit not reviewed); derived checker model; first mutant-corpus pilot; ScoreboardBench |
 | 8 Threats to validity | T0 to T11 |
 | 9 Related work | From the novelty record; terminology; limits of the search |
 | 10 Planned versus done; 11 Conclusion; Artifact statement | |
@@ -63,62 +75,22 @@ verified quotation, in a paraphrase of the prior art ("new stimulus") and in "ne
 expected pattern"); "all", "every" and "never" where the source states the counted or bounded
 universal, in method rules, or in quotations.
 
-## 5. Scale of the stored data, as measured
+## 5. Scale
 
-Measured on tracked files at commit `2577408`. File counts and bytes are an inventory, not a
-measure of evidence, and the paper says so.
-
-```
-$ git ls-tree -r -l 2577408 results/ | awk '{split($5,a,"/"); n[a[2]]++; s[a[2]]+=$4; N++; S+=$4} END {for (k in n) print k, n[k], s[k]; print "TOTAL", N, S}'
-$ for d in e07 e08; do find results/$d -name '*.txt' -print0 | xargs -0 grep -l '^---' | wc -l; done
-```
-
-| Directory | Files | Bytes | Trace files (`.txt` with a `---` line) |
-|---|---|---|---|
-| E01 (four top-level files) | 4 | 58 459 | 0 |
-| E02 (`e02_late_enable.json`, `e02_traces/`) | 199 | 604 051 | 198 |
-| `e03` | 5 | 3 892 | 3 |
-| `e04` | 199 | 3 585 039 | 86 |
-| `e05` | 155 | 538 920 | 93 |
-| `e06` | 669 | 3 893 276 | 579 |
-| `e07` | 208 | 64 188 841 | 174 |
-| `e08` | 491 | 16 251 419 | 299 |
-| `e09` | 542 | 2 388 086 | not counted |
-| `extraction` | 21 | 1 916 275 | 0 |
-| `scale_pilot` | 7 | 210 050 | 0 |
-| `nightly` | 1 | 39 876 | 0 |
-| Total | 2501 | 93 678 184 | 1432 for E02 to E08 |
-| Audited experiments (E04 to E08) | 1722 | 88 457 495 | |
-| The rest | 779 | 5 220 689 | |
-
-The trace counts of E02 to E06 were measured at `b5c917d` for the previous draft and those
-directories hold the same number of files now; E07 and E08 were counted in the working tree.
+The paper states scale as targets, versions, mechanisms, mutants and stored trace files (1432 for
+E02 to E08: 198, 3, 86, 93, 579, 174, 299; files with the `---` separator line under `results/`).
+File counts and bytes of `results/` are no longer printed (`AUDIT_02.md`, Section 4.7, item 2).
 
 ## 6. Marked gaps
 
-`python3 check_quotes.py`, 2026-11-24: 36 `\todo` entries. Several subjects appear in the text
-and again in the table of Section 10 or in Section 7. By subject, 20 distinct gaps:
-
-| Subject | Gaps |
-|---|---|
-| Full-bench reproduction (dvsim) | 19, 26 |
-| Re-audit of second revisions and of the oracle revisions in use | 5, 20, 23 |
-| Audit of E09 | 6, 12, 24 |
-| Synthesizable back end of the derived model (E10) | 7, 13 |
-| Corrected rerun of the corpus pilot | 8, 14, 25 |
-| Audit of the expanded benchmark | 9, 15, 29 |
-| Agent evaluation | 10, 16, 30 |
-| Human baseline | 11, 17, 31 |
-| Human expert review | 18, 28 (and part of 5) |
-| Mutation baseline | 21, 27 |
-| Large-scale campaign | 22 |
-| Maintainers' response upstream | 4 |
-| Blink and heartbeat queries over all gaps (PWM) | 36 |
-| E01: stored triage output; rerun on oracle revision 2 | 34, 35 |
-| Records and reproducibility | sv2v in the image (1); SymbiYosys commit (2); cost and memory (3); setup script (32); archived release (33) |
-
-Stated in prose and not as a `\todo`: one work ("Beyond Mutation Coverage") read as an abstract
-only; the ACM Digital Library, Google Scholar and DBLP not searched.
+`python3 check_quotes.py`: 35 `\todo` entries in `main.tex` (33 in `main_conf.tex`). By subject:
+full-bench (dvsim) reproduction; re-audit of second revisions and of the oracle revisions in
+use; corrected E09 with a pre-registered grid; synthesizable back end (E10); rerun of the corpus
+pilot; audit of the expanded benchmark; agent evaluation; human baseline; human expert review;
+mutation baseline; large-scale campaign; maintainers' response upstream; PWM blink and heartbeat
+queries over all gaps; E01 (stored triage output; rerun on oracle revision 2); records and
+reproducibility (sv2v in the image; SymbiYosys commit for E03 and E08; cost and memory; setup
+script; archived release).
 
 ## 7. Claims of the results documents that the paper does not carry
 
@@ -136,7 +108,7 @@ only; the ACM Digital Library, Google Scholar and DBLP not searched.
 | 10 | Values that the fact check found wrong and that the documents still carry: 14 template substitutions (17), 154 re-executed witnesses (157), 3 min 55 s (3 min 54 s), E02 gaps "14, 15, 18, 19, 22, 23" (2 to 15, 18, 19, 22, 23) | E02, E03, audit of E02, audit of E06 | Corrected from the data |
 | 11 | Second-revision material: C2 trigger rule and its 3500 runs; C2 at period 4; `m_restart`; `pda_glitch`; second-pattern survival; SPI Host and CSRNG follow-up measurements | E04 to E08 rev. 2 | Reported as not audited, or omitted; not used for a verdict |
 | 12 | Mutant rates as regression escape rates | E06, E07, E08 | Not carried: single-pattern or single-stream acceptance rates |
-| 13 | E09: any SOUND or ESCAPE cell as a result; any PWM statement | `docs/RESULTS_E09.md` | Reported as the authoring agent's unaudited report |
+| 13 | E09: the by-requirement summary metric; a sound cell stated for the real classes, for a requirement as a whole or without "default waveform"; sub-spaces "fixed in advance"; any PWM statement | `docs/RESULTS_E09.md` | Only the justified sentences of `docs/AUDIT_E09.md`, Section 11.4 |
 | 14 | Extraction: unrestricted agreement with the real classes; fault classes "eliminated"; effort per IP; "derived mechanically" without the hand-written line counts | `docs/EXTRACTION_STUDY.md` | Agreement stated as refuted in general; line counts in the same sentence |
 | 15 | Corpus pilot: a single headline escape rate; "1,852 generated mutants" (1,830 generated and 22 planted); "0 false alarms in 96"; the comparison with the prior-art mutant study; throughput projections | `docs/RESULTS_SCALE_PILOT.md` | Rates only as a table under several denominators; the rest not carried |
 | 16 | Pilot audit: "ten corrections" (commit subject) | git log | The audit file lists twelve; the file is followed |

@@ -1,18 +1,21 @@
 #!/usr/bin/env python3
-"""Checks on paper/main.tex. Standard library only.
+"""Checks on paper/main.tex (or the file given as argument). Standard library only.
 
   python3 paper/check_quotes.py
 
 1. Every \\pquote{...} (a quotation from another paper) occurs verbatim, up to whitespace, in
    docs/PRIOR_ART_VERIFIED.md, docs/NOVELTY_SEARCH.md or docs/AUDIT_NOVELTY_SEARCH.md.
 2. Lists every \\todo{...} gap.
-3. Every sentence containing 'uvm_fatal' together with 'legal' or 'false alarm' in the abstract,
-   Section 5.2 statement and conclusion is accompanied by \\qual (reported for manual reading).
+3. Prints the number of occurrences of \\qual and \\qualshort (a count only; that each sentence
+   stating the late-enable finding carries one is checked by hand).
+An optional argument names another file of paper/ (python3 paper/check_quotes.py main_conf.tex).
+The script tests that a quoted string occurs in one of the three records, not its attribution.
 Exit status 1 if a quotation is not found.
 """
 import pathlib, re, sys
 HERE = pathlib.Path(__file__).resolve().parent
-tex = (HERE / "main.tex").read_text()
+SRC = sys.argv[1] if len(sys.argv) > 1 else "main.tex"   # e.g. main_conf.tex
+tex = (HERE / SRC).read_text()
 tex = tex[tex.index("\\begin{document}"):]          # macros are defined in the preamble; check the body only
 # Admitted sources of quotations: the verified record of arXiv:2611.26588, and the verified quotations of
 # the novelty record and of its audit.
