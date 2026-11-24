@@ -7,8 +7,8 @@ schema with passed = false, reward 0, exit status 0 or 2, and no traceback.
 import json, os, pathlib, subprocess, sys, tempfile
 HERE = pathlib.Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
-INST = ["f1-pwm-eg-plain", "f1-pattgen-master-any", "f2-pwm-master-plain", "f2-pattgen-eg-any", "f3-pwm-eg-plain-x1", "f3-pattgen-master-reg",
-        "f4-pwm-master-late-enable", "f5-pwm-master-plain", "f6-pattgen-master-period", "f7-pwm-master-gap-p2", "f7-pattgen-eg-pred-inactive"]
+INST = ["f1-pattgen-master-any", "f1-pattgen-eg-pre-enable", "f2-pwm-master-plain", "f2-pwm-master-blink", "f2-pattgen-eg-any", "f3-pattgen-master-reg",
+        "f5-pwm-master-plain", "f5-pattgen-eg-a", "f6-pattgen-master-deadcheck", "f7-pwm-master-gap-p2", "f7-pattgen-eg-pred-inactive"]
 deep = "[" * 100000 + "]" * 100000
 CASES = {"empty directory": {}, "manifest not JSON": {"manifest.json": "{nope", "answers.json": "{nope"},
          "manifest is a list": {"manifest.json": "[]", "answers.json": "[]"}, "manifest deeply nested": {"manifest.json": deep, "answers.json": deep},

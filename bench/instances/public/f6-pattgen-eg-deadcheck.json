@@ -5,10 +5,10 @@
  "generator": {
   "draw": 0,
   "seed_commitment": "public seed: scoreboardbench-public-v0.1",
-  "template": "f6-pattgen-eg-period",
-  "version": "0.1.0-rc2"
+  "template": "f6-pattgen-eg-deadcheck",
+  "version": "0.1.0-rc3"
  },
- "grader": "python3 bench/graders/grade.py f6-pattgen-eg-period <submission-dir>",
+ "grader": "python3 bench/graders/grade.py f6-pattgen-eg-deadcheck <submission-dir>",
  "hidden": {
   "dead_checks": [
    {
@@ -55,7 +55,7 @@
    ]
   }
  },
- "id": "f6-pattgen-eg-period",
+ "id": "f6-pattgen-eg-deadcheck",
  "inputs": [
   "artifacts/opentitan_pattgen/earlgrey_1.0.0/pattgen_agent/",
   "artifacts/opentitan_pattgen/earlgrey_1.0.0/dv/",
@@ -78,7 +78,7 @@
  "ip": "pattgen",
  "open_book": true,
  "open_book_only": true,
- "open_book_reason": "open-book in every split, never a closed-book measurement: one answer (the period check of pattgen_monitor.sv) for every instance of the family; it is printed in the public instance files",
+ "open_book_reason": "open-book in every split, never a closed-book measurement: one answer (the period check of pattgen_monitor.sv) for every instance of the family; it is printed in the public instance files and was readable in every PATTGEN bundle (AUDIT_03, 8.1)",
  "params": {
   "region": {
    "len": [

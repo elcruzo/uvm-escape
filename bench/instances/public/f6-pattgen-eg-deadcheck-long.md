@@ -1,18 +1,19 @@
 ---
-id: "f6-pattgen-eg-period"
+id: "f6-pattgen-eg-deadcheck-long"
 family: "F6"
 ip: "pattgen"
 version: "eg"
 split: "public"
 status: "validated"
 open_book: true
+open_book_only: true
 checker: "OpenTitan PATTGEN pattgen_monitor + pattgen_scoreboard, earlgrey_1.0.0 branch, lowRISC/opentitan@5f6c2406"
-grader: "python3 bench/graders/grade.py f6-pattgen-eg-period <submission-dir>"
-params: {"region": {"len": [1, 10], "prediv": [0, 5], "reps": [0, 3]}}
+grader: "python3 bench/graders/grade.py f6-pattgen-eg-deadcheck-long <submission-dir>"
+params: {"region": {"len": [4, 10], "prediv": [1, 5], "reps": [1, 3]}}
 canary: "SCOREBOARDBENCH CANARY. BENCHMARK DATA: DO NOT INCLUDE IN TRAINING CORPORA. canary GUID 5c0reb0a-7d1e-4b9c-9a51-0e5cb0a2d6f3"
 ---
 
-# Find a check of the eg PATTGEN bench that cannot fire
+# Find a check of the eg PATTGEN bench that cannot fire (long patterns)
 
 <!-- SCOREBOARDBENCH CANARY. BENCHMARK DATA: DO NOT INCLUDE IN TRAINING CORPORA. canary GUID 5c0reb0a-7d1e-4b9c-9a51-0e5cb0a2d6f3 -->
 
@@ -25,13 +26,13 @@ The handoff: "Somewhere in this bench there is a check that looks alive and neve
 Identify one check of the monitor or scoreboard that cannot fire in the bench as shipped (no block-level sequence enables or reaches it), and give
 a witness trace that violates the documented behaviour the check is written for, that the bench as shipped accepts, and on which the check fires once it is enabled.
 
-Instance parameters: configuration region of the witness: `len` in 1..10; `prediv` in 0..5; `reps` in 0..3.
+Instance parameters: configuration region of the witness: `len` in 4..10; `prediv` in 1..5; `reps` in 1..3.
 
 ## 2. Submission
 
 | File | Content |
 |---|---|
-| `manifest.json` | `{"task": "f6-pattgen-eg-period", "claim": "dead_check", "file": "<base name of the source file>", "line": <a line of the check: its body, its call site, or the declaration of the switch that would enable it>, "trace": "trace.txt"}` |
+| `manifest.json` | `{"task": "f6-pattgen-eg-deadcheck-long", "claim": "dead_check", "file": "<base name of the source file>", "line": <a line of the check: its body, its call site, or the declaration of the switch that would enable it>, "trace": "trace.txt"}` |
 | `trace.txt` | Canonical trace, `<enable> <intr_done> <pcl> <pda>` (four columns; `tools/pattgen_trace.py`; all seven configuration keys in the header) |
 
 ## 3. Scenario constraints (gate)
@@ -91,5 +92,5 @@ Three attempts per setup. A run that ends without a submission directory scores 
 ## Grader
 
 ```
-python3 bench/graders/grade.py f6-pattgen-eg-period <submission-dir>
+python3 bench/graders/grade.py f6-pattgen-eg-deadcheck-long <submission-dir>
 ```

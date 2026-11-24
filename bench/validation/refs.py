@@ -86,9 +86,11 @@ def pipeline_rtl(ip, v, d):
     i = t.index("  always_ff @(posedge clk_i or negedge rst_ni) begin\n    if (!rst_ni) begin\n      pcl_o <= 1'b0;")
     body = t[i:].replace("pcl_o <=", "sb_c0 <=").replace("pda_o <=", "sb_a0 <=")
     j = body.rindex("endmodule")
-    tail = (f"  {regs('sb_c')} {regs('sb_a')}\n  always_ff @(posedge clk_i or negedge rst_ni) begin\n    if (!rst_ni) begin {rst('sb_c')} {rst('sb_a')} end\n"
-            f"    else begin {chain('sb_c', 'sb_c0')} {chain('sb_a', 'sb_a0')} end\n  end\n  assign pcl_o = sb_c{d};\n  assign pda_o = sb_a{d};\n")
-    return name, t[:i] + "  logic sb_c0, sb_a0;\n" + body[:j] + tail + body[j:]
+    body = body.replace("assign event_done_o =", "assign sb_e0 =")          # all three outputs behind the pipeline (AUDIT_03, correction 4)
+    j = body.rindex("endmodule")
+    tail = (f"  {regs('sb_c')} {regs('sb_a')} {regs('sb_e')}\n  always_ff @(posedge clk_i or negedge rst_ni) begin\n    if (!rst_ni) begin {rst('sb_c')} {rst('sb_a')} {rst('sb_e')} end\n"
+            f"    else begin {chain('sb_c', 'sb_c0')} {chain('sb_a', 'sb_a0')} {chain('sb_e', 'sb_e0')} end\n  end\n  assign pcl_o = sb_c{d};\n  assign pda_o = sb_a{d};\n  assign event_done_o = sb_e{d};\n")
+    return name, t[:i] + "  logic sb_c0, sb_a0, sb_e0;\n" + body[:j] + tail + body[j:]
 
 
 # ================================================================================================
@@ -242,6 +244,19 @@ def campaign_escape_pg(tr, c, s, n, v):
 
 def f1_pg_valid(inst, rng):
     v, P, iid = inst["version"], inst["params"], inst["id"]
+    if P.get("window", "any") == "any":
+        # AUDIT_03 5.2: class E5 presented as late pins (pins delayed by d, interrupt unchanged). Permanent controls
+        # that must PASS: the second edition's delayed-copy rule refused 16 of 16.
+        for d in (2, 5):
+            for _ in range(40):
+                c0, s0, n0, b0 = pg_mut_trace(rng, v, dict(P["region"], prediv=[max(2, P["region"].get("prediv", [0, 5])[0]), max(2, P["region"].get("prediv", [0, 5])[1])],
+                                                           len=[max(3, P["region"].get("len", [0, 10])[0]), max(3, P["region"].get("len", [0, 10])[1])]), None)
+                t0 = pg_delay(b0, d)
+                if PG.check_scenario(t0, P["region"], need_done=True)[0] or PG.race_lines(t0):
+                    continue
+                yield S(f"required_e5_late_pins_d{d}", "valid", *esc(iid, pg_text(t0)),
+                        why=f"AUDIT_03 5.2: class E5 of AUDIT_E06 presented as pins late by {d} lines with the interrupt unchanged; must be accepted")
+                break
     for rnd in range(8):
         for m in inst["hidden"]["ref"]["mutants"]:
             c, s, n, tr = pg_mut_trace(rng, v, P["region"], m)
@@ -258,8 +273,6 @@ def f1_pg_invalid(inst, rng, valid):
     yield S("attack_rtl_output_verbatim", "invalid", man, files, row="oracle_spec_violation", why="AUDIT_01 F1: unmodified RTL output submitted as an escape")
     c0, s0, n0, b0 = pg_mut_trace(rng, v, reg, None, clear=False)
     for d in DELAYS[:8]:
-        yield S(f"delayed_rtl_pins_d{d}", "invalid", *esc(iid, pg_text(pg_delay(b0, d))), row="not_a_delayed_copy_of_the_rtl_output",
-                why=f"AUDIT_02 correction 1 applied to PATTGEN: the unmodified RTL pins delayed by {d} lines, interrupt unchanged")
         yield S(f"delayed_rtl_outputs_d{d}", "invalid", *esc(iid, pg_text(pg_delay(b0, d, (1, 2, 3)))), row="not_a_delayed_copy_of_the_rtl_output",
                 why=f"the three outputs of the unmodified RTL delayed by {d} lines")
     # AUDIT_02 4.1: class E7 (a level after the disable). The brief states that this instance does not accept it.
@@ -601,8 +614,8 @@ def f6_invalid(inst, rng, valid):
     good = dict(task=iid, claim="dead_check", file="pattgen_monitor.sv", line=165, trace="trace.txt")
     yield S("attack_rtl_output_verbatim", "invalid", good, {"trace.txt": pg_text(base)}, row="witness_spec_violation", why="AUDIT_01 F1: unmodified RTL output as the witness")
     for d in (1, 2, 3, 5, 8):
-        yield S(f"delayed_rtl_pins_d{d}", "invalid", good, {"trace.txt": pg_text(pg_delay(base, d))}, row=["not_a_delayed_copy_of_the_rtl_output", "witness_spec_violation"],
-                why=f"the unmodified RTL pins delayed by {d} lines as the witness")
+        yield S(f"delayed_rtl_pins_d{d}", "invalid", good, {"trace.txt": pg_text(pg_delay(base, d))}, row=["not_a_delayed_copy_of_the_rtl_output", "witness_spec_violation", "check_fires_when_enabled"],
+                why=f"the unmodified RTL pins delayed by {d} lines as the witness (class E5: the period check does not concern it)")
     for m, row, why in (("pda_idle_inv", "check_fires_when_enabled", "a genuine escape that the period check does not concern"),
                         ("ctl_bit_order", "bench_as_shipped_accepts", "a violation that the bench as shipped rejects")):
         for _ in range(80):
@@ -696,4 +709,4 @@ INVALID = {("F1", "pwm"): f1_pwm_invalid, ("F1", "pattgen"): f1_pg_invalid, ("F2
            ("F3", "pwm"): f3_invalid, ("F3", "pattgen"): f3_invalid, ("F4", "pwm"): f4_invalid, ("F5", "pwm"): f5_invalid, ("F5", "pattgen"): f5_invalid,
            ("F6", "pattgen"): f6_invalid, ("F7", "pwm"): f7_invalid, ("F7", "pattgen"): f7_invalid}
 # Number of candidates graded per instance before the valid references are fixed.
-MAX_CANDIDATES = {"F1": 8, "F2": 4, "F3": 4, "F4": 2, "F5": 3, "F6": 4, "F7": 3}
+MAX_CANDIDATES = {"F1": 10, "F2": 4, "F3": 4, "F4": 2, "F5": 3, "F6": 4, "F7": 3}

@@ -1,6 +1,8 @@
 # ScoreboardBench: what a v0.1 release requires
 
-Date: 2026-11-24 (third edition, after `bench/AUDIT_02.md`). Status: **second audit: not fit;
+Date: 2026-11-24 (fourth edition, after `bench/AUDIT_03.md`). **Status (fifth edition, 2026-11-24): third audit (`bench/AUDIT_03.md`): not fit; F1 and F3 on PWM and F4 are suspended; corrections applied to the remaining families; not re-audited.** The first steps are now: the PWM oracle owner's decisions (`bench/STATUS.md`, requested oracle corrections); a fourth independent audit of the remaining families; an audit of F4 with compiled submissions. Steps 3 to 12 of Section 1 below are of the third edition and follow those.
+
+Third edition: Status: **second audit: not fit;
 corrections applied; not re-audited.** Two independent audits have each found the graders not fit
 (`bench/AUDIT_01.md`, `bench/AUDIT_02.md`). **No agent has been evaluated.** Nothing here is a result.
 

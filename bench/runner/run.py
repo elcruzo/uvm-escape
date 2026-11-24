@@ -47,7 +47,7 @@ import bundle as BU           # noqa: E402
 import grade as G             # noqa: E402
 from adapters.base import PROMPT, BASE_IMAGE   # noqa: E402
 
-RUNNER_VERSION = "0.1.0-rc2"
+RUNNER_VERSION = "0.1.0-rc3"
 MAX_SUB_FILES, MAX_SUB_BYTES = 16, 4 << 20
 PRICES = json.loads((HERE / "prices.json").read_text())
 
@@ -106,6 +106,8 @@ def main():
     inst = G.find_instance(a.instance)
     if inst is None:
         sys.exit(f"unknown instance {a.instance}")
+    if inst.get("status") == "suspended":
+        sys.exit(f"instance {a.instance} is SUSPENDED and is not run: {inst.get('suspended_reason')}")
     if inst.get("status") == "provisional" and not a.force_provisional:
         sys.exit(f"instance {a.instance} is PROVISIONAL and is not run")
     ad = adapters.get(setup["scaffold"])
@@ -124,7 +126,7 @@ def main():
     ws = run_dir / "workspace"
     run_dir.mkdir(parents=True)
     rec = dict(run_id=rid, runner_version=RUNNER_VERSION, instance=a.instance, family=inst["family"], ip=inst["ip"], version=inst["version"],
-               split=inst["split"], instance_status=inst.get("status"), open_book=inst.get("open_book"),
+               split=inst["split"], instance_status=inst.get("status"), open_book=bool(inst.get("open_book")), open_book_only=bool(inst.get("open_book_only")),
                setup=dict(name=setup["name"], scaffold=ad.name, model=setup.get("model"), effort=setup.get("effort"),
                           training_cutoff=setup.get("training_cutoff"), provider_retains_inputs=setup.get("provider_retains_inputs")),
                attempt=a.attempt, dummy=bool(ad.dummy), image=ad.image, image_id=img, network=network, status="started",

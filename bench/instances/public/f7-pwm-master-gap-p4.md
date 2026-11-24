@@ -6,6 +6,7 @@ version: "master"
 split: "public"
 status: "validated"
 open_book: true
+open_book_only: true
 checker: "OpenTitan PWM pwm_monitor + pwm_scoreboard, master, lowRISC/opentitan@d19cc6e4"
 grader: "python3 bench/graders/grade.py f7-pwm-master-gap-p4 <submission-dir>"
 params: {"cfg": {"dc_a": 32768, "dc_resn": 1}, "cntr_en_at": 12, "gap_max": 34, "gap_min": 1, "kind": "first_gap", "leads": [3, 4]}

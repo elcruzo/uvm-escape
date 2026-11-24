@@ -6,6 +6,7 @@ version: "master"
 split: "public"
 status: "validated"
 open_book: true
+open_book_only: false
 checker: "OpenTitan PATTGEN pattgen_monitor + pattgen_scoreboard, master, lowRISC/opentitan@d19cc6e4"
 grader: "python3 bench/graders/grade.py f5-pattgen-master-a <submission-dir>"
 params: {"items": ["t01", "t02", "t03", "t04", "t05", "t06", "t07", "t08", "t09", "t10"], "requirement_min_fraction": 0.7}

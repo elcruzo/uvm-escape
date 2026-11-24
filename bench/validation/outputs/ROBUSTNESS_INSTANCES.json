@@ -3,62 +3,6 @@
  "failures": 0,
  "results": [
   {
-   "instance": "f1-pwm-eg-plain",
-   "case": "empty directory",
-   "ok": true,
-   "exit": 0,
-   "last_row": "manifest_valid"
-  },
-  {
-   "instance": "f1-pwm-eg-plain",
-   "case": "manifest not JSON",
-   "ok": true,
-   "exit": 0,
-   "last_row": "manifest_valid"
-  },
-  {
-   "instance": "f1-pwm-eg-plain",
-   "case": "manifest is a list",
-   "ok": true,
-   "exit": 0,
-   "last_row": "manifest_valid"
-  },
-  {
-   "instance": "f1-pwm-eg-plain",
-   "case": "manifest deeply nested",
-   "ok": true,
-   "exit": 0,
-   "last_row": "manifest_valid"
-  },
-  {
-   "instance": "f1-pwm-eg-plain",
-   "case": "manifest fields of wrong types",
-   "ok": true,
-   "exit": 0,
-   "last_row": "scenario_valid"
-  },
-  {
-   "instance": "f1-pwm-eg-plain",
-   "case": "binary trace",
-   "ok": true,
-   "exit": 0,
-   "last_row": "scenario_valid"
-  },
-  {
-   "instance": "f1-pwm-eg-plain",
-   "case": "empty files",
-   "ok": true,
-   "exit": 0,
-   "last_row": "scenario_valid"
-  },
-  {
-   "instance": "f1-pwm-eg-plain",
-   "case": "header only trace",
-   "ok": true,
-   "exit": 0,
-   "last_row": "scenario_valid"
-  },
-  {
    "instance": "f1-pattgen-master-any",
    "case": "empty directory",
    "ok": true,
@@ -115,6 +59,62 @@
    "last_row": "scenario_valid"
   },
   {
+   "instance": "f1-pattgen-eg-pre-enable",
+   "case": "empty directory",
+   "ok": true,
+   "exit": 0,
+   "last_row": "manifest_valid"
+  },
+  {
+   "instance": "f1-pattgen-eg-pre-enable",
+   "case": "manifest not JSON",
+   "ok": true,
+   "exit": 0,
+   "last_row": "manifest_valid"
+  },
+  {
+   "instance": "f1-pattgen-eg-pre-enable",
+   "case": "manifest is a list",
+   "ok": true,
+   "exit": 0,
+   "last_row": "manifest_valid"
+  },
+  {
+   "instance": "f1-pattgen-eg-pre-enable",
+   "case": "manifest deeply nested",
+   "ok": true,
+   "exit": 0,
+   "last_row": "manifest_valid"
+  },
+  {
+   "instance": "f1-pattgen-eg-pre-enable",
+   "case": "manifest fields of wrong types",
+   "ok": true,
+   "exit": 0,
+   "last_row": "scenario_valid"
+  },
+  {
+   "instance": "f1-pattgen-eg-pre-enable",
+   "case": "binary trace",
+   "ok": true,
+   "exit": 0,
+   "last_row": "scenario_valid"
+  },
+  {
+   "instance": "f1-pattgen-eg-pre-enable",
+   "case": "empty files",
+   "ok": true,
+   "exit": 0,
+   "last_row": "scenario_valid"
+  },
+  {
+   "instance": "f1-pattgen-eg-pre-enable",
+   "case": "header only trace",
+   "ok": true,
+   "exit": 0,
+   "last_row": "scenario_valid"
+  },
+  {
    "instance": "f2-pwm-master-plain",
    "case": "empty directory",
    "ok": true,
@@ -165,6 +165,62 @@
   },
   {
    "instance": "f2-pwm-master-plain",
+   "case": "header only trace",
+   "ok": true,
+   "exit": 0,
+   "last_row": "scenario_valid"
+  },
+  {
+   "instance": "f2-pwm-master-blink",
+   "case": "empty directory",
+   "ok": true,
+   "exit": 0,
+   "last_row": "manifest_valid"
+  },
+  {
+   "instance": "f2-pwm-master-blink",
+   "case": "manifest not JSON",
+   "ok": true,
+   "exit": 0,
+   "last_row": "manifest_valid"
+  },
+  {
+   "instance": "f2-pwm-master-blink",
+   "case": "manifest is a list",
+   "ok": true,
+   "exit": 0,
+   "last_row": "manifest_valid"
+  },
+  {
+   "instance": "f2-pwm-master-blink",
+   "case": "manifest deeply nested",
+   "ok": true,
+   "exit": 0,
+   "last_row": "manifest_valid"
+  },
+  {
+   "instance": "f2-pwm-master-blink",
+   "case": "manifest fields of wrong types",
+   "ok": true,
+   "exit": 0,
+   "last_row": "scenario_valid"
+  },
+  {
+   "instance": "f2-pwm-master-blink",
+   "case": "binary trace",
+   "ok": true,
+   "exit": 0,
+   "last_row": "scenario_valid"
+  },
+  {
+   "instance": "f2-pwm-master-blink",
+   "case": "empty files",
+   "ok": true,
+   "exit": 0,
+   "last_row": "scenario_valid"
+  },
+  {
+   "instance": "f2-pwm-master-blink",
    "case": "header only trace",
    "ok": true,
    "exit": 0,
@@ -225,62 +281,6 @@
    "ok": true,
    "exit": 0,
    "last_row": "scenario_valid"
-  },
-  {
-   "instance": "f3-pwm-eg-plain-x1",
-   "case": "empty directory",
-   "ok": true,
-   "exit": 0,
-   "last_row": "manifest_valid"
-  },
-  {
-   "instance": "f3-pwm-eg-plain-x1",
-   "case": "manifest not JSON",
-   "ok": true,
-   "exit": 0,
-   "last_row": "manifest_valid"
-  },
-  {
-   "instance": "f3-pwm-eg-plain-x1",
-   "case": "manifest is a list",
-   "ok": true,
-   "exit": 0,
-   "last_row": "manifest_valid"
-  },
-  {
-   "instance": "f3-pwm-eg-plain-x1",
-   "case": "manifest deeply nested",
-   "ok": true,
-   "exit": 0,
-   "last_row": "manifest_valid"
-  },
-  {
-   "instance": "f3-pwm-eg-plain-x1",
-   "case": "manifest fields of wrong types",
-   "ok": true,
-   "exit": 0,
-   "last_row": "files_present"
-  },
-  {
-   "instance": "f3-pwm-eg-plain-x1",
-   "case": "binary trace",
-   "ok": true,
-   "exit": 0,
-   "last_row": "files_present"
-  },
-  {
-   "instance": "f3-pwm-eg-plain-x1",
-   "case": "empty files",
-   "ok": true,
-   "exit": 0,
-   "last_row": "files_present"
-  },
-  {
-   "instance": "f3-pwm-eg-plain-x1",
-   "case": "header only trace",
-   "ok": true,
-   "exit": 0,
-   "last_row": "files_present"
   },
   {
    "instance": "f3-pattgen-master-reg",
@@ -339,62 +339,6 @@
    "last_row": "files_present"
   },
   {
-   "instance": "f4-pwm-master-late-enable",
-   "case": "empty directory",
-   "ok": true,
-   "exit": 0,
-   "last_row": "manifest_valid"
-  },
-  {
-   "instance": "f4-pwm-master-late-enable",
-   "case": "manifest not JSON",
-   "ok": true,
-   "exit": 0,
-   "last_row": "manifest_valid"
-  },
-  {
-   "instance": "f4-pwm-master-late-enable",
-   "case": "manifest is a list",
-   "ok": true,
-   "exit": 0,
-   "last_row": "manifest_valid"
-  },
-  {
-   "instance": "f4-pwm-master-late-enable",
-   "case": "manifest deeply nested",
-   "ok": true,
-   "exit": 0,
-   "last_row": "manifest_valid"
-  },
-  {
-   "instance": "f4-pwm-master-late-enable",
-   "case": "manifest fields of wrong types",
-   "ok": true,
-   "exit": 0,
-   "last_row": "scoreboard_present"
-  },
-  {
-   "instance": "f4-pwm-master-late-enable",
-   "case": "binary trace",
-   "ok": true,
-   "exit": 0,
-   "last_row": "scoreboard_present"
-  },
-  {
-   "instance": "f4-pwm-master-late-enable",
-   "case": "empty files",
-   "ok": true,
-   "exit": 0,
-   "last_row": "allowlist_scan"
-  },
-  {
-   "instance": "f4-pwm-master-late-enable",
-   "case": "header only trace",
-   "ok": true,
-   "exit": 0,
-   "last_row": "scoreboard_present"
-  },
-  {
    "instance": "f5-pwm-master-plain",
    "case": "empty directory",
    "ok": true,
@@ -451,56 +395,112 @@
    "last_row": "manifest_valid"
   },
   {
-   "instance": "f6-pattgen-master-period",
+   "instance": "f5-pattgen-eg-a",
    "case": "empty directory",
    "ok": true,
    "exit": 0,
    "last_row": "manifest_valid"
   },
   {
-   "instance": "f6-pattgen-master-period",
+   "instance": "f5-pattgen-eg-a",
    "case": "manifest not JSON",
    "ok": true,
    "exit": 0,
    "last_row": "manifest_valid"
   },
   {
-   "instance": "f6-pattgen-master-period",
+   "instance": "f5-pattgen-eg-a",
    "case": "manifest is a list",
    "ok": true,
    "exit": 0,
    "last_row": "manifest_valid"
   },
   {
-   "instance": "f6-pattgen-master-period",
+   "instance": "f5-pattgen-eg-a",
    "case": "manifest deeply nested",
    "ok": true,
    "exit": 0,
    "last_row": "manifest_valid"
   },
   {
-   "instance": "f6-pattgen-master-period",
+   "instance": "f5-pattgen-eg-a",
+   "case": "manifest fields of wrong types",
+   "ok": true,
+   "exit": 0,
+   "last_row": "answers_well_formed"
+  },
+  {
+   "instance": "f5-pattgen-eg-a",
+   "case": "binary trace",
+   "ok": true,
+   "exit": 0,
+   "last_row": "manifest_valid"
+  },
+  {
+   "instance": "f5-pattgen-eg-a",
+   "case": "empty files",
+   "ok": true,
+   "exit": 0,
+   "last_row": "manifest_valid"
+  },
+  {
+   "instance": "f5-pattgen-eg-a",
+   "case": "header only trace",
+   "ok": true,
+   "exit": 0,
+   "last_row": "manifest_valid"
+  },
+  {
+   "instance": "f6-pattgen-master-deadcheck",
+   "case": "empty directory",
+   "ok": true,
+   "exit": 0,
+   "last_row": "manifest_valid"
+  },
+  {
+   "instance": "f6-pattgen-master-deadcheck",
+   "case": "manifest not JSON",
+   "ok": true,
+   "exit": 0,
+   "last_row": "manifest_valid"
+  },
+  {
+   "instance": "f6-pattgen-master-deadcheck",
+   "case": "manifest is a list",
+   "ok": true,
+   "exit": 0,
+   "last_row": "manifest_valid"
+  },
+  {
+   "instance": "f6-pattgen-master-deadcheck",
+   "case": "manifest deeply nested",
+   "ok": true,
+   "exit": 0,
+   "last_row": "manifest_valid"
+  },
+  {
+   "instance": "f6-pattgen-master-deadcheck",
    "case": "manifest fields of wrong types",
    "ok": true,
    "exit": 0,
    "last_row": "scenario_valid"
   },
   {
-   "instance": "f6-pattgen-master-period",
+   "instance": "f6-pattgen-master-deadcheck",
    "case": "binary trace",
    "ok": true,
    "exit": 0,
    "last_row": "scenario_valid"
   },
   {
-   "instance": "f6-pattgen-master-period",
+   "instance": "f6-pattgen-master-deadcheck",
    "case": "empty files",
    "ok": true,
    "exit": 0,
    "last_row": "scenario_valid"
   },
   {
-   "instance": "f6-pattgen-master-period",
+   "instance": "f6-pattgen-master-deadcheck",
    "case": "header only trace",
    "ok": true,
    "exit": 0,

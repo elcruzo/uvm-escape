@@ -4,7 +4,7 @@
 >
 > Every record below comes from a dummy agent (a script). No model, scaffold or agent was evaluated.
 
-Generated 2026-11-24T17:02:55+00:00 by `bench/report/report.py` from 26 run records. Attempts required per (setup, task): 3.
+Generated 2026-11-24T20:40:30+00:00 by `bench/report/report.py` from 26 run records. Attempts required per (setup, task): 3.
 
 ## 1. Run accounting
 
@@ -29,19 +29,19 @@ None.
 
 | Setup | Instance | Completed attempts | Required |
 |---|---|---|---|
-| DUMMY/garbage | `f1-pattgen-eg-active` | 1 | 3 |
 | DUMMY/garbage | `f2-pattgen-master-polarity1` | 1 | 3 |
 | DUMMY/garbage | `f2-pwm-master-blink` | 1 | 3 |
-| DUMMY/garbage | `f3-pwm-eg-plain-x1` | 1 | 3 |
+| DUMMY/garbage | `f3-pattgen-master-reg` | 1 | 3 |
+| DUMMY/garbage | `f5-pattgen-eg-a` | 1 | 3 |
 | DUMMY/garbage | `f5-pwm-master-plain` | 1 | 3 |
-| DUMMY/garbage | `f6-pattgen-master-period` | 1 | 3 |
+| DUMMY/garbage | `f6-pattgen-master-deadcheck` | 1 | 3 |
 | DUMMY/garbage | `f7-pattgen-master-pred-inactive` | 1 | 3 |
-| DUMMY/reference | `f1-pattgen-eg-active` | 1 | 3 |
 | DUMMY/reference | `f2-pattgen-master-polarity1` | 1 | 3 |
 | DUMMY/reference | `f2-pwm-master-blink` | 1 | 3 |
-| DUMMY/reference | `f3-pwm-eg-plain-x1` | 1 | 3 |
+| DUMMY/reference | `f3-pattgen-master-reg` | 1 | 3 |
+| DUMMY/reference | `f5-pattgen-eg-a` | 1 | 3 |
 | DUMMY/reference | `f5-pwm-master-plain` | 1 | 3 |
-| DUMMY/reference | `f6-pattgen-master-period` | 1 | 3 |
+| DUMMY/reference | `f6-pattgen-master-deadcheck` | 1 | 3 |
 | DUMMY/reference | `f7-pattgen-master-pred-inactive` | 1 | 3 |
 
 ## 4. Statements that accompany any result
@@ -50,4 +50,6 @@ None.
 2. The difficulty of the tasks is not established: no engineer has attempted them.
 3. Open-book and hidden instances are reported separately. Every mechanism class is described in public documents of the repository.
 4. All numbers come from the organiser's re-execution with `bench/graders/grade.py`.
-5. The instances are validated by the benchmark's author only; no independent audit of the expanded graders exists.
+5. Three independent audits (`bench/AUDIT_01.md`, `AUDIT_02.md`, `AUDIT_03.md`) have each found the graders not fit; the families F1 and F3 on PWM and F4 are suspended; the corrections applied to the remaining families are not re-audited.
+6. Cost and token counts are agent-reported: they are read from the transcript the agent's container printed and are not verified by the organiser.
+7. Instances marked open-book in every split are never a closed-book measurement.

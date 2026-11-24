@@ -537,7 +537,7 @@ def find_instance(iid):
     if not isinstance(iid, str) or not re.fullmatch(r"[a-z0-9-]{1,80}", iid):
         return None
     hid = pathlib.Path(os.environ.get("SB_HIDDEN_DIR") or (BENCH / ".hidden"))
-    for d in (BENCH / "instances/public", BENCH / "instances/provisional", hid / "instances"):
+    for d in (BENCH / "instances/public", BENCH / "instances/suspended", BENCH / "instances/provisional", hid / "instances"):
         p = d / f"{iid}.json"
         if p.is_file():
             try:
@@ -562,6 +562,8 @@ def grade_instance(inst, sub):
         if not OPTS["force_provisional"]:
             return refusal(iid, "instance_active", why, notes), False
         notes.insert(0, "PROVISIONAL INSTANCE graded with --force-provisional: not a benchmark result. " + why)
+    elif st == "suspended":
+        return refusal(iid, "instance_active", f"instance {iid} is SUSPENDED: {inst.get('suspended_reason')}", notes), False
     elif st not in ("validated", "unvalidated"):
         return refusal(iid, "instance_active", f"instance {iid} has status {st!r}", notes), False
     rows = Rows()

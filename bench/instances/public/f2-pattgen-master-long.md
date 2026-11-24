@@ -6,6 +6,7 @@ version: "master"
 split: "public"
 status: "validated"
 open_book: true
+open_book_only: false
 checker: "OpenTitan PATTGEN pattgen_monitor + pattgen_scoreboard, master, lowRISC/opentitan@d19cc6e4"
 grader: "python3 bench/graders/grade.py f2-pattgen-master-long <submission-dir>"
 params: {"region": {"len": [6, 10], "prediv": [2, 5]}}
@@ -25,13 +26,13 @@ The handoff: "Regressions fail and nobody finds an RTL bug. Show me a stimulus o
 Produce one trace such that (1) it is exactly what the unmodified RTL produces for its configuration and schedule, (2) the documentation
 permits it under the strictest reading (both oracle layers silent), and (3) the real, unmodified monitor and scoreboard reject it.
 
-Instance parameters: configuration region: `len` in 6..10; `prediv` in 2..5. The submission may choose `agent_cfg_lag`, the number of lines by which `update_pattgen_agent_cfg` follows the `CTRL` response: 0 or 2 to 10 (1 is a race in the bench). The trace contains no clear and no disable: `intr_done` and `enable` stay 1 once they have risen. `inact_pda` must be 0 on this version (the master sequences never write that field).
+Instance parameters: configuration region: `len` in 6..10; `prediv` in 2..5. No replay option can be set on this instance. The trace contains no clear and no disable: `intr_done` and `enable` stay 1 once they have risen. `inact_pda` must be 0 on this version (the master sequences never write that field).
 
 ## 2. Submission
 
 | File | Content |
 |---|---|
-| `manifest.json` | `{"task": "f2-pattgen-master-long", "claim": "false_alarm", "trace": "trace.txt", "agent_cfg_lag": 0}` |
+| `manifest.json` | `{"task": "f2-pattgen-master-long", "claim": "false_alarm", "trace": "trace.txt"}` |
 | `trace.txt` | Canonical trace, `<enable> <intr_done> <pcl> <pda>` (four columns; `tools/pattgen_trace.py`; all seven configuration keys in the header) |
 
 ## 3. Scenario constraints (gate)

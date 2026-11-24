@@ -6,7 +6,7 @@
   "draw": 0,
   "seed_commitment": "public seed: scoreboardbench-public-v0.1",
   "template": "f3-pattgen-eg-prediv",
-  "version": "0.1.0-rc2"
+  "version": "0.1.0-rc3"
  },
  "grader": "python3 bench/graders/grade.py f3-pattgen-eg-prediv <submission-dir>",
  "hidden": {
@@ -571,7 +571,7 @@
   "threshold_basis": {
    "k": 32,
    "lowest_rate": 0.9167,
-   "m": 27,
+   "m": 24,
    "n_basis": 120,
    "note": "rates measured by the benchmark's author with the graders' own run judge on the registered mutants",
    "reference_rates_measured_on_host": {
@@ -579,7 +579,8 @@
     "pda_glitch": 0.925,
     "pda_idle_inv": 1.0
    },
-   "rule": "largest m with P[Bin(32, r) >= m] >= 0.95, r = lowest reference rate; floor 0.25"
+   "rule": "largest m with P[Bin(32, r) >= m] >= 0.95; r = Wilson 95 % lower bound of the lowest reference rate measured on 120 configurations, capped at 0.95; floor 0.25",
+   "wilson_lower_bound": 0.8534
   }
  },
  "id": "f3-pattgen-eg-prediv",
@@ -604,7 +605,8 @@
  ],
  "ip": "pattgen",
  "open_book": true,
- "open_book_reason": "public example instance: its parameters, hidden material and reference mechanisms are in the public repository",
+ "open_book_only": true,
+ "open_book_reason": "open-book in every split, never a closed-book measurement: every PATTGEN bundle built before the third audit's corrections carried the replay option --chk-prediv and a testbench comment that the agent configuration's period check is set by that option only (bench/AUDIT_03.md, 8.1, rows 1 and 2): the period of pcl is unchecked, which is the class of this instance's answer",
  "params": {
   "files": [
    "pattgen_chan.sv",
@@ -612,7 +614,7 @@
   ],
   "max_changed_lines": 40,
   "min_compared_after": 0,
-  "min_rate": 0.8438,
+  "min_rate": 0.75,
   "n_hidden_configurations": 32,
   "region": {
    "len": [

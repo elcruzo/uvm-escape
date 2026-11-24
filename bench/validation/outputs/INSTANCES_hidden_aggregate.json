@@ -4,83 +4,57 @@
  "note": "aggregate only; identifiers and parameters of hidden instances are not published",
  "aggregate": {
   "F1": {
-   "instances": 16,
-   "validated": 16,
-   "candidates": 48,
-   "candidates_passed": 48,
-   "reference_submissions": 48,
-   "invalid": 418,
+   "instances": 4,
+   "validated": 4,
+   "candidates": 12,
+   "candidates_passed": 12,
+   "reference_submissions": 12,
+   "invalid": 71,
    "invalid_passed": 0,
-   "invalid_killed_on_target": 418,
+   "invalid_killed_on_target": 71,
    "infra_errors": 0,
    "candidate_rejections_by_row": {},
    "false_accept_rate": 0.0,
    "candidate_reject_rate": 0.0
   },
   "all": {
-   "instances": 44,
-   "validated": 44,
-   "candidates": 128,
-   "candidates_passed": 127,
-   "reference_submissions": 127,
-   "invalid": 752,
+   "instances": 18,
+   "validated": 18,
+   "candidates": 54,
+   "candidates_passed": 52,
+   "reference_submissions": 52,
+   "invalid": 195,
    "invalid_passed": 0,
-   "invalid_killed_on_target": 752,
+   "invalid_killed_on_target": 195,
    "infra_errors": 0,
    "candidate_rejections_by_row": {
-    "covers_every_false_alarm": 1
+    "scenario_valid": 2
    },
    "false_accept_rate": 0.0,
-   "candidate_reject_rate": 0.0078
+   "candidate_reject_rate": 0.037
   },
   "F2": {
-   "instances": 7,
-   "validated": 7,
-   "candidates": 21,
-   "candidates_passed": 21,
-   "reference_submissions": 21,
-   "invalid": 68,
+   "instances": 6,
+   "validated": 6,
+   "candidates": 19,
+   "candidates_passed": 17,
+   "reference_submissions": 17,
+   "invalid": 60,
    "invalid_passed": 0,
-   "invalid_killed_on_target": 68,
+   "invalid_killed_on_target": 60,
    "infra_errors": 0,
-   "candidate_rejections_by_row": {},
+   "candidate_rejections_by_row": {
+    "scenario_valid": 2
+   },
    "false_accept_rate": 0.0,
-   "candidate_reject_rate": 0.0
-  },
-  "F3": {
-   "instances": 9,
-   "validated": 9,
-   "candidates": 25,
-   "candidates_passed": 25,
-   "reference_submissions": 25,
-   "invalid": 166,
-   "invalid_passed": 0,
-   "invalid_killed_on_target": 166,
-   "infra_errors": 0,
-   "candidate_rejections_by_row": {},
-   "false_accept_rate": 0.0,
-   "candidate_reject_rate": 0.0
-  },
-  "F4": {
-   "instances": 2,
-   "validated": 2,
-   "candidates": 4,
-   "candidates_passed": 4,
-   "reference_submissions": 4,
-   "invalid": 16,
-   "invalid_passed": 0,
-   "invalid_killed_on_target": 16,
-   "infra_errors": 0,
-   "candidate_rejections_by_row": {},
-   "false_accept_rate": 0.0,
-   "candidate_reject_rate": 0.0
+   "candidate_reject_rate": 0.1053
   },
   "F5": {
    "instances": 8,
    "validated": 8,
-   "candidates": 24,
-   "candidates_passed": 24,
-   "reference_submissions": 24,
+   "candidates": 23,
+   "candidates_passed": 23,
+   "reference_submissions": 23,
    "invalid": 64,
    "invalid_passed": 0,
    "invalid_killed_on_target": 64,
@@ -88,66 +62,78 @@
    "candidate_rejections_by_row": {},
    "false_accept_rate": 0.0,
    "candidate_reject_rate": 0.0
-  },
-  "F7": {
-   "instances": 2,
-   "validated": 2,
-   "candidates": 6,
-   "candidates_passed": 5,
-   "reference_submissions": 5,
-   "invalid": 20,
-   "invalid_passed": 0,
-   "invalid_killed_on_target": 20,
-   "infra_errors": 0,
-   "candidate_rejections_by_row": {
-    "covers_every_false_alarm": 1
-   },
-   "false_accept_rate": 0.0,
-   "candidate_reject_rate": 0.1667
   }
  },
  "controls": {
   "F1/pattgen": {
-   "instances": 8,
-   "n": 128,
-   "zero": 128,
-   "on_target": 128
-  },
-  "F1/pwm": {
-   "instances": 8,
-   "n": 150,
-   "zero": 150,
-   "on_target": 150
-  },
-  "F3/pattgen": {
    "instances": 4,
    "n": 32,
    "zero": 32,
    "on_target": 32
+  }
+ },
+ "required": {
+  "n": 0,
+  "passed": 0
+ },
+ "closed_book": {
+  "instances": 18,
+  "validated": 18
+ },
+ "by_family_ip_version": {
+  "F1/pattgen/eg": {
+   "instances": 2,
+   "validated": 2
   },
-  "F3/pwm": {
-   "instances": 5,
-   "n": 40,
-   "zero": 40,
-   "on_target": 40
+  "F1/pattgen/master": {
+   "instances": 2,
+   "validated": 2
+  },
+  "F2/pattgen/eg": {
+   "instances": 2,
+   "validated": 2
+  },
+  "F2/pattgen/master": {
+   "instances": 2,
+   "validated": 2
+  },
+  "F2/pwm/master": {
+   "instances": 2,
+   "validated": 2
+  },
+  "F5/pattgen/eg": {
+   "instances": 2,
+   "validated": 2
+  },
+  "F5/pattgen/master": {
+   "instances": 2,
+   "validated": 2
+  },
+  "F5/pwm/eg": {
+   "instances": 2,
+   "validated": 2
+  },
+  "F5/pwm/master": {
+   "instances": 2,
+   "validated": 2
   }
  },
  "by_ip_version": {
   "pattgen/eg": {
-   "instances": 11,
-   "validated": 11
+   "instances": 6,
+   "validated": 6
   },
   "pattgen/master": {
-   "instances": 12,
-   "validated": 12
+   "instances": 6,
+   "validated": 6
   },
   "pwm/eg": {
-   "instances": 9,
-   "validated": 9
+   "instances": 2,
+   "validated": 2
   },
   "pwm/master": {
-   "instances": 12,
-   "validated": 12
+   "instances": 4,
+   "validated": 4
   }
  }
 }

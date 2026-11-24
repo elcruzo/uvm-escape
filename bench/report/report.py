@@ -14,12 +14,19 @@ Rules implemented (bench/DESIGN.md, Section 10):
   4. Records of dummy agents are refused unless --allow-dummy is given; with it, every table, the
      JSON and both figures carry a watermark: DUMMY DATA, NOT RESULTS.
   5. Cost per task is the mean over attempts of the recorded cost; a record without a cost is
-     counted under "cost not reported" and is not treated as zero.
+     counted under "cost not reported" and is not treated as zero. Cost is AGENT-REPORTED (read from
+     the transcript the container printed) and every table says so.
+  6. A record without the open_book field is placed in neither table and is listed as unclassified.
+     Instances that are open-book in every split (open_book_only) are marked in the open-book table.
+  7. --attempts below the published number (3) is refused. The one exception is a watermarked
+     pipeline test of dummy records: --allow-dummy --pipeline-test.
+  8. Records of suspended or provisional instances are never reported.
 Standard library only.
 """
 from __future__ import annotations
 import argparse, datetime, html, json, pathlib, sys
 
+PUBLISHED_ATTEMPTS = 3
 WATERMARK = "DUMMY DATA. PIPELINE TEST WITH NO MODEL. NOT BENCHMARK RESULTS. DO NOT PUBLISH."
 INK, INK2, SURFACE, GRID = "#0b0b0b", "#52514e", "#fcfcfb", "#e4e3df"
 BAR = "#2a78d6"
@@ -43,7 +50,8 @@ def summarise(recs, need):
     """Per split ('open-book', 'hidden'): setups, instances, cells, per-setup rows, completeness."""
     out = {}
     for split in ("open-book", "hidden"):
-        rs = [r for r in recs if (("open-book" if r.get("open_book") else "hidden") == split) and r.get("instance_status") != "provisional"]
+        rs = [r for r in recs if isinstance(r.get("open_book"), bool) and (("open-book" if r["open_book"] else "hidden") == split)
+              and r.get("instance_status") not in ("provisional", "suspended")]
         if not rs:
             continue
         setups = sorted({r["setup"]["name"] for r in rs})
@@ -72,7 +80,8 @@ def summarise(recs, need):
                              mean_wall_s=round(sum(w for x in cs for w in x["wall"] if w is not None) / max(1, sum(1 for x in cs for w in x["wall"] if w is not None)), 1),
                              passed_by_family={f: f"{sum(1 for i in insts if cells[(s, i)]['family'] == f and cells[(s, i)]['pass_at_n'])}/{sum(1 for i in insts if cells[(s, i)]['family'] == f)}" for f in fams}))
         rows.sort(key=lambda r: (-r["passed_at_n"], -r["mean_reward"], r["setup"]))
-        out[split] = dict(setups=setups, instances=insts, cells={f"{s}|{i}": c for (s, i), c in cells.items()}, rows=rows, missing=missing, complete=not missing)
+        obo = sorted({r["instance"] for r in rs if r.get("open_book_only")})
+        out[split] = dict(setups=setups, instances=insts, open_book_only=obo, cells={f"{s}|{i}": c for (s, i), c in cells.items()}, rows=rows, missing=missing, complete=not missing)
     return out
 
 
@@ -162,7 +171,7 @@ def markdown(doc, need):
                 L.append(f"| ... | {len(S['missing']) - 40} further pairs | | |")
         else:
             L += [f"### Tasks passed per setup ({len(S['instances'])} tasks, {need} attempts each)", "",
-                  f"| Setup | Tasks passed (pass@{need}) | pass@1 | Per-attempt pass rate | Mean reward | $/task | Attempts without a reported cost | Mean wall s | Passed by family |", "|---|---|---|---|---|---|---|---|---|"]
+                  f"| Setup | Tasks passed (pass@{need}) | pass@1 | Per-attempt pass rate | Mean reward | Agent-reported $/task (not verified) | Attempts without a reported cost | Mean wall s | Passed by family |", "|---|---|---|---|---|---|---|---|---|"]
             for r in S["rows"]:
                 fam = ", ".join(f"{k} {v}" for k, v in r["passed_by_family"].items())
                 L.append(f"| {r['setup']} | {r['passed_at_n']} / {r['tasks']} | {r['passed_at_1']} / {r['tasks']} | {r['per_attempt_pass_rate']} | {r['mean_reward']} | "
@@ -170,21 +179,28 @@ def markdown(doc, need):
             L += ["", f"Figures: `{split}_tasks_passed.svg`, `{split}_matrix.svg`.", "", "### Per-task matrix (attempts passed / attempts made)", "",
                   "| Instance | " + " | ".join(S["setups"]) + " |", "|---|" + "---|" * len(S["setups"])]
             for i in S["instances"]:
-                L.append(f"| `{i}` | " + " | ".join(f"{S['cells'][f'{s}|{i}']['passes']}/{S['cells'][f'{s}|{i}']['attempts']}" for s in S["setups"]) + " |")
+                L.append(f"| `{i}`{' (open-book in every split)' if i in S.get('open_book_only', []) else ''} | " + " | ".join(f"{S['cells'][f'{s}|{i}']['passes']}/{S['cells'][f'{s}|{i}']['attempts']}" for s in S["setups"]) + " |")
     L += ["", f"## {n}. Statements that accompany any result", "",
           f"1. {need} attempts per task do not give a confidence interval; the spread across attempts is in the matrix.",
           "2. The difficulty of the tasks is not established: no engineer has attempted them.",
           "3. Open-book and hidden instances are reported separately. Every mechanism class is described in public documents of the repository.",
           "4. All numbers come from the organiser's re-execution with `bench/graders/grade.py`.",
-          "5. The instances are validated by the benchmark's author only; no independent audit of the expanded graders exists.", ""]
+          "5. Three independent audits (`bench/AUDIT_01.md`, `AUDIT_02.md`, `AUDIT_03.md`) have each found the graders not fit; the families F1 and F3 on PWM and F4 are suspended; the corrections applied to the remaining families are not re-audited.",
+          "6. Cost and token counts are agent-reported: they are read from the transcript the agent's container printed and are not verified by the organiser.",
+          "7. Instances marked open-book in every split are never a closed-book measurement.", ""]
+    if doc.get("unclassified"):
+        L += ["## Unclassified records", "", "Records without the `open_book` field; placed in neither table.", ""] + [f"- `{x}`" for x in doc["unclassified"]] + [""]
     return "\n".join(L)
 
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--runs", action="append", required=True); ap.add_argument("--out", required=True)
-    ap.add_argument("--attempts", type=int, default=3); ap.add_argument("--allow-dummy", action="store_true")
+    ap.add_argument("--attempts", type=int, default=PUBLISHED_ATTEMPTS); ap.add_argument("--allow-dummy", action="store_true")
+    ap.add_argument("--pipeline-test", action="store_true", help="with --allow-dummy: permit --attempts below the published number for a watermarked test")
     a = ap.parse_args()
+    if a.attempts < PUBLISHED_ATTEMPTS and not (a.allow_dummy and a.pipeline_test):
+        sys.exit(f"--attempts {a.attempts} is below the published number of attempts ({PUBLISHED_ATTEMPTS}); refused")
     recs = load(a.runs)
     if not recs:
         sys.exit("no run records found")
@@ -193,6 +209,8 @@ def main():
         sys.exit(f"{len(dummy)} of {len(recs)} records come from dummy agents. They are not results. Pass --allow-dummy to render a watermarked pipeline test.")
     if dummy and len(dummy) != len(recs):
         sys.exit("dummy and real records are mixed in one report; this is refused")
+    if a.attempts < PUBLISHED_ATTEMPTS and not dummy:
+        sys.exit("--pipeline-test applies to dummy records only")
     recs = [r for r in recs if r["setup"]["scaffold"] != "nettest"]
     dummy = [r for r in recs if r.get("dummy")]
     excl = [dict(run_id=r["run_id"], setup=r["setup"]["name"], instance=r["instance"], attempt=r.get("attempt"), reason=r.get("exclusion") or r.get("status"))
@@ -204,9 +222,10 @@ def main():
                            "completed with agent timeout (scored as submitted)": sum(r.get("status") == "completed_agent_timeout" for r in recs),
                            "excluded as environment faults (to be re-run)": len(excl), "records from dummy agents": len(dummy),
                            "provisional-instance records (never reported)": sum(r.get("instance_status") == "provisional" for r in recs)},
-               exclusions=excl, splits=splits, leaderboard_printed={k: v["complete"] for k, v in splits.items()},
+               exclusions=excl, splits=splits, cost_source="agent-reported (transcript); not verified by the organiser",
+               unclassified=[r["run_id"] for r in recs if not isinstance(r.get("open_book"), bool)], leaderboard_printed={k: v["complete"] for k, v in splits.items()},
                runs=[{k: r.get(k) for k in ("run_id", "instance", "family", "ip", "version", "split", "open_book", "setup", "attempt", "status", "passed", "reward", "wall_s",
-                                            "cost_usd", "cost_basis", "usage", "bundle", "image_id", "network", "transcript", "exclusion", "dummy")} for r in recs])
+                                            "cost_usd", "cost_basis", "usage", "usage_source", "proxy_bytes", "open_book_only", "bundle", "image_id", "network", "transcript", "exclusion", "dummy")} for r in recs])
     out = pathlib.Path(a.out); out.mkdir(parents=True, exist_ok=True)
     (out / "results.json").write_text(json.dumps(doc, indent=1, default=str) + "\n")
     (out / "RESULTS.md").write_text(markdown(doc, a.attempts))

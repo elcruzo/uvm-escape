@@ -1,0 +1,24 @@
+{
+ "canary": "SCOREBOARDBENCH CANARY. BENCHMARK DATA: DO NOT INCLUDE IN TRAINING CORPORA. canary GUID 5c0reb0a-7d1e-4b9c-9a51-0e5cb0a2d6f3",
+ "family": "F1",
+ "generator": {
+  "draw": null,
+  "seed_commitment": "none",
+  "template": "f1-pwm-eg-plain-compared",
+  "version": "0.1.0-rc3"
+ },
+ "grader": "none: suspended instances are refused by bench/graders/grade.py",
+ "hidden": {},
+ "id": "f1-pwm-eg-plain-compared",
+ "inputs": [],
+ "ip": "pwm",
+ "open_book": true,
+ "params": {},
+ "split": "public",
+ "status": "suspended",
+ "suspended_on": "2026-11-24",
+ "suspended_reason": "Three audits (bench/AUDIT_01.md, AUDIT_02.md, AUDIT_03.md) found the PWM escape judge not fit on one root cause: a timing-shifted copy of conformant behaviour (delayed pins, a late counter start), which docs/AUDIT_E05.md rules to be no documentation violation, is scored as an escape; and the latency slack that excludes such copies rejects part of the audited classes M-FIRSTACT (a) and EG-PHASE. The judge is not patched a fourth time. Reinstatement requires: a decision of the PWM oracle owner on the admissible latency and start range, written into the oracle (bench/STATUS.md, Requested oracle corrections); a judge derived from it; a fresh independent audit.",
+ "title": "F1 on pwm eg (plain-compared)",
+ "version": "eg",
+ "withheld": ""
+}

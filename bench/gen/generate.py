@@ -29,7 +29,7 @@ import briefs as BR                         # noqa: E402
 
 PUBLIC_SEED = b"scoreboardbench-public-v0.1"
 SECRET = BENCH / ".secret_seed"
-GENERATOR_VERSION = "0.1.0-rc2"
+GENERATOR_VERSION = "0.1.0-rc3"
 
 
 def hidden_dir():
@@ -124,6 +124,16 @@ def main():
     for tpl in tpls:
         key = f"{tpl[0]}-{tpl[1]}-{tpl[2]}-{tpl[3]}".lower()
         if (a.only and a.only not in key) or (fams and tpl[0] not in fams):
+            continue
+        if (tpl[0], tpl[1]) in TP.SUSPENDED:
+            if a.split == "public":
+                inst = dict(id=key, family=tpl[0], ip=tpl[1], version=tpl[2], split="public", status="suspended", title=f"{tpl[0]} on {tpl[1]} {tpl[2]} ({tpl[3]})",
+                            suspended_reason=TP.SUSPENDED[(tpl[0], tpl[1])], suspended_on="2026-11-24", params={}, hidden={}, canary=CANARY, open_book=True,
+                            inputs=[], withheld="", grader="none: suspended instances are refused by bench/graders/grade.py",
+                            generator=dict(version=GENERATOR_VERSION, template=key, draw=None, seed_commitment="none"))
+                (BENCH / "instances/suspended").mkdir(parents=True, exist_ok=True)
+                (BENCH / "instances/suspended" / f"{key}.json").write_text(json.dumps(inst, indent=1, sort_keys=True) + "\n")
+                print(f"suspended {key}", flush=True)
             continue
         if a.split == "hidden" and key in TP.OPEN_BOOK_ONLY:
             print(f"not drawn into the hidden split: {key} ({TP.OPEN_BOOK_ONLY[key][:70]}...)", flush=True)

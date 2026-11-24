@@ -6,6 +6,7 @@ version: "master"
 split: "public"
 status: "validated"
 open_book: true
+open_book_only: false
 checker: "OpenTitan PWM pwm_monitor + pwm_scoreboard, master, lowRISC/opentitan@d19cc6e4"
 grader: "python3 bench/graders/grade.py f2-pwm-master-blink <submission-dir>"
 params: {"max_gap": 14, "region": {"mode": ["blink"], "period": [2, 2]}}

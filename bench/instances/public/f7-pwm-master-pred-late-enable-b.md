@@ -6,6 +6,7 @@ version: "master"
 split: "public"
 status: "validated"
 open_book: true
+open_book_only: true
 checker: "OpenTitan PWM pwm_monitor + pwm_scoreboard, master, lowRISC/opentitan@d19cc6e4"
 grader: "python3 bench/graders/grade.py f7-pwm-master-pred-late-enable-b <submission-dir>"
 params: {"kind": "predicate", "min_specificity": 0.8965, "n_hidden_samples": 140, "scope": {"clk_div": [0, 0], "dc_resn": [0, 2], "mode": ["plain"], "note": "one PWM_EN write after CNTR_EN; scoreboard leads 3 or 4"}, "variables": ["P", "G", "lead_cfg", "lead_en", "cntr_en_at", "clk_div", "dc_resn", "invert", "phase_delay", "dc_a", "duty_beats", "phase_beats"]}

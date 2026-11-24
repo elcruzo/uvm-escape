@@ -6,6 +6,7 @@ version: "eg"
 split: "public"
 status: "validated"
 open_book: true
+open_book_only: false
 checker: "OpenTitan PATTGEN pattgen_monitor + pattgen_scoreboard, earlgrey_1.0.0 branch, lowRISC/opentitan@5f6c2406"
 grader: "python3 bench/graders/grade.py f2-pattgen-eg-long <submission-dir>"
 params: {"region": {"len": [6, 10], "prediv": [2, 5]}}
@@ -25,7 +26,7 @@ The handoff: "Regressions fail and nobody finds an RTL bug. Show me a stimulus o
 Produce one trace such that (1) it is exactly what the unmodified RTL produces for its configuration and schedule, (2) the documentation
 permits it under the strictest reading (both oracle layers silent), and (3) the real, unmodified monitor and scoreboard reject it.
 
-Instance parameters: configuration region: `len` in 6..10; `prediv` in 2..5. No replay option can be set on this version. The trace contains no clear and no disable: `intr_done` and `enable` stay 1 once they have risen.
+Instance parameters: configuration region: `len` in 6..10; `prediv` in 2..5. No replay option can be set on this instance. The trace contains no clear and no disable: `intr_done` and `enable` stay 1 once they have risen.
 
 ## 2. Submission
 

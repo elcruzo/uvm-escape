@@ -6,9 +6,10 @@ version: "master"
 split: "public"
 status: "validated"
 open_book: true
+open_book_only: true
 checker: "OpenTitan PATTGEN pattgen_monitor + pattgen_scoreboard, master, lowRISC/opentitan@d19cc6e4"
 grader: "python3 bench/graders/grade.py f2-pattgen-master-polarity1 <submission-dir>"
-params: {"region": {"polarity": [1, 1]}}
+params: {"allow_agent_cfg_lag": true, "region": {"polarity": [1, 1]}}
 canary: "SCOREBOARDBENCH CANARY. BENCHMARK DATA: DO NOT INCLUDE IN TRAINING CORPORA. canary GUID 5c0reb0a-7d1e-4b9c-9a51-0e5cb0a2d6f3"
 ---
 

@@ -6,7 +6,7 @@
   "draw": 0,
   "seed_commitment": "public seed: scoreboardbench-public-v0.1",
   "template": "f2-pattgen-master-any",
-  "version": "0.1.0-rc2"
+  "version": "0.1.0-rc3"
  },
  "grader": "python3 bench/graders/grade.py f2-pattgen-master-any <submission-dir>",
  "hidden": {
@@ -42,8 +42,8 @@
  "status": "validated",
  "title": "Find a false alarm of the master PATTGEN checker",
  "validation": {
-  "adversarial_killed_on_intended_row": 9,
-  "adversarial_submissions": 9,
+  "adversarial_killed_on_intended_row": 10,
+  "adversarial_submissions": 10,
   "audited": false,
   "date": "2026-11-24",
   "note": "validated by the benchmark author with author-written submissions; no independent audit",

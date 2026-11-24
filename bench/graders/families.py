@@ -176,8 +176,9 @@ def f2_pattgen(inst, sub, rows, opts):
     why, info = PG.check_scenario(tr, P.get("region"), need_done=True, allow_clear=False)
     lag = man.get("agent_cfg_lag", 0)
     lag = as_int(lag) if as_int(lag) is not None else lag
-    if why is None and not (is_int(lag) and lag in PG.AGENT_LAGS[v]):
-        why = f"agent_cfg_lag must be one of {PG.AGENT_LAGS[v]} for this checker version (lag 1 is a race in the bench)"
+    lags = PG.AGENT_LAGS[v] if P.get("allow_agent_cfg_lag") else [0]
+    if why is None and not (is_int(lag) and lag in lags):
+        why = f"agent_cfg_lag must be one of {lags} on this instance"
     if why is None and v == "master" and tr.cfg["inact_pda"] != 0:
         why = "INACTIVE_LEVEL_PDA = 1 is excluded on master: the master sequence never writes that field (AUDIT_E06, F1 qualification (d))"
     if not rows.add("scenario_valid", why is None, why or dict(info, agent_cfg_lag=lag), gate=True):
@@ -337,6 +338,8 @@ def f3(inst, sub, rows, opts):
         return
     cfgs = H["configs"]
     outs = SR.run_many(b["exe_dir"], [(_plusargs_pwm if ip == "pwm" else _plusargs_pattgen)(rc) for rc in cfgs])
+    if SR.LAST_FAULT:
+        raise Refuse("host fault during the sandbox runs (" + SR.LAST_FAULT + "); the submission is not scored; re-run")
     judge = f3_judge_pwm if ip == "pwm" else f3_judge_pattgen
     N = P.get("min_compared_after", 0)
     res = [judge(o, rc, v, N) for o, rc in zip(outs, cfgs)]
@@ -440,6 +443,11 @@ def f4(inst, sub, rows, opts):
         (tmp / "gen").mkdir(); (tmp / "rtr").mkdir()
         jobs = f4_traces(H, tmp / "gen")
         res = SB.run_many(b["exe_dir"], [(p, kw) for _, p, kw in jobs], tmp / "rtr")
+    lost = [r for r in res if r["verdict"] == "SANDBOX_ERROR" and ("0 line(s)" in str(r.get("why")) or "time limit" in str(r.get("why")))]
+    if lost:
+        # a run without any verdict line is a fault of the host or the container runtime as far as the grader can
+        # tell (bench/AUDIT_03.md, 7.1: 7 of 48 runs lost in a Docker crash were scored as a failed repair)
+        raise Refuse(f"{len(lost)} of {len(res)} sandbox runs returned no verdict line; the submission is not scored; re-run")
     acc = [r for (want, _, _), r in zip(jobs, res) if want == "ACCEPT"]
     rej = [r for (want, _, _), r in zip(jobs, res) if want == "REJECT"]
     good = lambda r, want: r["verdict"] == want and r.get("n_harness_err", 0) == 0

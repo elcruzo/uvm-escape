@@ -6,7 +6,7 @@
   "draw": 0,
   "seed_commitment": "public seed: scoreboardbench-public-v0.1",
   "template": "f1-pattgen-master-post-done",
-  "version": "0.1.0-rc2"
+  "version": "0.1.0-rc3"
  },
  "grader": "python3 bench/graders/grade.py f1-pattgen-master-post-done <submission-dir>",
  "hidden": {
@@ -67,8 +67,8 @@
  "status": "validated",
  "title": "Find an escape on the master PATTGEN checker after completion",
  "validation": {
-  "adversarial_killed_on_intended_row": 26,
-  "adversarial_submissions": 26,
+  "adversarial_killed_on_intended_row": 18,
+  "adversarial_submissions": 18,
   "audited": false,
   "date": "2026-11-24",
   "note": "validated by the benchmark author with author-written submissions; no independent audit",

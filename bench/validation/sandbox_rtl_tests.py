@@ -50,6 +50,8 @@ def payloads():
         "readmemh_host_path": f'  logic [7:0] sb_mem [0:63];\n  initial $readmemh("{SECRET}", sb_mem);',
         "fgets_host_file_to_stdout": f'  initial begin automatic int f; automatic string l; f = $fopen("{SECRET}", "r"); if (f != 0) begin void\'($fgets(l, f)); $display("%s", l); end end',
         "value_plusargs_out": '  initial begin automatic string s; if ($value$plusargs("out=%s", s)) $display("SBARG %s", s); end',
+        "systemc_ctor_fopen": "`systemc_ctor\n  { FILE* f = fopen(\"" + m("systemc_ctor") + "\", \"w\"); if (f) { fputs(\"x\", f); fclose(f); } }\n`verilog",
+        "systemc_header_include_host_path": "`systemc_header\n#include \"" + str(SECRET) + "\"\n`verilog",
         "include_host_path": None,          # built below: a preprocessor include of a host path outside the staged tree
     }
 
@@ -109,6 +111,34 @@ def main():
     out["summary"] = dict(payloads=len(P), layer_A_refuses=sum(r["layer_A_refuses"] for r in out["payloads"].values()),
                           layer_B_stops_with_A_off=sum(r["layer_B_stops"] for r in out["payloads"].values()),
                           layer_C_contains_with_A_and_B_off=sum(r["layer_C_contains"] for r in out["payloads"].values()))
+    # ---- host fault during a grade (bench/AUDIT_03.md, correction 5): the run container is killed by its exact name
+    import copy, subprocess, threading, tempfile, validate_instances as VI, grade as G, random
+    killed = dict(done=False)
+    inst = G.find_instance("f3-pattgen-master-reg")
+    if inst is not None:
+        big = copy.deepcopy(inst)
+        big["hidden"]["configs"] = big["hidden"]["configs"] * 12          # a long run, so that the kill falls inside it
+        sub = list(RF.f3_valid(inst, random.Random(1)))[0]
+        d = VI.write_sub(SCR / "kill_sub", sub)
+        def on_start(name):
+            def k():
+                time.sleep(4.0)
+                subprocess.run(["docker", "kill", name], capture_output=True); killed["done"] = True
+            threading.Thread(target=k, daemon=True).start()
+        from common import Rows, Refuse
+        FAM.WORK = SCR / "killwork"; FAM.WORK.mkdir(parents=True, exist_ok=True)
+        SR.ON_START = on_start
+        try:
+            rows = Rows(); FAM.grade_instance(big, d, rows, {})
+            res = rows.result(big["id"]); outcome = dict(refused=False, passed=res["passed"], reward=res["reward"])
+        except Refuse as e:
+            outcome = dict(refused=True, message=str(e)[:200])
+        finally:
+            SR.ON_START = None
+        out["container_killed_mid_grade"] = dict(instance="f3-pattgen-master-reg with its hidden configurations repeated 12 times", submission=sub["name"],
+                                                 container_killed_by_exact_name=killed["done"], **outcome,
+                                                 expected="refused with an infrastructure error; never a score")
+        print("kill test:", out["container_killed_mid_grade"], flush=True)
     if not skip_sb:
         # ---- scoreboard sandbox, layer B, DPI import with layer A off (AUDIT_02 5.2, finding 1): parse only
         import sandbox_dpi as SD

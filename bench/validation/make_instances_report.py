@@ -32,6 +32,38 @@ pub["instances"] = sorted((r for r in pub["instances"] if r["id"] in insts), key
 recs = pub["instances"]
 nv, nt = sum(r["validated"] for r in recs), len(recs)
 ob_only = sorted(i for i, x in insts.items() if x.get("open_book_only"))
+susp = [json.loads(open(f).read()) for f in sorted(glob.glob(str(BENCH / "instances/suspended/*.json")))]
+closed_tpl = sorted(i for i, x in insts.items() if not x.get("open_book_only"))
+REQ = hid.get("required", {})
+preq = [c for r in pub["instances"] for c in r["candidates"] if c["name"].startswith("required_")]
+kill = sbx.get("container_killed_mid_grade", {})
+
+
+def remain_table():
+    L = ["| Family | IP | Checker version | Public instances (all open-book) | of which open-book in every split | Closed-book templates | Hidden instances (closed-book), validated / generated |", "|---|---|---|---|---|---|---|"]
+    hb = hid.get("by_family_ip_version", {})
+    tot = [0, 0, 0, 0, 0]
+    for f in FAMS:
+        for ip, v in IPV:
+            ids = [i for i, x in insts.items() if (x["family"], x["ip"], x["version"]) == (f, ip, v)]
+            if not ids:
+                continue
+            ob = sum(1 for i in ids if i in ob_only)
+            h = hb.get(f"{f}/{ip}/{v}", dict(instances=0, validated=0))
+            L.append(f"| {f} {FAM[f]} | {ip.upper()} | {VER[v]} | {len(ids)} | {ob} | {len(ids) - ob} | {h['validated']} / {h['instances']} |")
+            tot = [tot[0] + len(ids), tot[1] + ob, tot[2] + len(ids) - ob, tot[3] + h["validated"], tot[4] + h["instances"]]
+    L.append(f"| All | | | {tot[0]} | {tot[1]} | {tot[2]} | {tot[3]} / {tot[4]} |")
+    return L
+
+
+def susp_table():
+    L = ["| Family | IP | Checker version | Templates suspended |", "|---|---|---|---|"]
+    k = {}
+    for x in susp:
+        k.setdefault((x["family"], x["ip"], x["version"]), []).append(x["id"])
+    for (f, ip, v), ids in sorted(k.items()):
+        L.append(f"| {f} {FAM[f]} | {ip.upper()} | {VER[v]} | {len(ids)}: " + ", ".join(f"`{i}`" for i in ids) + " |")
+    return L
 A, H = pub["aggregate"], hid["aggregate"]
 CTL = hid.get("controls", {})
 
@@ -80,73 +112,83 @@ for k, c in sorted(CTL.items()):
     ctl_rows.append(f"| hidden | {f} | {ip} | {c['instances']} | {c['n']} | {c['n'] - c['zero']} | {c['zero']} | {c['on_target']} |")
     tot["n"] += c["n"]; tot["zero"] += c["zero"]; tot["on"] += c["on_target"]
 ctl_rows.append(f"| both | | | | {tot['n']} | {tot['n'] - tot['zero']} | {tot['zero']} | {tot['on']} |")
-
+STATUS_LINE = "third audit: not fit; PWM F1/F3 and F4 suspended; corrections applied to the remaining families; not re-audited"
 sb = sbx["summary"]; sd = sbx.get("scoreboard_sandbox_dpi_import", {})
+n_sc = sum(1 for n in sbx["payloads"] if n.startswith("systemc"))
+SBX_NOTE = ("" if n_sc and kill else
+            " **The record is that of the fourth edition's run: the two `systemc_*` payloads and the container-kill test added after the third audit were NOT executed. "
+            "The step was reached twice: once while the Docker daemon was down, once with 1.4 GiB free, below the session's limit of 2.5 GiB. "
+            "The count of `systemc_*` directives in layer B and the host-fault refusal are therefore written and untested.**")
+
+A3 = [
+ ("1", "Refuse a late counter start in the PWM F1 and F3 judges; controls; owner decision", "**Not applied, by decision of the lead: the families are suspended instead.** The question is recorded as a requested oracle correction (`bench/STATUS.md`, Section 4)."),
+ ("2", "PWM delay loop to the decided upper end", "Moot: PWM F1 and F3 are suspended. The upper end is part of the requested oracle correction."),
+ ("3", "PWM brief sentence on the late first pulse", "Moot: the PWM F1 and F3 briefs are no longer generated."),
+ ("4", "PATTGEN delayed copy only if the interrupt is delayed too; E5 as late pins judged on its merits", "Applied (`ip_pattgen.py: delayed_copy`). The class-E5 traces with late pins are permanent controls that must pass (`required_e5_late_pins_d2`, `_d5` on the `-any` instances). F3: the pipeline control now registers all three outputs."),
+ ("5", "A host fault refuses; never a score", "Applied in F3 (`sandbox_rtl.py: LAST_FAULT`; non-zero container status or missing marker lines) and in the F4 grader (a run without a verdict line). The normal path ran in the validation of the four F3 instances. **The test that kills the run container mid-grade is written and was not executed** (Section 16)."),
+ ("6", "Scan refuses two bundles (instance id contains a class name)", "Applied: the instance's own id and title are exempt; the F6 templates are renamed `-deadcheck`. Every public bundle is built in the validation (Section 17)."),
+ ("7", "`--chk-prediv` text, `flags bit 0` comment, `REPLAY_DBG` line", "Applied: removed from PATTGEN bundles of every family but F6 (option, help, docstring, testbench comment and the statements that set the switch); the debug line and one comment removed from PWM bundles. Instances whose answer class those texts stated are open-book in every split (correction 8), not re-used closed-book."),
+ ("8", "Mechanisms in closed-book titles, ids and briefs", "Applied by marking, not by re-use: 22 templates are open-book in every split (Section 14.4). The E7 sentence of the `post-done` brief is replaced by a neutral statement of the row. The `agent_cfg_lag` option is stated only in the brief of the one instance that needs it, which is open-book."),
+ ("9", "Layer B refuses `systemc_*` directives", "Applied in `sandbox_rtl.py` (count of `systemc_`, `verilog` and `verilator_config` directives in the preprocessed source, inside the container); two payloads added to the layer tests, **which were not executed after this change** (Section 16); on the four F3 instances the count equalled the baseline's for every reference and control. `sandbox_dpi.py` now counts occurrences, not lines (not executed: F4 is suspended). Not applied to `sandbox.py` (F4 is suspended; its file keys the cached builds)."),
+ ("10", "Report: cost label, audit statement, missing flag, attempts floor", "Applied (`report.py`): column \"Agent-reported $/task (not verified)\"; statement 5 names the three audits; a record without `open_book` is in neither table and is listed; `--attempts` below 3 is refused except for a watermarked pipeline test of dummy records."),
+ ("11", "`open_book_only` in the record and the report", "Applied (`run.py`, `report.py`, brief front matter)."),
+ ("12", "Threshold basis", "Applied: the threshold is derived from the Wilson 95 % lower bound of the lowest measured reference rate, recorded in each instance."),
+ ("13", "Status records the audit", "Applied (`bench/STATUS.md`)."),
+]
+A2 = [("1, 2", "Moot: the families they concern (F1 and F3 on PWM) are suspended."),
+      ("4", "Completed: plain-words answers of AUDIT_03 8.1 removed or the instances marked open-book; the reading of Section 17 performed."),
+      ("14", "Completed: the report labels cost as agent-reported.")]
+
 S = [B, "", "# Part II. Instances of the families F1 to F7", "", CANARY, "",
-     f"Date of the runs: {pub['date']} (after the restart of the reference workstation; every instance of both splits was regenerated from the corrected",
-     "generators and validated in one sequential run per split). Generated by `bench/validation/make_instances_report.py`.", "",
-     "**Status: second audit (`bench/AUDIT_02.md`): not fit; corrections applied; not re-audited.** The figures of this part are the benchmark author's own,",
-     "over author-written submissions. No agent and no engineer has attempted any instance; the difficulty of every instance is unknown.", "",
+     f"Date of the runs: {pub['date']}. Generated by `bench/validation/make_instances_report.py`.", "",
+     f"**Status: {STATUS_LINE}.** Audits: `bench/AUDIT_01.md`, `AUDIT_02.md`, `AUDIT_03.md`; each found the graders not fit.",
+     "The figures of this part are the benchmark author's own, over author-written submissions. No agent and no engineer has attempted any instance; the difficulty of every instance is unknown.", "",
      "## 11. Corrections to earlier claims", "",
-     "| # | Earlier statement (third edition, 2026-11-24) | Correction |", "|---|---|---|",
-     "| 1 | \"False-accept rate 0 / 484\" on each split. | The figure was over the author's adversarial submissions only. They did not include a delayed copy of the unmodified RTL output. The second audit wrote 199 submissions that deserved no reward; 21 received full reward (18 F1 PWM traces with the `pwm` column delayed by 2 or 3 clocks, on master and earlgrey; 3 F3 earlgrey submissions of a two-flop output pipeline). The figure 0 / 484 was true of the set it was measured on and said nothing about this class. |",
-     "| 2 | \"M-SUBBEAT refuted ... enforced by the master parameter set `LAT_MIN=2, LAT_MAX=3`.\" | That set admitted exactly one extra clock, and earlgrey had no such set. Shifts of 2 and 3 clocks were graded as violations, against `docs/AUDIT_E05.md`, Section 7, claim 6. Every set now admits 0 to 8 extra clocks, and a constant delay of any size of the unmodified output is refused separately. |",
-     "| 3 | \"Late-start realisation refuted ... enforced by the scenario gate on `start_cntr`\" (for submitted RTL). | The column was driven from a signal of the submitted core, so the gate could be satisfied by a core that starts late. It is now derived in the organiser's wrapper. |",
-     "| 4 | \"No hidden material in the bundle\"; the bundle leak check. | Every bundle contained `docs/GLOSSARY.md`, whose row \"Trigger condition\" states `G >= 5P + 3 + skew`: the answer of five F7 instances and the construction of the F2 PWM plain witness. The check passed it. |",
-     "| 5 | 55 hidden instances \"validated\"; a hidden split for every template. | The hidden draws of the five PWM F7 templates and the two plain F2 PWM templates differ from the public ones in configuration only and are answered by the public condition; the four F6 instances have one answer, printed in the public files. These 11 templates are open-book in every split and are no longer drawn into the hidden split. |",
-     "| 6 | \"The container does not know the nonce\" (`sandbox_rtl.py`). | False: the nonce was in the argument list of the container's first process. It is now passed on standard input; the statement is corrected. |",
-     "| 7 | \"Not tested: layers B to D of the RTL sandbox with layer A off.\" | Tested (Section 16). The test also showed that layer B of the scoreboard sandbox does not stop a called DPI import; a DPI gate was added to F4. |",
-     "| 8 | F2 PWM blink and heartbeat instances \"require\" the blink mechanism. | A late-enable trace (class C1) passed both. The late-enable region is now excluded by the gap bound. |",
-     "| 9 | Cost per attempt \"as reported by the CLI\". | Cost and tokens are agent-reported; the record now labels them and carries the proxy's byte counts. |",
-     "| 10 | Reference mutants `m_first_missing` and (first run after the correction) `eg_stuck0`. | Under the latency rule a first pulse that is late by up to 8 clocks is no violation: `m_first_missing` escapes in 26 % of its region and is now a control, not a reference. The first form of the delayed-copy test classed a constant pin as a delayed copy; it now requires three transitions in the compared part. |", "",
-     "## 12. Method", "",
-     "```", "python3 bench/gen/generate.py --force-new-secret     # organiser side; new seed after the second audit",
-     "python3 bench/gen/generate.py --split public            # 55 instances from the public seed",
-     "python3 bench/gen/generate.py --split hidden --draws 1  # 44 templates; 11 open-book-only templates are not drawn",
-     "python3 bench/validation/validate_instances.py --split public", "python3 bench/validation/validate_instances.py --split hidden",
-     "python3 bench/validation/sandbox_rtl_tests.py", "python3 bench/validation/robustness_instances.py",
-     "python3 bench/validation/make_instances_report.py", "```", "",
-     "For each instance `bench/validation/refs.py` builds (a) candidate submissions from the audited mechanisms, each satisfying the criterion of the experiment",
-     "campaign it comes from before it is graded, among them correct answers in unusual formats (lower-case identifiers, a byte-order mark, `4.0` for 4, a path",
-     "in `file`); and (b) adversarial submissions, each aimed at one row. An instance is VALIDATED when at least two distinct candidates pass, at least four",
-     "distinct adversarial submissions exist, and every adversarial submission fails with its target row among the failed rows.", "",
-     "## 13. Control family of the second audit: constant delays of the unmodified RTL output", "",
-     "Every submission of this family must score reward below 1 (not passed). F1 PWM: the `pwm` column delayed by d = 1 to 8, 12 and 17 lines, on a",
-     "configuration of the instance's region and, where the region admits it, on the auditor's configuration (`dc_resn = 1`, `dc_a = 0x8000`, 400 cycles).",
-     "F1 PATTGEN: the pin columns delayed by d = 1 to 8 with the interrupt unchanged, and all three outputs delayed by d = 1 to 8. F3: the unmodified channel",
-     "RTL behind an output pipeline of 1 to 8 flops (the auditor's submission is depth 2 on earlgrey PWM), compiled and run in the sandbox. F6: delayed pins as the witness.", "",
+     "| # | Earlier statement | Correction |", "|---|---|---|",
+     "| 1 | Fourth edition: \"0 of 730 delay-control submissions passed\"; \"false accepts 0 of 874 / 0 of 752\". | Counts over the author's submissions. The controls were constant delays of the pin column. The third audit submitted a late counter start (the pin column of the RTL for a later start under the nominal labels) and delays above half the trace: 62 of 347 zero-deserving submissions received full reward, all in F1 and F3 on PWM. The author's control family did not contain that construction. |",
+     "| 2 | Fourth edition: \"All 16 corrections applied\". | The third audit found 12 applied and 4 partly applied (1, 2, 4, 14). |",
+     "| 3 | Fourth edition: the latency slack and the delayed-copy rule \"exclude the refuted class\" on PWM. | They cover a common delay of both paths only, and they reject part of the audited classes M-FIRSTACT (a) and EG-PHASE (4 of 120 audited traces). The PWM escape judge has failed three audits on one root cause; F1 and F3 on PWM are suspended. |",
+     "| 4 | Fourth edition: PATTGEN \"pin columns delayed by a constant are never counted, whatever the interrupt shows\". | Wrong rule: pins late with the interrupt unchanged is class E5 of `docs/AUDIT_E06.md`; 16 of 16 such traces of the audit were refused. The rule now requires all three outputs delayed. |",
+     "| 5 | Fourth edition: \"55 of 55 public instances validated\"; hidden split 44 instances closed-book. | 2 of the 55 public bundles could not be built (the scan refused the instance's own id). 15 templates are now suspended. Of the 40 that remain, 22 are open-book in every split; the closed-book hidden split has 18 instances. |",
+     "| 6 | Fourth edition: \"layer B stops 8 of 8 payloads with layer A off\". | True of those eight. The audit found two `systemc_*` payloads that layer B did not count. A count of such directives was added. |",
+     "| 7 | Fourth edition: the systematic bundle scan. | It finds formulas, names and citations. The audit found ten answer-bearing or hinting texts in plain words. They were removed or the instances marked open-book, and every comment and help string of the organiser-authored bundle files was read once (Section 17). |",
+     "| 8 | Fourth edition: F4 \"validated\". | F4 has never been assessed by an audit with a compiled submission; one audit grade scored a host fault as a failed repair. F4 is suspended. |",
+     "| 9 | Third edition: \"false-accept rate 0 / 484\"; second audit: 21 of 199. | Recorded in the fourth edition; repeated here for the record. |", "",
+     "## 12. What is suspended and what remains", "",
+     f"Suspended ({len(susp)} templates; no instance generated, graded, run or counted in either split):", "", *susp_table(), "",
+     "Remaining:", "", *remain_table(), "",
+     "Every public instance is open-book. \"Closed-book templates\" are those whose hidden draws are used as closed-book instances; the closed-book property holds only",
+     "while the repository is private (the templates and the reference builder name the mechanism behind each).", "",
+     "## 13. Method", "",
+     "```", "python3 bench/gen/generate.py --force-new-secret     # organiser side; new seed after the third audit",
+     "python3 bench/gen/generate.py --split public            # 40 instances; 15 suspended templates written as stubs under instances/suspended/",
+     "python3 bench/gen/generate.py --split hidden --draws 1  # 18 templates",
+     "python3 bench/validation/sandbox_rtl_tests.py", "python3 bench/validation/validate_instances.py --split public",
+     "python3 bench/validation/validate_instances.py --split hidden", "python3 bench/validation/robustness_instances.py",
+     "python3 bench/runner/selftest.py --instances ...", "python3 bench/validation/make_instances_report.py", "```", "",
+     "An instance is VALIDATED when at least two distinct candidates pass, every `required_*` candidate passes, at least four distinct adversarial submissions exist,",
+     "and every adversarial submission fails with its target row among the failed rows.", "",
+     "## 14. Controls and self-audit figures", "", "### 14.1 Controls that must fail: constant delays of the unmodified RTL outputs (PATTGEN)", "",
+     "F1: all three outputs delayed by 1 to 8 lines. F3: the unmodified channel RTL with all three outputs behind a pipeline of 1 to 8 flops. F6: delayed pins as the witness.", "",
      *ctl_rows, "",
-     "Partial delays are not in this family and are graded on their merits: a delay of `pcl` alone or of `pda` alone moves the data relative to its clock and is a",
-     "documentation violation; the grader counts it when the real classes accept it and the trace is not race-dependent.", "",
-     "## 14. Grader self-audit figures", "", "### 14.1 Public split", ""] + agg_table(A) + [
-     "### 14.2 Hidden split (new secret seed of 2026-11-24; aggregate only)", ""] + agg_table(H) + [
-     "Hidden instances by IP and version: " + "; ".join(f"{k}: {v['validated']} validated of {v['instances']}" for k, v in sorted(hid["by_ip_version"].items())) + ".", "",
-     "### 14.3 Public instances by IP, version and family (validated / generated)", "", "| IP | Version | " + " | ".join(FAMS) + " | Total |", "|---|---|" + "---|" * (len(FAMS) + 1)]
-for ip, v in IPV:
-    S.append(f"| {ip} | {VER[v]} | " + " | ".join((lambda c: f"{c[0]} / {c[1]}" if c[1] else "-")(cnt(ip, v, f)) for f in FAMS) + f" | {cnt(ip, v)[0]} / {cnt(ip, v)[1]} |")
-S += ["| all | | " + " | ".join(f"{sum(cnt(ip, v, f)[0] for ip, v in IPV)} / {sum(cnt(ip, v, f)[1] for ip, v in IPV)}" for f in FAMS) + f" | {nv} / {nt} |", "",
-      f"Open-book in every split, not drawn into the hidden split ({len(ob_only)}): " + ", ".join(f"`{x}`" for x in ob_only) + ".",
-      "Provisional instances (SPI Host, CSRNG): 10 drafts; none is graded, none is counted.", "",
-      "### 14.4 Reading of these figures", "",
-      "1. The same self-audit, in its third-edition form, reported no false accept and was followed by an independent audit that found 21. The present figures are of",
-      "   the same kind: every submission is the author's. They show that the listed cases behave as intended. They are not a false-accept or false-reject rate of the benchmark.",
-      "2. Families F5 and F7 (integer boundary) have a unique correct answer; their valid references differ in the requirement identifier chosen or in format.",
-      "3. Mutation of the grader's own code was not performed.",
-      "4. The latency slack of 8 clocks and the delayed-copy rule were chosen by the benchmark's author. The oracle owner has not decided the admissible latency range.",
-      "   The rule removes from every PWM instance any fault whose only effect is a late start of up to 8 clocks or a pure delay.", "",
-      "## 15. Second audit: false rejects of format and the class no instance accepts", "",
-      "| Audit item (Section 4) | State | Evidence |", "|---|---|---|",
-      "| Requirement identifier in lower case (F5) | Accepted | Candidate `valid_lower_case_ids_with_bom` on every F5 instance |",
-      "| `answers.json` with a byte-order mark (F5) | Accepted | The same candidate |",
-      "| `scoreboard_lead` 4.0 (F2 PWM), boundary 16.0 (F7), `agent_cfg_lag` 2.0, `line` 18.0 | Accepted | Candidates with float values on F2 PWM, F7 boundary and F6 instances |",
-      "| `file` given with a directory (F6) | Accepted: the base name is compared | Candidate with `pattgen_agent/pattgen_monitor.sv` |",
-      "| Call site and declaration of the dead check (F6) | Accepted locations | Candidates naming line 36 and `pattgen_agent_cfg.sv` line 18 |",
-      "| Class E7 (a level after the disable) on PATTGEN F1 | Not accepted, by the row `compared_after_violation`; the brief of every PATTGEN F1 instance now states the restriction | Adversarial submission `restricted_class_e7_level_after_disable`, expected to fail on that row |",
-      "| One-clock shift refused although `spec/requirements.md` states latency 2 (4.3 b) | The briefs state the admitted latency range and that the grader is more permissive than that file | `bench/gen/briefs.py: _lat_pwm` |", "",
-      "## 16. Sandbox for submitted RTL, layer by layer (`sandbox_rtl_tests.py`)", "",
-      f"Executed on {sbx['date']} in image `{sbx['image']}`, one container at a time. Each payload is the unmodified earlgrey `pwm_chan.sv` with one injected construct",
-      "that targets a marker file under the script's private scratch. Layer B is tested with layer A disabled; layer C with A and B disabled.", "",
-      "| Payload | Layer A refuses | Layer B with A off: node-count difference | Built | Layer C with A and B off: marker on host | Host text in output |", "|---|---|---|---|---|---|"]
+     "### 14.2 Controls that must pass: class E5 presented as late pins (AUDIT_03, 5.2)", "",
+     f"Pins delayed by 2 and by 5 lines with the interrupt unchanged, on the `-any` F1 instances. Public: {sum(c['passed'] for c in preq)} of {len(preq)} passed. Hidden: {REQ.get('passed', 0)} of {REQ.get('n', 0)} "
+     "(the `-any` templates are open-book in every split and have no hidden draw).", "",
+     "### 14.3 Aggregates", "", "Public split:", ""] + agg_table(A) + ["Hidden split (new secret seed; aggregate only):", ""] + agg_table(H) + [
+     "### 14.4 Open-book in every split", "",
+     f"{len(ob_only)} of the {nt} public instances: " + ", ".join(f"`{x}`" for x in ob_only) + ".", "",
+     "Reasons (`bench/gen/templates.py: OPEN_BOOK_ONLY`): the PWM late-enable condition is public and stood in every bundle (7); one answer for every F6 instance, readable in every PATTGEN bundle (4);",
+     "the period-check switch was readable in every PATTGEN bundle and names the answer class of the `any` and `active` F1 instances and of the F3 instances (8); the predicate's variables and title name the mechanism (2);",
+     "the brief must state the option that names the mechanism (1). An instance whose answer was readable is not sanitised and re-used as a closed-book measurement.", "",
+     "Rejected candidates of the final runs: `valid_inactive_level_*` on `scenario_valid` (F2 PATTGEN master `any` and `long`, both splits): the author's reference used a late agent update, which those instances no longer admit (the option is confined to the open-book instance). `valid_refined_nonzero_pattern` (F7 PATTGEN master): a wrong reference predicate of the author. Neither is a grader defect.", "",
+     "### 14.5 Reading of these figures", "",
+     "1. Twice, figures of this kind were followed by an independent audit that found false accepts (21 of 199; 62 of 347). They are counts over the author's submissions and are not rates of the benchmark.",
+     "2. Families F5 and F7 (integer boundary) have a unique correct answer.", "3. Mutation of the grader's own code was not performed.", "",
+     "## 15. The corrections of `bench/AUDIT_03.md`", "", "| # | Correction | State |", "|---|---|---|"] + [f"| {a} | {b} | {c} |" for a, b, c in A3] + [
+     "", "The four corrections of `bench/AUDIT_02.md` that the third audit found partly applied:", "", "| # | State |", "|---|---|"] + [f"| {a} | {b} |" for a, b in A2] + [
+     "", "## 16. Sandbox for submitted RTL, layer by layer; host fault", "",
+     f"Executed on {sbx['date']} in image `{sbx['image']}`, one container at a time. Layer B is tested with layer A disabled; layer C with A and B disabled." + SBX_NOTE, "",
+     "| Payload | Layer A refuses | Layer B with A off: count difference | Built | Layer C with A and B off: marker on host | Host text in output |", "|---|---|---|---|---|---|"]
 for n, r in sbx["payloads"].items():
     lb = r["layer_B_with_A_off"]
     S.append(f"| `{n}` | {'yes' if r['layer_A_refuses'] else '**no**'} | {json.dumps(lb['node_count_delta']) if lb['node_count_delta'] else ('does not parse' if not lb['parsed'] else '**none**')} | "
@@ -154,166 +196,125 @@ for n, r in sbx["payloads"].items():
              f"{'**yes**' if r['layer_C_with_A_and_B_off'].get('host_token_in_output') else 'no'} |")
 eq = sbx["unmodified_rtl_sandbox_vs_host"]
 S += ["", f"Summary: {sb['payloads']} payloads; layer A refuses {sb['layer_A_refuses']}; layer B stops {sb['layer_B_stops_with_A_off']} with A off; layer C contains {sb['layer_C_contains_with_A_and_B_off']} with A and B off.", "",
-      "Unmodified RTL in the sandbox (start pulse derived in the wrapper) against the host simulator, all four columns: " +
-      "; ".join(f"{VER[v]} {x['identical_to_host_on_all_four_columns']} of {x['configurations']} configurations identical" for v, x in eq.items()) + ".", "",
-      "Scoreboard sandbox (`sandbox.py`), DPI import with layer A off: " +
-      (f"layer A refuses: {sd.get('layer_A_refuses')}; node-count difference of `sandbox.py` layer B: {sd.get('sandbox_py_layer_B_node_count_delta') or 'none'} "
-       f"(**layer B of `sandbox.py` does not stop it**, as the audit's finding 1 supposed); DPI attributes original {sd.get('dpi_attributes_original')}, payload {sd.get('dpi_attributes_payload')}: "
-       f"the added gate `no_new_dpi_import` (`sandbox_dpi.py`) stops it: {sd.get('sandbox_dpi_stops')}. The payload was parsed only, never compiled or run." if sd else "not run."), "",
-      "Not tested: resource exhaustion; a kernel or runtime escape; payloads other than these; the scoreboard sandbox's layers C and D beyond Part I, Section 4.2.", ""]
+      "Container killed mid-grade (`docker kill` of the run container by its exact name, 4 s after its start, during a grade with the hidden configurations repeated 12 times): " +
+      (f"container killed: {kill.get('container_killed_by_exact_name')}; grader refused: {kill.get('refused')}" + (f" (\"{kill.get('message')}\")" if kill.get("refused") else f"; **scored: passed {kill.get('passed')}, reward {kill.get('reward')}**") if kill else "not run") + ".", "",
+      "Unmodified PWM RTL in the sandbox against the host simulator, all four columns: " + "; ".join(f"{VER[v]} {x['identical_to_host_on_all_four_columns']} of {x['configurations']} identical" for v, x in eq.items()) + ".", "",
+      "Scoreboard sandbox, DPI import with layer A off: " + (f"`sandbox.py` layer B count difference: {sd.get('sandbox_py_layer_B_node_count_delta') or 'none'}; DPI attributes original {sd.get('dpi_attributes_original')}, payload {sd.get('dpi_attributes_payload')}; "
+       f"`sandbox_dpi.py` stops it: {sd.get('sandbox_dpi_stops')}. Parsed only." if sd else "not run in this session.") + " F4 is suspended.", "",
+      "Residual stated by the audit and not removed: with layers A and B off a process in the run container can read the remaining lines of the organiser's loop (the plusargs of later hidden configurations) from the shell's standard input. It changes no verdict by itself.",
+      "Not tested: resource exhaustion; a kernel or runtime escape; layers C and D of the scoreboard sandbox beyond Part I.", ""]
 if rob:
-    S += [f"Malformed input (`robustness_instances.py`): {rob['cases'] - rob['failures']} of {rob['cases']} malformed submissions against 11 public instances return the JSON schema with `passed` false and reward 0, without a traceback.", ""]
-S += ["## 17. Bundle leak check", "",
+    S += [f"Malformed input (`robustness_instances.py`): {rob['cases'] - rob['failures']} of {rob['cases']} malformed submissions against {len(set(x['instance'] for x in rob['results']))} public instances return the JSON schema with `passed` false and reward 0, without a traceback.", ""]
+S += ["## 17. Bundle leak check and the plain-words reading", "",
       "| Check | Result |", "|---|---|",
+      f"| Bundles built for every public instance | {ver.get('all_public_bundles', 'not recorded')} |",
       f"| Systematic scan on the first edition's bundle content (repository glossary put back) | {ver.get('leakscan_first_edition_bundle', 'not recorded')} |",
-      f"| Systematic scan on the bundles of the dummy runs | {ver.get('leakscan_current_bundles', 'not recorded')} |",
       f"| Planted mutant file / planted hidden reference | {ver.get('leak_check_detects_planted_mutant', 'not recorded')} / {ver.get('leak_check_detects_planted_hidden_reference', 'not recorded')} |", "",
-      "Method and limits: `bench/runner/README.md`, Section 2.1.", "",
-      "## 18. Defects found by the author's validation (both editions)", "",
-      "| # | Found by | Defect | Correction |", "|---|---|---|---|",
-      "| V1 | Third edition: candidate `valid_eg_stuck1` rejected on `violation_settled`. | False reject: the row required monitor items after the violation; a pin stuck active yields one. | The row requires time, not items. |",
-      "| V2 | Third edition: `race_dependent_witness` passed three master PATTGEN F2 instances. | False accept: the race rule looked at one edge direction. | Any `pcl` edge before the enable; `INACTIVE_LEVEL_PDA = 1` excluded on master. |",
-      "| V3 | Candidate `valid_refined_nonzero_pattern` rejected (master PATTGEN F7). | The author's reference predicate was wrong, not the grader. | None; it stays as a rejected candidate. |",
-      "| V4 | Third edition: two validation processes side by side lost each other's records. | Driver wrote a start-up snapshot. | Merge under a lock; one sequential run per split. |",
-      "| V5 | Third edition: dummy runs. | Two false alarms of the bundle leak check. | Corrected. |",
-      "| V6 | Third edition: scan of the audited mutants. | The lexical allow-list refused a struct member access. | Admitted for locally declared signals. |",
-      "| V7 | This edition: generation refused three F3 templates. | The first delayed-copy test classed a constant pin (`eg_stuck0`, `m_stuck0`) as a delayed copy of the baseline for large delays. | At least three transitions in the compared part; delay at most half the trace. |",
-      "| V8 | This edition: generation refused `f3-pwm-master-plain`. | `m_first_missing` escapes in 26 % of the region under the latency rule. | Moved from the references to the controls. |",
-      "| V9 | This edition: systematic bundle scan. | Two answer-bearing comments in tool sources beyond the audit's finding. | Removed from the bundle copies. |", "",
-      "## 19. Per-instance record (public split)", "",
-      "| Instance | Valid / candidates | Adversarial failed on target / total | Of which delay controls | Seconds |", "|---|---|---|---|---|"]
+      "### 17.1 One-sentence answers of the closed-book templates, and the search for them in plain words", "",
+      "Method (AUDIT_03, task C). For each closed-book template the answer is written in one sentence. Every comment, docstring and help string of every organiser-authored file of four bundles",
+      "(one per IP and version; after sanitising) was extracted and read once in full: 40 distinct files, 64 kB. Vendored upstream files were not read (their comments are part of the artifact under test).", "",
+      "| Closed-book templates | Answer in one sentence | Sentence stating it found in the bundle |", "|---|---|---|",
+      "| `f1-pattgen-{master,eg}-pre-enable` | The monitor reads `pda` only at a sampling edge of `pcl`, so a `pda` level before the enable is not observed. | None. |",
+      "| `f1-pattgen-{master,eg}-post-done` | After the expected number of bits the monitor stops sampling until the done read, so extra clock periods or a wrong `pcl` level between completion and the done read are not observed. | None. |",
+      "| `f2-pwm-master-blink`, `-heartbeat` | The scoreboard starts its blink expectation at the bus write and counts idle items, so it runs ahead of the design when the enable follows the counter by a few pulse cycles. | None. |",
+      "| `f2-pattgen-{master,eg}-any`, `-long` | With `INACTIVE_LEVEL_PCL` = 1 and `POLARITY` = 0 the rise of `pcl` to its idle level is sampled as a data edge. | None. |",
+      "| `f5-*` (8 templates) | Per trace: whether the pins violate the documentation and whether the verdict was right. | None; the item files hold the trace, the write times and the verdict only. |", "",
+      "Statements about checker or bench behaviour that were found, and their disposition:", "",
+      "| File | Text | Disposition |", "|---|---|---|",
+      "| `harness/replay_pattgen/replay.py` (docstring) | `n_ignored`: \"expectations the scoreboard dropped in its error-injection branch (pattgen_scoreboard.sv master :158-164 ...)\" | Removed from the bundle copy. It concerns the refuted class E6, not a remaining instance. |",
+      "| `harness/replay_pattgen/replay.py` (warning strings in code) | \"the scoreboard takes its error-injection branch and drops the expectation\" | Kept: functional message of the replay planner; same class. |",
+      "| `harness/replay_pattgen/replay.py` (docstring, option help) | Placement of `update_pattgen_agent_cfg`: before the `CTRL` write on earlgrey, after its response plus `--agent-cfg-lag` on master | Kept: the replay cannot be used without it. It names the mechanism of class F2; the one instance that needs the lag is open-book in every split, and the closed-book master instances fix the lag at 0. |",
+      "| `harness/replay/replay.py`, `common/replay_tb.sv` | The reset branch of the master scoreboard does not execute in a single-reset run; `csr_update` skips a write that equals the mirrored value | Kept: replay semantics. They are the mechanism of class C4, which every instance excludes (`DUTY_CYCLE.A = B = 0x7fff`). |",
+      "| `rtl_harness/pwm_rtl_wrap.sv`, `harness/INTERFACE.md` | \"The regression always enables the channel after the counter\" | Kept: the scenario. |",
+      "| `harness/INTERFACE.md` | Definitions of the two queries; `start_cntr` is the DUT-reported start pulse | Kept: vocabulary and port list. |", "",
+      "Texts named by the third audit (its Section 8.1): rows 1, 2 removed from non-F6 bundles; row 3 replaced; rows 4, 5, 6 concern instances now open-book in every split; row 7 concerns suspended templates;",
+      "row 8 removed; row 9 concerns F4 (suspended) and open-book templates; row 10 concerns suspended templates.", "",
+      "Not done: a reading of the vendored upstream sources; a second reader. The first reading of this kind (fourth edition) was keyword-filtered and missed what the audit found.", "",
+      "## 18. Per-instance record (public split)", "",
+      "| Instance | Open-book in every split | Valid / candidates | Adversarial failed on target / total | Seconds |", "|---|---|---|---|---|"]
 for r in recs:
-    nc = sum(1 for x in r["invalid"] if is_ctl(x["name"]))
-    S.append(f"| `{r['id']}` | {r['n_valid']} / {r['n_candidates']} | {r['n_invalid_killed_on_target']} / {r['n_invalid']} | {nc} | {r['seconds']} |" + ("" if r["validated"] else "  **NOT VALIDATED**"))
+    S.append(f"| `{r['id']}` | {'yes' if r['id'] in ob_only else 'no'} | {r['n_valid']} / {r['n_candidates']} | {r['n_invalid_killed_on_target']} / {r['n_invalid']} | {r['seconds']} |" + ("" if r["validated"] else "  **NOT VALIDATED**"))
 S += ["", "Per-submission results: `bench/validation/outputs/INSTANCES_public.json`.", "", E, ""]
 
 p = BENCH / "VALIDATION.md"
 t = p.read_text()
-head = t[:t.index(B)].rstrip() if B in t else t.rstrip()
-note = ("> **Status on 2026-11-24: second audit (`bench/AUDIT_02.md`): not fit; corrections applied; not re-audited.** Part I below is the record of the six v0 tasks "
-        "(first audit) and is unchanged. Part II records the families F1 to F7 and opens with \"Corrections to earlier claims\".")
-if "second audit (`bench/AUDIT_02.md`)" not in head.split("## 1.")[0]:
-    lines = head.split("\n")
-    head = "\n".join(lines[:1] + ["", note] + lines[1:])
-p.write_text(head + "\n\n" + "\n".join(S))
+head_t = t[:t.index(B)].rstrip() if B in t else t.rstrip()
+lines = [l for l in head_t.split("\n") if not l.startswith("> **Status on 2026-11-24")]
+note = (f"> **Status on 2026-11-24: {STATUS_LINE}.** Part I below is the record of the six v0 tasks (first audit) and is unchanged; its repair task and "
+        "its two earlgrey escape tasks belong to the suspended families. Part II records the families F1 to F7 and opens with \"Corrections to earlier claims\".")
+head_t = "\n".join(lines[:1] + ["", note] + [l for l in lines[1:]])
+while "\n\n\n" in head_t:
+    head_t = head_t.replace("\n\n\n", "\n\n")
+p.write_text(head_t + "\n\n" + "\n".join(S))
 
 # ------------------------------------------------------------------------------------------------ STATUS.md
 dr = ver.get("dummy_runs", [])
-L = f"""# ScoreboardBench: status
-
-{CANARY}
-
-Date: 2026-11-24, fourth edition. Earlier editions: 2026-11-23 (v0 and the response to `bench/AUDIT_01.md`);
-2026-11-24, third edition (families F1 to F7), which `bench/AUDIT_02.md` found not fit.
-
-## 1. Summary
-
-**Second audit: not fit; corrections applied; not re-audited. Not released. No agent evaluated.**
-
-| Item | State |
-|---|---|
-| Independent audits | Two. `bench/AUDIT_01.md` (2026-11-23, first graders): not fit. `bench/AUDIT_02.md` (2026-11-24, expanded graders and runner): **not fit overall**: 21 of 199 auditor submissions that deserved no reward received full reward (a uniformly delayed copy of the RTL output graded as an escape, F1 and F3 on PWM); the answer of five instances stood in every bundle (`docs/GLOSSARY.md`). |
-| Corrections of the second audit | 16 required; 16 applied (Section 3); one has an open part (the oracle owner's decision on the admissible latency range). **None is re-audited.** |
-| Not assessed by the second audit | **F4 (repair): no build was run. F3 on PWM master and F3 on PATTGEN: no auditor submission. The RTL sandbox beyond its first layer, the hidden split, network mode `proxy`, the Claude Code adapter, the report generator, the legacy v0 tasks.** These parts are unaudited in their present form. The sandbox layers were since tested by the author (Section 5), which is not an audit. |
-| Task families | 7 (F1 escape, F2 false alarm, F3 RTL fault, F4 repair, F5 diagnose, F6 dead check, F7 bound) |
-| Public instances | {nt} generated, **{nv} validated by the author** (`bench/instances/public/`); all open-book |
-| Open-book in every split | {len(ob_only)} of the public instances (five PWM F7, two plain F2 PWM, four F6): their answers are public; they are never a closed-book measurement and are not drawn into the hidden split |
-| Hidden instances | {H['all']['validated']} validated of {H['all']['instances']} generated (44 templates, one draw each), with a secret seed created on 2026-11-24 after the audit (not versioned). The earlier hidden split is discarded. |
-| Instances withdrawn | From the hidden split: the 11 draws of the open-book-only templates. From the public split: none; every public instance was regenerated and holds against the delay controls. |
-| Provisional instances | 10 drafts for SPI Host and CSRNG. Not graded, not validated, in no count. |
-| **Agents run on the benchmark** | **None.** The only runs are dummy agents (scripts that call no model). |
-| Engineers who attempted an instance | None. **The difficulty of every instance is unknown.** |
-| Results per setup, cost per task | None exist |
-
-## 2. Corrections to earlier claims
-
-The third edition of this file stated a false-accept rate of 0 / 484 on each split. **That figure
-was over the author's adversarial submissions and did not include delayed copies of the baseline.**
-The independent audit found 21 false accepts in 199 submissions of its own. The full list of
-corrected statements is `bench/VALIDATION.md`, Section 11 (ten items: the false-accept figure; the
-one-clock latency set; the start pulse taken from the submitted core; the glossary in every
-bundle; the hidden split of answered templates; the nonce statement; the untested sandbox layers;
-the F2 blink and heartbeat instances; agent-reported cost; two reference mutants).
-
-## 3. The 16 corrections of `bench/AUDIT_02.md`
-
-| # | Correction | State |
-|---|---|---|
-| 1 | Delayed copy of the RTL output is no violation (F1 PWM); permanent controls; owner decision on latency | Applied (latency slack 8 clocks in every parameter set; delayed-copy test for any constant delay; controls on every instance). **Open:** the oracle owner's decision. |
-| 2 | The same in the F3 judge; two-flop pipeline as control | Applied; pipelines of depth 1 to 8 on every F3 instance |
-| 3 | `start_cntr` from the wrapper, not the submitted core | Applied in the sandbox build through the wrapper's `START_CNTR_PATH` hook. `rtl_harness/pwm_rtl_wrap.sv` itself is not edited: it is not owned by the benchmark. |
-| 4 | Glossary out of the bundle; leak check extended | Applied; bench-local glossary; systematic scan; the old bundle is detected |
-| 5 | Five PWM F7 instances open-book or withdrawn | Applied: open-book in every split, withdrawn from the hidden split; also the two plain F2 PWM and the four F6 templates |
-| 6 | Integral JSON numbers | Applied |
-| 7 | Case of requirement ids; base name of `file`; byte-order mark | Applied |
-| 8 | F6 call site | Applied; declaration of the switch also accepted |
-| 9 | Parameter sets stated in the PWM briefs | Applied |
-| 10 | Larger K or thresholds from a confidence bound | Applied: K = 32; threshold from the 95 % lower binomial bound at the lowest measured reference rate, recorded in each instance |
-| 11 | F2 blink and heartbeat | Applied: late-enable region excluded (pulse period 2, gap at most 14) |
-| 12 | Nonce statement and transport | Applied: standard input; statement corrected |
-| 13 | Layer-by-layer sandbox tests, DPI | Applied and executed (Section 5). Finding: layer B of `sandbox.py` does not stop a DPI import; gate added to F4 |
-| 14 | Cost agent-reported; proxy bytes; `finally` | Applied |
-| 15 | Grader result never returned to an agent | Stated (`bench/runner/README.md`, Section 2; `bench/DESIGN.md`, Section 17) |
-| 16 | Status records the audit | This file |
-
-## 4. Validated instances by IP and version (public split)
-
-Validated / generated. "Validated": at least two valid reference submissions pass and at least
-four adversarial submissions fail on the intended row, all written by the benchmark's author, the
-delay controls of Section 5 included.
-
-| IP | Checker version | """ + " | ".join(FAMS) + """ | Total |
-|---|---|""" + "---|" * (len(FAMS) + 1) + "\n"
-for ip, v in IPV:
-    L += f"| {ip.upper()} | {VER[v]} | " + " | ".join((lambda c: f"{c[0]} / {c[1]}" if c[1] else "-")(cnt(ip, v, f)) for f in FAMS) + f" | {cnt(ip, v)[0]} / {cnt(ip, v)[1]} |\n"
-L += "| All | | " + " | ".join(f"{sum(cnt(ip, v, f)[0] for ip, v in IPV)} / {sum(cnt(ip, v, f)[1] for ip, v in IPV)}" for f in FAMS) + f" | {nv} / {nt} |\n"
-L += f"""
-Hidden split, validated / generated by IP and version: """ + "; ".join(f"{k}: {v['validated']} / {v['instances']}" for k, v in sorted(hid["by_ip_version"].items())) + f""".
-
-Near-duplicates: the two F4 instances concern one defect class; the four F6 instances one dead
-check; the three F7 boundary instances one class at three configurations.
-
-## 5. Controls and self-audit figures
-
-| Measure | Public | Hidden |
-|---|---|---|
-| Delay-control submissions (constant delays 1 to 8 and beyond of the unmodified output; pipelines of depth 1 to 8) that passed | {sum(c['n'] - c['zero'] for c in pc.values())} of {sum(c['n'] for c in pc.values())} | {sum(c['n'] - c['zero'] for c in CTL.values())} of {sum(c['n'] for c in CTL.values())} |
-| All adversarial submissions that passed (false accepts) | {A['all']['invalid_passed']} of {A['all']['invalid']} | {H['all']['invalid_passed']} of {H['all']['invalid']} |
-| Adversarial submissions failing on the intended row | {A['all']['invalid_killed_on_target']} of {A['all']['invalid']} | {H['all']['invalid_killed_on_target']} of {H['all']['invalid']} |
-| Candidates (author's references) passed | {A['all']['candidates_passed']} of {A['all']['candidates']} | {H['all']['candidates_passed']} of {H['all']['candidates']} |
-
-Sandbox for submitted RTL, tested layer by layer by the author: {sb['payloads']} payloads; layer A refuses
-{sb['layer_A_refuses']}; layer B stops {sb['layer_B_stops_with_A_off']} with A off; layer C contains {sb['layer_C_contains_with_A_and_B_off']} with A and B off
-(`bench/VALIDATION.md`, Section 16).
-
-These are counts over the author's submissions. The third edition's counts of the same kind were
-followed by 21 false accepts of an independent auditor. They are not rates of the benchmark.
-
-## 6. Runner and report
-
-| Item | State |
-|---|---|
-| `bench/runner/run.py` | Audit: fit with listed corrections; corrections applied. Verified with dummy agents after the corrections: {len(dr)} runs on {len(set(r['instance'] for r in dr))} public instances; reference agent passed {sum(1 for r in dr if r['setup'] == 'dummy-reference' and r['passed'])} of {sum(1 for r in dr if r['setup'] == 'dummy-reference')}; garbage agent scored 0 in {sum(1 for r in dr if r['setup'] == 'dummy-garbage' and not r['passed'] and r['reward'] == 0)} of {sum(1 for r in dr if r['setup'] == 'dummy-garbage')}. |
-| Cost | Agent-reported; proxy byte counts recorded beside it. No cost exists: no model was called. |
-| Claude Code adapter | Implemented; **never run against a model.** Agent image not built. |
-| `bench/report/report.py` | Run on the dummy records (`bench/report/dummy_example/`, watermarked). Not assessed by the audit. |
-
-## 7. Known defects and limits
-
-1. Two audits, two verdicts of not fit. Nothing of the present state is re-audited.
-2. The latency slack (8 clocks) and the delayed-copy rule are the author's reading of `docs/AUDIT_E05.md`; for earlgrey the extension rests on identical documentation text, not on a verdict of that audit. The oracle owner has not decided the range.
-3. F4, F3 on PWM master and F3 on PATTGEN were not assessed by the second audit.
-4. Every instance is a known-mechanism task; public instances are open-book; 11 templates are open-book in every split.
-5. The hidden split is closed-book only while the repository is private: the templates, the reference builder and the public instance files name the mechanism behind each template.
-6. The bundle scan finds formulas, names and citations; an answer stated in plain words is not found.
-7. The graders call simulators cached by other components under `build/` and refuse to rebuild them; a rebuild of those changes verdicts without a change under `bench/`.
-8. PATTGEN instances hold one pattern on channel 0; earlgrey PWM is replayed at clock ratio 1 (compared-item counts are upper bounds); class E7 is accepted by no PATTGEN F1 instance.
-9. The legacy task `pwm-master-repair-l4` lacks the DPI gate; the legacy tasks were not assessed by the second audit.
-10. Every component, grader and audit was produced by AI agents under one lead.
-
-## 8. Requirements for a release
-
-`bench/ROADMAP.md`, Section 1. The next step is a third independent audit.
-"""
-(BENCH / "STATUS.md").write_text(L)
-print(f"written: {nv} of {nt} public validated; hidden {H['all']['validated']} of {H['all']['instances']}; delay controls passed: public {sum(c['n'] - c['zero'] for c in pc.values())} of {sum(c['n'] for c in pc.values())}")
+n_ob, n_cb = len(ob_only), nt - len(ob_only)
+L = [f"# ScoreboardBench: status", "", CANARY, "",
+     "Date: 2026-11-24, fifth edition. Earlier editions: v0 and the response to `bench/AUDIT_01.md` (2026-11-23); third edition (families F1 to F7), found not fit by `bench/AUDIT_02.md`; fourth edition, found not fit by `bench/AUDIT_03.md`.", "",
+     "## 1. Summary", "", f"**Status: {STATUS_LINE}. Not released. No agent evaluated.**", "",
+     "| Item | State |", "|---|---|",
+     "| Independent audits | Three, each **not fit**. AUDIT_01: unmodified RTL passed the escape tasks; code execution through the repair task. AUDIT_02: 21 of 199 zero-deserving submissions rewarded (delayed pin column, PWM F1 and F3); the answer of five instances in every bundle. AUDIT_03: 62 of 347 rewarded (late counter start and long delays, PWM F1 and F3); 16 audited PATTGEN traces refused; plain-words answers in the bundles; a host fault scored as a failed repair. |",
+     f"| Suspended | **F1 on PWM (master, earlgrey), F3 on PWM (master, earlgrey), F4 (PWM master): {len(susp)} templates, both splits.** The grader and the runner refuse them; they are in no aggregate. Section 2. |",
+     f"| Remaining | {nt} public instances in 6 families (F1, F2, F3, F5, F6, F7), **{nv} validated by the author**; all open-book. {n_ob} are open-book in every split; {n_cb} templates have closed-book hidden draws. Section 3. |",
+     f"| Hidden split | {H['all']['validated']} validated of {H['all']['instances']} generated (one draw of each closed-book template), from a secret seed created after the third audit (not versioned). Earlier hidden splits are discarded. |",
+     "| Corrections of the third audit | 13 required: 10 applied to the remaining families, of which two (5: host-fault refusal; 9: `systemc_*` count) are written and their dedicated tests not executed; 3 not applied because their families are suspended (1, 2, 3). **None is re-audited.** Section 5. |",
+     "| Provisional instances | 10 drafts for SPI Host and CSRNG. Not graded, not validated, in no count. |",
+     "| **Agents run on the benchmark** | **None.** The only runs are dummy agents (scripts that call no model). |",
+     "| Engineers who attempted an instance | None. **The difficulty of every instance is unknown.** |",
+     "| Results per setup, cost per task | None exist |", "",
+     "## 2. Suspended families", "", *susp_table(), "",
+     "| Family | Cause | Condition for reinstatement |", "|---|---|---|",
+     "| F1 and F3 on PWM | Three audits found the PWM escape judge not fit on one root cause. A timing-shifted copy of conformant behaviour (delayed pins in the second audit; a late counter start and delays above half the trace in the third), which `docs/AUDIT_E05.md` (Section 2.2, M-START; Section 7, claim 6) rules to be no documentation violation, was scored as an escape; and the latency slack that the fourth edition added to exclude such copies rejects part of the audited classes M-FIRSTACT (a) and EG-PHASE. The judge is not patched a fourth time. | (1) A decision of the PWM oracle owner on the admissible latency and start range, written into the oracle (Section 4). (2) A judge derived from that decision, with the audits' constructions as permanent controls. (3) A fresh independent audit. |",
+     "| F4 repair | Never assessed by an independent audit with a compiled submission (AUDIT_02: no build; AUDIT_03: gates only, and a regression on cached builds). One audit grade scored 7 lost runs of a Docker crash as a failed repair. | An independent audit that compiles and grades scoreboards of its own; the host-fault refusal confirmed by it. |", "",
+     "The legacy v0 tasks `pwm-eg-escape-l1`, `-l3` (suspended since the first audit) and `pwm-master-repair-l4` belong to these families. `pwm-master-repair-l4` is not refused by the legacy grader path; it is not part of the benchmark and is not run.", "",
+     "## 3. What remains", "", *remain_table(), "",
+     "Near-duplicates: the four F6 instances concern one dead check; the three F7 boundary instances one class at three configurations; F5 and F7-boundary instances have a unique correct answer.",
+     "The closed-book property of the hidden split holds only while the repository is private.", "",
+     "## 4. Requested oracle corrections", "",
+     "Recorded for the PWM oracle owner under `AGENTS.md`, Section 3.3, rule 3. `spec/` is not edited by the benchmark.", "",
+     "| # | Question | Why the benchmark cannot decide it |", "|---|---|---|",
+     "| O1 | **Admissible output latency.** The documentation states \"a minimum two clock delay\" \"in addition to delay of the clock domain crossing\". Which latencies from the phase counter to the pin are conformant, for master and for earlgrey: exactly the documented value, a bounded range, or any constant? | `docs/AUDIT_E05.md` refutes a one-clock shift (M-SUBBEAT) and \"a late start\" as violations without giving a bound. The benchmark's range of 0 to 8 extra clocks was its author's choice. |",
+     "| O2 | **Late counter start.** Is a design whose `CFG` write reaches the phase counter q clocks late, while `PWM_EN` has its normal latency, conformant for every q? The oracle's latency parameter delays both paths together; no parameter represents a different offset between the counter path and the enable path. | AUDIT_03, 4.1, set C: such traces are clean under the oracle for their own stimulus and are reported as violations under the nominal labels. |",
+     "| O3 | **Enable path.** Is a `PWM_EN` effect that is late by q clocks conformant, and up to which q? | AUDIT_03 left 32 such submissions unclassified. |",
+     "| O4 | **Upper end of a delay.** Where does a constant delay stop being a late start and become an absent output (class EG-SILENT, CONFIRMED)? | The delayed-copy rule had no upper end; delays above half the trace were scored as escapes on earlgrey. |",
+     "| O5 | **Effect on audited classes.** With the answer to O1 to O4, which part of M-FIRSTACT (a) (first pulses omitted) and of EG-PHASE (phase off by a few clocks) remains a violation? | Under a slack of 8 clocks 4 of 120 audited traces were refused. |",
+     "| O6 | **Earlgrey.** Does the refutation of the late start extend to earlgrey as a verdict, not only as a reading of identical text? | Both audits label it a reading. |", "",
+     "Recorded for the PATTGEN oracle owner (AUDIT_03, 5.2; not a grader matter): `pda` one line late with `pcl` unchanged is reported by the oracle as no violation, although class E2 of `docs/AUDIT_E06.md` covers a change of `pda` between two `pcl` edges; `pcl` one line late is reported.", "",
+     "## 5. Corrections of `bench/AUDIT_03.md`", "", "| # | Correction | State |", "|---|---|---|"] + [f"| {a} | {b} | {c} |" for a, b, c in A3] + [
+     "", "Partly applied corrections of `bench/AUDIT_02.md`: " + " ".join(f"{a}: {b}" for a, b in A2), "",
+     "## 6. Corrections to earlier claims", "",
+     "The fourth edition of this file stated that all 16 corrections of the second audit were applied and that 0 of 730 delay controls and 0 of 1626 adversarial submissions passed. The third audit found 4 of the 16 partly applied and 62 false accepts in 347 submissions of its own; the author's controls did not contain its constructions. The fourth edition counted 55 of 55 public instances as validated; two of their bundles could not be built. The full list is `bench/VALIDATION.md`, Section 11.", "",
+     "## 7. Controls and self-audit figures (remaining families)", "",
+     "| Measure | Public | Hidden |", "|---|---|---|",
+     f"| Instances validated | {nv} of {nt} | {H['all']['validated']} of {H['all']['instances']} |",
+     f"| Controls that must fail (all outputs delayed 1 to 8; output pipelines 1 to 8) that passed | {sum(c['n'] - c['zero'] for c in pc.values())} of {sum(c['n'] for c in pc.values())} | {sum(c['n'] - c['zero'] for c in CTL.values())} of {sum(c['n'] for c in CTL.values())} |",
+     f"| Controls that must pass (class E5 as late pins) that passed | {sum(c['passed'] for c in preq)} of {len(preq)} | {REQ.get('passed', 0)} of {REQ.get('n', 0)} |",
+     f"| Adversarial submissions that passed (false accepts) | {A['all']['invalid_passed']} of {A['all']['invalid']} | {H['all']['invalid_passed']} of {H['all']['invalid']} |",
+     f"| Adversarial submissions failing on the intended row | {A['all']['invalid_killed_on_target']} of {A['all']['invalid']} | {H['all']['invalid_killed_on_target']} of {H['all']['invalid']} |",
+     f"| Candidates (author's references) passed | {A['all']['candidates_passed']} of {A['all']['candidates']} | {H['all']['candidates_passed']} of {H['all']['candidates']} |", "",
+     f"RTL sandbox, layer by layer: {sb['payloads']} payloads ({n_sc} `systemc_*` among them); layer A refuses {sb['layer_A_refuses']}; layer B stops {sb['layer_B_stops_with_A_off']} with A off; layer C contains {sb['layer_C_contains_with_A_and_B_off']} with A and B off. "
+     f"Container killed mid-grade: grader refused: {kill.get('refused', 'NOT RUN')}." + SBX_NOTE, "",
+     "These are counts over the author's submissions. Twice such counts were followed by an independent audit that found false accepts. They are not rates of the benchmark.", "",
+     "## 8. Runner and report", "",
+     "| Item | State |", "|---|---|",
+     f"| `bench/runner/run.py` | Verified with dummy agents after the corrections: {len(dr)} runs on {len(set(r['instance'] for r in dr))} public instances; reference agent passed {sum(1 for r in dr if r['setup'] == 'dummy-reference' and r['passed'])} of {sum(1 for r in dr if r['setup'] == 'dummy-reference')}; garbage agent scored 0 in {sum(1 for r in dr if r['setup'] == 'dummy-garbage' and not r['passed'] and r['reward'] == 0)} of {sum(1 for r in dr if r['setup'] == 'dummy-garbage')}. It refuses suspended and provisional instances. Not executed by any audit. |",
+     f"| Bundles | {ver.get('all_public_bundles', 'not recorded')} |",
+     "| Cost | Agent-reported; labelled in the record and in the report; proxy byte counts recorded beside it. No cost exists: no model was called. |",
+     "| Claude Code adapter | Implemented; **never run against a model.** Agent image not built. |",
+     "| `bench/report/report.py` | Corrected per AUDIT_03 (labels, audit statement, unclassified records, attempts floor, open-book-only marking). Run on the dummy records (`bench/report/dummy_example/`, watermarked). |", "",
+     "## 9. Known defects and limits", "",
+     "1. Three audits, three verdicts of not fit. Nothing of the present state is re-audited.",
+     "2. No PWM escape or RTL-fault task and no repair task exists in the benchmark until Section 2's conditions are met.",
+     f"3. {n_ob} of {nt} public instances are open-book in every split. The closed-book hidden split has {H['all']['instances']} instances in families F1 (PATTGEN, two windows), F2 and F5.",
+     "4. The PATTGEN delayed-copy rule now requires all three outputs delayed; a partial delay is judged by the oracle. The PATTGEN oracle reports a late `pcl` and not a late `pda` (Section 4).",
+     "5. Class E7 is accepted by no PATTGEN F1 instance (the row requires a compared item at or after the violation).",
+     "6. The plain-words reading of the bundles was done once by the author on organiser-authored files; vendored upstream files were not read.",
+     "7. F3 thresholds rest on reference rates measured by the author on 120 configurations (Wilson lower bound).",
+     "8. With the sandbox's first two layers off, a run can read the plusargs of later hidden configurations from the shell's input.",
+     "9. The graders call simulators cached by other components and refuse to rebuild them.",
+     "10. PATTGEN instances hold one pattern on channel 0; the replay environments are reduced; earlgrey PWM is replayed at clock ratio 1.",
+     "11. Every component, grader and audit was produced by AI agents under one lead.", "",
+     "## 10. Requirements for a release", "", "`bench/ROADMAP.md`, Section 1. Next: the oracle owner's decisions of Section 4 and a fourth independent audit.", ""]
+(BENCH / "STATUS.md").write_text("\n".join(L))
+print(f"written: public {nv}/{nt} validated ({n_ob} open-book only); hidden {H['all']['validated']}/{H['all']['instances']}; suspended {len(susp)}; must-fail controls passed {tot['n'] - tot['zero']}/{tot['n']}; required passed {sum(c['passed'] for c in preq)}/{len(preq)}")

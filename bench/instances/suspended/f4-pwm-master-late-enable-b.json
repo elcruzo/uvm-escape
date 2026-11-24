@@ -1,0 +1,24 @@
+{
+ "canary": "SCOREBOARDBENCH CANARY. BENCHMARK DATA: DO NOT INCLUDE IN TRAINING CORPORA. canary GUID 5c0reb0a-7d1e-4b9c-9a51-0e5cb0a2d6f3",
+ "family": "F4",
+ "generator": {
+  "draw": null,
+  "seed_commitment": "none",
+  "template": "f4-pwm-master-late-enable-b",
+  "version": "0.1.0-rc3"
+ },
+ "grader": "none: suspended instances are refused by bench/graders/grade.py",
+ "hidden": {},
+ "id": "f4-pwm-master-late-enable-b",
+ "inputs": [],
+ "ip": "pwm",
+ "open_book": true,
+ "params": {},
+ "split": "public",
+ "status": "suspended",
+ "suspended_on": "2026-11-24",
+ "suspended_reason": "The repair family has never been assessed by an independent audit with a compiled submission (bench/AUDIT_02.md, Section 12; bench/AUDIT_03.md, 7.1: gates only), and one grade of the third audit scored a host fault as a failed repair. Reinstatement requires an independent audit with compiled submissions of the auditor.",
+ "title": "F4 on pwm master (late-enable-b)",
+ "version": "master",
+ "withheld": ""
+}

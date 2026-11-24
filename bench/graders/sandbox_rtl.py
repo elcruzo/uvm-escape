@@ -153,6 +153,7 @@ def build(work: pathlib.Path, ip, version, replace: dict, do_binary=True):
               f"verilator --json-only --json-only-output /scratch/ast/tree.json --json-only-meta-output /scratch/ast/meta.json -Mdir /scratch/ast {q(VL + vargs)} > /tmp/ast.log 2>&1; "
               "rc=$?; tail -c 20000 /tmp/ast.log > /scratch/ast.log; "
               "if [ $rc -eq 0 ] && [ -f /scratch/ast/tree.json ]; then grep -o '\"type\"[ ]*:[ ]*\"[A-Z0-9_]*\"' /scratch/ast/tree.json | sort | uniq -c > /scratch/ast_counts.txt; "
+              f"verilator -E {q(VL + vargs)} 2>/dev/null | grep -c -i -E '`[ ]*systemc_|`[ ]*verilog|`[ ]*verilator_config' > /scratch/sc_count.txt; "
               "grep -c -i -E '\"dpi(Import|Export|Context|OpenChild|Traditional|Pure)[A-Za-z]*\"[ ]*:[ ]*true|\"cname\"' /scratch/ast/tree.json > /scratch/dpi_count.txt; echo AST_RC=0; else echo AST_RC=1; fi; rm -rf /scratch/ast; ")
     if do_binary:
         script += (f"verilator --binary -j {BUILD_CPUS} -Mdir /scratch/obj -o trace_tb -CFLAGS -O1 {q(VL + vargs)} > /tmp/build.log 2>&1; rc=$?; "
@@ -176,6 +177,10 @@ def build(work: pathlib.Path, ip, version, replace: dict, do_binary=True):
         res["ast"]["DPI_ATTR"] = int((scratch / "dpi_count.txt").read_text().strip() or 0)
     except (OSError, ValueError):
         res["ast"]["DPI_ATTR"] = -1
+    try:    # Verilator's `systemc_* directives carry raw C++ into the model and are no node of the list (AUDIT_03, 9, finding 1)
+        res["ast"]["SYSTEMC_DIRECTIVE"] = int((scratch / "sc_count.txt").read_text().strip() or 0)
+    except (OSError, ValueError):
+        res["ast"]["SYSTEMC_DIRECTIVE"] = -1
     if do_binary:
         exe = scratch / "trace_tb"
         if "BUILD_RC=0" not in text or not exe.is_file():
@@ -191,12 +196,18 @@ def build(work: pathlib.Path, ip, version, replace: dict, do_binary=True):
     return res
 
 
+LAST_FAULT = None      # set by run_many: a host fault of the last call, or None
+ON_START = None        # test hook: called with the container name before the run container starts
+
+
 def _docker_stdin(args, script, name, timeout, mem, cpus, pids):
     """As sandbox._docker, with the script on the shell's standard input instead of its argument list."""
     cmd = ["docker", "run", "--rm", "-i", "--name", name, "--network", "none", "--read-only", "--ipc", "none",
            "--cap-drop", "ALL", "--security-opt", "no-new-privileges", "--memory", mem, "--memory-swap", mem,
            "--cpus", cpus, "--pids-limit", pids, "--user", f"{os.getuid()}:{os.getgid()}",
            "--env", "HOME=/nonexistent", "--workdir", "/"] + list(args) + [SB.IMAGE, "bash", "-s"]
+    if ON_START:
+        ON_START(name)
     try:
         r = subprocess.run(cmd, input=script.encode(), capture_output=True, timeout=timeout,
                            env={"PATH": os.environ.get("PATH", "/usr/bin:/bin:/usr/local/bin")})
@@ -221,9 +232,18 @@ def run_many(exe_dir: pathlib.Path, arglists):
     rc, out = _docker_stdin(["-v", f"{exe_dir}:/obj:ro", "--tmpfs", "/out:rw,noexec,size=64m,mode=1777"], "\n".join(lines) + "\n",
                             "sb-rtlrun-" + uuid.uuid4().hex[:12], RUN_TIMEOUT_S, RUN_MEM, RUN_CPUS, RUN_PIDS)
     res = [None] * len(arglists)
-    if rc is None or len(out) > SB.MAX_STDOUT_BYTES:
+    global LAST_FAULT
+    LAST_FAULT = None
+    if rc is None or rc != 0:
+        # the organiser's loop always ends with status 0; anything else is a fault of the host or of the
+        # container runtime (killed, out of memory, docker restarted). It is never scored (AUDIT_03, correction 5).
+        LAST_FAULT = f"run container ended with status {rc}"
+        return res
+    if len(out) > SB.MAX_STDOUT_BYTES:
         return res
     text = out.decode("ascii", "replace")
+    if text.count(f"SBRUN {nonce} ") != 2 * len(arglists):
+        LAST_FAULT = "the run container returned fewer marker lines than the organiser's loop prints"
     for i in range(len(arglists)):
         b, e = f"SBRUN {nonce} {i} BEGIN\n", f"\nSBRUN {nonce} {i} END"
         if text.count(b) == 1 and text.count(e) == 1 and text.index(b) < text.index(e):

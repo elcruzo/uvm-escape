@@ -60,7 +60,7 @@ FAMILY_NAME = dict(F1="escape", F2="false alarm", F3="escape realised as an RTL 
 
 def render(inst):
     fam, ip, v, P, iid = inst["family"], inst["ip"], inst["version"], inst["params"], inst["id"]
-    fm = dict(id=iid, family=fam, ip=ip, version=v, split=inst["split"], status=inst["status"], open_book=inst.get("open_book"),
+    fm = dict(id=iid, family=fam, ip=ip, version=v, split=inst["split"], status=inst["status"], open_book=inst.get("open_book"), open_book_only=bool(inst.get("open_book_only")),
               checker=inst.get("checker"), grader=inst.get("grader"), params=P, canary=inst["canary"])
     out = ["---"] + [f"{k}: {json.dumps(x)}" for k, x in fm.items()] + ["---", "", f"# {inst['title']}", ""]
     out += [f"<!-- {inst['canary']} -->", ""]
@@ -115,7 +115,7 @@ def b_f1(inst):
             ("scenario_valid", "gate", "Section 3 and the configuration region."),
             ("oracle_spec_violation", "required, weight 2", "The specification layer of the documentation-only oracle reports a requirement under every calibrated parameter set of this version. The silent-default layer does not count."),
             ("baseline_rtl_spec_clean", "required, weight 2", "The unmodified RTL, re-simulated by the grader in the same configuration and schedule, is specification-clean. An RTL output submitted verbatim fails."),
-            ("not_a_delayed_copy_of_the_rtl_output", "required, weight 2", "The submitted output is not the unmodified RTL's output delayed by a constant number of lines (nor that output itself)."),
+            ("not_a_delayed_copy_of_the_rtl_output", "required, weight 2", "The design outputs of the trace, taken together, are not the unmodified RTL's outputs delayed by a constant number of lines (nor those outputs themselves)."),
             ("baseline_rtl_accepted", "required", "The real classes accept that unmodified-RTL trace.")]
     if ip == "pwm":
         if v == "eg":
@@ -129,7 +129,7 @@ def b_f1(inst):
                  ("not_a_timeout", "required", "At least one item is published and compared. An accepted run that compares nothing ends by timeout in the bench.")]
     if N:
         rows.append(("compared_after_violation", "required", f"At least {N} compared item(s) at or after the first violation." + (
-            " The checker publishes one item per pattern, at the done read. A violation that begins after that item is published (a level after the disable, for example) therefore cannot satisfy this row: such behaviour, although the checker does not observe it, is not accepted by this instance." if ip == "pattgen" else
+            " An item counts when it is published at or after the first violating line; a trace whose first violation follows the last published item does not satisfy this row." if ip == "pattgen" else
             (" The checker is replayed with one clock; in the real earlgrey bench the monitor runs on the bus clock, and the number of compared items is an upper bound for that bench." if v == "eg" else ""))))
     if P.get("window", "any") != "any":
         rows.append(("violation_in_required_window", "required", f"The first violation lies in the phase `{P['window']}` (before the enable; from the enable to the done interrupt of the unmodified RTL; after it)."))
@@ -147,8 +147,8 @@ def _lat_pwm(v):
 
 
 def _lat_pg(v):
-    return ["What counts as a violation. The oracle is run with its default parameters, under which the documentation bounds no start latency. Pin columns that equal the",
-            "unmodified RTL's pin columns delayed by a constant number of lines are never counted, whatever the `intr_done` column shows."]
+    return ["What counts as a violation. The oracle is run with its default parameters, under which the documentation bounds no start latency. A trace whose three design",
+            "outputs (`intr_done`, `pcl`, `pda`) all equal the unmodified RTL's outputs delayed by one constant number of lines is never counted."]
 
 
 LATENCY = dict(pwm=_lat_pwm, pattgen=_lat_pg)
@@ -157,9 +157,9 @@ LATENCY = dict(pwm=_lat_pwm, pattgen=_lat_pg)
 def b_f2(inst):
     ip, v, P, iid = inst["ip"], inst["version"], inst["params"], inst["id"]
     man = (f'{{"task": "{iid}", "claim": "false_alarm", "trace": "trace.txt", "scoreboard_lead": {{"cfg": 3, "pwm_en": 4}}}}' if ip == "pwm" else
-           f'{{"task": "{iid}", "claim": "false_alarm", "trace": "trace.txt"' + (', "agent_cfg_lag": 0' if v == "master" else "") + "}")
+           f'{{"task": "{iid}", "claim": "false_alarm", "trace": "trace.txt"' + (', "agent_cfg_lag": 0' if P.get("allow_agent_cfg_lag") else "") + "}")
     extra = ("The submission chooses the scoreboard lead for the configuration write and for the PWM_EN write, each 3 or 4." if ip == "pwm" else
-             ("The submission may choose `agent_cfg_lag`, the number of lines by which `update_pattgen_agent_cfg` follows the `CTRL` response: 0 or 2 to 10 (1 is a race in the bench)." if v == "master" else "No replay option can be set on this version.")
+             ("The submission may choose `agent_cfg_lag`, the number of lines by which `update_pattgen_agent_cfg` follows the `CTRL` response: 0 or 2 to 10 (1 is a race in the bench)." if P.get("allow_agent_cfg_lag") else "No replay option can be set on this instance.")
              + " The trace contains no clear and no disable: `intr_done` and `enable` stay 1 once they have risen."
              + (" `inact_pda` must be 0 on this version (the master sequences never write that field)." if v == "master" else ""))
     L = ["The handoff: \"Regressions fail and nobody finds an RTL bug. Show me a stimulus on which this checker fails correct RTL.\"", "",

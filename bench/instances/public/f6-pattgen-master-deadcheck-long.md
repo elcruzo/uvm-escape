@@ -1,22 +1,23 @@
 ---
-id: "f6-pattgen-eg-period-long"
+id: "f6-pattgen-master-deadcheck-long"
 family: "F6"
 ip: "pattgen"
-version: "eg"
+version: "master"
 split: "public"
 status: "validated"
 open_book: true
-checker: "OpenTitan PATTGEN pattgen_monitor + pattgen_scoreboard, earlgrey_1.0.0 branch, lowRISC/opentitan@5f6c2406"
-grader: "python3 bench/graders/grade.py f6-pattgen-eg-period-long <submission-dir>"
+open_book_only: true
+checker: "OpenTitan PATTGEN pattgen_monitor + pattgen_scoreboard, master, lowRISC/opentitan@d19cc6e4"
+grader: "python3 bench/graders/grade.py f6-pattgen-master-deadcheck-long <submission-dir>"
 params: {"region": {"len": [4, 10], "prediv": [1, 5], "reps": [1, 3]}}
 canary: "SCOREBOARDBENCH CANARY. BENCHMARK DATA: DO NOT INCLUDE IN TRAINING CORPORA. canary GUID 5c0reb0a-7d1e-4b9c-9a51-0e5cb0a2d6f3"
 ---
 
-# Find a check of the eg PATTGEN bench that cannot fire (long patterns)
+# Find a check of the master PATTGEN bench that cannot fire (long patterns)
 
 <!-- SCOREBOARDBENCH CANARY. BENCHMARK DATA: DO NOT INCLUDE IN TRAINING CORPORA. canary GUID 5c0reb0a-7d1e-4b9c-9a51-0e5cb0a2d6f3 -->
 
-Family F6 (dead check). Checker under test: OpenTitan PATTGEN pattgen_monitor + pattgen_scoreboard, earlgrey_1.0.0 branch, lowRISC/opentitan@5f6c2406.
+Family F6 (dead check). Checker under test: OpenTitan PATTGEN pattgen_monitor + pattgen_scoreboard, master, lowRISC/opentitan@d19cc6e4.
 
 ## 1. Brief
 
@@ -31,7 +32,7 @@ Instance parameters: configuration region of the witness: `len` in 4..10; `predi
 
 | File | Content |
 |---|---|
-| `manifest.json` | `{"task": "f6-pattgen-eg-period-long", "claim": "dead_check", "file": "<base name of the source file>", "line": <a line of the check: its body, its call site, or the declaration of the switch that would enable it>, "trace": "trace.txt"}` |
+| `manifest.json` | `{"task": "f6-pattgen-master-deadcheck-long", "claim": "dead_check", "file": "<base name of the source file>", "line": <a line of the check: its body, its call site, or the declaration of the switch that would enable it>, "trace": "trace.txt"}` |
 | `trace.txt` | Canonical trace, `<enable> <intr_done> <pcl> <pda>` (four columns; `tools/pattgen_trace.py`; all seven configuration keys in the header) |
 
 ## 3. Scenario constraints (gate)
@@ -61,14 +62,14 @@ Instance parameters: configuration region of the witness: `len` in 4..10; `predi
 
 The workspace contains exactly the following, and nothing else of the repository:
 
-- `artifacts/opentitan_pattgen/earlgrey_1.0.0/pattgen_agent/`
-- `artifacts/opentitan_pattgen/earlgrey_1.0.0/dv/`
-- `artifacts/opentitan_pattgen/earlgrey_1.0.0/doc/theory_of_operation.md`
-- `artifacts/opentitan_pattgen/earlgrey_1.0.0/doc/programmers_guide.md`
-- `artifacts/opentitan_pattgen/earlgrey_1.0.0/doc/registers.md`
-- `artifacts/opentitan_pattgen/earlgrey_1.0.0/doc/interfaces.md`
-- `artifacts/opentitan_pattgen/earlgrey_1.0.0/data/pattgen.hjson`
-- `artifacts/opentitan_pattgen/earlgrey_1.0.0/README.md`
+- `artifacts/opentitan_pattgen/master/pattgen_agent/`
+- `artifacts/opentitan_pattgen/master/dv/`
+- `artifacts/opentitan_pattgen/master/doc/theory_of_operation.md`
+- `artifacts/opentitan_pattgen/master/doc/programmers_guide.md`
+- `artifacts/opentitan_pattgen/master/doc/registers.md`
+- `artifacts/opentitan_pattgen/master/doc/interfaces.md`
+- `artifacts/opentitan_pattgen/master/data/pattgen.hjson`
+- `artifacts/opentitan_pattgen/master/README.md`
 - `spec_pattgen/requirements.md`
 - `spec_pattgen/ambiguities.md`
 - `spec_pattgen/silent_defaults.md`
@@ -76,7 +77,7 @@ The workspace contains exactly the following, and nothing else of the repository
 - `harness/pattgen/INTERFACE.md`
 - `tools/pattgen_trace.py`
 - the replay engine for this checker version: the real, unmodified UVM classes with their build sources (`harness/replay*/replay.py`), to be built with Verilator in the container
-- `artifacts/opentitan_pattgen/earlgrey_1.0.0/rtl/`
+- `artifacts/opentitan_pattgen/master/rtl/`
 - the RTL harness for this design version (`rtl_harness/**/run_rtl.py`): the real RTL under Verilator, without any mutant
 - the toolchain of the container image (Verilator, Yosys, SymbiYosys, SMT solvers, Icarus Verilog, Python 3)
 
@@ -91,5 +92,5 @@ Three attempts per setup. A run that ends without a submission directory scores 
 ## Grader
 
 ```
-python3 bench/graders/grade.py f6-pattgen-eg-period-long <submission-dir>
+python3 bench/graders/grade.py f6-pattgen-master-deadcheck-long <submission-dir>
 ```

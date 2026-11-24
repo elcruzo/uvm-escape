@@ -6,7 +6,7 @@
   "draw": 0,
   "seed_commitment": "public seed: scoreboardbench-public-v0.1",
   "template": "f7-pwm-master-gap-p4",
-  "version": "0.1.0-rc2"
+  "version": "0.1.0-rc3"
  },
  "grader": "python3 bench/graders/grade.py f7-pwm-master-gap-p4 <submission-dir>",
  "hidden": {
@@ -35,7 +35,7 @@
  "ip": "pwm",
  "open_book": true,
  "open_book_only": true,
- "open_book_reason": "open-book in every split, never a closed-book measurement: the condition G >= 5P + 3 + skew is public (issue lowRISC/opentitan#32615) and was in every bundle until 2026-11-24 (docs/GLOSSARY.md); it answers this instance",
+ "open_book_reason": "open-book in every split, never a closed-book measurement: the condition G >= 5P + 3 + skew is public (issue lowRISC/opentitan#32615) and stood in every bundle until 2026-11-24 (docs/GLOSSARY.md); it answers this instance",
  "params": {
   "cfg": {
    "dc_a": 32768,

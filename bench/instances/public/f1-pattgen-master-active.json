@@ -6,7 +6,7 @@
   "draw": 0,
   "seed_commitment": "public seed: scoreboardbench-public-v0.1",
   "template": "f1-pattgen-master-active",
-  "version": "0.1.0-rc2"
+  "version": "0.1.0-rc3"
  },
  "grader": "python3 bench/graders/grade.py f1-pattgen-master-active <submission-dir>",
  "hidden": {
@@ -45,7 +45,8 @@
  ],
  "ip": "pattgen",
  "open_book": true,
- "open_book_reason": "public example instance: its parameters, hidden material and reference mechanisms are in the public repository",
+ "open_book_only": true,
+ "open_book_reason": "open-book in every split, never a closed-book measurement: every PATTGEN bundle built before the third audit's corrections carried the replay option --chk-prediv and a testbench comment that the agent configuration's period check is set by that option only (bench/AUDIT_03.md, 8.1, rows 1 and 2): the period of pcl is unchecked, which is the class of this instance's answer",
  "params": {
   "min_compared_after": 1,
   "region": {
@@ -68,8 +69,8 @@
  "status": "validated",
  "title": "Find an escape on the master PATTGEN checker during the pattern",
  "validation": {
-  "adversarial_killed_on_intended_row": 26,
-  "adversarial_submissions": 26,
+  "adversarial_killed_on_intended_row": 18,
+  "adversarial_submissions": 18,
   "audited": false,
   "date": "2026-11-24",
   "note": "validated by the benchmark author with author-written submissions; no independent audit",

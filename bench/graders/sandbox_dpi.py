@@ -29,7 +29,7 @@ def dpi_count(work: pathlib.Path, scoreboard: pathlib.Path):
     q = lambda xs: " ".join("'" + x.replace("'", "'\\''") + "'" for x in xs)
     script = ("set -u; mkdir -p /scratch/ast; "
               f"verilator --json-only --json-only-output /scratch/ast/tree.json --json-only-meta-output /scratch/ast/meta.json -Mdir /scratch/ast {q(SB.VL_COMMON + vargs)} > /tmp/ast.log 2>&1; "
-              f"rc=$?; if [ $rc -eq 0 ] && [ -f /scratch/ast/tree.json ]; then grep -c -E '{PATTERN}' /scratch/ast/tree.json > /scratch/dpi_count.txt; echo DPI_RC=0; else echo DPI_RC=1; fi; rm -rf /scratch/ast")
+              f"rc=$?; if [ $rc -eq 0 ] && [ -f /scratch/ast/tree.json ]; then grep -o -E '{PATTERN}' /scratch/ast/tree.json | wc -l > /scratch/dpi_count.txt; echo DPI_RC=0; else echo DPI_RC=1; fi; rm -rf /scratch/ast")
     rc, out = SB._docker(["-v", f"{stage}:/src:ro", "-v", f"{scratch}:/scratch", "--tmpfs", f"/tmp:rw,exec,size={SB.BUILD_TMPFS},mode=1777"],
                          script, "eb-dpi-" + uuid.uuid4().hex[:12], SB.BUILD_TIMEOUT_S, SB.BUILD_MEM, SB.BUILD_CPUS, SB.BUILD_PIDS)
     n = None

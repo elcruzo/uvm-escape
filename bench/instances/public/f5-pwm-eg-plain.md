@@ -6,6 +6,7 @@ version: "eg"
 split: "public"
 status: "validated"
 open_book: true
+open_book_only: false
 checker: "OpenTitan PWM pwm_monitor + pwm_scoreboard, earlgrey_1.0.0 branch, lowRISC/opentitan@5f6c2406"
 grader: "python3 bench/graders/grade.py f5-pwm-eg-plain <submission-dir>"
 params: {"items": ["t01", "t02", "t03", "t04", "t05", "t06", "t07", "t08", "t09", "t10"], "requirement_min_fraction": 0.7}

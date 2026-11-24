@@ -44,6 +44,26 @@ SANITISE = [("harness/replay/replay.py", r"\nChecker facts surfaced by validatio
             ("rtl_harness/pattgen/pattgen_rtl_wrap.sv", r"(?m)^// 4\. Facts about the regression[^\n]*\n(?://    [ab]\.[^\n]*\n(?://       [^\n]*\n)*)*", "// 4. Lower bounds\n"),
             ("harness/replay_pattgen/common/replay_tb.sv", r"//\s*not done by any regression sequence", "//"),
             ("harness/replay_pattgen/batch.py", r"\(default 2; the machine rule is at most two heavy processes\)", "(default 2)")]
+# PATTGEN bundles of families other than F6: the replay option that enables the monitor's period check, and every
+# mention of it, are removed (bench/AUDIT_03.md, 8.1, rows 1 and 2). The option remains in F6 bundles, which need it
+# and are open-book in every split. Applied in order; the result must still compile (checked for the Python files).
+SANITISE_NOT_F6 = [
+    ("harness/replay_pattgen/replay.py", r"(?m)^    ap\.add_argument\(\"--chk-prediv\"[^\n]*\n[^\n]*\n", ""),
+    ("harness/replay_pattgen/replay.py", r" \[--chk-prediv\]", ""),
+    ("harness/replay_pattgen/replay.py", r"a\.chk_prediv", "False"),
+    ("harness/replay_pattgen/replay.py", r"chk_prediv", "flag0"),
+    ("harness/replay_pattgen/batch.py", r"(?m)^    ap\.add_argument\(\"--chk-prediv\"[^\n]*\n", ""),
+    ("harness/replay_pattgen/batch.py", r"a\.chk_prediv", "False"),
+    ("harness/replay_pattgen/batch.py", r"\"chk_prediv\": bool, ", ""),
+    ("harness/replay_pattgen/batch.py", r"chk_prediv", "flag0"),
+    ("harness/replay_pattgen/common/replay_tb.sv", r"(?m)^//    flags bit 0:[^\n]*\n//[^\n]*The last pin line", "//    The last pin line"),
+    ("harness/replay_pattgen/common/replay_tb.sv", r"(?m)^    if \(h_flags\[0\]\) begin[^\n]*\n[^\n]*\n[^\n]*chk_prediv[^\n]*\n    end\n", ""),
+]
+SANITISE_ALWAYS_2 = [
+    ("harness/replay_pattgen/replay.py", r"dropped in its error-injection branch\n[^\n]*pattgen_scoreboard\.sv master[^\n]*\n", "dropped\n"),
+    ("harness/replay/common/replay_tb.sv", r"(?m)^    if \(\$test\$plusargs\(\"replay_debug\"\)\)\n[^\n]*REPLAY_DBG[^\n]*\n[^\n]*\n", ""),
+    ("harness/replay/common/replay_tb.sv", r"  // eg: monitor active follows PWM_EN", ""),
+]
 FORBIDDEN_PHRASES = ["Checker facts surfaced", "no regression sequence does", "no block-level sequence sets", "nothing is ever compared",
                      "never compared", "every item ignored", "5P + 3", "5P+3", "5*P + 3", "5 * P + 3",
                      "not done by any regression", "outside the regression", "sequence never writes"]
@@ -232,6 +252,8 @@ def build_bundle(inst, dest: pathlib.Path):
             shutil.copyfile(HERE / "GLOSSARY_BUNDLE.md", dest / "GLOSSARY.md")
         else:
             _copy(x.rstrip("/"), dest)
+    if inst.get("status") in ("suspended", "provisional"):
+        raise Refuse(f"instance {inst['id']} is {inst['status']}; no bundle is built")
     public = {k: inst[k] for k in ("id", "family", "ip", "version", "title", "params", "checker", "canary") if k in inst}
     (dest / "instance.json").write_text(json.dumps(public, indent=1, sort_keys=True) + "\n")
     pub_inst = dict(inst); pub_inst.pop("hidden", None)
@@ -243,13 +265,26 @@ def build_bundle(inst, dest: pathlib.Path):
         _f4_defect(inst, dest)
     (dest / "submission").mkdir()
     sanitised = []
-    for rel, pat, repl in SANITISE:
+    rules = SANITISE + SANITISE_ALWAYS_2 + (SANITISE_NOT_F6 if inst["family"] != "F6" else [])
+    for rel, pat, repl in rules:
         f = dest / rel
         if f.is_file():
             t = f.read_text()
             t2 = re.sub(pat, repl, t, flags=re.S)
             if t2 != t:
-                f.write_text(t2); sanitised.append(rel)
+                f.write_text(t2)
+                if rel not in sanitised:
+                    sanitised.append(rel)
+    for rel in sanitised:
+        if rel.endswith(".py"):
+            compile((dest / rel).read_text(), rel, "exec")          # a sanitised tool must still be valid Python
+    if inst["family"] != "F6" and inst["ip"] == "pattgen":
+        for f in dest.rglob("*"):
+            if f.is_file() and f.suffix in (".py", ".md", ".json", ".txt") and "chk_prediv" in f.read_text(errors="replace"):
+                shutil.rmtree(dest); raise Refuse(f"bundle leak check failed: the period-check switch is named in {f.relative_to(dest)}")
+        tb = dest / "harness/replay_pattgen/common/replay_tb.sv"
+        if tb.is_file() and "chk_prediv" in tb.read_text():
+            shutil.rmtree(dest); raise Refuse("bundle leak check failed: the period-check switch is named in the replay testbench")
     hashes = file_hashes(dest)
     why = leak_check(inst, dest, hashes)
     if not why:

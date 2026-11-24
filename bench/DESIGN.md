@@ -6,7 +6,7 @@ Date: 2026-11-24 (fourth edition, after `bench/AUDIT_02.md`). Earlier editions: 
 six PWM tasks), its revision after `bench/AUDIT_01.md` (not fit), and the third edition of
 2026-11-24 (families F1 to F7), which `bench/AUDIT_02.md` found **not fit**.
 
-Status: **second audit: not fit; corrections applied; not re-audited.** Seven task families with
+**Status (fifth edition, 2026-11-24): third audit (`bench/AUDIT_03.md`): not fit; F1 and F3 on PWM and F4 are suspended; corrections applied to the remaining families; not re-audited.** Sections 4.2 (PWM rows), 4.4 (PWM), 4.5 and 4.10 (PWM rows) describe suspended families and are kept as the record of what was built; Section 18 states what changed. Earlier status: second audit: not fit; corrections applied; not re-audited. Seven task families with
 parametrised instance generators for PWM and PATTGEN, both checker versions; a public split and a
 hidden split; an agent runner and a report generator. **No agent, model or scaffold has been
 evaluated. No engineer has attempted an instance; the difficulty of every instance is unknown.**
@@ -33,6 +33,7 @@ Section 17.
 15. Open design questions
 16. Runner and report
 17. Changes after the second audit
+18. Changes after the third audit
 
 ## 1. Question
 
@@ -776,3 +777,23 @@ of five instances. The table lists its 16 required corrections and their state. 
 | 14 | Cost as agent-reported; proxy byte counts; cleanup in `finally` | Applied | `run.py`, `runner/README.md` |
 | 15 | A grader result is never returned to an agent | Stated | `runner/README.md`, Section 2 |
 | 16 | Record the audit in the status | Applied | `STATUS.md` |
+
+## 18. Changes after the third audit
+
+`bench/AUDIT_03.md` (2026-11-24, independent): not fit overall. 62 of 347 zero-deserving
+submissions received full reward, all in F1 and F3 on PWM (a late counter start; delays above
+half the trace); the slack of Section 17, correction 1, rejected 4 of 120 audited traces; 16
+audited PATTGEN traces were refused; answers stood in the bundles in plain words.
+
+| Topic | Change |
+|---|---|
+| F1 and F3 on PWM | **Suspended** by decision of the lead: the judge failed three audits on one root cause and is not patched again. No instance is generated, graded, run or counted. Reinstatement: a decision of the PWM oracle owner on the admissible latency and start range written into the oracle, a judge derived from it, a fresh audit (`bench/STATUS.md`, Sections 2 and 3 or 4). |
+| F4 | **Suspended** until an independent audit has assessed it with compiled submissions. |
+| Mechanism | `bench/gen/templates.py: SUSPENDED`; stubs under `bench/instances/suspended/` with status `suspended`; `grade.py`, `bundle.py`, `run.py` refuse; `report.py` never reports them. |
+| PATTGEN delayed copy | A trace is a delayed copy only if all three design outputs (`intr_done`, `pcl`, `pda`) are delayed by one constant. Pins late with the interrupt unchanged is class E5 and is judged on its merits; such traces are controls that must pass. |
+| Host faults | A run container that ends with a non-zero status, or returns fewer marker lines than the loop prints, makes the grader refuse (exit status 2). No score is produced. |
+| Layer B | Counts Verilator `systemc_*`, `verilog` and `verilator_config` directives in the preprocessed source. |
+| Open-book in every split | 22 of the 40 remaining templates (Section 9 rule extended): an instance whose answer, or the class of its answer, was readable in a bundle is not sanitised and re-used closed-book. Closed-book hidden draws exist for 18 templates: F1 PATTGEN `pre-enable` and `post-done`, F2 PWM blink and heartbeat, F2 PATTGEN `any` and `long`, F5. |
+| Bundles | The period-check switch and every mention of it are removed from PATTGEN bundles of families other than F6; a debug line and a comment are removed from PWM bundles; the instance's own id and title are exempt from the name scan; every comment and help string of the organiser-authored bundle files was read once. |
+| Thresholds | From the Wilson 95 % lower bound of the lowest measured reference rate. |
+| Report | Cost column labelled agent-reported; the audit statement names three audits; a record without `open_book` is unclassified; `--attempts` below 3 is refused except for a watermarked pipeline test of dummy records; open-book-only instances are marked. |

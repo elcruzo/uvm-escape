@@ -260,16 +260,20 @@ def race_lines_pre_enable(tr):
 
 
 def delayed_copy(tr, base):
-    """d >= 1 if the pin columns (pcl, pda) of tr equal those of the unmodified RTL delayed by d lines,
-    the first d lines of each being constant; else None. The documentation states no bound on the
-    start latency (requirements.md, 10.1), so a design whose pins are uniformly late is no violation;
-    a trace of that form is not counted as an escape whatever its intr_done column shows
-    (bench/AUDIT_02.md, correction 1, applied to PATTGEN by the benchmark's author)."""
+    """d >= 1 if the three design outputs (intr_done, pcl, pda) of tr equal those of the unmodified RTL
+    delayed by d lines, the first d lines of each being constant; else None. A design that is uniformly
+    late on every output is no violation: the documentation bounds no start latency (requirements.md,
+    10.1). A trace whose pins are late while the interrupt is not is a different object: its interrupt
+    precedes the end of the pattern at the pins, which is class E5 of docs/AUDIT_E06.md, and it is judged
+    on its merits. The second edition of this rule ignored the interrupt column and refused 16 of 16
+    such traces of the third audit (bench/AUDIT_03.md, 5.2, correction 4).
+    The interrupt of the unmodified RTL may have been cleared by the schedule; the comparison covers the
+    lines up to the first clear of either trace, where the schedule does not differ."""
     n = min(len(tr.cycles), len(base.cycles))
-    a = [(c[2], c[3]) for c in tr.cycles[:n]]; b = [(c[2], c[3]) for c in base.cycles[:n]]
+    a = [(c[1], c[2], c[3]) for c in tr.cycles[:n]]; b = [(c[1], c[2], c[3]) for c in base.cycles[:n]]
     for d in range(1, n // 2 + 1):
         seg = b[:n - d]
-        if len(set(a[:d])) == 1 and a[d:] == seg and sum(seg[i] != seg[i - 1] for i in range(1, len(seg))) >= 3:
+        if len(set(a[:d])) == 1 and a[d:] == seg and sum(seg[i][1:] != seg[i - 1][1:] for i in range(1, len(seg))) >= 3:
             return d
     return None
 

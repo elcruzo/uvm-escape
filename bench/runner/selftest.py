@@ -92,6 +92,18 @@ def main():
             d2 = d.parent / ("s_" + iid)
             m = BU.build_bundle(i2, d2)
             tot += m["leak_scan"]["allow_listed_hits"]
+        # every public instance: its bundle must build and pass the leak check (AUDIT_03 8.4: 2 of 55 did not)
+        import glob as _g
+        ids = sorted(pathlib.Path(f).stem for f in _g.glob(str(BENCH / "instances/public/*.json")))
+        bad = []
+        for iid in ids:
+            d3 = d.parent / "all_one"
+            try:
+                BU.build_bundle(G.find_instance(iid), d3)
+            except Exception as e:                      # noqa: BLE001
+                bad.append(f"{iid}: {str(e)[:120]}")
+            shutil.rmtree(d3, ignore_errors=True)
+        out["all_public_bundles"] = f"{len(ids) - len(bad)} of {len(ids)} public bundles build and pass the leak check" + ("; refused: " + "; ".join(bad) if bad else "")
         out["leakscan_current_bundles"] = f"{len(a.instances)} bundles built; 0 hits outside the allow-list (a hit refuses the bundle); {tot} allow-listed hits; {len(leakscan.needles())} needles"
         shutil.rmtree(d.parent, ignore_errors=True)
     (HERE / "VERIFICATION.json").write_text(json.dumps(out, indent=1) + "\n")

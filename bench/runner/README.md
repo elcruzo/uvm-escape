@@ -1,5 +1,7 @@
 # ScoreboardBench agent runner
 
+**Status (fifth edition, 2026-11-24): third audit (`bench/AUDIT_03.md`): not fit; F1 and F3 on PWM and F4 are suspended; corrections applied to the remaining families; not re-audited.** The runner refuses suspended and provisional instances; `open_book_only` is carried into every record; the campaign size of Section 5 (55 public instances) is superseded: 40 public instances remain, 18 templates have closed-book hidden draws.
+
 Date: 2026-11-24, second edition after `bench/AUDIT_02.md` (runner: fit with listed corrections; corrections 4, 14 and 15 applied here, not re-audited). Status: implemented; verified end to end with dummy agents (no model, no cost).
 **No agent, model or scaffold has been evaluated.** The Claude Code adapter has never been run
 against a model. Nothing here is audited.

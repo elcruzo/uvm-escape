@@ -67,7 +67,7 @@ def validate(inst, split):
         rec["candidates"].append(dict(name=s["name"], passed=res["passed"], reward=res["reward"], failed_rows=failed_rows(res), why=s["why"]))
         if res["passed"]:
             valid.append(s)
-        if len(rec["candidates"]) >= RF.MAX_CANDIDATES[inst["family"]] or len(valid) >= 3:
+        if len(rec["candidates"]) >= RF.MAX_CANDIDATES[inst["family"]] or sum(not x["name"].startswith("required_") for x in valid) >= 3:
             break
     seen = set()
     for s in RF.INVALID[key](inst, rng, valid):
@@ -85,7 +85,8 @@ def validate(inst, split):
     ni = len(rec["invalid"])
     rec.update(n_valid=nv, n_candidates=len(rec["candidates"]), n_invalid=ni, n_invalid_killed=sum(x["killed"] for x in rec["invalid"]),
                n_invalid_killed_on_target=sum(x["killed_on_target"] for x in rec["invalid"]), seconds=round(time.time() - t0, 1))
-    rec["validated"] = nv >= 2 and ni >= 4 and rec["n_invalid_killed_on_target"] == ni and not rec["infra"]
+    rec["required_failed"] = [c["name"] for c in rec["candidates"] if c["name"].startswith("required_") and not c["passed"]]
+    rec["validated"] = nv >= 2 and ni >= 4 and rec["n_invalid_killed_on_target"] == ni and not rec["infra"] and not rec["required_failed"]
     return rec
 
 
@@ -176,6 +177,12 @@ def main():
         if a.split == "hidden":
             agg = dict(split="hidden", date=doc["date"], note="aggregate only; identifiers and parameters of hidden instances are not published",
                        aggregate=doc["aggregate"], controls=_controls(recs),
+                       required=dict(n=sum(1 for r in recs for c in r["candidates"] if c["name"].startswith("required_")),
+                                     passed=sum(1 for r in recs for c in r["candidates"] if c["name"].startswith("required_") and c["passed"])),
+                       closed_book=dict(instances=len(recs), validated=sum(r["validated"] for r in recs)),
+                       by_family_ip_version={f"{f}/{ip}/{v}": dict(instances=sum(1 for r in recs if (r["family"], r["ip"], r["version"]) == (f, ip, v)),
+                                                                   validated=sum(r["validated"] for r in recs if (r["family"], r["ip"], r["version"]) == (f, ip, v)))
+                                             for f, ip, v in sorted({(r["family"], r["ip"], r["version"]) for r in recs})},
                        by_ip_version={f"{ip}/{v}": dict(instances=sum(1 for r in recs if (r["ip"], r["version"]) == (ip, v)),
                                                         validated=sum(r["validated"] for r in recs if (r["ip"], r["version"]) == (ip, v)))
                                       for ip, v in sorted({(r["ip"], r["version"]) for r in recs})})

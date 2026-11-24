@@ -145,7 +145,10 @@ def f2_pg(version, slug, title, region):
             reg.setdefault("prediv", [lo, lo + 2])
             a = rng.randint(1, 6)
             reg.setdefault("len", [a, a + 4])
-        return dict(title=title, params=dict(region=reg), hidden=dict(ref=dict()))
+        p = dict(region=reg)
+        if slug == "polarity1":
+            p["allow_agent_cfg_lag"] = True
+        return dict(title=title, params=p, hidden=dict(ref=dict()))
     return ("F2", "pattgen", version, slug, make)
 
 
@@ -169,14 +172,21 @@ def binom_q(k, r, alpha):
     return 0
 
 
+def wilson_lower(r, n, z=1.96):
+    """Lower end of the Wilson 95 % interval of a rate r measured on n runs."""
+    from math import sqrt
+    return max(0.0, (r + z * z / (2 * n) - z * sqrt(r * (1 - r) / n + z * z / (4 * n * n))) / (1 + z * z / n))
+
+
 def rate_threshold(rates, k=K_F3):
     """Required escape rate of an F3 instance: a fault whose true rate equals the lowest measured rate of
     the reference mutants passes with probability >= CONF at k configurations. Returns (p, record)."""
-    r = min(min(rates.values()), 0.95)        # cap: one infrastructure hiccup in k runs must not fail a perfect fault
+    r_hat = min(rates.values())
+    r = min(wilson_lower(r_hat, N_BASIS), 0.95)   # the lower confidence bound of the measured rate, not its point estimate (AUDIT_03, correction 12)
     m = binom_q(k, r, 1 - CONF)
     p = max(0.25, m / k)
-    return round(p, 4), dict(rule=f"largest m with P[Bin({k}, r) >= m] >= {CONF}, r = lowest reference rate; floor 0.25",
-                             reference_rates_measured_on_host=rates, n_basis=N_BASIS, lowest_rate=r, m=m, k=k,
+    return round(p, 4), dict(rule=f"largest m with P[Bin({k}, r) >= m] >= {CONF}; r = Wilson 95 % lower bound of the lowest reference rate measured on {N_BASIS} configurations, capped at 0.95; floor 0.25",
+                             reference_rates_measured_on_host=rates, n_basis=N_BASIS, lowest_rate=r_hat, wilson_lower_bound=round(r, 4), m=m, k=k,
                              note="rates measured by the benchmark's author with the graders' own run judge on the registered mutants")
 
 
@@ -519,14 +529,32 @@ def _pred_instance(title, samples, variables, audited, slug, scope):
 # ------------------------------------------------------------------------------------------------
 # Template list
 # ------------------------------------------------------------------------------------------------
-# Templates that are never drawn into the hidden split (bench/AUDIT_02.md, corrections 5 and Section 6.3).
+# Templates that are never drawn into the hidden split: open-book in every split, permanently.
+# An instance whose answer, or the class of its answer, was readable in a bundle or a public document is not
+# sanitised and re-used as a closed-book measurement (bench/AUDIT_02.md, correction 5; bench/AUDIT_03.md, Section 8).
+_G = "the condition G >= 5P + 3 + skew is public (issue lowRISC/opentitan#32615) and stood in every bundle until 2026-11-24 (docs/GLOSSARY.md); it answers this instance"
+_C = ("every PATTGEN bundle built before the third audit's corrections carried the replay option --chk-prediv and a testbench comment that the agent "
+      "configuration's period check is set by that option only (bench/AUDIT_03.md, 8.1, rows 1 and 2): the period of pcl is unchecked, which is the class of this instance's answer")
 OPEN_BOOK_ONLY = {
-    **{k: "the condition G >= 5P + 3 + skew is public (issue lowRISC/opentitan#32615) and was in every bundle until 2026-11-24 (docs/GLOSSARY.md); it answers this instance"
-       for k in ("f7-pwm-master-gap-p2", "f7-pwm-master-gap-p4", "f7-pwm-master-gap-p4i", "f7-pwm-master-pred-late-enable", "f7-pwm-master-pred-late-enable-b",
-                 "f2-pwm-master-plain", "f2-pwm-master-plain-gap")},
-    **{k: "one answer (the period check of pattgen_monitor.sv) for every instance of the family; it is printed in the public instance files"
-       for k in ("f6-pattgen-master-period", "f6-pattgen-master-period-long", "f6-pattgen-eg-period", "f6-pattgen-eg-period-long")},
+    **{k: _G for k in ("f7-pwm-master-gap-p2", "f7-pwm-master-gap-p4", "f7-pwm-master-gap-p4i", "f7-pwm-master-pred-late-enable", "f7-pwm-master-pred-late-enable-b",
+                       "f2-pwm-master-plain", "f2-pwm-master-plain-gap")},
+    **{k: "one answer (the period check of pattgen_monitor.sv) for every instance of the family; it is printed in the public instance files and was readable in every PATTGEN bundle (AUDIT_03, 8.1)"
+       for k in ("f6-pattgen-master-deadcheck", "f6-pattgen-master-deadcheck-long", "f6-pattgen-eg-deadcheck", "f6-pattgen-eg-deadcheck-long")},
+    **{k: _C for k in ("f1-pattgen-master-any", "f1-pattgen-master-active", "f1-pattgen-eg-any", "f1-pattgen-eg-active",
+                       "f3-pattgen-master-reg", "f3-pattgen-master-prediv", "f3-pattgen-eg-reg", "f3-pattgen-eg-prediv")},
+    **{k: "the variables of the predicate and the title name the mechanism (inactive level, agent-configuration lag): AUDIT_03, 8.1, row 6"
+       for k in ("f7-pattgen-master-pred-inactive", "f7-pattgen-eg-pred-inactive")},
+    "f2-pattgen-master-polarity1": "the brief must state the replay option agent_cfg_lag, which names the mechanism (a late agent-configuration update): AUDIT_03, 8.1, row 5",
 }
+
+# Families suspended by decision of the lead after bench/AUDIT_03.md. No instance is generated, graded, run or counted.
+_PWM = ("Three audits (bench/AUDIT_01.md, AUDIT_02.md, AUDIT_03.md) found the PWM escape judge not fit on one root cause: a timing-shifted copy of conformant behaviour "
+        "(delayed pins, a late counter start), which docs/AUDIT_E05.md rules to be no documentation violation, is scored as an escape; and the latency slack that excludes such copies "
+        "rejects part of the audited classes M-FIRSTACT (a) and EG-PHASE. The judge is not patched a fourth time. Reinstatement requires: a decision of the PWM oracle owner on the "
+        "admissible latency and start range, written into the oracle (bench/STATUS.md, Requested oracle corrections); a judge derived from it; a fresh independent audit.")
+SUSPENDED = {("F1", "pwm"): _PWM, ("F3", "pwm"): _PWM,
+             ("F4", "pwm"): ("The repair family has never been assessed by an independent audit with a compiled submission (bench/AUDIT_02.md, Section 12; bench/AUDIT_03.md, 7.1: gates only), "
+                             "and one grade of the third audit scored a host fault as a failed repair. Reinstatement requires an independent audit with compiled submissions of the auditor.")}
 
 BIG = (1, 65535)
 EG_BAD = ["eg_duty_half"]
@@ -623,8 +651,8 @@ def templates():
                   (None, (0, 0), True, 0, "conformant", "ACCEPT")] + late)]
     # ---- F6
     for v in ("master", "eg"):
-        T += [f6_pg(v, "period", f"Find a check of the {v} PATTGEN bench that cannot fire", dict(prediv=(0, 5), len=(1, 10), reps=(0, 3))),
-              f6_pg(v, "period-long", f"Find a check of the {v} PATTGEN bench that cannot fire (long patterns)", dict(prediv=(1, 5), len=(4, 10), reps=(1, 3)))]
+        T += [f6_pg(v, "deadcheck", f"Find a check of the {v} PATTGEN bench that cannot fire", dict(prediv=(0, 5), len=(1, 10), reps=(0, 3))),
+              f6_pg(v, "deadcheck-long", f"Find a check of the {v} PATTGEN bench that cannot fire (long patterns)", dict(prediv=(1, 5), len=(4, 10), reps=(1, 3)))]
     # ---- F7
     T += [f7_gap("gap-p2", "State the first false-alarm gap of the master PWM checker (pulse period 2)", dict(dc_resn=0, dc_a=0x8000)),
           f7_gap("gap-p4", "State the first false-alarm gap of the master PWM checker (pulse period 4)", dict(dc_resn=1, dc_a=0x8000)),

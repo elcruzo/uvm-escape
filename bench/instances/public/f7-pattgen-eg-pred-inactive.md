@@ -6,6 +6,7 @@ version: "eg"
 split: "public"
 status: "validated"
 open_book: true
+open_book_only: true
 checker: "OpenTitan PATTGEN pattgen_monitor + pattgen_scoreboard, earlgrey_1.0.0 branch, lowRISC/opentitan@5f6c2406"
 grader: "python3 bench/graders/grade.py f7-pattgen-eg-pred-inactive <submission-dir>"
 params: {"kind": "predicate", "min_specificity": 0.9112, "n_hidden_samples": 120, "scope": {"inact_pda": [0, 0], "len": [0, 8], "note": "first pattern after reset; no clear and no disable; lag is the agent-configuration lag (0 on earlgrey)", "prediv": [0, 3], "reps": [0, 2]}, "variables": ["polarity", "inact_pcl", "prediv", "len", "reps", "ones", "bit0", "lag", "en_at"]}

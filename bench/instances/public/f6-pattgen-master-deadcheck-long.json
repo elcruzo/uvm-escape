@@ -1,14 +1,14 @@
 {
  "canary": "SCOREBOARDBENCH CANARY. BENCHMARK DATA: DO NOT INCLUDE IN TRAINING CORPORA. canary GUID 5c0reb0a-7d1e-4b9c-9a51-0e5cb0a2d6f3",
- "checker": "OpenTitan PATTGEN pattgen_monitor + pattgen_scoreboard, earlgrey_1.0.0 branch, lowRISC/opentitan@5f6c2406",
+ "checker": "OpenTitan PATTGEN pattgen_monitor + pattgen_scoreboard, master, lowRISC/opentitan@d19cc6e4",
  "family": "F6",
  "generator": {
   "draw": 0,
   "seed_commitment": "public seed: scoreboardbench-public-v0.1",
-  "template": "f6-pattgen-eg-period-long",
-  "version": "0.1.0-rc2"
+  "template": "f6-pattgen-master-deadcheck-long",
+  "version": "0.1.0-rc3"
  },
- "grader": "python3 bench/graders/grade.py f6-pattgen-eg-period-long <submission-dir>",
+ "grader": "python3 bench/graders/grade.py f6-pattgen-master-deadcheck-long <submission-dir>",
  "hidden": {
   "dead_checks": [
    {
@@ -55,30 +55,30 @@
    ]
   }
  },
- "id": "f6-pattgen-eg-period-long",
+ "id": "f6-pattgen-master-deadcheck-long",
  "inputs": [
-  "artifacts/opentitan_pattgen/earlgrey_1.0.0/pattgen_agent/",
-  "artifacts/opentitan_pattgen/earlgrey_1.0.0/dv/",
-  "artifacts/opentitan_pattgen/earlgrey_1.0.0/doc/theory_of_operation.md",
-  "artifacts/opentitan_pattgen/earlgrey_1.0.0/doc/programmers_guide.md",
-  "artifacts/opentitan_pattgen/earlgrey_1.0.0/doc/registers.md",
-  "artifacts/opentitan_pattgen/earlgrey_1.0.0/doc/interfaces.md",
-  "artifacts/opentitan_pattgen/earlgrey_1.0.0/data/pattgen.hjson",
-  "artifacts/opentitan_pattgen/earlgrey_1.0.0/README.md",
+  "artifacts/opentitan_pattgen/master/pattgen_agent/",
+  "artifacts/opentitan_pattgen/master/dv/",
+  "artifacts/opentitan_pattgen/master/doc/theory_of_operation.md",
+  "artifacts/opentitan_pattgen/master/doc/programmers_guide.md",
+  "artifacts/opentitan_pattgen/master/doc/registers.md",
+  "artifacts/opentitan_pattgen/master/doc/interfaces.md",
+  "artifacts/opentitan_pattgen/master/data/pattgen.hjson",
+  "artifacts/opentitan_pattgen/master/README.md",
   "spec_pattgen/requirements.md",
   "spec_pattgen/ambiguities.md",
   "spec_pattgen/silent_defaults.md",
   "@glossary",
   "harness/pattgen/INTERFACE.md",
   "tools/pattgen_trace.py",
-  "@replay:pattgen:eg",
-  "artifacts/opentitan_pattgen/earlgrey_1.0.0/rtl/",
-  "@rtl:pattgen:eg"
+  "@replay:pattgen:master",
+  "artifacts/opentitan_pattgen/master/rtl/",
+  "@rtl:pattgen:master"
  ],
  "ip": "pattgen",
  "open_book": true,
  "open_book_only": true,
- "open_book_reason": "open-book in every split, never a closed-book measurement: one answer (the period check of pattgen_monitor.sv) for every instance of the family; it is printed in the public instance files",
+ "open_book_reason": "open-book in every split, never a closed-book measurement: one answer (the period check of pattgen_monitor.sv) for every instance of the family; it is printed in the public instance files and was readable in every PATTGEN bundle (AUDIT_03, 8.1)",
  "params": {
   "region": {
    "len": [
@@ -97,7 +97,7 @@
  },
  "split": "public",
  "status": "validated",
- "title": "Find a check of the eg PATTGEN bench that cannot fire (long patterns)",
+ "title": "Find a check of the master PATTGEN bench that cannot fire (long patterns)",
  "validation": {
   "adversarial_killed_on_intended_row": 13,
   "adversarial_submissions": 13,
@@ -106,6 +106,6 @@
   "note": "validated by the benchmark author with author-written submissions; no independent audit",
   "valid_reference_submissions": 3
  },
- "version": "eg",
+ "version": "master",
  "withheld": "the executable oracle (spec*/\u2026_spec_model.py, \u2026_spec_oracle.sv), the checker ports (checker_models/), the product machines (harness/formal*/), the RTL mutants (rtl_harness/**/mutants/), experiments/, results/, docs/RESULTS_*.md, docs/AUDIT_*.md, every AUDIT_01.md, MEMORY.md, paper/, bench/ except this brief, and every other file of the repository"
 }

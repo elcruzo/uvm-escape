@@ -147,6 +147,13 @@ def scan(bundle: pathlib.Path, ip, version):
         if hashlib.sha256(raw).hexdigest() in vend:
             continue
         text = raw.decode("utf-8", "replace")
+        if rel in ("TASK.md", "instance.json") and (bundle / "instance.json").is_file():
+            # the instance's own identifier and title are not answer text (bench/AUDIT_03.md, 8.4: the id
+            # f6-pattgen-eg-period contained the class name EG-PERIOD and refused two bundles)
+            meta = json.loads((bundle / "instance.json").read_text())
+            for w in (meta.get("id", ""), meta.get("title", "")):
+                if w:
+                    text = text.replace(w, " ")
         nt = norm(text)
         found = [(n, k, src) for n, (k, src) in N.items() if n in nt and n not in ex]
         found += [(norm(m.group(0)), "citation", "notation of the results documents") for m in CITE.finditer(text)]

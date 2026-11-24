@@ -6,7 +6,7 @@
   "draw": 0,
   "seed_commitment": "public seed: scoreboardbench-public-v0.1",
   "template": "f2-pattgen-master-polarity1",
-  "version": "0.1.0-rc2"
+  "version": "0.1.0-rc3"
  },
  "grader": "python3 bench/graders/grade.py f2-pattgen-master-polarity1 <submission-dir>",
  "hidden": {
@@ -34,8 +34,10 @@
  ],
  "ip": "pattgen",
  "open_book": true,
- "open_book_reason": "public example instance: its parameters, hidden material and reference mechanisms are in the public repository",
+ "open_book_only": true,
+ "open_book_reason": "open-book in every split, never a closed-book measurement: the brief must state the replay option agent_cfg_lag, which names the mechanism (a late agent-configuration update): AUDIT_03, 8.1, row 5",
  "params": {
+  "allow_agent_cfg_lag": true,
   "region": {
    "polarity": [
     1,
