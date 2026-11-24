@@ -1,0 +1,27 @@
+--- a/artifacts/opentitan_pattgen/master/pattgen_agent/pattgen_monitor.sv
++++ b/pattgen_monitor.sv (Verilator 5.050 build copy)
+@@ -121,6 +121,7 @@
+   // collect bits aligned by polarized clock
+   virtual task get_pattgen_bit(uint channel, output bit bit_o);
+     bit stop_thread = 1'b0;
++    bit bit_v;
+ 
+     `DV_CHECK_LT_FATAL(channel, NUM_PATTGEN_CHANNELS, "invalid channel index")
+     while (!stop_thread) begin
+@@ -129,7 +130,7 @@
+           fork
+             begin
+               get_pcl_edge(channel);
+-              bit_o = cfg.vif.pda_tx[channel];
++              bit_v = cfg.vif.pda_tx[channel];
+               stop_thread = 1'b1;
+             end
+             // if polarity is updated, fork is disabled and the first thread is rerun with
+@@ -140,6 +141,7 @@
+         end : isolation_thread
+       join
+     end
++    bit_o = bit_v;
+   endtask : get_pattgen_bit
+ 
+   // Monitor vif.pcl_tx[channel]

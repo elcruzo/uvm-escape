@@ -24,3 +24,11 @@ address phase leads the CDC'd update) must be modelled as explicit inputs with a
 
 Source of the draft: `docs/TARGET_SURVEY.md` Sections 2 and 7 (code reading only; every blind
 spot listed there is a hypothesis).
+
+## Settled by execution (2026-11-23; binding)
+
+1. Sampling: at a `pcl` edge on trace line *i* the monitor reads `pda` of line *i*, for both
+   polarities and both versions (`harness/replay_pattgen/SAMPLING.md`).
+2. Scoreboard lead over the core-domain register value: 0 cycles. PATTGEN has one clock and no
+   register CDC (derived from source, not from a full-bench simulation).
+3. The `INTR_STATE` read is processed at least 2 lines after `intr_done` rises.
