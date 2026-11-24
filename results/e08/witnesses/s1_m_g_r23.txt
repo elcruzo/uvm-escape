@@ -1,0 +1,15 @@
+version=master
+enable=1
+fips_force_en=0
+fips_force=0
+reseed_interval=0xffffffff
+lc_hw_debug_en=0
+inst=0
+---
+1 1 00000701 0 0 0 0 0 0 0 0 0 0 0 | - -
+0 0 00000000 1 4 0 0 0 0 1 0 0 0 0 | - -
+1 1 00000004 0 0 0 0 0 0 0 0 0 0 0 | - -
+0 1 00000000 1 4 0 0 0 0 1 0 0 0 0 | - -
+1 1 00000902 0 0 0 0 0 0 1 0 0 0 0 | - -
+0 0 00000000 1 0 0 0 0 0 1 1 0 0 1 | - -
+# E08 formal witness (tag level)

@@ -1,0 +1,41 @@
+{
+ "name": "s1_g1_g_e_g_r16",
+ "stage": "s1",
+ "version": "eg",
+ "gram": "g",
+ "req": 16,
+ "query": "Q_G",
+ "depth": 20,
+ "defines": [
+  "Q_G",
+  "A_ARB",
+  "A_SEQ",
+  "A_DONE",
+  "A_ESLAT",
+  "A_SEEDWIN",
+  "A_NORACE",
+  "A_NOB",
+  "A_GRAM",
+  "A_NOWAIT",
+  "A_NOSTRAY",
+  "A_GBLATE"
+ ],
+ "values": [
+  "NC=3",
+  "GL=1",
+  "CLEN=0",
+  "NS=2",
+  "REQ=16"
+ ],
+ "guar": "g1",
+ "status": "PASS",
+ "sha256_16": {
+  "csrng_spec_oracle.sv": "c05cfe7f7c4c9e34",
+  "csrng_checker_eg.sv": "a25698b3d1347b6a",
+  "cs_conf_free.sv": "81587850a9610efa"
+ },
+ "wall_s": 149.5,
+ "engine": "abc bmc3",
+ "max_lines": 17,
+ "checker_dir": "live"
+}

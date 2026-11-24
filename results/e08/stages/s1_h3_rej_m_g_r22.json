@@ -1,0 +1,150 @@
+{
+ "name": "s1_h3_rej_m_g_r22",
+ "stage": "s1",
+ "version": "master",
+ "gram": "g",
+ "req": 22,
+ "query": "Q_REJ",
+ "depth": 20,
+ "defines": [
+  "Q_REJ",
+  "A_ARB",
+  "A_SEQ",
+  "A_DONE",
+  "A_ESLAT",
+  "A_SEEDWIN",
+  "A_NORACE",
+  "A_NOB",
+  "A_GRAM",
+  "A_FORCE",
+  "A_NOWAIT",
+  "A_NOSTRAY",
+  "A_GBLATE2",
+  "A_GBGAP"
+ ],
+ "values": [
+  "NC=3",
+  "GL=1",
+  "CLEN=0",
+  "NS=2",
+  "REQ=22"
+ ],
+ "guar": "h3",
+ "status": "FAIL",
+ "sha256_16": {
+  "csrng_spec_oracle.sv": "c05cfe7f7c4c9e34",
+  "csrng_checker_master.sv": "270e03de170f87f2",
+  "cs_conf_free.sv": "51ca558cbc2a57e4"
+ },
+ "wall_s": 23.9,
+ "engine": "abc bmc3",
+ "max_lines": 17,
+ "checker_dir": "live",
+ "witness": {
+  "oracle": {
+   "spec": [
+    "REQ-22"
+   ],
+   "silent": [
+    "S-16",
+    "S-20"
+   ],
+   "first": {
+    "S-20": 0,
+    "S-16": 2,
+    "REQ-22": 3
+   }
+  },
+  "oracle_default": {
+   "spec": [
+    "REQ-22"
+   ],
+   "silent": [
+    "S-16",
+    "S-20"
+   ],
+   "first": {
+    "S-20": 0,
+    "S-16": 2,
+    "REQ-22": 3
+   }
+  },
+  "viol_line": 3,
+  "first_req": [
+   "REQ-22"
+  ],
+  "port": {
+   "rejected": true,
+   "n_items": 2,
+   "n_compared": 3,
+   "cfg_oob": 0,
+   "bound_oob": 0,
+   "hist_oob": 0,
+   "scn_oob": [
+    0,
+    0,
+    0
+   ],
+   "err_line": 3,
+   "err": "data"
+  },
+  "seq": {
+   "producible": true,
+   "why": [],
+   "pending": false,
+   "l3": [],
+   "taken": [
+    1,
+    4
+   ],
+   "stray_acks": [],
+   "last_is_uni": false
+  },
+  "replay": {
+   "verdict": "REJECT",
+   "n_items": 2,
+   "n_compared": 3,
+   "n_status_compared": 2,
+   "n_words_compared": 1,
+   "n_ignored": 0,
+   "scn_oob": [
+    0,
+    0,
+    0
+   ],
+   "sva_err": [
+    "line 2: entropy ReqHighUntilAck_A"
+   ],
+   "seq_err": [],
+   "seq_pending": false,
+   "sequence_order_ok": true,
+   "race": false,
+   "reports": [
+    "CHECKER_REPORT cycle=3 sev=FATAL id=uvm_test_top.env.scoreboard file=csrng_scoreboard.sv:682 orig_line=678 msg=Check failed cs_item[app].genbits_q[i] == prd_genbits_q[app][i] (33269857402750085094185378189808658443 [0x19078a9d3ca6b2a001aec0b9e07e680b] vs 19324"
+   ]
+  },
+  "order_dependent": [],
+  "seed_outside_window": [],
+  "n_ignored": 0,
+  "cmp_after": true,
+  "items": [
+   [
+    0,
+    1,
+    0,
+    0
+   ],
+   [
+    3,
+    3,
+    0,
+    1
+   ]
+  ],
+  "would_time_out": false,
+  "escape": false,
+  "bench_silent": false,
+  "kind": "Q_REJ"
+ },
+ "lines": 5
+}

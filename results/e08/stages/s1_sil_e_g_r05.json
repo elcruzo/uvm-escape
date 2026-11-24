@@ -1,0 +1,41 @@
+{
+ "name": "s1_sil_e_g_r05",
+ "stage": "s1",
+ "version": "eg",
+ "gram": "g",
+ "req": 5,
+ "query": "Q_SILENT_ESC",
+ "depth": 20,
+ "defines": [
+  "Q_SILENT_ESC",
+  "A_ARB",
+  "A_SEQ",
+  "A_DONE",
+  "A_ESLAT",
+  "A_SEEDWIN",
+  "A_NORACE",
+  "A_NOB",
+  "A_GRAM",
+  "A_L2",
+  "A_L3"
+ ],
+ "values": [
+  "NC=3",
+  "GL=1",
+  "CLEN=0",
+  "NS=2",
+  "REQ=5"
+ ],
+ "kind": "SILENT-LAYER OBSERVATION",
+ "params": null,
+ "status": "PASS",
+ "sha256_16": {
+  "csrng_spec_oracle.sv": "c05cfe7f7c4c9e34",
+  "csrng_checker_eg.sv": "a25698b3d1347b6a",
+  "cs_conf_free.sv": "49698bfe62ffe912"
+ },
+ "wall_s": 31.8,
+ "engine": "abc bmc3",
+ "max_lines": 17,
+ "checker_dir": "live"
+}

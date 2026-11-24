@@ -1,0 +1,40 @@
+{
+ "name": "s1_h2_reqt_m_g_r07",
+ "stage": "s1",
+ "version": "master",
+ "gram": "g",
+ "req": 7,
+ "query": "Q_REQT",
+ "depth": 20,
+ "defines": [
+  "Q_REQT",
+  "A_ARB",
+  "A_SEQ",
+  "A_DONE",
+  "A_ESLAT",
+  "A_SEEDWIN",
+  "A_NORACE",
+  "A_NOB",
+  "A_GRAM",
+  "A_STSREG",
+  "A_NOSTRAY"
+ ],
+ "values": [
+  "NC=3",
+  "GL=1",
+  "CLEN=0",
+  "NS=2",
+  "REQ=7"
+ ],
+ "guar": "h2",
+ "status": "PASS",
+ "sha256_16": {
+  "csrng_spec_oracle.sv": "c05cfe7f7c4c9e34",
+  "csrng_checker_master.sv": "270e03de170f87f2",
+  "cs_conf_free.sv": "51ca558cbc2a57e4"
+ },
+ "wall_s": 257.7,
+ "engine": "abc bmc3",
+ "max_lines": 17,
+ "checker_dir": "live"
+}

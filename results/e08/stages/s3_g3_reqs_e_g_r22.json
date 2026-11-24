@@ -1,0 +1,163 @@
+{
+ "name": "s3_g3_reqs_e_g_r22",
+ "stage": "s3",
+ "version": "eg",
+ "gram": "g",
+ "req": 22,
+ "query": "Q_REQS",
+ "depth": 34,
+ "defines": [
+  "Q_REQS",
+  "A_ARB",
+  "A_SEQ",
+  "A_DONE",
+  "A_ESLAT",
+  "A_SEEDWIN",
+  "A_NORACE",
+  "A_NOB",
+  "A_GRAM",
+  "A_FORCE",
+  "A_NOWAIT",
+  "A_NOSTRAY",
+  "A_GBLATE2"
+ ],
+ "values": [
+  "NC=5",
+  "GL=3",
+  "CLEN=1",
+  "NS=2",
+  "REQ=22"
+ ],
+ "guar": "g3",
+ "status": "FAIL",
+ "sha256_16": {
+  "csrng_spec_oracle.sv": "c05cfe7f7c4c9e34",
+  "csrng_checker_eg.sv": "a25698b3d1347b6a",
+  "cs_conf_free.sv": "49698bfe62ffe912"
+ },
+ "wall_s": 82.7,
+ "engine": "abc bmc3",
+ "max_lines": 31,
+ "checker_dir": "live",
+ "witness": {
+  "oracle": {
+   "spec": [
+    "REQ-17",
+    "REQ-22"
+   ],
+   "silent": [
+    "S-01",
+    "S-20",
+    "S-22"
+   ],
+   "first": {
+    "S-20": 0,
+    "S-01": 1,
+    "S-22": 2,
+    "REQ-22": 4,
+    "REQ-17": 6
+   }
+  },
+  "oracle_default": {
+   "spec": [
+    "REQ-17",
+    "REQ-22"
+   ],
+   "silent": [
+    "S-01",
+    "S-20",
+    "S-22"
+   ],
+   "first": {
+    "S-20": 0,
+    "S-01": 1,
+    "S-22": 2,
+    "REQ-22": 4,
+    "REQ-17": 6
+   }
+  },
+  "viol_line": 4,
+  "first_req": [
+   "REQ-22"
+  ],
+  "port": {
+   "rejected": false,
+   "n_items": 2,
+   "n_compared": 4,
+   "cfg_oob": 0,
+   "bound_oob": 0,
+   "hist_oob": 0,
+   "scn_oob": [
+    0,
+    0,
+    0
+   ],
+   "err_line": null,
+   "err": null
+  },
+  "seq": {
+   "producible": true,
+   "why": [],
+   "pending": false,
+   "l3": [],
+   "taken": [
+    1,
+    7
+   ],
+   "stray_acks": [],
+   "last_is_uni": false
+  },
+  "replay": {
+   "verdict": "ACCEPT",
+   "n_items": 2,
+   "n_compared": 4,
+   "n_status_compared": 2,
+   "n_words_compared": 2,
+   "n_ignored": 0,
+   "scn_oob": [
+    0,
+    0,
+    0
+   ],
+   "sva_err": [
+    "line 7: entropy ReqHighUntilAck_A"
+   ],
+   "seq_err": [],
+   "seq_pending": false,
+   "sequence_order_ok": true,
+   "race": false,
+   "reports": []
+  },
+  "order_dependent": [],
+  "seed_outside_window": [],
+  "n_ignored": 0,
+  "cmp_after": true,
+  "items": [
+   [
+    0,
+    1,
+    0,
+    0
+   ],
+   [
+    6,
+    3,
+    0,
+    2
+   ]
+  ],
+  "rtl_baseline": {
+   "spec": [],
+   "silent": [
+    "S-01"
+   ],
+   "completed": true,
+   "lines": 195
+  },
+  "would_time_out": false,
+  "escape": true,
+  "bench_silent": false,
+  "kind": "SCOREBOARD ESCAPE; L2 FLAGS"
+ },
+ "lines": 8
+}

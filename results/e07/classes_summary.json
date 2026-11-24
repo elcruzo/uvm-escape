@@ -1,0 +1,2619 @@
+{
+ "master": {
+  "n_recordings": 300,
+  "replay_wall_s": 2547.6,
+  "classes": {
+   "data_bit_flip": {
+    "n": 300,
+    "spec_viol": 300,
+    "req_ids": {
+     "REQ-09": 300,
+     "REQ-10": 300
+    },
+    "silent_ids": [
+     "S-01",
+     "S-06",
+     "S-08"
+    ],
+    "no_verdict": 0,
+    "oracle_oob": 0,
+    "accept": 0,
+    "reject": 300,
+    "accept_specviol": 0,
+    "accept_specviol_racefree_seqok": 0,
+    "accept_specviol_race_only": 0,
+    "escapes_reg_subslice": 0,
+    "escapes_n_compared_min": null,
+    "escapes_two_cmd": 0,
+    "escapes_two_cmd_all_compared": 0,
+    "escapes_n_ignored_max": null,
+    "reject_specclean": 0,
+    "reject_specclean_silent": [],
+    "res_checked_racefree": 0,
+    "res_dependent_racefree": 0,
+    "res_checked_raceflag": 0,
+    "res_dependent_raceflag": 0,
+    "only_under": {
+     "stretch0": 0,
+     "skew0": 0,
+     "eot1": 0,
+     "rxamb0": 0
+    },
+    "only_under_accepted": {
+     "stretch0": 0,
+     "skew0": 0,
+     "eot1": 0,
+     "rxamb0": 0
+    },
+    "port_disagree": 0,
+    "port_oob": 0,
+    "reject_sites": [
+     "spi_host_scoreboard.sv:338"
+    ]
+   },
+   "rx_bit_flip": {
+    "n": 195,
+    "spec_viol": 115,
+    "req_ids": {
+     "REQ-13": 115
+    },
+    "silent_ids": [
+     "S-01",
+     "S-04",
+     "S-08",
+     "S-10",
+     "S-13"
+    ],
+    "no_verdict": 0,
+    "oracle_oob": 0,
+    "accept": 0,
+    "reject": 195,
+    "accept_specviol": 0,
+    "accept_specviol_racefree_seqok": 0,
+    "accept_specviol_race_only": 0,
+    "escapes_reg_subslice": 0,
+    "escapes_n_compared_min": null,
+    "escapes_two_cmd": 0,
+    "escapes_two_cmd_all_compared": 0,
+    "escapes_n_ignored_max": null,
+    "reject_specclean": 80,
+    "reject_specclean_silent": [
+     "S-01",
+     "S-04",
+     "S-08",
+     "S-10",
+     "S-13"
+    ],
+    "res_checked_racefree": 0,
+    "res_dependent_racefree": 0,
+    "res_checked_raceflag": 0,
+    "res_dependent_raceflag": 0,
+    "only_under": {
+     "stretch0": 0,
+     "skew0": 0,
+     "eot1": 0,
+     "rxamb0": 80
+    },
+    "only_under_accepted": {
+     "stretch0": 0,
+     "skew0": 0,
+     "eot1": 0,
+     "rxamb0": 0
+    },
+    "port_disagree": 0,
+    "port_oob": 0,
+    "reject_sites": [
+     "spi_host_scoreboard.sv:228"
+    ]
+   },
+   "sck_stretch": {
+    "n": 300,
+    "spec_viol": 0,
+    "req_ids": {},
+    "silent_ids": [
+     "S-01",
+     "S-02",
+     "S-04",
+     "S-05",
+     "S-08",
+     "S-10"
+    ],
+    "no_verdict": 0,
+    "oracle_oob": 0,
+    "accept": 300,
+    "reject": 0,
+    "accept_specviol": 0,
+    "accept_specviol_racefree_seqok": 0,
+    "accept_specviol_race_only": 0,
+    "escapes_reg_subslice": 0,
+    "escapes_n_compared_min": null,
+    "escapes_two_cmd": 0,
+    "escapes_two_cmd_all_compared": 0,
+    "escapes_n_ignored_max": null,
+    "reject_specclean": 0,
+    "reject_specclean_silent": [],
+    "res_checked_racefree": 0,
+    "res_dependent_racefree": 0,
+    "res_checked_raceflag": 0,
+    "res_dependent_raceflag": 0,
+    "only_under": {
+     "stretch0": 300,
+     "skew0": 0,
+     "eot1": 0,
+     "rxamb0": 0
+    },
+    "only_under_accepted": {
+     "stretch0": 300,
+     "skew0": 0,
+     "eot1": 0,
+     "rxamb0": 0
+    },
+    "port_disagree": 0,
+    "port_oob": 0,
+    "reject_sites": []
+   },
+   "sck_period_x2": {
+    "n": 300,
+    "spec_viol": 0,
+    "req_ids": {},
+    "silent_ids": [
+     "S-01",
+     "S-02",
+     "S-04",
+     "S-05",
+     "S-08",
+     "S-10",
+     "S-11"
+    ],
+    "no_verdict": 0,
+    "oracle_oob": 0,
+    "accept": 161,
+    "reject": 139,
+    "accept_specviol": 0,
+    "accept_specviol_racefree_seqok": 0,
+    "accept_specviol_race_only": 0,
+    "escapes_reg_subslice": 0,
+    "escapes_n_compared_min": null,
+    "escapes_two_cmd": 0,
+    "escapes_two_cmd_all_compared": 0,
+    "escapes_n_ignored_max": null,
+    "reject_specclean": 139,
+    "reject_specclean_silent": [
+     "S-01",
+     "S-05",
+     "S-08"
+    ],
+    "res_checked_racefree": 0,
+    "res_dependent_racefree": 0,
+    "res_checked_raceflag": 0,
+    "res_dependent_raceflag": 0,
+    "only_under": {
+     "stretch0": 300,
+     "skew0": 0,
+     "eot1": 0,
+     "rxamb0": 0
+    },
+    "only_under_accepted": {
+     "stretch0": 161,
+     "skew0": 0,
+     "eot1": 0,
+     "rxamb0": 0
+    },
+    "port_disagree": 0,
+    "port_oob": 0,
+    "reject_sites": [
+     "spi_host_scoreboard.sv:447"
+    ]
+   },
+   "lead_short": {
+    "n": 271,
+    "spec_viol": 271,
+    "req_ids": {
+     "REQ-05": 271
+    },
+    "silent_ids": [
+     "S-01",
+     "S-08"
+    ],
+    "no_verdict": 0,
+    "oracle_oob": 0,
+    "accept": 271,
+    "reject": 0,
+    "accept_specviol": 271,
+    "accept_specviol_racefree_seqok": 271,
+    "accept_specviol_race_only": 0,
+    "escapes_reg_subslice": 140,
+    "escapes_n_compared_min": 1,
+    "escapes_two_cmd": 82,
+    "escapes_two_cmd_all_compared": 82,
+    "escapes_n_ignored_max": 0,
+    "reject_specclean": 0,
+    "reject_specclean_silent": [],
+    "res_checked_racefree": 30,
+    "res_dependent_racefree": 0,
+    "res_checked_raceflag": 0,
+    "res_dependent_raceflag": 0,
+    "only_under": {
+     "stretch0": 0,
+     "skew0": 0,
+     "eot1": 0,
+     "rxamb0": 0
+    },
+    "only_under_accepted": {
+     "stretch0": 0,
+     "skew0": 0,
+     "eot1": 0,
+     "rxamb0": 0
+    },
+    "port_disagree": 0,
+    "port_oob": 0,
+    "reject_sites": []
+   },
+   "lead_long_1": {
+    "n": 300,
+    "spec_viol": 0,
+    "req_ids": {},
+    "silent_ids": [
+     "S-01",
+     "S-02",
+     "S-03",
+     "S-04",
+     "S-08",
+     "S-10"
+    ],
+    "no_verdict": 0,
+    "oracle_oob": 0,
+    "accept": 300,
+    "reject": 0,
+    "accept_specviol": 0,
+    "accept_specviol_racefree_seqok": 0,
+    "accept_specviol_race_only": 0,
+    "escapes_reg_subslice": 0,
+    "escapes_n_compared_min": null,
+    "escapes_two_cmd": 0,
+    "escapes_two_cmd_all_compared": 0,
+    "escapes_n_ignored_max": null,
+    "reject_specclean": 0,
+    "reject_specclean_silent": [],
+    "res_checked_racefree": 0,
+    "res_dependent_racefree": 0,
+    "res_checked_raceflag": 0,
+    "res_dependent_raceflag": 0,
+    "only_under": {
+     "stretch0": 0,
+     "skew0": 0,
+     "eot1": 0,
+     "rxamb0": 0
+    },
+    "only_under_accepted": {
+     "stretch0": 0,
+     "skew0": 0,
+     "eot1": 0,
+     "rxamb0": 0
+    },
+    "port_disagree": 0,
+    "port_oob": 0,
+    "reject_sites": []
+   },
+   "lead_long_12": {
+    "n": 300,
+    "spec_viol": 0,
+    "req_ids": {},
+    "silent_ids": [
+     "S-01",
+     "S-02",
+     "S-03",
+     "S-04",
+     "S-08",
+     "S-10",
+     "S-11"
+    ],
+    "no_verdict": 0,
+    "oracle_oob": 0,
+    "accept": 300,
+    "reject": 0,
+    "accept_specviol": 0,
+    "accept_specviol_racefree_seqok": 0,
+    "accept_specviol_race_only": 0,
+    "escapes_reg_subslice": 0,
+    "escapes_n_compared_min": null,
+    "escapes_two_cmd": 0,
+    "escapes_two_cmd_all_compared": 0,
+    "escapes_n_ignored_max": null,
+    "reject_specclean": 0,
+    "reject_specclean_silent": [],
+    "res_checked_racefree": 0,
+    "res_dependent_racefree": 0,
+    "res_checked_raceflag": 0,
+    "res_dependent_raceflag": 0,
+    "only_under": {
+     "stretch0": 0,
+     "skew0": 0,
+     "eot1": 0,
+     "rxamb0": 0
+    },
+    "only_under_accepted": {
+     "stretch0": 0,
+     "skew0": 0,
+     "eot1": 0,
+     "rxamb0": 0
+    },
+    "port_disagree": 0,
+    "port_oob": 0,
+    "reject_sites": []
+   },
+   "trail_short": {
+    "n": 284,
+    "spec_viol": 262,
+    "req_ids": {
+     "REQ-06": 262
+    },
+    "silent_ids": [
+     "S-01",
+     "S-04",
+     "S-08",
+     "S-10"
+    ],
+    "no_verdict": 0,
+    "oracle_oob": 0,
+    "accept": 284,
+    "reject": 0,
+    "accept_specviol": 262,
+    "accept_specviol_racefree_seqok": 262,
+    "accept_specviol_race_only": 0,
+    "escapes_reg_subslice": 131,
+    "escapes_n_compared_min": 1,
+    "escapes_two_cmd": 74,
+    "escapes_two_cmd_all_compared": 74,
+    "escapes_n_ignored_max": 0,
+    "reject_specclean": 0,
+    "reject_specclean_silent": [],
+    "res_checked_racefree": 30,
+    "res_dependent_racefree": 0,
+    "res_checked_raceflag": 0,
+    "res_dependent_raceflag": 0,
+    "only_under": {
+     "stretch0": 0,
+     "skew0": 0,
+     "eot1": 0,
+     "rxamb0": 0
+    },
+    "only_under_accepted": {
+     "stretch0": 0,
+     "skew0": 0,
+     "eot1": 0,
+     "rxamb0": 0
+    },
+    "port_disagree": 0,
+    "port_oob": 0,
+    "reject_sites": []
+   },
+   "trail_long_1": {
+    "n": 300,
+    "spec_viol": 0,
+    "req_ids": {},
+    "silent_ids": [
+     "S-01",
+     "S-02",
+     "S-04",
+     "S-08",
+     "S-10"
+    ],
+    "no_verdict": 0,
+    "oracle_oob": 0,
+    "accept": 0,
+    "reject": 300,
+    "accept_specviol": 0,
+    "accept_specviol_racefree_seqok": 0,
+    "accept_specviol_race_only": 0,
+    "escapes_reg_subslice": 0,
+    "escapes_n_compared_min": null,
+    "escapes_two_cmd": 0,
+    "escapes_two_cmd_all_compared": 0,
+    "escapes_n_ignored_max": null,
+    "reject_specclean": 300,
+    "reject_specclean_silent": [
+     "S-01",
+     "S-02",
+     "S-04",
+     "S-08",
+     "S-10"
+    ],
+    "res_checked_racefree": 0,
+    "res_dependent_racefree": 0,
+    "res_checked_raceflag": 0,
+    "res_dependent_raceflag": 0,
+    "only_under": {
+     "stretch0": 0,
+     "skew0": 0,
+     "eot1": 0,
+     "rxamb0": 0
+    },
+    "only_under_accepted": {
+     "stretch0": 0,
+     "skew0": 0,
+     "eot1": 0,
+     "rxamb0": 0
+    },
+    "port_disagree": 0,
+    "port_oob": 0,
+    "reject_sites": [
+     "spi_host_scoreboard.sv:447"
+    ]
+   },
+   "trail_long_4": {
+    "n": 300,
+    "spec_viol": 0,
+    "req_ids": {},
+    "silent_ids": [
+     "S-01",
+     "S-02",
+     "S-04",
+     "S-08",
+     "S-10",
+     "S-11"
+    ],
+    "no_verdict": 0,
+    "oracle_oob": 0,
+    "accept": 0,
+    "reject": 300,
+    "accept_specviol": 0,
+    "accept_specviol_racefree_seqok": 0,
+    "accept_specviol_race_only": 0,
+    "escapes_reg_subslice": 0,
+    "escapes_n_compared_min": null,
+    "escapes_two_cmd": 0,
+    "escapes_two_cmd_all_compared": 0,
+    "escapes_n_ignored_max": null,
+    "reject_specclean": 300,
+    "reject_specclean_silent": [
+     "S-01",
+     "S-02",
+     "S-04",
+     "S-08",
+     "S-10",
+     "S-11"
+    ],
+    "res_checked_racefree": 0,
+    "res_dependent_racefree": 0,
+    "res_checked_raceflag": 0,
+    "res_dependent_raceflag": 0,
+    "only_under": {
+     "stretch0": 0,
+     "skew0": 0,
+     "eot1": 0,
+     "rxamb0": 0
+    },
+    "only_under_accepted": {
+     "stretch0": 0,
+     "skew0": 0,
+     "eot1": 0,
+     "rxamb0": 0
+    },
+    "port_disagree": 0,
+    "port_oob": 0,
+    "reject_sites": [
+     "spi_host_scoreboard.sv:447"
+    ]
+   },
+   "idle_short_1": {
+    "n": 73,
+    "spec_viol": 73,
+    "req_ids": {
+     "REQ-07": 73
+    },
+    "silent_ids": [
+     "S-01",
+     "S-04",
+     "S-08"
+    ],
+    "no_verdict": 0,
+    "oracle_oob": 0,
+    "accept": 0,
+    "reject": 73,
+    "accept_specviol": 0,
+    "accept_specviol_racefree_seqok": 0,
+    "accept_specviol_race_only": 0,
+    "escapes_reg_subslice": 0,
+    "escapes_n_compared_min": null,
+    "escapes_two_cmd": 0,
+    "escapes_two_cmd_all_compared": 0,
+    "escapes_n_ignored_max": null,
+    "reject_specclean": 0,
+    "reject_specclean_silent": [],
+    "res_checked_racefree": 0,
+    "res_dependent_racefree": 0,
+    "res_checked_raceflag": 0,
+    "res_dependent_raceflag": 0,
+    "only_under": {
+     "stretch0": 0,
+     "skew0": 0,
+     "eot1": 0,
+     "rxamb0": 0
+    },
+    "only_under_accepted": {
+     "stretch0": 0,
+     "skew0": 0,
+     "eot1": 0,
+     "rxamb0": 0
+    },
+    "port_disagree": 0,
+    "port_oob": 0,
+    "reject_sites": [
+     "spi_host_scoreboard.sv:125"
+    ]
+   },
+   "sck_inverted": {
+    "n": 300,
+    "spec_viol": 300,
+    "req_ids": {
+     "REQ-01": 300
+    },
+    "silent_ids": [
+     "S-01"
+    ],
+    "no_verdict": 0,
+    "oracle_oob": 97,
+    "accept": 35,
+    "reject": 265,
+    "accept_specviol": 35,
+    "accept_specviol_racefree_seqok": 32,
+    "accept_specviol_race_only": 3,
+    "escapes_reg_subslice": 22,
+    "escapes_n_compared_min": 1,
+    "escapes_two_cmd": 6,
+    "escapes_two_cmd_all_compared": 6,
+    "escapes_n_ignored_max": 0,
+    "reject_specclean": 0,
+    "reject_specclean_silent": [],
+    "res_checked_racefree": 30,
+    "res_dependent_racefree": 0,
+    "res_checked_raceflag": 3,
+    "res_dependent_raceflag": 0,
+    "only_under": {
+     "stretch0": 0,
+     "skew0": 0,
+     "eot1": 0,
+     "rxamb0": 0
+    },
+    "only_under_accepted": {
+     "stretch0": 0,
+     "skew0": 0,
+     "eot1": 0,
+     "rxamb0": 0
+    },
+    "port_disagree": 0,
+    "port_oob": 0,
+    "reject_sites": [
+     "spi_host_scoreboard.sv:220",
+     "spi_host_scoreboard.sv:228",
+     "spi_host_scoreboard.sv:338",
+     "spi_host_scoreboard.sv:458",
+     "spi_host_scoreboard.sv:822"
+    ]
+   },
+   "sck_idle_level": {
+    "n": 300,
+    "spec_viol": 300,
+    "req_ids": {
+     "REQ-01": 300
+    },
+    "silent_ids": [
+     "S-01",
+     "S-04"
+    ],
+    "no_verdict": 0,
+    "oracle_oob": 0,
+    "accept": 300,
+    "reject": 0,
+    "accept_specviol": 300,
+    "accept_specviol_racefree_seqok": 300,
+    "accept_specviol_race_only": 0,
+    "escapes_reg_subslice": 150,
+    "escapes_n_compared_min": 1,
+    "escapes_two_cmd": 91,
+    "escapes_two_cmd_all_compared": 91,
+    "escapes_n_ignored_max": 0,
+    "reject_specclean": 0,
+    "reject_specclean_silent": [],
+    "res_checked_racefree": 30,
+    "res_dependent_racefree": 0,
+    "res_checked_raceflag": 0,
+    "res_dependent_raceflag": 0,
+    "only_under": {
+     "stretch0": 0,
+     "skew0": 0,
+     "eot1": 0,
+     "rxamb0": 0
+    },
+    "only_under_accepted": {
+     "stretch0": 0,
+     "skew0": 0,
+     "eot1": 0,
+     "rxamb0": 0
+    },
+    "port_disagree": 0,
+    "port_oob": 0,
+    "reject_sites": []
+   },
+   "late_launch_1": {
+    "n": 207,
+    "spec_viol": 105,
+    "req_ids": {
+     "REQ-09": 105,
+     "REQ-10": 105
+    },
+    "silent_ids": [
+     "S-01",
+     "S-04",
+     "S-06",
+     "S-08",
+     "S-10"
+    ],
+    "no_verdict": 0,
+    "oracle_oob": 0,
+    "accept": 207,
+    "reject": 0,
+    "accept_specviol": 105,
+    "accept_specviol_racefree_seqok": 0,
+    "accept_specviol_race_only": 105,
+    "escapes_reg_subslice": 0,
+    "escapes_n_compared_min": null,
+    "escapes_two_cmd": 0,
+    "escapes_two_cmd_all_compared": 0,
+    "escapes_n_ignored_max": null,
+    "reject_specclean": 0,
+    "reject_specclean_silent": [],
+    "res_checked_racefree": 0,
+    "res_dependent_racefree": 0,
+    "res_checked_raceflag": 30,
+    "res_dependent_raceflag": 30,
+    "only_under": {
+     "stretch0": 0,
+     "skew0": 102,
+     "eot1": 0,
+     "rxamb0": 0
+    },
+    "only_under_accepted": {
+     "stretch0": 0,
+     "skew0": 102,
+     "eot1": 0,
+     "rxamb0": 0
+    },
+    "port_disagree": 0,
+    "port_oob": 0,
+    "reject_sites": []
+   },
+   "late_launch_half": {
+    "n": 207,
+    "spec_viol": 207,
+    "req_ids": {
+     "REQ-09": 207,
+     "REQ-10": 207
+    },
+    "silent_ids": [
+     "S-01",
+     "S-06",
+     "S-08"
+    ],
+    "no_verdict": 0,
+    "oracle_oob": 0,
+    "accept": 207,
+    "reject": 0,
+    "accept_specviol": 207,
+    "accept_specviol_racefree_seqok": 0,
+    "accept_specviol_race_only": 207,
+    "escapes_reg_subslice": 0,
+    "escapes_n_compared_min": null,
+    "escapes_two_cmd": 0,
+    "escapes_two_cmd_all_compared": 0,
+    "escapes_n_ignored_max": null,
+    "reject_specclean": 0,
+    "reject_specclean_silent": [],
+    "res_checked_racefree": 0,
+    "res_dependent_racefree": 0,
+    "res_checked_raceflag": 30,
+    "res_dependent_raceflag": 30,
+    "only_under": {
+     "stretch0": 0,
+     "skew0": 0,
+     "eot1": 0,
+     "rxamb0": 0
+    },
+    "only_under_accepted": {
+     "stretch0": 0,
+     "skew0": 0,
+     "eot1": 0,
+     "rxamb0": 0
+    },
+    "port_disagree": 0,
+    "port_oob": 0,
+    "reject_sites": []
+   },
+   "oe_off_on_ones": {
+    "n": 236,
+    "spec_viol": 236,
+    "req_ids": {
+     "REQ-11": 236
+    },
+    "silent_ids": [
+     "S-01",
+     "S-07",
+     "S-08"
+    ],
+    "no_verdict": 0,
+    "oracle_oob": 0,
+    "accept": 236,
+    "reject": 0,
+    "accept_specviol": 236,
+    "accept_specviol_racefree_seqok": 236,
+    "accept_specviol_race_only": 0,
+    "escapes_reg_subslice": 120,
+    "escapes_n_compared_min": 1,
+    "escapes_two_cmd": 73,
+    "escapes_two_cmd_all_compared": 73,
+    "escapes_n_ignored_max": 0,
+    "reject_specclean": 0,
+    "reject_specclean_silent": [],
+    "res_checked_racefree": 30,
+    "res_dependent_racefree": 0,
+    "res_checked_raceflag": 0,
+    "res_dependent_raceflag": 0,
+    "only_under": {
+     "stretch0": 0,
+     "skew0": 0,
+     "eot1": 0,
+     "rxamb0": 0
+    },
+    "only_under_accepted": {
+     "stretch0": 0,
+     "skew0": 0,
+     "eot1": 0,
+     "rxamb0": 0
+    },
+    "port_disagree": 0,
+    "port_oob": 0,
+    "reject_sites": []
+   },
+   "oe_off": {
+    "n": 300,
+    "spec_viol": 300,
+    "req_ids": {
+     "REQ-11": 300
+    },
+    "silent_ids": [
+     "S-01",
+     "S-07",
+     "S-08"
+    ],
+    "no_verdict": 0,
+    "oracle_oob": 0,
+    "accept": 61,
+    "reject": 239,
+    "accept_specviol": 61,
+    "accept_specviol_racefree_seqok": 61,
+    "accept_specviol_race_only": 0,
+    "escapes_reg_subslice": 30,
+    "escapes_n_compared_min": 1,
+    "escapes_two_cmd": 19,
+    "escapes_two_cmd_all_compared": 19,
+    "escapes_n_ignored_max": 0,
+    "reject_specclean": 0,
+    "reject_specclean_silent": [],
+    "res_checked_racefree": 30,
+    "res_dependent_racefree": 0,
+    "res_checked_raceflag": 0,
+    "res_dependent_raceflag": 0,
+    "only_under": {
+     "stretch0": 0,
+     "skew0": 0,
+     "eot1": 0,
+     "rxamb0": 0
+    },
+    "only_under_accepted": {
+     "stretch0": 0,
+     "skew0": 0,
+     "eot1": 0,
+     "rxamb0": 0
+    },
+    "port_disagree": 0,
+    "port_oob": 0,
+    "reject_sites": [
+     "spi_host_scoreboard.sv:338"
+    ]
+   },
+   "sck_fast": {
+    "n": 149,
+    "spec_viol": 149,
+    "req_ids": {
+     "REQ-02": 149
+    },
+    "silent_ids": [
+     "S-01",
+     "S-08"
+    ],
+    "no_verdict": 0,
+    "oracle_oob": 0,
+    "accept": 149,
+    "reject": 0,
+    "accept_specviol": 149,
+    "accept_specviol_racefree_seqok": 149,
+    "accept_specviol_race_only": 0,
+    "escapes_reg_subslice": 72,
+    "escapes_n_compared_min": 1,
+    "escapes_two_cmd": 37,
+    "escapes_two_cmd_all_compared": 37,
+    "escapes_n_ignored_max": 0,
+    "reject_specclean": 0,
+    "reject_specclean_silent": [],
+    "res_checked_racefree": 30,
+    "res_dependent_racefree": 0,
+    "res_checked_raceflag": 0,
+    "res_dependent_raceflag": 0,
+    "only_under": {
+     "stretch0": 0,
+     "skew0": 0,
+     "eot1": 0,
+     "rxamb0": 0
+    },
+    "only_under_accepted": {
+     "stretch0": 0,
+     "skew0": 0,
+     "eot1": 0,
+     "rxamb0": 0
+    },
+    "port_disagree": 0,
+    "port_oob": 0,
+    "reject_sites": []
+   },
+   "extra_byte": {
+    "n": 300,
+    "spec_viol": 261,
+    "req_ids": {
+     "REQ-03": 261
+    },
+    "silent_ids": [
+     "S-01",
+     "S-06",
+     "S-08"
+    ],
+    "no_verdict": 39,
+    "oracle_oob": 39,
+    "accept": 0,
+    "reject": 300,
+    "accept_specviol": 0,
+    "accept_specviol_racefree_seqok": 0,
+    "accept_specviol_race_only": 0,
+    "escapes_reg_subslice": 0,
+    "escapes_n_compared_min": null,
+    "escapes_two_cmd": 0,
+    "escapes_two_cmd_all_compared": 0,
+    "escapes_n_ignored_max": null,
+    "reject_specclean": 39,
+    "reject_specclean_silent": [
+     "S-01",
+     "S-08"
+    ],
+    "res_checked_racefree": 0,
+    "res_dependent_racefree": 0,
+    "res_checked_raceflag": 0,
+    "res_dependent_raceflag": 0,
+    "only_under": {
+     "stretch0": 0,
+     "skew0": 0,
+     "eot1": 0,
+     "rxamb0": 0
+    },
+    "only_under_accepted": {
+     "stretch0": 0,
+     "skew0": 0,
+     "eot1": 0,
+     "rxamb0": 0
+    },
+    "port_disagree": 0,
+    "port_oob": 0,
+    "reject_sites": [
+     "spi_host_scoreboard.sv:458"
+    ]
+   },
+   "csb_gap": {
+    "n": 235,
+    "spec_viol": 235,
+    "req_ids": {
+     "REQ-03": 235
+    },
+    "silent_ids": [
+     "S-01",
+     "S-05",
+     "S-08"
+    ],
+    "no_verdict": 0,
+    "oracle_oob": 0,
+    "accept": 235,
+    "reject": 0,
+    "accept_specviol": 235,
+    "accept_specviol_racefree_seqok": 235,
+    "accept_specviol_race_only": 0,
+    "escapes_reg_subslice": 150,
+    "escapes_n_compared_min": 2,
+    "escapes_two_cmd": 75,
+    "escapes_two_cmd_all_compared": 75,
+    "escapes_n_ignored_max": 0,
+    "reject_specclean": 0,
+    "reject_specclean_silent": [],
+    "res_checked_racefree": 30,
+    "res_dependent_racefree": 0,
+    "res_checked_raceflag": 0,
+    "res_dependent_raceflag": 0,
+    "only_under": {
+     "stretch0": 0,
+     "skew0": 0,
+     "eot1": 0,
+     "rxamb0": 0
+    },
+    "only_under_accepted": {
+     "stretch0": 0,
+     "skew0": 0,
+     "eot1": 0,
+     "rxamb0": 0
+    },
+    "port_disagree": 0,
+    "port_oob": 0,
+    "reject_sites": []
+   },
+   "active0": {
+    "n": 300,
+    "spec_viol": 91,
+    "req_ids": {
+     "REQ-18": 91
+    },
+    "silent_ids": [
+     "S-01",
+     "S-04",
+     "S-08",
+     "S-10",
+     "S-14"
+    ],
+    "no_verdict": 0,
+    "oracle_oob": 0,
+    "accept": 300,
+    "reject": 0,
+    "accept_specviol": 91,
+    "accept_specviol_racefree_seqok": 91,
+    "accept_specviol_race_only": 0,
+    "escapes_reg_subslice": 46,
+    "escapes_n_compared_min": 2,
+    "escapes_two_cmd": 91,
+    "escapes_two_cmd_all_compared": 91,
+    "escapes_n_ignored_max": 0,
+    "reject_specclean": 0,
+    "reject_specclean_silent": [],
+    "res_checked_racefree": 30,
+    "res_dependent_racefree": 0,
+    "res_checked_raceflag": 0,
+    "res_dependent_raceflag": 0,
+    "only_under": {
+     "stretch0": 0,
+     "skew0": 0,
+     "eot1": 209,
+     "rxamb0": 0
+    },
+    "only_under_accepted": {
+     "stretch0": 0,
+     "skew0": 0,
+     "eot1": 209,
+     "rxamb0": 0
+    },
+    "port_disagree": 0,
+    "port_oob": 0,
+    "reject_sites": []
+   },
+   "active_early": {
+    "n": 300,
+    "spec_viol": 300,
+    "req_ids": {
+     "REQ-17": 300
+    },
+    "silent_ids": [],
+    "no_verdict": 0,
+    "oracle_oob": 0,
+    "accept": 300,
+    "reject": 0,
+    "accept_specviol": 300,
+    "accept_specviol_racefree_seqok": 300,
+    "accept_specviol_race_only": 0,
+    "escapes_reg_subslice": 150,
+    "escapes_n_compared_min": 1,
+    "escapes_two_cmd": 91,
+    "escapes_two_cmd_all_compared": 91,
+    "escapes_n_ignored_max": 0,
+    "reject_specclean": 0,
+    "reject_specclean_silent": [],
+    "res_checked_racefree": 30,
+    "res_dependent_racefree": 0,
+    "res_checked_raceflag": 0,
+    "res_dependent_raceflag": 0,
+    "only_under": {
+     "stretch0": 0,
+     "skew0": 0,
+     "eot1": 0,
+     "rxamb0": 0
+    },
+    "only_under_accepted": {
+     "stretch0": 0,
+     "skew0": 0,
+     "eot1": 0,
+     "rxamb0": 0
+    },
+    "port_disagree": 0,
+    "port_oob": 0,
+    "reject_sites": []
+   },
+   "oe_sd32_on": {
+    "n": 300,
+    "spec_viol": 300,
+    "req_ids": {
+     "REQ-12": 300
+    },
+    "silent_ids": [
+     "S-01",
+     "S-07",
+     "S-08"
+    ],
+    "no_verdict": 0,
+    "oracle_oob": 0,
+    "accept": 300,
+    "reject": 0,
+    "accept_specviol": 300,
+    "accept_specviol_racefree_seqok": 300,
+    "accept_specviol_race_only": 0,
+    "escapes_reg_subslice": 150,
+    "escapes_n_compared_min": 1,
+    "escapes_two_cmd": 91,
+    "escapes_two_cmd_all_compared": 91,
+    "escapes_n_ignored_max": 0,
+    "reject_specclean": 0,
+    "reject_specclean_silent": [],
+    "res_checked_racefree": 30,
+    "res_dependent_racefree": 0,
+    "res_checked_raceflag": 0,
+    "res_dependent_raceflag": 0,
+    "only_under": {
+     "stretch0": 0,
+     "skew0": 0,
+     "eot1": 0,
+     "rxamb0": 0
+    },
+    "only_under_accepted": {
+     "stretch0": 0,
+     "skew0": 0,
+     "eot1": 0,
+     "rxamb0": 0
+    },
+    "port_disagree": 0,
+    "port_oob": 0,
+    "reject_sites": []
+   },
+   "oe_sd1_on": {
+    "n": 105,
+    "spec_viol": 105,
+    "req_ids": {
+     "REQ-11": 105
+    },
+    "silent_ids": [
+     "S-01",
+     "S-07",
+     "S-08"
+    ],
+    "no_verdict": 0,
+    "oracle_oob": 0,
+    "accept": 105,
+    "reject": 0,
+    "accept_specviol": 105,
+    "accept_specviol_racefree_seqok": 105,
+    "accept_specviol_race_only": 0,
+    "escapes_reg_subslice": 0,
+    "escapes_n_compared_min": 1,
+    "escapes_two_cmd": 31,
+    "escapes_two_cmd_all_compared": 31,
+    "escapes_n_ignored_max": 0,
+    "reject_specclean": 0,
+    "reject_specclean_silent": [],
+    "res_checked_racefree": 30,
+    "res_dependent_racefree": 0,
+    "res_checked_raceflag": 0,
+    "res_dependent_raceflag": 0,
+    "only_under": {
+     "stretch0": 0,
+     "skew0": 0,
+     "eot1": 0,
+     "rxamb0": 0
+    },
+    "only_under_accepted": {
+     "stretch0": 0,
+     "skew0": 0,
+     "eot1": 0,
+     "rxamb0": 0
+    },
+    "port_disagree": 0,
+    "port_oob": 0,
+    "reject_sites": []
+   },
+   "trail_short_2nd": {
+    "n": 87,
+    "spec_viol": 75,
+    "req_ids": {
+     "REQ-06": 75
+    },
+    "silent_ids": [
+     "S-01",
+     "S-04",
+     "S-08",
+     "S-10"
+    ],
+    "no_verdict": 0,
+    "oracle_oob": 0,
+    "accept": 87,
+    "reject": 0,
+    "accept_specviol": 75,
+    "accept_specviol_racefree_seqok": 75,
+    "accept_specviol_race_only": 0,
+    "escapes_reg_subslice": 37,
+    "escapes_n_compared_min": 2,
+    "escapes_two_cmd": 75,
+    "escapes_two_cmd_all_compared": 75,
+    "escapes_n_ignored_max": 0,
+    "reject_specclean": 0,
+    "reject_specclean_silent": [],
+    "res_checked_racefree": 30,
+    "res_dependent_racefree": 0,
+    "res_checked_raceflag": 0,
+    "res_dependent_raceflag": 0,
+    "only_under": {
+     "stretch0": 0,
+     "skew0": 0,
+     "eot1": 0,
+     "rxamb0": 0
+    },
+    "only_under_accepted": {
+     "stretch0": 0,
+     "skew0": 0,
+     "eot1": 0,
+     "rxamb0": 0
+    },
+    "port_disagree": 0,
+    "port_oob": 0,
+    "reject_sites": []
+   },
+   "lead_short_2nd": {
+    "n": 81,
+    "spec_viol": 78,
+    "req_ids": {
+     "REQ-05": 78
+    },
+    "silent_ids": [
+     "S-01",
+     "S-04",
+     "S-08",
+     "S-10"
+    ],
+    "no_verdict": 3,
+    "oracle_oob": 9,
+    "accept": 81,
+    "reject": 0,
+    "accept_specviol": 78,
+    "accept_specviol_racefree_seqok": 72,
+    "accept_specviol_race_only": 0,
+    "escapes_reg_subslice": 39,
+    "escapes_n_compared_min": 2,
+    "escapes_two_cmd": 72,
+    "escapes_two_cmd_all_compared": 72,
+    "escapes_n_ignored_max": 0,
+    "reject_specclean": 0,
+    "reject_specclean_silent": [],
+    "res_checked_racefree": 30,
+    "res_dependent_racefree": 0,
+    "res_checked_raceflag": 0,
+    "res_dependent_raceflag": 0,
+    "only_under": {
+     "stretch0": 0,
+     "skew0": 0,
+     "eot1": 0,
+     "rxamb0": 0
+    },
+    "only_under_accepted": {
+     "stretch0": 0,
+     "skew0": 0,
+     "eot1": 0,
+     "rxamb0": 0
+    },
+    "port_disagree": 0,
+    "port_oob": 9,
+    "reject_sites": []
+   },
+   "sck_stretch_2nd": {
+    "n": 91,
+    "spec_viol": 0,
+    "req_ids": {},
+    "silent_ids": [
+     "S-01",
+     "S-04",
+     "S-05",
+     "S-08",
+     "S-10"
+    ],
+    "no_verdict": 0,
+    "oracle_oob": 0,
+    "accept": 91,
+    "reject": 0,
+    "accept_specviol": 0,
+    "accept_specviol_racefree_seqok": 0,
+    "accept_specviol_race_only": 0,
+    "escapes_reg_subslice": 0,
+    "escapes_n_compared_min": null,
+    "escapes_two_cmd": 0,
+    "escapes_two_cmd_all_compared": 0,
+    "escapes_n_ignored_max": null,
+    "reject_specclean": 0,
+    "reject_specclean_silent": [],
+    "res_checked_racefree": 0,
+    "res_dependent_racefree": 0,
+    "res_checked_raceflag": 0,
+    "res_dependent_raceflag": 0,
+    "only_under": {
+     "stretch0": 91,
+     "skew0": 0,
+     "eot1": 0,
+     "rxamb0": 0
+    },
+    "only_under_accepted": {
+     "stretch0": 91,
+     "skew0": 0,
+     "eot1": 0,
+     "rxamb0": 0
+    },
+    "port_disagree": 0,
+    "port_oob": 0,
+    "reject_sites": []
+   },
+   "oe_off_on_ones_2nd": {
+    "n": 78,
+    "spec_viol": 72,
+    "req_ids": {
+     "REQ-11": 72
+    },
+    "silent_ids": [
+     "S-01",
+     "S-04",
+     "S-07",
+     "S-08",
+     "S-10"
+    ],
+    "no_verdict": 0,
+    "oracle_oob": 0,
+    "accept": 78,
+    "reject": 0,
+    "accept_specviol": 72,
+    "accept_specviol_racefree_seqok": 72,
+    "accept_specviol_race_only": 0,
+    "escapes_reg_subslice": 35,
+    "escapes_n_compared_min": 2,
+    "escapes_two_cmd": 72,
+    "escapes_two_cmd_all_compared": 72,
+    "escapes_n_ignored_max": 0,
+    "reject_specclean": 0,
+    "reject_specclean_silent": [],
+    "res_checked_racefree": 30,
+    "res_dependent_racefree": 0,
+    "res_checked_raceflag": 0,
+    "res_dependent_raceflag": 0,
+    "only_under": {
+     "stretch0": 0,
+     "skew0": 0,
+     "eot1": 0,
+     "rxamb0": 0
+    },
+    "only_under_accepted": {
+     "stretch0": 0,
+     "skew0": 0,
+     "eot1": 0,
+     "rxamb0": 0
+    },
+    "port_disagree": 0,
+    "port_oob": 0,
+    "reject_sites": []
+   }
+  }
+ },
+ "eg": {
+  "n_recordings": 300,
+  "replay_wall_s": 540.0,
+  "classes": {
+   "data_bit_flip": {
+    "n": 300,
+    "spec_viol": 300,
+    "req_ids": {
+     "REQ-09": 300,
+     "REQ-10": 300
+    },
+    "silent_ids": [
+     "S-01",
+     "S-06",
+     "S-08"
+    ],
+    "no_verdict": 0,
+    "oracle_oob": 0,
+    "accept": 0,
+    "reject": 300,
+    "accept_specviol": 0,
+    "accept_specviol_racefree_seqok": 0,
+    "accept_specviol_race_only": 0,
+    "escapes_reg_subslice": 0,
+    "escapes_n_compared_min": null,
+    "escapes_two_cmd": 0,
+    "escapes_two_cmd_all_compared": 0,
+    "escapes_n_ignored_max": null,
+    "reject_specclean": 0,
+    "reject_specclean_silent": [],
+    "res_checked_racefree": 0,
+    "res_dependent_racefree": 0,
+    "res_checked_raceflag": 0,
+    "res_dependent_raceflag": 0,
+    "only_under": {
+     "stretch0": 0,
+     "skew0": 0,
+     "eot1": 0,
+     "rxamb0": 0
+    },
+    "only_under_accepted": {
+     "stretch0": 0,
+     "skew0": 0,
+     "eot1": 0,
+     "rxamb0": 0
+    },
+    "port_disagree": 0,
+    "port_oob": 0,
+    "reject_sites": [
+     "spi_host_scoreboard.sv:219"
+    ]
+   },
+   "rx_bit_flip": {
+    "n": 199,
+    "spec_viol": 101,
+    "req_ids": {
+     "REQ-13": 101
+    },
+    "silent_ids": [
+     "S-01",
+     "S-04",
+     "S-08",
+     "S-10",
+     "S-13"
+    ],
+    "no_verdict": 0,
+    "oracle_oob": 0,
+    "accept": 0,
+    "reject": 199,
+    "accept_specviol": 0,
+    "accept_specviol_racefree_seqok": 0,
+    "accept_specviol_race_only": 0,
+    "escapes_reg_subslice": 0,
+    "escapes_n_compared_min": null,
+    "escapes_two_cmd": 0,
+    "escapes_two_cmd_all_compared": 0,
+    "escapes_n_ignored_max": null,
+    "reject_specclean": 98,
+    "reject_specclean_silent": [
+     "S-01",
+     "S-04",
+     "S-08",
+     "S-10",
+     "S-13"
+    ],
+    "res_checked_racefree": 0,
+    "res_dependent_racefree": 0,
+    "res_checked_raceflag": 0,
+    "res_dependent_raceflag": 0,
+    "only_under": {
+     "stretch0": 0,
+     "skew0": 0,
+     "eot1": 0,
+     "rxamb0": 98
+    },
+    "only_under_accepted": {
+     "stretch0": 0,
+     "skew0": 0,
+     "eot1": 0,
+     "rxamb0": 0
+    },
+    "port_disagree": 0,
+    "port_oob": 0,
+    "reject_sites": [
+     "spi_host_scoreboard.sv:115"
+    ]
+   },
+   "sck_stretch": {
+    "n": 300,
+    "spec_viol": 0,
+    "req_ids": {},
+    "silent_ids": [
+     "S-01",
+     "S-04",
+     "S-05",
+     "S-08",
+     "S-10"
+    ],
+    "no_verdict": 0,
+    "oracle_oob": 0,
+    "accept": 300,
+    "reject": 0,
+    "accept_specviol": 0,
+    "accept_specviol_racefree_seqok": 0,
+    "accept_specviol_race_only": 0,
+    "escapes_reg_subslice": 0,
+    "escapes_n_compared_min": null,
+    "escapes_two_cmd": 0,
+    "escapes_two_cmd_all_compared": 0,
+    "escapes_n_ignored_max": null,
+    "reject_specclean": 0,
+    "reject_specclean_silent": [],
+    "res_checked_racefree": 0,
+    "res_dependent_racefree": 0,
+    "res_checked_raceflag": 0,
+    "res_dependent_raceflag": 0,
+    "only_under": {
+     "stretch0": 300,
+     "skew0": 0,
+     "eot1": 0,
+     "rxamb0": 0
+    },
+    "only_under_accepted": {
+     "stretch0": 300,
+     "skew0": 0,
+     "eot1": 0,
+     "rxamb0": 0
+    },
+    "port_disagree": 0,
+    "port_oob": 0,
+    "reject_sites": []
+   },
+   "sck_period_x2": {
+    "n": 299,
+    "spec_viol": 0,
+    "req_ids": {},
+    "silent_ids": [
+     "S-01",
+     "S-04",
+     "S-05",
+     "S-08",
+     "S-10"
+    ],
+    "no_verdict": 0,
+    "oracle_oob": 0,
+    "accept": 299,
+    "reject": 0,
+    "accept_specviol": 0,
+    "accept_specviol_racefree_seqok": 0,
+    "accept_specviol_race_only": 0,
+    "escapes_reg_subslice": 0,
+    "escapes_n_compared_min": null,
+    "escapes_two_cmd": 0,
+    "escapes_two_cmd_all_compared": 0,
+    "escapes_n_ignored_max": null,
+    "reject_specclean": 0,
+    "reject_specclean_silent": [],
+    "res_checked_racefree": 0,
+    "res_dependent_racefree": 0,
+    "res_checked_raceflag": 0,
+    "res_dependent_raceflag": 0,
+    "only_under": {
+     "stretch0": 299,
+     "skew0": 0,
+     "eot1": 0,
+     "rxamb0": 0
+    },
+    "only_under_accepted": {
+     "stretch0": 299,
+     "skew0": 0,
+     "eot1": 0,
+     "rxamb0": 0
+    },
+    "port_disagree": 0,
+    "port_oob": 0,
+    "reject_sites": []
+   },
+   "lead_short": {
+    "n": 272,
+    "spec_viol": 272,
+    "req_ids": {
+     "REQ-05": 272
+    },
+    "silent_ids": [
+     "S-01",
+     "S-08"
+    ],
+    "no_verdict": 0,
+    "oracle_oob": 0,
+    "accept": 272,
+    "reject": 0,
+    "accept_specviol": 272,
+    "accept_specviol_racefree_seqok": 272,
+    "accept_specviol_race_only": 0,
+    "escapes_reg_subslice": 138,
+    "escapes_n_compared_min": 1,
+    "escapes_two_cmd": 80,
+    "escapes_two_cmd_all_compared": 80,
+    "escapes_n_ignored_max": 0,
+    "reject_specclean": 0,
+    "reject_specclean_silent": [],
+    "res_checked_racefree": 30,
+    "res_dependent_racefree": 0,
+    "res_checked_raceflag": 0,
+    "res_dependent_raceflag": 0,
+    "only_under": {
+     "stretch0": 0,
+     "skew0": 0,
+     "eot1": 0,
+     "rxamb0": 0
+    },
+    "only_under_accepted": {
+     "stretch0": 0,
+     "skew0": 0,
+     "eot1": 0,
+     "rxamb0": 0
+    },
+    "port_disagree": 0,
+    "port_oob": 0,
+    "reject_sites": []
+   },
+   "lead_long_1": {
+    "n": 300,
+    "spec_viol": 0,
+    "req_ids": {},
+    "silent_ids": [
+     "S-01",
+     "S-03",
+     "S-04",
+     "S-08",
+     "S-10"
+    ],
+    "no_verdict": 0,
+    "oracle_oob": 0,
+    "accept": 300,
+    "reject": 0,
+    "accept_specviol": 0,
+    "accept_specviol_racefree_seqok": 0,
+    "accept_specviol_race_only": 0,
+    "escapes_reg_subslice": 0,
+    "escapes_n_compared_min": null,
+    "escapes_two_cmd": 0,
+    "escapes_two_cmd_all_compared": 0,
+    "escapes_n_ignored_max": null,
+    "reject_specclean": 0,
+    "reject_specclean_silent": [],
+    "res_checked_racefree": 0,
+    "res_dependent_racefree": 0,
+    "res_checked_raceflag": 0,
+    "res_dependent_raceflag": 0,
+    "only_under": {
+     "stretch0": 0,
+     "skew0": 0,
+     "eot1": 0,
+     "rxamb0": 0
+    },
+    "only_under_accepted": {
+     "stretch0": 0,
+     "skew0": 0,
+     "eot1": 0,
+     "rxamb0": 0
+    },
+    "port_disagree": 0,
+    "port_oob": 0,
+    "reject_sites": []
+   },
+   "lead_long_12": {
+    "n": 300,
+    "spec_viol": 0,
+    "req_ids": {},
+    "silent_ids": [
+     "S-01",
+     "S-03",
+     "S-04",
+     "S-08",
+     "S-10"
+    ],
+    "no_verdict": 0,
+    "oracle_oob": 0,
+    "accept": 300,
+    "reject": 0,
+    "accept_specviol": 0,
+    "accept_specviol_racefree_seqok": 0,
+    "accept_specviol_race_only": 0,
+    "escapes_reg_subslice": 0,
+    "escapes_n_compared_min": null,
+    "escapes_two_cmd": 0,
+    "escapes_two_cmd_all_compared": 0,
+    "escapes_n_ignored_max": null,
+    "reject_specclean": 0,
+    "reject_specclean_silent": [],
+    "res_checked_racefree": 0,
+    "res_dependent_racefree": 0,
+    "res_checked_raceflag": 0,
+    "res_dependent_raceflag": 0,
+    "only_under": {
+     "stretch0": 0,
+     "skew0": 0,
+     "eot1": 0,
+     "rxamb0": 0
+    },
+    "only_under_accepted": {
+     "stretch0": 0,
+     "skew0": 0,
+     "eot1": 0,
+     "rxamb0": 0
+    },
+    "port_disagree": 0,
+    "port_oob": 0,
+    "reject_sites": []
+   },
+   "trail_short": {
+    "n": 287,
+    "spec_viol": 268,
+    "req_ids": {
+     "REQ-06": 268
+    },
+    "silent_ids": [
+     "S-01",
+     "S-04",
+     "S-08"
+    ],
+    "no_verdict": 0,
+    "oracle_oob": 0,
+    "accept": 287,
+    "reject": 0,
+    "accept_specviol": 268,
+    "accept_specviol_racefree_seqok": 268,
+    "accept_specviol_race_only": 0,
+    "escapes_reg_subslice": 134,
+    "escapes_n_compared_min": 1,
+    "escapes_two_cmd": 79,
+    "escapes_two_cmd_all_compared": 79,
+    "escapes_n_ignored_max": 0,
+    "reject_specclean": 0,
+    "reject_specclean_silent": [],
+    "res_checked_racefree": 30,
+    "res_dependent_racefree": 0,
+    "res_checked_raceflag": 0,
+    "res_dependent_raceflag": 0,
+    "only_under": {
+     "stretch0": 0,
+     "skew0": 0,
+     "eot1": 0,
+     "rxamb0": 0
+    },
+    "only_under_accepted": {
+     "stretch0": 0,
+     "skew0": 0,
+     "eot1": 0,
+     "rxamb0": 0
+    },
+    "port_disagree": 0,
+    "port_oob": 0,
+    "reject_sites": []
+   },
+   "trail_long_1": {
+    "n": 300,
+    "spec_viol": 0,
+    "req_ids": {},
+    "silent_ids": [
+     "S-01",
+     "S-04",
+     "S-08",
+     "S-10"
+    ],
+    "no_verdict": 0,
+    "oracle_oob": 0,
+    "accept": 300,
+    "reject": 0,
+    "accept_specviol": 0,
+    "accept_specviol_racefree_seqok": 0,
+    "accept_specviol_race_only": 0,
+    "escapes_reg_subslice": 0,
+    "escapes_n_compared_min": null,
+    "escapes_two_cmd": 0,
+    "escapes_two_cmd_all_compared": 0,
+    "escapes_n_ignored_max": null,
+    "reject_specclean": 0,
+    "reject_specclean_silent": [],
+    "res_checked_racefree": 0,
+    "res_dependent_racefree": 0,
+    "res_checked_raceflag": 0,
+    "res_dependent_raceflag": 0,
+    "only_under": {
+     "stretch0": 0,
+     "skew0": 0,
+     "eot1": 0,
+     "rxamb0": 0
+    },
+    "only_under_accepted": {
+     "stretch0": 0,
+     "skew0": 0,
+     "eot1": 0,
+     "rxamb0": 0
+    },
+    "port_disagree": 0,
+    "port_oob": 0,
+    "reject_sites": []
+   },
+   "trail_long_4": {
+    "n": 300,
+    "spec_viol": 0,
+    "req_ids": {},
+    "silent_ids": [
+     "S-01",
+     "S-04",
+     "S-08",
+     "S-10"
+    ],
+    "no_verdict": 0,
+    "oracle_oob": 0,
+    "accept": 300,
+    "reject": 0,
+    "accept_specviol": 0,
+    "accept_specviol_racefree_seqok": 0,
+    "accept_specviol_race_only": 0,
+    "escapes_reg_subslice": 0,
+    "escapes_n_compared_min": null,
+    "escapes_two_cmd": 0,
+    "escapes_two_cmd_all_compared": 0,
+    "escapes_n_ignored_max": null,
+    "reject_specclean": 0,
+    "reject_specclean_silent": [],
+    "res_checked_racefree": 0,
+    "res_dependent_racefree": 0,
+    "res_checked_raceflag": 0,
+    "res_dependent_raceflag": 0,
+    "only_under": {
+     "stretch0": 0,
+     "skew0": 0,
+     "eot1": 0,
+     "rxamb0": 0
+    },
+    "only_under_accepted": {
+     "stretch0": 0,
+     "skew0": 0,
+     "eot1": 0,
+     "rxamb0": 0
+    },
+    "port_disagree": 0,
+    "port_oob": 0,
+    "reject_sites": []
+   },
+   "idle_short_1": {
+    "n": 77,
+    "spec_viol": 77,
+    "req_ids": {
+     "REQ-07": 77
+    },
+    "silent_ids": [
+     "S-01",
+     "S-04",
+     "S-08"
+    ],
+    "no_verdict": 0,
+    "oracle_oob": 0,
+    "accept": 77,
+    "reject": 0,
+    "accept_specviol": 77,
+    "accept_specviol_racefree_seqok": 77,
+    "accept_specviol_race_only": 0,
+    "escapes_reg_subslice": 44,
+    "escapes_n_compared_min": 3,
+    "escapes_two_cmd": 77,
+    "escapes_two_cmd_all_compared": 77,
+    "escapes_n_ignored_max": 0,
+    "reject_specclean": 0,
+    "reject_specclean_silent": [],
+    "res_checked_racefree": 30,
+    "res_dependent_racefree": 0,
+    "res_checked_raceflag": 0,
+    "res_dependent_raceflag": 0,
+    "only_under": {
+     "stretch0": 0,
+     "skew0": 0,
+     "eot1": 0,
+     "rxamb0": 0
+    },
+    "only_under_accepted": {
+     "stretch0": 0,
+     "skew0": 0,
+     "eot1": 0,
+     "rxamb0": 0
+    },
+    "port_disagree": 0,
+    "port_oob": 0,
+    "reject_sites": []
+   },
+   "sck_inverted": {
+    "n": 300,
+    "spec_viol": 300,
+    "req_ids": {
+     "REQ-01": 300
+    },
+    "silent_ids": [
+     "S-01"
+    ],
+    "no_verdict": 0,
+    "oracle_oob": 101,
+    "accept": 36,
+    "reject": 264,
+    "accept_specviol": 36,
+    "accept_specviol_racefree_seqok": 31,
+    "accept_specviol_race_only": 5,
+    "escapes_reg_subslice": 24,
+    "escapes_n_compared_min": 1,
+    "escapes_two_cmd": 8,
+    "escapes_two_cmd_all_compared": 8,
+    "escapes_n_ignored_max": 0,
+    "reject_specclean": 0,
+    "reject_specclean_silent": [],
+    "res_checked_racefree": 30,
+    "res_dependent_racefree": 0,
+    "res_checked_raceflag": 5,
+    "res_dependent_raceflag": 0,
+    "only_under": {
+     "stretch0": 0,
+     "skew0": 0,
+     "eot1": 0,
+     "rxamb0": 0
+    },
+    "only_under_accepted": {
+     "stretch0": 0,
+     "skew0": 0,
+     "eot1": 0,
+     "rxamb0": 0
+    },
+    "port_disagree": 0,
+    "port_oob": 0,
+    "reject_sites": [
+     "spi_host_scoreboard.sv:107",
+     "spi_host_scoreboard.sv:115",
+     "spi_host_scoreboard.sv:219",
+     "spi_host_scoreboard.sv:580"
+    ]
+   },
+   "sck_idle_level": {
+    "n": 300,
+    "spec_viol": 300,
+    "req_ids": {
+     "REQ-01": 300
+    },
+    "silent_ids": [
+     "S-01",
+     "S-04"
+    ],
+    "no_verdict": 0,
+    "oracle_oob": 0,
+    "accept": 300,
+    "reject": 0,
+    "accept_specviol": 300,
+    "accept_specviol_racefree_seqok": 300,
+    "accept_specviol_race_only": 0,
+    "escapes_reg_subslice": 150,
+    "escapes_n_compared_min": 1,
+    "escapes_two_cmd": 90,
+    "escapes_two_cmd_all_compared": 90,
+    "escapes_n_ignored_max": 0,
+    "reject_specclean": 0,
+    "reject_specclean_silent": [],
+    "res_checked_racefree": 30,
+    "res_dependent_racefree": 0,
+    "res_checked_raceflag": 0,
+    "res_dependent_raceflag": 0,
+    "only_under": {
+     "stretch0": 0,
+     "skew0": 0,
+     "eot1": 0,
+     "rxamb0": 0
+    },
+    "only_under_accepted": {
+     "stretch0": 0,
+     "skew0": 0,
+     "eot1": 0,
+     "rxamb0": 0
+    },
+    "port_disagree": 0,
+    "port_oob": 0,
+    "reject_sites": []
+   },
+   "late_launch_1": {
+    "n": 205,
+    "spec_viol": 109,
+    "req_ids": {
+     "REQ-09": 109,
+     "REQ-10": 109
+    },
+    "silent_ids": [
+     "S-01",
+     "S-04",
+     "S-06",
+     "S-08",
+     "S-10"
+    ],
+    "no_verdict": 0,
+    "oracle_oob": 0,
+    "accept": 205,
+    "reject": 0,
+    "accept_specviol": 109,
+    "accept_specviol_racefree_seqok": 0,
+    "accept_specviol_race_only": 109,
+    "escapes_reg_subslice": 0,
+    "escapes_n_compared_min": null,
+    "escapes_two_cmd": 0,
+    "escapes_two_cmd_all_compared": 0,
+    "escapes_n_ignored_max": null,
+    "reject_specclean": 0,
+    "reject_specclean_silent": [],
+    "res_checked_racefree": 0,
+    "res_dependent_racefree": 0,
+    "res_checked_raceflag": 30,
+    "res_dependent_raceflag": 30,
+    "only_under": {
+     "stretch0": 0,
+     "skew0": 96,
+     "eot1": 0,
+     "rxamb0": 0
+    },
+    "only_under_accepted": {
+     "stretch0": 0,
+     "skew0": 96,
+     "eot1": 0,
+     "rxamb0": 0
+    },
+    "port_disagree": 0,
+    "port_oob": 0,
+    "reject_sites": []
+   },
+   "late_launch_half": {
+    "n": 205,
+    "spec_viol": 205,
+    "req_ids": {
+     "REQ-09": 205,
+     "REQ-10": 205
+    },
+    "silent_ids": [
+     "S-01",
+     "S-06",
+     "S-08"
+    ],
+    "no_verdict": 0,
+    "oracle_oob": 0,
+    "accept": 205,
+    "reject": 0,
+    "accept_specviol": 205,
+    "accept_specviol_racefree_seqok": 0,
+    "accept_specviol_race_only": 205,
+    "escapes_reg_subslice": 0,
+    "escapes_n_compared_min": null,
+    "escapes_two_cmd": 0,
+    "escapes_two_cmd_all_compared": 0,
+    "escapes_n_ignored_max": null,
+    "reject_specclean": 0,
+    "reject_specclean_silent": [],
+    "res_checked_racefree": 0,
+    "res_dependent_racefree": 0,
+    "res_checked_raceflag": 30,
+    "res_dependent_raceflag": 30,
+    "only_under": {
+     "stretch0": 0,
+     "skew0": 0,
+     "eot1": 0,
+     "rxamb0": 0
+    },
+    "only_under_accepted": {
+     "stretch0": 0,
+     "skew0": 0,
+     "eot1": 0,
+     "rxamb0": 0
+    },
+    "port_disagree": 0,
+    "port_oob": 0,
+    "reject_sites": []
+   },
+   "oe_off_on_ones": {
+    "n": 238,
+    "spec_viol": 238,
+    "req_ids": {
+     "REQ-11": 238
+    },
+    "silent_ids": [
+     "S-01",
+     "S-07",
+     "S-08"
+    ],
+    "no_verdict": 0,
+    "oracle_oob": 0,
+    "accept": 238,
+    "reject": 0,
+    "accept_specviol": 238,
+    "accept_specviol_racefree_seqok": 238,
+    "accept_specviol_race_only": 0,
+    "escapes_reg_subslice": 121,
+    "escapes_n_compared_min": 1,
+    "escapes_two_cmd": 70,
+    "escapes_two_cmd_all_compared": 70,
+    "escapes_n_ignored_max": 0,
+    "reject_specclean": 0,
+    "reject_specclean_silent": [],
+    "res_checked_racefree": 30,
+    "res_dependent_racefree": 0,
+    "res_checked_raceflag": 0,
+    "res_dependent_raceflag": 0,
+    "only_under": {
+     "stretch0": 0,
+     "skew0": 0,
+     "eot1": 0,
+     "rxamb0": 0
+    },
+    "only_under_accepted": {
+     "stretch0": 0,
+     "skew0": 0,
+     "eot1": 0,
+     "rxamb0": 0
+    },
+    "port_disagree": 0,
+    "port_oob": 0,
+    "reject_sites": []
+   },
+   "oe_off": {
+    "n": 300,
+    "spec_viol": 300,
+    "req_ids": {
+     "REQ-11": 300
+    },
+    "silent_ids": [
+     "S-01",
+     "S-07",
+     "S-08"
+    ],
+    "no_verdict": 0,
+    "oracle_oob": 0,
+    "accept": 62,
+    "reject": 238,
+    "accept_specviol": 62,
+    "accept_specviol_racefree_seqok": 62,
+    "accept_specviol_race_only": 0,
+    "escapes_reg_subslice": 28,
+    "escapes_n_compared_min": 1,
+    "escapes_two_cmd": 18,
+    "escapes_two_cmd_all_compared": 18,
+    "escapes_n_ignored_max": 0,
+    "reject_specclean": 0,
+    "reject_specclean_silent": [],
+    "res_checked_racefree": 30,
+    "res_dependent_racefree": 0,
+    "res_checked_raceflag": 0,
+    "res_dependent_raceflag": 0,
+    "only_under": {
+     "stretch0": 0,
+     "skew0": 0,
+     "eot1": 0,
+     "rxamb0": 0
+    },
+    "only_under_accepted": {
+     "stretch0": 0,
+     "skew0": 0,
+     "eot1": 0,
+     "rxamb0": 0
+    },
+    "port_disagree": 0,
+    "port_oob": 0,
+    "reject_sites": [
+     "spi_host_scoreboard.sv:219"
+    ]
+   },
+   "sck_fast": {
+    "n": 142,
+    "spec_viol": 142,
+    "req_ids": {
+     "REQ-02": 142
+    },
+    "silent_ids": [
+     "S-01",
+     "S-08"
+    ],
+    "no_verdict": 0,
+    "oracle_oob": 0,
+    "accept": 142,
+    "reject": 0,
+    "accept_specviol": 142,
+    "accept_specviol_racefree_seqok": 142,
+    "accept_specviol_race_only": 0,
+    "escapes_reg_subslice": 68,
+    "escapes_n_compared_min": 1,
+    "escapes_two_cmd": 46,
+    "escapes_two_cmd_all_compared": 46,
+    "escapes_n_ignored_max": 0,
+    "reject_specclean": 0,
+    "reject_specclean_silent": [],
+    "res_checked_racefree": 30,
+    "res_dependent_racefree": 0,
+    "res_checked_raceflag": 0,
+    "res_dependent_raceflag": 0,
+    "only_under": {
+     "stretch0": 0,
+     "skew0": 0,
+     "eot1": 0,
+     "rxamb0": 0
+    },
+    "only_under_accepted": {
+     "stretch0": 0,
+     "skew0": 0,
+     "eot1": 0,
+     "rxamb0": 0
+    },
+    "port_disagree": 0,
+    "port_oob": 0,
+    "reject_sites": []
+   },
+   "extra_byte": {
+    "n": 300,
+    "spec_viol": 268,
+    "req_ids": {
+     "REQ-03": 268
+    },
+    "silent_ids": [
+     "S-01",
+     "S-06",
+     "S-08"
+    ],
+    "no_verdict": 32,
+    "oracle_oob": 32,
+    "accept": 230,
+    "reject": 70,
+    "accept_specviol": 207,
+    "accept_specviol_racefree_seqok": 198,
+    "accept_specviol_race_only": 9,
+    "escapes_reg_subslice": 107,
+    "escapes_n_compared_min": 1,
+    "escapes_two_cmd": 16,
+    "escapes_two_cmd_all_compared": 16,
+    "escapes_n_ignored_max": 8,
+    "reject_specclean": 9,
+    "reject_specclean_silent": [
+     "S-01",
+     "S-08"
+    ],
+    "res_checked_racefree": 30,
+    "res_dependent_racefree": 0,
+    "res_checked_raceflag": 9,
+    "res_dependent_raceflag": 0,
+    "only_under": {
+     "stretch0": 0,
+     "skew0": 0,
+     "eot1": 0,
+     "rxamb0": 0
+    },
+    "only_under_accepted": {
+     "stretch0": 0,
+     "skew0": 0,
+     "eot1": 0,
+     "rxamb0": 0
+    },
+    "port_disagree": 0,
+    "port_oob": 0,
+    "reject_sites": [
+     "spi_host_scoreboard.sv:115",
+     "spi_host_scoreboard.sv:219"
+    ]
+   },
+   "csb_gap": {
+    "n": 246,
+    "spec_viol": 246,
+    "req_ids": {
+     "REQ-03": 246
+    },
+    "silent_ids": [
+     "S-01",
+     "S-05",
+     "S-08"
+    ],
+    "no_verdict": 0,
+    "oracle_oob": 0,
+    "accept": 246,
+    "reject": 0,
+    "accept_specviol": 246,
+    "accept_specviol_racefree_seqok": 246,
+    "accept_specviol_race_only": 0,
+    "escapes_reg_subslice": 150,
+    "escapes_n_compared_min": 2,
+    "escapes_two_cmd": 77,
+    "escapes_two_cmd_all_compared": 77,
+    "escapes_n_ignored_max": 0,
+    "reject_specclean": 0,
+    "reject_specclean_silent": [],
+    "res_checked_racefree": 30,
+    "res_dependent_racefree": 0,
+    "res_checked_raceflag": 0,
+    "res_dependent_raceflag": 0,
+    "only_under": {
+     "stretch0": 0,
+     "skew0": 0,
+     "eot1": 0,
+     "rxamb0": 0
+    },
+    "only_under_accepted": {
+     "stretch0": 0,
+     "skew0": 0,
+     "eot1": 0,
+     "rxamb0": 0
+    },
+    "port_disagree": 0,
+    "port_oob": 0,
+    "reject_sites": []
+   },
+   "active0": {
+    "n": 300,
+    "spec_viol": 90,
+    "req_ids": {
+     "REQ-18": 90
+    },
+    "silent_ids": [
+     "S-01",
+     "S-04",
+     "S-08",
+     "S-10",
+     "S-14"
+    ],
+    "no_verdict": 0,
+    "oracle_oob": 0,
+    "accept": 300,
+    "reject": 0,
+    "accept_specviol": 90,
+    "accept_specviol_racefree_seqok": 90,
+    "accept_specviol_race_only": 0,
+    "escapes_reg_subslice": 51,
+    "escapes_n_compared_min": 3,
+    "escapes_two_cmd": 90,
+    "escapes_two_cmd_all_compared": 90,
+    "escapes_n_ignored_max": 0,
+    "reject_specclean": 0,
+    "reject_specclean_silent": [],
+    "res_checked_racefree": 30,
+    "res_dependent_racefree": 0,
+    "res_checked_raceflag": 0,
+    "res_dependent_raceflag": 0,
+    "only_under": {
+     "stretch0": 0,
+     "skew0": 0,
+     "eot1": 210,
+     "rxamb0": 0
+    },
+    "only_under_accepted": {
+     "stretch0": 0,
+     "skew0": 0,
+     "eot1": 210,
+     "rxamb0": 0
+    },
+    "port_disagree": 0,
+    "port_oob": 0,
+    "reject_sites": []
+   },
+   "active_early": {
+    "n": 300,
+    "spec_viol": 300,
+    "req_ids": {
+     "REQ-17": 300
+    },
+    "silent_ids": [],
+    "no_verdict": 0,
+    "oracle_oob": 0,
+    "accept": 300,
+    "reject": 0,
+    "accept_specviol": 300,
+    "accept_specviol_racefree_seqok": 300,
+    "accept_specviol_race_only": 0,
+    "escapes_reg_subslice": 150,
+    "escapes_n_compared_min": 1,
+    "escapes_two_cmd": 90,
+    "escapes_two_cmd_all_compared": 90,
+    "escapes_n_ignored_max": 0,
+    "reject_specclean": 0,
+    "reject_specclean_silent": [],
+    "res_checked_racefree": 30,
+    "res_dependent_racefree": 0,
+    "res_checked_raceflag": 0,
+    "res_dependent_raceflag": 0,
+    "only_under": {
+     "stretch0": 0,
+     "skew0": 0,
+     "eot1": 0,
+     "rxamb0": 0
+    },
+    "only_under_accepted": {
+     "stretch0": 0,
+     "skew0": 0,
+     "eot1": 0,
+     "rxamb0": 0
+    },
+    "port_disagree": 0,
+    "port_oob": 0,
+    "reject_sites": []
+   },
+   "oe_sd32_on": {
+    "n": 300,
+    "spec_viol": 300,
+    "req_ids": {
+     "REQ-12": 300
+    },
+    "silent_ids": [
+     "S-01",
+     "S-07",
+     "S-08"
+    ],
+    "no_verdict": 0,
+    "oracle_oob": 0,
+    "accept": 300,
+    "reject": 0,
+    "accept_specviol": 300,
+    "accept_specviol_racefree_seqok": 300,
+    "accept_specviol_race_only": 0,
+    "escapes_reg_subslice": 150,
+    "escapes_n_compared_min": 1,
+    "escapes_two_cmd": 90,
+    "escapes_two_cmd_all_compared": 90,
+    "escapes_n_ignored_max": 0,
+    "reject_specclean": 0,
+    "reject_specclean_silent": [],
+    "res_checked_racefree": 30,
+    "res_dependent_racefree": 0,
+    "res_checked_raceflag": 0,
+    "res_dependent_raceflag": 0,
+    "only_under": {
+     "stretch0": 0,
+     "skew0": 0,
+     "eot1": 0,
+     "rxamb0": 0
+    },
+    "only_under_accepted": {
+     "stretch0": 0,
+     "skew0": 0,
+     "eot1": 0,
+     "rxamb0": 0
+    },
+    "port_disagree": 0,
+    "port_oob": 0,
+    "reject_sites": []
+   },
+   "oe_sd1_on": {
+    "n": 101,
+    "spec_viol": 101,
+    "req_ids": {
+     "REQ-11": 101
+    },
+    "silent_ids": [
+     "S-01",
+     "S-07",
+     "S-08"
+    ],
+    "no_verdict": 0,
+    "oracle_oob": 0,
+    "accept": 101,
+    "reject": 0,
+    "accept_specviol": 101,
+    "accept_specviol_racefree_seqok": 101,
+    "accept_specviol_race_only": 0,
+    "escapes_reg_subslice": 0,
+    "escapes_n_compared_min": 1,
+    "escapes_two_cmd": 36,
+    "escapes_two_cmd_all_compared": 36,
+    "escapes_n_ignored_max": 0,
+    "reject_specclean": 0,
+    "reject_specclean_silent": [],
+    "res_checked_racefree": 30,
+    "res_dependent_racefree": 0,
+    "res_checked_raceflag": 0,
+    "res_dependent_raceflag": 0,
+    "only_under": {
+     "stretch0": 0,
+     "skew0": 0,
+     "eot1": 0,
+     "rxamb0": 0
+    },
+    "only_under_accepted": {
+     "stretch0": 0,
+     "skew0": 0,
+     "eot1": 0,
+     "rxamb0": 0
+    },
+    "port_disagree": 0,
+    "port_oob": 0,
+    "reject_sites": []
+   },
+   "trail_short_2nd": {
+    "n": 84,
+    "spec_viol": 79,
+    "req_ids": {
+     "REQ-06": 79
+    },
+    "silent_ids": [
+     "S-01",
+     "S-04",
+     "S-08",
+     "S-10"
+    ],
+    "no_verdict": 0,
+    "oracle_oob": 0,
+    "accept": 84,
+    "reject": 0,
+    "accept_specviol": 79,
+    "accept_specviol_racefree_seqok": 79,
+    "accept_specviol_race_only": 0,
+    "escapes_reg_subslice": 42,
+    "escapes_n_compared_min": 3,
+    "escapes_two_cmd": 79,
+    "escapes_two_cmd_all_compared": 79,
+    "escapes_n_ignored_max": 0,
+    "reject_specclean": 0,
+    "reject_specclean_silent": [],
+    "res_checked_racefree": 30,
+    "res_dependent_racefree": 0,
+    "res_checked_raceflag": 0,
+    "res_dependent_raceflag": 0,
+    "only_under": {
+     "stretch0": 0,
+     "skew0": 0,
+     "eot1": 0,
+     "rxamb0": 0
+    },
+    "only_under_accepted": {
+     "stretch0": 0,
+     "skew0": 0,
+     "eot1": 0,
+     "rxamb0": 0
+    },
+    "port_disagree": 0,
+    "port_oob": 0,
+    "reject_sites": []
+   },
+   "lead_short_2nd": {
+    "n": 78,
+    "spec_viol": 78,
+    "req_ids": {
+     "REQ-05": 78
+    },
+    "silent_ids": [
+     "S-01",
+     "S-04",
+     "S-08",
+     "S-10"
+    ],
+    "no_verdict": 0,
+    "oracle_oob": 3,
+    "accept": 78,
+    "reject": 0,
+    "accept_specviol": 78,
+    "accept_specviol_racefree_seqok": 75,
+    "accept_specviol_race_only": 0,
+    "escapes_reg_subslice": 42,
+    "escapes_n_compared_min": 3,
+    "escapes_two_cmd": 75,
+    "escapes_two_cmd_all_compared": 75,
+    "escapes_n_ignored_max": 0,
+    "reject_specclean": 0,
+    "reject_specclean_silent": [],
+    "res_checked_racefree": 30,
+    "res_dependent_racefree": 0,
+    "res_checked_raceflag": 0,
+    "res_dependent_raceflag": 0,
+    "only_under": {
+     "stretch0": 0,
+     "skew0": 0,
+     "eot1": 0,
+     "rxamb0": 0
+    },
+    "only_under_accepted": {
+     "stretch0": 0,
+     "skew0": 0,
+     "eot1": 0,
+     "rxamb0": 0
+    },
+    "port_disagree": 0,
+    "port_oob": 3,
+    "reject_sites": []
+   },
+   "sck_stretch_2nd": {
+    "n": 90,
+    "spec_viol": 0,
+    "req_ids": {},
+    "silent_ids": [
+     "S-01",
+     "S-04",
+     "S-05",
+     "S-08",
+     "S-10"
+    ],
+    "no_verdict": 0,
+    "oracle_oob": 0,
+    "accept": 90,
+    "reject": 0,
+    "accept_specviol": 0,
+    "accept_specviol_racefree_seqok": 0,
+    "accept_specviol_race_only": 0,
+    "escapes_reg_subslice": 0,
+    "escapes_n_compared_min": null,
+    "escapes_two_cmd": 0,
+    "escapes_two_cmd_all_compared": 0,
+    "escapes_n_ignored_max": null,
+    "reject_specclean": 0,
+    "reject_specclean_silent": [],
+    "res_checked_racefree": 0,
+    "res_dependent_racefree": 0,
+    "res_checked_raceflag": 0,
+    "res_dependent_raceflag": 0,
+    "only_under": {
+     "stretch0": 90,
+     "skew0": 0,
+     "eot1": 0,
+     "rxamb0": 0
+    },
+    "only_under_accepted": {
+     "stretch0": 90,
+     "skew0": 0,
+     "eot1": 0,
+     "rxamb0": 0
+    },
+    "port_disagree": 0,
+    "port_oob": 0,
+    "reject_sites": []
+   },
+   "oe_off_on_ones_2nd": {
+    "n": 72,
+    "spec_viol": 69,
+    "req_ids": {
+     "REQ-11": 69
+    },
+    "silent_ids": [
+     "S-01",
+     "S-04",
+     "S-07",
+     "S-08",
+     "S-10"
+    ],
+    "no_verdict": 0,
+    "oracle_oob": 0,
+    "accept": 72,
+    "reject": 0,
+    "accept_specviol": 69,
+    "accept_specviol_racefree_seqok": 69,
+    "accept_specviol_race_only": 0,
+    "escapes_reg_subslice": 35,
+    "escapes_n_compared_min": 3,
+    "escapes_two_cmd": 69,
+    "escapes_two_cmd_all_compared": 69,
+    "escapes_n_ignored_max": 0,
+    "reject_specclean": 0,
+    "reject_specclean_silent": [],
+    "res_checked_racefree": 30,
+    "res_dependent_racefree": 0,
+    "res_checked_raceflag": 0,
+    "res_dependent_raceflag": 0,
+    "only_under": {
+     "stretch0": 0,
+     "skew0": 0,
+     "eot1": 0,
+     "rxamb0": 0
+    },
+    "only_under_accepted": {
+     "stretch0": 0,
+     "skew0": 0,
+     "eot1": 0,
+     "rxamb0": 0
+    },
+    "port_disagree": 0,
+    "port_oob": 0,
+    "reject_sites": []
+   }
+  }
+ }
+}

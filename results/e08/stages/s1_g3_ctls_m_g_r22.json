@@ -1,0 +1,44 @@
+{
+ "name": "s1_g3_ctls_m_g_r22",
+ "stage": "s1",
+ "version": "master",
+ "gram": "g",
+ "req": 22,
+ "query": "Q_REQS",
+ "depth": 20,
+ "defines": [
+  "Q_REQS",
+  "A_ARB",
+  "A_SEQ",
+  "A_DONE",
+  "A_ESLAT",
+  "A_SEEDWIN",
+  "A_NORACE",
+  "A_NOB",
+  "A_GRAM",
+  "A_FORCE",
+  "A_NOWAIT",
+  "A_NOSTRAY",
+  "A_GBLATE2"
+ ],
+ "values": [
+  "NC=3",
+  "GL=1",
+  "CLEN=0",
+  "NS=2",
+  "REQ=22"
+ ],
+ "guar": "g3",
+ "control": "nofips",
+ "status": "FAIL",
+ "sha256_16": {
+  "csrng_spec_oracle.sv": "c05cfe7f7c4c9e34",
+  "csrng_checker_master.sv": "5c35e330cf01b45e",
+  "cs_conf_free.sv": "49698bfe62ffe912"
+ },
+ "wall_s": 32.6,
+ "engine": "abc bmc3",
+ "max_lines": 17,
+ "checker_dir": "/Users/elcruzo/Desktop/tapeout-invention/build/formal_csrng/ctl_models/nofips",
+ "lines": 7
+}

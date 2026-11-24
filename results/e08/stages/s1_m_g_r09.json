@@ -1,0 +1,37 @@
+{
+ "name": "s1_m_g_r09",
+ "stage": "s1",
+ "version": "master",
+ "gram": "g",
+ "req": 9,
+ "query": "Q_REQ",
+ "depth": 20,
+ "defines": [
+  "Q_REQ",
+  "A_ARB",
+  "A_SEQ",
+  "A_DONE",
+  "A_ESLAT",
+  "A_SEEDWIN",
+  "A_NORACE",
+  "A_NOB",
+  "A_GRAM"
+ ],
+ "values": [
+  "NC=3",
+  "GL=1",
+  "CLEN=0",
+  "NS=2",
+  "REQ=9"
+ ],
+ "status": "PASS",
+ "sha256_16": {
+  "csrng_spec_oracle.sv": "c05cfe7f7c4c9e34",
+  "csrng_checker_master.sv": "55c61bfbca16bced",
+  "cs_conf_free.sv": "81587850a9610efa"
+ },
+ "wall_s": 505.7,
+ "engine": "abc bmc3",
+ "max_lines": 17,
+ "checker_dir": "live"
+}

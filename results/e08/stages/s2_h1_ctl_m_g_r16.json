@@ -1,0 +1,44 @@
+{
+ "name": "s2_h1_ctl_m_g_r16",
+ "stage": "s2",
+ "version": "master",
+ "gram": "g",
+ "req": 16,
+ "query": "Q_REQT",
+ "depth": 26,
+ "defines": [
+  "Q_REQT",
+  "A_ARB",
+  "A_SEQ",
+  "A_DONE",
+  "A_ESLAT",
+  "A_SEEDWIN",
+  "A_NORACE",
+  "A_NOB",
+  "A_GRAM",
+  "A_NOWAIT",
+  "A_NOSTRAY",
+  "A_GBLATE2",
+  "A_GBGAP"
+ ],
+ "values": [
+  "NC=4",
+  "GL=2",
+  "CLEN=1",
+  "NS=2",
+  "REQ=16"
+ ],
+ "guar": "h1",
+ "control": "nodata",
+ "status": "FAIL",
+ "sha256_16": {
+  "csrng_spec_oracle.sv": "c05cfe7f7c4c9e34",
+  "csrng_checker_master.sv": "c325c2ea97d28d71",
+  "cs_conf_free.sv": "51ca558cbc2a57e4"
+ },
+ "wall_s": 101.7,
+ "engine": "abc bmc3",
+ "max_lines": 23,
+ "checker_dir": "/Users/elcruzo/Desktop/tapeout-invention/build/formal_csrng/ctl_models/nodata",
+ "lines": 6
+}

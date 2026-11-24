@@ -1,0 +1,141 @@
+{
+ "name": "s1_h2_rej_m_g_r07",
+ "stage": "s1",
+ "version": "master",
+ "gram": "g",
+ "req": 7,
+ "query": "Q_REJ",
+ "depth": 20,
+ "defines": [
+  "Q_REJ",
+  "A_ARB",
+  "A_SEQ",
+  "A_DONE",
+  "A_ESLAT",
+  "A_SEEDWIN",
+  "A_NORACE",
+  "A_NOB",
+  "A_GRAM",
+  "A_STSREG",
+  "A_NOSTRAY"
+ ],
+ "values": [
+  "NC=3",
+  "GL=1",
+  "CLEN=0",
+  "NS=2",
+  "REQ=7"
+ ],
+ "guar": "h2",
+ "status": "FAIL",
+ "sha256_16": {
+  "csrng_spec_oracle.sv": "c05cfe7f7c4c9e34",
+  "csrng_checker_master.sv": "270e03de170f87f2",
+  "cs_conf_free.sv": "51ca558cbc2a57e4"
+ },
+ "wall_s": 25.1,
+ "engine": "abc bmc3",
+ "max_lines": 17,
+ "checker_dir": "live",
+ "witness": {
+  "oracle": {
+   "spec": [
+    "REQ-07"
+   ],
+   "silent": [],
+   "first": {
+    "REQ-07": 1
+   }
+  },
+  "oracle_default": {
+   "spec": [
+    "REQ-07"
+   ],
+   "silent": [],
+   "first": {
+    "REQ-07": 1
+   }
+  },
+  "viol_line": 1,
+  "first_req": [
+   "REQ-07"
+  ],
+  "port": {
+   "rejected": true,
+   "n_items": 2,
+   "n_compared": 2,
+   "cfg_oob": 0,
+   "bound_oob": 0,
+   "hist_oob": 0,
+   "scn_oob": [
+    0,
+    0,
+    0
+   ],
+   "err_line": 2,
+   "err": "status"
+  },
+  "seq": {
+   "producible": true,
+   "why": [],
+   "pending": false,
+   "l3": [
+    1,
+    3
+   ],
+   "taken": [
+    1,
+    3
+   ],
+   "stray_acks": [],
+   "last_is_uni": false
+  },
+  "replay": {
+   "verdict": "REJECT",
+   "n_items": 2,
+   "n_compared": 2,
+   "n_status_compared": 2,
+   "n_words_compared": 0,
+   "n_ignored": 0,
+   "scn_oob": [
+    0,
+    0,
+    0
+   ],
+   "sva_err": [],
+   "seq_err": [
+    "line 1: csrng_rsp_sts = 2 at the acknowledgement the sequence waits for",
+    "line 3: csrng_rsp_sts = 4 at the acknowledgement the sequence waits for"
+   ],
+   "seq_pending": false,
+   "sequence_order_ok": true,
+   "race": false,
+   "reports": [
+    "CHECKER_REPORT cycle=2 sev=FATAL id=uvm_test_top.env.scoreboard file=csrng_scoreboard.sv:647 orig_line=643 msg=Check failed cs_item[app].status == cmd_sts[app] (2 [0x2] vs 0 [0x0])  "
+   ]
+  },
+  "order_dependent": [],
+  "seed_outside_window": [],
+  "n_ignored": 0,
+  "cmp_after": true,
+  "items": [
+   [
+    0,
+    1,
+    0,
+    0
+   ],
+   [
+    2,
+    4,
+    2,
+    0
+   ]
+  ],
+  "would_time_out": false,
+  "escape": false,
+  "bench_silent": false,
+  "kind": "Q_REJ"
+ },
+ "lines": 4
+}

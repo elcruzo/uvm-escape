@@ -1,0 +1,1171 @@
+{
+ "master": {
+  "n": 200,
+  "wall_s": 294.2,
+  "mutants": {
+   "master": {
+    "n": 200,
+    "no_trace": 0,
+    "activated": 0,
+    "spec_viol": 0,
+    "req_ids": {},
+    "base_dirty": 0,
+    "accept": 200,
+    "reject": 0,
+    "escape": 0,
+    "escape_race_dep": 0,
+    "escape_reg": 0,
+    "escape_two_cmd": 0,
+    "escape_n_compared_min": null,
+    "escape_all_bytes": 0,
+    "reject_sites": {},
+    "only_under": {
+     "stretch0": 0,
+     "skew0": 0,
+     "eot1": 0,
+     "rxamb0": 0
+    },
+    "only_under_accept": {
+     "stretch0": 0,
+     "skew0": 0,
+     "eot1": 0,
+     "rxamb0": 0
+    },
+    "reject_specclean": 0,
+    "silent_ids": {
+     "S-01": 200,
+     "S-04": 99,
+     "S-08": 98,
+     "S-10": 17,
+     "S-02": 4
+    },
+    "oob": 0
+   },
+   "e07_lead_ignored_m": {
+    "n": 200,
+    "no_trace": 0,
+    "activated": 154,
+    "spec_viol": 154,
+    "req_ids": {
+     "REQ-05": 154
+    },
+    "base_dirty": 0,
+    "accept": 200,
+    "reject": 0,
+    "escape": 154,
+    "escape_race_dep": 0,
+    "escape_reg": 76,
+    "escape_two_cmd": 69,
+    "escape_n_compared_min": 1,
+    "escape_all_bytes": 154,
+    "reject_sites": {},
+    "only_under": {
+     "stretch0": 0,
+     "skew0": 0,
+     "eot1": 0,
+     "rxamb0": 0
+    },
+    "only_under_accept": {
+     "stretch0": 0,
+     "skew0": 0,
+     "eot1": 0,
+     "rxamb0": 0
+    },
+    "reject_specclean": 0,
+    "silent_ids": {
+     "S-01": 200,
+     "S-04": 23,
+     "S-08": 98,
+     "S-10": 1
+    },
+    "oob": 0,
+    "res_checked_esc": 30,
+    "res_dependent_esc": 0
+   },
+   "e07_trail_ignored_m": {
+    "n": 200,
+    "no_trace": 0,
+    "activated": 145,
+    "spec_viol": 111,
+    "req_ids": {
+     "REQ-06": 111
+    },
+    "base_dirty": 0,
+    "accept": 200,
+    "reject": 0,
+    "escape": 111,
+    "escape_race_dep": 0,
+    "escape_reg": 53,
+    "escape_two_cmd": 42,
+    "escape_n_compared_min": 1,
+    "escape_all_bytes": 111,
+    "reject_sites": {},
+    "only_under": {
+     "stretch0": 0,
+     "skew0": 0,
+     "eot1": 0,
+     "rxamb0": 0
+    },
+    "only_under_accept": {
+     "stretch0": 0,
+     "skew0": 0,
+     "eot1": 0,
+     "rxamb0": 0
+    },
+    "reject_specclean": 0,
+    "silent_ids": {
+     "S-01": 200,
+     "S-08": 98,
+     "S-04": 26,
+     "S-10": 10,
+     "S-02": 1
+    },
+    "oob": 0,
+    "res_checked_esc": 30,
+    "res_dependent_esc": 0
+   },
+   "e07_idle_ignored_m": {
+    "n": 200,
+    "no_trace": 0,
+    "activated": 151,
+    "spec_viol": 55,
+    "req_ids": {
+     "REQ-07": 55
+    },
+    "base_dirty": 0,
+    "accept": 145,
+    "reject": 55,
+    "escape": 0,
+    "escape_race_dep": 0,
+    "escape_reg": 0,
+    "escape_two_cmd": 0,
+    "escape_n_compared_min": null,
+    "escape_all_bytes": 0,
+    "reject_sites": {
+     "spi_host_scoreboard.sv:125": 55
+    },
+    "only_under": {
+     "stretch0": 0,
+     "skew0": 0,
+     "eot1": 0,
+     "rxamb0": 0
+    },
+    "only_under_accept": {
+     "stretch0": 0,
+     "skew0": 0,
+     "eot1": 0,
+     "rxamb0": 0
+    },
+    "reject_specclean": 0,
+    "silent_ids": {
+     "S-01": 200,
+     "S-04": 99,
+     "S-08": 98,
+     "S-10": 17,
+     "S-02": 4
+    },
+    "oob": 0
+   },
+   "e07_clkdiv_ignored_m": {
+    "n": 200,
+    "no_trace": 0,
+    "activated": 93,
+    "spec_viol": 93,
+    "req_ids": {
+     "REQ-05": 93
+    },
+    "base_dirty": 0,
+    "accept": 168,
+    "reject": 32,
+    "escape": 61,
+    "escape_race_dep": 0,
+    "escape_reg": 28,
+    "escape_two_cmd": 7,
+    "escape_n_compared_min": 1,
+    "escape_all_bytes": 61,
+    "reject_sites": {
+     "spi_host_scoreboard.sv:125": 32
+    },
+    "only_under": {
+     "stretch0": 0,
+     "skew0": 0,
+     "eot1": 0,
+     "rxamb0": 0
+    },
+    "only_under_accept": {
+     "stretch0": 0,
+     "skew0": 0,
+     "eot1": 0,
+     "rxamb0": 0
+    },
+    "reject_specclean": 0,
+    "silent_ids": {
+     "S-01": 200,
+     "S-04": 54,
+     "S-08": 98,
+     "S-09": 35,
+     "S-10": 15,
+     "S-02": 3
+    },
+    "oob": 0,
+    "res_checked_esc": 30,
+    "res_dependent_esc": 0
+   },
+   "e07_clkdiv_plus1_m": {
+    "n": 200,
+    "no_trace": 0,
+    "activated": 200,
+    "spec_viol": 0,
+    "req_ids": {},
+    "base_dirty": 0,
+    "accept": 0,
+    "reject": 200,
+    "escape": 0,
+    "escape_race_dep": 0,
+    "escape_reg": 0,
+    "escape_two_cmd": 0,
+    "escape_n_compared_min": null,
+    "escape_all_bytes": 0,
+    "reject_sites": {
+     "spi_host_scoreboard.sv:447": 200
+    },
+    "only_under": {
+     "stretch0": 200,
+     "skew0": 0,
+     "eot1": 0,
+     "rxamb0": 0
+    },
+    "only_under_accept": {
+     "stretch0": 0,
+     "skew0": 0,
+     "eot1": 0,
+     "rxamb0": 0
+    },
+    "reject_specclean": 200,
+    "silent_ids": {
+     "S-01": 200,
+     "S-03": 200,
+     "S-04": 200,
+     "S-05": 200,
+     "S-08": 98,
+     "S-02": 73,
+     "S-10": 10
+    },
+    "oob": 0
+   },
+   "e07_sck_idle_inv_m": {
+    "n": 200,
+    "no_trace": 0,
+    "activated": 200,
+    "spec_viol": 200,
+    "req_ids": {
+     "REQ-01": 200
+    },
+    "base_dirty": 0,
+    "accept": 200,
+    "reject": 0,
+    "escape": 183,
+    "escape_race_dep": 17,
+    "escape_reg": 97,
+    "escape_two_cmd": 66,
+    "escape_n_compared_min": 1,
+    "escape_all_bytes": 183,
+    "reject_sites": {},
+    "only_under": {
+     "stretch0": 0,
+     "skew0": 0,
+     "eot1": 0,
+     "rxamb0": 0
+    },
+    "only_under_accept": {
+     "stretch0": 0,
+     "skew0": 0,
+     "eot1": 0,
+     "rxamb0": 0
+    },
+    "reject_specclean": 0,
+    "silent_ids": {
+     "S-01": 98,
+     "S-04": 48
+    },
+    "oob": 0,
+    "res_checked_esc": 30,
+    "res_dependent_esc": 0,
+    "res_checked_race": 17,
+    "res_dependent_race": 0
+   },
+   "e07_sck_idle_csb_m": {
+    "n": 200,
+    "no_trace": 0,
+    "activated": 98,
+    "spec_viol": 98,
+    "req_ids": {
+     "REQ-03": 98
+    },
+    "base_dirty": 0,
+    "accept": 200,
+    "reject": 0,
+    "escape": 0,
+    "escape_race_dep": 98,
+    "escape_reg": 0,
+    "escape_two_cmd": 0,
+    "escape_n_compared_min": null,
+    "escape_all_bytes": 0,
+    "reject_sites": {},
+    "only_under": {
+     "stretch0": 0,
+     "skew0": 0,
+     "eot1": 0,
+     "rxamb0": 0
+    },
+    "only_under_accept": {
+     "stretch0": 0,
+     "skew0": 0,
+     "eot1": 0,
+     "rxamb0": 0
+    },
+    "reject_specclean": 0,
+    "silent_ids": {
+     "S-01": 200,
+     "S-04": 99,
+     "S-08": 98,
+     "S-09": 98,
+     "S-02": 2,
+     "S-10": 8
+    },
+    "oob": 0,
+    "res_checked_race": 30,
+    "res_dependent_race": 12
+   },
+   "e07_oe_open_drain_m": {
+    "n": 200,
+    "no_trace": 0,
+    "activated": 173,
+    "spec_viol": 173,
+    "req_ids": {
+     "REQ-11": 173
+    },
+    "base_dirty": 0,
+    "accept": 200,
+    "reject": 0,
+    "escape": 173,
+    "escape_race_dep": 0,
+    "escape_reg": 88,
+    "escape_two_cmd": 80,
+    "escape_n_compared_min": 1,
+    "escape_all_bytes": 173,
+    "reject_sites": {},
+    "only_under": {
+     "stretch0": 0,
+     "skew0": 0,
+     "eot1": 0,
+     "rxamb0": 0
+    },
+    "only_under_accept": {
+     "stretch0": 0,
+     "skew0": 0,
+     "eot1": 0,
+     "rxamb0": 0
+    },
+    "reject_specclean": 0,
+    "silent_ids": {
+     "S-01": 200,
+     "S-07": 125,
+     "S-08": 98,
+     "S-04": 22,
+     "S-10": 4,
+     "S-02": 1
+    },
+    "oob": 0,
+    "res_checked_esc": 30,
+    "res_dependent_esc": 0
+   },
+   "e07_oe_sd32_on_m": {
+    "n": 200,
+    "no_trace": 0,
+    "activated": 200,
+    "spec_viol": 200,
+    "req_ids": {
+     "REQ-12": 200
+    },
+    "base_dirty": 0,
+    "accept": 200,
+    "reject": 0,
+    "escape": 200,
+    "escape_race_dep": 0,
+    "escape_reg": 100,
+    "escape_two_cmd": 83,
+    "escape_n_compared_min": 1,
+    "escape_all_bytes": 200,
+    "reject_sites": {},
+    "only_under": {
+     "stretch0": 0,
+     "skew0": 0,
+     "eot1": 0,
+     "rxamb0": 0
+    },
+    "only_under_accept": {
+     "stretch0": 0,
+     "skew0": 0,
+     "eot1": 0,
+     "rxamb0": 0
+    },
+    "reject_specclean": 0,
+    "silent_ids": {
+     "S-01": 200,
+     "S-07": 200,
+     "S-08": 98
+    },
+    "oob": 0,
+    "res_checked_esc": 30,
+    "res_dependent_esc": 0
+   },
+   "e07_sd_o_late_m": {
+    "n": 200,
+    "no_trace": 0,
+    "activated": 173,
+    "spec_viol": 85,
+    "req_ids": {
+     "REQ-09": 85,
+     "REQ-10": 85
+    },
+    "base_dirty": 0,
+    "accept": 200,
+    "reject": 0,
+    "escape": 0,
+    "escape_race_dep": 85,
+    "escape_reg": 0,
+    "escape_two_cmd": 0,
+    "escape_n_compared_min": null,
+    "escape_all_bytes": 0,
+    "reject_sites": {},
+    "only_under": {
+     "stretch0": 0,
+     "skew0": 88,
+     "eot1": 0,
+     "rxamb0": 0
+    },
+    "only_under_accept": {
+     "stretch0": 0,
+     "skew0": 88,
+     "eot1": 0,
+     "rxamb0": 0
+    },
+    "reject_specclean": 0,
+    "silent_ids": {
+     "S-01": 200,
+     "S-06": 173,
+     "S-08": 98,
+     "S-04": 57,
+     "S-10": 7,
+     "S-02": 3
+    },
+    "oob": 0,
+    "res_checked_race": 30,
+    "res_dependent_race": 30
+   },
+   "e07_active_stuck0_m": {
+    "n": 200,
+    "no_trace": 0,
+    "activated": 200,
+    "spec_viol": 83,
+    "req_ids": {
+     "REQ-18": 83
+    },
+    "base_dirty": 0,
+    "accept": 200,
+    "reject": 0,
+    "escape": 83,
+    "escape_race_dep": 0,
+    "escape_reg": 44,
+    "escape_two_cmd": 83,
+    "escape_n_compared_min": 3,
+    "escape_all_bytes": 83,
+    "reject_sites": {},
+    "only_under": {
+     "stretch0": 0,
+     "skew0": 0,
+     "eot1": 117,
+     "rxamb0": 0
+    },
+    "only_under_accept": {
+     "stretch0": 0,
+     "skew0": 0,
+     "eot1": 117,
+     "rxamb0": 0
+    },
+    "reject_specclean": 0,
+    "silent_ids": {
+     "S-01": 200,
+     "S-04": 99,
+     "S-10": 200,
+     "S-14": 117,
+     "S-08": 98,
+     "S-02": 4
+    },
+    "oob": 0,
+    "res_checked_esc": 30,
+    "res_dependent_esc": 0
+   },
+   "e07_ctl_bit_order_m": {
+    "n": 200,
+    "no_trace": 0,
+    "activated": 182,
+    "spec_viol": 182,
+    "req_ids": {
+     "REQ-09": 182,
+     "REQ-10": 182
+    },
+    "base_dirty": 0,
+    "accept": 18,
+    "reject": 182,
+    "escape": 0,
+    "escape_race_dep": 0,
+    "escape_reg": 0,
+    "escape_two_cmd": 0,
+    "escape_n_compared_min": null,
+    "escape_all_bytes": 0,
+    "reject_sites": {
+     "spi_host_scoreboard.sv:338": 182
+    },
+    "only_under": {
+     "stretch0": 0,
+     "skew0": 0,
+     "eot1": 0,
+     "rxamb0": 0
+    },
+    "only_under_accept": {
+     "stretch0": 0,
+     "skew0": 0,
+     "eot1": 0,
+     "rxamb0": 0
+    },
+    "reject_specclean": 0,
+    "silent_ids": {
+     "S-01": 200,
+     "S-06": 182,
+     "S-04": 18,
+     "S-08": 98,
+     "S-02": 1,
+     "S-10": 4
+    },
+    "oob": 0
+   },
+   "e07_ctl_trail_long_m": {
+    "n": 200,
+    "no_trace": 0,
+    "activated": 200,
+    "spec_viol": 0,
+    "req_ids": {},
+    "base_dirty": 0,
+    "accept": 0,
+    "reject": 200,
+    "escape": 0,
+    "escape_race_dep": 0,
+    "escape_reg": 0,
+    "escape_two_cmd": 0,
+    "escape_n_compared_min": null,
+    "escape_all_bytes": 0,
+    "reject_sites": {
+     "spi_host_scoreboard.sv:447": 200
+    },
+    "only_under": {
+     "stretch0": 0,
+     "skew0": 0,
+     "eot1": 0,
+     "rxamb0": 0
+    },
+    "only_under_accept": {
+     "stretch0": 0,
+     "skew0": 0,
+     "eot1": 0,
+     "rxamb0": 0
+    },
+    "reject_specclean": 200,
+    "silent_ids": {
+     "S-01": 200,
+     "S-04": 200,
+     "S-08": 98,
+     "S-10": 13
+    },
+    "oob": 0
+   }
+  }
+ },
+ "eg": {
+  "n": 200,
+  "wall_s": 227.4,
+  "mutants": {
+   "eg": {
+    "n": 200,
+    "no_trace": 0,
+    "activated": 0,
+    "spec_viol": 0,
+    "req_ids": {},
+    "base_dirty": 0,
+    "accept": 200,
+    "reject": 0,
+    "escape": 0,
+    "escape_race_dep": 0,
+    "escape_reg": 0,
+    "escape_two_cmd": 0,
+    "escape_n_compared_min": null,
+    "escape_all_bytes": 0,
+    "reject_sites": {},
+    "only_under": {
+     "stretch0": 0,
+     "skew0": 0,
+     "eot1": 0,
+     "rxamb0": 0
+    },
+    "only_under_accept": {
+     "stretch0": 0,
+     "skew0": 0,
+     "eot1": 0,
+     "rxamb0": 0
+    },
+    "reject_specclean": 0,
+    "silent_ids": {
+     "S-01": 200,
+     "S-08": 101,
+     "S-04": 106,
+     "S-10": 4
+    },
+    "oob": 0
+   },
+   "e07_lead_ignored_e": {
+    "n": 200,
+    "no_trace": 0,
+    "activated": 156,
+    "spec_viol": 156,
+    "req_ids": {
+     "REQ-05": 156
+    },
+    "base_dirty": 0,
+    "accept": 200,
+    "reject": 0,
+    "escape": 156,
+    "escape_race_dep": 0,
+    "escape_reg": 77,
+    "escape_two_cmd": 46,
+    "escape_n_compared_min": 1,
+    "escape_all_bytes": 156,
+    "reject_sites": {},
+    "only_under": {
+     "stretch0": 0,
+     "skew0": 0,
+     "eot1": 0,
+     "rxamb0": 0
+    },
+    "only_under_accept": {
+     "stretch0": 0,
+     "skew0": 0,
+     "eot1": 0,
+     "rxamb0": 0
+    },
+    "reject_specclean": 0,
+    "silent_ids": {
+     "S-01": 200,
+     "S-08": 101,
+     "S-04": 22,
+     "S-10": 1
+    },
+    "oob": 0,
+    "res_checked_esc": 30,
+    "res_dependent_esc": 0
+   },
+   "e07_trail_ignored_e": {
+    "n": 200,
+    "no_trace": 0,
+    "activated": 147,
+    "spec_viol": 124,
+    "req_ids": {
+     "REQ-06": 124
+    },
+    "base_dirty": 0,
+    "accept": 200,
+    "reject": 0,
+    "escape": 124,
+    "escape_race_dep": 0,
+    "escape_reg": 55,
+    "escape_two_cmd": 35,
+    "escape_n_compared_min": 1,
+    "escape_all_bytes": 124,
+    "reject_sites": {},
+    "only_under": {
+     "stretch0": 0,
+     "skew0": 0,
+     "eot1": 0,
+     "rxamb0": 0
+    },
+    "only_under_accept": {
+     "stretch0": 0,
+     "skew0": 0,
+     "eot1": 0,
+     "rxamb0": 0
+    },
+    "reject_specclean": 0,
+    "silent_ids": {
+     "S-01": 200,
+     "S-08": 101,
+     "S-04": 25,
+     "S-10": 4
+    },
+    "oob": 0,
+    "res_checked_esc": 30,
+    "res_dependent_esc": 0
+   },
+   "e07_idle_ignored_e": {
+    "n": 200,
+    "no_trace": 0,
+    "activated": 146,
+    "spec_viol": 40,
+    "req_ids": {
+     "REQ-07": 40
+    },
+    "base_dirty": 0,
+    "accept": 200,
+    "reject": 0,
+    "escape": 40,
+    "escape_race_dep": 0,
+    "escape_reg": 18,
+    "escape_two_cmd": 40,
+    "escape_n_compared_min": 3,
+    "escape_all_bytes": 40,
+    "reject_sites": {},
+    "only_under": {
+     "stretch0": 0,
+     "skew0": 0,
+     "eot1": 0,
+     "rxamb0": 0
+    },
+    "only_under_accept": {
+     "stretch0": 0,
+     "skew0": 0,
+     "eot1": 0,
+     "rxamb0": 0
+    },
+    "reject_specclean": 0,
+    "silent_ids": {
+     "S-01": 200,
+     "S-08": 101,
+     "S-04": 106,
+     "S-10": 5
+    },
+    "oob": 0,
+    "res_checked_esc": 30,
+    "res_dependent_esc": 0
+   },
+   "e07_clkdiv_ignored_e": {
+    "n": 200,
+    "no_trace": 0,
+    "activated": 91,
+    "spec_viol": 91,
+    "req_ids": {
+     "REQ-05": 91
+    },
+    "base_dirty": 0,
+    "accept": 200,
+    "reject": 0,
+    "escape": 91,
+    "escape_race_dep": 0,
+    "escape_reg": 46,
+    "escape_two_cmd": 30,
+    "escape_n_compared_min": 1,
+    "escape_all_bytes": 91,
+    "reject_sites": {},
+    "only_under": {
+     "stretch0": 0,
+     "skew0": 0,
+     "eot1": 0,
+     "rxamb0": 0
+    },
+    "only_under_accept": {
+     "stretch0": 0,
+     "skew0": 0,
+     "eot1": 0,
+     "rxamb0": 0
+    },
+    "reject_specclean": 0,
+    "silent_ids": {
+     "S-01": 200,
+     "S-08": 101,
+     "S-09": 31,
+     "S-04": 57,
+     "S-10": 3
+    },
+    "oob": 0,
+    "res_checked_esc": 30,
+    "res_dependent_esc": 0
+   },
+   "e07_clkdiv_plus1_e": {
+    "n": 200,
+    "no_trace": 0,
+    "activated": 200,
+    "spec_viol": 0,
+    "req_ids": {},
+    "base_dirty": 0,
+    "accept": 200,
+    "reject": 0,
+    "escape": 0,
+    "escape_race_dep": 0,
+    "escape_reg": 0,
+    "escape_two_cmd": 0,
+    "escape_n_compared_min": null,
+    "escape_all_bytes": 0,
+    "reject_sites": {},
+    "only_under": {
+     "stretch0": 200,
+     "skew0": 0,
+     "eot1": 0,
+     "rxamb0": 0
+    },
+    "only_under_accept": {
+     "stretch0": 200,
+     "skew0": 0,
+     "eot1": 0,
+     "rxamb0": 0
+    },
+    "reject_specclean": 0,
+    "silent_ids": {
+     "S-01": 200,
+     "S-02": 60,
+     "S-03": 200,
+     "S-04": 200,
+     "S-05": 200,
+     "S-08": 101
+    },
+    "oob": 0
+   },
+   "e07_sck_idle_inv_e": {
+    "n": 200,
+    "no_trace": 0,
+    "activated": 200,
+    "spec_viol": 200,
+    "req_ids": {
+     "REQ-01": 200
+    },
+    "base_dirty": 0,
+    "accept": 200,
+    "reject": 0,
+    "escape": 196,
+    "escape_race_dep": 4,
+    "escape_reg": 99,
+    "escape_two_cmd": 57,
+    "escape_n_compared_min": 1,
+    "escape_all_bytes": 196,
+    "reject_sites": {},
+    "only_under": {
+     "stretch0": 0,
+     "skew0": 0,
+     "eot1": 0,
+     "rxamb0": 0
+    },
+    "only_under_accept": {
+     "stretch0": 0,
+     "skew0": 0,
+     "eot1": 0,
+     "rxamb0": 0
+    },
+    "reject_specclean": 0,
+    "silent_ids": {
+     "S-01": 101,
+     "S-04": 51
+    },
+    "oob": 0,
+    "res_checked_esc": 30,
+    "res_dependent_esc": 0,
+    "res_checked_race": 4,
+    "res_dependent_race": 0
+   },
+   "e07_sck_idle_csb_e": {
+    "n": 200,
+    "no_trace": 0,
+    "activated": 101,
+    "spec_viol": 101,
+    "req_ids": {
+     "REQ-03": 101
+    },
+    "base_dirty": 0,
+    "accept": 200,
+    "reject": 0,
+    "escape": 0,
+    "escape_race_dep": 101,
+    "escape_reg": 0,
+    "escape_two_cmd": 0,
+    "escape_n_compared_min": null,
+    "escape_all_bytes": 0,
+    "reject_sites": {},
+    "only_under": {
+     "stretch0": 0,
+     "skew0": 0,
+     "eot1": 0,
+     "rxamb0": 0
+    },
+    "only_under_accept": {
+     "stretch0": 0,
+     "skew0": 0,
+     "eot1": 0,
+     "rxamb0": 0
+    },
+    "reject_specclean": 0,
+    "silent_ids": {
+     "S-01": 200,
+     "S-08": 101,
+     "S-09": 101,
+     "S-04": 106,
+     "S-10": 2
+    },
+    "oob": 0,
+    "res_checked_race": 30,
+    "res_dependent_race": 0
+   },
+   "e07_oe_open_drain_e": {
+    "n": 200,
+    "no_trace": 0,
+    "activated": 174,
+    "spec_viol": 174,
+    "req_ids": {
+     "REQ-11": 174
+    },
+    "base_dirty": 0,
+    "accept": 200,
+    "reject": 0,
+    "escape": 174,
+    "escape_race_dep": 0,
+    "escape_reg": 88,
+    "escape_two_cmd": 60,
+    "escape_n_compared_min": 1,
+    "escape_all_bytes": 174,
+    "reject_sites": {},
+    "only_under": {
+     "stretch0": 0,
+     "skew0": 0,
+     "eot1": 0,
+     "rxamb0": 0
+    },
+    "only_under_accept": {
+     "stretch0": 0,
+     "skew0": 0,
+     "eot1": 0,
+     "rxamb0": 0
+    },
+    "reject_specclean": 0,
+    "silent_ids": {
+     "S-01": 200,
+     "S-07": 123,
+     "S-08": 101,
+     "S-04": 14,
+     "S-10": 1
+    },
+    "oob": 0,
+    "res_checked_esc": 30,
+    "res_dependent_esc": 0
+   },
+   "e07_oe_sd32_on_e": {
+    "n": 200,
+    "no_trace": 0,
+    "activated": 200,
+    "spec_viol": 200,
+    "req_ids": {
+     "REQ-12": 200
+    },
+    "base_dirty": 0,
+    "accept": 200,
+    "reject": 0,
+    "escape": 200,
+    "escape_race_dep": 0,
+    "escape_reg": 100,
+    "escape_two_cmd": 61,
+    "escape_n_compared_min": 1,
+    "escape_all_bytes": 200,
+    "reject_sites": {},
+    "only_under": {
+     "stretch0": 0,
+     "skew0": 0,
+     "eot1": 0,
+     "rxamb0": 0
+    },
+    "only_under_accept": {
+     "stretch0": 0,
+     "skew0": 0,
+     "eot1": 0,
+     "rxamb0": 0
+    },
+    "reject_specclean": 0,
+    "silent_ids": {
+     "S-01": 200,
+     "S-07": 200,
+     "S-08": 101
+    },
+    "oob": 0,
+    "res_checked_esc": 30,
+    "res_dependent_esc": 0
+   },
+   "e07_sd_o_late_e": {
+    "n": 200,
+    "no_trace": 0,
+    "activated": 174,
+    "spec_viol": 86,
+    "req_ids": {
+     "REQ-09": 86,
+     "REQ-10": 86
+    },
+    "base_dirty": 0,
+    "accept": 200,
+    "reject": 0,
+    "escape": 0,
+    "escape_race_dep": 86,
+    "escape_reg": 0,
+    "escape_two_cmd": 0,
+    "escape_n_compared_min": null,
+    "escape_all_bytes": 0,
+    "reject_sites": {},
+    "only_under": {
+     "stretch0": 0,
+     "skew0": 88,
+     "eot1": 0,
+     "rxamb0": 0
+    },
+    "only_under_accept": {
+     "stretch0": 0,
+     "skew0": 88,
+     "eot1": 0,
+     "rxamb0": 0
+    },
+    "reject_specclean": 0,
+    "silent_ids": {
+     "S-01": 200,
+     "S-06": 174,
+     "S-08": 101,
+     "S-04": 56,
+     "S-10": 1
+    },
+    "oob": 0,
+    "res_checked_race": 30,
+    "res_dependent_race": 30
+   },
+   "e07_active_stuck0_e": {
+    "n": 200,
+    "no_trace": 0,
+    "activated": 200,
+    "spec_viol": 61,
+    "req_ids": {
+     "REQ-18": 61
+    },
+    "base_dirty": 0,
+    "accept": 200,
+    "reject": 0,
+    "escape": 61,
+    "escape_race_dep": 0,
+    "escape_reg": 28,
+    "escape_two_cmd": 61,
+    "escape_n_compared_min": 3,
+    "escape_all_bytes": 61,
+    "reject_sites": {},
+    "only_under": {
+     "stretch0": 0,
+     "skew0": 0,
+     "eot1": 139,
+     "rxamb0": 0
+    },
+    "only_under_accept": {
+     "stretch0": 0,
+     "skew0": 0,
+     "eot1": 139,
+     "rxamb0": 0
+    },
+    "reject_specclean": 0,
+    "silent_ids": {
+     "S-01": 200,
+     "S-10": 200,
+     "S-08": 101,
+     "S-04": 106,
+     "S-14": 139
+    },
+    "oob": 0,
+    "res_checked_esc": 30,
+    "res_dependent_esc": 0
+   },
+   "e07_ctl_bit_order_e": {
+    "n": 200,
+    "no_trace": 0,
+    "activated": 173,
+    "spec_viol": 173,
+    "req_ids": {
+     "REQ-09": 173,
+     "REQ-10": 173
+    },
+    "base_dirty": 0,
+    "accept": 27,
+    "reject": 173,
+    "escape": 0,
+    "escape_race_dep": 0,
+    "escape_reg": 0,
+    "escape_two_cmd": 0,
+    "escape_n_compared_min": null,
+    "escape_all_bytes": 0,
+    "reject_sites": {
+     "spi_host_scoreboard.sv:219": 173
+    },
+    "only_under": {
+     "stretch0": 0,
+     "skew0": 0,
+     "eot1": 0,
+     "rxamb0": 0
+    },
+    "only_under_accept": {
+     "stretch0": 0,
+     "skew0": 0,
+     "eot1": 0,
+     "rxamb0": 0
+    },
+    "reject_specclean": 0,
+    "silent_ids": {
+     "S-01": 200,
+     "S-06": 173,
+     "S-08": 101,
+     "S-04": 13
+    },
+    "oob": 0
+   },
+   "e07_ctl_trail_long_e": {
+    "n": 200,
+    "no_trace": 0,
+    "activated": 200,
+    "spec_viol": 0,
+    "req_ids": {},
+    "base_dirty": 0,
+    "accept": 200,
+    "reject": 0,
+    "escape": 0,
+    "escape_race_dep": 0,
+    "escape_reg": 0,
+    "escape_two_cmd": 0,
+    "escape_n_compared_min": null,
+    "escape_all_bytes": 0,
+    "reject_sites": {},
+    "only_under": {
+     "stretch0": 0,
+     "skew0": 0,
+     "eot1": 0,
+     "rxamb0": 0
+    },
+    "only_under_accept": {
+     "stretch0": 0,
+     "skew0": 0,
+     "eot1": 0,
+     "rxamb0": 0
+    },
+    "reject_specclean": 0,
+    "silent_ids": {
+     "S-01": 200,
+     "S-04": 200,
+     "S-08": 101,
+     "S-10": 4
+    },
+    "oob": 0
+   }
+  }
+ }
+}

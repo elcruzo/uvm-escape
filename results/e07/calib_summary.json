@@ -1,0 +1,540 @@
+{
+ "master_reg": {
+  "n": 300,
+  "seed": 7,
+  "wall_s": 464.8,
+  "two_cmd": 93,
+  "no_verdict": 0,
+  "oracle_cfg_oob": 0,
+  "stall": 0,
+  "port_reject": 0,
+  "port_oob": 0,
+  "port_reg_oob": 0,
+  "port_race": 0,
+  "port_intended_lead_reject": 160,
+  "replay_reject": 0,
+  "replay_seq_ok": 300,
+  "replay_race_free": 300,
+  "replay_regsub": 300,
+  "n_compared_min": 4,
+  "n_compared_bad": 0,
+  "n_ignored_max": 0,
+  "lat_first_ok": 300,
+  "lat_second": [
+   1,
+   15,
+   16,
+   25,
+   27,
+   28,
+   29,
+   30,
+   32,
+   33,
+   34,
+   35
+  ],
+  "default": {
+   "spec_viol": 0,
+   "spec_ids": {},
+   "silent_viol": 300,
+   "silent_ids": {
+    "S-01": 300,
+    "S-04": 140,
+    "S-08": 140,
+    "S-10": 7
+   }
+  },
+  "stretch0": {
+   "spec_viol": 0,
+   "spec_ids": {},
+   "silent_viol": 300,
+   "silent_ids": {
+    "S-01": 300,
+    "S-04": 140,
+    "S-08": 140,
+    "S-10": 7
+   }
+  },
+  "skew0": {
+   "spec_viol": 0,
+   "spec_ids": {},
+   "silent_viol": 300,
+   "silent_ids": {
+    "S-01": 300,
+    "S-04": 140,
+    "S-08": 140,
+    "S-10": 7
+   }
+  },
+  "eot1": {
+   "spec_viol": 0,
+   "spec_ids": {},
+   "silent_viol": 300,
+   "silent_ids": {
+    "S-01": 300,
+    "S-04": 140,
+    "S-08": 140,
+    "S-10": 7
+   }
+  },
+  "rxamb0": {
+   "spec_viol": 0,
+   "spec_ids": {},
+   "silent_viol": 300,
+   "silent_ids": {
+    "S-01": 300,
+    "S-04": 140,
+    "S-08": 140,
+    "S-10": 7
+   }
+  },
+  "strict": {
+   "spec_viol": 300,
+   "spec_ids": {
+    "REQ-01": 140,
+    "REQ-04": 160
+   },
+   "silent_viol": 0,
+   "silent_ids": {}
+  },
+  "other_doc": {
+   "spec_viol": 0,
+   "spec_ids": {},
+   "silent_viol": 300,
+   "silent_ids": {
+    "S-01": 300,
+    "S-04": 140,
+    "S-08": 140,
+    "S-10": 7
+   }
+  },
+  "lat1": {
+   "spec_viol": 0,
+   "spec_ids": {},
+   "silent_viol": 300,
+   "silent_ids": {
+    "S-01": 300,
+    "S-04": 140,
+    "S-08": 140,
+    "S-10": 7
+   }
+  },
+  "latcfg": {
+   "spec_viol": 0,
+   "spec_ids": {},
+   "silent_viol": 211,
+   "silent_ids": {
+    "S-01": 7,
+    "S-04": 140,
+    "S-08": 140,
+    "S-10": 7
+   }
+  }
+ },
+ "master_rest": {
+  "n": 300,
+  "seed": 7,
+  "wall_s": 374.5,
+  "two_cmd": 108,
+  "no_verdict": 0,
+  "oracle_cfg_oob": 0,
+  "stall": 0,
+  "port_reject": 0,
+  "port_oob": 0,
+  "port_reg_oob": 300,
+  "port_race": 0,
+  "port_intended_lead_reject": 135,
+  "replay_reject": 0,
+  "replay_seq_ok": 300,
+  "replay_race_free": 300,
+  "replay_regsub": 0,
+  "n_compared_min": 1,
+  "n_compared_bad": 0,
+  "n_ignored_max": 0,
+  "lat_first_ok": 300,
+  "lat_second": [
+   1,
+   2,
+   3,
+   4,
+   12,
+   14,
+   15,
+   17,
+   18,
+   19,
+   20,
+   21
+  ],
+  "default": {
+   "spec_viol": 0,
+   "spec_ids": {},
+   "silent_viol": 300,
+   "silent_ids": {
+    "S-01": 300,
+    "S-02": 1,
+    "S-04": 165,
+    "S-08": 160,
+    "S-10": 33
+   }
+  },
+  "stretch0": {
+   "spec_viol": 0,
+   "spec_ids": {},
+   "silent_viol": 300,
+   "silent_ids": {
+    "S-01": 300,
+    "S-02": 1,
+    "S-04": 165,
+    "S-08": 160,
+    "S-10": 33
+   }
+  },
+  "skew0": {
+   "spec_viol": 0,
+   "spec_ids": {},
+   "silent_viol": 300,
+   "silent_ids": {
+    "S-01": 300,
+    "S-02": 1,
+    "S-04": 165,
+    "S-08": 160,
+    "S-10": 33
+   }
+  },
+  "eot1": {
+   "spec_viol": 0,
+   "spec_ids": {},
+   "silent_viol": 300,
+   "silent_ids": {
+    "S-01": 300,
+    "S-02": 1,
+    "S-04": 165,
+    "S-08": 160,
+    "S-10": 33
+   }
+  },
+  "rxamb0": {
+   "spec_viol": 0,
+   "spec_ids": {},
+   "silent_viol": 300,
+   "silent_ids": {
+    "S-01": 300,
+    "S-02": 1,
+    "S-04": 165,
+    "S-08": 160,
+    "S-10": 33
+   }
+  },
+  "strict": {
+   "spec_viol": 300,
+   "spec_ids": {
+    "REQ-01": 160,
+    "REQ-04": 140
+   },
+   "silent_viol": 0,
+   "silent_ids": {}
+  },
+  "other_doc": {
+   "spec_viol": 0,
+   "spec_ids": {},
+   "silent_viol": 300,
+   "silent_ids": {
+    "S-01": 300,
+    "S-02": 1,
+    "S-04": 165,
+    "S-08": 160,
+    "S-10": 33
+   }
+  },
+  "lat1": {
+   "spec_viol": 0,
+   "spec_ids": {},
+   "silent_viol": 300,
+   "silent_ids": {
+    "S-01": 299,
+    "S-04": 165,
+    "S-08": 160,
+    "S-10": 33
+   }
+  },
+  "latcfg": {
+   "spec_viol": 0,
+   "spec_ids": {},
+   "silent_viol": 254,
+   "silent_ids": {
+    "S-01": 35,
+    "S-04": 165,
+    "S-08": 160,
+    "S-10": 33
+   }
+  }
+ },
+ "eg_reg": {
+  "n": 300,
+  "seed": 7,
+  "wall_s": 253.8,
+  "two_cmd": 91,
+  "no_verdict": 0,
+  "oracle_cfg_oob": 0,
+  "stall": 0,
+  "port_reject": 0,
+  "port_oob": 0,
+  "port_reg_oob": 0,
+  "port_race": 0,
+  "port_intended_lead_reject": 0,
+  "replay_reject": 0,
+  "replay_seq_ok": 300,
+  "replay_race_free": 300,
+  "replay_regsub": 300,
+  "n_compared_min": 4,
+  "n_compared_bad": 0,
+  "n_ignored_max": 0,
+  "lat_first_ok": 300,
+  "lat_second": [
+   1,
+   2,
+   6,
+   11,
+   19,
+   21,
+   27,
+   29,
+   31,
+   32,
+   33,
+   34
+  ],
+  "default": {
+   "spec_viol": 0,
+   "spec_ids": {},
+   "silent_viol": 300,
+   "silent_ids": {
+    "S-01": 300,
+    "S-04": 147,
+    "S-08": 145,
+    "S-10": 10
+   }
+  },
+  "stretch0": {
+   "spec_viol": 0,
+   "spec_ids": {},
+   "silent_viol": 300,
+   "silent_ids": {
+    "S-01": 300,
+    "S-04": 147,
+    "S-08": 145,
+    "S-10": 10
+   }
+  },
+  "skew0": {
+   "spec_viol": 0,
+   "spec_ids": {},
+   "silent_viol": 300,
+   "silent_ids": {
+    "S-01": 300,
+    "S-04": 147,
+    "S-08": 145,
+    "S-10": 10
+   }
+  },
+  "eot1": {
+   "spec_viol": 0,
+   "spec_ids": {},
+   "silent_viol": 300,
+   "silent_ids": {
+    "S-01": 300,
+    "S-04": 147,
+    "S-08": 145,
+    "S-10": 10
+   }
+  },
+  "rxamb0": {
+   "spec_viol": 0,
+   "spec_ids": {},
+   "silent_viol": 300,
+   "silent_ids": {
+    "S-01": 300,
+    "S-04": 147,
+    "S-08": 145,
+    "S-10": 10
+   }
+  },
+  "strict": {
+   "spec_viol": 300,
+   "spec_ids": {
+    "REQ-01": 145,
+    "REQ-04": 155
+   },
+   "silent_viol": 0,
+   "silent_ids": {}
+  },
+  "other_doc": {
+   "spec_viol": 0,
+   "spec_ids": {},
+   "silent_viol": 300,
+   "silent_ids": {
+    "S-01": 300,
+    "S-04": 147,
+    "S-08": 145,
+    "S-10": 10
+   }
+  },
+  "lat1": {
+   "spec_viol": 0,
+   "spec_ids": {},
+   "silent_viol": 300,
+   "silent_ids": {
+    "S-01": 300,
+    "S-04": 147,
+    "S-08": 145,
+    "S-10": 10
+   }
+  },
+  "latcfg": {
+   "spec_viol": 0,
+   "spec_ids": {},
+   "silent_viol": 216,
+   "silent_ids": {
+    "S-01": 11,
+    "S-04": 147,
+    "S-08": 145,
+    "S-10": 10
+   }
+  }
+ },
+ "eg_rest": {
+  "n": 300,
+  "seed": 7,
+  "wall_s": 218.7,
+  "two_cmd": 102,
+  "no_verdict": 0,
+  "oracle_cfg_oob": 0,
+  "stall": 0,
+  "port_reject": 0,
+  "port_oob": 0,
+  "port_reg_oob": 300,
+  "port_race": 0,
+  "port_intended_lead_reject": 0,
+  "replay_reject": 0,
+  "replay_seq_ok": 300,
+  "replay_race_free": 300,
+  "replay_regsub": 0,
+  "n_compared_min": 1,
+  "n_compared_bad": 0,
+  "n_ignored_max": 0,
+  "lat_first_ok": 300,
+  "lat_second": [
+   1,
+   6,
+   7,
+   10,
+   11,
+   13,
+   14,
+   15,
+   18,
+   20,
+   21,
+   22
+  ],
+  "default": {
+   "spec_viol": 0,
+   "spec_ids": {},
+   "silent_viol": 300,
+   "silent_ids": {
+    "S-01": 300,
+    "S-04": 149,
+    "S-08": 140,
+    "S-10": 17
+   }
+  },
+  "stretch0": {
+   "spec_viol": 0,
+   "spec_ids": {},
+   "silent_viol": 300,
+   "silent_ids": {
+    "S-01": 300,
+    "S-04": 149,
+    "S-08": 140,
+    "S-10": 17
+   }
+  },
+  "skew0": {
+   "spec_viol": 0,
+   "spec_ids": {},
+   "silent_viol": 300,
+   "silent_ids": {
+    "S-01": 300,
+    "S-04": 149,
+    "S-08": 140,
+    "S-10": 17
+   }
+  },
+  "eot1": {
+   "spec_viol": 0,
+   "spec_ids": {},
+   "silent_viol": 300,
+   "silent_ids": {
+    "S-01": 300,
+    "S-04": 149,
+    "S-08": 140,
+    "S-10": 17
+   }
+  },
+  "rxamb0": {
+   "spec_viol": 0,
+   "spec_ids": {},
+   "silent_viol": 300,
+   "silent_ids": {
+    "S-01": 300,
+    "S-04": 149,
+    "S-08": 140,
+    "S-10": 17
+   }
+  },
+  "strict": {
+   "spec_viol": 300,
+   "spec_ids": {
+    "REQ-01": 140,
+    "REQ-04": 160
+   },
+   "silent_viol": 0,
+   "silent_ids": {}
+  },
+  "other_doc": {
+   "spec_viol": 0,
+   "spec_ids": {},
+   "silent_viol": 300,
+   "silent_ids": {
+    "S-01": 300,
+    "S-04": 149,
+    "S-08": 140,
+    "S-10": 17
+   }
+  },
+  "lat1": {
+   "spec_viol": 0,
+   "spec_ids": {},
+   "silent_viol": 300,
+   "silent_ids": {
+    "S-01": 300,
+    "S-04": 149,
+    "S-08": 140,
+    "S-10": 17
+   }
+  },
+  "latcfg": {
+   "spec_viol": 0,
+   "spec_ids": {},
+   "silent_viol": 219,
+   "silent_ids": {
+    "S-01": 17,
+    "S-04": 149,
+    "S-08": 140,
+    "S-10": 17
+   }
+  }
+ }
+}

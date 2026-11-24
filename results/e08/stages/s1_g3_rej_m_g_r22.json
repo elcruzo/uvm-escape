@@ -1,0 +1,142 @@
+{
+ "name": "s1_g3_rej_m_g_r22",
+ "stage": "s1",
+ "version": "master",
+ "gram": "g",
+ "req": 22,
+ "query": "Q_REJ",
+ "depth": 20,
+ "defines": [
+  "Q_REJ",
+  "A_ARB",
+  "A_SEQ",
+  "A_DONE",
+  "A_ESLAT",
+  "A_SEEDWIN",
+  "A_NORACE",
+  "A_NOB",
+  "A_GRAM",
+  "A_FORCE",
+  "A_NOWAIT",
+  "A_NOSTRAY",
+  "A_GBLATE"
+ ],
+ "values": [
+  "NC=3",
+  "GL=1",
+  "CLEN=0",
+  "NS=2",
+  "REQ=22"
+ ],
+ "guar": "g3",
+ "status": "FAIL",
+ "sha256_16": {
+  "csrng_spec_oracle.sv": "c05cfe7f7c4c9e34",
+  "csrng_checker_master.sv": "5c50dc8df9cdf23e",
+  "cs_conf_free.sv": "81587850a9610efa"
+ },
+ "wall_s": 40.8,
+ "engine": "abc bmc3",
+ "max_lines": 17,
+ "checker_dir": "live",
+ "witness": {
+  "oracle": {
+   "spec": [
+    "REQ-16",
+    "REQ-22"
+   ],
+   "silent": [
+    "S-21"
+   ],
+   "first": {
+    "S-21": 3,
+    "REQ-22": 4,
+    "REQ-16": 4
+   }
+  },
+  "oracle_default": {
+   "spec": [
+    "REQ-16",
+    "REQ-22"
+   ],
+   "silent": [
+    "S-21"
+   ],
+   "first": {
+    "S-21": 3,
+    "REQ-22": 4,
+    "REQ-16": 4
+   }
+  },
+  "viol_line": 4,
+  "first_req": [
+   "REQ-16",
+   "REQ-22"
+  ],
+  "port": {
+   "rejected": true,
+   "n_items": 1,
+   "n_compared": 1,
+   "cfg_oob": 0,
+   "bound_oob": 0,
+   "hist_oob": 0,
+   "scn_oob": [
+    0,
+    0,
+    0
+   ],
+   "err_line": 0,
+   "err": "status"
+  },
+  "seq": {
+   "producible": true,
+   "why": [],
+   "pending": false,
+   "l3": [],
+   "taken": [
+    1,
+    4
+   ],
+   "stray_acks": [],
+   "last_is_uni": false
+  },
+  "replay": {
+   "verdict": "REJECT",
+   "n_items": 1,
+   "n_compared": 1,
+   "n_status_compared": 1,
+   "n_words_compared": 0,
+   "n_ignored": 0,
+   "scn_oob": [
+    0,
+    0,
+    0
+   ],
+   "sva_err": [],
+   "seq_err": [],
+   "seq_pending": false,
+   "sequence_order_ok": true,
+   "race": false,
+   "reports": [
+    "CHECKER_REPORT cycle=0 sev=FATAL id=uvm_test_top.env.scoreboard file=csrng_scoreboard.sv:647 orig_line=643 msg=Check failed cs_item[app].status == cmd_sts[app] (1 [0x1] vs 0 [0x0])  "
+   ]
+  },
+  "order_dependent": [],
+  "seed_outside_window": [],
+  "n_ignored": 0,
+  "cmp_after": false,
+  "items": [
+   [
+    0,
+    1,
+    1,
+    0
+   ]
+  ],
+  "would_time_out": false,
+  "escape": false,
+  "bench_silent": false,
+  "kind": "Q_REJ"
+ },
+ "lines": 5
+}

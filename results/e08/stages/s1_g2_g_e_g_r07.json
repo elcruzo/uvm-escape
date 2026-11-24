@@ -1,0 +1,138 @@
+{
+ "name": "s1_g2_g_e_g_r07",
+ "stage": "s1",
+ "version": "eg",
+ "gram": "g",
+ "req": 7,
+ "query": "Q_G",
+ "depth": 20,
+ "defines": [
+  "Q_G",
+  "A_ARB",
+  "A_SEQ",
+  "A_DONE",
+  "A_ESLAT",
+  "A_SEEDWIN",
+  "A_NORACE",
+  "A_NOB",
+  "A_GRAM",
+  "A_STSREG",
+  "A_NOSTRAY"
+ ],
+ "values": [
+  "NC=3",
+  "GL=1",
+  "CLEN=0",
+  "NS=2",
+  "REQ=7"
+ ],
+ "guar": "g2",
+ "status": "FAIL",
+ "sha256_16": {
+  "csrng_spec_oracle.sv": "c05cfe7f7c4c9e34",
+  "csrng_checker_eg.sv": "a25698b3d1347b6a",
+  "cs_conf_free.sv": "81587850a9610efa"
+ },
+ "wall_s": 52.9,
+ "engine": "abc bmc3",
+ "max_lines": 17,
+ "checker_dir": "live",
+ "witness": {
+  "oracle": {
+   "spec": [
+    "REQ-07"
+   ],
+   "silent": [],
+   "first": {
+    "REQ-07": 1
+   }
+  },
+  "oracle_default": {
+   "spec": [
+    "REQ-07"
+   ],
+   "silent": [],
+   "first": {
+    "REQ-07": 1
+   }
+  },
+  "viol_line": 1,
+  "first_req": [
+   "REQ-07"
+  ],
+  "port": {
+   "rejected": false,
+   "n_items": 1,
+   "n_compared": 1,
+   "cfg_oob": 0,
+   "bound_oob": 0,
+   "hist_oob": 0,
+   "scn_oob": [
+    0,
+    0,
+    0
+   ],
+   "err_line": null,
+   "err": null
+  },
+  "seq": {
+   "producible": true,
+   "why": [],
+   "pending": false,
+   "l3": [
+    1
+   ],
+   "taken": [
+    1
+   ],
+   "stray_acks": [],
+   "last_is_uni": false
+  },
+  "replay": {
+   "verdict": "TIMEOUT",
+   "n_items": 1,
+   "n_compared": 1,
+   "n_status_compared": 1,
+   "n_words_compared": 0,
+   "n_ignored": 0,
+   "scn_oob": [
+    0,
+    0,
+    0
+   ],
+   "sva_err": [],
+   "seq_err": [
+    "line 1: csrng_rsp_sts = 4 at the acknowledgement the sequence waits for"
+   ],
+   "seq_pending": false,
+   "sequence_order_ok": true,
+   "race": false,
+   "reports": []
+  },
+  "order_dependent": [],
+  "seed_outside_window": [],
+  "n_ignored": 0,
+  "cmp_after": false,
+  "items": [
+   [
+    0,
+    1,
+    0,
+    0
+   ]
+  ],
+  "rtl_baseline": {
+   "spec": [],
+   "silent": [
+    "S-01"
+   ],
+   "completed": true,
+   "lines": 76
+  },
+  "would_time_out": false,
+  "escape": false,
+  "bench_silent": false,
+  "kind": "ACCEPTED; NO COMPARISON AT OR AFTER THE VIOLATION"
+ },
+ "lines": 2
+}

@@ -1,0 +1,124 @@
+{
+ "name": "s1_fa_m_g_r02",
+ "stage": "s1",
+ "version": "master",
+ "gram": "g",
+ "req": 2,
+ "query": "Q_FA",
+ "depth": 20,
+ "defines": [
+  "Q_FA",
+  "A_ARB",
+  "A_SEQ",
+  "A_DONE",
+  "A_ESLAT",
+  "A_SEEDWIN",
+  "A_NORACE",
+  "A_NOB",
+  "A_GRAM"
+ ],
+ "values": [
+  "NC=3",
+  "GL=1",
+  "CLEN=0",
+  "NS=2",
+  "REQ=2"
+ ],
+ "kind": "FREE-PIN REJECTION",
+ "params": null,
+ "status": "FAIL",
+ "sha256_16": {
+  "csrng_spec_oracle.sv": "c05cfe7f7c4c9e34",
+  "csrng_checker_master.sv": "5c50dc8df9cdf23e",
+  "cs_conf_free.sv": "49698bfe62ffe912"
+ },
+ "wall_s": 45.2,
+ "engine": "abc bmc3",
+ "max_lines": 17,
+ "checker_dir": "live",
+ "witness": {
+  "oracle": {
+   "spec": [],
+   "silent": [],
+   "first": {}
+  },
+  "oracle_default": {
+   "spec": [],
+   "silent": [],
+   "first": {}
+  },
+  "viol_line": null,
+  "first_req": [],
+  "port": {
+   "rejected": true,
+   "n_items": 2,
+   "n_compared": 3,
+   "cfg_oob": 0,
+   "bound_oob": 0,
+   "hist_oob": 0,
+   "scn_oob": [
+    0,
+    0,
+    0
+   ],
+   "err_line": 3,
+   "err": "data"
+  },
+  "seq": {
+   "producible": true,
+   "why": [],
+   "pending": false,
+   "l3": [],
+   "taken": [
+    1,
+    4
+   ],
+   "stray_acks": [],
+   "last_is_uni": false
+  },
+  "replay": {
+   "verdict": "REJECT",
+   "n_items": 2,
+   "n_compared": 3,
+   "n_status_compared": 2,
+   "n_words_compared": 1,
+   "n_ignored": 0,
+   "scn_oob": [
+    0,
+    0,
+    0
+   ],
+   "sva_err": [],
+   "seq_err": [],
+   "seq_pending": false,
+   "sequence_order_ok": true,
+   "race": false,
+   "reports": [
+    "CHECKER_REPORT cycle=3 sev=FATAL id=uvm_test_top.env.scoreboard file=csrng_scoreboard.sv:682 orig_line=678 msg=Check failed cs_item[app].genbits_q[i] == prd_genbits_q[app][i] (213513642023798293375044877068174357592 [0xa0a13b4ec8695808899cb319e1b3f458] vs 9457"
+   ]
+  },
+  "order_dependent": [],
+  "seed_outside_window": [],
+  "n_ignored": 0,
+  "cmp_after": null,
+  "items": [
+   [
+    0,
+    1,
+    0,
+    0
+   ],
+   [
+    3,
+    3,
+    0,
+    1
+   ]
+  ],
+  "would_time_out": false,
+  "escape": false,
+  "bench_silent": false,
+  "kind": "FREE-PIN REJECTION"
+ },
+ "lines": 5
+}

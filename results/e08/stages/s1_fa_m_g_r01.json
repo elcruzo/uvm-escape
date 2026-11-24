@@ -1,0 +1,117 @@
+{
+ "name": "s1_fa_m_g_r01",
+ "stage": "s1",
+ "version": "master",
+ "gram": "g",
+ "req": 1,
+ "query": "Q_FA",
+ "depth": 20,
+ "defines": [
+  "Q_FA",
+  "A_ARB",
+  "A_SEQ",
+  "A_DONE",
+  "A_ESLAT",
+  "A_SEEDWIN",
+  "A_NORACE",
+  "A_NOB",
+  "A_GRAM"
+ ],
+ "values": [
+  "NC=3",
+  "GL=1",
+  "CLEN=0",
+  "NS=2",
+  "REQ=1"
+ ],
+ "kind": "FREE-PIN REJECTION",
+ "params": null,
+ "status": "FAIL",
+ "sha256_16": {
+  "csrng_spec_oracle.sv": "c05cfe7f7c4c9e34",
+  "csrng_checker_master.sv": "5c50dc8df9cdf23e",
+  "cs_conf_free.sv": "49698bfe62ffe912"
+ },
+ "wall_s": 50.6,
+ "engine": "abc bmc3",
+ "max_lines": 17,
+ "checker_dir": "live",
+ "witness": {
+  "oracle": {
+   "spec": [],
+   "silent": [],
+   "first": {}
+  },
+  "oracle_default": {
+   "spec": [],
+   "silent": [],
+   "first": {}
+  },
+  "viol_line": null,
+  "first_req": [],
+  "port": {
+   "rejected": true,
+   "n_items": 1,
+   "n_compared": 1,
+   "cfg_oob": 0,
+   "bound_oob": 0,
+   "hist_oob": 0,
+   "scn_oob": [
+    0,
+    0,
+    0
+   ],
+   "err_line": 0,
+   "err": "status"
+  },
+  "seq": {
+   "producible": true,
+   "why": [],
+   "pending": false,
+   "l3": [],
+   "taken": [
+    1
+   ],
+   "stray_acks": [],
+   "last_is_uni": false
+  },
+  "replay": {
+   "verdict": "REJECT",
+   "n_items": 1,
+   "n_compared": 1,
+   "n_status_compared": 1,
+   "n_words_compared": 0,
+   "n_ignored": 0,
+   "scn_oob": [
+    0,
+    0,
+    0
+   ],
+   "sva_err": [],
+   "seq_err": [],
+   "seq_pending": false,
+   "sequence_order_ok": true,
+   "race": false,
+   "reports": [
+    "CHECKER_REPORT cycle=0 sev=FATAL id=uvm_test_top.env.scoreboard file=csrng_scoreboard.sv:647 orig_line=643 msg=Check failed cs_item[app].status == cmd_sts[app] (1 [0x1] vs 0 [0x0])  "
+   ]
+  },
+  "order_dependent": [],
+  "seed_outside_window": [],
+  "n_ignored": 0,
+  "cmp_after": null,
+  "items": [
+   [
+    0,
+    1,
+    1,
+    0
+   ]
+  ],
+  "would_time_out": false,
+  "escape": false,
+  "bench_silent": false,
+  "kind": "FREE-PIN REJECTION"
+ },
+ "lines": 2
+}

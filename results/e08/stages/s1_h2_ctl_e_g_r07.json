@@ -1,0 +1,42 @@
+{
+ "name": "s1_h2_ctl_e_g_r07",
+ "stage": "s1",
+ "version": "eg",
+ "gram": "g",
+ "req": 7,
+ "query": "Q_REQT",
+ "depth": 20,
+ "defines": [
+  "Q_REQT",
+  "A_ARB",
+  "A_SEQ",
+  "A_DONE",
+  "A_ESLAT",
+  "A_SEEDWIN",
+  "A_NORACE",
+  "A_NOB",
+  "A_GRAM",
+  "A_STSREG",
+  "A_NOSTRAY"
+ ],
+ "values": [
+  "NC=3",
+  "GL=1",
+  "CLEN=0",
+  "NS=2",
+  "REQ=7"
+ ],
+ "guar": "h2",
+ "control": "nosts",
+ "status": "FAIL",
+ "sha256_16": {
+  "csrng_spec_oracle.sv": "c05cfe7f7c4c9e34",
+  "csrng_checker_eg.sv": "91a2d89b845d7a2d",
+  "cs_conf_free.sv": "51ca558cbc2a57e4"
+ },
+ "wall_s": 29.6,
+ "engine": "abc bmc3",
+ "max_lines": 17,
+ "checker_dir": "/Users/elcruzo/Desktop/tapeout-invention/build/formal_csrng/ctl_models/nosts",
+ "lines": 4
+}

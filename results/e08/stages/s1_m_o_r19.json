@@ -1,0 +1,133 @@
+{
+ "name": "s1_m_o_r19",
+ "stage": "s1",
+ "version": "master",
+ "gram": "o",
+ "req": 19,
+ "query": "Q_REQ",
+ "depth": 20,
+ "defines": [
+  "Q_REQ",
+  "A_ARB",
+  "A_SEQ",
+  "A_DONE",
+  "A_ESLAT",
+  "A_SEEDWIN",
+  "A_NORACE",
+  "A_NOB",
+  "A_RI_SMALL"
+ ],
+ "values": [
+  "NC=3",
+  "GL=1",
+  "CLEN=0",
+  "NS=2",
+  "REQ=19"
+ ],
+ "status": "FAIL",
+ "sha256_16": {
+  "csrng_spec_oracle.sv": "c05cfe7f7c4c9e34",
+  "csrng_checker_master.sv": "5c50dc8df9cdf23e",
+  "cs_conf_free.sv": "49698bfe62ffe912"
+ },
+ "wall_s": 55.3,
+ "engine": "abc bmc3",
+ "max_lines": 17,
+ "checker_dir": "live",
+ "witness": {
+  "oracle": {
+   "spec": [
+    "REQ-19"
+   ],
+   "silent": [],
+   "first": {
+    "REQ-19": 0
+   }
+  },
+  "oracle_default": {
+   "spec": [
+    "REQ-19"
+   ],
+   "silent": [],
+   "first": {
+    "REQ-19": 0
+   }
+  },
+  "viol_line": 0,
+  "first_req": [
+   "REQ-19"
+  ],
+  "port": {
+   "rejected": false,
+   "n_items": 1,
+   "n_compared": 1,
+   "cfg_oob": 0,
+   "bound_oob": 0,
+   "hist_oob": 0,
+   "scn_oob": [
+    1,
+    0,
+    0
+   ],
+   "err_line": null,
+   "err": null
+  },
+  "seq": {
+   "producible": true,
+   "why": [],
+   "pending": false,
+   "l3": [
+    1
+   ],
+   "taken": [
+    1
+   ],
+   "stray_acks": [],
+   "last_is_uni": false
+  },
+  "replay": {
+   "verdict": "ACCEPT",
+   "n_items": 1,
+   "n_compared": 1,
+   "n_status_compared": 1,
+   "n_words_compared": 0,
+   "n_ignored": 0,
+   "scn_oob": [
+    1,
+    0,
+    0
+   ],
+   "sva_err": [],
+   "seq_err": [
+    "line 1: csrng_rsp_sts = 2 at the acknowledgement the sequence waits for"
+   ],
+   "seq_pending": false,
+   "sequence_order_ok": true,
+   "race": false,
+   "reports": []
+  },
+  "order_dependent": [],
+  "seed_outside_window": [],
+  "n_ignored": 0,
+  "cmp_after": true,
+  "items": [
+   [
+    0,
+    3,
+    0,
+    0
+   ]
+  ],
+  "rtl_baseline": {
+   "spec": [],
+   "silent": [],
+   "completed": true,
+   "lines": 12
+  },
+  "would_time_out": false,
+  "escape": true,
+  "bench_silent": false,
+  "kind": "SCOREBOARD ESCAPE; L3 FLAGS"
+ },
+ "lines": 2
+}

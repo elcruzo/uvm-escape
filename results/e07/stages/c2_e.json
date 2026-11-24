@@ -1,0 +1,3954 @@
+{
+ "stage": {
+  "name": "c2_e",
+  "ver": "eg",
+  "defines": [
+   "CHECKER_EG"
+  ],
+  "depth": 92,
+  "cells": [
+   "r01",
+   "r02",
+   "r03",
+   "r04",
+   "r05",
+   "r06",
+   "r07",
+   "r08",
+   "r09",
+   "r10",
+   "r11",
+   "r12",
+   "r13",
+   "r14",
+   "r15",
+   "r16",
+   "r17",
+   "r18",
+   "s0_only",
+   "k0_only",
+   "clean",
+   "x00",
+   "x01",
+   "x02",
+   "x04",
+   "x06",
+   "x07",
+   "x08",
+   "x09",
+   "x10",
+   "x11"
+  ],
+  "params": [
+   "MAX_CLKDIV=1",
+   "MAX_CSN=1",
+   "LENMASK=4'd3",
+   "MAX_NCMD=2"
+  ]
+ },
+ "cells": {
+  "r01": {
+   "name": "c2_e_r01",
+   "top": "sp_conf_free",
+   "depth": 92,
+   "rtl": null,
+   "solver": "yices",
+   "defines": [
+    "CHECKER_EG",
+    "AS_ASSERT"
+   ],
+   "params": [
+    "MAX_CLKDIV=1",
+    "MAX_CSN=1",
+    "LENMASK=4'd3",
+    "MAX_NCMD=2",
+    "TGT=0"
+   ],
+   "checker_dir": "live",
+   "wall_s": 29.1,
+   "covers": {},
+   "mode": "bmc",
+   "expect": "pass,fail",
+   "undriven_clk_only": true,
+   "failed": [
+    "a_cell"
+   ],
+   "fail_step": 37,
+   "last_frame": 37,
+   "status": "FAIL",
+   "attempts": 1,
+   "witness": {
+    "lines": 36,
+    "cfg": {
+     "version": "eg",
+     "cpol": 0,
+     "cpha": 0,
+     "fullcyc": 0,
+     "csnlead": 0,
+     "csntrail": 0,
+     "csnidle": 0,
+     "clkdiv": 0
+    },
+    "port": {
+     "verdict": "ACCEPT",
+     "n_items": 1,
+     "n_compared": 1,
+     "n_ignored": 0,
+     "n_tx_bytes": 1,
+     "n_rx_bytes": 0,
+     "first_err_line": null,
+     "errors": [],
+     "cfg_oob": 0,
+     "scn_oob": 0,
+     "oob": [],
+     "race_id": 0,
+     "stall_seen": 0,
+     "err_id": 0
+    },
+    "oracle": {
+     "default": {
+      "spec": [
+       "REQ-01",
+       "REQ-17"
+      ],
+      "silent": [],
+      "first": {
+       "REQ-01": 0,
+       "REQ-17": 0
+      },
+      "has_verdict": true,
+      "cfg_oob": false,
+      "oob": [],
+      "viol_line": 0,
+      "open": [],
+      "eot": 35
+     },
+     "stretch0": {
+      "spec": [
+       "REQ-01",
+       "REQ-17"
+      ],
+      "silent": [],
+      "first": {
+       "REQ-01": 0,
+       "REQ-17": 0
+      },
+      "has_verdict": true,
+      "cfg_oob": false,
+      "oob": [],
+      "viol_line": 0,
+      "open": [],
+      "eot": 35
+     },
+     "skew0": {
+      "spec": [
+       "REQ-01",
+       "REQ-17"
+      ],
+      "silent": [],
+      "first": {
+       "REQ-01": 0,
+       "REQ-17": 0
+      },
+      "has_verdict": true,
+      "cfg_oob": false,
+      "oob": [],
+      "viol_line": 0,
+      "open": [],
+      "eot": 35
+     },
+     "eot1": {
+      "spec": [
+       "REQ-01",
+       "REQ-17"
+      ],
+      "silent": [],
+      "first": {
+       "REQ-01": 0,
+       "REQ-17": 0
+      },
+      "has_verdict": true,
+      "cfg_oob": false,
+      "oob": [],
+      "viol_line": 0,
+      "open": [],
+      "eot": 35
+     },
+     "rxamb0": {
+      "spec": [
+       "REQ-01",
+       "REQ-17"
+      ],
+      "silent": [],
+      "first": {
+       "REQ-01": 0,
+       "REQ-17": 0
+      },
+      "has_verdict": true,
+      "cfg_oob": false,
+      "oob": [],
+      "viol_line": 0,
+      "open": [],
+      "eot": 35
+     }
+    },
+    "baseline": {
+     "spec": [],
+     "replay": "ACCEPT"
+    },
+    "replay": {
+     "verdict": "ACCEPT",
+     "components": {
+      "scb": "ACCEPT",
+      "agent": "ACCEPT",
+      "spi_if": "ACCEPT",
+      "sva": "ACCEPT",
+      "tb_assert": "ACCEPT"
+     },
+     "n_items": 1,
+     "n_compared": 1,
+     "n_ignored": 0,
+     "sequence_order_ok": true,
+     "race_free": true,
+     "wiring_ok": true,
+     "regression_subslice": false,
+     "off_regression": [
+      "R1: LEN 0 != 3",
+      "R2: sd_i[1] = 0 with csb = 0"
+     ],
+     "warnings": [],
+     "race": [],
+     "reports": []
+    }
+   }
+  },
+  "r02": {
+   "name": "c2_e_r02",
+   "top": "sp_conf_free",
+   "depth": 92,
+   "rtl": null,
+   "solver": "yices",
+   "defines": [
+    "CHECKER_EG",
+    "AS_ASSERT"
+   ],
+   "params": [
+    "MAX_CLKDIV=1",
+    "MAX_CSN=1",
+    "LENMASK=4'd3",
+    "MAX_NCMD=2",
+    "TGT=1"
+   ],
+   "checker_dir": "live",
+   "wall_s": 30.1,
+   "covers": {},
+   "mode": "bmc",
+   "expect": "pass,fail",
+   "undriven_clk_only": true,
+   "failed": [
+    "a_cell"
+   ],
+   "fail_step": 38,
+   "last_frame": 38,
+   "status": "FAIL",
+   "attempts": 1,
+   "witness": {
+    "lines": 37,
+    "cfg": {
+     "version": "eg",
+     "cpol": 1,
+     "cpha": 0,
+     "fullcyc": 1,
+     "csnlead": 0,
+     "csntrail": 0,
+     "csnidle": 0,
+     "clkdiv": 1
+    },
+    "port": {
+     "verdict": "ACCEPT",
+     "n_items": 1,
+     "n_compared": 1,
+     "n_ignored": 0,
+     "n_tx_bytes": 1,
+     "n_rx_bytes": 0,
+     "first_err_line": null,
+     "errors": [],
+     "cfg_oob": 0,
+     "scn_oob": 0,
+     "oob": [],
+     "race_id": 0,
+     "stall_seen": 0,
+     "err_id": 0
+    },
+    "oracle": {
+     "default": {
+      "spec": [
+       "REQ-02"
+      ],
+      "silent": [
+       "S-01",
+       "S-08",
+       "S-09",
+       "S-10"
+      ],
+      "first": {
+       "S-08": 0,
+       "S-01": 3,
+       "S-09": 4,
+       "S-10": 5,
+       "REQ-02": 7
+      },
+      "has_verdict": true,
+      "cfg_oob": false,
+      "oob": [],
+      "viol_line": 7,
+      "open": [],
+      "eot": 36
+     },
+     "stretch0": {
+      "spec": [
+       "REQ-02"
+      ],
+      "silent": [
+       "S-01",
+       "S-08",
+       "S-09",
+       "S-10"
+      ],
+      "first": {
+       "S-08": 0,
+       "S-01": 3,
+       "S-09": 4,
+       "S-10": 5,
+       "REQ-02": 7
+      },
+      "has_verdict": true,
+      "cfg_oob": false,
+      "oob": [],
+      "viol_line": 7,
+      "open": [],
+      "eot": 36
+     },
+     "skew0": {
+      "spec": [
+       "REQ-02"
+      ],
+      "silent": [
+       "S-01",
+       "S-08",
+       "S-09",
+       "S-10"
+      ],
+      "first": {
+       "S-08": 0,
+       "S-01": 3,
+       "S-09": 4,
+       "S-10": 5,
+       "REQ-02": 7
+      },
+      "has_verdict": true,
+      "cfg_oob": false,
+      "oob": [],
+      "viol_line": 7,
+      "open": [],
+      "eot": 36
+     },
+     "eot1": {
+      "spec": [
+       "REQ-02"
+      ],
+      "silent": [
+       "S-01",
+       "S-08",
+       "S-09",
+       "S-10"
+      ],
+      "first": {
+       "S-08": 0,
+       "S-01": 3,
+       "S-09": 4,
+       "S-10": 5,
+       "REQ-02": 7
+      },
+      "has_verdict": true,
+      "cfg_oob": false,
+      "oob": [],
+      "viol_line": 7,
+      "open": [],
+      "eot": 36
+     },
+     "rxamb0": {
+      "spec": [
+       "REQ-02"
+      ],
+      "silent": [
+       "S-01",
+       "S-08",
+       "S-09",
+       "S-10"
+      ],
+      "first": {
+       "S-08": 0,
+       "S-01": 3,
+       "S-09": 4,
+       "S-10": 5,
+       "REQ-02": 7
+      },
+      "has_verdict": true,
+      "cfg_oob": false,
+      "oob": [],
+      "viol_line": 7,
+      "open": [],
+      "eot": 36
+     }
+    },
+    "baseline": {
+     "spec": [],
+     "replay": "ACCEPT"
+    },
+    "replay": {
+     "verdict": "ACCEPT",
+     "components": {
+      "scb": "ACCEPT",
+      "agent": "ACCEPT",
+      "spi_if": "ACCEPT",
+      "sva": "ACCEPT",
+      "tb_assert": "ACCEPT"
+     },
+     "n_items": 1,
+     "n_compared": 1,
+     "n_ignored": 0,
+     "sequence_order_ok": true,
+     "race_free": true,
+     "wiring_ok": true,
+     "regression_subslice": false,
+     "off_regression": [
+      "R1: LEN 0 != 3",
+      "R2: sd_i[1] = 0 with csb = 0"
+     ],
+     "warnings": [],
+     "race": [],
+     "reports": []
+    }
+   }
+  },
+  "r03": {
+   "name": "c2_e_r03",
+   "top": "sp_conf_free",
+   "depth": 92,
+   "rtl": null,
+   "solver": "yices",
+   "defines": [
+    "CHECKER_EG",
+    "AS_ASSERT"
+   ],
+   "params": [
+    "MAX_CLKDIV=1",
+    "MAX_CSN=1",
+    "LENMASK=4'd3",
+    "MAX_NCMD=2",
+    "TGT=2"
+   ],
+   "checker_dir": "live",
+   "wall_s": 31.4,
+   "covers": {},
+   "mode": "bmc",
+   "expect": "pass,fail",
+   "undriven_clk_only": true,
+   "failed": [
+    "a_cell"
+   ],
+   "fail_step": 37,
+   "last_frame": 37,
+   "status": "FAIL",
+   "attempts": 1,
+   "witness": {
+    "lines": 36,
+    "cfg": {
+     "version": "eg",
+     "cpol": 1,
+     "cpha": 0,
+     "fullcyc": 0,
+     "csnlead": 0,
+     "csntrail": 1,
+     "csnidle": 1,
+     "clkdiv": 0
+    },
+    "port": {
+     "verdict": "ACCEPT",
+     "n_items": 1,
+     "n_compared": 1,
+     "n_ignored": 0,
+     "n_tx_bytes": 1,
+     "n_rx_bytes": 0,
+     "first_err_line": null,
+     "errors": [],
+     "cfg_oob": 0,
+     "scn_oob": 0,
+     "oob": [],
+     "race_id": 0,
+     "stall_seen": 0,
+     "err_id": 0
+    },
+    "oracle": {
+     "default": {
+      "spec": [
+       "REQ-03"
+      ],
+      "silent": [
+       "S-01",
+       "S-08",
+       "S-09",
+       "S-10"
+      ],
+      "first": {
+       "S-08": 0,
+       "S-01": 3,
+       "S-09": 4,
+       "S-10": 4,
+       "REQ-03": 20
+      },
+      "has_verdict": true,
+      "cfg_oob": false,
+      "oob": [],
+      "viol_line": 20,
+      "open": [],
+      "eot": 35
+     },
+     "stretch0": {
+      "spec": [
+       "REQ-03"
+      ],
+      "silent": [
+       "S-01",
+       "S-08",
+       "S-09",
+       "S-10"
+      ],
+      "first": {
+       "S-08": 0,
+       "S-01": 3,
+       "S-09": 4,
+       "S-10": 4,
+       "REQ-03": 20
+      },
+      "has_verdict": true,
+      "cfg_oob": false,
+      "oob": [],
+      "viol_line": 20,
+      "open": [],
+      "eot": 35
+     },
+     "skew0": {
+      "spec": [
+       "REQ-03"
+      ],
+      "silent": [
+       "S-01",
+       "S-08",
+       "S-09",
+       "S-10"
+      ],
+      "first": {
+       "S-08": 0,
+       "S-01": 3,
+       "S-09": 4,
+       "S-10": 4,
+       "REQ-03": 20
+      },
+      "has_verdict": true,
+      "cfg_oob": false,
+      "oob": [],
+      "viol_line": 20,
+      "open": [],
+      "eot": 35
+     },
+     "eot1": {
+      "spec": [
+       "REQ-03"
+      ],
+      "silent": [
+       "S-01",
+       "S-08",
+       "S-09",
+       "S-10"
+      ],
+      "first": {
+       "S-08": 0,
+       "S-01": 3,
+       "S-09": 4,
+       "S-10": 4,
+       "REQ-03": 20
+      },
+      "has_verdict": true,
+      "cfg_oob": false,
+      "oob": [],
+      "viol_line": 20,
+      "open": [],
+      "eot": 35
+     },
+     "rxamb0": {
+      "spec": [
+       "REQ-03"
+      ],
+      "silent": [
+       "S-01",
+       "S-08",
+       "S-09",
+       "S-10"
+      ],
+      "first": {
+       "S-08": 0,
+       "S-01": 3,
+       "S-09": 4,
+       "S-10": 4,
+       "REQ-03": 20
+      },
+      "has_verdict": true,
+      "cfg_oob": false,
+      "oob": [],
+      "viol_line": 20,
+      "open": [],
+      "eot": 35
+     }
+    },
+    "baseline": {
+     "spec": [],
+     "replay": "ACCEPT"
+    },
+    "replay": {
+     "verdict": "ACCEPT",
+     "components": {
+      "scb": "ACCEPT",
+      "agent": "ACCEPT",
+      "spi_if": "ACCEPT",
+      "sva": "ACCEPT",
+      "tb_assert": "ACCEPT"
+     },
+     "n_items": 1,
+     "n_compared": 1,
+     "n_ignored": 0,
+     "sequence_order_ok": true,
+     "race_free": true,
+     "wiring_ok": true,
+     "regression_subslice": false,
+     "off_regression": [
+      "R1: LEN 0 != 3",
+      "R2: sd_i[1] = 0 with csb = 0"
+     ],
+     "warnings": [],
+     "race": [],
+     "reports": []
+    }
+   }
+  },
+  "r04": {
+   "name": "c2_e_r04",
+   "top": "sp_conf_free",
+   "depth": 92,
+   "rtl": null,
+   "solver": "yices",
+   "defines": [
+    "CHECKER_EG",
+    "AS_ASSERT"
+   ],
+   "params": [
+    "MAX_CLKDIV=1",
+    "MAX_CSN=1",
+    "LENMASK=4'd3",
+    "MAX_NCMD=2",
+    "TGT=3"
+   ],
+   "checker_dir": "live",
+   "wall_s": 29.3,
+   "covers": {},
+   "mode": "bmc",
+   "expect": "pass,fail",
+   "undriven_clk_only": true,
+   "failed": [
+    "a_cell"
+   ],
+   "fail_step": 40,
+   "last_frame": 40,
+   "status": "FAIL",
+   "attempts": 1,
+   "witness": {
+    "lines": 39,
+    "cfg": {
+     "version": "eg",
+     "cpol": 1,
+     "cpha": 1,
+     "fullcyc": 0,
+     "csnlead": 0,
+     "csntrail": 0,
+     "csnidle": 1,
+     "clkdiv": 0
+    },
+    "port": {
+     "verdict": "ACCEPT",
+     "n_items": 2,
+     "n_compared": 1,
+     "n_ignored": 0,
+     "n_tx_bytes": 1,
+     "n_rx_bytes": 0,
+     "first_err_line": null,
+     "errors": [],
+     "cfg_oob": 0,
+     "scn_oob": 0,
+     "oob": [],
+     "race_id": 0,
+     "stall_seen": 0,
+     "err_id": 0
+    },
+    "oracle": {
+     "default": {
+      "spec": [
+       "REQ-04"
+      ],
+      "silent": [
+       "S-01",
+       "S-08",
+       "S-09",
+       "S-10"
+      ],
+      "first": {
+       "S-08": 0,
+       "S-01": 3,
+       "S-09": 4,
+       "S-10": 4,
+       "REQ-04": 22
+      },
+      "has_verdict": true,
+      "cfg_oob": false,
+      "oob": [],
+      "viol_line": 22,
+      "open": [],
+      "eot": 38
+     },
+     "stretch0": {
+      "spec": [
+       "REQ-04"
+      ],
+      "silent": [
+       "S-01",
+       "S-08",
+       "S-09",
+       "S-10"
+      ],
+      "first": {
+       "S-08": 0,
+       "S-01": 3,
+       "S-09": 4,
+       "S-10": 4,
+       "REQ-04": 22
+      },
+      "has_verdict": true,
+      "cfg_oob": false,
+      "oob": [],
+      "viol_line": 22,
+      "open": [],
+      "eot": 38
+     },
+     "skew0": {
+      "spec": [
+       "REQ-04"
+      ],
+      "silent": [
+       "S-01",
+       "S-08",
+       "S-09",
+       "S-10"
+      ],
+      "first": {
+       "S-08": 0,
+       "S-01": 3,
+       "S-09": 4,
+       "S-10": 4,
+       "REQ-04": 22
+      },
+      "has_verdict": true,
+      "cfg_oob": false,
+      "oob": [],
+      "viol_line": 22,
+      "open": [],
+      "eot": 38
+     },
+     "eot1": {
+      "spec": [
+       "REQ-04"
+      ],
+      "silent": [
+       "S-01",
+       "S-08",
+       "S-09",
+       "S-10"
+      ],
+      "first": {
+       "S-08": 0,
+       "S-01": 3,
+       "S-09": 4,
+       "S-10": 4,
+       "REQ-04": 22
+      },
+      "has_verdict": true,
+      "cfg_oob": false,
+      "oob": [],
+      "viol_line": 22,
+      "open": [],
+      "eot": 38
+     },
+     "rxamb0": {
+      "spec": [
+       "REQ-04"
+      ],
+      "silent": [
+       "S-01",
+       "S-08",
+       "S-09",
+       "S-10"
+      ],
+      "first": {
+       "S-08": 0,
+       "S-01": 3,
+       "S-09": 4,
+       "S-10": 4,
+       "REQ-04": 22
+      },
+      "has_verdict": true,
+      "cfg_oob": false,
+      "oob": [],
+      "viol_line": 22,
+      "open": [],
+      "eot": 38
+     }
+    },
+    "baseline": {
+     "spec": [],
+     "replay": "ACCEPT"
+    },
+    "replay": {
+     "verdict": "ACCEPT",
+     "components": {
+      "scb": "ACCEPT",
+      "agent": "ACCEPT",
+      "spi_if": "ACCEPT",
+      "sva": "ACCEPT",
+      "tb_assert": "ACCEPT"
+     },
+     "n_items": 2,
+     "n_compared": 1,
+     "n_ignored": 0,
+     "sequence_order_ok": true,
+     "race_free": true,
+     "wiring_ok": true,
+     "regression_subslice": false,
+     "off_regression": [
+      "R1: LEN 0 != 3",
+      "R2: sd_i[1] = 0 with csb = 0"
+     ],
+     "warnings": [],
+     "race": [],
+     "reports": []
+    }
+   }
+  },
+  "r05": {
+   "name": "c2_e_r05",
+   "top": "sp_conf_free",
+   "depth": 92,
+   "rtl": null,
+   "solver": "yices",
+   "defines": [
+    "CHECKER_EG",
+    "AS_ASSERT"
+   ],
+   "params": [
+    "MAX_CLKDIV=1",
+    "MAX_CSN=1",
+    "LENMASK=4'd3",
+    "MAX_NCMD=2",
+    "TGT=4"
+   ],
+   "checker_dir": "live",
+   "wall_s": 32.6,
+   "covers": {},
+   "mode": "bmc",
+   "expect": "pass,fail",
+   "undriven_clk_only": true,
+   "failed": [
+    "a_cell"
+   ],
+   "fail_step": 37,
+   "last_frame": 37,
+   "status": "FAIL",
+   "attempts": 1,
+   "witness": {
+    "lines": 36,
+    "cfg": {
+     "version": "eg",
+     "cpol": 0,
+     "cpha": 0,
+     "fullcyc": 1,
+     "csnlead": 1,
+     "csntrail": 1,
+     "csnidle": 1,
+     "clkdiv": 1
+    },
+    "port": {
+     "verdict": "ACCEPT",
+     "n_items": 1,
+     "n_compared": 1,
+     "n_ignored": 0,
+     "n_tx_bytes": 1,
+     "n_rx_bytes": 0,
+     "first_err_line": null,
+     "errors": [],
+     "cfg_oob": 0,
+     "scn_oob": 0,
+     "oob": [],
+     "race_id": 0,
+     "stall_seen": 0,
+     "err_id": 0
+    },
+    "oracle": {
+     "default": {
+      "spec": [
+       "REQ-05"
+      ],
+      "silent": [
+       "S-01",
+       "S-10"
+      ],
+      "first": {
+       "S-01": 3,
+       "S-10": 4,
+       "REQ-05": 5
+      },
+      "has_verdict": true,
+      "cfg_oob": false,
+      "oob": [],
+      "viol_line": 5,
+      "open": [],
+      "eot": 35
+     },
+     "stretch0": {
+      "spec": [
+       "REQ-05"
+      ],
+      "silent": [
+       "S-01",
+       "S-10"
+      ],
+      "first": {
+       "S-01": 3,
+       "S-10": 4,
+       "REQ-05": 5
+      },
+      "has_verdict": true,
+      "cfg_oob": false,
+      "oob": [],
+      "viol_line": 5,
+      "open": [],
+      "eot": 35
+     },
+     "skew0": {
+      "spec": [
+       "REQ-05"
+      ],
+      "silent": [
+       "S-01",
+       "S-10"
+      ],
+      "first": {
+       "S-01": 3,
+       "S-10": 4,
+       "REQ-05": 5
+      },
+      "has_verdict": true,
+      "cfg_oob": false,
+      "oob": [],
+      "viol_line": 5,
+      "open": [],
+      "eot": 35
+     },
+     "eot1": {
+      "spec": [
+       "REQ-05"
+      ],
+      "silent": [
+       "S-01",
+       "S-10"
+      ],
+      "first": {
+       "S-01": 3,
+       "S-10": 4,
+       "REQ-05": 5
+      },
+      "has_verdict": true,
+      "cfg_oob": false,
+      "oob": [],
+      "viol_line": 5,
+      "open": [],
+      "eot": 35
+     },
+     "rxamb0": {
+      "spec": [
+       "REQ-05"
+      ],
+      "silent": [
+       "S-01",
+       "S-10"
+      ],
+      "first": {
+       "S-01": 3,
+       "S-10": 4,
+       "REQ-05": 5
+      },
+      "has_verdict": true,
+      "cfg_oob": false,
+      "oob": [],
+      "viol_line": 5,
+      "open": [],
+      "eot": 35
+     }
+    },
+    "baseline": {
+     "spec": [],
+     "replay": "ACCEPT"
+    },
+    "replay": {
+     "verdict": "ACCEPT",
+     "components": {
+      "scb": "ACCEPT",
+      "agent": "ACCEPT",
+      "spi_if": "ACCEPT",
+      "sva": "ACCEPT",
+      "tb_assert": "ACCEPT"
+     },
+     "n_items": 1,
+     "n_compared": 1,
+     "n_ignored": 0,
+     "sequence_order_ok": true,
+     "race_free": true,
+     "wiring_ok": true,
+     "regression_subslice": false,
+     "off_regression": [
+      "R1: LEN 0 != 3",
+      "R2: sd_i[1] = 0 with csb = 0"
+     ],
+     "warnings": [],
+     "race": [],
+     "reports": []
+    }
+   }
+  },
+  "r06": {
+   "name": "c2_e_r06",
+   "top": "sp_conf_free",
+   "depth": 92,
+   "rtl": null,
+   "solver": "yices",
+   "defines": [
+    "CHECKER_EG",
+    "AS_ASSERT"
+   ],
+   "params": [
+    "MAX_CLKDIV=1",
+    "MAX_CSN=1",
+    "LENMASK=4'd3",
+    "MAX_NCMD=2",
+    "TGT=5"
+   ],
+   "checker_dir": "live",
+   "wall_s": 30.2,
+   "covers": {},
+   "mode": "bmc",
+   "expect": "pass,fail",
+   "undriven_clk_only": true,
+   "failed": [
+    "a_cell"
+   ],
+   "fail_step": 38,
+   "last_frame": 38,
+   "status": "FAIL",
+   "attempts": 1,
+   "witness": {
+    "lines": 37,
+    "cfg": {
+     "version": "eg",
+     "cpol": 1,
+     "cpha": 1,
+     "fullcyc": 0,
+     "csnlead": 0,
+     "csntrail": 1,
+     "csnidle": 1,
+     "clkdiv": 0
+    },
+    "port": {
+     "verdict": "ACCEPT",
+     "n_items": 1,
+     "n_compared": 1,
+     "n_ignored": 0,
+     "n_tx_bytes": 1,
+     "n_rx_bytes": 0,
+     "first_err_line": null,
+     "errors": [],
+     "cfg_oob": 0,
+     "scn_oob": 0,
+     "oob": [],
+     "race_id": 0,
+     "stall_seen": 0,
+     "err_id": 0
+    },
+    "oracle": {
+     "default": {
+      "spec": [
+       "REQ-06"
+      ],
+      "silent": [
+       "S-01",
+       "S-08",
+       "S-09",
+       "S-10"
+      ],
+      "first": {
+       "S-08": 0,
+       "S-01": 3,
+       "S-09": 4,
+       "S-10": 4,
+       "REQ-06": 21
+      },
+      "has_verdict": true,
+      "cfg_oob": false,
+      "oob": [],
+      "viol_line": 21,
+      "open": [],
+      "eot": 36
+     },
+     "stretch0": {
+      "spec": [
+       "REQ-06"
+      ],
+      "silent": [
+       "S-01",
+       "S-08",
+       "S-09",
+       "S-10"
+      ],
+      "first": {
+       "S-08": 0,
+       "S-01": 3,
+       "S-09": 4,
+       "S-10": 4,
+       "REQ-06": 21
+      },
+      "has_verdict": true,
+      "cfg_oob": false,
+      "oob": [],
+      "viol_line": 21,
+      "open": [],
+      "eot": 36
+     },
+     "skew0": {
+      "spec": [
+       "REQ-06"
+      ],
+      "silent": [
+       "S-01",
+       "S-08",
+       "S-09",
+       "S-10"
+      ],
+      "first": {
+       "S-08": 0,
+       "S-01": 3,
+       "S-09": 4,
+       "S-10": 4,
+       "REQ-06": 21
+      },
+      "has_verdict": true,
+      "cfg_oob": false,
+      "oob": [],
+      "viol_line": 21,
+      "open": [],
+      "eot": 36
+     },
+     "eot1": {
+      "spec": [
+       "REQ-06"
+      ],
+      "silent": [
+       "S-01",
+       "S-08",
+       "S-09",
+       "S-10"
+      ],
+      "first": {
+       "S-08": 0,
+       "S-01": 3,
+       "S-09": 4,
+       "S-10": 4,
+       "REQ-06": 21
+      },
+      "has_verdict": true,
+      "cfg_oob": false,
+      "oob": [],
+      "viol_line": 21,
+      "open": [],
+      "eot": 36
+     },
+     "rxamb0": {
+      "spec": [
+       "REQ-06"
+      ],
+      "silent": [
+       "S-01",
+       "S-08",
+       "S-09",
+       "S-10"
+      ],
+      "first": {
+       "S-08": 0,
+       "S-01": 3,
+       "S-09": 4,
+       "S-10": 4,
+       "REQ-06": 21
+      },
+      "has_verdict": true,
+      "cfg_oob": false,
+      "oob": [],
+      "viol_line": 21,
+      "open": [],
+      "eot": 36
+     }
+    },
+    "baseline": {
+     "spec": [],
+     "replay": "ACCEPT"
+    },
+    "replay": {
+     "verdict": "ACCEPT",
+     "components": {
+      "scb": "ACCEPT",
+      "agent": "ACCEPT",
+      "spi_if": "ACCEPT",
+      "sva": "ACCEPT",
+      "tb_assert": "ACCEPT"
+     },
+     "n_items": 1,
+     "n_compared": 1,
+     "n_ignored": 0,
+     "sequence_order_ok": true,
+     "race_free": true,
+     "wiring_ok": true,
+     "regression_subslice": false,
+     "off_regression": [
+      "R1: LEN 0 != 3",
+      "R2: sd_i[1] = 0 with csb = 0"
+     ],
+     "warnings": [],
+     "race": [],
+     "reports": []
+    }
+   }
+  },
+  "r07": {
+   "name": "c2_e_r07",
+   "top": "sp_conf_free",
+   "depth": 92,
+   "rtl": null,
+   "solver": "yices",
+   "defines": [
+    "CHECKER_EG",
+    "AS_ASSERT"
+   ],
+   "params": [
+    "MAX_CLKDIV=1",
+    "MAX_CSN=1",
+    "LENMASK=4'd3",
+    "MAX_NCMD=2",
+    "TGT=6"
+   ],
+   "checker_dir": "live",
+   "wall_s": 90.1,
+   "covers": {},
+   "mode": "bmc",
+   "expect": "pass,fail",
+   "undriven_clk_only": true,
+   "failed": [
+    "a_cell"
+   ],
+   "fail_step": 55,
+   "last_frame": 55,
+   "status": "FAIL",
+   "attempts": 1,
+   "witness": {
+    "lines": 54,
+    "cfg": {
+     "version": "eg",
+     "cpol": 1,
+     "cpha": 0,
+     "fullcyc": 0,
+     "csnlead": 0,
+     "csntrail": 0,
+     "csnidle": 1,
+     "clkdiv": 0
+    },
+    "port": {
+     "verdict": "ACCEPT",
+     "n_items": 2,
+     "n_compared": 2,
+     "n_ignored": 0,
+     "n_tx_bytes": 2,
+     "n_rx_bytes": 0,
+     "first_err_line": null,
+     "errors": [],
+     "cfg_oob": 0,
+     "scn_oob": 0,
+     "oob": [],
+     "race_id": 0,
+     "stall_seen": 0,
+     "err_id": 0
+    },
+    "oracle": {
+     "default": {
+      "spec": [
+       "REQ-07"
+      ],
+      "silent": [
+       "S-01",
+       "S-10"
+      ],
+      "first": {
+       "S-01": 3,
+       "S-10": 4,
+       "REQ-07": 22
+      },
+      "has_verdict": true,
+      "cfg_oob": false,
+      "oob": [],
+      "viol_line": 22,
+      "open": [],
+      "eot": 53
+     },
+     "stretch0": {
+      "spec": [
+       "REQ-07"
+      ],
+      "silent": [
+       "S-01",
+       "S-10"
+      ],
+      "first": {
+       "S-01": 3,
+       "S-10": 4,
+       "REQ-07": 22
+      },
+      "has_verdict": true,
+      "cfg_oob": false,
+      "oob": [],
+      "viol_line": 22,
+      "open": [],
+      "eot": 53
+     },
+     "skew0": {
+      "spec": [
+       "REQ-07"
+      ],
+      "silent": [
+       "S-01",
+       "S-10"
+      ],
+      "first": {
+       "S-01": 3,
+       "S-10": 4,
+       "REQ-07": 22
+      },
+      "has_verdict": true,
+      "cfg_oob": false,
+      "oob": [],
+      "viol_line": 22,
+      "open": [],
+      "eot": 53
+     },
+     "eot1": {
+      "spec": [
+       "REQ-07"
+      ],
+      "silent": [
+       "S-01",
+       "S-10"
+      ],
+      "first": {
+       "S-01": 3,
+       "S-10": 4,
+       "REQ-07": 22
+      },
+      "has_verdict": true,
+      "cfg_oob": false,
+      "oob": [],
+      "viol_line": 22,
+      "open": [],
+      "eot": 53
+     },
+     "rxamb0": {
+      "spec": [
+       "REQ-07"
+      ],
+      "silent": [
+       "S-01",
+       "S-10"
+      ],
+      "first": {
+       "S-01": 3,
+       "S-10": 4,
+       "REQ-07": 22
+      },
+      "has_verdict": true,
+      "cfg_oob": false,
+      "oob": [],
+      "viol_line": 22,
+      "open": [],
+      "eot": 53
+     }
+    },
+    "baseline": {
+     "spec": [],
+     "replay": "ACCEPT"
+    },
+    "replay": {
+     "verdict": "ACCEPT",
+     "components": {
+      "scb": "ACCEPT",
+      "agent": "ACCEPT",
+      "spi_if": "ACCEPT",
+      "sva": "ACCEPT",
+      "tb_assert": "ACCEPT"
+     },
+     "n_items": 2,
+     "n_compared": 2,
+     "n_ignored": 0,
+     "sequence_order_ok": true,
+     "race_free": true,
+     "wiring_ok": true,
+     "regression_subslice": false,
+     "off_regression": [
+      "R1: LEN 0 != 3",
+      "R1: LEN 0 != 3",
+      "R2: sd_i[1] = 0 with csb = 0"
+     ],
+     "warnings": [],
+     "race": [],
+     "reports": []
+    }
+   }
+  },
+  "r08": {
+   "name": "c2_e_r08",
+   "top": "sp_conf_free",
+   "depth": 92,
+   "rtl": null,
+   "solver": "yices",
+   "defines": [
+    "CHECKER_EG",
+    "AS_ASSERT"
+   ],
+   "params": [
+    "MAX_CLKDIV=1",
+    "MAX_CSN=1",
+    "LENMASK=4'd3",
+    "MAX_NCMD=2",
+    "TGT=7"
+   ],
+   "checker_dir": "live",
+   "wall_s": 13.9,
+   "covers": {},
+   "mode": "bmc",
+   "expect": "pass,fail",
+   "undriven_clk_only": true,
+   "failed": [],
+   "fail_step": null,
+   "last_frame": null,
+   "status": "ERROR",
+   "tail": "e cells in `\\sp_conf_free'.\n<suppressed ~15 debug messages>\nRemoved a total of 5 cells.\n\n11.3. Executing OPT_DFF pass (perform DFF optimizations).\nSetting constant 1-bit at position 0 on $auto$async2sync.cc:118:execute$63319 ($ff) from module sp_conf_free.\n\n11.4. Executing OPT_CLEAN pass (remove unused cells and wires).\nFinding unused cells or wires in module \\sp_conf_free..\nRemoved 351 unused cells and 515 unused wires.\n<suppressed ~352 debug messages>\n\n11.5. Rerunning OPT passes. (Removed registers in this run.)\n\n11.6. Executing OPT_EXPR pass (perform const folding).\nOptimizing module sp_conf_free.\n\n11.7. Executing OPT_MERGE pass (detect identical cells).\nFinding identical cells in module `\\sp_conf_free'.\nComputing hashes of 7837 cells of `\\sp_conf_free'.\nFinding duplicate cells in `\\sp_conf_free'.\nRemoved a total of 0 cells.\n\n11.8. Executing OPT_DFF pass (perform DFF optimizations).\n\n11.9. Executing OPT_CLEAN pass (remove unused cells and wires).\nFinding unused cells or wires in module \\sp_conf_free..\n\n11.10. Finished fast OPT passes.\n\n12. Executing OPT_CLEAN pass (remove unused cells and wires).\nFinding unused cells or wires in module \\sp_conf_free..\n\n13. Executing RTLIL backend.\nOutput filename: ../model/design_prep.il\n\nEnd of script. Logfile hash: f3192e4913, time: 1.07s, user: 0.95s, system: 0.07s, MEM: 63.09 MB peak\nYosys 0.71+77 (git sha1 11d972c20, Release, GNU /usr/bin/aarch64-linux-gnu-g++ 15.2.0)\nTime spent: 35% 5x opt_clean (0 sec), 19% 2x opt_expr (0 sec), ...\n",
+   "attempts": 1
+  },
+  "r09": {
+   "name": "c2_e_r09",
+   "top": "sp_conf_free",
+   "depth": 92,
+   "rtl": null,
+   "solver": "yices",
+   "defines": [
+    "CHECKER_EG",
+    "AS_ASSERT"
+   ],
+   "params": [
+    "MAX_CLKDIV=1",
+    "MAX_CSN=1",
+    "LENMASK=4'd3",
+    "MAX_NCMD=2",
+    "TGT=8"
+   ],
+   "checker_dir": "live",
+   "wall_s": 30.2,
+   "covers": {},
+   "mode": "bmc",
+   "expect": "pass,fail",
+   "undriven_clk_only": true,
+   "failed": [
+    "a_cell"
+   ],
+   "fail_step": 37,
+   "last_frame": 37,
+   "status": "FAIL",
+   "attempts": 1,
+   "witness": {
+    "lines": 36,
+    "cfg": {
+     "version": "eg",
+     "cpol": 1,
+     "cpha": 0,
+     "fullcyc": 0,
+     "csnlead": 0,
+     "csntrail": 1,
+     "csnidle": 0,
+     "clkdiv": 0
+    },
+    "port": {
+     "verdict": "ACCEPT",
+     "n_items": 1,
+     "n_compared": 1,
+     "n_ignored": 0,
+     "n_tx_bytes": 1,
+     "n_rx_bytes": 0,
+     "first_err_line": null,
+     "errors": [],
+     "cfg_oob": 0,
+     "scn_oob": 0,
+     "oob": [],
+     "race_id": 0,
+     "stall_seen": 0,
+     "err_id": 0
+    },
+    "oracle": {
+     "default": {
+      "spec": [
+       "REQ-09",
+       "REQ-10",
+       "REQ-11"
+      ],
+      "silent": [
+       "S-01",
+       "S-08"
+      ],
+      "first": {
+       "S-08": 0,
+       "S-01": 3,
+       "REQ-09": 5,
+       "REQ-10": 5,
+       "REQ-11": 5
+      },
+      "has_verdict": true,
+      "cfg_oob": false,
+      "oob": [],
+      "viol_line": 5,
+      "open": [],
+      "eot": 35
+     },
+     "stretch0": {
+      "spec": [
+       "REQ-09",
+       "REQ-10",
+       "REQ-11"
+      ],
+      "silent": [
+       "S-01",
+       "S-08"
+      ],
+      "first": {
+       "S-08": 0,
+       "S-01": 3,
+       "REQ-09": 5,
+       "REQ-10": 5,
+       "REQ-11": 5
+      },
+      "has_verdict": true,
+      "cfg_oob": false,
+      "oob": [],
+      "viol_line": 5,
+      "open": [],
+      "eot": 35
+     },
+     "skew0": {
+      "spec": [
+       "REQ-09",
+       "REQ-10",
+       "REQ-11"
+      ],
+      "silent": [
+       "S-01",
+       "S-08"
+      ],
+      "first": {
+       "S-08": 0,
+       "S-01": 3,
+       "REQ-09": 5,
+       "REQ-10": 5,
+       "REQ-11": 5
+      },
+      "has_verdict": true,
+      "cfg_oob": false,
+      "oob": [],
+      "viol_line": 5,
+      "open": [],
+      "eot": 35
+     },
+     "eot1": {
+      "spec": [
+       "REQ-09",
+       "REQ-10",
+       "REQ-11"
+      ],
+      "silent": [
+       "S-01",
+       "S-08"
+      ],
+      "first": {
+       "S-08": 0,
+       "S-01": 3,
+       "REQ-09": 5,
+       "REQ-10": 5,
+       "REQ-11": 5
+      },
+      "has_verdict": true,
+      "cfg_oob": false,
+      "oob": [],
+      "viol_line": 5,
+      "open": [],
+      "eot": 35
+     },
+     "rxamb0": {
+      "spec": [
+       "REQ-09",
+       "REQ-10",
+       "REQ-11"
+      ],
+      "silent": [
+       "S-01",
+       "S-08"
+      ],
+      "first": {
+       "S-08": 0,
+       "S-01": 3,
+       "REQ-09": 5,
+       "REQ-10": 5,
+       "REQ-11": 5
+      },
+      "has_verdict": true,
+      "cfg_oob": false,
+      "oob": [],
+      "viol_line": 5,
+      "open": [],
+      "eot": 35
+     }
+    },
+    "baseline": {
+     "spec": [],
+     "replay": "ACCEPT"
+    },
+    "replay": {
+     "verdict": "ACCEPT",
+     "components": {
+      "scb": "ACCEPT",
+      "agent": "ACCEPT",
+      "spi_if": "ACCEPT",
+      "sva": "ACCEPT",
+      "tb_assert": "ACCEPT"
+     },
+     "n_items": 1,
+     "n_compared": 1,
+     "n_ignored": 0,
+     "sequence_order_ok": true,
+     "race_free": true,
+     "wiring_ok": true,
+     "regression_subslice": false,
+     "off_regression": [
+      "R1: LEN 0 != 3",
+      "R2: sd_i[1] = 0 with csb = 0"
+     ],
+     "warnings": [],
+     "race": [],
+     "reports": []
+    }
+   }
+  },
+  "r10": {
+   "name": "c2_e_r10",
+   "top": "sp_conf_free",
+   "depth": 92,
+   "rtl": null,
+   "solver": "yices",
+   "defines": [
+    "CHECKER_EG",
+    "AS_ASSERT"
+   ],
+   "params": [
+    "MAX_CLKDIV=1",
+    "MAX_CSN=1",
+    "LENMASK=4'd3",
+    "MAX_NCMD=2",
+    "TGT=9"
+   ],
+   "checker_dir": "live",
+   "wall_s": 32.0,
+   "covers": {},
+   "mode": "bmc",
+   "expect": "pass,fail",
+   "undriven_clk_only": true,
+   "failed": [
+    "a_cell"
+   ],
+   "fail_step": 37,
+   "last_frame": 37,
+   "status": "FAIL",
+   "attempts": 1,
+   "witness": {
+    "lines": 36,
+    "cfg": {
+     "version": "eg",
+     "cpol": 1,
+     "cpha": 0,
+     "fullcyc": 0,
+     "csnlead": 0,
+     "csntrail": 1,
+     "csnidle": 0,
+     "clkdiv": 0
+    },
+    "port": {
+     "verdict": "ACCEPT",
+     "n_items": 1,
+     "n_compared": 1,
+     "n_ignored": 0,
+     "n_tx_bytes": 1,
+     "n_rx_bytes": 0,
+     "first_err_line": null,
+     "errors": [],
+     "cfg_oob": 0,
+     "scn_oob": 0,
+     "oob": [],
+     "race_id": 0,
+     "stall_seen": 0,
+     "err_id": 0
+    },
+    "oracle": {
+     "default": {
+      "spec": [
+       "REQ-09",
+       "REQ-10",
+       "REQ-11"
+      ],
+      "silent": [
+       "S-01",
+       "S-08"
+      ],
+      "first": {
+       "S-08": 0,
+       "S-01": 3,
+       "REQ-09": 5,
+       "REQ-10": 5,
+       "REQ-11": 5
+      },
+      "has_verdict": true,
+      "cfg_oob": false,
+      "oob": [],
+      "viol_line": 5,
+      "open": [],
+      "eot": 35
+     },
+     "stretch0": {
+      "spec": [
+       "REQ-09",
+       "REQ-10",
+       "REQ-11"
+      ],
+      "silent": [
+       "S-01",
+       "S-08"
+      ],
+      "first": {
+       "S-08": 0,
+       "S-01": 3,
+       "REQ-09": 5,
+       "REQ-10": 5,
+       "REQ-11": 5
+      },
+      "has_verdict": true,
+      "cfg_oob": false,
+      "oob": [],
+      "viol_line": 5,
+      "open": [],
+      "eot": 35
+     },
+     "skew0": {
+      "spec": [
+       "REQ-09",
+       "REQ-10",
+       "REQ-11"
+      ],
+      "silent": [
+       "S-01",
+       "S-08"
+      ],
+      "first": {
+       "S-08": 0,
+       "S-01": 3,
+       "REQ-09": 5,
+       "REQ-10": 5,
+       "REQ-11": 5
+      },
+      "has_verdict": true,
+      "cfg_oob": false,
+      "oob": [],
+      "viol_line": 5,
+      "open": [],
+      "eot": 35
+     },
+     "eot1": {
+      "spec": [
+       "REQ-09",
+       "REQ-10",
+       "REQ-11"
+      ],
+      "silent": [
+       "S-01",
+       "S-08"
+      ],
+      "first": {
+       "S-08": 0,
+       "S-01": 3,
+       "REQ-09": 5,
+       "REQ-10": 5,
+       "REQ-11": 5
+      },
+      "has_verdict": true,
+      "cfg_oob": false,
+      "oob": [],
+      "viol_line": 5,
+      "open": [],
+      "eot": 35
+     },
+     "rxamb0": {
+      "spec": [
+       "REQ-09",
+       "REQ-10",
+       "REQ-11"
+      ],
+      "silent": [
+       "S-01",
+       "S-08"
+      ],
+      "first": {
+       "S-08": 0,
+       "S-01": 3,
+       "REQ-09": 5,
+       "REQ-10": 5,
+       "REQ-11": 5
+      },
+      "has_verdict": true,
+      "cfg_oob": false,
+      "oob": [],
+      "viol_line": 5,
+      "open": [],
+      "eot": 35
+     }
+    },
+    "baseline": {
+     "spec": [],
+     "replay": "ACCEPT"
+    },
+    "replay": {
+     "verdict": "ACCEPT",
+     "components": {
+      "scb": "ACCEPT",
+      "agent": "ACCEPT",
+      "spi_if": "ACCEPT",
+      "sva": "ACCEPT",
+      "tb_assert": "ACCEPT"
+     },
+     "n_items": 1,
+     "n_compared": 1,
+     "n_ignored": 0,
+     "sequence_order_ok": true,
+     "race_free": true,
+     "wiring_ok": true,
+     "regression_subslice": false,
+     "off_regression": [
+      "R1: LEN 0 != 3",
+      "R2: sd_i[1] = 0 with csb = 0"
+     ],
+     "warnings": [],
+     "race": [],
+     "reports": []
+    }
+   }
+  },
+  "r11": {
+   "name": "c2_e_r11",
+   "top": "sp_conf_free",
+   "depth": 92,
+   "rtl": null,
+   "solver": "yices",
+   "defines": [
+    "CHECKER_EG",
+    "AS_ASSERT"
+   ],
+   "params": [
+    "MAX_CLKDIV=1",
+    "MAX_CSN=1",
+    "LENMASK=4'd3",
+    "MAX_NCMD=2",
+    "TGT=10"
+   ],
+   "checker_dir": "live",
+   "wall_s": 36.1,
+   "covers": {},
+   "mode": "bmc",
+   "expect": "pass,fail",
+   "undriven_clk_only": true,
+   "failed": [
+    "a_cell"
+   ],
+   "fail_step": 37,
+   "last_frame": 37,
+   "status": "FAIL",
+   "attempts": 1,
+   "witness": {
+    "lines": 36,
+    "cfg": {
+     "version": "eg",
+     "cpol": 0,
+     "cpha": 0,
+     "fullcyc": 0,
+     "csnlead": 0,
+     "csntrail": 1,
+     "csnidle": 0,
+     "clkdiv": 0
+    },
+    "port": {
+     "verdict": "ACCEPT",
+     "n_items": 1,
+     "n_compared": 1,
+     "n_ignored": 0,
+     "n_tx_bytes": 1,
+     "n_rx_bytes": 0,
+     "first_err_line": null,
+     "errors": [],
+     "cfg_oob": 0,
+     "scn_oob": 0,
+     "oob": [],
+     "race_id": 0,
+     "stall_seen": 0,
+     "err_id": 0
+    },
+    "oracle": {
+     "default": {
+      "spec": [
+       "REQ-11"
+      ],
+      "silent": [
+       "S-01",
+       "S-10"
+      ],
+      "first": {
+       "S-01": 3,
+       "S-10": 4,
+       "REQ-11": 7
+      },
+      "has_verdict": true,
+      "cfg_oob": false,
+      "oob": [],
+      "viol_line": 7,
+      "open": [],
+      "eot": 35
+     },
+     "stretch0": {
+      "spec": [
+       "REQ-11"
+      ],
+      "silent": [
+       "S-01",
+       "S-10"
+      ],
+      "first": {
+       "S-01": 3,
+       "S-10": 4,
+       "REQ-11": 7
+      },
+      "has_verdict": true,
+      "cfg_oob": false,
+      "oob": [],
+      "viol_line": 7,
+      "open": [],
+      "eot": 35
+     },
+     "skew0": {
+      "spec": [
+       "REQ-11"
+      ],
+      "silent": [
+       "S-01",
+       "S-10"
+      ],
+      "first": {
+       "S-01": 3,
+       "S-10": 4,
+       "REQ-11": 7
+      },
+      "has_verdict": true,
+      "cfg_oob": false,
+      "oob": [],
+      "viol_line": 7,
+      "open": [],
+      "eot": 35
+     },
+     "eot1": {
+      "spec": [
+       "REQ-11"
+      ],
+      "silent": [
+       "S-01",
+       "S-10"
+      ],
+      "first": {
+       "S-01": 3,
+       "S-10": 4,
+       "REQ-11": 7
+      },
+      "has_verdict": true,
+      "cfg_oob": false,
+      "oob": [],
+      "viol_line": 7,
+      "open": [],
+      "eot": 35
+     },
+     "rxamb0": {
+      "spec": [
+       "REQ-11"
+      ],
+      "silent": [
+       "S-01",
+       "S-10"
+      ],
+      "first": {
+       "S-01": 3,
+       "S-10": 4,
+       "REQ-11": 7
+      },
+      "has_verdict": true,
+      "cfg_oob": false,
+      "oob": [],
+      "viol_line": 7,
+      "open": [],
+      "eot": 35
+     }
+    },
+    "baseline": {
+     "spec": [],
+     "replay": "ACCEPT"
+    },
+    "replay": {
+     "verdict": "ACCEPT",
+     "components": {
+      "scb": "ACCEPT",
+      "agent": "ACCEPT",
+      "spi_if": "ACCEPT",
+      "sva": "ACCEPT",
+      "tb_assert": "ACCEPT"
+     },
+     "n_items": 1,
+     "n_compared": 1,
+     "n_ignored": 0,
+     "sequence_order_ok": true,
+     "race_free": true,
+     "wiring_ok": true,
+     "regression_subslice": false,
+     "off_regression": [
+      "R1: LEN 0 != 3",
+      "R2: sd_i[1] = 0 with csb = 0"
+     ],
+     "warnings": [],
+     "race": [],
+     "reports": []
+    }
+   }
+  },
+  "r12": {
+   "name": "c2_e_r12",
+   "top": "sp_conf_free",
+   "depth": 92,
+   "rtl": null,
+   "solver": "yices",
+   "defines": [
+    "CHECKER_EG",
+    "AS_ASSERT"
+   ],
+   "params": [
+    "MAX_CLKDIV=1",
+    "MAX_CSN=1",
+    "LENMASK=4'd3",
+    "MAX_NCMD=2",
+    "TGT=11"
+   ],
+   "checker_dir": "live",
+   "wall_s": 35.1,
+   "covers": {},
+   "mode": "bmc",
+   "expect": "pass,fail",
+   "undriven_clk_only": true,
+   "failed": [
+    "a_cell"
+   ],
+   "fail_step": 37,
+   "last_frame": 37,
+   "status": "FAIL",
+   "attempts": 1,
+   "witness": {
+    "lines": 36,
+    "cfg": {
+     "version": "eg",
+     "cpol": 0,
+     "cpha": 0,
+     "fullcyc": 0,
+     "csnlead": 1,
+     "csntrail": 0,
+     "csnidle": 0,
+     "clkdiv": 1
+    },
+    "port": {
+     "verdict": "ACCEPT",
+     "n_items": 1,
+     "n_compared": 1,
+     "n_ignored": 0,
+     "n_tx_bytes": 1,
+     "n_rx_bytes": 0,
+     "first_err_line": null,
+     "errors": [],
+     "cfg_oob": 0,
+     "scn_oob": 0,
+     "oob": [],
+     "race_id": 0,
+     "stall_seen": 0,
+     "err_id": 0
+    },
+    "oracle": {
+     "default": {
+      "spec": [
+       "REQ-05",
+       "REQ-12"
+      ],
+      "silent": [
+       "S-01"
+      ],
+      "first": {
+       "S-01": 3,
+       "REQ-05": 5,
+       "REQ-12": 5
+      },
+      "has_verdict": true,
+      "cfg_oob": false,
+      "oob": [],
+      "viol_line": 5,
+      "open": [],
+      "eot": 35
+     },
+     "stretch0": {
+      "spec": [
+       "REQ-05",
+       "REQ-12"
+      ],
+      "silent": [
+       "S-01"
+      ],
+      "first": {
+       "S-01": 3,
+       "REQ-05": 5,
+       "REQ-12": 5
+      },
+      "has_verdict": true,
+      "cfg_oob": false,
+      "oob": [],
+      "viol_line": 5,
+      "open": [],
+      "eot": 35
+     },
+     "skew0": {
+      "spec": [
+       "REQ-05",
+       "REQ-12"
+      ],
+      "silent": [
+       "S-01"
+      ],
+      "first": {
+       "S-01": 3,
+       "REQ-05": 5,
+       "REQ-12": 5
+      },
+      "has_verdict": true,
+      "cfg_oob": false,
+      "oob": [],
+      "viol_line": 5,
+      "open": [],
+      "eot": 35
+     },
+     "eot1": {
+      "spec": [
+       "REQ-05",
+       "REQ-12"
+      ],
+      "silent": [
+       "S-01"
+      ],
+      "first": {
+       "S-01": 3,
+       "REQ-05": 5,
+       "REQ-12": 5
+      },
+      "has_verdict": true,
+      "cfg_oob": false,
+      "oob": [],
+      "viol_line": 5,
+      "open": [],
+      "eot": 35
+     },
+     "rxamb0": {
+      "spec": [
+       "REQ-05",
+       "REQ-12"
+      ],
+      "silent": [
+       "S-01"
+      ],
+      "first": {
+       "S-01": 3,
+       "REQ-05": 5,
+       "REQ-12": 5
+      },
+      "has_verdict": true,
+      "cfg_oob": false,
+      "oob": [],
+      "viol_line": 5,
+      "open": [],
+      "eot": 35
+     }
+    },
+    "baseline": {
+     "spec": [],
+     "replay": "ACCEPT"
+    },
+    "replay": {
+     "verdict": "ACCEPT",
+     "components": {
+      "scb": "ACCEPT",
+      "agent": "ACCEPT",
+      "spi_if": "ACCEPT",
+      "sva": "ACCEPT",
+      "tb_assert": "ACCEPT"
+     },
+     "n_items": 1,
+     "n_compared": 1,
+     "n_ignored": 0,
+     "sequence_order_ok": true,
+     "race_free": true,
+     "wiring_ok": true,
+     "regression_subslice": false,
+     "off_regression": [
+      "R1: LEN 0 != 3",
+      "R2: sd_i[1] = 0 with csb = 0"
+     ],
+     "warnings": [],
+     "race": [],
+     "reports": []
+    }
+   }
+  },
+  "r13": {
+   "name": "c2_e_r13",
+   "top": "sp_conf_free",
+   "depth": 92,
+   "rtl": null,
+   "solver": "yices",
+   "defines": [
+    "CHECKER_EG",
+    "AS_ASSERT"
+   ],
+   "params": [
+    "MAX_CLKDIV=1",
+    "MAX_CSN=1",
+    "LENMASK=4'd3",
+    "MAX_NCMD=2",
+    "TGT=12"
+   ],
+   "checker_dir": "live",
+   "wall_s": 303.8,
+   "covers": {},
+   "mode": "bmc",
+   "expect": "pass,fail",
+   "undriven_clk_only": true,
+   "failed": [],
+   "fail_step": null,
+   "last_frame": 53,
+   "status": "TIMEOUT",
+   "attempts": 1
+  },
+  "r14": {
+   "name": "c2_e_r14",
+   "top": "sp_conf_free",
+   "depth": 92,
+   "rtl": null,
+   "solver": "yices",
+   "defines": [
+    "CHECKER_EG",
+    "AS_ASSERT"
+   ],
+   "params": [
+    "MAX_CLKDIV=1",
+    "MAX_CSN=1",
+    "LENMASK=4'd3",
+    "MAX_NCMD=2",
+    "TGT=13"
+   ],
+   "checker_dir": "live",
+   "wall_s": 303.6,
+   "covers": {},
+   "mode": "bmc",
+   "expect": "pass,fail",
+   "undriven_clk_only": true,
+   "failed": [],
+   "fail_step": null,
+   "last_frame": 62,
+   "status": "TIMEOUT",
+   "attempts": 1
+  },
+  "r15": {
+   "name": "c2_e_r15",
+   "top": "sp_conf_free",
+   "depth": 92,
+   "rtl": null,
+   "solver": "yices",
+   "defines": [
+    "CHECKER_EG",
+    "AS_ASSERT"
+   ],
+   "params": [
+    "MAX_CLKDIV=1",
+    "MAX_CSN=1",
+    "LENMASK=4'd3",
+    "MAX_NCMD=2",
+    "TGT=14"
+   ],
+   "checker_dir": "live",
+   "wall_s": 304.2,
+   "covers": {},
+   "mode": "bmc",
+   "expect": "pass,fail",
+   "undriven_clk_only": true,
+   "failed": [],
+   "fail_step": null,
+   "last_frame": 61,
+   "status": "TIMEOUT",
+   "attempts": 1
+  },
+  "r16": {
+   "name": "c2_e_r16",
+   "top": "sp_conf_free",
+   "depth": 92,
+   "rtl": null,
+   "solver": "yices",
+   "defines": [
+    "CHECKER_EG",
+    "AS_ASSERT"
+   ],
+   "params": [
+    "MAX_CLKDIV=1",
+    "MAX_CSN=1",
+    "LENMASK=4'd3",
+    "MAX_NCMD=2",
+    "TGT=15"
+   ],
+   "checker_dir": "live",
+   "wall_s": 13.8,
+   "covers": {},
+   "mode": "bmc",
+   "expect": "pass,fail",
+   "undriven_clk_only": true,
+   "failed": [],
+   "fail_step": null,
+   "last_frame": null,
+   "status": "ERROR",
+   "tail": "e cells in `\\sp_conf_free'.\n<suppressed ~15 debug messages>\nRemoved a total of 5 cells.\n\n11.3. Executing OPT_DFF pass (perform DFF optimizations).\nSetting constant 1-bit at position 0 on $auto$async2sync.cc:118:execute$63369 ($ff) from module sp_conf_free.\n\n11.4. Executing OPT_CLEAN pass (remove unused cells and wires).\nFinding unused cells or wires in module \\sp_conf_free..\nRemoved 353 unused cells and 517 unused wires.\n<suppressed ~354 debug messages>\n\n11.5. Rerunning OPT passes. (Removed registers in this run.)\n\n11.6. Executing OPT_EXPR pass (perform const folding).\nOptimizing module sp_conf_free.\n\n11.7. Executing OPT_MERGE pass (detect identical cells).\nFinding identical cells in module `\\sp_conf_free'.\nComputing hashes of 7837 cells of `\\sp_conf_free'.\nFinding duplicate cells in `\\sp_conf_free'.\nRemoved a total of 0 cells.\n\n11.8. Executing OPT_DFF pass (perform DFF optimizations).\n\n11.9. Executing OPT_CLEAN pass (remove unused cells and wires).\nFinding unused cells or wires in module \\sp_conf_free..\n\n11.10. Finished fast OPT passes.\n\n12. Executing OPT_CLEAN pass (remove unused cells and wires).\nFinding unused cells or wires in module \\sp_conf_free..\n\n13. Executing RTLIL backend.\nOutput filename: ../model/design_prep.il\n\nEnd of script. Logfile hash: 98855540bf, time: 1.38s, user: 1.15s, system: 0.13s, MEM: 62.86 MB peak\nYosys 0.71+77 (git sha1 11d972c20, Release, GNU /usr/bin/aarch64-linux-gnu-g++ 15.2.0)\nTime spent: 41% 5x opt_clean (0 sec), 16% 2x opt_expr (0 sec), ...\n",
+   "attempts": 1
+  },
+  "r17": {
+   "name": "c2_e_r17",
+   "top": "sp_conf_free",
+   "depth": 92,
+   "rtl": null,
+   "solver": "yices",
+   "defines": [
+    "CHECKER_EG",
+    "AS_ASSERT"
+   ],
+   "params": [
+    "MAX_CLKDIV=1",
+    "MAX_CSN=1",
+    "LENMASK=4'd3",
+    "MAX_NCMD=2",
+    "TGT=16"
+   ],
+   "checker_dir": "live",
+   "wall_s": 33.5,
+   "covers": {},
+   "mode": "bmc",
+   "expect": "pass,fail",
+   "undriven_clk_only": true,
+   "failed": [
+    "a_cell"
+   ],
+   "fail_step": 37,
+   "last_frame": 37,
+   "status": "FAIL",
+   "attempts": 1,
+   "witness": {
+    "lines": 36,
+    "cfg": {
+     "version": "eg",
+     "cpol": 1,
+     "cpha": 0,
+     "fullcyc": 0,
+     "csnlead": 0,
+     "csntrail": 0,
+     "csnidle": 0,
+     "clkdiv": 0
+    },
+    "port": {
+     "verdict": "ACCEPT",
+     "n_items": 1,
+     "n_compared": 1,
+     "n_ignored": 0,
+     "n_tx_bytes": 1,
+     "n_rx_bytes": 0,
+     "first_err_line": null,
+     "errors": [],
+     "cfg_oob": 0,
+     "scn_oob": 0,
+     "oob": [],
+     "race_id": 0,
+     "stall_seen": 0,
+     "err_id": 0
+    },
+    "oracle": {
+     "default": {
+      "spec": [
+       "REQ-01",
+       "REQ-17"
+      ],
+      "silent": [],
+      "first": {
+       "REQ-01": 2,
+       "REQ-17": 2
+      },
+      "has_verdict": true,
+      "cfg_oob": false,
+      "oob": [],
+      "viol_line": 2,
+      "open": [],
+      "eot": 35
+     },
+     "stretch0": {
+      "spec": [
+       "REQ-01",
+       "REQ-17"
+      ],
+      "silent": [],
+      "first": {
+       "REQ-01": 2,
+       "REQ-17": 2
+      },
+      "has_verdict": true,
+      "cfg_oob": false,
+      "oob": [],
+      "viol_line": 2,
+      "open": [],
+      "eot": 35
+     },
+     "skew0": {
+      "spec": [
+       "REQ-01",
+       "REQ-17"
+      ],
+      "silent": [],
+      "first": {
+       "REQ-01": 2,
+       "REQ-17": 2
+      },
+      "has_verdict": true,
+      "cfg_oob": false,
+      "oob": [],
+      "viol_line": 2,
+      "open": [],
+      "eot": 35
+     },
+     "eot1": {
+      "spec": [
+       "REQ-01",
+       "REQ-17"
+      ],
+      "silent": [],
+      "first": {
+       "REQ-01": 2,
+       "REQ-17": 2
+      },
+      "has_verdict": true,
+      "cfg_oob": false,
+      "oob": [],
+      "viol_line": 2,
+      "open": [],
+      "eot": 35
+     },
+     "rxamb0": {
+      "spec": [
+       "REQ-01",
+       "REQ-17"
+      ],
+      "silent": [],
+      "first": {
+       "REQ-01": 2,
+       "REQ-17": 2
+      },
+      "has_verdict": true,
+      "cfg_oob": false,
+      "oob": [],
+      "viol_line": 2,
+      "open": [],
+      "eot": 35
+     }
+    },
+    "baseline": {
+     "spec": [],
+     "replay": "ACCEPT"
+    },
+    "replay": {
+     "verdict": "ACCEPT",
+     "components": {
+      "scb": "ACCEPT",
+      "agent": "ACCEPT",
+      "spi_if": "ACCEPT",
+      "sva": "ACCEPT",
+      "tb_assert": "ACCEPT"
+     },
+     "n_items": 1,
+     "n_compared": 1,
+     "n_ignored": 0,
+     "sequence_order_ok": true,
+     "race_free": true,
+     "wiring_ok": true,
+     "regression_subslice": false,
+     "off_regression": [
+      "R1: LEN 0 != 3",
+      "R2: sd_i[1] = 0 with csb = 0"
+     ],
+     "warnings": [],
+     "race": [],
+     "reports": []
+    }
+   }
+  },
+  "r18": {
+   "name": "c2_e_r18",
+   "top": "sp_conf_free",
+   "depth": 92,
+   "rtl": null,
+   "solver": "yices",
+   "defines": [
+    "CHECKER_EG",
+    "AS_ASSERT"
+   ],
+   "params": [
+    "MAX_CLKDIV=1",
+    "MAX_CSN=1",
+    "LENMASK=4'd3",
+    "MAX_NCMD=2",
+    "TGT=17"
+   ],
+   "checker_dir": "live",
+   "wall_s": 71.8,
+   "covers": {},
+   "mode": "bmc",
+   "expect": "pass,fail",
+   "undriven_clk_only": true,
+   "failed": [
+    "a_cell"
+   ],
+   "fail_step": 55,
+   "last_frame": 55,
+   "status": "FAIL",
+   "attempts": 1,
+   "witness": {
+    "lines": 54,
+    "cfg": {
+     "version": "eg",
+     "cpol": 0,
+     "cpha": 0,
+     "fullcyc": 0,
+     "csnlead": 0,
+     "csntrail": 0,
+     "csnidle": 0,
+     "clkdiv": 0
+    },
+    "port": {
+     "verdict": "ACCEPT",
+     "n_items": 2,
+     "n_compared": 2,
+     "n_ignored": 0,
+     "n_tx_bytes": 2,
+     "n_rx_bytes": 0,
+     "first_err_line": null,
+     "errors": [],
+     "cfg_oob": 0,
+     "scn_oob": 0,
+     "oob": [],
+     "race_id": 0,
+     "stall_seen": 0,
+     "err_id": 0
+    },
+    "oracle": {
+     "default": {
+      "spec": [
+       "REQ-18"
+      ],
+      "silent": [
+       "S-01",
+       "S-10"
+      ],
+      "first": {
+       "S-01": 3,
+       "S-10": 4,
+       "REQ-18": 22
+      },
+      "has_verdict": true,
+      "cfg_oob": false,
+      "oob": [],
+      "viol_line": 22,
+      "open": [],
+      "eot": 53
+     },
+     "stretch0": {
+      "spec": [
+       "REQ-18"
+      ],
+      "silent": [
+       "S-01",
+       "S-10"
+      ],
+      "first": {
+       "S-01": 3,
+       "S-10": 4,
+       "REQ-18": 22
+      },
+      "has_verdict": true,
+      "cfg_oob": false,
+      "oob": [],
+      "viol_line": 22,
+      "open": [],
+      "eot": 53
+     },
+     "skew0": {
+      "spec": [
+       "REQ-18"
+      ],
+      "silent": [
+       "S-01",
+       "S-10"
+      ],
+      "first": {
+       "S-01": 3,
+       "S-10": 4,
+       "REQ-18": 22
+      },
+      "has_verdict": true,
+      "cfg_oob": false,
+      "oob": [],
+      "viol_line": 22,
+      "open": [],
+      "eot": 53
+     },
+     "eot1": {
+      "spec": [
+       "REQ-18"
+      ],
+      "silent": [
+       "S-01",
+       "S-10"
+      ],
+      "first": {
+       "S-01": 3,
+       "S-10": 4,
+       "REQ-18": 22
+      },
+      "has_verdict": true,
+      "cfg_oob": false,
+      "oob": [],
+      "viol_line": 22,
+      "open": [],
+      "eot": 53
+     },
+     "rxamb0": {
+      "spec": [
+       "REQ-18"
+      ],
+      "silent": [
+       "S-01",
+       "S-10"
+      ],
+      "first": {
+       "S-01": 3,
+       "S-10": 4,
+       "REQ-18": 22
+      },
+      "has_verdict": true,
+      "cfg_oob": false,
+      "oob": [],
+      "viol_line": 22,
+      "open": [],
+      "eot": 53
+     }
+    },
+    "baseline": {
+     "spec": [],
+     "replay": "ACCEPT"
+    },
+    "replay": {
+     "verdict": "ACCEPT",
+     "components": {
+      "scb": "ACCEPT",
+      "agent": "ACCEPT",
+      "spi_if": "ACCEPT",
+      "sva": "ACCEPT",
+      "tb_assert": "ACCEPT"
+     },
+     "n_items": 2,
+     "n_compared": 2,
+     "n_ignored": 0,
+     "sequence_order_ok": true,
+     "race_free": true,
+     "wiring_ok": true,
+     "regression_subslice": false,
+     "off_regression": [
+      "R1: LEN 0 != 3",
+      "R1: LEN 0 != 3",
+      "R2: sd_i[1] = 0 with csb = 0"
+     ],
+     "warnings": [],
+     "race": [],
+     "reports": []
+    }
+   }
+  },
+  "s0_only": {
+   "name": "c2_e_s0_only",
+   "top": "sp_conf_free",
+   "depth": 92,
+   "rtl": null,
+   "solver": "yices",
+   "defines": [
+    "CHECKER_EG",
+    "AS_ASSERT"
+   ],
+   "params": [
+    "MAX_CLKDIV=1",
+    "MAX_CSN=1",
+    "LENMASK=4'd3",
+    "MAX_NCMD=2",
+    "TGT=18"
+   ],
+   "checker_dir": "live",
+   "wall_s": 38.2,
+   "covers": {},
+   "mode": "bmc",
+   "expect": "pass,fail",
+   "undriven_clk_only": true,
+   "failed": [
+    "a_cell"
+   ],
+   "fail_step": 39,
+   "last_frame": 39,
+   "status": "FAIL",
+   "attempts": 1,
+   "witness": {
+    "lines": 38,
+    "cfg": {
+     "version": "eg",
+     "cpol": 1,
+     "cpha": 1,
+     "fullcyc": 0,
+     "csnlead": 0,
+     "csntrail": 0,
+     "csnidle": 0,
+     "clkdiv": 0
+    },
+    "port": {
+     "verdict": "ACCEPT",
+     "n_items": 1,
+     "n_compared": 1,
+     "n_ignored": 0,
+     "n_tx_bytes": 1,
+     "n_rx_bytes": 0,
+     "first_err_line": null,
+     "errors": [],
+     "cfg_oob": 0,
+     "scn_oob": 0,
+     "oob": [],
+     "race_id": 0,
+     "stall_seen": 0,
+     "err_id": 0
+    },
+    "oracle": {
+     "default": {
+      "spec": [],
+      "silent": [
+       "S-01",
+       "S-05",
+       "S-08",
+       "S-10"
+      ],
+      "first": {
+       "S-08": 0,
+       "S-01": 3,
+       "S-10": 4,
+       "S-05": 20
+      },
+      "has_verdict": true,
+      "cfg_oob": false,
+      "oob": [],
+      "viol_line": null,
+      "open": [],
+      "eot": 37
+     },
+     "stretch0": {
+      "spec": [
+       "REQ-02"
+      ],
+      "silent": [
+       "S-01",
+       "S-08",
+       "S-10"
+      ],
+      "first": {
+       "S-08": 0,
+       "S-01": 3,
+       "S-10": 4,
+       "REQ-02": 20
+      },
+      "has_verdict": true,
+      "cfg_oob": false,
+      "oob": [],
+      "viol_line": 20,
+      "open": [],
+      "eot": 37
+     },
+     "skew0": {
+      "spec": [],
+      "silent": [
+       "S-01",
+       "S-05",
+       "S-08",
+       "S-10"
+      ],
+      "first": {
+       "S-08": 0,
+       "S-01": 3,
+       "S-10": 4,
+       "S-05": 20
+      },
+      "has_verdict": true,
+      "cfg_oob": false,
+      "oob": [],
+      "viol_line": null,
+      "open": [],
+      "eot": 37
+     },
+     "eot1": {
+      "spec": [],
+      "silent": [
+       "S-01",
+       "S-05",
+       "S-08",
+       "S-10"
+      ],
+      "first": {
+       "S-08": 0,
+       "S-01": 3,
+       "S-10": 4,
+       "S-05": 20
+      },
+      "has_verdict": true,
+      "cfg_oob": false,
+      "oob": [],
+      "viol_line": null,
+      "open": [],
+      "eot": 37
+     },
+     "rxamb0": {
+      "spec": [],
+      "silent": [
+       "S-01",
+       "S-05",
+       "S-08",
+       "S-10"
+      ],
+      "first": {
+       "S-08": 0,
+       "S-01": 3,
+       "S-10": 4,
+       "S-05": 20
+      },
+      "has_verdict": true,
+      "cfg_oob": false,
+      "oob": [],
+      "viol_line": null,
+      "open": [],
+      "eot": 37
+     }
+    },
+    "baseline": {
+     "spec": [],
+     "replay": "ACCEPT"
+    },
+    "replay": {
+     "verdict": "ACCEPT",
+     "components": {
+      "scb": "ACCEPT",
+      "agent": "ACCEPT",
+      "spi_if": "ACCEPT",
+      "sva": "ACCEPT",
+      "tb_assert": "ACCEPT"
+     },
+     "n_items": 1,
+     "n_compared": 1,
+     "n_ignored": 0,
+     "sequence_order_ok": true,
+     "race_free": true,
+     "wiring_ok": true,
+     "regression_subslice": false,
+     "off_regression": [
+      "R1: LEN 0 != 3",
+      "R2: sd_i[1] = 0 with csb = 0"
+     ],
+     "warnings": [],
+     "race": [],
+     "reports": []
+    }
+   }
+  },
+  "k0_only": {
+   "name": "c2_e_k0_only",
+   "top": "sp_conf_free",
+   "depth": 92,
+   "rtl": null,
+   "solver": "yices",
+   "defines": [
+    "CHECKER_EG",
+    "AS_ASSERT"
+   ],
+   "params": [
+    "MAX_CLKDIV=1",
+    "MAX_CSN=1",
+    "LENMASK=4'd3",
+    "MAX_NCMD=2",
+    "TGT=19"
+   ],
+   "checker_dir": "live",
+   "wall_s": 39.5,
+   "covers": {},
+   "mode": "bmc",
+   "expect": "pass,fail",
+   "undriven_clk_only": true,
+   "failed": [
+    "a_cell"
+   ],
+   "fail_step": 39,
+   "last_frame": 39,
+   "status": "FAIL",
+   "attempts": 1,
+   "witness": {
+    "lines": 38,
+    "cfg": {
+     "version": "eg",
+     "cpol": 1,
+     "cpha": 0,
+     "fullcyc": 0,
+     "csnlead": 0,
+     "csntrail": 0,
+     "csnidle": 0,
+     "clkdiv": 0
+    },
+    "port": {
+     "verdict": "ACCEPT",
+     "n_items": 1,
+     "n_compared": 1,
+     "n_ignored": 0,
+     "n_tx_bytes": 1,
+     "n_rx_bytes": 0,
+     "first_err_line": null,
+     "errors": [],
+     "cfg_oob": 0,
+     "scn_oob": 0,
+     "oob": [],
+     "race_id": 0,
+     "stall_seen": 0,
+     "err_id": 0
+    },
+    "oracle": {
+     "default": {
+      "spec": [
+       "REQ-01"
+      ],
+      "silent": [
+       "S-01",
+       "S-05",
+       "S-06",
+       "S-08",
+       "S-10"
+      ],
+      "first": {
+       "S-08": 0,
+       "S-01": 3,
+       "S-10": 4,
+       "S-06": 18,
+       "S-05": 19,
+       "REQ-01": 37
+      },
+      "has_verdict": true,
+      "cfg_oob": false,
+      "oob": [],
+      "viol_line": 37,
+      "open": [],
+      "eot": 37
+     },
+     "stretch0": {
+      "spec": [
+       "REQ-02"
+      ],
+      "silent": [
+       "S-01",
+       "S-06",
+       "S-08",
+       "S-10"
+      ],
+      "first": {
+       "S-08": 0,
+       "S-01": 3,
+       "S-10": 4,
+       "S-06": 18,
+       "REQ-02": 19
+      },
+      "has_verdict": true,
+      "cfg_oob": false,
+      "oob": [],
+      "viol_line": 19,
+      "open": [],
+      "eot": 37
+     },
+     "skew0": {
+      "spec": [
+       "REQ-09",
+       "REQ-10"
+      ],
+      "silent": [
+       "S-01",
+       "S-08",
+       "S-10"
+      ],
+      "first": {
+       "S-08": 0,
+       "S-01": 3,
+       "S-10": 4,
+       "REQ-09": 18,
+       "REQ-10": 18
+      },
+      "has_verdict": true,
+      "cfg_oob": false,
+      "oob": [],
+      "viol_line": 18,
+      "open": [],
+      "eot": 37
+     },
+     "eot1": {
+      "spec": [
+       "REQ-01"
+      ],
+      "silent": [
+       "S-01",
+       "S-05",
+       "S-06",
+       "S-08",
+       "S-10"
+      ],
+      "first": {
+       "S-08": 0,
+       "S-01": 3,
+       "S-10": 4,
+       "S-06": 18,
+       "S-05": 19,
+       "REQ-01": 37
+      },
+      "has_verdict": true,
+      "cfg_oob": false,
+      "oob": [],
+      "viol_line": 37,
+      "open": [],
+      "eot": 37
+     },
+     "rxamb0": {
+      "spec": [
+       "REQ-01"
+      ],
+      "silent": [
+       "S-01",
+       "S-05",
+       "S-06",
+       "S-08",
+       "S-10"
+      ],
+      "first": {
+       "S-08": 0,
+       "S-01": 3,
+       "S-10": 4,
+       "S-06": 18,
+       "S-05": 19,
+       "REQ-01": 37
+      },
+      "has_verdict": true,
+      "cfg_oob": false,
+      "oob": [],
+      "viol_line": 37,
+      "open": [],
+      "eot": 37
+     }
+    },
+    "baseline": {
+     "spec": [],
+     "replay": "ACCEPT"
+    },
+    "replay": {
+     "verdict": "ACCEPT",
+     "components": {
+      "scb": "ACCEPT",
+      "agent": "ACCEPT",
+      "spi_if": "ACCEPT",
+      "sva": "ACCEPT",
+      "tb_assert": "ACCEPT"
+     },
+     "n_items": 1,
+     "n_compared": 1,
+     "n_ignored": 0,
+     "sequence_order_ok": true,
+     "race_free": true,
+     "wiring_ok": true,
+     "regression_subslice": false,
+     "off_regression": [
+      "R1: LEN 0 != 3",
+      "R2: sd_i[1] = 0 with csb = 0"
+     ],
+     "warnings": [],
+     "race": [],
+     "reports": []
+    }
+   }
+  },
+  "clean": {
+   "name": "c2_e_clean",
+   "top": "sp_conf_free",
+   "depth": 92,
+   "rtl": null,
+   "solver": "yices",
+   "defines": [
+    "CHECKER_EG",
+    "AS_ASSERT"
+   ],
+   "params": [
+    "MAX_CLKDIV=1",
+    "MAX_CSN=1",
+    "LENMASK=4'd3",
+    "MAX_NCMD=2",
+    "TGT=20"
+   ],
+   "checker_dir": "live",
+   "wall_s": 31.2,
+   "covers": {},
+   "mode": "bmc",
+   "expect": "pass,fail",
+   "undriven_clk_only": true,
+   "failed": [
+    "a_cell"
+   ],
+   "fail_step": 38,
+   "last_frame": 38,
+   "status": "FAIL",
+   "attempts": 1,
+   "witness": {
+    "lines": 37,
+    "cfg": {
+     "version": "eg",
+     "cpol": 1,
+     "cpha": 1,
+     "fullcyc": 0,
+     "csnlead": 0,
+     "csntrail": 0,
+     "csnidle": 1,
+     "clkdiv": 0
+    },
+    "port": {
+     "verdict": "ACCEPT",
+     "n_items": 1,
+     "n_compared": 1,
+     "n_ignored": 0,
+     "n_tx_bytes": 1,
+     "n_rx_bytes": 0,
+     "first_err_line": null,
+     "errors": [],
+     "cfg_oob": 0,
+     "scn_oob": 0,
+     "oob": [],
+     "race_id": 0,
+     "stall_seen": 0,
+     "err_id": 0
+    },
+    "oracle": {
+     "default": {
+      "spec": [],
+      "silent": [
+       "S-01"
+      ],
+      "first": {
+       "S-01": 3
+      },
+      "has_verdict": true,
+      "cfg_oob": false,
+      "oob": [],
+      "viol_line": null,
+      "open": [],
+      "eot": 36
+     },
+     "stretch0": {
+      "spec": [],
+      "silent": [
+       "S-01"
+      ],
+      "first": {
+       "S-01": 3
+      },
+      "has_verdict": true,
+      "cfg_oob": false,
+      "oob": [],
+      "viol_line": null,
+      "open": [],
+      "eot": 36
+     },
+     "skew0": {
+      "spec": [],
+      "silent": [
+       "S-01"
+      ],
+      "first": {
+       "S-01": 3
+      },
+      "has_verdict": true,
+      "cfg_oob": false,
+      "oob": [],
+      "viol_line": null,
+      "open": [],
+      "eot": 36
+     },
+     "eot1": {
+      "spec": [],
+      "silent": [
+       "S-01"
+      ],
+      "first": {
+       "S-01": 3
+      },
+      "has_verdict": true,
+      "cfg_oob": false,
+      "oob": [],
+      "viol_line": null,
+      "open": [],
+      "eot": 36
+     },
+     "rxamb0": {
+      "spec": [],
+      "silent": [
+       "S-01"
+      ],
+      "first": {
+       "S-01": 3
+      },
+      "has_verdict": true,
+      "cfg_oob": false,
+      "oob": [],
+      "viol_line": null,
+      "open": [],
+      "eot": 36
+     }
+    },
+    "baseline": {
+     "spec": [],
+     "replay": "ACCEPT"
+    },
+    "replay": {
+     "verdict": "ACCEPT",
+     "components": {
+      "scb": "ACCEPT",
+      "agent": "ACCEPT",
+      "spi_if": "ACCEPT",
+      "sva": "ACCEPT",
+      "tb_assert": "ACCEPT"
+     },
+     "n_items": 1,
+     "n_compared": 1,
+     "n_ignored": 0,
+     "sequence_order_ok": true,
+     "race_free": true,
+     "wiring_ok": true,
+     "regression_subslice": false,
+     "off_regression": [
+      "R1: LEN 0 != 3",
+      "R2: sd_i[1] = 0 with csb = 0"
+     ],
+     "warnings": [],
+     "race": [],
+     "reports": []
+    }
+   }
+  },
+  "x00": {
+   "name": "c2_e_x00",
+   "top": "sp_conf_free",
+   "depth": 92,
+   "rtl": null,
+   "solver": "yices",
+   "defines": [
+    "CHECKER_EG",
+    "AS_ASSERT"
+   ],
+   "params": [
+    "MAX_CLKDIV=1",
+    "MAX_CSN=1",
+    "LENMASK=4'd3",
+    "MAX_NCMD=2",
+    "TGT=21"
+   ],
+   "checker_dir": "live",
+   "wall_s": 303.6,
+   "covers": {},
+   "mode": "bmc",
+   "expect": "pass,fail",
+   "undriven_clk_only": true,
+   "failed": [],
+   "fail_step": null,
+   "last_frame": 54,
+   "status": "TIMEOUT",
+   "attempts": 1
+  },
+  "x01": {
+   "name": "c2_e_x01",
+   "top": "sp_conf_free",
+   "depth": 92,
+   "rtl": null,
+   "solver": "yices",
+   "defines": [
+    "CHECKER_EG",
+    "AS_ASSERT"
+   ],
+   "params": [
+    "MAX_CLKDIV=1",
+    "MAX_CSN=1",
+    "LENMASK=4'd3",
+    "MAX_NCMD=2",
+    "TGT=22"
+   ],
+   "checker_dir": "live",
+   "wall_s": 32.6,
+   "covers": {},
+   "mode": "bmc",
+   "expect": "pass,fail",
+   "undriven_clk_only": true,
+   "failed": [
+    "a_cell"
+   ],
+   "fail_step": 47,
+   "last_frame": 47,
+   "status": "FAIL",
+   "attempts": 1,
+   "witness": {
+    "lines": 46,
+    "cfg": {
+     "version": "eg",
+     "cpol": 0,
+     "cpha": 1,
+     "fullcyc": 1,
+     "csnlead": 0,
+     "csntrail": 0,
+     "csnidle": 0,
+     "clkdiv": 0
+    },
+    "port": {
+     "verdict": "REJECT",
+     "n_items": 1,
+     "n_compared": 2,
+     "n_ignored": 0,
+     "n_tx_bytes": 1,
+     "n_rx_bytes": 1,
+     "first_err_line": 29,
+     "errors": [
+      "rx_mismatch"
+     ],
+     "cfg_oob": 0,
+     "scn_oob": 0,
+     "oob": [],
+     "race_id": 0,
+     "stall_seen": 0,
+     "err_id": 2
+    },
+    "oracle": {
+     "default": {
+      "spec": [],
+      "silent": [
+       "S-01",
+       "S-10",
+       "S-13"
+      ],
+      "first": {
+       "S-01": 3,
+       "S-10": 4,
+       "S-13": 29
+      },
+      "has_verdict": true,
+      "cfg_oob": false,
+      "oob": [],
+      "viol_line": null,
+      "open": [],
+      "eot": 45
+     },
+     "stretch0": {
+      "spec": [],
+      "silent": [
+       "S-01",
+       "S-10",
+       "S-13"
+      ],
+      "first": {
+       "S-01": 3,
+       "S-10": 4,
+       "S-13": 29
+      },
+      "has_verdict": true,
+      "cfg_oob": false,
+      "oob": [],
+      "viol_line": null,
+      "open": [],
+      "eot": 45
+     },
+     "skew0": {
+      "spec": [],
+      "silent": [
+       "S-01",
+       "S-10",
+       "S-13"
+      ],
+      "first": {
+       "S-01": 3,
+       "S-10": 4,
+       "S-13": 29
+      },
+      "has_verdict": true,
+      "cfg_oob": false,
+      "oob": [],
+      "viol_line": null,
+      "open": [],
+      "eot": 45
+     },
+     "eot1": {
+      "spec": [],
+      "silent": [
+       "S-01",
+       "S-10",
+       "S-13"
+      ],
+      "first": {
+       "S-01": 3,
+       "S-10": 4,
+       "S-13": 29
+      },
+      "has_verdict": true,
+      "cfg_oob": false,
+      "oob": [],
+      "viol_line": null,
+      "open": [],
+      "eot": 45
+     },
+     "rxamb0": {
+      "spec": [
+       "REQ-13"
+      ],
+      "silent": [
+       "S-01",
+       "S-10"
+      ],
+      "first": {
+       "S-01": 3,
+       "S-10": 4,
+       "REQ-13": 29
+      },
+      "has_verdict": true,
+      "cfg_oob": false,
+      "oob": [],
+      "viol_line": 29,
+      "open": [],
+      "eot": 45
+     }
+    },
+    "baseline": {
+     "spec": [],
+     "replay": "ACCEPT"
+    },
+    "replay": {
+     "verdict": "REJECT",
+     "components": {
+      "scb": "REJECT",
+      "agent": "ACCEPT",
+      "spi_if": "ACCEPT",
+      "sva": "ACCEPT",
+      "tb_assert": "ACCEPT"
+     },
+     "n_items": 1,
+     "n_compared": 2,
+     "n_ignored": 0,
+     "sequence_order_ok": true,
+     "race_free": true,
+     "wiring_ok": true,
+     "regression_subslice": false,
+     "off_regression": [
+      "R1: LEN 0 != 3",
+      "R3: RXDATA read on line 29 fewer than 12 lines after the rising edge of csb",
+      "R2: sd_i[1] = 0 with csb = 0"
+     ],
+     "warnings": [],
+     "race": [],
+     "reports": [
+      "CHECKER_REPORT comp=scb cycle=29 sev=FATAL id=uvm_test_top.env.scoreboard file=spi_host_scoreboard.sv:115 msg= READ:  SPI bus data 4 did not match TL data 0   len          1    byte      SPI Bus     TL Bus    [0]   04   00"
+     ]
+    }
+   }
+  },
+  "x02": {
+   "name": "c2_e_x02",
+   "top": "sp_conf_free",
+   "depth": 92,
+   "rtl": null,
+   "solver": "yices",
+   "defines": [
+    "CHECKER_EG",
+    "AS_ASSERT"
+   ],
+   "params": [
+    "MAX_CLKDIV=1",
+    "MAX_CSN=1",
+    "LENMASK=4'd3",
+    "MAX_NCMD=2",
+    "TGT=23"
+   ],
+   "checker_dir": "live",
+   "wall_s": 303.8,
+   "covers": {},
+   "mode": "bmc",
+   "expect": "pass,fail",
+   "undriven_clk_only": true,
+   "failed": [],
+   "fail_step": null,
+   "last_frame": 61,
+   "status": "TIMEOUT",
+   "attempts": 1
+  },
+  "x04": {
+   "name": "c2_e_x04",
+   "top": "sp_conf_free",
+   "depth": 92,
+   "rtl": null,
+   "solver": "yices",
+   "defines": [
+    "CHECKER_EG",
+    "AS_ASSERT"
+   ],
+   "params": [
+    "MAX_CLKDIV=1",
+    "MAX_CSN=1",
+    "LENMASK=4'd3",
+    "MAX_NCMD=2",
+    "TGT=24"
+   ],
+   "checker_dir": "live",
+   "wall_s": 12.5,
+   "covers": {},
+   "mode": "bmc",
+   "expect": "pass,fail",
+   "undriven_clk_only": true,
+   "failed": [],
+   "fail_step": null,
+   "last_frame": null,
+   "status": "ERROR",
+   "tail": "e cells in `\\sp_conf_free'.\n<suppressed ~15 debug messages>\nRemoved a total of 5 cells.\n\n11.3. Executing OPT_DFF pass (perform DFF optimizations).\nSetting constant 1-bit at position 0 on $auto$async2sync.cc:118:execute$56648 ($ff) from module sp_conf_free.\n\n11.4. Executing OPT_CLEAN pass (remove unused cells and wires).\nFinding unused cells or wires in module \\sp_conf_free..\nRemoved 326 unused cells and 490 unused wires.\n<suppressed ~327 debug messages>\n\n11.5. Rerunning OPT passes. (Removed registers in this run.)\n\n11.6. Executing OPT_EXPR pass (perform const folding).\nOptimizing module sp_conf_free.\n\n11.7. Executing OPT_MERGE pass (detect identical cells).\nFinding identical cells in module `\\sp_conf_free'.\nComputing hashes of 7837 cells of `\\sp_conf_free'.\nFinding duplicate cells in `\\sp_conf_free'.\nRemoved a total of 0 cells.\n\n11.8. Executing OPT_DFF pass (perform DFF optimizations).\n\n11.9. Executing OPT_CLEAN pass (remove unused cells and wires).\nFinding unused cells or wires in module \\sp_conf_free..\n\n11.10. Finished fast OPT passes.\n\n12. Executing OPT_CLEAN pass (remove unused cells and wires).\nFinding unused cells or wires in module \\sp_conf_free..\n\n13. Executing RTLIL backend.\nOutput filename: ../model/design_prep.il\n\nEnd of script. Logfile hash: cbc07c8603, time: 1.13s, user: 1.04s, system: 0.11s, MEM: 63.30 MB peak\nYosys 0.71+77 (git sha1 11d972c20, Release, GNU /usr/bin/aarch64-linux-gnu-g++ 15.2.0)\nTime spent: 44% 5x opt_clean (0 sec), 17% 2x opt_expr (0 sec), ...\n",
+   "attempts": 1
+  },
+  "x06": {
+   "name": "c2_e_x06",
+   "top": "sp_conf_free",
+   "depth": 92,
+   "rtl": null,
+   "solver": "yices",
+   "defines": [
+    "CHECKER_EG",
+    "AS_ASSERT"
+   ],
+   "params": [
+    "MAX_CLKDIV=1",
+    "MAX_CSN=1",
+    "LENMASK=4'd3",
+    "MAX_NCMD=2",
+    "TGT=25"
+   ],
+   "checker_dir": "live",
+   "wall_s": 12.0,
+   "covers": {},
+   "mode": "bmc",
+   "expect": "pass,fail",
+   "undriven_clk_only": true,
+   "failed": [],
+   "fail_step": null,
+   "last_frame": null,
+   "status": "ERROR",
+   "tail": "e cells in `\\sp_conf_free'.\n<suppressed ~15 debug messages>\nRemoved a total of 5 cells.\n\n11.3. Executing OPT_DFF pass (perform DFF optimizations).\nSetting constant 1-bit at position 0 on $auto$async2sync.cc:118:execute$56648 ($ff) from module sp_conf_free.\n\n11.4. Executing OPT_CLEAN pass (remove unused cells and wires).\nFinding unused cells or wires in module \\sp_conf_free..\nRemoved 321 unused cells and 485 unused wires.\n<suppressed ~322 debug messages>\n\n11.5. Rerunning OPT passes. (Removed registers in this run.)\n\n11.6. Executing OPT_EXPR pass (perform const folding).\nOptimizing module sp_conf_free.\n\n11.7. Executing OPT_MERGE pass (detect identical cells).\nFinding identical cells in module `\\sp_conf_free'.\nComputing hashes of 7837 cells of `\\sp_conf_free'.\nFinding duplicate cells in `\\sp_conf_free'.\nRemoved a total of 0 cells.\n\n11.8. Executing OPT_DFF pass (perform DFF optimizations).\n\n11.9. Executing OPT_CLEAN pass (remove unused cells and wires).\nFinding unused cells or wires in module \\sp_conf_free..\n\n11.10. Finished fast OPT passes.\n\n12. Executing OPT_CLEAN pass (remove unused cells and wires).\nFinding unused cells or wires in module \\sp_conf_free..\n\n13. Executing RTLIL backend.\nOutput filename: ../model/design_prep.il\n\nEnd of script. Logfile hash: d53173f24e, time: 0.93s, user: 1.02s, system: 0.06s, MEM: 64.50 MB peak\nYosys 0.71+77 (git sha1 11d972c20, Release, GNU /usr/bin/aarch64-linux-gnu-g++ 15.2.0)\nTime spent: 38% 5x opt_clean (0 sec), 21% 2x opt_expr (0 sec), ...\n",
+   "attempts": 1
+  },
+  "x07": {
+   "name": "c2_e_x07",
+   "top": "sp_conf_free",
+   "depth": 92,
+   "rtl": null,
+   "solver": "yices",
+   "defines": [
+    "CHECKER_EG",
+    "AS_ASSERT"
+   ],
+   "params": [
+    "MAX_CLKDIV=1",
+    "MAX_CSN=1",
+    "LENMASK=4'd3",
+    "MAX_NCMD=2",
+    "TGT=26"
+   ],
+   "checker_dir": "live",
+   "wall_s": 11.0,
+   "covers": {},
+   "mode": "bmc",
+   "expect": "pass,fail",
+   "undriven_clk_only": true,
+   "failed": [],
+   "fail_step": null,
+   "last_frame": null,
+   "status": "ERROR",
+   "tail": "e cells in `\\sp_conf_free'.\n<suppressed ~15 debug messages>\nRemoved a total of 5 cells.\n\n11.3. Executing OPT_DFF pass (perform DFF optimizations).\nSetting constant 1-bit at position 0 on $auto$async2sync.cc:118:execute$56648 ($ff) from module sp_conf_free.\n\n11.4. Executing OPT_CLEAN pass (remove unused cells and wires).\nFinding unused cells or wires in module \\sp_conf_free..\nRemoved 324 unused cells and 488 unused wires.\n<suppressed ~325 debug messages>\n\n11.5. Rerunning OPT passes. (Removed registers in this run.)\n\n11.6. Executing OPT_EXPR pass (perform const folding).\nOptimizing module sp_conf_free.\n\n11.7. Executing OPT_MERGE pass (detect identical cells).\nFinding identical cells in module `\\sp_conf_free'.\nComputing hashes of 7837 cells of `\\sp_conf_free'.\nFinding duplicate cells in `\\sp_conf_free'.\nRemoved a total of 0 cells.\n\n11.8. Executing OPT_DFF pass (perform DFF optimizations).\n\n11.9. Executing OPT_CLEAN pass (remove unused cells and wires).\nFinding unused cells or wires in module \\sp_conf_free..\n\n11.10. Finished fast OPT passes.\n\n12. Executing OPT_CLEAN pass (remove unused cells and wires).\nFinding unused cells or wires in module \\sp_conf_free..\n\n13. Executing RTLIL backend.\nOutput filename: ../model/design_prep.il\n\nEnd of script. Logfile hash: 4d47747833, time: 1.07s, user: 1.06s, system: 0.11s, MEM: 65.41 MB peak\nYosys 0.71+77 (git sha1 11d972c20, Release, GNU /usr/bin/aarch64-linux-gnu-g++ 15.2.0)\nTime spent: 41% 5x opt_clean (0 sec), 20% 2x opt_expr (0 sec), ...\n",
+   "attempts": 1
+  },
+  "x08": {
+   "name": "c2_e_x08",
+   "top": "sp_conf_free",
+   "depth": 92,
+   "rtl": null,
+   "solver": "yices",
+   "defines": [
+    "CHECKER_EG",
+    "AS_ASSERT"
+   ],
+   "params": [
+    "MAX_CLKDIV=1",
+    "MAX_CSN=1",
+    "LENMASK=4'd3",
+    "MAX_NCMD=2",
+    "TGT=27"
+   ],
+   "checker_dir": "live",
+   "wall_s": 10.7,
+   "covers": {},
+   "mode": "bmc",
+   "expect": "pass,fail",
+   "undriven_clk_only": true,
+   "failed": [],
+   "fail_step": null,
+   "last_frame": null,
+   "status": "ERROR",
+   "tail": "e cells in `\\sp_conf_free'.\n<suppressed ~15 debug messages>\nRemoved a total of 5 cells.\n\n11.3. Executing OPT_DFF pass (perform DFF optimizations).\nSetting constant 1-bit at position 0 on $auto$async2sync.cc:118:execute$56648 ($ff) from module sp_conf_free.\n\n11.4. Executing OPT_CLEAN pass (remove unused cells and wires).\nFinding unused cells or wires in module \\sp_conf_free..\nRemoved 325 unused cells and 489 unused wires.\n<suppressed ~326 debug messages>\n\n11.5. Rerunning OPT passes. (Removed registers in this run.)\n\n11.6. Executing OPT_EXPR pass (perform const folding).\nOptimizing module sp_conf_free.\n\n11.7. Executing OPT_MERGE pass (detect identical cells).\nFinding identical cells in module `\\sp_conf_free'.\nComputing hashes of 7837 cells of `\\sp_conf_free'.\nFinding duplicate cells in `\\sp_conf_free'.\nRemoved a total of 0 cells.\n\n11.8. Executing OPT_DFF pass (perform DFF optimizations).\n\n11.9. Executing OPT_CLEAN pass (remove unused cells and wires).\nFinding unused cells or wires in module \\sp_conf_free..\n\n11.10. Finished fast OPT passes.\n\n12. Executing OPT_CLEAN pass (remove unused cells and wires).\nFinding unused cells or wires in module \\sp_conf_free..\n\n13. Executing RTLIL backend.\nOutput filename: ../model/design_prep.il\n\nEnd of script. Logfile hash: 2d41444051, time: 1.00s, user: 1.03s, system: 0.06s, MEM: 63.28 MB peak\nYosys 0.71+77 (git sha1 11d972c20, Release, GNU /usr/bin/aarch64-linux-gnu-g++ 15.2.0)\nTime spent: 43% 5x opt_clean (0 sec), 19% 2x opt_expr (0 sec), ...\n",
+   "attempts": 1
+  },
+  "x09": {
+   "name": "c2_e_x09",
+   "top": "sp_conf_free",
+   "depth": 92,
+   "rtl": null,
+   "solver": "yices",
+   "defines": [
+    "CHECKER_EG",
+    "AS_ASSERT"
+   ],
+   "params": [
+    "MAX_CLKDIV=1",
+    "MAX_CSN=1",
+    "LENMASK=4'd3",
+    "MAX_NCMD=2",
+    "TGT=28"
+   ],
+   "checker_dir": "live",
+   "wall_s": 25.5,
+   "covers": {},
+   "mode": "bmc",
+   "expect": "pass,fail",
+   "undriven_clk_only": true,
+   "failed": [
+    "a_cell"
+   ],
+   "fail_step": 21,
+   "last_frame": 21,
+   "status": "FAIL",
+   "attempts": 1,
+   "witness": {
+    "lines": 20,
+    "cfg": {
+     "version": "eg",
+     "cpol": 0,
+     "cpha": 0,
+     "fullcyc": 0,
+     "csnlead": 0,
+     "csntrail": 0,
+     "csnidle": 1,
+     "clkdiv": 1
+    },
+    "port": {
+     "verdict": "REJECT",
+     "n_items": 0,
+     "n_compared": 0,
+     "n_ignored": 0,
+     "n_tx_bytes": 0,
+     "n_rx_bytes": 0,
+     "first_err_line": 19,
+     "errors": [
+      "eot_segment_count"
+     ],
+     "cfg_oob": 0,
+     "scn_oob": 0,
+     "oob": [],
+     "race_id": 0,
+     "stall_seen": 0,
+     "err_id": 512
+    },
+    "oracle": {
+     "default": {
+      "spec": [],
+      "silent": [
+       "S-01",
+       "S-14"
+      ],
+      "first": {
+       "S-01": 3,
+       "S-14": 19
+      },
+      "has_verdict": true,
+      "cfg_oob": false,
+      "oob": [],
+      "viol_line": null,
+      "open": [
+       "command"
+      ],
+      "eot": 19
+     },
+     "stretch0": {
+      "spec": [],
+      "silent": [
+       "S-01",
+       "S-14"
+      ],
+      "first": {
+       "S-01": 3,
+       "S-14": 19
+      },
+      "has_verdict": true,
+      "cfg_oob": false,
+      "oob": [],
+      "viol_line": null,
+      "open": [
+       "command"
+      ],
+      "eot": 19
+     },
+     "skew0": {
+      "spec": [],
+      "silent": [
+       "S-01",
+       "S-14"
+      ],
+      "first": {
+       "S-01": 3,
+       "S-14": 19
+      },
+      "has_verdict": true,
+      "cfg_oob": false,
+      "oob": [],
+      "viol_line": null,
+      "open": [
+       "command"
+      ],
+      "eot": 19
+     },
+     "eot1": {
+      "spec": [
+       "REQ-08"
+      ],
+      "silent": [
+       "S-01"
+      ],
+      "first": {
+       "S-01": 3,
+       "REQ-08": 19
+      },
+      "has_verdict": true,
+      "cfg_oob": false,
+      "oob": [],
+      "viol_line": 19,
+      "open": [
+       "command"
+      ],
+      "eot": 19
+     },
+     "rxamb0": {
+      "spec": [],
+      "silent": [
+       "S-01",
+       "S-14"
+      ],
+      "first": {
+       "S-01": 3,
+       "S-14": 19
+      },
+      "has_verdict": true,
+      "cfg_oob": false,
+      "oob": [],
+      "viol_line": null,
+      "open": [
+       "command"
+      ],
+      "eot": 19
+     }
+    },
+    "baseline": {
+     "spec": [],
+     "replay": "ACCEPT"
+    },
+    "replay": {
+     "verdict": "REJECT",
+     "components": {
+      "scb": "REJECT",
+      "agent": "ACCEPT",
+      "spi_if": "ACCEPT",
+      "sva": "ACCEPT",
+      "tb_assert": "ACCEPT"
+     },
+     "n_items": 0,
+     "n_compared": 0,
+     "n_ignored": 0,
+     "sequence_order_ok": true,
+     "race_free": true,
+     "wiring_ok": true,
+     "regression_subslice": false,
+     "off_regression": [
+      "R1: LEN 0 != 3"
+     ],
+     "warnings": [],
+     "race": [],
+     "reports": [
+      "CHECKER_REPORT comp=scb cycle=19 sev=FATAL id=uvm_test_top.env.scoreboard file=spi_host_scoreboard.sv:580 msg=Didn't check all segments - expected 1 actual 0"
+     ]
+    }
+   }
+  },
+  "x10": {
+   "name": "c2_e_x10",
+   "top": "sp_conf_free",
+   "depth": 92,
+   "rtl": null,
+   "solver": "yices",
+   "defines": [
+    "CHECKER_EG",
+    "AS_ASSERT"
+   ],
+   "params": [
+    "MAX_CLKDIV=1",
+    "MAX_CSN=1",
+    "LENMASK=4'd3",
+    "MAX_NCMD=2",
+    "TGT=29"
+   ],
+   "checker_dir": "live",
+   "wall_s": 16.8,
+   "covers": {},
+   "mode": "bmc",
+   "expect": "pass,fail",
+   "undriven_clk_only": true,
+   "failed": [],
+   "fail_step": null,
+   "last_frame": 91,
+   "status": "PASS",
+   "attempts": 1
+  },
+  "x11": {
+   "name": "c2_e_x11",
+   "top": "sp_conf_free",
+   "depth": 92,
+   "rtl": null,
+   "solver": "yices",
+   "defines": [
+    "CHECKER_EG",
+    "AS_ASSERT"
+   ],
+   "params": [
+    "MAX_CLKDIV=1",
+    "MAX_CSN=1",
+    "LENMASK=4'd3",
+    "MAX_NCMD=2",
+    "TGT=30"
+   ],
+   "checker_dir": "live",
+   "wall_s": 303.8,
+   "covers": {},
+   "mode": "bmc",
+   "expect": "pass,fail",
+   "undriven_clk_only": true,
+   "failed": [],
+   "fail_step": null,
+   "last_frame": 65,
+   "status": "TIMEOUT",
+   "attempts": 1
+  }
+ },
+ "timeout_s": 300
+}

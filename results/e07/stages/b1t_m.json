@@ -1,0 +1,168 @@
+{
+ "stage": {
+  "name": "b1t_m",
+  "top": "sp_conf_rtl",
+  "ver": "master",
+  "rtl": "e07_ctl_trail_long_m",
+  "defines": [
+   "AS_ASSERT",
+   "X_SPECVIOL",
+   "X_SILENT",
+   "X_FEW"
+  ],
+  "params": [
+   "MAX_CLKDIV=0",
+   "MAX_CSN=0",
+   "LENMASK=4'd1",
+   "MAX_NCMD=1",
+   "MIN_RXLAG=8",
+   "MAX_RXLAG=9",
+   "END=92"
+  ],
+  "depth": 94,
+  "kind": "control",
+  "bounds": {
+   "clkdiv": 0,
+   "csn": 0,
+   "lenmask": 1,
+   "ncmd": 1,
+   "reg": false,
+   "p_end": 92
+  }
+ },
+ "runs": {
+  "main": {
+   "name": "b1t_m",
+   "top": "sp_conf_rtl",
+   "depth": 94,
+   "rtl": "e07_ctl_trail_long_m",
+   "solver": "yices",
+   "defines": [
+    "AS_ASSERT",
+    "X_SPECVIOL",
+    "X_SILENT",
+    "X_FEW"
+   ],
+   "params": [
+    "MAX_CLKDIV=0",
+    "MAX_CSN=0",
+    "LENMASK=4'd1",
+    "MAX_NCMD=1",
+    "MIN_RXLAG=8",
+    "MAX_RXLAG=9",
+    "END=92"
+   ],
+   "checker_dir": "live",
+   "wall_s": 330.4,
+   "covers": {},
+   "mode": "bmc",
+   "expect": "fail",
+   "undriven_clk_only": true,
+   "failed": [
+    "a_reject"
+   ],
+   "fail_step": 47,
+   "last_frame": 47,
+   "status": "FAIL",
+   "attempts": 1,
+   "witness": {
+    "cfg": {
+     "cpol": 0,
+     "cpha": 0,
+     "fullcyc": 0,
+     "csnlead": 0,
+     "csntrail": 0,
+     "csnidle": 0,
+     "clkdiv": 0,
+     "n_cmd": 1,
+     "len1": 0,
+     "dir1": 2,
+     "data1": 0,
+     "len2": 0,
+     "dir2": 2,
+     "data2": 0,
+     "tx1_at": 1,
+     "cmd1_gap": 2,
+     "cmd2_gap": 3,
+     "rx_lag": 8,
+     "rx_gap": 4,
+     "eot_gap": 17,
+     "dev_mode": 0,
+     "dev_bits": 12357877377504641024,
+     "txwm": 0,
+     "rxwm": 0,
+     "erren": 0,
+     "evten": 0,
+     "intren": 0,
+     "tx2_at": 6
+    },
+    "lines": 25,
+    "has_eot": false,
+    "resim_identical": true,
+    "port": {
+     "verdict": "REJECT",
+     "n_items": 1,
+     "n_compared": 1,
+     "n_ignored": 0,
+     "n_tx_bytes": 1,
+     "n_rx_bytes": 0,
+     "first_err_line": 22,
+     "errors": [
+      "csaat_trail"
+     ],
+     "cfg_oob": 0,
+     "scn_oob": 0,
+     "oob": [],
+     "race_id": 0,
+     "stall_seen": 0,
+     "err_id": 128
+    },
+    "oracle": {
+     "spec": [],
+     "silent": [
+      "S-01",
+      "S-04",
+      "S-10"
+     ],
+     "first": {
+      "S-01": 4,
+      "S-10": 5,
+      "S-04": 22
+     },
+     "has_verdict": true,
+     "cfg_oob": false,
+     "oob": [],
+     "viol_line": null,
+     "open": [],
+     "eot": 41
+    },
+    "replay": {
+     "verdict": "REJECT",
+     "components": {
+      "scb": "REJECT",
+      "agent": "ACCEPT",
+      "spi_if": "ACCEPT",
+      "sva": "ACCEPT",
+      "tb_assert": "ACCEPT"
+     },
+     "n_items": 1,
+     "n_compared": 1,
+     "n_ignored": 0,
+     "sequence_order_ok": true,
+     "race_free": true,
+     "wiring_ok": true,
+     "regression_subslice": false,
+     "off_regression": [
+      "R1: LEN 0 != 3"
+     ],
+     "warnings": [],
+     "race": [],
+     "reports": [
+      "CHECKER_REPORT comp=scb cycle=22 sev=FATAL id=uvm_test_top.env.scoreboard file=spi_host_scoreboard.sv:447 msg=CSB still low since last data sentThere's been 3 half SCK cycles (time, no ticks)"
+     ]
+    }
+   }
+  }
+ },
+ "wall_s": 416.9
+}

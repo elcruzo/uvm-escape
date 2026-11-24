@@ -1,0 +1,82 @@
+{
+ "master": {
+  "n": 60,
+  "engine_accept": 60,
+  "sva_reports_bound": 0,
+  "sva_control_traces": 60,
+  "sva_control_reports": 1143,
+  "sva_info": {
+   "sva_clk_changes": 65,
+   "sck_changes": 65
+  },
+  "timeunit_probe": {
+   "realtime_ps": 2178000,
+   "pkg_time": 2178
+  },
+  "perturbed": {
+   "late_launch_half": {
+    "n": 45,
+    "accept": 45,
+    "sva_reports_bound": 0
+   },
+   "oe_off_on_ones": {
+    "n": 52,
+    "accept": 52,
+    "sva_reports_bound": 0
+   },
+   "lead_long_12": {
+    "n": 60,
+    "accept": 60,
+    "sva_reports_bound": 0
+   }
+  },
+  "port_intended_sva_reject": 60,
+  "ps_build_reject": 31,
+  "ps_build_sites": {
+   "spi_host_scoreboard.sv:179": 31
+  },
+  "ps_reject_by_cpha": {
+   "0": 31,
+   "1": 0
+  },
+  "n_by_cpha": {
+   "0": 31,
+   "1": 29
+  },
+  "port_intended_lead_reject": 31,
+  "port_intended_agrees_ps": 60
+ },
+ "eg": {
+  "n": 60,
+  "engine_accept": 60,
+  "sva_reports_bound": 0,
+  "sva_control_traces": 40,
+  "sva_control_reports": 852,
+  "sva_info": {
+   "sva_clk_changes": 1,
+   "sck_changes": 130
+  },
+  "timeunit_probe": {
+   "realtime_ps": 2488000,
+   "pkg_time": 2488
+  },
+  "perturbed": {
+   "late_launch_half": {
+    "n": 47,
+    "accept": 47,
+    "sva_reports_bound": 0
+   },
+   "oe_off_on_ones": {
+    "n": 53,
+    "accept": 53,
+    "sva_reports_bound": 0
+   },
+   "lead_long_12": {
+    "n": 60,
+    "accept": 60,
+    "sva_reports_bound": 0
+   }
+  },
+  "port_intended_sva_reject": 40
+ }
+}
