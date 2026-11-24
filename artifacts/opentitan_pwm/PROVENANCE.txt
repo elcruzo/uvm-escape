@@ -15,3 +15,14 @@ earlgrey_1.0.0/
   arXiv:2611.26588 cites. Verified against the paper text (docs/PRIOR_ART_VERIFIED.md, C15, C16):
   the paper writes "(tag earlgrey_1.0.0)" in Sec. V-A and, in its reference [13], "release tag
   earlgrey_1.0.0, commit 5f6c2406". The designation "tag" is the paper's; upstream it is a branch.
+
+Correction (2026-11-24; docs/SELF_REVIEW_02.md, item 9)
+  Six files under master/ were unrendered templates: the first-day rendering substituted only
+  ${module_instance_name} and left ${nr_output_channels}, ${topname} and ${"##"} in place
+  (README.md, data/pwm.hjson, doc/interfaces.md, doc/registers.md, dv/README.md,
+  dv/pwm_sim_cfg.hjson). The differences were confined to those placeholders: the channel-count
+  default and width in pwm.hjson, the top name in generator command comments, and heading markers
+  in README.md; no behavioural text differed. The six files are now the output of OpenTitan's own
+  util/ipgen.py (topname=earlgrey, nr_output_channels=6), and every file under master/ that ipgen
+  produces is byte-identical to that output. The PWM oracle author read pwm.hjson and README.md
+  in their unrendered form; the affected lines carry no requirement.
