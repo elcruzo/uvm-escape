@@ -1,0 +1,2 @@
+eg_phase_ignored: base=eg, file=pwm_chan.sv
+Fault: PHASE_DELAY is ignored (phase delay 0).

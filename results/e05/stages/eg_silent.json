@@ -1,0 +1,82 @@
+[
+ {
+  "stage": "eg_silent_0",
+  "version": "eg",
+  "depth": 48,
+  "params": "SETTLE=24 MIN_ITEMS=0 MAX_DC_RESN=1",
+  "defines": [
+   "PLAIN_ONLY",
+   "ORACLE_EG",
+   "X_UNOBSERVED",
+   "X_BLINKX0",
+   "X_STARTWIN",
+   "X_PERIOD",
+   "X_COMPARED",
+   "X_RESETDC",
+   "X_DC0"
+  ],
+  "solver": "yices",
+  "models": "live",
+  "wall_s": 34,
+  "runner_rc": 0,
+  "yosys_warnings": 0,
+  "result": "reached",
+  "step": 33,
+  "exclusions": [
+   "X_UNOBSERVED",
+   "X_BLINKX0",
+   "X_STARTWIN",
+   "X_PERIOD",
+   "X_COMPARED",
+   "X_RESETDC",
+   "X_DC0"
+  ],
+  "witness": {
+   "trace": "results/e05/eg_silent_0_trace0.txt",
+   "status": "CONFIRMED",
+   "cls": "SILENT",
+   "tags": [
+    "SILENT"
+   ],
+   "oracle_spec": [
+    "REQ-03",
+    "REQ-04",
+    "REQ-05",
+    "REQ-06",
+    "REQ-09"
+   ],
+   "first_viol": 6,
+   "covering_item": null,
+   "replay": {
+    "verdict": "ACCEPT",
+    "n_items": 1,
+    "n_compared": 0,
+    "n_matched": 0,
+    "n_ignored": 0,
+    "n_checker_err": 0,
+    "completed": 1,
+    "reports": []
+   },
+   "vacuous": true,
+   "rtl_baseline_clean": true,
+   "cfg": {
+    "clk_div": 0,
+    "dc_resn": 1,
+    "en": 1,
+    "invert": 0,
+    "phase_delay": 15552,
+    "blink_en": 0,
+    "htbt_en": 0,
+    "dc_a": 31168,
+    "dc_b": 0,
+    "blink_x": 32768,
+    "blink_y": 0
+   },
+   "cfg_at": 5,
+   "pwm_en_at": 5,
+   "replay_mode": null,
+   "replay_with_duty_write": null
+  },
+  "chain_end": "class SILENT is not removed by an available exclusion"
+ }
+]

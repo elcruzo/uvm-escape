@@ -1,0 +1,12 @@
+[m_plain_0] reached step 35 26s -> CONFIRMED class=UNOBSERVED tags=['UNOBSERVED', 'IGNORED'] n_compared=2
+[m_plain_1] reached step 40 38s -> CONFIRMED class=IGNORED tags=['IGNORED'] n_compared=0
+[m_htbt_0] reached step 50 96s -> CONFIRMED class=RESYNC tags=['RESYNC'] n_compared=17
+[m_blink_0] reached step 50 100s -> CONFIRMED class=RESYNC tags=['RESYNC'] n_compared=17
+[m_plain_2] reached step 49 68s -> CONFIRMED class=FULLCYCLE tags=['FULLCYCLE'] n_compared=17
+[m_htbt_1] reached step 53 130s -> CONFIRMED class=COMPARED tags=['COMPARED'] n_compared=17
+[m_plain_3] reached step 50 109s -> CONFIRMED class=FIRSTACT tags=['FIRSTACT'] n_compared=15
+[m_blink_1] reached step 53 161s -> CONFIRMED class=COMPARED tags=['COMPARED'] n_compared=17
+[m_htbt_2] unreached (through step 55) 98s
+[m_real_0] reached step 35 34s -> CONFIRMED class=UNOBSERVED tags=['UNOBSERVED', 'IGNORED'] n_compared=7
+[m_blink_2] unreached (through step 55) 104s
+[m_real_1] reached step 43 65s -> CONFIRMED class=IGNORED tags=['IGNORED'] n_compared=10

@@ -1,0 +1,91 @@
+{
+ "summary": {
+  "oracle_params": {
+   "LAT": 1,
+   "EN_LAT": 0
+  },
+  "variant": "eg",
+  "order": "v1",
+  "n": 300,
+  "seed": 11,
+  "n_violating": 2,
+  "by_requirement": {
+   "REQ-06": 2,
+   "REQ-08": 2,
+   "REQ-09": 2,
+   "REQ-19": 2,
+   "REQ-21": 2,
+   "REQ-01": 1,
+   "REQ-03": 1
+  },
+  "runs_with_silent_default_deviation": {
+   "S-01": 137,
+   "S-02": 3,
+   "S-03": 2
+  },
+  "by_mode": {
+   "blink:ok": 70,
+   "htbt:ok": 70,
+   "htbt:viol": 2,
+   "plain:ok": 158
+  }
+ },
+ "failures": [
+  {
+   "cfg": {
+    "clk_div": 2,
+    "dc_resn": 3,
+    "en": 1,
+    "invert": 0,
+    "phase_delay": 0,
+    "dc_a": 65535,
+    "dc_b": 11884,
+    "blink_en": 1,
+    "htbt_en": 1,
+    "blink_x": 2,
+    "blink_y": 16383
+   },
+   "mode": "htbt",
+   "cntr_en_at": 8,
+   "en_wr_at": 5,
+   "n_cycles": 1980,
+   "reqs": [
+    "REQ-01",
+    "REQ-03",
+    "REQ-06",
+    "REQ-08",
+    "REQ-09",
+    "REQ-19",
+    "REQ-21"
+   ],
+   "first_cycle": 738
+  },
+  {
+   "cfg": {
+    "clk_div": 0,
+    "dc_resn": 2,
+    "en": 1,
+    "invert": 0,
+    "phase_delay": 56297,
+    "dc_a": 65535,
+    "dc_b": 12907,
+    "blink_en": 1,
+    "htbt_en": 1,
+    "blink_x": 0,
+    "blink_y": 16383
+   },
+   "mode": "htbt",
+   "cntr_en_at": 19,
+   "en_wr_at": 5,
+   "n_cycles": 380,
+   "reqs": [
+    "REQ-06",
+    "REQ-08",
+    "REQ-09",
+    "REQ-19",
+    "REQ-21"
+   ],
+   "first_cycle": 67
+  }
+ ]
+}

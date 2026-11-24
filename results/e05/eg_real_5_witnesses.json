@@ -1,0 +1,90 @@
+[
+ {
+  "trace": "results/e05/eg_real_5_trace0.txt",
+  "version": "eg",
+  "cycles": 39,
+  "cfg": {
+   "clk_div": 0,
+   "dc_resn": 0,
+   "en": 1,
+   "invert": 0,
+   "phase_delay": 32768,
+   "blink_en": 0,
+   "htbt_en": 0,
+   "dc_a": 8192,
+   "dc_b": 0,
+   "blink_x": 8192,
+   "blink_y": 65535
+  },
+  "oracle_spec": [
+   "REQ-03",
+   "REQ-09",
+   "REQ-10"
+  ],
+  "oracle_silent": [],
+  "first_viol": 13,
+  "oracle_sets": {
+   "doc": {
+    "reqs": [
+     "REQ-03",
+     "REQ-09",
+     "REQ-10",
+     "REQ-12",
+     "REQ-14"
+    ],
+    "first": 9,
+    "silent": []
+   },
+   "impl": {
+    "reqs": [
+     "REQ-03",
+     "REQ-09",
+     "REQ-10"
+    ],
+    "first": 13,
+    "silent": []
+   }
+  },
+  "py_checker_rejects": false,
+  "py_items": 12,
+  "py_compared": 0,
+  "py_actions": {
+   "ignored(start)": 2,
+   "ignored(filter)": 10
+  },
+  "cfg_at": 5,
+  "pwm_en_at": 5,
+  "covering_item": {
+   "index": 2,
+   "cycle": 13,
+   "action": "ignored(filter)",
+   "period": 2,
+   "active": 1,
+   "inactive": 1,
+   "phase": 0,
+   "exp_period": 2,
+   "exp_active": 0,
+   "exp_phase": 0
+  },
+  "tags": [
+   "DC0"
+  ],
+  "cls": "DC0",
+  "rtl_baseline_clean": true,
+  "rtl_baseline_reqs": [],
+  "replay": {
+   "verdict": "ACCEPT",
+   "n_items": 12,
+   "n_compared": 0,
+   "n_matched": 0,
+   "n_ignored": 0,
+   "n_checker_err": 0,
+   "completed": 1,
+   "reports": []
+  },
+  "vacuous": true,
+  "status": "CONFIRMED",
+  "sv_spec_viol": 1,
+  "sv_chk_err": 0
+ }
+]

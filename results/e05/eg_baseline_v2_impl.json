@@ -1,0 +1,146 @@
+{
+ "summary": {
+  "oracle_params": {
+   "LAT": 1,
+   "EN_LAT": 0
+  },
+  "variant": "eg",
+  "order": "v2",
+  "n": 300,
+  "seed": 11,
+  "n_violating": 4,
+  "by_requirement": {
+   "REQ-09": 4,
+   "REQ-06": 3,
+   "REQ-19": 3,
+   "REQ-21": 3,
+   "REQ-03": 2,
+   "REQ-13": 2,
+   "REQ-01": 1,
+   "REQ-08": 1,
+   "REQ-23": 1
+  },
+  "runs_with_silent_default_deviation": {
+   "S-04": 50,
+   "S-05": 50,
+   "S-02": 12,
+   "S-03": 3
+  },
+  "by_mode": {
+   "blink:ok": 69,
+   "htbt:ok": 78,
+   "htbt:viol": 4,
+   "plain:ok": 149
+  }
+ },
+ "failures": [
+  {
+   "cfg": {
+    "clk_div": 2,
+    "dc_resn": 3,
+    "en": 1,
+    "invert": 0,
+    "phase_delay": 0,
+    "dc_a": 65535,
+    "dc_b": 11884,
+    "blink_en": 1,
+    "htbt_en": 1,
+    "blink_x": 2,
+    "blink_y": 16383
+   },
+   "mode": "htbt",
+   "cntr_en_at": 8,
+   "en_wr_at": 146,
+   "n_cycles": 1980,
+   "reqs": [
+    "REQ-01",
+    "REQ-03",
+    "REQ-06",
+    "REQ-08",
+    "REQ-09",
+    "REQ-19",
+    "REQ-21"
+   ],
+   "first_cycle": 834
+  },
+  {
+   "cfg": {
+    "clk_div": 0,
+    "dc_resn": 1,
+    "en": 1,
+    "invert": 0,
+    "phase_delay": 0,
+    "dc_a": 20156,
+    "dc_b": 2013,
+    "blink_en": 1,
+    "htbt_en": 1,
+    "blink_x": 0,
+    "blink_y": 16383
+   },
+   "mode": "htbt",
+   "cntr_en_at": 11,
+   "en_wr_at": 25,
+   "n_cycles": 220,
+   "reqs": [
+    "REQ-03",
+    "REQ-06",
+    "REQ-09",
+    "REQ-19",
+    "REQ-21",
+    "REQ-23"
+   ],
+   "first_cycle": 36
+  },
+  {
+   "cfg": {
+    "clk_div": 0,
+    "dc_resn": 1,
+    "en": 1,
+    "invert": 1,
+    "phase_delay": 32767,
+    "dc_a": 65535,
+    "dc_b": 0,
+    "blink_en": 1,
+    "htbt_en": 1,
+    "blink_x": 3,
+    "blink_y": 8191
+   },
+   "mode": "htbt",
+   "cntr_en_at": 17,
+   "en_wr_at": 25,
+   "n_cycles": 220,
+   "reqs": [
+    "REQ-09",
+    "REQ-13",
+    "REQ-19",
+    "REQ-21"
+   ],
+   "first_cycle": 171
+  },
+  {
+   "cfg": {
+    "clk_div": 0,
+    "dc_resn": 4,
+    "en": 1,
+    "invert": 1,
+    "phase_delay": 64259,
+    "dc_a": 65535,
+    "dc_b": 32767,
+    "blink_en": 1,
+    "htbt_en": 1,
+    "blink_x": 0,
+    "blink_y": 51128
+   },
+   "mode": "htbt",
+   "cntr_en_at": 10,
+   "en_wr_at": 73,
+   "n_cycles": 1340,
+   "reqs": [
+    "REQ-06",
+    "REQ-09",
+    "REQ-13"
+   ],
+   "first_cycle": 106
+  }
+ ]
+}

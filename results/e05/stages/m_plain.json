@@ -1,0 +1,342 @@
+[
+ {
+  "stage": "m_plain_0",
+  "version": "master",
+  "depth": 60,
+  "params": "SETTLE=32 MIN_ITEMS=8 MAX_DC_RESN=1",
+  "defines": [
+   "PLAIN_ONLY",
+   "HONEST_START",
+   "X_RESETDC"
+  ],
+  "solver": "yices",
+  "models": "live",
+  "wall_s": 47,
+  "runner_rc": 0,
+  "yosys_warnings": 0,
+  "result": "reached",
+  "step": 35,
+  "exclusions": [],
+  "witness": {
+   "trace": "results/e05/m_plain_0_trace0.txt",
+   "status": "CONFIRMED",
+   "cls": "UNOBSERVED",
+   "tags": [
+    "UNOBSERVED",
+    "IGNORED"
+   ],
+   "oracle_spec": [
+    "REQ-06",
+    "REQ-08",
+    "REQ-12",
+    "REQ-14"
+   ],
+   "first_viol": 0,
+   "covering_item": {
+    "index": 0,
+    "cycle": 10,
+    "action": "ignored",
+    "period": 2,
+    "active": 1,
+    "inactive": 1,
+    "phase": 0,
+    "exp_period": 4,
+    "exp_active": 0,
+    "exp_phase": 4294967295
+   },
+   "replay": {
+    "verdict": "ACCEPT",
+    "n_items": 9,
+    "n_compared": 2,
+    "n_matched": 2,
+    "n_ignored": 7,
+    "n_checker_err": 0,
+    "completed": 1,
+    "reports": []
+   },
+   "vacuous": false,
+   "rtl_baseline_clean": true,
+   "cfg": {
+    "clk_div": 0,
+    "dc_resn": 1,
+    "en": 1,
+    "invert": 0,
+    "phase_delay": 16384,
+    "blink_en": 0,
+    "htbt_en": 0,
+    "dc_a": 48320,
+    "dc_b": 32767,
+    "blink_x": 0,
+    "blink_y": 0
+   },
+   "cfg_at": 7,
+   "pwm_en_at": 17,
+   "replay_mode": null,
+   "replay_with_duty_write": null
+  }
+ },
+ {
+  "stage": "m_plain_1",
+  "version": "master",
+  "depth": 60,
+  "params": "SETTLE=32 MIN_ITEMS=8 MAX_DC_RESN=1",
+  "defines": [
+   "PLAIN_ONLY",
+   "HONEST_START",
+   "X_RESETDC",
+   "X_UNOBSERVED"
+  ],
+  "solver": "yices",
+  "models": "live",
+  "wall_s": 56,
+  "runner_rc": 0,
+  "yosys_warnings": 0,
+  "result": "reached",
+  "step": 40,
+  "exclusions": [
+   "X_UNOBSERVED"
+  ],
+  "witness": {
+   "trace": "results/e05/m_plain_1_trace0.txt",
+   "status": "CONFIRMED",
+   "cls": "IGNORED",
+   "tags": [
+    "IGNORED"
+   ],
+   "oracle_spec": [
+    "REQ-12",
+    "REQ-14"
+   ],
+   "first_viol": 5,
+   "covering_item": {
+    "index": 0,
+    "cycle": 9,
+    "action": "ignored",
+    "period": 4,
+    "active": 0,
+    "inactive": 4,
+    "phase": 32768,
+    "exp_period": 4,
+    "exp_active": 0,
+    "exp_phase": 4294967295
+   },
+   "replay": {
+    "verdict": "ACCEPT",
+    "n_items": 8,
+    "n_compared": 0,
+    "n_matched": 0,
+    "n_ignored": 8,
+    "n_checker_err": 0,
+    "completed": 1,
+    "reports": []
+   },
+   "vacuous": true,
+   "rtl_baseline_clean": true,
+   "cfg": {
+    "clk_div": 0,
+    "dc_resn": 1,
+    "en": 1,
+    "invert": 0,
+    "phase_delay": 32768,
+    "blink_en": 0,
+    "htbt_en": 0,
+    "dc_a": 16383,
+    "dc_b": 32767,
+    "blink_x": 65535,
+    "blink_y": 65535
+   },
+   "cfg_at": 5,
+   "pwm_en_at": 24,
+   "replay_mode": null,
+   "replay_with_duty_write": null
+  }
+ },
+ {
+  "stage": "m_plain_2",
+  "version": "master",
+  "depth": 60,
+  "params": "SETTLE=32 MIN_ITEMS=8 MAX_DC_RESN=1",
+  "defines": [
+   "PLAIN_ONLY",
+   "HONEST_START",
+   "X_RESETDC",
+   "X_UNOBSERVED",
+   "X_IGNORED"
+  ],
+  "solver": "yices",
+  "models": "live",
+  "wall_s": 109,
+  "runner_rc": 0,
+  "yosys_warnings": 0,
+  "result": "reached",
+  "step": 49,
+  "exclusions": [
+   "X_UNOBSERVED",
+   "X_IGNORED"
+  ],
+  "witness": {
+   "trace": "results/e05/m_plain_2_trace0.txt",
+   "status": "CONFIRMED",
+   "cls": "FULLCYCLE",
+   "tags": [
+    "FULLCYCLE"
+   ],
+   "oracle_spec": [
+    "REQ-03",
+    "REQ-07"
+   ],
+   "first_viol": 14,
+   "covering_item": {
+    "index": 4,
+    "cycle": 15,
+    "action": "compared",
+    "period": 2,
+    "active": 1,
+    "inactive": 1,
+    "phase": 32768,
+    "exp_period": 2,
+    "exp_active": 1,
+    "exp_phase": 32768
+   },
+   "replay": {
+    "verdict": "ACCEPT",
+    "n_items": 21,
+    "n_compared": 17,
+    "n_matched": 17,
+    "n_ignored": 4,
+    "n_checker_err": 0,
+    "completed": 1,
+    "reports": []
+   },
+   "vacuous": false,
+   "rtl_baseline_clean": true,
+   "cfg": {
+    "clk_div": 0,
+    "dc_resn": 0,
+    "en": 1,
+    "invert": 0,
+    "phase_delay": 32768,
+    "blink_en": 0,
+    "htbt_en": 0,
+    "dc_a": 32768,
+    "dc_b": 16383,
+    "blink_x": 0,
+    "blink_y": 65535
+   },
+   "cfg_at": 5,
+   "pwm_en_at": 5,
+   "replay_mode": null,
+   "replay_with_duty_write": null
+  }
+ },
+ {
+  "stage": "m_plain_3",
+  "version": "master",
+  "depth": 60,
+  "params": "SETTLE=32 MIN_ITEMS=8 MAX_DC_RESN=1",
+  "defines": [
+   "PLAIN_ONLY",
+   "HONEST_START",
+   "X_RESETDC",
+   "X_UNOBSERVED",
+   "X_IGNORED",
+   "X_FULLCYCLE"
+  ],
+  "solver": "yices",
+  "models": "live",
+  "wall_s": 128,
+  "runner_rc": 0,
+  "yosys_warnings": 0,
+  "result": "reached",
+  "step": 50,
+  "exclusions": [
+   "X_UNOBSERVED",
+   "X_IGNORED",
+   "X_FULLCYCLE"
+  ],
+  "witness": {
+   "trace": "results/e05/m_plain_3_trace0.txt",
+   "status": "CONFIRMED",
+   "cls": "FIRSTACT",
+   "tags": [
+    "FIRSTACT"
+   ],
+   "oracle_spec": [
+    "REQ-03",
+    "REQ-06",
+    "REQ-07",
+    "REQ-09"
+   ],
+   "first_viol": 15,
+   "covering_item": {
+    "index": 4,
+    "cycle": 19,
+    "action": "compared",
+    "period": 2,
+    "active": 1,
+    "inactive": 1,
+    "phase": 0,
+    "exp_period": 2,
+    "exp_active": 1,
+    "exp_phase": 0
+   },
+   "replay": {
+    "verdict": "ACCEPT",
+    "n_items": 19,
+    "n_compared": 15,
+    "n_matched": 15,
+    "n_ignored": 4,
+    "n_checker_err": 0,
+    "completed": 1,
+    "reports": []
+   },
+   "vacuous": false,
+   "rtl_baseline_clean": true,
+   "cfg": {
+    "clk_div": 0,
+    "dc_resn": 0,
+    "en": 1,
+    "invert": 0,
+    "phase_delay": 7296,
+    "blink_en": 0,
+    "htbt_en": 0,
+    "dc_a": 32768,
+    "dc_b": 32767,
+    "blink_x": 16384,
+    "blink_y": 65535
+   },
+   "cfg_at": 5,
+   "pwm_en_at": 9,
+   "replay_mode": null,
+   "replay_with_duty_write": null
+  }
+ },
+ {
+  "stage": "m_plain_4",
+  "version": "master",
+  "depth": 60,
+  "params": "SETTLE=32 MIN_ITEMS=8 MAX_DC_RESN=1",
+  "defines": [
+   "PLAIN_ONLY",
+   "HONEST_START",
+   "X_RESETDC",
+   "X_UNOBSERVED",
+   "X_IGNORED",
+   "X_FULLCYCLE",
+   "X_FIRSTACT"
+  ],
+  "solver": "yices",
+  "models": "live",
+  "wall_s": 690,
+  "runner_rc": 0,
+  "yosys_warnings": 0,
+  "result": "unreached",
+  "unreached_through_step": 59,
+  "exclusions": [
+   "X_UNOBSERVED",
+   "X_IGNORED",
+   "X_FULLCYCLE",
+   "X_FIRSTACT"
+  ]
+ }
+]

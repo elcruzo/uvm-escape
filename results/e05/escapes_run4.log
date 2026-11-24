@@ -1,0 +1,64 @@
+[m_plain_0] reached step 35 47s -> CONFIRMED class=UNOBSERVED tags=['UNOBSERVED', 'IGNORED'] n_compared=2
+[m_plain_1] reached step 40 56s -> CONFIRMED class=IGNORED tags=['IGNORED'] n_compared=0
+[m_htbt_0] reached step 50 131s -> CONFIRMED class=RESYNC tags=['RESYNC'] n_compared=17
+[m_blink_0] reached step 50 146s -> CONFIRMED class=RESYNC tags=['RESYNC'] n_compared=17
+[m_plain_2] reached step 49 109s -> CONFIRMED class=FULLCYCLE tags=['FULLCYCLE'] n_compared=17
+[m_plain_3] reached step 50 128s -> CONFIRMED class=FIRSTACT tags=['FIRSTACT'] n_compared=15
+[m_htbt_1] unreached (through step 55) 253s
+[m_real_0] reached step 35 43s -> CONFIRMED class=UNOBSERVED tags=['UNOBSERVED', 'IGNORED'] n_compared=7
+[m_real_1] reached step 43 56s -> CONFIRMED class=IGNORED tags=['IGNORED'] n_compared=10
+[m_blink_1] unreached (through step 55) 368s
+[m_real_2] reached step 53 128s -> CONFIRMED class=FIRSTACT tags=['FIRSTACT'] n_compared=15
+[m_start_0] reached step 48 98s -> CONFIRMED class=START tags=['START', 'COMPARED'] n_compared=8
+[m_real_3] reached step 53 125s -> CONFIRMED class=FULLCYCLE tags=['FULLCYCLE'] n_compared=16
+[m_plain_4] unreached (through step 59) 690s
+[m_real_4] unreached (through step 59) 299s
+[eg_htbt_0] reached step 43 69s -> CONFIRMED class=SETTLEWIN tags=['SETTLEWIN'] n_compared=0
+[eg_htbt_1] unreached (through step 51) 88s
+[m_start_1] unreached (through step 59) 667s
+[eg_blink_cmp_0] reached step 43 272s -> CONFIRMED class=COMPARED tags=['COMPARED'] n_compared=1
+[m_silent_0] unreached (through step 51) 132s
+[m_resetdc_0] unreached (through step 51) 124s
+[eg_div1_0] unreached (through step 55) 270s
+[m_div1_0] unreached (through step 59) 472s
+eg_blink_0     reached   step=43      47s warn=0 cls=SETTLEWIN CONFIRMED ncmp=0 excl=X_UNOBSERVED X_BLINKX0 X_STARTWIN X_PERIOD X_COMPARED X_RESETDC X_DC0
+eg_blink_1     unreached step=51      54s warn=0 cls=None None ncmp=None excl=X_UNOBSERVED X_BLINKX0 X_STARTWIN X_PERIOD X_COMPARED X_RESETDC X_DC0 X_SETTLEWIN
+eg_blink_cmp_0 reached   step=43     272s warn=0 cls=COMPARED CONFIRMED ncmp=1 excl=X_UNOBSERVED X_BLINKX0 X_STARTWIN X_PERIOD X_RESETDC X_DC0 X_SETTLEWIN
+eg_div1_0      unreached step=55     270s warn=0 cls=None None ncmp=None excl=X_UNOBSERVED X_BLINKX0 X_STARTWIN X_PERIOD X_COMPARED X_RESETDC X_DC0
+eg_htbt_0      reached   step=43      69s warn=0 cls=SETTLEWIN CONFIRMED ncmp=0 excl=X_UNOBSERVED X_BLINKX0 X_STARTWIN X_PERIOD X_COMPARED X_RESETDC X_DC0
+eg_htbt_1      unreached step=51      88s warn=0 cls=None None ncmp=None excl=X_UNOBSERVED X_BLINKX0 X_STARTWIN X_PERIOD X_COMPARED X_RESETDC X_DC0 X_SETTLEWIN
+eg_plain_0     reached   step=27      45s warn=0 cls=UNOBSERVED CONFIRMED ncmp=2 excl=
+eg_plain_1     reached   step=32      46s warn=0 cls=BLINKX0 CONFIRMED ncmp=0 excl=X_UNOBSERVED
+eg_plain_2     reached   step=32     140s warn=0 cls=STARTWIN CONFIRMED ncmp=2 excl=X_UNOBSERVED X_BLINKX0
+eg_plain_3     reached   step=35     147s warn=0 cls=PERIOD CONFIRMED ncmp=5 excl=X_UNOBSERVED X_BLINKX0 X_STARTWIN
+eg_plain_4     reached   step=35     139s warn=0 cls=COMPARED CONFIRMED ncmp=1 excl=X_UNOBSERVED X_BLINKX0 X_STARTWIN X_PERIOD
+eg_plain_5     reached   step=35     115s warn=0 cls=RESETDC CONFIRMED ncmp=0 excl=X_UNOBSERVED X_BLINKX0 X_STARTWIN X_PERIOD X_COMPARED
+eg_plain_6     reached   step=37      84s warn=0 cls=DC0 CONFIRMED ncmp=0 excl=X_UNOBSERVED X_BLINKX0 X_STARTWIN X_PERIOD X_COMPARED X_RESETDC
+eg_plain_7     unreached step=55     761s warn=0 cls=None None ncmp=None excl=X_UNOBSERVED X_BLINKX0 X_STARTWIN X_PERIOD X_COMPARED X_RESETDC X_DC0
+eg_real_0      reached   step=27      42s warn=0 cls=UNOBSERVED CONFIRMED ncmp=0 excl=
+eg_real_1      reached   step=32      45s warn=0 cls=BLINKX0 CONFIRMED ncmp=0 excl=X_UNOBSERVED
+eg_real_2      reached   step=32     131s warn=0 cls=STARTWIN CONFIRMED ncmp=3 excl=X_UNOBSERVED X_BLINKX0
+eg_real_3      reached   step=39     181s warn=0 cls=PERIOD CONFIRMED ncmp=0 excl=X_UNOBSERVED X_BLINKX0 X_STARTWIN
+eg_real_4      reached   step=39     146s warn=0 cls=COMPARED CONFIRMED ncmp=2 excl=X_UNOBSERVED X_BLINKX0 X_STARTWIN X_PERIOD
+eg_real_5      reached   step=40     122s warn=0 cls=DC0 CONFIRMED ncmp=0 excl=X_UNOBSERVED X_BLINKX0 X_STARTWIN X_PERIOD X_COMPARED
+eg_real_6      unreached step=55     709s warn=0 cls=None None ncmp=None excl=X_UNOBSERVED X_BLINKX0 X_STARTWIN X_PERIOD X_COMPARED X_DC0
+eg_silent_0    reached   step=33      34s warn=0 cls=SILENT CONFIRMED ncmp=0 excl=X_UNOBSERVED X_BLINKX0 X_STARTWIN X_PERIOD X_COMPARED X_RESETDC X_DC0
+m_blink_0      reached   step=50     146s warn=0 cls=RESYNC CONFIRMED ncmp=17 excl=X_UNOBSERVED X_IGNORED X_FULLCYCLE X_FIRSTACT
+m_blink_1      unreached step=55     368s warn=0 cls=None None ncmp=None excl=X_UNOBSERVED X_IGNORED X_FULLCYCLE X_FIRSTACT X_RESYNC
+m_div1_0       unreached step=59     472s warn=0 cls=None None ncmp=None excl=X_UNOBSERVED X_IGNORED X_FULLCYCLE X_FIRSTACT
+m_htbt_0       reached   step=50     131s warn=0 cls=RESYNC CONFIRMED ncmp=17 excl=X_UNOBSERVED X_IGNORED X_FULLCYCLE X_FIRSTACT
+m_htbt_1       unreached step=55     253s warn=0 cls=None None ncmp=None excl=X_UNOBSERVED X_IGNORED X_FULLCYCLE X_FIRSTACT X_RESYNC
+m_plain_0      reached   step=35      47s warn=0 cls=UNOBSERVED CONFIRMED ncmp=2 excl=
+m_plain_1      reached   step=40      56s warn=0 cls=IGNORED CONFIRMED ncmp=0 excl=X_UNOBSERVED
+m_plain_2      reached   step=49     109s warn=0 cls=FULLCYCLE CONFIRMED ncmp=17 excl=X_UNOBSERVED X_IGNORED
+m_plain_3      reached   step=50     128s warn=0 cls=FIRSTACT CONFIRMED ncmp=15 excl=X_UNOBSERVED X_IGNORED X_FULLCYCLE
+m_plain_4      unreached step=59     690s warn=0 cls=None None ncmp=None excl=X_UNOBSERVED X_IGNORED X_FULLCYCLE X_FIRSTACT
+m_real_0       reached   step=35      43s warn=0 cls=UNOBSERVED CONFIRMED ncmp=7 excl=
+m_real_1       reached   step=43      56s warn=0 cls=IGNORED CONFIRMED ncmp=10 excl=X_UNOBSERVED
+m_real_2       reached   step=53     128s warn=0 cls=FIRSTACT CONFIRMED ncmp=15 excl=X_UNOBSERVED X_IGNORED
+m_real_3       reached   step=53     125s warn=0 cls=FULLCYCLE CONFIRMED ncmp=16 excl=X_UNOBSERVED X_IGNORED X_FIRSTACT
+m_real_4       unreached step=59     299s warn=0 cls=None None ncmp=None excl=X_UNOBSERVED X_IGNORED X_FIRSTACT X_FULLCYCLE
+m_resetdc_0    unreached step=51     124s warn=0 cls=None None ncmp=None excl=X_UNOBSERVED X_IGNORED X_FULLCYCLE X_FIRSTACT
+m_silent_0     unreached step=51     132s warn=0 cls=None None ncmp=None excl=X_UNOBSERVED X_IGNORED X_FULLCYCLE X_FIRSTACT
+m_start_0      reached   step=48      98s warn=0 cls=START CONFIRMED ncmp=8 excl=X_UNOBSERVED X_IGNORED X_FULLCYCLE X_FIRSTACT
+m_start_1      unreached step=59     667s warn=0 cls=None None ncmp=None excl=X_UNOBSERVED X_IGNORED X_FULLCYCLE X_FIRSTACT HONEST_START

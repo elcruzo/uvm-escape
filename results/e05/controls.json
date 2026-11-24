@@ -1,0 +1,92 @@
+[
+ {
+  "stage": "ctl_eg_period_live",
+  "version": "eg",
+  "depth": 44,
+  "params": "SETTLE=24 MIN_ITEMS=6 MAX_DC_RESN=1",
+  "defines": [
+   "PLAIN_ONLY",
+   "ORACLE_EG",
+   "X_UNOBSERVED",
+   "X_BLINKX0",
+   "X_RESETDC",
+   "REQ_PERIOD"
+  ],
+  "solver": "yices",
+  "models": "live",
+  "wall_s": 120,
+  "runner_rc": 0,
+  "yosys_warnings": 0,
+  "result": "reached",
+  "step": 35,
+  "expected": "reached",
+  "control_ok": true
+ },
+ {
+  "stage": "ctl_eg_period_nofilter",
+  "version": "eg",
+  "depth": 44,
+  "params": "SETTLE=24 MIN_ITEMS=6 MAX_DC_RESN=1",
+  "defines": [
+   "PLAIN_ONLY",
+   "ORACLE_EG",
+   "X_UNOBSERVED",
+   "X_BLINKX0",
+   "X_RESETDC",
+   "REQ_PERIOD"
+  ],
+  "solver": "yices",
+  "models": "build/formal/esc_control_models",
+  "wall_s": 230,
+  "runner_rc": 0,
+  "yosys_warnings": 0,
+  "result": "unreached",
+  "unreached_through_step": 43,
+  "expected": "unreached",
+  "control_ok": true
+ },
+ {
+  "stage": "ctl_m_ignored_live",
+  "version": "master",
+  "depth": 48,
+  "params": "SETTLE=32 MIN_ITEMS=8 MAX_DC_RESN=1",
+  "defines": [
+   "PLAIN_ONLY",
+   "HONEST_START",
+   "X_RESETDC",
+   "X_UNOBSERVED",
+   "REQ_IGNORED"
+  ],
+  "solver": "yices",
+  "models": "live",
+  "wall_s": 48,
+  "runner_rc": 0,
+  "yosys_warnings": 0,
+  "result": "reached",
+  "step": 40,
+  "expected": "reached",
+  "control_ok": true
+ },
+ {
+  "stage": "ctl_m_ignored_nowindow",
+  "version": "master",
+  "depth": 48,
+  "params": "SETTLE=32 MIN_ITEMS=8 MAX_DC_RESN=1",
+  "defines": [
+   "PLAIN_ONLY",
+   "HONEST_START",
+   "X_RESETDC",
+   "X_UNOBSERVED",
+   "REQ_IGNORED"
+  ],
+  "solver": "yices",
+  "models": "build/formal/esc_control_models",
+  "wall_s": 35,
+  "runner_rc": 0,
+  "yosys_warnings": 0,
+  "result": "unreached",
+  "unreached_through_step": 47,
+  "expected": "unreached",
+  "control_ok": true
+ }
+]

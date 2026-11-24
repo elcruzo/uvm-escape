@@ -1,0 +1,115 @@
+[
+ {
+  "stage": "m_start_0",
+  "version": "master",
+  "depth": 60,
+  "params": "SETTLE=32 MIN_ITEMS=8 MAX_DC_RESN=1",
+  "defines": [
+   "PLAIN_ONLY",
+   "X_RESETDC",
+   "X_UNOBSERVED",
+   "X_IGNORED",
+   "X_FULLCYCLE",
+   "X_FIRSTACT"
+  ],
+  "solver": "yices",
+  "models": "live",
+  "wall_s": 98,
+  "runner_rc": 0,
+  "yosys_warnings": 0,
+  "result": "reached",
+  "step": 48,
+  "exclusions": [
+   "X_UNOBSERVED",
+   "X_IGNORED",
+   "X_FULLCYCLE",
+   "X_FIRSTACT"
+  ],
+  "witness": {
+   "trace": "results/e05/m_start_0_trace0.txt",
+   "status": "CONFIRMED",
+   "cls": "START",
+   "tags": [
+    "START",
+    "COMPARED"
+   ],
+   "oracle_spec": [
+    "REQ-03",
+    "REQ-06",
+    "REQ-07",
+    "REQ-09"
+   ],
+   "first_viol": 13,
+   "covering_item": {
+    "index": 4,
+    "cycle": 16,
+    "action": "compared",
+    "period": 2,
+    "active": 1,
+    "inactive": 1,
+    "phase": 0,
+    "exp_period": 2,
+    "exp_active": 1,
+    "exp_phase": 0
+   },
+   "replay": {
+    "verdict": "ACCEPT",
+    "n_items": 12,
+    "n_compared": 8,
+    "n_matched": 8,
+    "n_ignored": 4,
+    "n_checker_err": 0,
+    "completed": 1,
+    "reports": []
+   },
+   "vacuous": false,
+   "rtl_baseline_clean": true,
+   "cfg": {
+    "clk_div": 0,
+    "dc_resn": 0,
+    "en": 1,
+    "invert": 0,
+    "phase_delay": 16384,
+    "blink_en": 0,
+    "htbt_en": 0,
+    "dc_a": 49151,
+    "dc_b": 32767,
+    "blink_x": 0,
+    "blink_y": 0
+   },
+   "cfg_at": 5,
+   "pwm_en_at": 5,
+   "replay_mode": null,
+   "replay_with_duty_write": null
+  }
+ },
+ {
+  "stage": "m_start_1",
+  "version": "master",
+  "depth": 60,
+  "params": "SETTLE=32 MIN_ITEMS=8 MAX_DC_RESN=1",
+  "defines": [
+   "PLAIN_ONLY",
+   "X_RESETDC",
+   "X_UNOBSERVED",
+   "X_IGNORED",
+   "X_FULLCYCLE",
+   "X_FIRSTACT",
+   "HONEST_START"
+  ],
+  "solver": "yices",
+  "models": "live",
+  "wall_s": 667,
+  "runner_rc": 0,
+  "yosys_warnings": 0,
+  "result": "unreached",
+  "unreached_through_step": 59,
+  "exclusions": [
+   "X_UNOBSERVED",
+   "X_IGNORED",
+   "X_FULLCYCLE",
+   "X_FIRSTACT",
+   "HONEST_START"
+  ]
+ }
+]

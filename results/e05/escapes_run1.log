@@ -1,0 +1,30 @@
+[m_plain_0] reached step 35 41s -> CONFIRMED class=UNOBSERVED tags=['UNOBSERVED', 'IGNORED'] n_compared=3
+[eg_real_0] reached step 27 42s -> CONFIRMED class=UNOBSERVED tags=['UNOBSERVED', 'BLINKX0', 'STARTWIN'] n_compared=0
+[eg_plain_0] reached step 27 45s -> CONFIRMED class=UNOBSERVED tags=['UNOBSERVED', 'STARTWIN'] n_compared=2
+[m_plain_1] reached step 40 42s -> CONFIRMED class=IGNORED tags=['IGNORED'] n_compared=12
+[eg_real_1] reached step 32 45s -> CONFIRMED class=BLINKX0 tags=['BLINKX0', 'STARTWIN'] n_compared=0
+[eg_plain_1] reached step 32 46s -> CONFIRMED class=BLINKX0 tags=['BLINKX0', 'STARTWIN'] n_compared=0
+[eg_real_2] reached step 32 131s -> CONFIRMED class=STARTWIN tags=['STARTWIN'] n_compared=3
+[eg_plain_2] reached step 32 140s -> CONFIRMED class=STARTWIN tags=['STARTWIN'] n_compared=2
+[m_plain_2] reached step 49 270s -> CONFIRMED class=FULLCYCLE tags=['FULLCYCLE'] n_compared=17
+[eg_plain_3] reached step 35 147s -> CONFIRMED class=PERIOD tags=['PERIOD'] n_compared=5
+[eg_real_3] reached step 39 181s -> CONFIRMED class=PERIOD tags=['PERIOD'] n_compared=0
+[eg_plain_4] reached step 35 139s -> CONFIRMED class=COMPARED tags=['COMPARED'] n_compared=1
+[eg_real_4] reached step 39 146s -> CONFIRMED class=COMPARED tags=['COMPARED'] n_compared=2
+[eg_plain_5] reached step 35 115s -> CONFIRMED class=RESETDC tags=['RESETDC', 'DC0'] n_compared=0
+[eg_real_5] reached step 40 122s -> CONFIRMED class=DC0 tags=['DC0'] n_compared=0
+[m_plain_3] reached step 53 333s -> CONFIRMED class=DISABLED_ACTIVE tags=['DISABLED_ACTIVE'] n_compared=17
+[eg_plain_6] reached step 37 84s -> CONFIRMED class=DC0 tags=['DC0'] n_compared=0
+[eg_real_6] unreached (through step 55) 709s
+[m_real_0] reached step 35 33s -> INCONSISTENT: real UVM classes: REJECT class=UNOBSERVED tags=['UNOBSERVED', 'IGNORED'] n_compared=1
+[m_plain_4] unreached (through step 59) 790s
+[eg_plain_7] unreached (through step 55) 761s
+[eg_blink_0] reached step 43 68s -> INCONSISTENT: unmodified RTL in this configuration is not or class=SETTLEWIN tags=['SETTLEWIN'] n_compared=0
+[eg_htbt_0] reached step 43 50s -> CONFIRMED class=SETTLEWIN tags=['SETTLEWIN'] n_compared=0
+[m_blink_0] reached step 50 65s -> CONFIRMED class=COMPARED tags=['COMPARED'] n_compared=17
+[m_htbt_0] reached step 50 63s -> CONFIRMED class=COMPARED tags=['COMPARED'] n_compared=17
+[eg_htbt_1] unreached (through step 51) 40s
+[m_htbt_1] unreached (through step 55) 43s
+[m_start_0] reached step 49 48s -> CONFIRMED class=START tags=['START', 'COMPARED'] n_compared=8
+[m_blink_1] unreached (through step 55) 79s
+[eg_silent_0] reached step 33 34s -> CONFIRMED class=SILENT tags=['SILENT'] n_compared=0

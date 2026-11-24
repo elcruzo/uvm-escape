@@ -1,0 +1,4 @@
+[ctl_eg_period_live] reached step=35 through=None expected reached -> OK 65s
+[ctl_eg_period_nofilter] reached step=36 through=None expected unreached -> FAILED 114s
+[ctl_m_ignored_live] reached step=40 through=None expected reached -> OK 48s
+[ctl_m_ignored_nowindow] unreached step=None through=47 expected unreached -> OK 35s

@@ -1,0 +1,86 @@
+[
+ {
+  "trace": "results/e05/eg_silent_0_trace0.txt",
+  "version": "eg",
+  "cycles": 32,
+  "cfg": {
+   "clk_div": 0,
+   "dc_resn": 1,
+   "en": 1,
+   "invert": 0,
+   "phase_delay": 15552,
+   "blink_en": 0,
+   "htbt_en": 0,
+   "dc_a": 31168,
+   "dc_b": 0,
+   "blink_x": 32768,
+   "blink_y": 0
+  },
+  "oracle_spec": [
+   "REQ-03",
+   "REQ-04",
+   "REQ-05",
+   "REQ-06",
+   "REQ-09"
+  ],
+  "oracle_silent": [],
+  "first_viol": 6,
+  "oracle_sets": {
+   "doc": {
+    "reqs": [
+     "REQ-03",
+     "REQ-04",
+     "REQ-05",
+     "REQ-06",
+     "REQ-09",
+     "REQ-12",
+     "REQ-14"
+    ],
+    "first": 5,
+    "silent": []
+   },
+   "impl": {
+    "reqs": [
+     "REQ-03",
+     "REQ-04",
+     "REQ-05",
+     "REQ-06",
+     "REQ-09"
+    ],
+    "first": 6,
+    "silent": [
+     "S-01"
+    ]
+   }
+  },
+  "py_checker_rejects": false,
+  "py_items": 1,
+  "py_compared": 0,
+  "py_actions": {
+   "ignored(start)": 1
+  },
+  "cfg_at": 5,
+  "pwm_en_at": 5,
+  "covering_item": null,
+  "tags": [
+   "SILENT"
+  ],
+  "cls": "SILENT",
+  "rtl_baseline_clean": true,
+  "rtl_baseline_reqs": [],
+  "replay": {
+   "verdict": "ACCEPT",
+   "n_items": 1,
+   "n_compared": 0,
+   "n_matched": 0,
+   "n_ignored": 0,
+   "n_checker_err": 0,
+   "completed": 1,
+   "reports": []
+  },
+  "vacuous": true,
+  "status": "CONFIRMED",
+  "sv_spec_viol": 1,
+  "sv_chk_err": 0
+ }
+]

@@ -1,0 +1,81 @@
+[
+ {
+  "trace": "results/e05/m_htbt_1_trace0.txt",
+  "version": "master",
+  "cycles": 52,
+  "cfg": {
+   "clk_div": 0,
+   "dc_resn": 0,
+   "en": 1,
+   "invert": 0,
+   "phase_delay": 49152,
+   "blink_en": 1,
+   "htbt_en": 1,
+   "dc_a": 32960,
+   "dc_b": 32832,
+   "blink_x": 0,
+   "blink_y": 52798
+  },
+  "oracle_spec": [
+   "REQ-12"
+  ],
+  "oracle_silent": [
+   "S-04",
+   "S-05"
+  ],
+  "first_viol": 18,
+  "oracle_sets": {
+   "doc": {
+    "reqs": [
+     "REQ-12"
+    ],
+    "first": 18,
+    "silent": [
+     "S-04",
+     "S-05"
+    ]
+   }
+  },
+  "py_checker_rejects": false,
+  "py_items": 21,
+  "py_compared": 17,
+  "py_actions": {
+   "ignored": 4,
+   "compared": 17
+  },
+  "cfg_at": 5,
+  "pwm_en_at": 18,
+  "covering_item": {
+   "index": 5,
+   "cycle": 20,
+   "action": "compared",
+   "period": 2,
+   "active": 1,
+   "inactive": 1,
+   "phase": 32768,
+   "exp_period": 2,
+   "exp_active": 1,
+   "exp_phase": 32768
+  },
+  "tags": [
+   "COMPARED"
+  ],
+  "cls": "COMPARED",
+  "rtl_baseline_clean": true,
+  "rtl_baseline_reqs": [],
+  "replay": {
+   "verdict": "ACCEPT",
+   "n_items": 21,
+   "n_compared": 17,
+   "n_matched": 17,
+   "n_ignored": 4,
+   "n_checker_err": 0,
+   "completed": 1,
+   "reports": []
+  },
+  "vacuous": false,
+  "status": "CONFIRMED",
+  "sv_spec_viol": 1,
+  "sv_chk_err": 0
+ }
+]

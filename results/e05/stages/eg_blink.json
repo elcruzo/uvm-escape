@@ -1,0 +1,127 @@
+[
+ {
+  "stage": "eg_blink_0",
+  "version": "eg",
+  "depth": 52,
+  "params": "SETTLE=32 MIN_ITEMS=8 MAX_DC_RESN=1 MAX_BLINKX=7 MAX_BLINKY=7",
+  "defines": [
+   "BLINK_ONLY",
+   "ORACLE_EG",
+   "X_UNOBSERVED",
+   "X_BLINKX0",
+   "X_STARTWIN",
+   "X_PERIOD",
+   "X_COMPARED",
+   "X_RESETDC",
+   "X_DC0"
+  ],
+  "solver": "yices",
+  "models": "live",
+  "wall_s": 47,
+  "runner_rc": 0,
+  "yosys_warnings": 0,
+  "result": "reached",
+  "step": 43,
+  "exclusions": [
+   "X_UNOBSERVED",
+   "X_BLINKX0",
+   "X_STARTWIN",
+   "X_PERIOD",
+   "X_COMPARED",
+   "X_RESETDC",
+   "X_DC0"
+  ],
+  "witness": {
+   "trace": "results/e05/eg_blink_0_trace0.txt",
+   "status": "CONFIRMED",
+   "cls": "SETTLEWIN",
+   "tags": [
+    "SETTLEWIN"
+   ],
+   "oracle_spec": [
+    "REQ-03",
+    "REQ-06",
+    "REQ-07",
+    "REQ-08",
+    "REQ-16"
+   ],
+   "first_viol": 8,
+   "covering_item": {
+    "index": 2,
+    "cycle": 11,
+    "action": "ignored(state_change)",
+    "period": 4,
+    "active": 1,
+    "inactive": 3,
+    "phase": 0,
+    "exp_period": 4,
+    "exp_active": 2,
+    "exp_phase": 0
+   },
+   "replay": {
+    "verdict": "ACCEPT",
+    "n_items": 14,
+    "n_compared": 0,
+    "n_matched": 0,
+    "n_ignored": 0,
+    "n_checker_err": 0,
+    "completed": 1,
+    "reports": []
+   },
+   "vacuous": true,
+   "rtl_baseline_clean": true,
+   "cfg": {
+    "clk_div": 0,
+    "dc_resn": 1,
+    "en": 1,
+    "invert": 0,
+    "phase_delay": 0,
+    "blink_en": 1,
+    "htbt_en": 0,
+    "dc_a": 49152,
+    "dc_b": 32768,
+    "blink_x": 2,
+    "blink_y": 7
+   },
+   "cfg_at": 5,
+   "pwm_en_at": 5,
+   "replay_mode": null,
+   "replay_with_duty_write": null
+  }
+ },
+ {
+  "stage": "eg_blink_1",
+  "version": "eg",
+  "depth": 52,
+  "params": "SETTLE=32 MIN_ITEMS=8 MAX_DC_RESN=1 MAX_BLINKX=7 MAX_BLINKY=7",
+  "defines": [
+   "BLINK_ONLY",
+   "ORACLE_EG",
+   "X_UNOBSERVED",
+   "X_BLINKX0",
+   "X_STARTWIN",
+   "X_PERIOD",
+   "X_COMPARED",
+   "X_RESETDC",
+   "X_DC0",
+   "X_SETTLEWIN"
+  ],
+  "solver": "yices",
+  "models": "live",
+  "wall_s": 54,
+  "runner_rc": 0,
+  "yosys_warnings": 0,
+  "result": "unreached",
+  "unreached_through_step": 51,
+  "exclusions": [
+   "X_UNOBSERVED",
+   "X_BLINKX0",
+   "X_STARTWIN",
+   "X_PERIOD",
+   "X_COMPARED",
+   "X_RESETDC",
+   "X_DC0",
+   "X_SETTLEWIN"
+  ]
+ }
+]

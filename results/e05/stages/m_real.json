@@ -1,0 +1,349 @@
+[
+ {
+  "stage": "m_real_0",
+  "version": "master",
+  "depth": 60,
+  "params": "SETTLE=32 MIN_ITEMS=8 MAX_DC_RESN=1 MIN_SKEW=3 MAX_SKEW=4",
+  "defines": [
+   "PLAIN_ONLY",
+   "HONEST_START",
+   "X_RESETDC",
+   "EN_AFTER_CNTR"
+  ],
+  "solver": "yices",
+  "models": "live",
+  "wall_s": 43,
+  "runner_rc": 0,
+  "yosys_warnings": 0,
+  "result": "reached",
+  "step": 35,
+  "exclusions": [],
+  "witness": {
+   "trace": "results/e05/m_real_0_trace0.txt",
+   "status": "CONFIRMED",
+   "cls": "UNOBSERVED",
+   "tags": [
+    "UNOBSERVED",
+    "IGNORED"
+   ],
+   "oracle_spec": [
+    "REQ-12",
+    "REQ-14"
+   ],
+   "first_viol": 0,
+   "covering_item": {
+    "index": 0,
+    "cycle": 13,
+    "action": "ignored",
+    "period": 2,
+    "active": 0,
+    "inactive": 2,
+    "phase": 4294967295,
+    "exp_period": 2,
+    "exp_active": 0,
+    "exp_phase": 4294967295
+   },
+   "replay": {
+    "verdict": "ACCEPT",
+    "n_items": 11,
+    "n_compared": 7,
+    "n_matched": 7,
+    "n_ignored": 4,
+    "n_checker_err": 0,
+    "completed": 1,
+    "reports": []
+   },
+   "vacuous": false,
+   "rtl_baseline_clean": true,
+   "cfg": {
+    "clk_div": 0,
+    "dc_resn": 0,
+    "en": 1,
+    "invert": 0,
+    "phase_delay": 0,
+    "blink_en": 0,
+    "htbt_en": 0,
+    "dc_a": 32768,
+    "dc_b": 0,
+    "blink_x": 0,
+    "blink_y": 0
+   },
+   "cfg_at": 6,
+   "pwm_en_at": 34,
+   "replay_mode": null,
+   "replay_with_duty_write": null
+  }
+ },
+ {
+  "stage": "m_real_1",
+  "version": "master",
+  "depth": 60,
+  "params": "SETTLE=32 MIN_ITEMS=8 MAX_DC_RESN=1 MIN_SKEW=3 MAX_SKEW=4",
+  "defines": [
+   "PLAIN_ONLY",
+   "HONEST_START",
+   "X_RESETDC",
+   "EN_AFTER_CNTR",
+   "X_UNOBSERVED"
+  ],
+  "solver": "yices",
+  "models": "live",
+  "wall_s": 56,
+  "runner_rc": 0,
+  "yosys_warnings": 0,
+  "result": "reached",
+  "step": 43,
+  "exclusions": [
+   "X_UNOBSERVED"
+  ],
+  "witness": {
+   "trace": "results/e05/m_real_1_trace0.txt",
+   "status": "CONFIRMED",
+   "cls": "IGNORED",
+   "tags": [
+    "IGNORED"
+   ],
+   "oracle_spec": [
+    "REQ-03",
+    "REQ-07",
+    "REQ-12",
+    "REQ-14"
+   ],
+   "first_viol": 8,
+   "covering_item": {
+    "index": 0,
+    "cycle": 10,
+    "action": "ignored",
+    "period": 2,
+    "active": 1,
+    "inactive": 1,
+    "phase": 0,
+    "exp_period": 2,
+    "exp_active": 0,
+    "exp_phase": 4294967295
+   },
+   "replay": {
+    "verdict": "ACCEPT",
+    "n_items": 17,
+    "n_compared": 10,
+    "n_matched": 10,
+    "n_ignored": 7,
+    "n_checker_err": 0,
+    "completed": 1,
+    "reports": []
+   },
+   "vacuous": false,
+   "rtl_baseline_clean": true,
+   "cfg": {
+    "clk_div": 0,
+    "dc_resn": 0,
+    "en": 1,
+    "invert": 0,
+    "phase_delay": 32768,
+    "blink_en": 0,
+    "htbt_en": 0,
+    "dc_a": 32768,
+    "dc_b": 32767,
+    "blink_x": 65535,
+    "blink_y": 65535
+   },
+   "cfg_at": 5,
+   "pwm_en_at": 16,
+   "replay_mode": null,
+   "replay_with_duty_write": null
+  }
+ },
+ {
+  "stage": "m_real_2",
+  "version": "master",
+  "depth": 60,
+  "params": "SETTLE=32 MIN_ITEMS=8 MAX_DC_RESN=1 MIN_SKEW=3 MAX_SKEW=4",
+  "defines": [
+   "PLAIN_ONLY",
+   "HONEST_START",
+   "X_RESETDC",
+   "EN_AFTER_CNTR",
+   "X_UNOBSERVED",
+   "X_IGNORED"
+  ],
+  "solver": "yices",
+  "models": "live",
+  "wall_s": 128,
+  "runner_rc": 0,
+  "yosys_warnings": 0,
+  "result": "reached",
+  "step": 53,
+  "exclusions": [
+   "X_UNOBSERVED",
+   "X_IGNORED"
+  ],
+  "witness": {
+   "trace": "results/e05/m_real_2_trace0.txt",
+   "status": "CONFIRMED",
+   "cls": "FIRSTACT",
+   "tags": [
+    "FIRSTACT"
+   ],
+   "oracle_spec": [
+    "REQ-03",
+    "REQ-06",
+    "REQ-07",
+    "REQ-09"
+   ],
+   "first_viol": 18,
+   "covering_item": {
+    "index": 4,
+    "cycle": 22,
+    "action": "compared",
+    "period": 2,
+    "active": 1,
+    "inactive": 1,
+    "phase": 0,
+    "exp_period": 2,
+    "exp_active": 1,
+    "exp_phase": 0
+   },
+   "replay": {
+    "verdict": "ACCEPT",
+    "n_items": 19,
+    "n_compared": 15,
+    "n_matched": 15,
+    "n_ignored": 4,
+    "n_checker_err": 0,
+    "completed": 1,
+    "reports": []
+   },
+   "vacuous": false,
+   "rtl_baseline_clean": true,
+   "cfg": {
+    "clk_div": 0,
+    "dc_resn": 0,
+    "en": 1,
+    "invert": 0,
+    "phase_delay": 64,
+    "blink_en": 0,
+    "htbt_en": 0,
+    "dc_a": 32768,
+    "dc_b": 32768,
+    "blink_x": 0,
+    "blink_y": 32763
+   },
+   "cfg_at": 5,
+   "pwm_en_at": 11,
+   "replay_mode": null,
+   "replay_with_duty_write": null
+  }
+ },
+ {
+  "stage": "m_real_3",
+  "version": "master",
+  "depth": 60,
+  "params": "SETTLE=32 MIN_ITEMS=8 MAX_DC_RESN=1 MIN_SKEW=3 MAX_SKEW=4",
+  "defines": [
+   "PLAIN_ONLY",
+   "HONEST_START",
+   "X_RESETDC",
+   "EN_AFTER_CNTR",
+   "X_UNOBSERVED",
+   "X_IGNORED",
+   "X_FIRSTACT"
+  ],
+  "solver": "yices",
+  "models": "live",
+  "wall_s": 125,
+  "runner_rc": 0,
+  "yosys_warnings": 0,
+  "result": "reached",
+  "step": 53,
+  "exclusions": [
+   "X_UNOBSERVED",
+   "X_IGNORED",
+   "X_FIRSTACT"
+  ],
+  "witness": {
+   "trace": "results/e05/m_real_3_trace0.txt",
+   "status": "CONFIRMED",
+   "cls": "FULLCYCLE",
+   "tags": [
+    "FULLCYCLE"
+   ],
+   "oracle_spec": [
+    "REQ-03",
+    "REQ-06",
+    "REQ-07",
+    "REQ-09"
+   ],
+   "first_viol": 18,
+   "covering_item": {
+    "index": 4,
+    "cycle": 19,
+    "action": "compared",
+    "period": 2,
+    "active": 1,
+    "inactive": 1,
+    "phase": 32768,
+    "exp_period": 2,
+    "exp_active": 1,
+    "exp_phase": 32768
+   },
+   "replay": {
+    "verdict": "ACCEPT",
+    "n_items": 20,
+    "n_compared": 16,
+    "n_matched": 16,
+    "n_ignored": 4,
+    "n_checker_err": 0,
+    "completed": 1,
+    "reports": []
+   },
+   "vacuous": false,
+   "rtl_baseline_clean": true,
+   "cfg": {
+    "clk_div": 0,
+    "dc_resn": 0,
+    "en": 1,
+    "invert": 0,
+    "phase_delay": 32768,
+    "blink_en": 0,
+    "htbt_en": 0,
+    "dc_a": 65535,
+    "dc_b": 65535,
+    "blink_x": 65535,
+    "blink_y": 0
+   },
+   "cfg_at": 5,
+   "pwm_en_at": 5,
+   "replay_mode": null,
+   "replay_with_duty_write": null
+  }
+ },
+ {
+  "stage": "m_real_4",
+  "version": "master",
+  "depth": 60,
+  "params": "SETTLE=32 MIN_ITEMS=8 MAX_DC_RESN=1 MIN_SKEW=3 MAX_SKEW=4",
+  "defines": [
+   "PLAIN_ONLY",
+   "HONEST_START",
+   "X_RESETDC",
+   "EN_AFTER_CNTR",
+   "X_UNOBSERVED",
+   "X_IGNORED",
+   "X_FIRSTACT",
+   "X_FULLCYCLE"
+  ],
+  "solver": "yices",
+  "models": "live",
+  "wall_s": 299,
+  "runner_rc": 0,
+  "yosys_warnings": 0,
+  "result": "unreached",
+  "unreached_through_step": 59,
+  "exclusions": [
+   "X_UNOBSERVED",
+   "X_IGNORED",
+   "X_FIRSTACT",
+   "X_FULLCYCLE"
+  ]
+ }
+]

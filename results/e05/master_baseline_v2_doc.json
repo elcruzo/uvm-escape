@@ -1,0 +1,23 @@
+{
+ "summary": {
+  "oracle_params": {},
+  "variant": "master",
+  "order": "v2",
+  "n": 300,
+  "seed": 11,
+  "n_violating": 0,
+  "by_requirement": {},
+  "runs_with_silent_default_deviation": {
+   "S-04": 38,
+   "S-05": 38,
+   "S-02": 5,
+   "S-03": 3
+  },
+  "by_mode": {
+   "blink:ok": 69,
+   "htbt:ok": 82,
+   "plain:ok": 149
+  }
+ },
+ "failures": []
+}

@@ -1,0 +1,35 @@
+[
+ {
+  "stage": "eg_div1_0",
+  "version": "eg",
+  "depth": 56,
+  "params": "SETTLE=32 MIN_ITEMS=8 MAX_DC_RESN=1 MAX_CLK_DIV=1 MAX_DC_RESN=0",
+  "defines": [
+   "PLAIN_ONLY",
+   "ORACLE_EG",
+   "X_UNOBSERVED",
+   "X_BLINKX0",
+   "X_STARTWIN",
+   "X_PERIOD",
+   "X_COMPARED",
+   "X_RESETDC",
+   "X_DC0"
+  ],
+  "solver": "yices",
+  "models": "live",
+  "wall_s": 270,
+  "runner_rc": 0,
+  "yosys_warnings": 0,
+  "result": "unreached",
+  "unreached_through_step": 55,
+  "exclusions": [
+   "X_UNOBSERVED",
+   "X_BLINKX0",
+   "X_STARTWIN",
+   "X_PERIOD",
+   "X_COMPARED",
+   "X_RESETDC",
+   "X_DC0"
+  ]
+ }
+]
