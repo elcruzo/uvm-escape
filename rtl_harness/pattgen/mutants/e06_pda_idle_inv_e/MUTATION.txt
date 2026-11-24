@@ -1,0 +1,4 @@
+class: E4
+pda shows the inverted inactive level whenever the channel is not sending
+base: artifacts/opentitan_pattgen/earlgrey_1.0.0/rtl/pattgen_chan.sv
+s/: inactive_level_pda_q;/: ~inactive_level_pda_q;/

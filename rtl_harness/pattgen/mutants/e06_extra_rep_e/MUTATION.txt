@@ -1,0 +1,4 @@
+class: E3
+the pattern is sent REPS+2 times
+base: artifacts/opentitan_pattgen/earlgrey_1.0.0/rtl/pattgen_chan.sv
+s/\(rep_cnt_q == reps_q\)/(rep_cnt_q == reps_q + 10'h1)/

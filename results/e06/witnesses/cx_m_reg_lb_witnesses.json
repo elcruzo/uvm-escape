@@ -1,0 +1,195 @@
+[
+ {
+  "witness": "trace0.vcd",
+  "covers": [
+   "c_clean"
+  ],
+  "cover_steps": {
+   "c_clean": 14
+  },
+  "cfg": {
+   "prediv": 0,
+   "len": 0,
+   "reps": 0,
+   "data": 1,
+   "polarity": 1,
+   "inact_pcl": 0,
+   "inact_pda": 0
+  },
+  "lines": 12,
+  "en_at": 1,
+  "events": {
+   "cfg_upd": [],
+   "en_tl": [
+    1
+   ],
+   "rd0_seen": [],
+   "done_seen": [
+    6
+   ],
+   "dis_tl": [
+    9
+   ],
+   "done_clr": [
+    10
+   ],
+   "eot": [
+    11
+   ]
+  },
+  "agent_at": null,
+  "python_port": {
+   "rejects": false,
+   "n_compared": 1,
+   "n_items": 1,
+   "oob": false
+  },
+  "oracle_default": {
+   "spec": [],
+   "silent": [],
+   "first": null,
+   "oob": false,
+   "late": false,
+   "done_missing": false,
+   "silent_net": []
+  },
+  "oracle_lat_bound": {
+   "spec": [],
+   "silent": [],
+   "first": null,
+   "oob": false,
+   "late": false,
+   "done_missing": false
+  },
+  "uvm_verdict": "ACCEPT",
+  "uvm_n_items": 1,
+  "uvm_n_compared": 1,
+  "uvm_items": [
+   {
+    "idx": 0,
+    "cycle": 6,
+    "n_bits": 1,
+    "bits": "1"
+   }
+  ],
+  "uvm_reports": [],
+  "sequence_order_ok": true,
+  "replay_warnings": [],
+  "replay_writes": {
+   "pre": "ie+size+prediv+data0+data1+ctrl+agent",
+   "1": "en",
+   "6": "rd1+cd1",
+   "9": "dis",
+   "10": "cd0"
+  },
+  "cfg_schedule": "pre",
+  "race_lines": [],
+  "race_dependent": false,
+  "baseline_spec": [],
+  "baseline_spec_lat_bound": [],
+  "kind": "CONTROL WITNESS",
+  "trace_file": "cx_m_reg_lb_trace0.txt"
+ },
+ {
+  "witness": "trace1.vcd",
+  "covers": [
+   "c_few"
+  ],
+  "cover_steps": {
+   "c_few": 29
+  },
+  "cfg": {
+   "prediv": 1,
+   "len": 0,
+   "reps": 0,
+   "data": 4294967297,
+   "polarity": 1,
+   "inact_pcl": 0,
+   "inact_pda": 0
+  },
+  "lines": 29,
+  "en_at": 1,
+  "events": {
+   "cfg_upd": [],
+   "en_tl": [
+    1
+   ],
+   "rd0_seen": [],
+   "done_seen": [
+    20
+   ],
+   "dis_tl": [
+    24
+   ],
+   "done_clr": [
+    26
+   ],
+   "eot": [
+    28
+   ]
+  },
+  "agent_at": null,
+  "python_port": {
+   "rejects": true,
+   "n_compared": 1,
+   "n_items": 1,
+   "oob": false
+  },
+  "oracle_default": {
+   "spec": [
+    "REQ-01",
+    "REQ-02",
+    "REQ-10"
+   ],
+   "silent": [],
+   "first": 2,
+   "oob": false,
+   "late": false,
+   "done_missing": false,
+   "silent_net": []
+  },
+  "oracle_lat_bound": {
+   "spec": [
+    "REQ-01",
+    "REQ-02",
+    "REQ-10"
+   ],
+   "silent": [],
+   "first": 2,
+   "oob": false,
+   "late": false,
+   "done_missing": false
+  },
+  "uvm_verdict": "REJECT",
+  "uvm_n_items": 1,
+  "uvm_n_compared": 1,
+  "uvm_items": [
+   {
+    "idx": 0,
+    "cycle": 20,
+    "n_bits": 1,
+    "bits": "0"
+   }
+  ],
+  "uvm_reports": [
+   "CHECKER_REPORT cycle=20 sev=ERROR id=uvm_test_top.env.scoreboard file=pattgen_scoreboard.sv:260 msg=--> channel 0 item mismatch! --> EXP: -------------------------------------- Name      Type             Size  Value -------------------------------------- exp_item  pattgen_item     -     @809    data_q  queue(integral)  1     -         [0]   integral         1     'h1   -------------------------------------- --> DUT: -------------------------------------- Name      Type             Size  Value -------------------------------------- dut_item  pattgen_item     -     @757    data_q  queue(integral)  1     -         [0]   integral         1     'h0   -------------------------------------- "
+  ],
+  "sequence_order_ok": true,
+  "replay_warnings": [],
+  "replay_writes": {
+   "pre": "ie+size+prediv+data0+data1+ctrl+agent",
+   "1": "en",
+   "20": "rd1+cd1",
+   "21": "clr",
+   "24": "dis",
+   "26": "cd0"
+  },
+  "cfg_schedule": "pre",
+  "race_lines": [],
+  "race_dependent": false,
+  "baseline_spec": [],
+  "baseline_spec_lat_bound": [],
+  "kind": "CONTROL WITNESS",
+  "trace_file": "cx_m_reg_lb_trace1.txt"
+ }
+]

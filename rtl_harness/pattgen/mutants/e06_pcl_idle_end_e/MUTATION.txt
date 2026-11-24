@@ -1,0 +1,4 @@
+class: E3
+pcl shows the inverted inactive level after completion
+base: artifacts/opentitan_pattgen/earlgrey_1.0.0/rtl/pattgen_chan.sv
+s/: inactive_level_pcl_q;/: (complete_q ? ~inactive_level_pcl_q : inactive_level_pcl_q);/

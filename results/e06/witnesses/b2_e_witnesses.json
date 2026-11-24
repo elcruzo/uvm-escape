@@ -1,0 +1,113 @@
+[
+ {
+  "witness": "trace0.vcd",
+  "covers": [
+   "c_vac"
+  ],
+  "cover_steps": {
+   "c_vac": 25
+  },
+  "cfg": {
+   "prediv": 0,
+   "len": 0,
+   "reps": 0,
+   "data": 30,
+   "polarity": 0,
+   "inact_pcl": 0,
+   "inact_pda": 0
+  },
+  "lines": 24,
+  "en_at": 13,
+  "events": {
+   "cfg_upd": [
+    10
+   ],
+   "en_tl": [
+    13
+   ],
+   "rd0_seen": [],
+   "done_seen": [
+    18
+   ],
+   "dis_tl": [
+    21
+   ],
+   "done_clr": [
+    22
+   ],
+   "eot": [
+    23
+   ]
+  },
+  "agent_at": 10,
+  "python_port": {
+   "rejects": false,
+   "n_compared": 1,
+   "n_items": 1,
+   "oob": false
+  },
+  "oracle_default": {
+   "spec": [],
+   "silent": [
+    "S-06",
+    "S-07"
+   ],
+   "first": null,
+   "oob": false,
+   "late": false,
+   "done_missing": false,
+   "silent_net": []
+  },
+  "oracle_lat_bound": {
+   "spec": [],
+   "silent": [
+    "S-06",
+    "S-07"
+   ],
+   "first": null,
+   "oob": false,
+   "late": false,
+   "done_missing": false
+  },
+  "uvm_verdict": "ACCEPT",
+  "uvm_n_items": 1,
+  "uvm_n_compared": 1,
+  "uvm_items": [
+   {
+    "idx": 0,
+    "cycle": 18,
+    "n_bits": 1,
+    "bits": "0"
+   }
+  ],
+  "uvm_reports": [],
+  "sequence_order_ok": true,
+  "replay_warnings": [],
+  "replay_writes": {
+   "1": "ie",
+   "3": "size",
+   "5": "prediv",
+   "7": "data0",
+   "9": "data1",
+   "10": "agent",
+   "11": "ctrl",
+   "13": "en",
+   "18": "rd1+cd1",
+   "19": "clr",
+   "21": "dis",
+   "22": "cd0"
+  },
+  "cfg_schedule": "wrapper",
+  "race_lines": [],
+  "race_dependent": false,
+  "sched": {
+   "en_at": 13,
+   "clr_lag": 3,
+   "dis_lag": 5
+  },
+  "rtl_variant": "eg",
+  "rtl_resimulation_identical": true,
+  "kind": "VACUITY WITNESS",
+  "trace_file": "b2_e_trace0.txt"
+ }
+]

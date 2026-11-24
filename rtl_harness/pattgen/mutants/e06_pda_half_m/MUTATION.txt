@@ -1,0 +1,4 @@
+class: E2
+pda is inverted during the half period before the sampling edge
+base: artifacts/opentitan_pattgen/master/rtl/pattgen_chan.sv
+s/pda_o <= active \? data_q\[bit_cnt_q\]/pda_o <= active ? (pcl_int_q ? data_q[bit_cnt_q] : ~data_q[bit_cnt_q])/

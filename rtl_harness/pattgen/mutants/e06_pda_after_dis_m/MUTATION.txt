@@ -1,0 +1,9 @@
+class: E7
+pda shows the inverted inactive level after the channel has been disabled
+base: artifacts/opentitan_pattgen/master/rtl/pattgen_chan.sv
+s/  logic        active, active_d, active_q;/  logic        active, active_d, active_q;
+  logic        e06_seen_q;
+  always_ff @(posedge clk_i or negedge rst_ni) begin
+    if (!rst_ni) e06_seen_q <= 1'b0; else if (ctrl_i.enable) e06_seen_q <= 1'b1;
+  end/
+s/: inactive_level_pda_q;/: (inactive_level_pda_q ^ (e06_seen_q & ~enable));/

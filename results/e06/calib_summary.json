@@ -1,0 +1,482 @@
+{
+ "master_reg": {
+  "n": 300,
+  "seed": 6,
+  "wall_s": 43.0,
+  "n_no_clear": 95,
+  "silent_no_clear": [],
+  "silent_no_clear_settle14": [],
+  "n_silent_no_clear_settle14": 0,
+  "default": {
+   "spec_viol": 0,
+   "silent_viol": 205,
+   "cfg_oob": 0,
+   "done_missing": 0,
+   "spec_ids": [],
+   "silent_ids": [
+    "S-06",
+    "S-07"
+   ]
+  },
+  "lat_bound": {
+   "spec_viol": 0,
+   "silent_viol": 205,
+   "cfg_oob": 0,
+   "done_missing": 0,
+   "spec_ids": [],
+   "silent_ids": [
+    "S-06",
+    "S-07"
+   ]
+  },
+  "strict": {
+   "spec_viol": 205,
+   "silent_viol": 0,
+   "cfg_oob": 0,
+   "done_missing": 0,
+   "spec_ids": [
+    "REQ-14"
+   ],
+   "silent_ids": []
+  },
+  "settle14": {
+   "spec_viol": 0,
+   "silent_viol": 205,
+   "cfg_oob": 0,
+   "done_missing": 0,
+   "spec_ids": [],
+   "silent_ids": [
+    "S-06",
+    "S-07"
+   ]
+  },
+  "other_doc": {
+   "spec_viol": 0,
+   "silent_viol": 205,
+   "cfg_oob": 0,
+   "done_missing": 0,
+   "spec_ids": [],
+   "silent_ids": [
+    "S-06",
+    "S-07"
+   ]
+  }
+ },
+ "master_off": {
+  "n": 300,
+  "seed": 6,
+  "wall_s": 137.8,
+  "n_no_clear": 107,
+  "silent_no_clear": [
+   "S-02",
+   "S-08"
+  ],
+  "silent_no_clear_settle14": [],
+  "n_silent_no_clear_settle14": 0,
+  "default": {
+   "spec_viol": 0,
+   "silent_viol": 278,
+   "cfg_oob": 0,
+   "done_missing": 0,
+   "spec_ids": [],
+   "silent_ids": [
+    "S-02",
+    "S-06",
+    "S-07",
+    "S-08"
+   ]
+  },
+  "lat_bound": {
+   "spec_viol": 0,
+   "silent_viol": 278,
+   "cfg_oob": 0,
+   "done_missing": 0,
+   "spec_ids": [],
+   "silent_ids": [
+    "S-02",
+    "S-06",
+    "S-07",
+    "S-08"
+   ]
+  },
+  "strict": {
+   "spec_viol": 278,
+   "silent_viol": 0,
+   "cfg_oob": 0,
+   "done_missing": 0,
+   "spec_ids": [
+    "REQ-08",
+    "REQ-14"
+   ],
+   "silent_ids": []
+  },
+  "settle14": {
+   "spec_viol": 0,
+   "silent_viol": 193,
+   "cfg_oob": 0,
+   "done_missing": 0,
+   "spec_ids": [],
+   "silent_ids": [
+    "S-06",
+    "S-07"
+   ]
+  },
+  "other_doc": {
+   "spec_viol": 0,
+   "silent_viol": 278,
+   "cfg_oob": 0,
+   "done_missing": 0,
+   "spec_ids": [],
+   "silent_ids": [
+    "S-02",
+    "S-03",
+    "S-06",
+    "S-07",
+    "S-08"
+   ]
+  }
+ },
+ "master_en12": {
+  "n": 60,
+  "seed": 6,
+  "wall_s": 9.9,
+  "n_no_clear": 22,
+  "silent_no_clear": [
+   "S-01",
+   "S-02",
+   "S-08"
+  ],
+  "silent_no_clear_settle14": [
+   "S-01",
+   "S-02"
+  ],
+  "n_silent_no_clear_settle14": 5,
+  "default": {
+   "spec_viol": 36,
+   "silent_viol": 54,
+   "cfg_oob": 0,
+   "done_missing": 0,
+   "spec_ids": [
+    "REQ-01",
+    "REQ-02",
+    "REQ-04",
+    "REQ-10",
+    "REQ-11"
+   ],
+   "silent_ids": [
+    "S-01",
+    "S-02",
+    "S-06",
+    "S-07",
+    "S-08"
+   ]
+  },
+  "lat_bound": {
+   "spec_viol": 36,
+   "silent_viol": 54,
+   "cfg_oob": 0,
+   "done_missing": 0,
+   "spec_ids": [
+    "REQ-01",
+    "REQ-02",
+    "REQ-04",
+    "REQ-10",
+    "REQ-11"
+   ],
+   "silent_ids": [
+    "S-01",
+    "S-02",
+    "S-06",
+    "S-07",
+    "S-08"
+   ]
+  },
+  "strict": {
+   "spec_viol": 54,
+   "silent_viol": 0,
+   "cfg_oob": 0,
+   "done_missing": 0,
+   "spec_ids": [
+    "REQ-08",
+    "REQ-14"
+   ],
+   "silent_ids": []
+  },
+  "settle14": {
+   "spec_viol": 36,
+   "silent_viol": 23,
+   "cfg_oob": 0,
+   "done_missing": 0,
+   "spec_ids": [
+    "REQ-01",
+    "REQ-02",
+    "REQ-04",
+    "REQ-10",
+    "REQ-11"
+   ],
+   "silent_ids": [
+    "S-01",
+    "S-02",
+    "S-06",
+    "S-07"
+   ]
+  },
+  "other_doc": {
+   "spec_viol": 18,
+   "silent_viol": 54,
+   "cfg_oob": 0,
+   "done_missing": 0,
+   "spec_ids": [
+    "REQ-01",
+    "REQ-02",
+    "REQ-10"
+   ],
+   "silent_ids": [
+    "S-02",
+    "S-03",
+    "S-06",
+    "S-07",
+    "S-08"
+   ]
+  }
+ },
+ "eg_reg": {
+  "n": 300,
+  "seed": 6,
+  "wall_s": 42.8,
+  "n_no_clear": 110,
+  "silent_no_clear": [],
+  "silent_no_clear_settle14": [],
+  "n_silent_no_clear_settle14": 0,
+  "default": {
+   "spec_viol": 0,
+   "silent_viol": 190,
+   "cfg_oob": 0,
+   "done_missing": 0,
+   "spec_ids": [],
+   "silent_ids": [
+    "S-06",
+    "S-07"
+   ]
+  },
+  "lat_bound": {
+   "spec_viol": 0,
+   "silent_viol": 190,
+   "cfg_oob": 0,
+   "done_missing": 0,
+   "spec_ids": [],
+   "silent_ids": [
+    "S-06",
+    "S-07"
+   ]
+  },
+  "strict": {
+   "spec_viol": 190,
+   "silent_viol": 0,
+   "cfg_oob": 0,
+   "done_missing": 0,
+   "spec_ids": [
+    "REQ-14"
+   ],
+   "silent_ids": []
+  },
+  "settle14": {
+   "spec_viol": 0,
+   "silent_viol": 190,
+   "cfg_oob": 0,
+   "done_missing": 0,
+   "spec_ids": [],
+   "silent_ids": [
+    "S-06",
+    "S-07"
+   ]
+  },
+  "other_doc": {
+   "spec_viol": 0,
+   "silent_viol": 190,
+   "cfg_oob": 0,
+   "done_missing": 0,
+   "spec_ids": [],
+   "silent_ids": [
+    "S-06",
+    "S-07"
+   ]
+  }
+ },
+ "eg_off": {
+  "n": 300,
+  "seed": 6,
+  "wall_s": 127.5,
+  "n_no_clear": 119,
+  "silent_no_clear": [
+   "S-02",
+   "S-03",
+   "S-08"
+  ],
+  "silent_no_clear_settle14": [],
+  "n_silent_no_clear_settle14": 0,
+  "default": {
+   "spec_viol": 0,
+   "silent_viol": 280,
+   "cfg_oob": 0,
+   "done_missing": 0,
+   "spec_ids": [],
+   "silent_ids": [
+    "S-02",
+    "S-03",
+    "S-06",
+    "S-07",
+    "S-08"
+   ]
+  },
+  "lat_bound": {
+   "spec_viol": 0,
+   "silent_viol": 280,
+   "cfg_oob": 0,
+   "done_missing": 0,
+   "spec_ids": [],
+   "silent_ids": [
+    "S-02",
+    "S-03",
+    "S-06",
+    "S-07",
+    "S-08"
+   ]
+  },
+  "strict": {
+   "spec_viol": 280,
+   "silent_viol": 0,
+   "cfg_oob": 0,
+   "done_missing": 0,
+   "spec_ids": [
+    "REQ-08",
+    "REQ-14"
+   ],
+   "silent_ids": []
+  },
+  "settle14": {
+   "spec_viol": 0,
+   "silent_viol": 181,
+   "cfg_oob": 0,
+   "done_missing": 0,
+   "spec_ids": [],
+   "silent_ids": [
+    "S-06",
+    "S-07"
+   ]
+  },
+  "other_doc": {
+   "spec_viol": 0,
+   "silent_viol": 280,
+   "cfg_oob": 0,
+   "done_missing": 0,
+   "spec_ids": [],
+   "silent_ids": [
+    "S-02",
+    "S-06",
+    "S-07",
+    "S-08"
+   ]
+  }
+ },
+ "eg_en12": {
+  "n": 60,
+  "seed": 6,
+  "wall_s": 19.0,
+  "n_no_clear": 14,
+  "silent_no_clear": [
+   "S-02",
+   "S-03",
+   "S-08"
+  ],
+  "silent_no_clear_settle14": [
+   "S-02",
+   "S-03"
+  ],
+  "n_silent_no_clear_settle14": 5,
+  "default": {
+   "spec_viol": 15,
+   "silent_viol": 56,
+   "cfg_oob": 0,
+   "done_missing": 0,
+   "spec_ids": [
+    "REQ-01",
+    "REQ-02",
+    "REQ-10"
+   ],
+   "silent_ids": [
+    "S-02",
+    "S-03",
+    "S-06",
+    "S-07",
+    "S-08"
+   ]
+  },
+  "lat_bound": {
+   "spec_viol": 15,
+   "silent_viol": 56,
+   "cfg_oob": 0,
+   "done_missing": 0,
+   "spec_ids": [
+    "REQ-01",
+    "REQ-02",
+    "REQ-10"
+   ],
+   "silent_ids": [
+    "S-02",
+    "S-03",
+    "S-06",
+    "S-07",
+    "S-08"
+   ]
+  },
+  "strict": {
+   "spec_viol": 56,
+   "silent_viol": 0,
+   "cfg_oob": 0,
+   "done_missing": 0,
+   "spec_ids": [
+    "REQ-08",
+    "REQ-14"
+   ],
+   "silent_ids": []
+  },
+  "settle14": {
+   "spec_viol": 15,
+   "silent_viol": 41,
+   "cfg_oob": 0,
+   "done_missing": 0,
+   "spec_ids": [
+    "REQ-01",
+    "REQ-02",
+    "REQ-10"
+   ],
+   "silent_ids": [
+    "S-02",
+    "S-03",
+    "S-06",
+    "S-07"
+   ]
+  },
+  "other_doc": {
+   "spec_viol": 37,
+   "silent_viol": 56,
+   "cfg_oob": 0,
+   "done_missing": 0,
+   "spec_ids": [
+    "REQ-01",
+    "REQ-02",
+    "REQ-04",
+    "REQ-10",
+    "REQ-11"
+   ],
+   "silent_ids": [
+    "S-01",
+    "S-02",
+    "S-06",
+    "S-07",
+    "S-08"
+   ]
+  }
+ }
+}

@@ -1,0 +1,218 @@
+{
+ "name": "b4c_m",
+ "top": "pg_conf_rtl",
+ "depth": 63,
+ "rtl": "e06_ctl_bit_order_m",
+ "solver": "yices",
+ "defines": [
+  "REG_RANGE"
+ ],
+ "params": [
+  "MAX_PREDIV=1",
+  "MAX_LEN=3",
+  "MAX_REPS=1",
+  "END=61"
+ ],
+ "checker_dir": "live",
+ "inc": null,
+ "wall_s": 195.7,
+ "covers": {
+  "c_specviol": 17,
+  "c_specviol_lb": 17,
+  "c_reject": 22,
+  "c_vac": 25,
+  "c_few": null,
+  "c_reject_clean": null
+ },
+ "status": "DONE",
+ "version": "master",
+ "witnesses": [
+  {
+   "witness": "trace0.vcd",
+   "covers": [
+    "c_specviol",
+    "c_specviol_lb"
+   ],
+   "kind": "ORACLE WITNESS",
+   "cfg": {
+    "prediv": 0,
+    "len": 3,
+    "reps": 0,
+    "data": 8,
+    "polarity": 0,
+    "inact_pcl": 0,
+    "inact_pda": 0
+   },
+   "events": {
+    "cfg_upd": [
+     12
+    ],
+    "en_tl": [
+     13
+    ],
+    "rd0_seen": [],
+    "done_seen": [],
+    "dis_tl": [],
+    "done_clr": [],
+    "eot": [
+     16
+    ]
+   },
+   "uvm_verdict": "ACCEPT",
+   "uvm_n_compared": 0,
+   "sequence_order_ok": true,
+   "race_dependent": false,
+   "trace_file": "b4c_m_trace0.txt",
+   "lines": 17,
+   "spec": [
+    "REQ-01",
+    "REQ-02",
+    "REQ-04",
+    "REQ-10",
+    "REQ-11"
+   ],
+   "spec_lb": [
+    "REQ-01",
+    "REQ-02",
+    "REQ-04",
+    "REQ-10",
+    "REQ-11"
+   ],
+   "first": 14,
+   "silent": [],
+   "port_rejects": false,
+   "rtl_ok": true,
+   "agent_at": 12,
+   "items": [],
+   "report": ""
+  },
+  {
+   "witness": "trace1.vcd",
+   "covers": [
+    "c_reject"
+   ],
+   "kind": "REJECTION, SPEC VIOLATION BY RTL",
+   "cfg": {
+    "prediv": 0,
+    "len": 1,
+    "reps": 0,
+    "data": 9,
+    "polarity": 1,
+    "inact_pcl": 0,
+    "inact_pda": 0
+   },
+   "events": {
+    "cfg_upd": [
+     12
+    ],
+    "en_tl": [
+     13
+    ],
+    "rd0_seen": [],
+    "done_seen": [
+     20
+    ],
+    "dis_tl": [],
+    "done_clr": [],
+    "eot": [
+     21
+    ]
+   },
+   "uvm_verdict": "REJECT",
+   "uvm_n_compared": 1,
+   "sequence_order_ok": true,
+   "race_dependent": false,
+   "trace_file": "b4c_m_trace1.txt",
+   "lines": 22,
+   "spec": [
+    "REQ-01",
+    "REQ-02",
+    "REQ-13"
+   ],
+   "spec_lb": [
+    "REQ-01",
+    "REQ-02",
+    "REQ-13"
+   ],
+   "first": 18,
+   "silent": [
+    "S-01",
+    "S-11"
+   ],
+   "port_rejects": true,
+   "rtl_ok": true,
+   "agent_at": 12,
+   "items": [
+    {
+     "idx": 0,
+     "cycle": 20,
+     "n_bits": 2,
+     "bits": "01"
+    }
+   ],
+   "report": "CHECKER_REPORT cycle=20 sev=ERROR id=uvm_test_top.env.scoreboard file=pattgen_scoreboard.sv:260 msg=--> channel 0 item mismatch! --> EXP: ----------------------"
+  },
+  {
+   "witness": "trace2.vcd",
+   "covers": [
+    "c_vac"
+   ],
+   "kind": "VACUITY WITNESS",
+   "cfg": {
+    "prediv": 0,
+    "len": 0,
+    "reps": 0,
+    "data": 4294967304,
+    "polarity": 0,
+    "inact_pcl": 0,
+    "inact_pda": 0
+   },
+   "events": {
+    "cfg_upd": [
+     12
+    ],
+    "en_tl": [
+     13
+    ],
+    "rd0_seen": [],
+    "done_seen": [
+     18
+    ],
+    "dis_tl": [
+     21
+    ],
+    "done_clr": [
+     22
+    ],
+    "eot": [
+     23
+    ]
+   },
+   "uvm_verdict": "ACCEPT",
+   "uvm_n_compared": 1,
+   "sequence_order_ok": true,
+   "race_dependent": false,
+   "trace_file": "b4c_m_trace2.txt",
+   "lines": 24,
+   "spec": [],
+   "spec_lb": [],
+   "first": null,
+   "silent": [
+    "S-06",
+    "S-07"
+   ],
+   "port_rejects": false,
+   "rtl_ok": true,
+   "agent_at": 12,
+   "items": [
+    {
+     "idx": 0,
+     "cycle": 18,
+     "n_bits": 1,
+     "bits": "0"
+    }
+   ],
+   "report": ""
+  }
+ ]
+}

@@ -1,0 +1,95 @@
+{
+ "name": "b5_e",
+ "top": "pg_conf_rtl",
+ "depth": 47,
+ "rtl": "eg",
+ "solver": "yices",
+ "defines": [
+  "X_IDLE_EDGE",
+  "X_AGENT_LATE",
+  "CHECKER_EG"
+ ],
+ "params": [
+  "MAX_PREDIV=3",
+  "MAX_LEN=1",
+  "MAX_REPS=0",
+  "END=45"
+ ],
+ "checker_dir": "live",
+ "inc": null,
+ "wall_s": 157.4,
+ "covers": {
+  "c_vac": 25,
+  "c_few": null,
+  "c_reject": null,
+  "c_reject_clean": null,
+  "c_specviol": null,
+  "c_specviol_lb": null
+ },
+ "status": "DONE",
+ "version": "eg",
+ "witnesses": [
+  {
+   "witness": "trace0.vcd",
+   "covers": [
+    "c_vac"
+   ],
+   "kind": "VACUITY WITNESS",
+   "cfg": {
+    "prediv": 0,
+    "len": 0,
+    "reps": 0,
+    "data": 1,
+    "polarity": 0,
+    "inact_pcl": 0,
+    "inact_pda": 0
+   },
+   "events": {
+    "cfg_upd": [
+     10
+    ],
+    "en_tl": [
+     13
+    ],
+    "rd0_seen": [],
+    "done_seen": [
+     18
+    ],
+    "dis_tl": [
+     21
+    ],
+    "done_clr": [
+     22
+    ],
+    "eot": [
+     23
+    ]
+   },
+   "uvm_verdict": "ACCEPT",
+   "uvm_n_compared": 1,
+   "sequence_order_ok": true,
+   "race_dependent": false,
+   "trace_file": "b5_e_trace0.txt",
+   "lines": 24,
+   "spec": [],
+   "spec_lb": [],
+   "first": null,
+   "silent": [
+    "S-06",
+    "S-07"
+   ],
+   "port_rejects": false,
+   "rtl_ok": true,
+   "agent_at": 10,
+   "items": [
+    {
+     "idx": 0,
+     "cycle": 18,
+     "n_bits": 1,
+     "bits": "1"
+    }
+   ],
+   "report": ""
+  }
+ ]
+}

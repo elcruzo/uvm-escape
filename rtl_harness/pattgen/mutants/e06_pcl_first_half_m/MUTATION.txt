@@ -1,0 +1,4 @@
+class: E1
+the first half period is one cycle short when PREDIV != 0 (divider starts at 1)
+base: artifacts/opentitan_pattgen/master/rtl/pattgen_chan.sv
+s/assign clk_cnt_d = \(!enable\) \? 32'h0:/assign clk_cnt_d = (!enable) ? ((ctrl_i.prediv != 32'h0) ? 32'h1 : 32'h0) :/

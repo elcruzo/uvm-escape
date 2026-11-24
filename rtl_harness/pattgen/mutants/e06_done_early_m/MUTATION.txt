@@ -1,0 +1,9 @@
+class: E5
+the done event is raised at the start of the last bit slot
+base: artifacts/opentitan_pattgen/master/rtl/pattgen_chan.sv
+s/assign event_done_o = complete_q & ~complete_q2;/logic e06_lb, e06_lb_q;
+  assign e06_lb = enable & active & ~complete_q & (rep_cnt_q == reps_q) & (bit_cnt_q == len_q);
+  always_ff @(posedge clk_i or negedge rst_ni) begin
+    if (!rst_ni) e06_lb_q <= 1'b0; else e06_lb_q <= e06_lb;
+  end
+  assign event_done_o = e06_lb & ~e06_lb_q;/

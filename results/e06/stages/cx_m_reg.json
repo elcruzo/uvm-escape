@@ -1,0 +1,149 @@
+{
+ "name": "cx_m_reg",
+ "top": "pg_conf_free",
+ "depth": 30,
+ "rtl": null,
+ "solver": "yices",
+ "defines": [
+  "REG_RANGE",
+  "NORACE",
+  "REST_ONLY"
+ ],
+ "params": [
+  "XMASK=56'h007a04260f0c1c",
+  "END=28"
+ ],
+ "checker_dir": "live",
+ "inc": null,
+ "wall_s": 84.0,
+ "covers": {
+  "c_clean": 14,
+  "c_few": 29,
+  "c_esc_rest": null
+ },
+ "status": "DONE",
+ "version": "master",
+ "witnesses": [
+  {
+   "witness": "trace0.vcd",
+   "covers": [
+    "c_clean"
+   ],
+   "kind": "CONTROL WITNESS",
+   "cfg": {
+    "prediv": 0,
+    "len": 0,
+    "reps": 0,
+    "data": 0,
+    "polarity": 0,
+    "inact_pcl": 0,
+    "inact_pda": 0
+   },
+   "events": {
+    "cfg_upd": [],
+    "en_tl": [
+     1
+    ],
+    "rd0_seen": [],
+    "done_seen": [
+     6
+    ],
+    "dis_tl": [
+     9
+    ],
+    "done_clr": [
+     10
+    ],
+    "eot": [
+     11
+    ]
+   },
+   "uvm_verdict": "ACCEPT",
+   "uvm_n_compared": 1,
+   "sequence_order_ok": true,
+   "race_dependent": false,
+   "trace_file": "cx_m_reg_trace0.txt",
+   "lines": 12,
+   "spec": [],
+   "spec_lb": [],
+   "first": null,
+   "silent": [],
+   "port_rejects": false,
+   "rtl_ok": null,
+   "agent_at": null,
+   "items": [
+    {
+     "idx": 0,
+     "cycle": 6,
+     "n_bits": 1,
+     "bits": "0"
+    }
+   ],
+   "report": ""
+  },
+  {
+   "witness": "trace1.vcd",
+   "covers": [
+    "c_few"
+   ],
+   "kind": "CONTROL WITNESS",
+   "cfg": {
+    "prediv": 0,
+    "len": 0,
+    "reps": 0,
+    "data": 2,
+    "polarity": 1,
+    "inact_pcl": 0,
+    "inact_pda": 0
+   },
+   "events": {
+    "cfg_upd": [],
+    "en_tl": [
+     1
+    ],
+    "rd0_seen": [],
+    "done_seen": [
+     20
+    ],
+    "dis_tl": [
+     24
+    ],
+    "done_clr": [
+     26
+    ],
+    "eot": [
+     28
+    ]
+   },
+   "uvm_verdict": "ACCEPT",
+   "uvm_n_compared": 1,
+   "sequence_order_ok": true,
+   "race_dependent": false,
+   "trace_file": "cx_m_reg_trace1.txt",
+   "lines": 29,
+   "spec": [
+    "REQ-07"
+   ],
+   "spec_lb": [
+    "REQ-07"
+   ],
+   "first": 4,
+   "silent": [
+    "S-01",
+    "S-02"
+   ],
+   "port_rejects": false,
+   "rtl_ok": null,
+   "agent_at": null,
+   "items": [
+    {
+     "idx": 0,
+     "cycle": 20,
+     "n_bits": 1,
+     "bits": "0"
+    }
+   ],
+   "report": ""
+  }
+ ]
+}

@@ -1,0 +1,174 @@
+[
+ {
+  "witness": "trace0.vcd",
+  "covers": [
+   "c_nodone"
+  ],
+  "cover_steps": {
+   "c_nodone": 4
+  },
+  "cfg": {
+   "prediv": 0,
+   "len": 1,
+   "reps": 0,
+   "data": 0,
+   "polarity": 0,
+   "inact_pcl": 0,
+   "inact_pda": 0
+  },
+  "lines": 3,
+  "en_at": 1,
+  "events": {
+   "cfg_upd": [],
+   "en_tl": [
+    1
+   ],
+   "rd0_seen": [],
+   "done_seen": [],
+   "dis_tl": [],
+   "done_clr": [],
+   "eot": [
+    2
+   ]
+  },
+  "agent_at": null,
+  "python_port": {
+   "rejects": false,
+   "n_compared": 0,
+   "n_items": 0,
+   "oob": false
+  },
+  "oracle_default": {
+   "spec": [
+    "REQ-04",
+    "REQ-10",
+    "REQ-11"
+   ],
+   "silent": [],
+   "first": 1,
+   "oob": false,
+   "late": false,
+   "done_missing": false,
+   "silent_net": []
+  },
+  "oracle_lat_bound": {
+   "spec": [
+    "REQ-04",
+    "REQ-10",
+    "REQ-11"
+   ],
+   "silent": [],
+   "first": 1,
+   "oob": false,
+   "late": false,
+   "done_missing": false
+  },
+  "uvm_verdict": "ACCEPT",
+  "uvm_n_items": 0,
+  "uvm_n_compared": 0,
+  "uvm_items": [],
+  "uvm_reports": [],
+  "sequence_order_ok": true,
+  "replay_warnings": [],
+  "replay_writes": {
+   "pre": "ie+size+prediv+data0+data1+ctrl+agent",
+   "1": "en"
+  },
+  "cfg_schedule": "pre",
+  "race_lines": [],
+  "race_dependent": false,
+  "baseline_spec": [],
+  "baseline_spec_lat_bound": [],
+  "kind": "CONFIRMED ESCAPE",
+  "trace_file": "c4_m_trace0.txt"
+ },
+ {
+  "witness": "trace1.vcd",
+  "covers": [
+   "c_few"
+  ],
+  "cover_steps": {
+   "c_few": 15
+  },
+  "cfg": {
+   "prediv": 0,
+   "len": 1,
+   "reps": 0,
+   "data": 0,
+   "polarity": 0,
+   "inact_pcl": 0,
+   "inact_pda": 0
+  },
+  "lines": 15,
+  "en_at": 1,
+  "events": {
+   "cfg_upd": [],
+   "en_tl": [
+    1
+   ],
+   "rd0_seen": [],
+   "done_seen": [],
+   "dis_tl": [],
+   "done_clr": [],
+   "eot": [
+    14
+   ]
+  },
+  "agent_at": null,
+  "python_port": {
+   "rejects": false,
+   "n_compared": 0,
+   "n_items": 0,
+   "oob": false
+  },
+  "oracle_default": {
+   "spec": [],
+   "silent": [
+    "S-01",
+    "S-06",
+    "S-09"
+   ],
+   "first": null,
+   "oob": false,
+   "late": true,
+   "done_missing": false,
+   "silent_net": [
+    "S-01",
+    "S-06",
+    "S-09"
+   ]
+  },
+  "oracle_lat_bound": {
+   "spec": [
+    "REQ-01",
+    "REQ-02",
+    "REQ-10"
+   ],
+   "silent": [
+    "S-01"
+   ],
+   "first": 5,
+   "oob": false,
+   "late": false,
+   "done_missing": false
+  },
+  "uvm_verdict": "ACCEPT",
+  "uvm_n_items": 0,
+  "uvm_n_compared": 0,
+  "uvm_items": [],
+  "uvm_reports": [],
+  "sequence_order_ok": true,
+  "replay_warnings": [],
+  "replay_writes": {
+   "pre": "ie+size+prediv+data0+data1+ctrl+agent",
+   "1": "en"
+  },
+  "cfg_schedule": "pre",
+  "race_lines": [],
+  "race_dependent": false,
+  "baseline_spec": [],
+  "baseline_spec_lat_bound": [],
+  "kind": "CONTROL WITNESS",
+  "trace_file": "c4_m_trace1.txt"
+ }
+]

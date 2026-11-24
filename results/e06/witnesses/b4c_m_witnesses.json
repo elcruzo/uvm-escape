@@ -1,0 +1,332 @@
+[
+ {
+  "witness": "trace0.vcd",
+  "covers": [
+   "c_specviol",
+   "c_specviol_lb"
+  ],
+  "cover_steps": {
+   "c_specviol": 17,
+   "c_specviol_lb": 17
+  },
+  "cfg": {
+   "prediv": 0,
+   "len": 3,
+   "reps": 0,
+   "data": 8,
+   "polarity": 0,
+   "inact_pcl": 0,
+   "inact_pda": 0
+  },
+  "lines": 17,
+  "en_at": 13,
+  "events": {
+   "cfg_upd": [
+    12
+   ],
+   "en_tl": [
+    13
+   ],
+   "rd0_seen": [],
+   "done_seen": [],
+   "dis_tl": [],
+   "done_clr": [],
+   "eot": [
+    16
+   ]
+  },
+  "agent_at": 12,
+  "python_port": {
+   "rejects": false,
+   "n_compared": 0,
+   "n_items": 0,
+   "oob": false
+  },
+  "oracle_default": {
+   "spec": [
+    "REQ-01",
+    "REQ-02",
+    "REQ-04",
+    "REQ-10",
+    "REQ-11"
+   ],
+   "silent": [],
+   "first": 14,
+   "oob": false,
+   "late": false,
+   "done_missing": false,
+   "silent_net": []
+  },
+  "oracle_lat_bound": {
+   "spec": [
+    "REQ-01",
+    "REQ-02",
+    "REQ-04",
+    "REQ-10",
+    "REQ-11"
+   ],
+   "silent": [],
+   "first": 14,
+   "oob": false,
+   "late": false,
+   "done_missing": false
+  },
+  "uvm_verdict": "ACCEPT",
+  "uvm_n_items": 0,
+  "uvm_n_compared": 0,
+  "uvm_items": [],
+  "uvm_reports": [],
+  "sequence_order_ok": true,
+  "replay_warnings": [],
+  "replay_writes": {
+   "1": "ie",
+   "3": "size",
+   "5": "prediv",
+   "7": "data0",
+   "9": "data1",
+   "11": "ctrl",
+   "12": "agent",
+   "13": "en"
+  },
+  "cfg_schedule": "wrapper",
+  "race_lines": [],
+  "race_dependent": false,
+  "sched": {
+   "en_at": 13,
+   "clr_lag": 4,
+   "dis_lag": 6
+  },
+  "rtl_variant": "e06_ctl_bit_order_m",
+  "rtl_resimulation_identical": true,
+  "kind": "ORACLE WITNESS",
+  "trace_file": "b4c_m_trace0.txt"
+ },
+ {
+  "witness": "trace1.vcd",
+  "covers": [
+   "c_reject"
+  ],
+  "cover_steps": {
+   "c_reject": 22
+  },
+  "cfg": {
+   "prediv": 0,
+   "len": 1,
+   "reps": 0,
+   "data": 9,
+   "polarity": 1,
+   "inact_pcl": 0,
+   "inact_pda": 0
+  },
+  "lines": 22,
+  "en_at": 13,
+  "events": {
+   "cfg_upd": [
+    12
+   ],
+   "en_tl": [
+    13
+   ],
+   "rd0_seen": [],
+   "done_seen": [
+    20
+   ],
+   "dis_tl": [],
+   "done_clr": [],
+   "eot": [
+    21
+   ]
+  },
+  "agent_at": 12,
+  "python_port": {
+   "rejects": true,
+   "n_compared": 1,
+   "n_items": 1,
+   "oob": false
+  },
+  "oracle_default": {
+   "spec": [
+    "REQ-01",
+    "REQ-02",
+    "REQ-13"
+   ],
+   "silent": [
+    "S-01",
+    "S-11"
+   ],
+   "first": 18,
+   "oob": false,
+   "late": false,
+   "done_missing": false,
+   "silent_net": [
+    "S-01",
+    "S-11"
+   ]
+  },
+  "oracle_lat_bound": {
+   "spec": [
+    "REQ-01",
+    "REQ-02",
+    "REQ-13"
+   ],
+   "silent": [
+    "S-01",
+    "S-11"
+   ],
+   "first": 18,
+   "oob": false,
+   "late": false,
+   "done_missing": false
+  },
+  "uvm_verdict": "REJECT",
+  "uvm_n_items": 1,
+  "uvm_n_compared": 1,
+  "uvm_items": [
+   {
+    "idx": 0,
+    "cycle": 20,
+    "n_bits": 2,
+    "bits": "01"
+   }
+  ],
+  "uvm_reports": [
+   "CHECKER_REPORT cycle=20 sev=ERROR id=uvm_test_top.env.scoreboard file=pattgen_scoreboard.sv:260 msg=--> channel 0 item mismatch! --> EXP: -------------------------------------- Name      Type             Size  Value -------------------------------------- exp_item  pattgen_item     -     @809    data_q  queue(integral)  2     -         [0]   integral         1     'h1       [1]   integral         1     'h0   -------------------------------------- --> DUT: -------------------------------------- Name      Type             Size  Value -------------------------------------- dut_item  pattgen_item     -     @757    data_q  queue(integral)  2     -         [0]   integral         1     'h0       [1]   integral         1     'h1   -------------------------------------- "
+  ],
+  "sequence_order_ok": true,
+  "replay_warnings": [],
+  "replay_writes": {
+   "1": "ie",
+   "3": "size",
+   "5": "prediv",
+   "7": "data0",
+   "9": "data1",
+   "11": "ctrl",
+   "12": "agent",
+   "13": "en",
+   "20": "rd1+cd1"
+  },
+  "cfg_schedule": "wrapper",
+  "race_lines": [],
+  "race_dependent": false,
+  "sched": {
+   "en_at": 13,
+   "clr_lag": 4,
+   "dis_lag": 6
+  },
+  "rtl_variant": "e06_ctl_bit_order_m",
+  "rtl_resimulation_identical": true,
+  "kind": "REJECTION, SPEC VIOLATION BY RTL",
+  "trace_file": "b4c_m_trace1.txt"
+ },
+ {
+  "witness": "trace2.vcd",
+  "covers": [
+   "c_vac"
+  ],
+  "cover_steps": {
+   "c_vac": 25
+  },
+  "cfg": {
+   "prediv": 0,
+   "len": 0,
+   "reps": 0,
+   "data": 4294967304,
+   "polarity": 0,
+   "inact_pcl": 0,
+   "inact_pda": 0
+  },
+  "lines": 24,
+  "en_at": 13,
+  "events": {
+   "cfg_upd": [
+    12
+   ],
+   "en_tl": [
+    13
+   ],
+   "rd0_seen": [],
+   "done_seen": [
+    18
+   ],
+   "dis_tl": [
+    21
+   ],
+   "done_clr": [
+    22
+   ],
+   "eot": [
+    23
+   ]
+  },
+  "agent_at": 12,
+  "python_port": {
+   "rejects": false,
+   "n_compared": 1,
+   "n_items": 1,
+   "oob": false
+  },
+  "oracle_default": {
+   "spec": [],
+   "silent": [
+    "S-06",
+    "S-07"
+   ],
+   "first": null,
+   "oob": false,
+   "late": false,
+   "done_missing": false,
+   "silent_net": []
+  },
+  "oracle_lat_bound": {
+   "spec": [],
+   "silent": [
+    "S-06",
+    "S-07"
+   ],
+   "first": null,
+   "oob": false,
+   "late": false,
+   "done_missing": false
+  },
+  "uvm_verdict": "ACCEPT",
+  "uvm_n_items": 1,
+  "uvm_n_compared": 1,
+  "uvm_items": [
+   {
+    "idx": 0,
+    "cycle": 18,
+    "n_bits": 1,
+    "bits": "0"
+   }
+  ],
+  "uvm_reports": [],
+  "sequence_order_ok": true,
+  "replay_warnings": [],
+  "replay_writes": {
+   "1": "ie",
+   "3": "size",
+   "5": "prediv",
+   "7": "data0",
+   "9": "data1",
+   "11": "ctrl",
+   "12": "agent",
+   "13": "en",
+   "18": "rd1+cd1",
+   "19": "clr",
+   "21": "dis",
+   "22": "cd0"
+  },
+  "cfg_schedule": "wrapper",
+  "race_lines": [],
+  "race_dependent": false,
+  "sched": {
+   "en_at": 13,
+   "clr_lag": 3,
+   "dis_lag": 5
+  },
+  "rtl_variant": "e06_ctl_bit_order_m",
+  "rtl_resimulation_identical": true,
+  "kind": "VACUITY WITNESS",
+  "trace_file": "b4c_m_trace2.txt"
+ }
+]

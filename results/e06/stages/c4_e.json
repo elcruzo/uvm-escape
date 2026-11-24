@@ -1,0 +1,131 @@
+{
+ "name": "c4_e",
+ "top": "pg_conf_free",
+ "depth": 16,
+ "rtl": null,
+ "solver": "yices",
+ "defines": [
+  "NODONE",
+  "REG_RANGE",
+  "CHECKER_EG"
+ ],
+ "params": [
+  "END=14"
+ ],
+ "checker_dir": "live",
+ "inc": null,
+ "wall_s": 4.4,
+ "covers": {
+  "c_nodone": 4,
+  "c_few": 15,
+  "c_clean": null
+ },
+ "status": "DONE",
+ "version": "eg",
+ "witnesses": [
+  {
+   "witness": "trace0.vcd",
+   "covers": [
+    "c_nodone"
+   ],
+   "kind": "CONFIRMED ESCAPE",
+   "cfg": {
+    "prediv": 0,
+    "len": 1,
+    "reps": 0,
+    "data": 0,
+    "polarity": 0,
+    "inact_pcl": 0,
+    "inact_pda": 0
+   },
+   "events": {
+    "cfg_upd": [],
+    "en_tl": [
+     1
+    ],
+    "rd0_seen": [],
+    "done_seen": [],
+    "dis_tl": [],
+    "done_clr": [],
+    "eot": [
+     2
+    ]
+   },
+   "uvm_verdict": "ACCEPT",
+   "uvm_n_compared": 0,
+   "sequence_order_ok": true,
+   "race_dependent": false,
+   "trace_file": "c4_e_trace0.txt",
+   "lines": 3,
+   "spec": [
+    "REQ-04",
+    "REQ-10",
+    "REQ-11"
+   ],
+   "spec_lb": [
+    "REQ-04",
+    "REQ-10",
+    "REQ-11"
+   ],
+   "first": 1,
+   "silent": [],
+   "port_rejects": false,
+   "rtl_ok": null,
+   "agent_at": null,
+   "items": [],
+   "report": ""
+  },
+  {
+   "witness": "trace1.vcd",
+   "covers": [
+    "c_few"
+   ],
+   "kind": "CONTROL WITNESS",
+   "cfg": {
+    "prediv": 0,
+    "len": 1,
+    "reps": 0,
+    "data": 0,
+    "polarity": 0,
+    "inact_pcl": 0,
+    "inact_pda": 0
+   },
+   "events": {
+    "cfg_upd": [],
+    "en_tl": [
+     1
+    ],
+    "rd0_seen": [],
+    "done_seen": [],
+    "dis_tl": [],
+    "done_clr": [],
+    "eot": [
+     14
+    ]
+   },
+   "uvm_verdict": "ACCEPT",
+   "uvm_n_compared": 0,
+   "sequence_order_ok": true,
+   "race_dependent": false,
+   "trace_file": "c4_e_trace1.txt",
+   "lines": 15,
+   "spec": [],
+   "spec_lb": [
+    "REQ-01",
+    "REQ-02",
+    "REQ-10"
+   ],
+   "first": null,
+   "silent": [
+    "S-01",
+    "S-06",
+    "S-09"
+   ],
+   "port_rejects": false,
+   "rtl_ok": null,
+   "agent_at": null,
+   "items": [],
+   "report": ""
+  }
+ ]
+}

@@ -1,0 +1,4 @@
+class: control
+the pattern ends one repetition early when REPS != 0
+base: artifacts/opentitan_pattgen/master/rtl/pattgen_chan.sv
+s/assign complete_en = \(rep_cnt_en & \(rep_cnt_q == reps_q\)\)/assign complete_en = (rep_cnt_en & (rep_cnt_q + 10'h1 >= reps_q))/

@@ -1,0 +1,4 @@
+class: E3
+pcl idles at POLARITY instead of INACTIVE_LEVEL_PCL
+base: artifacts/opentitan_pattgen/master/rtl/pattgen_chan.sv
+s/: inactive_level_pcl_q;/: polarity_q;/

@@ -1,0 +1,152 @@
+{
+ "name": "b2b_m",
+ "top": "pg_conf_rtl",
+ "depth": 47,
+ "rtl": "master",
+ "solver": "yices",
+ "defines": [
+  "X_IDLE_EDGE"
+ ],
+ "params": [
+  "MAX_PREDIV=1",
+  "MAX_LEN=1",
+  "MAX_REPS=1",
+  "END=45",
+  "MIN_AGENT=14"
+ ],
+ "checker_dir": "live",
+ "inc": null,
+ "wall_s": 142.8,
+ "covers": {
+  "c_reject": 22,
+  "c_vac": 27,
+  "c_few": null,
+  "c_reject_clean": null,
+  "c_specviol": null,
+  "c_specviol_lb": null
+ },
+ "status": "DONE",
+ "version": "master",
+ "witnesses": [
+  {
+   "witness": "trace0.vcd",
+   "covers": [
+    "c_reject"
+   ],
+   "kind": "CONFIRMED FALSE ALARM",
+   "cfg": {
+    "prediv": 0,
+    "len": 0,
+    "reps": 0,
+    "data": 1,
+    "polarity": 1,
+    "inact_pcl": 1,
+    "inact_pda": 0
+   },
+   "events": {
+    "cfg_upd": [
+     14
+    ],
+    "en_tl": [
+     15
+    ],
+    "rd0_seen": [],
+    "done_seen": [
+     20
+    ],
+    "dis_tl": [],
+    "done_clr": [],
+    "eot": [
+     21
+    ]
+   },
+   "uvm_verdict": "REJECT",
+   "uvm_n_compared": 1,
+   "sequence_order_ok": true,
+   "race_dependent": false,
+   "trace_file": "b2b_m_trace0.txt",
+   "lines": 22,
+   "spec": [],
+   "spec_lb": [],
+   "first": null,
+   "silent": [
+    "S-06",
+    "S-07"
+   ],
+   "port_rejects": true,
+   "rtl_ok": true,
+   "agent_at": 14,
+   "items": [
+    {
+     "idx": 0,
+     "cycle": 20,
+     "n_bits": 1,
+     "bits": "0"
+    }
+   ],
+   "report": "CHECKER_REPORT cycle=20 sev=ERROR id=uvm_test_top.env.scoreboard file=pattgen_scoreboard.sv:260 msg=--> channel 0 item mismatch! --> EXP: ----------------------"
+  },
+  {
+   "witness": "trace1.vcd",
+   "covers": [
+    "c_vac"
+   ],
+   "kind": "VACUITY WITNESS",
+   "cfg": {
+    "prediv": 0,
+    "len": 0,
+    "reps": 0,
+    "data": 0,
+    "polarity": 1,
+    "inact_pcl": 0,
+    "inact_pda": 0
+   },
+   "events": {
+    "cfg_upd": [
+     14
+    ],
+    "en_tl": [
+     15
+    ],
+    "rd0_seen": [],
+    "done_seen": [
+     20
+    ],
+    "dis_tl": [
+     23
+    ],
+    "done_clr": [
+     24
+    ],
+    "eot": [
+     25
+    ]
+   },
+   "uvm_verdict": "ACCEPT",
+   "uvm_n_compared": 1,
+   "sequence_order_ok": true,
+   "race_dependent": false,
+   "trace_file": "b2b_m_trace1.txt",
+   "lines": 26,
+   "spec": [],
+   "spec_lb": [],
+   "first": null,
+   "silent": [
+    "S-06",
+    "S-07"
+   ],
+   "port_rejects": false,
+   "rtl_ok": true,
+   "agent_at": 14,
+   "items": [
+    {
+     "idx": 0,
+     "cycle": 20,
+     "n_bits": 1,
+     "bits": "0"
+    }
+   ],
+   "report": ""
+  }
+ ]
+}

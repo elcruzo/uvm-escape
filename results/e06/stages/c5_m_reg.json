@@ -1,0 +1,1468 @@
+{
+ "name": "c5_m_reg",
+ "top": "pg_conf_free",
+ "depth": 44,
+ "rtl": null,
+ "solver": "yices",
+ "defines": [
+  "REG_RANGE",
+  "NORACE",
+  "NO_NOMINAL"
+ ],
+ "params": [
+  "MAX_LEN=3",
+  "MIN_LEN=2",
+  "END=42"
+ ],
+ "checker_dir": "live",
+ "inc": null,
+ "wall_s": 353.1,
+ "covers": {
+  "c_DONE_PREEN": 9,
+  "c_esc_rest": 9,
+  "c_DONE_COLLECT": 10,
+  "c_DONE_SAMPLED": 10,
+  "c_START_COLLECT": 11,
+  "c_IDLE_PREEN": 11,
+  "c_START_SAMPLED": 11,
+  "c_CLK_COLLECT": 13,
+  "c_DATA_COLLECT": 13,
+  "c_DONE_WAIT": 14,
+  "c_IDLE_AFTERDIS": 15,
+  "c_DIS_AFTERDIS": 15,
+  "c_END_POST": 15,
+  "c_START_POST": 15,
+  "c_CLK_WAIT": 15,
+  "c_DATA_WAIT": 15,
+  "c_END_WAIT": 16,
+  "c_START_WAIT": 16,
+  "c_CLK_SAMPLED": 16,
+  "c_DATA_SAMPLED": 17,
+  "c_clean": 18,
+  "c_few": 43,
+  "c_CLK_AFTERDIS": null,
+  "c_CLK_POST": null,
+  "c_CLK_PRECFG": null,
+  "c_CLK_PREEN": null,
+  "c_DATA_AFTERDIS": null,
+  "c_DATA_POST": null,
+  "c_DATA_PRECFG": null,
+  "c_DATA_PREEN": null,
+  "c_DIS_COLLECT": null,
+  "c_DIS_POST": null,
+  "c_DIS_PRECFG": null,
+  "c_DIS_PREEN": null,
+  "c_DIS_SAMPLED": null,
+  "c_DIS_WAIT": null,
+  "c_DONE_AFTERDIS": null,
+  "c_DONE_POST": null,
+  "c_DONE_PRECFG": null,
+  "c_END_AFTERDIS": null,
+  "c_END_COLLECT": null,
+  "c_END_PRECFG": null,
+  "c_END_PREEN": null,
+  "c_END_SAMPLED": null,
+  "c_IDLE_COLLECT": null,
+  "c_IDLE_POST": null,
+  "c_IDLE_PRECFG": null,
+  "c_IDLE_SAMPLED": null,
+  "c_IDLE_WAIT": null,
+  "c_OTHER_AFTERDIS": null,
+  "c_OTHER_COLLECT": null,
+  "c_OTHER_POST": null,
+  "c_OTHER_PRECFG": null,
+  "c_OTHER_PREEN": null,
+  "c_OTHER_SAMPLED": null,
+  "c_OTHER_WAIT": null,
+  "c_START_AFTERDIS": null,
+  "c_START_PRECFG": null,
+  "c_START_PREEN": null
+ },
+ "status": "DONE",
+ "version": "master",
+ "witnesses": [
+  {
+   "witness": "trace0.vcd",
+   "covers": [
+    "c_DONE_PREEN",
+    "c_esc_rest"
+   ],
+   "kind": "CONFIRMED ESCAPE",
+   "cfg": {
+    "prediv": 0,
+    "len": 2,
+    "reps": 0,
+    "data": 0,
+    "polarity": 0,
+    "inact_pcl": 0,
+    "inact_pda": 0
+   },
+   "events": {
+    "cfg_upd": [],
+    "en_tl": [
+     1
+    ],
+    "rd0_seen": [],
+    "done_seen": [
+     2
+    ],
+    "dis_tl": [
+     5
+    ],
+    "done_clr": [
+     6
+    ],
+    "eot": [
+     7
+    ]
+   },
+   "uvm_verdict": "ACCEPT",
+   "uvm_n_compared": 1,
+   "sequence_order_ok": true,
+   "race_dependent": false,
+   "trace_file": "c5_m_reg_trace0.txt",
+   "lines": 8,
+   "spec": [
+    "REQ-13"
+   ],
+   "spec_lb": [
+    "REQ-13"
+   ],
+   "first": 0,
+   "silent": [],
+   "port_rejects": false,
+   "rtl_ok": null,
+   "agent_at": null,
+   "items": [
+    {
+     "idx": 0,
+     "cycle": 5,
+     "n_bits": 3,
+     "bits": "000"
+    }
+   ],
+   "report": ""
+  },
+  {
+   "witness": "trace1.vcd",
+   "covers": [
+    "c_DONE_COLLECT"
+   ],
+   "kind": "CONFIRMED ESCAPE",
+   "cfg": {
+    "prediv": 0,
+    "len": 2,
+    "reps": 0,
+    "data": 0,
+    "polarity": 0,
+    "inact_pcl": 0,
+    "inact_pda": 0
+   },
+   "events": {
+    "cfg_upd": [],
+    "en_tl": [
+     1
+    ],
+    "rd0_seen": [],
+    "done_seen": [
+     3
+    ],
+    "dis_tl": [
+     6
+    ],
+    "done_clr": [
+     7
+    ],
+    "eot": [
+     8
+    ]
+   },
+   "uvm_verdict": "ACCEPT",
+   "uvm_n_compared": 1,
+   "sequence_order_ok": true,
+   "race_dependent": false,
+   "trace_file": "c5_m_reg_trace1.txt",
+   "lines": 9,
+   "spec": [
+    "REQ-13"
+   ],
+   "spec_lb": [
+    "REQ-13"
+   ],
+   "first": 1,
+   "silent": [],
+   "port_rejects": false,
+   "rtl_ok": null,
+   "agent_at": null,
+   "items": [
+    {
+     "idx": 0,
+     "cycle": 5,
+     "n_bits": 3,
+     "bits": "000"
+    }
+   ],
+   "report": ""
+  },
+  {
+   "witness": "trace10.vcd",
+   "covers": [
+    "c_DIS_AFTERDIS"
+   ],
+   "kind": "CONFIRMED ESCAPE",
+   "cfg": {
+    "prediv": 0,
+    "len": 2,
+    "reps": 0,
+    "data": 7,
+    "polarity": 1,
+    "inact_pcl": 0,
+    "inact_pda": 0
+   },
+   "events": {
+    "cfg_upd": [],
+    "en_tl": [
+     1
+    ],
+    "rd0_seen": [],
+    "done_seen": [
+     8
+    ],
+    "dis_tl": [
+     11
+    ],
+    "done_clr": [
+     12
+    ],
+    "eot": [
+     13
+    ]
+   },
+   "uvm_verdict": "ACCEPT",
+   "uvm_n_compared": 1,
+   "sequence_order_ok": true,
+   "race_dependent": false,
+   "trace_file": "c5_m_reg_trace10.txt",
+   "lines": 14,
+   "spec": [
+    "REQ-12"
+   ],
+   "spec_lb": [
+    "REQ-12"
+   ],
+   "first": 12,
+   "silent": [
+    "S-01",
+    "S-05",
+    "S-06"
+   ],
+   "port_rejects": false,
+   "rtl_ok": null,
+   "agent_at": null,
+   "items": [
+    {
+     "idx": 0,
+     "cycle": 8,
+     "n_bits": 3,
+     "bits": "111"
+    }
+   ],
+   "report": ""
+  },
+  {
+   "witness": "trace11.vcd",
+   "covers": [
+    "c_END_POST"
+   ],
+   "kind": "CONFIRMED ESCAPE",
+   "cfg": {
+    "prediv": 0,
+    "len": 2,
+    "reps": 0,
+    "data": 15,
+    "polarity": 0,
+    "inact_pcl": 0,
+    "inact_pda": 0
+   },
+   "events": {
+    "cfg_upd": [],
+    "en_tl": [
+     1
+    ],
+    "rd0_seen": [],
+    "done_seen": [
+     8
+    ],
+    "dis_tl": [
+     11
+    ],
+    "done_clr": [
+     12
+    ],
+    "eot": [
+     13
+    ]
+   },
+   "uvm_verdict": "ACCEPT",
+   "uvm_n_compared": 1,
+   "sequence_order_ok": true,
+   "race_dependent": false,
+   "trace_file": "c5_m_reg_trace11.txt",
+   "lines": 14,
+   "spec": [
+    "REQ-07"
+   ],
+   "spec_lb": [
+    "REQ-07"
+   ],
+   "first": 8,
+   "silent": [
+    "S-01",
+    "S-06"
+   ],
+   "port_rejects": false,
+   "rtl_ok": null,
+   "agent_at": null,
+   "items": [
+    {
+     "idx": 0,
+     "cycle": 8,
+     "n_bits": 3,
+     "bits": "111"
+    }
+   ],
+   "report": ""
+  },
+  {
+   "witness": "trace12.vcd",
+   "covers": [
+    "c_START_POST"
+   ],
+   "kind": "CONFIRMED ESCAPE",
+   "cfg": {
+    "prediv": 0,
+    "len": 2,
+    "reps": 0,
+    "data": 0,
+    "polarity": 1,
+    "inact_pcl": 0,
+    "inact_pda": 0
+   },
+   "events": {
+    "cfg_upd": [],
+    "en_tl": [
+     1
+    ],
+    "rd0_seen": [],
+    "done_seen": [
+     8
+    ],
+    "dis_tl": [
+     11
+    ],
+    "done_clr": [
+     12
+    ],
+    "eot": [
+     13
+    ]
+   },
+   "uvm_verdict": "ACCEPT",
+   "uvm_n_compared": 1,
+   "sequence_order_ok": true,
+   "race_dependent": false,
+   "trace_file": "c5_m_reg_trace12.txt",
+   "lines": 14,
+   "spec": [
+    "REQ-04",
+    "REQ-07",
+    "REQ-10",
+    "REQ-11"
+   ],
+   "spec_lb": [
+    "REQ-07"
+   ],
+   "first": 8,
+   "silent": [
+    "S-01",
+    "S-02",
+    "S-06"
+   ],
+   "port_rejects": false,
+   "rtl_ok": null,
+   "agent_at": null,
+   "items": [
+    {
+     "idx": 0,
+     "cycle": 8,
+     "n_bits": 3,
+     "bits": "000"
+    }
+   ],
+   "report": ""
+  },
+  {
+   "witness": "trace13.vcd",
+   "covers": [
+    "c_CLK_WAIT"
+   ],
+   "kind": "CONFIRMED ESCAPE",
+   "cfg": {
+    "prediv": 0,
+    "len": 2,
+    "reps": 0,
+    "data": 8,
+    "polarity": 0,
+    "inact_pcl": 0,
+    "inact_pda": 0
+   },
+   "events": {
+    "cfg_upd": [],
+    "en_tl": [
+     1
+    ],
+    "rd0_seen": [],
+    "done_seen": [
+     8
+    ],
+    "dis_tl": [
+     11
+    ],
+    "done_clr": [
+     12
+    ],
+    "eot": [
+     13
+    ]
+   },
+   "uvm_verdict": "ACCEPT",
+   "uvm_n_compared": 1,
+   "sequence_order_ok": true,
+   "race_dependent": false,
+   "trace_file": "c5_m_reg_trace13.txt",
+   "lines": 14,
+   "spec": [
+    "REQ-01",
+    "REQ-02"
+   ],
+   "spec_lb": [
+    "REQ-01",
+    "REQ-02"
+   ],
+   "first": 5,
+   "silent": [
+    "S-01"
+   ],
+   "port_rejects": false,
+   "rtl_ok": null,
+   "agent_at": null,
+   "items": [
+    {
+     "idx": 0,
+     "cycle": 8,
+     "n_bits": 3,
+     "bits": "000"
+    }
+   ],
+   "report": ""
+  },
+  {
+   "witness": "trace14.vcd",
+   "covers": [
+    "c_DATA_WAIT"
+   ],
+   "kind": "CONFIRMED ESCAPE",
+   "cfg": {
+    "prediv": 0,
+    "len": 2,
+    "reps": 0,
+    "data": 0,
+    "polarity": 0,
+    "inact_pcl": 0,
+    "inact_pda": 0
+   },
+   "events": {
+    "cfg_upd": [],
+    "en_tl": [
+     1
+    ],
+    "rd0_seen": [],
+    "done_seen": [
+     8
+    ],
+    "dis_tl": [
+     11
+    ],
+    "done_clr": [
+     12
+    ],
+    "eot": [
+     13
+    ]
+   },
+   "uvm_verdict": "ACCEPT",
+   "uvm_n_compared": 1,
+   "sequence_order_ok": true,
+   "race_dependent": false,
+   "trace_file": "c5_m_reg_trace14.txt",
+   "lines": 14,
+   "spec": [
+    "REQ-03",
+    "REQ-04",
+    "REQ-05",
+    "REQ-06"
+   ],
+   "spec_lb": [
+    "REQ-03",
+    "REQ-04",
+    "REQ-05",
+    "REQ-06"
+   ],
+   "first": 5,
+   "silent": [
+    "S-01"
+   ],
+   "port_rejects": false,
+   "rtl_ok": null,
+   "agent_at": null,
+   "items": [
+    {
+     "idx": 0,
+     "cycle": 8,
+     "n_bits": 3,
+     "bits": "000"
+    }
+   ],
+   "report": ""
+  },
+  {
+   "witness": "trace15.vcd",
+   "covers": [
+    "c_END_WAIT"
+   ],
+   "kind": "CONFIRMED ESCAPE",
+   "cfg": {
+    "prediv": 0,
+    "len": 2,
+    "reps": 0,
+    "data": 7,
+    "polarity": 1,
+    "inact_pcl": 0,
+    "inact_pda": 0
+   },
+   "events": {
+    "cfg_upd": [],
+    "en_tl": [
+     1
+    ],
+    "rd0_seen": [],
+    "done_seen": [
+     9
+    ],
+    "dis_tl": [
+     12
+    ],
+    "done_clr": [
+     13
+    ],
+    "eot": [
+     14
+    ]
+   },
+   "uvm_verdict": "ACCEPT",
+   "uvm_n_compared": 1,
+   "sequence_order_ok": true,
+   "race_dependent": false,
+   "trace_file": "c5_m_reg_trace15.txt",
+   "lines": 15,
+   "spec": [
+    "REQ-07"
+   ],
+   "spec_lb": [
+    "REQ-07"
+   ],
+   "first": 8,
+   "silent": [
+    "S-01",
+    "S-06"
+   ],
+   "port_rejects": false,
+   "rtl_ok": null,
+   "agent_at": null,
+   "items": [
+    {
+     "idx": 0,
+     "cycle": 9,
+     "n_bits": 3,
+     "bits": "111"
+    }
+   ],
+   "report": ""
+  },
+  {
+   "witness": "trace16.vcd",
+   "covers": [
+    "c_START_WAIT"
+   ],
+   "kind": "CONFIRMED ESCAPE",
+   "cfg": {
+    "prediv": 0,
+    "len": 2,
+    "reps": 0,
+    "data": 0,
+    "polarity": 1,
+    "inact_pcl": 0,
+    "inact_pda": 0
+   },
+   "events": {
+    "cfg_upd": [],
+    "en_tl": [
+     1
+    ],
+    "rd0_seen": [],
+    "done_seen": [
+     9
+    ],
+    "dis_tl": [
+     12
+    ],
+    "done_clr": [
+     13
+    ],
+    "eot": [
+     14
+    ]
+   },
+   "uvm_verdict": "ACCEPT",
+   "uvm_n_compared": 1,
+   "sequence_order_ok": true,
+   "race_dependent": false,
+   "trace_file": "c5_m_reg_trace16.txt",
+   "lines": 15,
+   "spec": [
+    "REQ-04",
+    "REQ-07",
+    "REQ-10",
+    "REQ-11"
+   ],
+   "spec_lb": [
+    "REQ-07"
+   ],
+   "first": 8,
+   "silent": [
+    "S-01",
+    "S-02",
+    "S-06"
+   ],
+   "port_rejects": false,
+   "rtl_ok": null,
+   "agent_at": null,
+   "items": [
+    {
+     "idx": 0,
+     "cycle": 9,
+     "n_bits": 3,
+     "bits": "000"
+    }
+   ],
+   "report": ""
+  },
+  {
+   "witness": "trace17.vcd",
+   "covers": [
+    "c_CLK_SAMPLED"
+   ],
+   "kind": "CONFIRMED ESCAPE",
+   "cfg": {
+    "prediv": 1,
+    "len": 3,
+    "reps": 0,
+    "data": 8,
+    "polarity": 0,
+    "inact_pcl": 0,
+    "inact_pda": 0
+   },
+   "events": {
+    "cfg_upd": [],
+    "en_tl": [
+     1
+    ],
+    "rd0_seen": [],
+    "done_seen": [
+     9
+    ],
+    "dis_tl": [
+     12
+    ],
+    "done_clr": [
+     13
+    ],
+    "eot": [
+     14
+    ]
+   },
+   "uvm_verdict": "ACCEPT",
+   "uvm_n_compared": 1,
+   "sequence_order_ok": true,
+   "race_dependent": false,
+   "trace_file": "c5_m_reg_trace17.txt",
+   "lines": 15,
+   "spec": [
+    "REQ-01",
+    "REQ-02"
+   ],
+   "spec_lb": [
+    "REQ-01",
+    "REQ-02"
+   ],
+   "first": 6,
+   "silent": [
+    "S-01"
+   ],
+   "port_rejects": false,
+   "rtl_ok": null,
+   "agent_at": null,
+   "items": [
+    {
+     "idx": 0,
+     "cycle": 9,
+     "n_bits": 4,
+     "bits": "0001"
+    }
+   ],
+   "report": ""
+  },
+  {
+   "witness": "trace18.vcd",
+   "covers": [
+    "c_DATA_SAMPLED"
+   ],
+   "kind": "CONFIRMED ESCAPE",
+   "cfg": {
+    "prediv": 0,
+    "len": 3,
+    "reps": 0,
+    "data": 13,
+    "polarity": 1,
+    "inact_pcl": 0,
+    "inact_pda": 0
+   },
+   "events": {
+    "cfg_upd": [],
+    "en_tl": [
+     2
+    ],
+    "rd0_seen": [],
+    "done_seen": [
+     10
+    ],
+    "dis_tl": [
+     13
+    ],
+    "done_clr": [
+     14
+    ],
+    "eot": [
+     15
+    ]
+   },
+   "uvm_verdict": "ACCEPT",
+   "uvm_n_compared": 1,
+   "sequence_order_ok": true,
+   "race_dependent": false,
+   "trace_file": "c5_m_reg_trace18.txt",
+   "lines": 16,
+   "spec": [
+    "REQ-03",
+    "REQ-04",
+    "REQ-05",
+    "REQ-06"
+   ],
+   "spec_lb": [
+    "REQ-03",
+    "REQ-04",
+    "REQ-05",
+    "REQ-06"
+   ],
+   "first": 7,
+   "silent": [
+    "S-01",
+    "S-02"
+   ],
+   "port_rejects": false,
+   "rtl_ok": null,
+   "agent_at": null,
+   "items": [
+    {
+     "idx": 0,
+     "cycle": 10,
+     "n_bits": 4,
+     "bits": "1011"
+    }
+   ],
+   "report": ""
+  },
+  {
+   "witness": "trace19.vcd",
+   "covers": [
+    "c_clean"
+   ],
+   "kind": "CONTROL WITNESS",
+   "cfg": {
+    "prediv": 0,
+    "len": 2,
+    "reps": 0,
+    "data": 0,
+    "polarity": 0,
+    "inact_pcl": 0,
+    "inact_pda": 0
+   },
+   "events": {
+    "cfg_upd": [],
+    "en_tl": [
+     1
+    ],
+    "rd0_seen": [],
+    "done_seen": [
+     10
+    ],
+    "dis_tl": [
+     13
+    ],
+    "done_clr": [
+     14
+    ],
+    "eot": [
+     15
+    ]
+   },
+   "uvm_verdict": "ACCEPT",
+   "uvm_n_compared": 1,
+   "sequence_order_ok": true,
+   "race_dependent": false,
+   "trace_file": "c5_m_reg_trace19.txt",
+   "lines": 16,
+   "spec": [],
+   "spec_lb": [],
+   "first": null,
+   "silent": [],
+   "port_rejects": false,
+   "rtl_ok": null,
+   "agent_at": null,
+   "items": [
+    {
+     "idx": 0,
+     "cycle": 10,
+     "n_bits": 3,
+     "bits": "000"
+    }
+   ],
+   "report": ""
+  },
+  {
+   "witness": "trace2.vcd",
+   "covers": [
+    "c_DONE_SAMPLED"
+   ],
+   "kind": "CONFIRMED ESCAPE",
+   "cfg": {
+    "prediv": 0,
+    "len": 2,
+    "reps": 0,
+    "data": 0,
+    "polarity": 0,
+    "inact_pcl": 0,
+    "inact_pda": 0
+   },
+   "events": {
+    "cfg_upd": [],
+    "en_tl": [
+     1
+    ],
+    "rd0_seen": [],
+    "done_seen": [
+     3
+    ],
+    "dis_tl": [
+     6
+    ],
+    "done_clr": [
+     7
+    ],
+    "eot": [
+     8
+    ]
+   },
+   "uvm_verdict": "ACCEPT",
+   "uvm_n_compared": 1,
+   "sequence_order_ok": true,
+   "race_dependent": false,
+   "trace_file": "c5_m_reg_trace2.txt",
+   "lines": 9,
+   "spec": [
+    "REQ-01",
+    "REQ-02",
+    "REQ-10",
+    "REQ-13"
+   ],
+   "spec_lb": [
+    "REQ-01",
+    "REQ-02",
+    "REQ-10",
+    "REQ-13"
+   ],
+   "first": 1,
+   "silent": [],
+   "port_rejects": false,
+   "rtl_ok": null,
+   "agent_at": null,
+   "items": [
+    {
+     "idx": 0,
+     "cycle": 5,
+     "n_bits": 3,
+     "bits": "000"
+    }
+   ],
+   "report": ""
+  },
+  {
+   "witness": "trace20.vcd",
+   "covers": [
+    "c_few"
+   ],
+   "kind": "CONTROL WITNESS",
+   "cfg": {
+    "prediv": 1,
+    "len": 3,
+    "reps": 1,
+    "data": 1,
+    "polarity": 1,
+    "inact_pcl": 0,
+    "inact_pda": 0
+   },
+   "events": {
+    "cfg_upd": [],
+    "en_tl": [
+     1
+    ],
+    "rd0_seen": [],
+    "done_seen": [
+     42
+    ],
+    "dis_tl": [],
+    "done_clr": [],
+    "eot": [
+     42
+    ]
+   },
+   "uvm_verdict": "REJECT",
+   "uvm_n_compared": 1,
+   "sequence_order_ok": true,
+   "race_dependent": false,
+   "trace_file": "c5_m_reg_trace20.txt",
+   "lines": 43,
+   "spec": [
+    "REQ-03",
+    "REQ-04",
+    "REQ-05",
+    "REQ-06"
+   ],
+   "spec_lb": [
+    "REQ-01",
+    "REQ-02",
+    "REQ-04",
+    "REQ-10",
+    "REQ-11"
+   ],
+   "first": 39,
+   "silent": [
+    "S-01",
+    "S-02",
+    "S-06",
+    "S-09"
+   ],
+   "port_rejects": true,
+   "rtl_ok": null,
+   "agent_at": null,
+   "items": [
+    {
+     "idx": 0,
+     "cycle": 42,
+     "n_bits": 8,
+     "bits": "00010001"
+    }
+   ],
+   "report": "CHECKER_REPORT cycle=42 sev=ERROR id=uvm_test_top.env.scoreboard file=pattgen_scoreboard.sv:260 msg=--> channel 0 item mismatch! --> EXP: ----------------------"
+  },
+  {
+   "witness": "trace3.vcd",
+   "covers": [
+    "c_START_COLLECT"
+   ],
+   "kind": "CONFIRMED ESCAPE",
+   "cfg": {
+    "prediv": 0,
+    "len": 2,
+    "reps": 0,
+    "data": 0,
+    "polarity": 1,
+    "inact_pcl": 0,
+    "inact_pda": 0
+   },
+   "events": {
+    "cfg_upd": [],
+    "en_tl": [
+     1
+    ],
+    "rd0_seen": [],
+    "done_seen": [
+     4
+    ],
+    "dis_tl": [
+     7
+    ],
+    "done_clr": [
+     8
+    ],
+    "eot": [
+     9
+    ]
+   },
+   "uvm_verdict": "ACCEPT",
+   "uvm_n_compared": 1,
+   "sequence_order_ok": true,
+   "race_dependent": false,
+   "trace_file": "c5_m_reg_trace3.txt",
+   "lines": 10,
+   "spec": [
+    "REQ-04",
+    "REQ-10",
+    "REQ-11"
+   ],
+   "spec_lb": [
+    "REQ-04",
+    "REQ-10",
+    "REQ-11"
+   ],
+   "first": 1,
+   "silent": [],
+   "port_rejects": false,
+   "rtl_ok": null,
+   "agent_at": null,
+   "items": [
+    {
+     "idx": 0,
+     "cycle": 7,
+     "n_bits": 3,
+     "bits": "000"
+    }
+   ],
+   "report": ""
+  },
+  {
+   "witness": "trace4.vcd",
+   "covers": [
+    "c_IDLE_PREEN"
+   ],
+   "kind": "CONFIRMED ESCAPE",
+   "cfg": {
+    "prediv": 0,
+    "len": 2,
+    "reps": 0,
+    "data": 0,
+    "polarity": 1,
+    "inact_pcl": 0,
+    "inact_pda": 0
+   },
+   "events": {
+    "cfg_upd": [],
+    "en_tl": [
+     2
+    ],
+    "rd0_seen": [],
+    "done_seen": [
+     4
+    ],
+    "dis_tl": [
+     7
+    ],
+    "done_clr": [
+     8
+    ],
+    "eot": [
+     9
+    ]
+   },
+   "uvm_verdict": "ACCEPT",
+   "uvm_n_compared": 1,
+   "sequence_order_ok": true,
+   "race_dependent": false,
+   "trace_file": "c5_m_reg_trace4.txt",
+   "lines": 10,
+   "spec": [
+    "REQ-08"
+   ],
+   "spec_lb": [
+    "REQ-08"
+   ],
+   "first": 1,
+   "silent": [],
+   "port_rejects": false,
+   "rtl_ok": null,
+   "agent_at": null,
+   "items": [
+    {
+     "idx": 0,
+     "cycle": 7,
+     "n_bits": 3,
+     "bits": "000"
+    }
+   ],
+   "report": ""
+  },
+  {
+   "witness": "trace5.vcd",
+   "covers": [
+    "c_START_SAMPLED"
+   ],
+   "kind": "CONFIRMED ESCAPE",
+   "cfg": {
+    "prediv": 0,
+    "len": 2,
+    "reps": 0,
+    "data": 11,
+    "polarity": 1,
+    "inact_pcl": 0,
+    "inact_pda": 0
+   },
+   "events": {
+    "cfg_upd": [],
+    "en_tl": [
+     1
+    ],
+    "rd0_seen": [],
+    "done_seen": [
+     4
+    ],
+    "dis_tl": [
+     7
+    ],
+    "done_clr": [
+     8
+    ],
+    "eot": [
+     9
+    ]
+   },
+   "uvm_verdict": "ACCEPT",
+   "uvm_n_compared": 1,
+   "sequence_order_ok": true,
+   "race_dependent": false,
+   "trace_file": "c5_m_reg_trace5.txt",
+   "lines": 10,
+   "spec": [
+    "REQ-01",
+    "REQ-02",
+    "REQ-10"
+   ],
+   "spec_lb": [
+    "REQ-01",
+    "REQ-02",
+    "REQ-10"
+   ],
+   "first": 1,
+   "silent": [],
+   "port_rejects": false,
+   "rtl_ok": null,
+   "agent_at": null,
+   "items": [
+    {
+     "idx": 0,
+     "cycle": 5,
+     "n_bits": 3,
+     "bits": "110"
+    }
+   ],
+   "report": ""
+  },
+  {
+   "witness": "trace6.vcd",
+   "covers": [
+    "c_CLK_COLLECT"
+   ],
+   "kind": "CONFIRMED ESCAPE",
+   "cfg": {
+    "prediv": 0,
+    "len": 2,
+    "reps": 0,
+    "data": 3,
+    "polarity": 1,
+    "inact_pcl": 0,
+    "inact_pda": 0
+   },
+   "events": {
+    "cfg_upd": [],
+    "en_tl": [
+     1
+    ],
+    "rd0_seen": [],
+    "done_seen": [
+     6
+    ],
+    "dis_tl": [
+     9
+    ],
+    "done_clr": [
+     10
+    ],
+    "eot": [
+     11
+    ]
+   },
+   "uvm_verdict": "ACCEPT",
+   "uvm_n_compared": 1,
+   "sequence_order_ok": true,
+   "race_dependent": false,
+   "trace_file": "c5_m_reg_trace6.txt",
+   "lines": 12,
+   "spec": [
+    "REQ-01",
+    "REQ-02",
+    "REQ-03",
+    "REQ-04",
+    "REQ-05",
+    "REQ-06"
+   ],
+   "spec_lb": [
+    "REQ-01",
+    "REQ-02",
+    "REQ-03",
+    "REQ-04",
+    "REQ-05",
+    "REQ-06"
+   ],
+   "first": 3,
+   "silent": [
+    "S-01"
+   ],
+   "port_rejects": false,
+   "rtl_ok": null,
+   "agent_at": null,
+   "items": [
+    {
+     "idx": 0,
+     "cycle": 9,
+     "n_bits": 3,
+     "bits": "110"
+    }
+   ],
+   "report": ""
+  },
+  {
+   "witness": "trace7.vcd",
+   "covers": [
+    "c_DATA_COLLECT"
+   ],
+   "kind": "CONFIRMED ESCAPE",
+   "cfg": {
+    "prediv": 0,
+    "len": 2,
+    "reps": 0,
+    "data": 3,
+    "polarity": 0,
+    "inact_pcl": 0,
+    "inact_pda": 0
+   },
+   "events": {
+    "cfg_upd": [],
+    "en_tl": [
+     1
+    ],
+    "rd0_seen": [],
+    "done_seen": [
+     6
+    ],
+    "dis_tl": [
+     9
+    ],
+    "done_clr": [
+     10
+    ],
+    "eot": [
+     11
+    ]
+   },
+   "uvm_verdict": "ACCEPT",
+   "uvm_n_compared": 1,
+   "sequence_order_ok": true,
+   "race_dependent": false,
+   "trace_file": "c5_m_reg_trace7.txt",
+   "lines": 12,
+   "spec": [
+    "REQ-03",
+    "REQ-04",
+    "REQ-05",
+    "REQ-06"
+   ],
+   "spec_lb": [
+    "REQ-03",
+    "REQ-04",
+    "REQ-05",
+    "REQ-06"
+   ],
+   "first": 3,
+   "silent": [
+    "S-01"
+   ],
+   "port_rejects": false,
+   "rtl_ok": null,
+   "agent_at": null,
+   "items": [
+    {
+     "idx": 0,
+     "cycle": 9,
+     "n_bits": 3,
+     "bits": "110"
+    }
+   ],
+   "report": ""
+  },
+  {
+   "witness": "trace8.vcd",
+   "covers": [
+    "c_DONE_WAIT"
+   ],
+   "kind": "CONFIRMED ESCAPE",
+   "cfg": {
+    "prediv": 0,
+    "len": 2,
+    "reps": 0,
+    "data": 0,
+    "polarity": 0,
+    "inact_pcl": 0,
+    "inact_pda": 0
+   },
+   "events": {
+    "cfg_upd": [],
+    "en_tl": [
+     1
+    ],
+    "rd0_seen": [],
+    "done_seen": [
+     7
+    ],
+    "dis_tl": [
+     10
+    ],
+    "done_clr": [
+     11
+    ],
+    "eot": [
+     12
+    ]
+   },
+   "uvm_verdict": "ACCEPT",
+   "uvm_n_compared": 1,
+   "sequence_order_ok": true,
+   "race_dependent": false,
+   "trace_file": "c5_m_reg_trace8.txt",
+   "lines": 13,
+   "spec": [
+    "REQ-03",
+    "REQ-04",
+    "REQ-05",
+    "REQ-06",
+    "REQ-13"
+   ],
+   "spec_lb": [
+    "REQ-03",
+    "REQ-04",
+    "REQ-05",
+    "REQ-06",
+    "REQ-13"
+   ],
+   "first": 5,
+   "silent": [
+    "S-01"
+   ],
+   "port_rejects": false,
+   "rtl_ok": null,
+   "agent_at": null,
+   "items": [
+    {
+     "idx": 0,
+     "cycle": 7,
+     "n_bits": 3,
+     "bits": "000"
+    }
+   ],
+   "report": ""
+  },
+  {
+   "witness": "trace9.vcd",
+   "covers": [
+    "c_IDLE_AFTERDIS"
+   ],
+   "kind": "CONFIRMED ESCAPE",
+   "cfg": {
+    "prediv": 0,
+    "len": 2,
+    "reps": 0,
+    "data": 7,
+    "polarity": 1,
+    "inact_pcl": 0,
+    "inact_pda": 0
+   },
+   "events": {
+    "cfg_upd": [],
+    "en_tl": [
+     1
+    ],
+    "rd0_seen": [],
+    "done_seen": [
+     8
+    ],
+    "dis_tl": [
+     11
+    ],
+    "done_clr": [
+     12
+    ],
+    "eot": [
+     13
+    ]
+   },
+   "uvm_verdict": "ACCEPT",
+   "uvm_n_compared": 1,
+   "sequence_order_ok": true,
+   "race_dependent": false,
+   "trace_file": "c5_m_reg_trace9.txt",
+   "lines": 14,
+   "spec": [
+    "REQ-09"
+   ],
+   "spec_lb": [
+    "REQ-09"
+   ],
+   "first": 12,
+   "silent": [
+    "S-01",
+    "S-05",
+    "S-06"
+   ],
+   "port_rejects": false,
+   "rtl_ok": null,
+   "agent_at": null,
+   "items": [
+    {
+     "idx": 0,
+     "cycle": 8,
+     "n_bits": 3,
+     "bits": "111"
+    }
+   ],
+   "report": ""
+  }
+ ]
+}

@@ -1,0 +1,18 @@
+{
+ "master": [
+  "sv2v equivalence [master]: 200/200 configurations identical on all four columns; duration formula en_at + 2(prediv+1)(len+1)(reps+1) + 1 holds in 153/153 completed runs",
+  "exit=0"
+ ],
+ "eg": [
+  "sv2v equivalence [eg]: 200/200 configurations identical on all four columns; duration formula en_at + 2(prediv+1)(len+1)(reps+1) + 1 holds in 153/153 completed runs",
+  "exit=0"
+ ],
+ "e06_ctl_bit_order_m": [
+  "sv2v equivalence [e06_ctl_bit_order_m]: 200/200 configurations identical on all four columns; duration formula en_at + 2(prediv+1)(len+1)(reps+1) + 1 holds in 153/153 completed runs",
+  "exit=0"
+ ],
+ "e06_ctl_bit_order_e": [
+  "sv2v equivalence [e06_ctl_bit_order_e]: 200/200 configurations identical on all four columns; duration formula en_at + 2(prediv+1)(len+1)(reps+1) + 1 holds in 153/153 completed runs",
+  "exit=0"
+ ]
+}
