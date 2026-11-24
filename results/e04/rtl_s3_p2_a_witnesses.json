@@ -1,0 +1,221 @@
+[
+ {
+  "witness": "trace0.vcd",
+  "covers": [
+   "c_vac_any"
+  ],
+  "kind": "VACUITY WITNESS",
+  "cfg": {
+   "clk_div": 0,
+   "dc_resn": 0,
+   "en": 1,
+   "invert": 0,
+   "phase_delay": 24576,
+   "blink_en": 1,
+   "htbt_en": 1,
+   "dc_a": 0,
+   "dc_b": 32767,
+   "blink_x": 5,
+   "blink_y": 0
+  },
+  "cntr_at": 6,
+  "en_wr_at": 13,
+  "skew_cfg": 4,
+  "skew_en": 4,
+  "cycles": 21,
+  "rtl_resimulation_identical": true,
+  "python_port_rejects": false,
+  "python_port_fatal": null,
+  "oracle_spec": [],
+  "oracle_silent": [],
+  "uvm_verdict": "ACCEPT",
+  "uvm_items": 6,
+  "uvm_compared": 1,
+  "uvm_reports": [],
+  "replay_mode": {
+   "force_writes": false,
+   "legacy_reset": false
+  },
+  "replay_skipped_writes": [],
+  "trace_file": "rtl_s3_p2_a_trace0.txt"
+ },
+ {
+  "witness": "trace1.vcd",
+  "covers": [
+   "c_vac_n"
+  ],
+  "kind": "VACUITY WITNESS",
+  "cfg": {
+   "clk_div": 0,
+   "dc_resn": 0,
+   "en": 1,
+   "invert": 0,
+   "phase_delay": 0,
+   "blink_en": 1,
+   "htbt_en": 1,
+   "dc_a": 63159,
+   "dc_b": 30391,
+   "blink_x": 5,
+   "blink_y": 64724
+  },
+  "cntr_at": 6,
+  "en_wr_at": 7,
+  "skew_cfg": 4,
+  "skew_en": 3,
+  "cycles": 27,
+  "rtl_resimulation_identical": true,
+  "python_port_rejects": false,
+  "python_port_fatal": null,
+  "oracle_spec": [],
+  "oracle_silent": [],
+  "uvm_verdict": "ACCEPT",
+  "uvm_items": 9,
+  "uvm_compared": 4,
+  "uvm_reports": [],
+  "replay_mode": {
+   "force_writes": false,
+   "legacy_reset": false
+  },
+  "replay_skipped_writes": [],
+  "trace_file": "rtl_s3_p2_a_trace1.txt"
+ },
+ {
+  "witness": "trace2.vcd",
+  "covers": [
+   "c_reject"
+  ],
+  "kind": "REJECTION, SILENT-DEFAULT ONLY",
+  "cfg": {
+   "clk_div": 0,
+   "dc_resn": 0,
+   "en": 1,
+   "invert": 0,
+   "phase_delay": 28672,
+   "blink_en": 1,
+   "htbt_en": 1,
+   "dc_a": 20359,
+   "dc_b": 20359,
+   "blink_x": 4,
+   "blink_y": 26585
+  },
+  "cntr_at": 6,
+  "en_wr_at": 12,
+  "skew_cfg": 3,
+  "skew_en": 4,
+  "cycles": 28,
+  "rtl_resimulation_identical": true,
+  "python_port_rejects": true,
+  "python_port_fatal": {
+   "cycle": 26,
+   "observed": {
+    "period": 2,
+    "active_cnt": 0,
+    "inactive_cnt": 2,
+    "phase": 4294967295
+   },
+   "expected": {
+    "period": 2,
+    "active_cnt": 1,
+    "inactive_cnt": 1,
+    "phase": 0
+   }
+  },
+  "oracle_spec": [],
+  "oracle_silent": [
+   "S-03"
+  ],
+  "uvm_verdict": "REJECT",
+  "uvm_items": 9,
+  "uvm_compared": 1,
+  "uvm_reports": [
+   "CHECKER_REPORT cycle=26 sev=FATAL id=uvm_test_top.env.scoreboard msg=PWM :: Channel = [0] did not MATCH"
+  ],
+  "replay_mode": {
+   "force_writes": false,
+   "legacy_reset": false
+  },
+  "replay_skipped_writes": [],
+  "trace_file": "rtl_s3_p2_a_trace2.txt"
+ },
+ {
+  "witness": "trace3.vcd",
+  "covers": [
+   "c_vac_invert",
+   "c_vac_pulse"
+  ],
+  "kind": "VACUITY WITNESS",
+  "cfg": {
+   "clk_div": 0,
+   "dc_resn": 0,
+   "en": 1,
+   "invert": 1,
+   "phase_delay": 28672,
+   "blink_en": 1,
+   "htbt_en": 1,
+   "dc_a": 12877,
+   "dc_b": 43174,
+   "blink_x": 5,
+   "blink_y": 32178
+  },
+  "cntr_at": 6,
+  "en_wr_at": 7,
+  "skew_cfg": 4,
+  "skew_en": 3,
+  "cycles": 29,
+  "rtl_resimulation_identical": true,
+  "python_port_rejects": false,
+  "python_port_fatal": null,
+  "oracle_spec": [],
+  "oracle_silent": [],
+  "uvm_verdict": "ACCEPT",
+  "uvm_items": 9,
+  "uvm_compared": 5,
+  "uvm_reports": [],
+  "replay_mode": {
+   "force_writes": false,
+   "legacy_reset": false
+  },
+  "replay_skipped_writes": [],
+  "trace_file": "rtl_s3_p2_a_trace3.txt"
+ },
+ {
+  "witness": "trace4.vcd",
+  "covers": [
+   "c_vac_phase"
+  ],
+  "kind": "VACUITY WITNESS",
+  "cfg": {
+   "clk_div": 0,
+   "dc_resn": 0,
+   "en": 1,
+   "invert": 1,
+   "phase_delay": 36864,
+   "blink_en": 1,
+   "htbt_en": 1,
+   "dc_a": 8604,
+   "dc_b": 24749,
+   "blink_x": 5,
+   "blink_y": 65121
+  },
+  "cntr_at": 6,
+  "en_wr_at": 7,
+  "skew_cfg": 4,
+  "skew_en": 3,
+  "cycles": 30,
+  "rtl_resimulation_identical": true,
+  "python_port_rejects": false,
+  "python_port_fatal": null,
+  "oracle_spec": [],
+  "oracle_silent": [],
+  "uvm_verdict": "ACCEPT",
+  "uvm_items": 10,
+  "uvm_compared": 5,
+  "uvm_reports": [],
+  "replay_mode": {
+   "force_writes": false,
+   "legacy_reset": false
+  },
+  "replay_skipped_writes": [],
+  "trace_file": "rtl_s3_p2_a_trace4.txt"
+ }
+]

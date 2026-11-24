@@ -1,0 +1,230 @@
+{
+ "name": "rtl_s1_d0r1_a",
+ "stage": "i",
+ "depth": 71,
+ "params": "MIN_CLK_DIV=0 MAX_CLK_DIV=0 MIN_DC_RESN=1 MAX_DC_RESN=1 MIN_SKEW=3 MAX_SKEW=4 END=69",
+ "defines": [
+  "CHECKER_MASTER",
+  "NO_ORACLE",
+  "VACUITY",
+  "PLAIN_ONLY",
+  "X_LATE_EN"
+ ],
+ "space": "plain, CLK_DIV=0, DC_RESN=1 (P=4)",
+ "solver": "yices",
+ "docker": true,
+ "model": "live",
+ "timeout": 14400,
+ "expect": "reject",
+ "done": true,
+ "reached": {
+  "c_vac_any": 29,
+  "c_reject": 30,
+  "c_vac_n": 37,
+  "c_vac_phase": 37,
+  "c_vac_pulse": 37,
+  "c_vac_invert": 37
+ },
+ "unreached": [
+  "c_few"
+ ],
+ "wall_s": 155,
+ "last_step": 70,
+ "undriven": false,
+ "error": false,
+ "driver_wall_s": 0,
+ "complete": true,
+ "command": "TOP=conf_rtl SOLVER=yices DOCKER=1 PARAMS=\"MIN_CLK_DIV=0 MAX_CLK_DIV=0 MIN_DC_RESN=1 MAX_DC_RESN=1 MIN_SKEW=3 MAX_SKEW=4 END=69\" harness/formal/run_conf.sh rtl_s1_d0r1_a 71 live CHECKER_MASTER NO_ORACLE VACUITY PLAIN_ONLY X_LATE_EN",
+ "witnesses": [
+  {
+   "witness": "trace0.vcd",
+   "covers": [
+    "c_vac_any"
+   ],
+   "kind": "VACUITY WITNESS",
+   "cfg": {
+    "clk_div": 0,
+    "dc_resn": 1,
+    "en": 1,
+    "invert": 1,
+    "phase_delay": 33536,
+    "blink_en": 0,
+    "htbt_en": 0,
+    "dc_a": 65535,
+    "dc_b": 32767,
+    "blink_x": 0,
+    "blink_y": 0
+   },
+   "cntr_at": 6,
+   "en_wr_at": 7,
+   "skew_cfg": 4,
+   "skew_en": 3,
+   "cycles": 29,
+   "rtl_resimulation_identical": true,
+   "python_port_rejects": false,
+   "python_port_fatal": null,
+   "oracle_spec": [],
+   "oracle_silent": [],
+   "uvm_verdict": "ACCEPT",
+   "uvm_items": 5,
+   "uvm_compared": 1,
+   "uvm_reports": [],
+   "replay_mode": {
+    "force_writes": false,
+    "legacy_reset": false
+   },
+   "replay_skipped_writes": [
+    "WRITE_SKIPPED cycle=2 reg=blink_param_0 value=0x0 (equals mirrored value; csr_update skips it)"
+   ],
+   "trace_file": "rtl_s1_d0r1_a_trace0.txt",
+   "excluded_by": []
+  },
+  {
+   "witness": "trace1.vcd",
+   "covers": [
+    "c_reject"
+   ],
+   "kind": "CONFIRMED FALSE ALARM",
+   "cfg": {
+    "clk_div": 0,
+    "dc_resn": 1,
+    "en": 1,
+    "invert": 0,
+    "phase_delay": 6400,
+    "blink_en": 0,
+    "htbt_en": 0,
+    "dc_a": 32767,
+    "dc_b": 32767,
+    "blink_x": 0,
+    "blink_y": 0
+   },
+   "cntr_at": 6,
+   "en_wr_at": 7,
+   "skew_cfg": 3,
+   "skew_en": 3,
+   "cycles": 30,
+   "rtl_resimulation_identical": true,
+   "python_port_rejects": true,
+   "python_port_fatal": {
+    "cycle": 28,
+    "observed": {
+     "period": 4,
+     "active_cnt": 1,
+     "inactive_cnt": 3,
+     "phase": 0
+    },
+    "expected": {
+     "period": 4,
+     "active_cnt": 0,
+     "inactive_cnt": 4,
+     "phase": 4294967295
+    }
+   },
+   "oracle_spec": [],
+   "oracle_silent": [],
+   "uvm_verdict": "REJECT",
+   "uvm_items": 5,
+   "uvm_compared": 1,
+   "uvm_reports": [
+    "CHECKER_REPORT cycle=28 sev=FATAL id=uvm_test_top.env.scoreboard msg=PWM :: Channel = [0] did not MATCH"
+   ],
+   "replay_mode": {
+    "force_writes": false,
+    "legacy_reset": false
+   },
+   "replay_skipped_writes": [
+    "WRITE_SKIPPED cycle=3 reg=duty_cycle_0 value=0x7fff7fff (equals mirrored value; csr_update skips it)",
+    "WRITE_SKIPPED cycle=3 reg=blink_param_0 value=0x0 (equals mirrored value; csr_update skips it)"
+   ],
+   "trace_file": "rtl_s1_d0r1_a_trace1.txt",
+   "excluded_by": [
+    "X_RESETDC"
+   ]
+  },
+  {
+   "witness": "trace2.vcd",
+   "covers": [
+    "c_vac_n",
+    "c_vac_phase",
+    "c_vac_pulse"
+   ],
+   "kind": "VACUITY WITNESS",
+   "cfg": {
+    "clk_div": 0,
+    "dc_resn": 1,
+    "en": 1,
+    "invert": 0,
+    "phase_delay": 32768,
+    "blink_en": 0,
+    "htbt_en": 0,
+    "dc_a": 65535,
+    "dc_b": 32767,
+    "blink_x": 0,
+    "blink_y": 1024
+   },
+   "cntr_at": 6,
+   "en_wr_at": 7,
+   "skew_cfg": 4,
+   "skew_en": 4,
+   "cycles": 37,
+   "rtl_resimulation_identical": true,
+   "python_port_rejects": false,
+   "python_port_fatal": null,
+   "oracle_spec": [],
+   "oracle_silent": [],
+   "uvm_verdict": "ACCEPT",
+   "uvm_items": 7,
+   "uvm_compared": 3,
+   "uvm_reports": [],
+   "replay_mode": {
+    "force_writes": false,
+    "legacy_reset": false
+   },
+   "replay_skipped_writes": [],
+   "trace_file": "rtl_s1_d0r1_a_trace2.txt",
+   "excluded_by": []
+  },
+  {
+   "witness": "trace3.vcd",
+   "covers": [
+    "c_vac_invert"
+   ],
+   "kind": "VACUITY WITNESS",
+   "cfg": {
+    "clk_div": 0,
+    "dc_resn": 1,
+    "en": 1,
+    "invert": 1,
+    "phase_delay": 32768,
+    "blink_en": 0,
+    "htbt_en": 0,
+    "dc_a": 65535,
+    "dc_b": 32767,
+    "blink_x": 0,
+    "blink_y": 1024
+   },
+   "cntr_at": 6,
+   "en_wr_at": 7,
+   "skew_cfg": 4,
+   "skew_en": 4,
+   "cycles": 37,
+   "rtl_resimulation_identical": true,
+   "python_port_rejects": false,
+   "python_port_fatal": null,
+   "oracle_spec": [],
+   "oracle_silent": [],
+   "uvm_verdict": "ACCEPT",
+   "uvm_items": 7,
+   "uvm_compared": 3,
+   "uvm_reports": [],
+   "replay_mode": {
+    "force_writes": false,
+    "legacy_reset": false
+   },
+   "replay_skipped_writes": [],
+   "trace_file": "rtl_s1_d0r1_a_trace3.txt",
+   "excluded_by": []
+  }
+ ],
+ "outcome": "c_reject reached at step 30: CONFIRMED FALSE ALARM"
+}

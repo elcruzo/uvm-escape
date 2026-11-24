@@ -1,0 +1,34 @@
+{
+ "name": "rtl_v_s1_d0r0",
+ "stage": "vacuity",
+ "depth": 47,
+ "params": "MIN_CLK_DIV=0 MAX_CLK_DIV=0 MIN_DC_RESN=0 MAX_DC_RESN=0 VAC_N=3 MIN_SKEW=3 MAX_SKEW=4 END=45",
+ "defines": [
+  "CHECKER_MASTER",
+  "NO_ORACLE",
+  "PLAIN_ONLY",
+  "X_LATE_EN",
+  "VAC_ONLY"
+ ],
+ "space": "plain, P=2",
+ "solver": "yices",
+ "docker": true,
+ "model": "live",
+ "timeout": 14400,
+ "expect": null,
+ "of": "rtl_s1_d0r0",
+ "done": true,
+ "reached": {},
+ "unreached": [
+  "c_few"
+ ],
+ "wall_s": 47,
+ "last_step": 46,
+ "undriven": false,
+ "error": false,
+ "driver_wall_s": 0,
+ "complete": true,
+ "command": "TOP=conf_rtl SOLVER=yices DOCKER=1 PARAMS=\"MIN_CLK_DIV=0 MAX_CLK_DIV=0 MIN_DC_RESN=0 MAX_DC_RESN=0 VAC_N=3 MIN_SKEW=3 MAX_SKEW=4 END=45\" harness/formal/run_conf.sh rtl_v_s1_d0r0 47 live CHECKER_MASTER NO_ORACLE PLAIN_ONLY X_LATE_EN VAC_ONLY",
+ "witnesses": [],
+ "outcome": "c_few unreached to depth 47: every trace has at least N compared items"
+}

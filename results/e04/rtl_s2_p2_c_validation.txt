@@ -1,0 +1,28 @@
+[rtl_s2_p2_b] c_reject reached at step 24: CONFIRMED FALSE ALARM | wall 328 s | reached {'c_vac_any': 21, 'c_reject': 24, 'c_vac_n': 27, 'c_vac_invert': 29, 'c_vac_pulse': 29, 'c_vac_phase': 30} | unreached ['c_few']
+[rtl_s2_small] STOPPED before depth 61: c_reject unreached through step 50 (trace cycles 0..48) | wall None s | reached {} | unreached []
+trace0.vcd ['c_vac_any']: VACUITY WITNESS
+   cfg {'clk_div': 0, 'dc_resn': 0, 'invert': 1, 'phase_delay': 0, 'blink_en': 1, 'htbt_en': 0, 'dc_a': '0x8000', 'dc_b': '0x8000', 'blink_x': 0, 'blink_y': 4} | CNTR_EN at 6, PWM_EN at 7, scoreboard leads by 3/3
+   RTL re-simulation identical: True | python port rejects: False  | oracle spec=[] silent=[]
+   real UVM: ACCEPT items=6 compared=1 []
+trace1.vcd ['c_vac_n']: VACUITY WITNESS
+   cfg {'clk_div': 0, 'dc_resn': 0, 'invert': 1, 'phase_delay': 0, 'blink_en': 1, 'htbt_en': 0, 'dc_a': 0, 'dc_b': '0x8000', 'blink_x': 0, 'blink_y': 5} | CNTR_EN at 6, PWM_EN at 7, scoreboard leads by 3/3
+   RTL re-simulation identical: True | python port rejects: False  | oracle spec=[] silent=[]
+   real UVM: ACCEPT items=8 compared=4 []
+trace2.vcd ['c_reject']: CONFIRMED FALSE ALARM
+   cfg {'clk_div': 0, 'dc_resn': 0, 'invert': 1, 'phase_delay': '0x8000', 'blink_en': 1, 'htbt_en': 0, 'dc_a': '0x8000', 'dc_b': 0, 'blink_x': 0, 'blink_y': 4} | CNTR_EN at 6, PWM_EN at 9, scoreboard leads by 3/4
+   RTL re-simulation identical: True | python port rejects: True {'cycle': 25, 'observed': {'period': 2, 'active_cnt': 1, 'inactive_cnt': 1, 'phase': 32768}, 'expected': {'period': 2, 'active_cnt': 0, 'inactive_cnt': 2, 'phase': 32768}} | oracle spec=[] silent=[]
+   real UVM: REJECT items=8 compared=2 ['CHECKER_REPORT cycle=25 sev=FATAL id=uvm_test_top.env.scoreboard msg=PWM :: Channel = [0] did not MATCH']
+   cntr_en 000000111111111111111111111
+   start   000000100000000000000000000
+   pwm     000001111110111111111110111
+   en      000000000111111111111111111
+   en_tl   000001111111111111111111111
+   cntr_tl 000111111111111111111111111
+trace3.vcd ['c_vac_invert', 'c_vac_pulse']: VACUITY WITNESS
+   cfg {'clk_div': 0, 'dc_resn': 0, 'invert': 1, 'phase_delay': 0, 'blink_en': 1, 'htbt_en': 0, 'dc_a': 0, 'dc_b': '0x8000', 'blink_x': 0, 'blink_y': 4} | CNTR_EN at 6, PWM_EN at 7, scoreboard leads by 4/4
+   RTL re-simulation identical: True | python port rejects: False  | oracle spec=[] silent=[]
+   real UVM: ACCEPT items=9 compared=5 []
+trace4.vcd ['c_vac_phase']: VACUITY WITNESS
+   cfg {'clk_div': 0, 'dc_resn': 0, 'invert': 1, 'phase_delay': '0x8000', 'blink_en': 1, 'htbt_en': 0, 'dc_a': '0x8000', 'dc_b': 0, 'blink_x': 5, 'blink_y': 0} | CNTR_EN at 6, PWM_EN at 7, scoreboard leads by 4/3
+   RTL re-simulation identical: True | python port rejects: False  | oracle spec=[] silent=[]
+   real UVM: ACCEPT items=10 compared=5 []

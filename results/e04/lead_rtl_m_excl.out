@@ -1,0 +1,70 @@
+SBY 19:28:59 [rtl_m_excl] Removing directory '/Users/elcruzo/Desktop/tapeout-invention/build/formal/rtl_m_excl'.
+SBY 19:28:59 [rtl_m_excl] engine_0: smtbmc z3
+SBY 19:28:59 [rtl_m_excl] base: starting process "cd rtl_m_excl/src; yosys -ql ../model/design.log ../model/design.ys"
+SBY 19:29:00 [rtl_m_excl] base: finished (returncode=0)
+SBY 19:29:00 [rtl_m_excl] prep: starting process "cd rtl_m_excl/model; yosys -ql design_prep.log design_prep.ys"
+SBY 19:29:00 [rtl_m_excl] prep: finished (returncode=0)
+SBY 19:29:00 [rtl_m_excl] smt2: starting process "cd rtl_m_excl/model; yosys -ql design_smt2.log design_smt2.ys"
+SBY 19:29:00 [rtl_m_excl] smt2: finished (returncode=0)
+SBY 19:29:00 [rtl_m_excl] engine_0: starting process "cd rtl_m_excl; yosys-smtbmc -s z3 --presat -c --noprogress -t 44  --append 0 --dump-vcd engine_0/trace%.vcd --dump-yw engine_0/trace%.yw --dump-vlogtb engine_0/trace%_tb.v --dump-smtc engine_0/trace%.smtc model/design_smt2.smt2"
+SBY 19:29:00 [rtl_m_excl] engine_0: ##   0:00:00  Solver: z3
+SBY 19:29:00 [rtl_m_excl] engine_0: ##   0:00:00  Checking cover reachability in step 0..
+SBY 19:29:00 [rtl_m_excl] engine_0: ##   0:00:00  Checking cover reachability in step 1..
+SBY 19:29:00 [rtl_m_excl] engine_0: ##   0:00:00  Checking cover reachability in step 2..
+SBY 19:29:00 [rtl_m_excl] engine_0: ##   0:00:00  Checking cover reachability in step 3..
+SBY 19:29:00 [rtl_m_excl] engine_0: ##   0:00:00  Checking cover reachability in step 4..
+SBY 19:29:00 [rtl_m_excl] engine_0: ##   0:00:00  Checking cover reachability in step 5..
+SBY 19:29:00 [rtl_m_excl] engine_0: ##   0:00:00  Checking cover reachability in step 6..
+SBY 19:29:00 [rtl_m_excl] engine_0: ##   0:00:00  Checking cover reachability in step 7..
+SBY 19:29:00 [rtl_m_excl] engine_0: ##   0:00:00  Checking cover reachability in step 8..
+SBY 19:29:00 [rtl_m_excl] engine_0: ##   0:00:00  Checking cover reachability in step 9..
+SBY 19:29:00 [rtl_m_excl] engine_0: ##   0:00:00  Checking cover reachability in step 10..
+SBY 19:29:00 [rtl_m_excl] engine_0: ##   0:00:00  Checking cover reachability in step 11..
+SBY 19:29:01 [rtl_m_excl] engine_0: ##   0:00:00  Checking cover reachability in step 12..
+SBY 19:29:01 [rtl_m_excl] engine_0: ##   0:00:01  Checking cover reachability in step 13..
+SBY 19:29:02 [rtl_m_excl] engine_0: ##   0:00:01  Checking cover reachability in step 14..
+SBY 19:29:02 [rtl_m_excl] engine_0: ##   0:00:02  Checking cover reachability in step 15..
+SBY 19:29:03 [rtl_m_excl] engine_0: ##   0:00:03  Checking cover reachability in step 16..
+SBY 19:29:04 [rtl_m_excl] engine_0: ##   0:00:04  Checking cover reachability in step 17..
+SBY 19:29:06 [rtl_m_excl] engine_0: ##   0:00:05  Checking cover reachability in step 18..
+SBY 19:29:09 [rtl_m_excl] engine_0: ##   0:00:09  Checking cover reachability in step 19..
+SBY 19:29:13 [rtl_m_excl] engine_0: ##   0:00:13  Checking cover reachability in step 20..
+SBY 19:29:20 [rtl_m_excl] engine_0: ##   0:00:19  Checking cover reachability in step 21..
+SBY 19:29:29 [rtl_m_excl] engine_0: ##   0:00:28  Checking cover reachability in step 22..
+SBY 19:29:40 [rtl_m_excl] engine_0: ##   0:00:39  Checking cover reachability in step 23..
+SBY 19:29:52 [rtl_m_excl] engine_0: ##   0:00:51  Checking cover reachability in step 24..
+SBY 19:30:05 [rtl_m_excl] engine_0: ##   0:01:05  Checking cover reachability in step 25..
+SBY 19:30:18 [rtl_m_excl] engine_0: ##   0:01:18  Checking cover reachability in step 26..
+SBY 19:30:33 [rtl_m_excl] engine_0: ##   0:01:32  Checking cover reachability in step 27..
+SBY 19:30:49 [rtl_m_excl] engine_0: ##   0:01:49  Checking cover reachability in step 28..
+SBY 19:31:05 [rtl_m_excl] engine_0: ##   0:02:05  Checking cover reachability in step 29..
+SBY 19:31:22 [rtl_m_excl] engine_0: ##   0:02:22  Checking cover reachability in step 30..
+SBY 19:31:42 [rtl_m_excl] engine_0: ##   0:02:41  Checking cover reachability in step 31..
+SBY 19:32:03 [rtl_m_excl] engine_0: ##   0:03:03  Checking cover reachability in step 32..
+SBY 19:32:24 [rtl_m_excl] engine_0: ##   0:03:23  Checking cover reachability in step 33..
+SBY 19:32:50 [rtl_m_excl] engine_0: ##   0:03:49  Checking cover reachability in step 34..
+SBY 19:33:13 [rtl_m_excl] engine_0: ##   0:04:12  Checking cover reachability in step 35..
+SBY 19:33:34 [rtl_m_excl] engine_0: ##   0:04:34  Checking cover reachability in step 36..
+SBY 19:33:56 [rtl_m_excl] engine_0: ##   0:04:55  Checking cover reachability in step 37..
+SBY 19:34:17 [rtl_m_excl] engine_0: ##   0:05:17  Checking cover reachability in step 38..
+SBY 19:34:42 [rtl_m_excl] engine_0: ##   0:05:41  Checking cover reachability in step 39..
+SBY 19:35:09 [rtl_m_excl] engine_0: ##   0:06:09  Checking cover reachability in step 40..
+SBY 19:35:36 [rtl_m_excl] engine_0: ##   0:06:36  Checking cover reachability in step 41..
+SBY 19:36:10 [rtl_m_excl] engine_0: ##   0:07:10  Checking cover reachability in step 42..
+SBY 19:37:10 [rtl_m_excl] engine_0: ##   0:08:10  waiting for solver (1 minute)
+SBY 19:38:54 [rtl_m_excl] engine_0: ##   0:09:54  Checking cover reachability in step 43..
+SBY 19:39:54 [rtl_m_excl] engine_0: ##   0:10:54  waiting for solver (1 minute)
+SBY 19:43:55 [rtl_m_excl] engine_0: ##   0:14:54  waiting for solver (5 minutes)
+SBY 19:45:41 [rtl_m_excl] engine_0: ##   0:16:41  Unreached cover statement at conf_rtl: c_reject
+SBY 19:45:41 [rtl_m_excl] engine_0: ##   0:16:41  Unreached cover statement at conf_rtl: c_reject_clean
+SBY 19:45:42 [rtl_m_excl] engine_0: ##   0:16:42  Status: failed
+SBY 19:45:42 [rtl_m_excl] engine_0: finished (returncode=1)
+SBY 19:45:42 [rtl_m_excl] engine_0: Status returned by engine: FAIL
+SBY 19:45:42 [rtl_m_excl] summary: Elapsed clock time [H:MM:SS (secs)]: 0:16:43 (1003)
+SBY 19:45:42 [rtl_m_excl] summary: Elapsed process time [H:MM:SS (secs)]: 0:10:22 (622)
+SBY 19:45:42 [rtl_m_excl] summary: engine_0 (smtbmc z3) returned FAIL
+SBY 19:45:42 [rtl_m_excl] summary: engine_0 did not produce any traces
+SBY 19:45:42 [rtl_m_excl] summary: unreached cover statements:
+SBY 19:45:42 [rtl_m_excl] summary:   conf_rtl.c_reject at /Users/elcruzo/Desktop/tapeout-invention/harness/formal/conf_rtl.sv:121.7-121.38
+SBY 19:45:42 [rtl_m_excl] summary:   conf_rtl.c_reject_clean at /Users/elcruzo/Desktop/tapeout-invention/harness/formal/conf_rtl.sv:122.7-122.86
+SBY 19:45:42 [rtl_m_excl] DONE (FAIL, rc=2)

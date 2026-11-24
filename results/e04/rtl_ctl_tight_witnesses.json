@@ -1,0 +1,190 @@
+[
+ {
+  "witness": "trace0.vcd",
+  "covers": [
+   "c_vac_any"
+  ],
+  "kind": "VACUITY WITNESS",
+  "cfg": {
+   "clk_div": 0,
+   "dc_resn": 0,
+   "en": 1,
+   "invert": 1,
+   "phase_delay": 0,
+   "blink_en": 0,
+   "htbt_en": 0,
+   "dc_a": 0,
+   "dc_b": 0,
+   "blink_x": 0,
+   "blink_y": 0
+  },
+  "cntr_at": 6,
+  "en_wr_at": 9,
+  "skew_cfg": 4,
+  "skew_en": 4,
+  "cycles": 21,
+  "rtl_resimulation_identical": true,
+  "python_port_rejects": false,
+  "python_port_fatal": null,
+  "oracle_spec": [],
+  "oracle_silent": [],
+  "uvm_verdict": "ACCEPT",
+  "uvm_items": 6,
+  "uvm_compared": 2,
+  "uvm_reports": [],
+  "replay_mode": {
+   "force_writes": false,
+   "legacy_reset": false
+  },
+  "replay_skipped_writes": [
+   "WRITE_SKIPPED cycle=2 reg=blink_param_0 value=0x0 (equals mirrored value; csr_update skips it)",
+   "WRITE_SKIPPED cycle=2 reg=pwm_param_0 value=0x0 (equals mirrored value; csr_update skips it)"
+  ],
+  "trace_file": "rtl_ctl_tight_trace0.txt"
+ },
+ {
+  "witness": "trace1.vcd",
+  "covers": [
+   "c_reject"
+  ],
+  "kind": "CONFIRMED FALSE ALARM",
+  "cfg": {
+   "clk_div": 0,
+   "dc_resn": 0,
+   "en": 1,
+   "invert": 1,
+   "phase_delay": 32768,
+   "blink_en": 0,
+   "htbt_en": 0,
+   "dc_a": 32768,
+   "dc_b": 32768,
+   "blink_x": 0,
+   "blink_y": 0
+  },
+  "cntr_at": 6,
+  "en_wr_at": 22,
+  "skew_cfg": 3,
+  "skew_en": 3,
+  "cycles": 22,
+  "rtl_resimulation_identical": true,
+  "python_port_rejects": true,
+  "python_port_fatal": {
+   "cycle": 20,
+   "observed": {
+    "period": 2,
+    "active_cnt": 0,
+    "inactive_cnt": 2,
+    "phase": 4294967295
+   },
+   "expected": {
+    "period": 2,
+    "active_cnt": 1,
+    "inactive_cnt": 1,
+    "phase": 32768
+   }
+  },
+  "oracle_spec": [],
+  "oracle_silent": [],
+  "uvm_verdict": "REJECT",
+  "uvm_items": 6,
+  "uvm_compared": 2,
+  "uvm_reports": [
+   "CHECKER_REPORT cycle=20 sev=FATAL id=uvm_test_top.env.scoreboard msg=PWM :: Channel = [0] did not MATCH"
+  ],
+  "replay_mode": {
+   "force_writes": false,
+   "legacy_reset": false
+  },
+  "replay_skipped_writes": [
+   "WRITE_SKIPPED cycle=3 reg=blink_param_0 value=0x0 (equals mirrored value; csr_update skips it)"
+  ],
+  "trace_file": "rtl_ctl_tight_trace1.txt"
+ },
+ {
+  "witness": "trace2.vcd",
+  "covers": [
+   "c_vac_invert",
+   "c_vac_n",
+   "c_vac_pulse"
+  ],
+  "kind": "VACUITY WITNESS",
+  "cfg": {
+   "clk_div": 0,
+   "dc_resn": 0,
+   "en": 1,
+   "invert": 1,
+   "phase_delay": 0,
+   "blink_en": 0,
+   "htbt_en": 0,
+   "dc_a": 32768,
+   "dc_b": 32768,
+   "blink_x": 0,
+   "blink_y": 0
+  },
+  "cntr_at": 6,
+  "en_wr_at": 7,
+  "skew_cfg": 4,
+  "skew_en": 4,
+  "cycles": 25,
+  "rtl_resimulation_identical": true,
+  "python_port_rejects": false,
+  "python_port_fatal": null,
+  "oracle_spec": [],
+  "oracle_silent": [],
+  "uvm_verdict": "ACCEPT",
+  "uvm_items": 8,
+  "uvm_compared": 4,
+  "uvm_reports": [],
+  "replay_mode": {
+   "force_writes": false,
+   "legacy_reset": false
+  },
+  "replay_skipped_writes": [
+   "WRITE_SKIPPED cycle=2 reg=blink_param_0 value=0x0 (equals mirrored value; csr_update skips it)",
+   "WRITE_SKIPPED cycle=2 reg=pwm_param_0 value=0x0 (equals mirrored value; csr_update skips it)"
+  ],
+  "trace_file": "rtl_ctl_tight_trace2.txt"
+ },
+ {
+  "witness": "trace3.vcd",
+  "covers": [
+   "c_vac_phase"
+  ],
+  "kind": "VACUITY WITNESS",
+  "cfg": {
+   "clk_div": 0,
+   "dc_resn": 0,
+   "en": 1,
+   "invert": 0,
+   "phase_delay": 32768,
+   "blink_en": 0,
+   "htbt_en": 0,
+   "dc_a": 32768,
+   "dc_b": 32768,
+   "blink_x": 0,
+   "blink_y": 0
+  },
+  "cntr_at": 6,
+  "en_wr_at": 14,
+  "skew_cfg": 4,
+  "skew_en": 4,
+  "cycles": 26,
+  "rtl_resimulation_identical": true,
+  "python_port_rejects": false,
+  "python_port_fatal": null,
+  "oracle_spec": [],
+  "oracle_silent": [],
+  "uvm_verdict": "ACCEPT",
+  "uvm_items": 8,
+  "uvm_compared": 4,
+  "uvm_reports": [],
+  "replay_mode": {
+   "force_writes": false,
+   "legacy_reset": false
+  },
+  "replay_skipped_writes": [
+   "WRITE_SKIPPED cycle=2 reg=blink_param_0 value=0x0 (equals mirrored value; csr_update skips it)"
+  ],
+  "trace_file": "rtl_ctl_tight_trace3.txt"
+ }
+]

@@ -1,0 +1,174 @@
+{
+ "name": "rtl_s1_d0r1_skip0n",
+ "stage": "i",
+ "depth": 66,
+ "params": "MIN_CLK_DIV=0 MAX_CLK_DIV=0 MIN_DC_RESN=1 MAX_DC_RESN=1 MIN_CNTR_AT=6 MAX_CNTR_AT=7 MIN_SKEW=3 MAX_SKEW=4 END=64",
+ "defines": [
+  "CHECKER_MASTER",
+  "NO_ORACLE",
+  "VACUITY",
+  "PLAIN_ONLY",
+  "X_LATE_EN",
+  "ONLY_RESETDC",
+  "CSR_SKIP0"
+ ],
+ "space": "as rtl_s1_d0r1_skip0, CNTR_EN at 6..7",
+ "solver": "yices",
+ "docker": true,
+ "model": "live",
+ "timeout": 14400,
+ "expect": null,
+ "done": true,
+ "reached": {
+  "c_vac_any": 31,
+  "c_vac_invert": 39,
+  "c_vac_n": 39,
+  "c_vac_pulse": 39,
+  "c_vac_phase": 40
+ },
+ "unreached": [
+  "c_few",
+  "c_reject"
+ ],
+ "wall_s": 771,
+ "last_step": 65,
+ "undriven": false,
+ "error": false,
+ "driver_wall_s": 0,
+ "complete": true,
+ "command": "TOP=conf_rtl SOLVER=yices DOCKER=1 PARAMS=\"MIN_CLK_DIV=0 MAX_CLK_DIV=0 MIN_DC_RESN=1 MAX_DC_RESN=1 MIN_CNTR_AT=6 MAX_CNTR_AT=7 MIN_SKEW=3 MAX_SKEW=4 END=64\" harness/formal/run_conf.sh rtl_s1_d0r1_skip0n 66 live CHECKER_MASTER NO_ORACLE VACUITY PLAIN_ONLY X_LATE_EN ONLY_RESETDC CSR_SKIP0",
+ "witnesses": [
+  {
+   "witness": "trace0.vcd",
+   "covers": [
+    "c_vac_any"
+   ],
+   "kind": "VACUITY WITNESS",
+   "cfg": {
+    "clk_div": 0,
+    "dc_resn": 1,
+    "en": 1,
+    "invert": 0,
+    "phase_delay": 4096,
+    "blink_en": 0,
+    "htbt_en": 0,
+    "dc_a": 32767,
+    "dc_b": 32767,
+    "blink_x": 0,
+    "blink_y": 0
+   },
+   "cntr_at": 6,
+   "en_wr_at": 7,
+   "skew_cfg": 3,
+   "skew_en": 3,
+   "cycles": 31,
+   "rtl_resimulation_identical": true,
+   "python_port_rejects": false,
+   "python_port_fatal": null,
+   "oracle_spec": [],
+   "oracle_silent": [],
+   "uvm_verdict": "ACCEPT",
+   "uvm_items": 5,
+   "uvm_compared": 1,
+   "uvm_reports": [],
+   "replay_mode": {
+    "force_writes": true,
+    "legacy_reset": false
+   },
+   "replay_skipped_writes": [],
+   "trace_file": "rtl_s1_d0r1_skip0n_trace0.txt",
+   "excluded_by": [
+    "X_RESETDC"
+   ]
+  },
+  {
+   "witness": "trace1.vcd",
+   "covers": [
+    "c_vac_invert",
+    "c_vac_n",
+    "c_vac_pulse"
+   ],
+   "kind": "VACUITY WITNESS",
+   "cfg": {
+    "clk_div": 0,
+    "dc_resn": 1,
+    "en": 1,
+    "invert": 1,
+    "phase_delay": 5120,
+    "blink_en": 0,
+    "htbt_en": 0,
+    "dc_a": 32767,
+    "dc_b": 32767,
+    "blink_x": 0,
+    "blink_y": 0
+   },
+   "cntr_at": 6,
+   "en_wr_at": 7,
+   "skew_cfg": 3,
+   "skew_en": 3,
+   "cycles": 39,
+   "rtl_resimulation_identical": true,
+   "python_port_rejects": false,
+   "python_port_fatal": null,
+   "oracle_spec": [],
+   "oracle_silent": [],
+   "uvm_verdict": "ACCEPT",
+   "uvm_items": 7,
+   "uvm_compared": 3,
+   "uvm_reports": [],
+   "replay_mode": {
+    "force_writes": true,
+    "legacy_reset": false
+   },
+   "replay_skipped_writes": [],
+   "trace_file": "rtl_s1_d0r1_skip0n_trace1.txt",
+   "excluded_by": [
+    "X_RESETDC"
+   ]
+  },
+  {
+   "witness": "trace2.vcd",
+   "covers": [
+    "c_vac_phase"
+   ],
+   "kind": "VACUITY WITNESS",
+   "cfg": {
+    "clk_div": 0,
+    "dc_resn": 1,
+    "en": 1,
+    "invert": 1,
+    "phase_delay": 21504,
+    "blink_en": 0,
+    "htbt_en": 0,
+    "dc_a": 32767,
+    "dc_b": 32767,
+    "blink_x": 0,
+    "blink_y": 0
+   },
+   "cntr_at": 6,
+   "en_wr_at": 12,
+   "skew_cfg": 4,
+   "skew_en": 4,
+   "cycles": 40,
+   "rtl_resimulation_identical": true,
+   "python_port_rejects": false,
+   "python_port_fatal": null,
+   "oracle_spec": [],
+   "oracle_silent": [],
+   "uvm_verdict": "ACCEPT",
+   "uvm_items": 7,
+   "uvm_compared": 3,
+   "uvm_reports": [],
+   "replay_mode": {
+    "force_writes": true,
+    "legacy_reset": false
+   },
+   "replay_skipped_writes": [],
+   "trace_file": "rtl_s1_d0r1_skip0n_trace2.txt",
+   "excluded_by": [
+    "X_RESETDC"
+   ]
+  }
+ ],
+ "outcome": "c_reject unreached to depth 66"
+}

@@ -1,0 +1,6 @@
+[rtl_s3_p2_e] c_reject unreached to depth 67 | wall 5440 s | reached {'c_vac_any': 21, 'c_vac_n': 27, 'c_vac_invert': 29, 'c_vac_pulse': 29, 'c_vac_phase': 30, 'c_few': 66} | unreached ['c_reject']
+[rtl_v_s3_p2_x4] c_few unreached to depth 67: every trace has at least N compared items | wall 71 s | reached {} | unreached ['c_few']
+trace0.vcd ['c_few']: UNCHECKED TRACE
+   cfg {'clk_div': 0, 'dc_resn': 0, 'invert': 1, 'phase_delay': 0, 'blink_en': 1, 'htbt_en': 0, 'dc_a': '0xc000', 'dc_b': '0x8000', 'blink_x': 4, 'blink_y': 3} | CNTR_EN at 7, PWM_EN at 8, scoreboard leads by 4/4
+   RTL re-simulation identical: True | python port rejects: False  | oracle spec=[] silent=[]
+   real UVM: ACCEPT items=30 compared=2 []

@@ -1,0 +1,42 @@
+[
+ {
+  "witness": "trace0.vcd",
+  "covers": [
+   "c_few"
+  ],
+  "kind": "UNCHECKED TRACE",
+  "cfg": {
+   "clk_div": 0,
+   "dc_resn": 0,
+   "en": 1,
+   "invert": 1,
+   "phase_delay": 0,
+   "blink_en": 1,
+   "htbt_en": 0,
+   "dc_a": 49152,
+   "dc_b": 32768,
+   "blink_x": 4,
+   "blink_y": 3
+  },
+  "cntr_at": 7,
+  "en_wr_at": 8,
+  "skew_cfg": 4,
+  "skew_en": 4,
+  "cycles": 70,
+  "rtl_resimulation_identical": true,
+  "python_port_rejects": false,
+  "python_port_fatal": null,
+  "oracle_spec": [],
+  "oracle_silent": [],
+  "uvm_verdict": "ACCEPT",
+  "uvm_items": 30,
+  "uvm_compared": 2,
+  "uvm_reports": [],
+  "replay_mode": {
+   "force_writes": false,
+   "legacy_reset": false
+  },
+  "replay_skipped_writes": [],
+  "trace_file": "rtl_v_s2_p2_trace0.txt"
+ }
+]

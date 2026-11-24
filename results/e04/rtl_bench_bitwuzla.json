@@ -1,0 +1,165 @@
+{
+ "name": "rtl_bench_bitwuzla",
+ "stage": "bench",
+ "depth": 47,
+ "params": "MIN_CLK_DIV=0 MAX_CLK_DIV=0 MIN_DC_RESN=0 MAX_DC_RESN=0 MIN_SKEW=3 MAX_SKEW=4 END=45",
+ "defines": [
+  "CHECKER_MASTER",
+  "NO_ORACLE",
+  "VACUITY",
+  "PLAIN_ONLY",
+  "X_LATE_EN"
+ ],
+ "space": "plain, CLK_DIV=0, DC_RESN=0",
+ "solver": "bitwuzla",
+ "docker": true,
+ "model": "live",
+ "timeout": 14400,
+ "expect": null,
+ "done": true,
+ "reached": {
+  "c_vac_any": 21,
+  "c_vac_invert": 25,
+  "c_vac_n": 25,
+  "c_vac_pulse": 25,
+  "c_vac_phase": 26
+ },
+ "unreached": [
+  "c_reject"
+ ],
+ "wall_s": 202,
+ "last_step": 46,
+ "undriven": false,
+ "error": false,
+ "driver_wall_s": 0,
+ "complete": true,
+ "command": "TOP=conf_rtl SOLVER=bitwuzla DOCKER=1 PARAMS=\"MIN_CLK_DIV=0 MAX_CLK_DIV=0 MIN_DC_RESN=0 MAX_DC_RESN=0 MIN_SKEW=3 MAX_SKEW=4 END=45\" harness/formal/run_conf.sh rtl_bench_bitwuzla 47 live CHECKER_MASTER NO_ORACLE VACUITY PLAIN_ONLY X_LATE_EN",
+ "witnesses": [
+  {
+   "witness": "trace0.vcd",
+   "covers": [
+    "c_vac_any"
+   ],
+   "kind": "VACUITY WITNESS",
+   "cfg": {
+    "clk_div": 0,
+    "dc_resn": 0,
+    "en": 1,
+    "invert": 0,
+    "phase_delay": 32767,
+    "blink_en": 0,
+    "htbt_en": 0,
+    "dc_a": 65535,
+    "dc_b": 32767,
+    "blink_x": 65535,
+    "blink_y": 65535
+   },
+   "cntr_at": 6,
+   "en_wr_at": 7,
+   "skew_cfg": 4,
+   "skew_en": 4,
+   "cycles": 21,
+   "rtl_resimulation_identical": true,
+   "python_port_rejects": false,
+   "python_port_fatal": null,
+   "oracle_spec": [],
+   "oracle_silent": [],
+   "uvm_verdict": "ACCEPT",
+   "uvm_items": 6,
+   "uvm_compared": 2,
+   "uvm_reports": [],
+   "replay_mode": {
+    "force_writes": false,
+    "legacy_reset": false
+   },
+   "replay_skipped_writes": [],
+   "trace_file": "rtl_bench_bitwuzla_trace0.txt",
+   "excluded_by": []
+  },
+  {
+   "witness": "trace1.vcd",
+   "covers": [
+    "c_vac_invert",
+    "c_vac_n",
+    "c_vac_pulse"
+   ],
+   "kind": "VACUITY WITNESS",
+   "cfg": {
+    "clk_div": 0,
+    "dc_resn": 0,
+    "en": 1,
+    "invert": 1,
+    "phase_delay": 32767,
+    "blink_en": 0,
+    "htbt_en": 0,
+    "dc_a": 65535,
+    "dc_b": 32767,
+    "blink_x": 65535,
+    "blink_y": 65535
+   },
+   "cntr_at": 6,
+   "en_wr_at": 7,
+   "skew_cfg": 4,
+   "skew_en": 4,
+   "cycles": 25,
+   "rtl_resimulation_identical": true,
+   "python_port_rejects": false,
+   "python_port_fatal": null,
+   "oracle_spec": [],
+   "oracle_silent": [],
+   "uvm_verdict": "ACCEPT",
+   "uvm_items": 8,
+   "uvm_compared": 4,
+   "uvm_reports": [],
+   "replay_mode": {
+    "force_writes": false,
+    "legacy_reset": false
+   },
+   "replay_skipped_writes": [],
+   "trace_file": "rtl_bench_bitwuzla_trace1.txt",
+   "excluded_by": []
+  },
+  {
+   "witness": "trace2.vcd",
+   "covers": [
+    "c_vac_phase"
+   ],
+   "kind": "VACUITY WITNESS",
+   "cfg": {
+    "clk_div": 0,
+    "dc_resn": 0,
+    "en": 1,
+    "invert": 1,
+    "phase_delay": 65535,
+    "blink_en": 0,
+    "htbt_en": 0,
+    "dc_a": 65535,
+    "dc_b": 32767,
+    "blink_x": 65535,
+    "blink_y": 65535
+   },
+   "cntr_at": 6,
+   "en_wr_at": 10,
+   "skew_cfg": 4,
+   "skew_en": 3,
+   "cycles": 26,
+   "rtl_resimulation_identical": true,
+   "python_port_rejects": false,
+   "python_port_fatal": null,
+   "oracle_spec": [],
+   "oracle_silent": [],
+   "uvm_verdict": "ACCEPT",
+   "uvm_items": 8,
+   "uvm_compared": 4,
+   "uvm_reports": [],
+   "replay_mode": {
+    "force_writes": false,
+    "legacy_reset": false
+   },
+   "replay_skipped_writes": [],
+   "trace_file": "rtl_bench_bitwuzla_trace2.txt",
+   "excluded_by": []
+  }
+ ],
+ "outcome": "c_reject unreached to depth 47"
+}

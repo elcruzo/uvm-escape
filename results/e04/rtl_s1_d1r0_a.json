@@ -1,0 +1,214 @@
+{
+ "name": "rtl_s1_d1r0_a",
+ "stage": "i",
+ "depth": 71,
+ "params": "MIN_CLK_DIV=1 MAX_CLK_DIV=1 MIN_DC_RESN=0 MAX_DC_RESN=0 MIN_SKEW=3 MAX_SKEW=4 END=69",
+ "defines": [
+  "CHECKER_MASTER",
+  "NO_ORACLE",
+  "VACUITY",
+  "PLAIN_ONLY",
+  "X_LATE_EN"
+ ],
+ "space": "plain, CLK_DIV=1, DC_RESN=0 (P=4)",
+ "solver": "yices",
+ "docker": true,
+ "model": "live",
+ "timeout": 14400,
+ "expect": null,
+ "done": true,
+ "reached": {
+  "c_vac_any": 31,
+  "c_vac_n": 39,
+  "c_vac_pulse": 39,
+  "c_vac_invert": 39,
+  "c_vac_phase": 41
+ },
+ "unreached": [
+  "c_few",
+  "c_reject"
+ ],
+ "wall_s": 616,
+ "last_step": 70,
+ "undriven": false,
+ "error": false,
+ "driver_wall_s": 0,
+ "complete": true,
+ "command": "TOP=conf_rtl SOLVER=yices DOCKER=1 PARAMS=\"MIN_CLK_DIV=1 MAX_CLK_DIV=1 MIN_DC_RESN=0 MAX_DC_RESN=0 MIN_SKEW=3 MAX_SKEW=4 END=69\" harness/formal/run_conf.sh rtl_s1_d1r0_a 71 live CHECKER_MASTER NO_ORACLE VACUITY PLAIN_ONLY X_LATE_EN",
+ "witnesses": [
+  {
+   "witness": "trace0.vcd",
+   "covers": [
+    "c_vac_any"
+   ],
+   "kind": "VACUITY WITNESS",
+   "cfg": {
+    "clk_div": 1,
+    "dc_resn": 0,
+    "en": 1,
+    "invert": 1,
+    "phase_delay": 20480,
+    "blink_en": 0,
+    "htbt_en": 0,
+    "dc_a": 32768,
+    "dc_b": 0,
+    "blink_x": 0,
+    "blink_y": 0
+   },
+   "cntr_at": 6,
+   "en_wr_at": 12,
+   "skew_cfg": 3,
+   "skew_en": 4,
+   "cycles": 31,
+   "rtl_resimulation_identical": true,
+   "python_port_rejects": false,
+   "python_port_fatal": null,
+   "oracle_spec": [],
+   "oracle_silent": [],
+   "uvm_verdict": "ACCEPT",
+   "uvm_items": 5,
+   "uvm_compared": 1,
+   "uvm_reports": [],
+   "replay_mode": {
+    "force_writes": false,
+    "legacy_reset": false
+   },
+   "replay_skipped_writes": [
+    "WRITE_SKIPPED cycle=3 reg=blink_param_0 value=0x0 (equals mirrored value; csr_update skips it)"
+   ],
+   "trace_file": "rtl_s1_d1r0_a_trace0.txt",
+   "excluded_by": []
+  },
+  {
+   "witness": "trace1.vcd",
+   "covers": [
+    "c_vac_n",
+    "c_vac_pulse"
+   ],
+   "kind": "VACUITY WITNESS",
+   "cfg": {
+    "clk_div": 1,
+    "dc_resn": 0,
+    "en": 1,
+    "invert": 0,
+    "phase_delay": 23552,
+    "blink_en": 0,
+    "htbt_en": 0,
+    "dc_a": 32768,
+    "dc_b": 0,
+    "blink_x": 0,
+    "blink_y": 0
+   },
+   "cntr_at": 6,
+   "en_wr_at": 16,
+   "skew_cfg": 4,
+   "skew_en": 4,
+   "cycles": 39,
+   "rtl_resimulation_identical": true,
+   "python_port_rejects": false,
+   "python_port_fatal": null,
+   "oracle_spec": [],
+   "oracle_silent": [],
+   "uvm_verdict": "ACCEPT",
+   "uvm_items": 7,
+   "uvm_compared": 3,
+   "uvm_reports": [],
+   "replay_mode": {
+    "force_writes": false,
+    "legacy_reset": false
+   },
+   "replay_skipped_writes": [
+    "WRITE_SKIPPED cycle=2 reg=blink_param_0 value=0x0 (equals mirrored value; csr_update skips it)"
+   ],
+   "trace_file": "rtl_s1_d1r0_a_trace1.txt",
+   "excluded_by": []
+  },
+  {
+   "witness": "trace2.vcd",
+   "covers": [
+    "c_vac_invert"
+   ],
+   "kind": "VACUITY WITNESS",
+   "cfg": {
+    "clk_div": 1,
+    "dc_resn": 0,
+    "en": 1,
+    "invert": 1,
+    "phase_delay": 23552,
+    "blink_en": 0,
+    "htbt_en": 0,
+    "dc_a": 32768,
+    "dc_b": 0,
+    "blink_x": 0,
+    "blink_y": 0
+   },
+   "cntr_at": 6,
+   "en_wr_at": 12,
+   "skew_cfg": 3,
+   "skew_en": 3,
+   "cycles": 39,
+   "rtl_resimulation_identical": true,
+   "python_port_rejects": false,
+   "python_port_fatal": null,
+   "oracle_spec": [],
+   "oracle_silent": [],
+   "uvm_verdict": "ACCEPT",
+   "uvm_items": 7,
+   "uvm_compared": 3,
+   "uvm_reports": [],
+   "replay_mode": {
+    "force_writes": false,
+    "legacy_reset": false
+   },
+   "replay_skipped_writes": [
+    "WRITE_SKIPPED cycle=3 reg=blink_param_0 value=0x0 (equals mirrored value; csr_update skips it)"
+   ],
+   "trace_file": "rtl_s1_d1r0_a_trace2.txt",
+   "excluded_by": []
+  },
+  {
+   "witness": "trace3.vcd",
+   "covers": [
+    "c_vac_phase"
+   ],
+   "kind": "VACUITY WITNESS",
+   "cfg": {
+    "clk_div": 1,
+    "dc_resn": 0,
+    "en": 1,
+    "invert": 1,
+    "phase_delay": 63232,
+    "blink_en": 0,
+    "htbt_en": 0,
+    "dc_a": 32768,
+    "dc_b": 0,
+    "blink_x": 0,
+    "blink_y": 0
+   },
+   "cntr_at": 6,
+   "en_wr_at": 7,
+   "skew_cfg": 4,
+   "skew_en": 4,
+   "cycles": 41,
+   "rtl_resimulation_identical": true,
+   "python_port_rejects": false,
+   "python_port_fatal": null,
+   "oracle_spec": [],
+   "oracle_silent": [],
+   "uvm_verdict": "ACCEPT",
+   "uvm_items": 7,
+   "uvm_compared": 3,
+   "uvm_reports": [],
+   "replay_mode": {
+    "force_writes": false,
+    "legacy_reset": false
+   },
+   "replay_skipped_writes": [
+    "WRITE_SKIPPED cycle=2 reg=blink_param_0 value=0x0 (equals mirrored value; csr_update skips it)"
+   ],
+   "trace_file": "rtl_s1_d1r0_a_trace3.txt",
+   "excluded_by": []
+  }
+ ],
+ "outcome": "c_reject unreached to depth 71"
+}

@@ -1,0 +1,23 @@
+[rtl_s1_d1r0_a] c_reject unreached to depth 71 | wall 616 s | reached {'c_vac_any': 31, 'c_vac_n': 39, 'c_vac_pulse': 39, 'c_vac_invert': 39, 'c_vac_phase': 41} | unreached ['c_few', 'c_reject']
+trace0.vcd ['c_vac_any']: VACUITY WITNESS
+   cfg {'clk_div': 0, 'dc_resn': 1, 'invert': 1, 'phase_delay': '0x8300', 'blink_en': 0, 'htbt_en': 0, 'dc_a': '0xffff', 'dc_b': '0x7fff', 'blink_x': 0, 'blink_y': 0} | CNTR_EN at 6, PWM_EN at 7, scoreboard leads by 4/3
+   RTL re-simulation identical: True | python port rejects: False  | oracle spec=[] silent=[]
+   real UVM: ACCEPT items=5 compared=1 []
+trace1.vcd ['c_reject']: CONFIRMED FALSE ALARM
+   cfg {'clk_div': 0, 'dc_resn': 1, 'invert': 0, 'phase_delay': '0x1900', 'blink_en': 0, 'htbt_en': 0, 'dc_a': '0x7fff', 'dc_b': '0x7fff', 'blink_x': 0, 'blink_y': 0} | CNTR_EN at 6, PWM_EN at 7, scoreboard leads by 3/3
+   RTL re-simulation identical: True | python port rejects: True {'cycle': 28, 'observed': {'period': 4, 'active_cnt': 1, 'inactive_cnt': 3, 'phase': 0}, 'expected': {'period': 4, 'active_cnt': 0, 'inactive_cnt': 4, 'phase': 4294967295}} | oracle spec=[] silent=[]
+   real UVM: REJECT items=5 compared=1 ['CHECKER_REPORT cycle=28 sev=FATAL id=uvm_test_top.env.scoreboard msg=PWM :: Channel = [0] did not MATCH']
+   cntr_en 000000111111111111111111111111
+   start   000000100000000000000000000000
+   pwm     000000001000100010001000100010
+   en      000000011111111111111111111111
+   en_tl   000011111111111111111111111111
+   cntr_tl 000111111111111111111111111111
+trace2.vcd ['c_vac_n', 'c_vac_phase', 'c_vac_pulse']: VACUITY WITNESS
+   cfg {'clk_div': 0, 'dc_resn': 1, 'invert': 0, 'phase_delay': '0x8000', 'blink_en': 0, 'htbt_en': 0, 'dc_a': '0xffff', 'dc_b': '0x7fff', 'blink_x': 0, 'blink_y': '0x400'} | CNTR_EN at 6, PWM_EN at 7, scoreboard leads by 4/4
+   RTL re-simulation identical: True | python port rejects: False  | oracle spec=[] silent=[]
+   real UVM: ACCEPT items=7 compared=3 []
+trace3.vcd ['c_vac_invert']: VACUITY WITNESS
+   cfg {'clk_div': 0, 'dc_resn': 1, 'invert': 1, 'phase_delay': '0x8000', 'blink_en': 0, 'htbt_en': 0, 'dc_a': '0xffff', 'dc_b': '0x7fff', 'blink_x': 0, 'blink_y': '0x400'} | CNTR_EN at 6, PWM_EN at 7, scoreboard leads by 4/4
+   RTL re-simulation identical: True | python port rejects: False  | oracle spec=[] silent=[]
+   real UVM: ACCEPT items=7 compared=3 []
