@@ -1,0 +1,19 @@
+# CSRNG replay patch experiments, version=master (Verilator 5.050)
+FRONT     no patch: build failed; 16 error lines; first:
+FRONT       %Error: third_party/opentitan/hw/dv/sv/dv_base_agent/dv_base_agent.sv:62:13: Assign RHS expects a CLASSREFDTYPE 'push_pull_agent_cfg', got CLASSREFDTYPE 'push_pull_agent_cfg__D20'
+FRONT       %Error: third_party/opentitan/hw/dv/sv/dv_base_agent/dv_base_agent.sv:66:15: Assign RHS expects a CLASSREFDTYPE 'push_pull_agent_cfg', got CLASSREFDTYPE 'push_pull_agent_cfg__D20'
+FRONT       %Error: third_party/opentitan/hw/dv/sv/dv_base_agent/dv_base_agent.sv:70:15: Assign RHS expects a CLASSREFDTYPE 'push_pull_sequencer__D20', got CLASSREFDTYPE 'push_pull_sequencer'
+FRONT       %Error: third_party/opentitan/hw/dv/sv/dv_base_agent/dv_base_agent.sv:71:19: Assign RHS expects a CLASSREFDTYPE 'push_pull_agent_cfg', got CLASSREFDTYPE 'push_pull_agent_cfg__D20'
+FRONT     push_pull_agent patch only: build failed; 2 error lines; first:
+FRONT       %Error: build/csrng_replay_master_xfront/patched/env/csrng_scoreboard.sv:159:326: Writing to an output automatic variable of a task after a timing control is not allowed (IEEE 1800-2023 13.2.2)
+FRONT       %Error: Exiting due to 1 error(s)
+GET       scoreboard patch without the fifo-get part: build failed; 3 error lines; first:
+GET         ./Vreplay_tb_csrng_env_pkg__03a__03acsrng_scoreboard__Vclpkg__0.cpp:2863:42: error: no viable overloaded '='
+GET         %Error: 'make -C build/csrng_replay_master_xget -f Vreplay_tb.mk -j 2' exited with 2
+GET         %Error: Command Failed /opt/homebrew/Cellar/verilator/5.050/bin/verilator_bin --binary --timing --assert -j 2 --timescale 1ns/1ps -Wno-fatal -Wno-lint -Wno-style --top-module replay_tb -Mdir build/csrng_replay_master_xget -o repla
+IF        csrng_if.sv unpatched: build succeeded; legal stream (Instantiate, Generate 1, Generate 2, Uninstantiate) run 20 times: {'exit 0, complete': 5, 'exit -11, no COUNTERS line / incomplete': 15}
+IF        patched engine, same trace, 20 times: {'exit 0, complete': 20}
+NOSTATIC  no static clocking-block reference in the testbench, probe processes compiled in, 20 runs: {'exit 0 items=4 mon_cmd=4/4 mon_gb=3/3 mon_es=1/1 status_ok=4 words_ok=3 cb_cmd=56 edges=56': 20}
+BARE      no static reader and no probe process, 20 runs (items written / handshakes on the pins): {'exit 0 items=0 mon_cmd=0/4 mon_gb=3/3 mon_es=1/1 status_ok=0 words_ok=0': 20}
+BARE      verdict of replay.py for that binary and trace: INVALID; invalid_reason: liveness: cmd_monitor received no clocking event; cmd_monitor wrote 0 items; the trace has 4 handshakes; genbits_monitor received no clocking event; genbits_monitor wrote 3 items for 0 sampled handshakes; entropy_monitor received no clocking event; entropy_monitor wrote 1 items for 0 sampled handshakes; csrng_monitor received no clocking event; csrng_monitor wrote 0 items; the original source prescribes 4 for the trace
+BARE      (object files are deleted after the build; generated-code evidence: build/csrng_hazard, SETTLED.md Section 6)

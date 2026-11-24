@@ -1,0 +1,4 @@
+432c432
+<             if (!sfifo_genbits_rvld) begin
+---
+>             if (1'b1) begin  // MUTANT: was (!sfifo_genbits_rvld)

@@ -1,0 +1,1 @@
+csrng_cmd_stage.sv (earlgrey_1.0.0): genbits_fips is inverted at the output of the genbits FIFO.

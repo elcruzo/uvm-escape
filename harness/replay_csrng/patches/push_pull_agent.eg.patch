@@ -1,0 +1,403 @@
+diff -ruN a/push_pull_agent/push_pull_agent.sv b/push_pull_agent/push_pull_agent.sv
+--- a/push_pull_agent/push_pull_agent.sv	2026-11-24 00:43:36
++++ b/push_pull_agent/push_pull_agent.sv	2026-11-24 00:43:36
+@@ -6,14 +6,14 @@
+     parameter int HostDataWidth   = 32,
+     parameter int DeviceDataWidth = HostDataWidth
+ ) extends dv_base_agent #(
+-    .CFG_T      (push_pull_agent_cfg#(HostDataWidth, DeviceDataWidth)),
+-    .DRIVER_T   (push_pull_driver#(HostDataWidth, DeviceDataWidth)),
+-    .SEQUENCER_T(push_pull_sequencer#(HostDataWidth, DeviceDataWidth)),
+-    .MONITOR_T  (push_pull_monitor#(HostDataWidth, DeviceDataWidth)),
+-    .COV_T      (push_pull_agent_cov#(HostDataWidth, DeviceDataWidth))
++    .CFG_T      (push_pull_agent_cfg#(HostDataWidth)),
++    .DRIVER_T   (push_pull_driver#(HostDataWidth)),
++    .SEQUENCER_T(push_pull_sequencer#(HostDataWidth)),
++    .MONITOR_T  (push_pull_monitor#(HostDataWidth)),
++    .COV_T      (push_pull_agent_cov#(HostDataWidth))
+ );
+ 
+-  `uvm_component_param_utils(push_pull_agent#(HostDataWidth, DeviceDataWidth))
++  `uvm_component_param_utils(push_pull_agent#(HostDataWidth))
+ 
+   `uvm_component_new
+ 
+@@ -24,7 +24,7 @@
+     cfg.has_req_fifo = 1;
+ 
+     // get push_pull_if handle
+-    if (!uvm_config_db#(virtual push_pull_if#(HostDataWidth, DeviceDataWidth))::get(
++    if (!uvm_config_db#(virtual push_pull_if#(HostDataWidth))::get(
+         this, "", "vif", cfg.vif)) begin
+       `uvm_fatal(`gfn, "failed to get push_pull_if handle from uvm_config_db")
+     end
+@@ -42,8 +42,8 @@
+   endfunction
+ 
+   virtual task run_phase(uvm_phase phase);
+-    push_pull_device_seq#(HostDataWidth, DeviceDataWidth) m_seq =
+-        push_pull_device_seq#(HostDataWidth, DeviceDataWidth)::type_id::create("m_seq", this);
++    push_pull_device_seq#(HostDataWidth) m_seq =
++        push_pull_device_seq#(HostDataWidth)::type_id::create("m_seq", this);
+     if (cfg.if_mode == dv_utils_pkg::Device && cfg.start_default_device_seq) begin
+       uvm_config_db#(uvm_object_wrapper)::set(null, {sequencer.get_full_name(), ".run_phase"},
+                                               "default_sequence", m_seq.get_type());
+diff -ruN a/push_pull_agent/push_pull_agent_cfg.sv b/push_pull_agent/push_pull_agent_cfg.sv
+--- a/push_pull_agent/push_pull_agent_cfg.sv	2026-11-24 00:43:36
++++ b/push_pull_agent/push_pull_agent_cfg.sv	2026-11-24 00:43:36
+@@ -7,7 +7,7 @@
+   extends dv_base_agent_cfg;
+ 
+   // interface handle used by driver, monitor & the sequencer, via cfg handle
+-  virtual push_pull_if#(HostDataWidth, DeviceDataWidth) vif;
++  virtual push_pull_if#(HostDataWidth) vif;
+ 
+   // Determines whether this agent is configured as push or pull.
+   // Should be set from the IP level environment.
+@@ -216,7 +216,7 @@
+     @(vif.mon_cb);
+   endtask
+ 
+-  `uvm_object_param_utils_begin(push_pull_agent_cfg#(HostDataWidth, DeviceDataWidth))
++  `uvm_object_param_utils_begin(push_pull_agent_cfg#(HostDataWidth))
+     `uvm_field_enum(push_pull_agent_e, agent_type,         UVM_DEFAULT)
+     `uvm_field_enum(pull_handshake_e, pull_handshake_type, UVM_DEFAULT)
+     `uvm_field_int(in_bidirectional_mode,                  UVM_DEFAULT)
+diff -ruN a/push_pull_agent/push_pull_agent_cov.sv b/push_pull_agent/push_pull_agent_cov.sv
+--- a/push_pull_agent/push_pull_agent_cov.sv	2026-11-24 00:43:36
++++ b/push_pull_agent/push_pull_agent_cov.sv	2026-11-24 00:43:36
+@@ -26,10 +26,10 @@
+ class push_pull_agent_cov #(parameter int HostDataWidth = 32,
+                             parameter int DeviceDataWidth = HostDataWidth)
+   extends dv_base_agent_cov #(
+-    push_pull_agent_cfg#(HostDataWidth, DeviceDataWidth)
++    push_pull_agent_cfg#(HostDataWidth)
+ );
+ 
+-  `uvm_component_param_utils(push_pull_agent_cov#(HostDataWidth, DeviceDataWidth))
++  `uvm_component_param_utils(push_pull_agent_cov#(HostDataWidth))
+   `uvm_component_new
+ 
+   valid_ready_cg m_valid_ready_cg;
+diff -ruN a/push_pull_agent/push_pull_driver_lib.sv b/push_pull_agent/push_pull_driver_lib.sv
+--- a/push_pull_agent/push_pull_driver_lib.sv	2026-11-24 00:43:36
++++ b/push_pull_agent/push_pull_driver_lib.sv	2026-11-24 00:43:36
+@@ -17,13 +17,13 @@
+     parameter int HostDataWidth   = 32,
+     parameter int DeviceDataWidth = HostDataWidth
+ ) extends dv_base_driver #(
+-    .ITEM_T(push_pull_item #(HostDataWidth, DeviceDataWidth)),
+-    .CFG_T (push_pull_agent_cfg #(HostDataWidth, DeviceDataWidth))
++    .ITEM_T(push_pull_item #(HostDataWidth)),
++    .CFG_T (push_pull_agent_cfg #(HostDataWidth))
+ );
+ 
+-  push_pull_sub_driver #(HostDataWidth, DeviceDataWidth) sub_driver;
++  push_pull_sub_driver #(HostDataWidth) sub_driver;
+ 
+-  `uvm_component_param_utils(push_pull_driver#(HostDataWidth, DeviceDataWidth))
++  `uvm_component_param_utils(push_pull_driver#(HostDataWidth))
+   `uvm_component_new
+ 
+   function void build_phase(uvm_phase phase);
+@@ -31,19 +31,19 @@
+ 
+     case ({cfg.if_mode, cfg.agent_type})
+       {dv_utils_pkg::Host, PushAgent}: begin
+-        sub_driver = push_host_driver#(HostDataWidth, DeviceDataWidth)::type_id::create(
++        sub_driver = push_host_driver#(HostDataWidth)::type_id::create(
+             "sub_driver");
+       end
+       {dv_utils_pkg::Host, PullAgent}: begin
+-        sub_driver = pull_host_driver#(HostDataWidth, DeviceDataWidth)::type_id::create(
++        sub_driver = pull_host_driver#(HostDataWidth)::type_id::create(
+             "sub_driver");
+       end
+       {dv_utils_pkg::Device, PushAgent}: begin
+-        sub_driver = push_device_driver#(HostDataWidth, DeviceDataWidth)::type_id::create(
++        sub_driver = push_device_driver#(HostDataWidth)::type_id::create(
+             "sub_driver");
+       end
+       {dv_utils_pkg::Device, PullAgent}: begin
+-        sub_driver = pull_device_driver#(HostDataWidth, DeviceDataWidth)::type_id::create(
++        sub_driver = pull_device_driver#(HostDataWidth)::type_id::create(
+             "sub_driver");
+       end
+       default:;
+@@ -88,7 +88,7 @@
+ ) extends uvm_object;
+ 
+   // The handle to the agent cfg object set by the main driver.
+-  push_pull_agent_cfg #(HostDataWidth, DeviceDataWidth) cfg;
++  push_pull_agent_cfg #(HostDataWidth) cfg;
+ 
+   `uvm_object_new
+ 
+@@ -99,7 +99,7 @@
+   pure virtual task wait_cb(int num = 1);
+ 
+   // Apply the item to the interface.
+-  pure virtual task drive_item(push_pull_item#(HostDataWidth, DeviceDataWidth) req);
++  pure virtual task drive_item(push_pull_item#(HostDataWidth) req);
+ 
+ endclass
+ 
+@@ -107,9 +107,9 @@
+ class push_host_driver #(
+     parameter int HostDataWidth   = 32,
+     parameter int DeviceDataWidth = HostDataWidth
+-) extends push_pull_sub_driver #(HostDataWidth, DeviceDataWidth);
++) extends push_pull_sub_driver #(HostDataWidth);
+ 
+-  `uvm_object_param_utils(push_host_driver#(HostDataWidth, DeviceDataWidth))
++  `uvm_object_param_utils(push_host_driver#(HostDataWidth))
+   `uvm_object_new
+ 
+   `define CB cfg.vif.host_push_cb
+@@ -124,7 +124,7 @@
+   endtask
+ 
+   // Drives host side of ready/valid protocol
+-  virtual task drive_item(push_pull_item#(HostDataWidth, DeviceDataWidth) req);
++  virtual task drive_item(push_pull_item#(HostDataWidth) req);
+     `DV_SPINWAIT_EXIT(
+         repeat (req.host_delay) @(`CB);
+         `CB.valid_int <= 1'b1;
+@@ -147,9 +147,9 @@
+ class pull_host_driver #(
+     parameter int HostDataWidth   = 32,
+     parameter int DeviceDataWidth = HostDataWidth
+-) extends push_pull_sub_driver #(HostDataWidth, DeviceDataWidth);
++) extends push_pull_sub_driver #(HostDataWidth);
+ 
+-  `uvm_object_param_utils(pull_host_driver#(HostDataWidth, DeviceDataWidth))
++  `uvm_object_param_utils(pull_host_driver#(HostDataWidth))
+   `uvm_object_new
+ 
+   `define CB cfg.vif.host_pull_cb
+@@ -164,7 +164,7 @@
+   endtask
+ 
+   // Drives host side of req/ack protocol
+-  virtual task drive_item(push_pull_item#(HostDataWidth, DeviceDataWidth) req);
++  virtual task drive_item(push_pull_item#(HostDataWidth) req);
+     `DV_SPINWAIT_EXIT(
+         repeat (req.host_delay) @(`CB);
+         `CB.req_int <= 1'b1;
+@@ -189,9 +189,9 @@
+ class push_device_driver #(
+     parameter int HostDataWidth   = 32,
+     parameter int DeviceDataWidth = HostDataWidth
+-) extends push_pull_sub_driver #(HostDataWidth, DeviceDataWidth);
++) extends push_pull_sub_driver #(HostDataWidth);
+ 
+-  `uvm_object_param_utils(push_device_driver#(HostDataWidth, DeviceDataWidth))
++  `uvm_object_param_utils(push_device_driver#(HostDataWidth))
+   `uvm_object_new
+ 
+   `define CB cfg.vif.device_push_cb
+@@ -206,7 +206,7 @@
+   endtask
+ 
+   // Drives device side of ready/valid protocol
+-  virtual task drive_item(push_pull_item#(HostDataWidth, DeviceDataWidth) req);
++  virtual task drive_item(push_pull_item#(HostDataWidth) req);
+     `DV_SPINWAIT_EXIT(
+         // TODO: this may be needed in future: while (!`CB.valid) @(`CB);
+         repeat (req.device_delay) @(`CB);
+@@ -226,9 +226,9 @@
+ class pull_device_driver #(
+     parameter int HostDataWidth   = 32,
+     parameter int DeviceDataWidth = HostDataWidth
+-) extends push_pull_sub_driver #(HostDataWidth, DeviceDataWidth);
++) extends push_pull_sub_driver #(HostDataWidth);
+ 
+-  `uvm_object_param_utils(pull_device_driver#(HostDataWidth, DeviceDataWidth))
++  `uvm_object_param_utils(pull_device_driver#(HostDataWidth))
+   `uvm_object_new
+ 
+   `define CB cfg.vif.device_pull_cb
+@@ -243,7 +243,7 @@
+   endtask
+ 
+   // Drives device side of req/ack protocol
+-  virtual task drive_item(push_pull_item#(HostDataWidth, DeviceDataWidth) req);
++  virtual task drive_item(push_pull_item#(HostDataWidth) req);
+     `DV_SPINWAIT_EXIT(
+         while (!`CB.req) @(`CB);
+         repeat (req.device_delay) @(`CB);
+diff -ruN a/push_pull_agent/push_pull_item.sv b/push_pull_agent/push_pull_item.sv
+--- a/push_pull_agent/push_pull_item.sv	2026-11-24 00:43:36
++++ b/push_pull_agent/push_pull_item.sv	2026-11-24 00:43:36
+@@ -33,7 +33,7 @@
+     soft ack_lo_delay <= 1000;
+   }
+ 
+-  `uvm_object_param_utils_begin(push_pull_item#(HostDataWidth, DeviceDataWidth))
++  `uvm_object_param_utils_begin(push_pull_item#(HostDataWidth))
+     `uvm_field_int(h_data,     UVM_DEFAULT)
+     `uvm_field_int(d_data,     UVM_DEFAULT)
+     `uvm_field_int(host_delay,   UVM_DEFAULT)
+diff -ruN a/push_pull_agent/push_pull_monitor.sv b/push_pull_agent/push_pull_monitor.sv
+--- a/push_pull_agent/push_pull_monitor.sv	2026-11-24 00:43:36
++++ b/push_pull_agent/push_pull_monitor.sv	2026-11-24 00:43:36
+@@ -5,11 +5,11 @@
+ class push_pull_monitor #(parameter int HostDataWidth = 32,
+                           parameter int DeviceDataWidth = HostDataWidth)
+   extends dv_base_monitor #(
+-    .ITEM_T (push_pull_item#(HostDataWidth, DeviceDataWidth)),
+-    .CFG_T  (push_pull_agent_cfg#(HostDataWidth, DeviceDataWidth)),
+-    .COV_T  (push_pull_agent_cov#(HostDataWidth, DeviceDataWidth))
++    .ITEM_T (push_pull_item#(HostDataWidth)),
++    .CFG_T  (push_pull_agent_cfg#(HostDataWidth)),
++    .COV_T  (push_pull_agent_cov#(HostDataWidth))
+   );
+-  `uvm_component_param_utils(push_pull_monitor#(HostDataWidth, DeviceDataWidth))
++  `uvm_component_param_utils(push_pull_monitor#(HostDataWidth))
+ 
+   // the base class provides the following handles for use:
+   // push_pull_agent_cfg: cfg
+@@ -86,7 +86,7 @@
+   // TODO: This assumes requests cannot be dropped, and might need to be fixed
+   //       if this is allowed.
+   virtual protected task collect_pull_req();
+-    push_pull_item#(HostDataWidth, DeviceDataWidth) item;
++    push_pull_item#(HostDataWidth) item;
+ 
+     if (!(cfg.agent_type == PullAgent && cfg.if_mode == dv_utils_pkg::Device)) return;
+     forever begin
+@@ -95,7 +95,7 @@
+       if (cfg.vif.mon_cb.req) begin
+         `uvm_info(`gfn, $sformatf("[%0s] pull req detected", cfg.agent_type.name()), UVM_HIGH)
+         // TODO: sample any covergroups
+-        item = push_pull_item#(HostDataWidth, DeviceDataWidth)::type_id::create("item");
++        item = push_pull_item#(HostDataWidth)::type_id::create("item");
+         item.h_data = cfg.vif.mon_cb.h_data;
+         req_analysis_port.write(item);
+         // After picking up a request, wait until a response is sent before
+@@ -133,8 +133,8 @@
+   // The onus is on the caller to invoke this function at the right time -
+   // i.e. when the transaction is valid.
+   virtual protected function void create_and_write_item();
+-    push_pull_item#(HostDataWidth, DeviceDataWidth) item;
+-    item = push_pull_item#(HostDataWidth, DeviceDataWidth)::type_id::create("item");
++    push_pull_item#(HostDataWidth) item;
++    item = push_pull_item#(HostDataWidth)::type_id::create("item");
+     item.d_data = cfg.vif.mon_cb.d_data;
+     item.h_data = cfg.vif.mon_cb.h_data;
+     `uvm_info(`gfn,
+diff -ruN a/push_pull_agent/push_pull_sequencer.sv b/push_pull_agent/push_pull_sequencer.sv
+--- a/push_pull_agent/push_pull_sequencer.sv	2026-11-24 00:43:36
++++ b/push_pull_agent/push_pull_sequencer.sv	2026-11-24 00:43:36
+@@ -5,10 +5,10 @@
+ class push_pull_sequencer #(parameter int HostDataWidth = 32,
+                             parameter int DeviceDataWidth = HostDataWidth)
+   extends dv_base_sequencer #(
+-    .ITEM_T (push_pull_item#(HostDataWidth, DeviceDataWidth)),
+-    .CFG_T  (push_pull_agent_cfg#(HostDataWidth, DeviceDataWidth))
++    .ITEM_T (push_pull_item#(HostDataWidth)),
++    .CFG_T  (push_pull_agent_cfg#(HostDataWidth))
+ );
+-  `uvm_component_param_utils(push_pull_sequencer#(HostDataWidth, DeviceDataWidth))
++  `uvm_component_param_utils(push_pull_sequencer#(HostDataWidth))
+   `uvm_component_new
+ 
+ endclass
+diff -ruN a/push_pull_agent/seq_lib/push_pull_base_seq.sv b/push_pull_agent/seq_lib/push_pull_base_seq.sv
+--- a/push_pull_agent/seq_lib/push_pull_base_seq.sv	2026-11-24 00:43:36
++++ b/push_pull_agent/seq_lib/push_pull_base_seq.sv	2026-11-24 00:43:36
+@@ -5,18 +5,18 @@
+ class push_pull_base_seq #(parameter int HostDataWidth = 32,
+                            parameter int DeviceDataWidth = HostDataWidth)
+   extends dv_base_seq #(
+-    .REQ         (push_pull_item#(HostDataWidth, DeviceDataWidth)),
+-    .CFG_T       (push_pull_agent_cfg#(HostDataWidth, DeviceDataWidth)),
+-    .SEQUENCER_T (push_pull_sequencer#(HostDataWidth, DeviceDataWidth))
++    .REQ         (push_pull_item#(HostDataWidth)),
++    .CFG_T       (push_pull_agent_cfg#(HostDataWidth)),
++    .SEQUENCER_T (push_pull_sequencer#(HostDataWidth))
+   );
+-  `uvm_object_param_utils(push_pull_base_seq#(HostDataWidth, DeviceDataWidth))
++  `uvm_object_param_utils(push_pull_base_seq#(HostDataWidth))
+ 
+   `uvm_object_new
+ 
+   // Randomizes the req or response.
+   //
+   // Regardless of agent or item type, we can apply the same set of limits.
+-  virtual function void randomize_item(push_pull_item #(HostDataWidth, DeviceDataWidth) item);
++  virtual function void randomize_item(push_pull_item #(HostDataWidth) item);
+     `DV_CHECK_RANDOMIZE_WITH_FATAL(item,
+       if (cfg.zero_delays) {
+         host_delay == 0;
+diff -ruN a/push_pull_agent/seq_lib/push_pull_device_seq.sv b/push_pull_agent/seq_lib/push_pull_device_seq.sv
+--- a/push_pull_agent/seq_lib/push_pull_device_seq.sv	2026-11-24 00:43:36
++++ b/push_pull_agent/seq_lib/push_pull_device_seq.sv	2026-11-24 00:43:36
+@@ -8,16 +8,16 @@
+ 
+ class push_pull_device_seq #(parameter int HostDataWidth = 32,
+                              parameter int DeviceDataWidth = HostDataWidth)
+-  extends push_pull_base_seq #(HostDataWidth, DeviceDataWidth);
++  extends push_pull_base_seq #(HostDataWidth);
+ 
+-  `uvm_object_param_utils(push_pull_device_seq#(HostDataWidth, DeviceDataWidth))
++  `uvm_object_param_utils(push_pull_device_seq#(HostDataWidth))
+ 
+   `uvm_object_new
+ 
+   // Randomizes the device rsp.
+   //
+   // The randomization works out the same regardless of the agent type.
+-  virtual function void randomize_item(push_pull_item #(HostDataWidth, DeviceDataWidth) item);
++  virtual function void randomize_item(push_pull_item #(HostDataWidth) item);
+     super.randomize_item(item);
+     // If user-provided data is available, use it.
+     if (cfg.has_d_user_data()) item.d_data = cfg.get_d_user_data();
+@@ -51,7 +51,7 @@
+ 
+   // Sends random rsps (device data and ack) back to host.
+   virtual task pull_device_thread();
+-    push_pull_item #(HostDataWidth, DeviceDataWidth) req_q[$];
++    push_pull_item #(HostDataWidth) req_q[$];
+     fork
+       forever begin : get_req
+         p_sequencer.req_analysis_fifo.get(req);
+diff -ruN a/push_pull_agent/seq_lib/push_pull_host_seq.sv b/push_pull_agent/seq_lib/push_pull_host_seq.sv
+--- a/push_pull_agent/seq_lib/push_pull_host_seq.sv	2026-11-24 00:43:36
++++ b/push_pull_agent/seq_lib/push_pull_host_seq.sv	2026-11-24 00:43:36
+@@ -7,9 +7,9 @@
+ 
+ class push_pull_host_seq #(parameter int HostDataWidth = 32,
+                            parameter int DeviceDataWidth = HostDataWidth)
+-  extends push_pull_base_seq #(HostDataWidth, DeviceDataWidth);
++  extends push_pull_base_seq #(HostDataWidth);
+ 
+-  `uvm_object_param_utils(push_pull_host_seq#(HostDataWidth, DeviceDataWidth))
++  `uvm_object_param_utils(push_pull_host_seq#(HostDataWidth))
+ 
+   `uvm_object_new
+ 
+@@ -18,7 +18,7 @@
+   int unsigned num_trans = 1;
+ 
+   // Randomizes the host req.
+-  virtual function void randomize_item(push_pull_item #(HostDataWidth, DeviceDataWidth) item);
++  virtual function void randomize_item(push_pull_item #(HostDataWidth) item);
+     super.randomize_item(item);
+     // If user-provided data is available, use it.
+     if (cfg.has_h_user_data()) item.h_data = cfg.get_h_user_data();
+diff -ruN a/push_pull_agent/seq_lib/push_pull_indefinite_host_seq.sv b/push_pull_agent/seq_lib/push_pull_indefinite_host_seq.sv
+--- a/push_pull_agent/seq_lib/push_pull_indefinite_host_seq.sv	2026-11-24 00:43:36
++++ b/push_pull_agent/seq_lib/push_pull_indefinite_host_seq.sv	2026-11-24 00:43:36
+@@ -11,9 +11,9 @@
+ 
+ class push_pull_indefinite_host_seq #(parameter int HostDataWidth = 32,
+                                       parameter int DeviceDataWidth = HostDataWidth)
+-  extends push_pull_host_seq #(HostDataWidth, DeviceDataWidth);
++  extends push_pull_host_seq #(HostDataWidth);
+ 
+-  `uvm_object_param_utils(push_pull_indefinite_host_seq#(HostDataWidth, DeviceDataWidth))
++  `uvm_object_param_utils(push_pull_indefinite_host_seq#(HostDataWidth))
+ 
+   `uvm_object_new
+ 

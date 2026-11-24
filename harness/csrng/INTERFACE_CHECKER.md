@@ -293,3 +293,12 @@ expression that a check evaluates.
    its permanently polling `handle_disable` (`E scb:76-103`) are untested.
 3. L2 under Verilator (Section 8.3, last row).
 4. RTL simulation of either version: not attempted.
+
+## Settled by execution (2026-11-24; binding)
+
+The open questions of this document are answered in `harness/replay_csrng/SETTLED.md`, which is
+binding for checker ports and harnesses. In summary: items are written on the last-command-word
+line, or at the `glen`-th rising edge of `genbits_valid`, carrying that line's status, never at
+the acknowledgement; a rise or acknowledgement on the last-word line is missed; start-up is
+expected status 0 with the model uninstantiated; `arb_idx` is read from line i+1; no checker
+component observes a genbits handshake.

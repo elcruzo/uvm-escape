@@ -1,0 +1,1 @@
+csrng_cmd_stage.sv (master) :431: in state GenReq the Generate is treated as complete when at most one block remains (was: none). A Generate with glen >= 2 delivers glen - 1 words and is then acknowledged.

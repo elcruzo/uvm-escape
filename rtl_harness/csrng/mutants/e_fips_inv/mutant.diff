@@ -1,0 +1,4 @@
+505c505
+<   assign {genbits_fips_o, genbits_bus_o} = sfifo_genbits_rdata;
+---
+>   assign {genbits_fips_o, genbits_bus_o} = sfifo_genbits_rdata ^ {1'b1, 128'b0};  // MUTANT

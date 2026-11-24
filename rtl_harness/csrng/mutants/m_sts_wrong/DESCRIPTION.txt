@@ -1,0 +1,1 @@
+csrng_cmd_stage.sv (master) :567: the status registered with a final acknowledgement is CMD_STS_INVALID_ACMD instead of cmd_ack_sts_i. Every acknowledgement of a successful command carries status 1.

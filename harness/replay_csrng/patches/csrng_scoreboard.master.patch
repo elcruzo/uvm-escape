@@ -1,0 +1,37 @@
+--- a/csrng_scoreboard.sv	2026-11-24 00:43:36
++++ b/csrng_scoreboard.sv	2026-11-24 00:43:36
+@@ -138,6 +138,7 @@
+   // Wait for an item in the entropy source queue or for CSRNG getting disabled, whichever happens
+   // first.  Return whether CSRNG was disabled in the `disabled` output.
+   task automatic wait_es_item_or_disable(input uint app, output bit disabled);
++    bit disabled_v;
+     disabled = 0;
+     `DV_SPINWAIT(
+       fork
+@@ -150,13 +151,14 @@
+                        .compare_op(CompareOpNe),
+                        .backdoor(1),
+                        .timeout_ns(1_000_000_000) /* practically forever */);
+-          disabled = 1;
++          disabled_v = 1;
+         end
+       join_any
+       disable fork;,
+       "timeout waiting for an item in the entropy source queue or for CSRNG getting disabled",
+       1_000_000_000 /* 1e9 ns = 1 s; practically forever */
+     )
++    disabled = disabled_v;
+   endtask
+ 
+   virtual task process_tl_access(tl_seq_item item, tl_channels_e channel, string ral_name);
+@@ -631,7 +633,9 @@
+ 
+   task process_csrng_cmd_fifo(uint app);
+     forever begin
+-      csrng_cmd_fifo[app].get(cs_item[app]);
++      csrng_item cs_item_v;
++      csrng_cmd_fifo[app].get(cs_item_v);
++      cs_item[app] = cs_item_v;
+       cs_data[app] = '0;
+       es_data[app] = '0;
+       fips[app]    = 1'b0;

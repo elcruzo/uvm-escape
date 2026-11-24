@@ -1,0 +1,21 @@
+--- a/csrng_env_pkg.sv	2026-11-24 00:43:36
++++ b/csrng_env_pkg.sv	2026-11-24 00:43:36
+@@ -29,7 +29,7 @@
+   parameter uint     HW_APP0                 = 0;
+   parameter uint     HW_APP1                 = 1;
+   parameter uint     SW_APP                  = 2;
+-  parameter string   LIST_OF_ALERTS[]        = {"recov_alert","fatal_alert"};
++  parameter string   LIST_OF_ALERTS[2]       = {"recov_alert","fatal_alert"};
+   parameter uint     NUM_ALERTS              = 2;
+   parameter uint     KEY_LEN                 = 256;
+   parameter uint     BLOCK_LEN               = 128;
+@@ -222,9 +222,6 @@
+   // package sources
+   `include "csrng_env_cfg.sv"
+   `include "csrng_env_cov.sv"
+-  `include "csrng_virtual_sequencer.sv"
+   `include "csrng_scoreboard.sv"
+-  `include "csrng_env.sv"
+-  `include "csrng_vseq_list.sv"
+ 
+ endpackage

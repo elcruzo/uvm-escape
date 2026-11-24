@@ -1,0 +1,12 @@
+--- a/csrng_env_pkg.sv	2026-11-24 00:43:36
++++ b/csrng_env_pkg.sv	2026-11-24 00:43:36
+@@ -157,9 +157,6 @@
+   // package sources
+   `include "csrng_env_cfg.sv"
+   `include "csrng_env_cov.sv"
+-  `include "csrng_virtual_sequencer.sv"
+   `include "csrng_scoreboard.sv"
+-  `include "csrng_env.sv"
+-  `include "csrng_vseq_list.sv"
+ 
+ endpackage

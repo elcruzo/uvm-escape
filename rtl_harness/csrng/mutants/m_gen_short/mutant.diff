@@ -1,0 +1,4 @@
+431c431
+<           end else if (cmd_gen_cnt_i == '0) begin
+---
+>           end else if (cmd_gen_cnt_i <= GenBitsCtrWidth'(1)) begin  // MUTANT: was == '0

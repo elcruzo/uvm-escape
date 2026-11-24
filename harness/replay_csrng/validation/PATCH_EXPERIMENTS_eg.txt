@@ -1,0 +1,14 @@
+# CSRNG replay patch experiments, version=eg (Verilator 5.050)
+FRONT     no patch: build failed; 17 error lines; first:
+FRONT       %Error: third_party/opentitan_eg_csrng/hw/dv/sv/dv_lib/dv_base_agent.sv:35:15: Assign RHS expects a CLASSREFDTYPE 'push_pull_agent_cfg', got CLASSREFDTYPE 'push_pull_agent_cfg__D20'
+FRONT       %Error: third_party/opentitan_eg_csrng/hw/dv/sv/dv_lib/dv_base_agent.sv:39:17: Assign RHS expects a CLASSREFDTYPE 'push_pull_agent_cfg', got CLASSREFDTYPE 'push_pull_agent_cfg__D20'
+FRONT       %Error: third_party/opentitan_eg_csrng/hw/dv/sv/dv_lib/dv_base_agent.sv:43:17: Assign RHS expects a CLASSREFDTYPE 'push_pull_sequencer__D20', got CLASSREFDTYPE 'push_pull_sequencer'
+FRONT       %Error: third_party/opentitan_eg_csrng/hw/dv/sv/dv_lib/dv_base_agent.sv:44:21: Assign RHS expects a CLASSREFDTYPE 'push_pull_agent_cfg', got CLASSREFDTYPE 'push_pull_agent_cfg__D20'
+FRONT     push_pull_agent patch only: build failed; 2 error lines; first:
+FRONT       %Error: build/csrng_replay_eg_xfront/patched/env/csrng_scoreboard.sv:123:257: Writing to an output automatic variable of a task after a timing control is not allowed (IEEE 1800-2023 13.2.2)
+FRONT       %Error: Exiting due to 1 error(s)
+IF        csrng_if.sv unpatched: build succeeded; legal stream (Instantiate, Generate 1, Generate 2, Uninstantiate) run 20 times: {'exit 0, complete': 10, 'exit -11, no COUNTERS line / incomplete': 10}
+IF        patched engine, same trace, 20 times: {'exit 0, complete': 20}
+BARE      no static reader and no probe process, 20 runs (items written / handshakes on the pins): {'exit 0 items=0 mon_cmd=0/4 mon_gb=3/3 mon_es=1/1 status_ok=0 words_ok=0': 20}
+BARE      verdict of replay.py for that binary and trace: INVALID; invalid_reason: liveness: cmd_monitor received no clocking event; cmd_monitor wrote 0 items; the trace has 4 handshakes; genbits_monitor received no clocking event; genbits_monitor wrote 3 items for 0 sampled handshakes; entropy_monitor received no clocking event; entropy_monitor wrote 1 items for 0 sampled handshakes; csrng_monitor received no clocking event; csrng_monitor wrote 0 items; the original source prescribes 4 for the trace
+BARE      (object files are deleted after the build; generated-code evidence: build/csrng_hazard, SETTLED.md Section 6)

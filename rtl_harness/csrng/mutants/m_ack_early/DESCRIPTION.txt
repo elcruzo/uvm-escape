@@ -1,0 +1,1 @@
+csrng_cmd_stage.sv (master) :432: a Generate is acknowledged as soon as the last block has been requested and returned, without waiting for the last genbits word to be read out. With genbits_ready low the acknowledgement precedes the last genbits handshake.
