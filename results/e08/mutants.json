@@ -2,7 +2,7 @@
  "e08_ack_wide_m": {
   "base": "master",
   "mech": "K2",
-  "plaus": "plausible",
+  "plaus": "contrived",
   "what": "The acknowledgement pulse is two cycles wide (one added flop, one changed assignment).",
   "n": 100,
   "seed": 8,
@@ -7254,7 +7254,8 @@
     "escape": true,
     "escape_bench": false
    }
-  ]
+  ],
+  "plaus_revision_1": "plausible"
  },
  "e08_gen_extra_m": {
   "base": "master",
@@ -43318,7 +43319,7 @@
  "e08_ack_wide_e": {
   "base": "eg",
   "mech": "K2",
-  "plaus": "plausible",
+  "plaus": "contrived",
   "what": "The acknowledgement pulse is two cycles wide (one added flop, one changed assignment).",
   "n": 100,
   "seed": 8,
@@ -50536,7 +50537,8 @@
     "escape": true,
     "escape_bench": false
    }
-  ]
+  ],
+  "plaus_revision_1": "plausible"
  },
  "e08_ack_gated_m": {
   "base": "master",

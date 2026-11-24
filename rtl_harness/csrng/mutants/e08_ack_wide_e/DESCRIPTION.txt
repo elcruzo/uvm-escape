@@ -1,2 +1,2 @@
-csrng_cmd_stage.sv (earlgrey_1.0.0): The acknowledgement pulse is two cycles wide (one added flop, one changed assignment).
-Mechanism: K2. Plausibility: plausible. Experiment E08 (docs/RESULTS_E08.md).
+csrng_cmd_stage.sv (earlgrey_1.0.0): The acknowledgement pulse is two cycles wide (one added flop, one changed assignment; the same footprint as fips_wait: docs/AUDIT_E08.md Section 4.1).
+Mechanism: K2. Plausibility: contrived. Experiment E08 (docs/RESULTS_E08.md).

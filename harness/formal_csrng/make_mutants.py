@@ -8,7 +8,8 @@ Each mutant is a copy of ONE artifact RTL file with the textual substitutions li
 pattern must occur exactly once), plus base.txt, DESCRIPTION.txt and mutant.diff, in the layout
 rtl_harness/csrng/README.md Section 7 prescribes.  The artifacts are not edited.
 
-PLAUS: "plausible" = a single statement changed in a way a design error could produce;
+PLAUS: "plausible" = a single statement changed in a way a design error could produce (ack_twice
+is an added assignment and is borderline: docs/AUDIT_E08.md Section 4.1);
 "contrived" = constructed so that the deviation falls where the checker does not look.
 """
 from __future__ import annotations
@@ -38,7 +39,7 @@ M = {
         e=("csrng_cmd_stage.sv", [("            // receiving the ACK from the state database (from csrng_ctr_drbg_gen).\n            state_d = GenReq;",
                                    "            // receiving the ACK from the state database (from csrng_ctr_drbg_gen).\n            state_d = GenReq;\n            cmd_final_ack = cmd_gen_flag_q && (cmd_gen_cnt == '0);  // MUTANT")])),
     "ack_wide": dict(
-        mech="K2", plaus="plausible", what="The acknowledgement pulse is two cycles wide (one added flop, one changed assignment).",
+        mech="K2", plaus="contrived", what="The acknowledgement pulse is two cycles wide (one added flop, one changed assignment; the same footprint as fips_wait: docs/AUDIT_E08.md Section 4.1).",
         m=("csrng_cmd_stage.sv", [("  assign cmd_stage_ack_o = cmd_ack_q;", "  assign cmd_stage_ack_o = cmd_ack_q || cmd_ack_q2;  // MUTANT"), ACK2]),
         e=("csrng_cmd_stage.sv", [("  assign cmd_stage_ack_o = cmd_ack_q;", "  assign cmd_stage_ack_o = cmd_ack_q || cmd_ack_q2;  // MUTANT"), ACK2])),
     "ack_gated": dict(

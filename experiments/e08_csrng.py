@@ -140,10 +140,10 @@ def classify(val, gram):
     if not sq["producible"]:
         return "ACCEPTED; NOT SEQUENCE-PRODUCIBLE"
     if sq["l3"]:
-        return "SCOREBOARD ESCAPE; L3 FLAGS"
+        return "ACCEPTED WITH VIOLATION; Python L3 equivalent flags"
     if rp.get("sva_err"):
-        return "SCOREBOARD ESCAPE; L2 FLAGS"
-    return "ESCAPE; L2 AND L3 SILENT"
+        return "ACCEPTED WITH VIOLATION; Python L2 equivalent flags"
+    return "ACCEPTED WITH VIOLATION; Python L2 and L3 equivalents silent"
 
 
 def run_stage(job, params=None, checker_dir=None, query_kind="esc"):
@@ -261,7 +261,8 @@ def tally(rows):
 
 def cmd_mutants(a):
     import make_mutants as MM
-    MM.make()
+    if any(not (L.ROOT / "rtl_harness/csrng/mutants" / n).is_dir() for n in MM.names()):
+        MM.make()     # the shared mutant directory is written only when a mutant is missing (AUDIT_E08 4.4)
     res = json.loads((L.RES / "mutants.json").read_text()) if (L.RES / "mutants.json").exists() else {}
     for name in (a.only or MM.names()):
         v = L.R.base_of(name)
@@ -621,7 +622,7 @@ def cmd_tables(a):
             W(f"| {v} | {k} | {x['n']} | {x['rej']} | {x['rej_clean']} | {x['acc']} | {x['to']} | {x['inc']} | {dict((a[4:], b) for a, b in x.items() if a.startswith('sil:'))} |")
     # ---- perturbation
     W("\n## T4 Perturbation classes on real RTL traces (experiment C, simulation)\n")
-    hdr = "| Version | Class | n | spec_viol | first REQ ids | ACCEPT | REJECT | INVALID | spec_viol and ACCEPT | ... with a comparison at or after | ... and producible, not pending, L2 and L3 silent | L3 flags | L2 flags | would time out: ACCEPT (with spec_viol) | order-dependent (spec_viol and ACCEPT) | spec_viol, ACCEPT, not producible | silent-only ACCEPT | FIPS_CONST=1 only, ACCEPT | n_compared (escapes) |"
+    hdr = "| Version | Class | n | spec_viol | first REQ ids | ACCEPT | REJECT | INVALID | spec_viol and ACCEPT | ... with a comparison at or after | ... and no report by the Python sequence model and L2/L3 equivalents | Python L3 equivalent flags | Python L2 equivalent flags | would time out: ACCEPT (with spec_viol) | order-dependent (spec_viol and ACCEPT) | spec_viol, ACCEPT, not producible by the Python sequence model | silent-only ACCEPT | FIPS_CONST=1 only, ACCEPT | n_compared (escapes) |"
     W(hdr); W("|" + "---|" * (hdr.count("|") - 1))
     for v in L.VERSIONS:
         d = _ld(f"perturb_{v}.json")
@@ -633,7 +634,7 @@ def cmd_tables(a):
             W(f"| {v} | {c} | {t['n']} | {t['spec_viol']} | {t['first_req']} | {t['accept']} | {t['reject']} | {t['invalid']} | {t['spec_viol_accept']} | {t['escape']} | {t['escape_bench']} | {t['l3']} | {t['l2']} | {_to(x['rows'])} | {t.get('order_dep', 0)} ({t.get('order_dep_spec_accept', 0)}) | {t.get('not_producible_spec_accept', 0)} | {t['silent_only_accept']} | {t['fips_const_viol_accept']} | {t['n_compared_escapes']} |")
     # ---- mutants
     W("\n## T7 RTL mutants (rule 6)\n")
-    hdr = "| Mutant | Base | Mechanism | Plausibility | n | activated | completed | spec_viol | first REQ ids | ACCEPT | REJECT | INVALID | spec_viol and ACCEPT | ... with a comparison at or after | ... producible, not pending, L2 and L3 silent | L3 | L2 | would time out: ACCEPT (with spec_viol) | order-dependent (spec_viol and ACCEPT) | spec_viol, ACCEPT, not producible | silent-only ACCEPT (activated) | n_compared (escapes) |"
+    hdr = "| Mutant | Base | Mechanism | Plausibility | n | activated | completed | spec_viol | first REQ ids | ACCEPT | REJECT | INVALID | spec_viol and ACCEPT | ... with a comparison at or after | ... and no report by the Python sequence model and L2/L3 equivalents | Python L3 equivalent flags | Python L2 equivalent flags | would time out: ACCEPT (with spec_viol) | order-dependent (spec_viol and ACCEPT) | spec_viol, ACCEPT, not producible by the Python sequence model | silent-only ACCEPT (activated) | n_compared (escapes) |"
     W(hdr); W("|" + "---|" * (hdr.count("|") - 1))
     d = _ld("mutants.json") or {}
     for m, x in d.items():
@@ -663,6 +664,91 @@ def cmd_tables(a):
     W(f"\nVOID runs: {void or 'none'}.  Runs: {len(recs)}; total wall {sum(r['wall_s'] for r in recs):.0f} s.")
     (L.RES / "tables.md").write_text("\n".join(o) + "\n")
     print(f"wrote {L.RES / 'tables.md'} ({len(o)} lines)")
+
+
+# ================================================================================================
+# Revision 2 (docs/AUDIT_E08.md): relabelling of stored records; derived tables
+# ================================================================================================
+RELABEL = {"ESCAPE; L2 AND L3 SILENT": "ACCEPTED WITH VIOLATION; Python L2 and L3 equivalents silent",
+           "SCOREBOARD ESCAPE; L3 FLAGS": "ACCEPTED WITH VIOLATION; Python L3 equivalent flags",
+           "SCOREBOARD ESCAPE; L2 FLAGS": "ACCEPTED WITH VIOLATION; Python L2 equivalent flags"}
+# docs/AUDIT_E08.md Section 4.3: fresh re-measurement, 60 streams per version, seed 2611 (secondhand here)
+AUDIT_MUT = {"gen_extra_m": (48, 48, "26 / 34", 9), "ack_early_m": (1, 1, "60 / 0", 1), "ack_twice_m": (47, 47, "60 / 0", 42),
+             "ack_wide_m": (60, 60, "60 / 0", 56), "sts_ack_only_m": (60, 54, "60 / 0", 52), "fips_wait_m": (15, 7, "60 / 0", 7),
+             "gen_extra_e": (40, 40, "32 / 28", 9), "ack_early_e": (28, 23, "59 / 1", 21), "ack_twice_e": (40, 40, "53 / 7", 30),
+             "ack_wide_e": (60, 60, "60 / 0", 51), "sts_ack_only_e": (60, 49, "60 / 0", 44), "fips_wait_e": (15, 8, "60 / 0", 8)}
+
+
+def cmd_relabel(a):
+    """Rewrite the witness kind of stored stage records to the vocabulary of revision 2 and the
+    plausibility label of ack_wide in mutants.json.  No verdict or number changes."""
+    import glob
+    n = 0
+    for f in glob.glob(str(L.RES / "stages/*.json")):
+        d = json.loads(pathlib.Path(f).read_text())
+        k = d.get("witness", {}).get("kind")
+        if k in RELABEL:
+            d["witness"]["kind"] = RELABEL[k]; d["witness"]["kind_revision_1"] = k
+            L.dump(f, d); n += 1
+    m = _ld("mutants.json")
+    for k in ("e08_ack_wide_m", "e08_ack_wide_e"):
+        m[k]["plaus"] = "contrived"; m[k]["plaus_revision_1"] = "plausible"
+    L.dump(L.RES / "mutants.json", m)
+    print("relabelled", n, "stage records")
+
+
+def fa_table():
+    """False alarms of the scoreboard on unmodified RTL, S-01 set aside (AUDIT_E08 Section 3.3)."""
+    import re as _re
+    o = ["| Version | Out-of-grammar streams | S-01 set | REJECT | complete, specification-clean, no silent id other than S-01: counted false alarms | failing check of these | REJECT not counted |",
+         "|---|---|---|---|---|---|---|"]
+    kinds_all = {}
+    for v in L.VERSIONS:
+        d = _ld(f"calib_{v}.json")
+        oog = [r for r in d["rows"] if r["cls"] != "gram"]
+        rej = [r for r in oog if r["replay"]["verdict"] == "REJECT"]
+        def clean(r):
+            return r["meta"]["completed"] and not r["oracle"]["default"]["spec"] and not (set(r["oracle"]["default"]["silent"]) - {"S-01"})
+        fa = [r for r in rej if clean(r)]
+        chk = collections.Counter(_re.search(r"orig_line=(\d+)", r["replay"]["reports"][0]).group(1) for r in fa)
+        other = collections.Counter(", ".join(sorted(set(r["oracle"]["default"]["silent"]) - {"S-01"})) + ("; incomplete run" if not r["meta"]["completed"] else "") for r in rej if not clean(r))
+        kinds_all[v] = collections.Counter(r["name"].rsplit("_", 1)[0] if r["cls"] == "oogv" else r["name"] + " (base)" for r in fa)
+        o.append(f"| {v} | {len(oog)} | {sum('S-01' in r['oracle']['default']['silent'] for r in oog)} | {len(rej)} | {len(fa)} | {', '.join(f'{n} at `scb:{k}`' for k, n in sorted(chk.items()))} | {', '.join(f'{n} with {k}' for k, n in other.items())} |")
+    o.append("")
+    o.append("Counted false alarms by stream kind: " + "; ".join(f"{v}: " + ", ".join(f"{k} {n}" for k, n in sorted(c.items())) for v, c in kinds_all.items()) + ".")
+    return "\n".join(o)
+
+
+def gen_extra_table():
+    o = ["| Mutant | Generates in the stream | Streams | ACCEPT | REJECT | Specification-violating, ACCEPT, later compared item | Of these: stream does not end with Uninstantiate |", "|---|---|---|---|---|---|---|"]
+    m = _ld("mutants.json")
+    for v in L.VERSIONS:
+        name = "e08_gen_extra_" + ("m" if v == "master" else "e")
+        scn = {s["name"]: s for s in L.R.gen_scenarios(m[name]["n"], m[name]["seed"], v)}
+        t = collections.defaultdict(collections.Counter)
+        for r in m[name]["rows"]:
+            s = scn[r["name"]]
+            ng = sum(c["acmd"] == 3 for c in s["cmds"])
+            k = "0 (not activated)" if ng == 0 else "1" if ng == 1 else "2 or more"
+            t[k]["n"] += 1; t[k][r["replay"]["verdict"]] += 1; t[k]["esc"] += r["escape"]
+            t[k]["nouni"] += r["escape"] and s["cmds"][-1]["acmd"] != 5
+        for k in ("0 (not activated)", "1", "2 or more"):
+            x = t[k]
+            o.append(f"| `{name}` | {k} | {x['n']} | {x['ACCEPT']} | {x['REJECT']} | {x['esc']} | {x['nouni']} |")
+    return "\n".join(o)
+
+
+def mut_table():
+    m = _ld("mutants.json")
+    o = ["| Mutant | Mechanism | Label | This experiment, 100 streams (seed 8): activated | specification-violating | ACCEPT / REJECT / no report, test cannot end | accepted with violation and a later compared item | Audit, 60 streams (seed 2611): activated | specification-violating | ACCEPT / REJECT | accepted with violation and a later compared item |",
+         "|---|---|---|---|---|---|---|---|---|---|---|"]
+    for k, x in m.items():
+        t = x["tally"]
+        to = sum(1 for r in x["rows"] if r["replay"]["verdict"] == "TIMEOUT" or (r.get("time_out") and r["replay"]["verdict"] == "ACCEPT"))
+        au = AUDIT_MUT.get(k[4:])
+        o.append(f"| `{k}` | {x['mech']} | {x['plaus']} | {t['activated']} | {t['spec_viol']} | {t['accept']} / {t['reject']} / {to} | {t['escape']} ({t['n_compared_escapes']}) | "
+                 + (f"{au[0]} | {au[1]} | {au[2]} | {au[3]} |" if au else "not re-measured | | | |"))
+    return "\n".join(o)
 
 
 # ================================================================================================
@@ -709,7 +795,7 @@ def cmd_report(a):
         o.append(f"| {k:02d} | " + " | ".join(row) + " |")
     stale = sorted(n for n, r in recs.items() if n.startswith(("s1_m_", "s1_e_")) and not on_cur(r))
     o.append("")
-    o.append(f"Cells run on a port older than the current files: {', '.join('`' + n + '`' for n in stale) if stale else 'none'}.")
+    o.append(f"Cells run on a port other than the committed files: {', '.join('`' + n + '`' for n in stale) if stale else 'none'}.")
     cells = "\n".join(o)
     # ---- guarantees
     o = ["| ID | Version | Stage: `NC` / `GL` / `CLEN`, depth (lines) | `Q_REQT` | Wall (s) | Control (check removed) | `Q_REJ` at `s1` | `Q_CLEAN` at `s1` |", "|---|---|---|---|---|---|---|---|"]
@@ -728,7 +814,7 @@ def cmd_report(a):
                          f"{(c['status'] + ' (' + c['control'] + ')') if c else 'not run'} | {wv(rj)} | {wv(cl)} |")
     hs = [r for n, r in recs.items() if "_h" in n and n[3] == "h"]
     o.append("")
-    o.append(f"All {len(hs)} runs of this table used the current port files: {all(on_cur(r) or r.get('control') for r in hs)}. "
+    o.append(f"The {sum(1 for r in hs if not r.get('control'))} query runs of this table used the committed port files: {all(on_cur(r) for r in hs if not r.get('control'))}; the {sum(1 for r in hs if r.get('control'))} control runs use modified copies of them by design. "
              "PASS = no such trace within the depth; FAIL = witness.")
     guar = "\n".join(o)
     # ---- stage summary
@@ -742,30 +828,31 @@ def cmd_report(a):
         x = groups.setdefault((grp(n, r), r["stage"]), collections.Counter())
         x["n"] += 1; x[r["status"]] += 1; x["wall"] += r["wall_s"]; x["cur"] += bool(on_cur(r) or r.get("control"))
         x["maxwall"] = max(x["maxwall"], r["wall_s"])
-    o = ["| Group | Stage | Depth | Runs | PASS | FAIL (witness) | TIMEOUT or STOPPED / ERROR / VOID | Total wall (s) | Longest run (s) | Runs on the current port |", "|---|---|---|---|---|---|---|---|---|---|"]
+    o = ["| Group | Stage | Depth | Runs | PASS | FAIL (witness) | TIMEOUT or STOPPED / ERROR / VOID | Total wall (s) | Longest run (s) | Runs on the committed port (controls: copies of it) |", "|---|---|---|---|---|---|---|---|---|---|"]
     for (gname, st), x in groups.items():
         o.append(f"| {gname} | `{st}` | {BOUNDS[st]['depth']} | {x['n']} | {x['PASS']} | {x['FAIL']} | {x['TIMEOUT'] + x['STOPPED']} / {x['ERROR']} / {x['VOID']} | {x['wall']:.0f} | {x['maxwall']:.0f} | {x['cur']} |")
     stages = "\n".join(o)
     # ---- versions
-    o = ["| Runs | Port files used | Repeated on the current port? | Can the result differ? |", "|---|---|---|---|",
+    o = ["| Runs | Port files used | Repeated on the committed port? | Can the result differ? |", "|---|---|---|---|",
          "| Calibration, perturbation, mutants, arbiter index (Sections 3.1, 3.2, 3.3.2, 3.5, 3.6) | none for the verdicts (oracle and real classes); the Python port only for row A7 | calibration and arbiter index were repeated after the replay engine became final; perturbation and mutants ran on the final replay engine | A7 was computed with the Python port present at the time of the rerun |",
-         f"| Guarantee queries H1 to H3 with controls, `Q_REJ`, `Q_CLEAN` | current (`{cur['master']}`, `{cur['eg']}`) | yes: all run on the current files | n/a |"]
+         f"| Guarantee queries H1 to H3 with controls, `Q_REJ`, `Q_CLEAN` | committed (`{cur['master']}`, `{cur['eg']}`; modification time 05:26:48) | yes: all run on the committed files | n/a |"]
     ncur = collections.Counter(grp(n, r) for n, r in recs.items() if on_cur(r) and "final form" not in grp(n, r))
     for k, c in ncur.items():
-        o.append(f"| {k}: {c} runs | current | yes: repeated on 2026-11-24 after 06:34 (the earlier runs on the 05:26 port are overwritten) | n/a |")
+        o.append(f"| {k}: {c} runs | committed | yes: repeated on 2026-11-24 after 06:34 (the earlier records on the superseded port are overwritten) | n/a |")
     old_cells = sorted(n for n, r in recs.items() if not (on_cur(r) or r.get("control")))
     kinds = collections.Counter(grp(n, recs[n]) + " `" + recs[n]["stage"] + "`" for n in old_cells)
     for k, c in kinds.items():
-        o.append(f"| {k}: {c} runs | older than the current files | no | The two fixes after the 05:26 revision concern the `order_dep` case (acknowledgement on the `glen`-th rising edge) and the retraction of sticky flags after an arbiter-index-3 rollback. `A_NORACE` excludes every `order_dep` line and `A_ARB` excludes index 3 (the `arb` rows excepted), so on the assumed space the two port versions compute the same outputs; each FAIL witness is in addition judged by the real classes, not by the port. |")
+        o.append(f"| {k}: {c} runs | superseded port (`5c50dc8d...`, `a25698b3...`; records end at 05:19) | no | The two fixes that followed concern the `order_dep` case (acknowledgement on the `glen`-th rising edge) and the retraction of sticky flags after an arbiter-index-3 rollback. `A_NORACE` excludes every `order_dep` line and `A_ARB` excludes index 3 (the `arb` rows excepted), so on the assumed space the two port versions compute the same outputs; each FAIL witness is in addition judged by the real classes, not by the port. |")
     vers = "\n".join(o)
     arb = _ld("arb.json") or {}
     body = (L.ROOT / "harness/formal_csrng/report_template.txt").read_text()
     rep = {"@@T1@@": sec("T1"), "@@T2@@": sec("T2"), "@@T3@@": sec("T3"), "@@T4@@": sec("T4"), "@@T7@@": sec("T7"),
            "@@ARB@@": sec("T8") if "## T8" in t else "not run", "@@ARBN@@": str(next(iter(arb.values()))["n"]) if arb else "?",
-           "@@CELLS@@": cells, "@@G@@": guar, "@@STAGES@@": stages, "@@VERS@@": vers}
+           "@@CELLS@@": cells, "@@G@@": guar, "@@STAGES@@": stages, "@@VERS@@": vers,
+           "@@FA@@": fa_table(), "@@GENX@@": gen_extra_table(), "@@MUT@@": mut_table()}
     for k, v in rep.items():
-        assert k in body, k
         body = body.replace(k, v)
+    assert "@@" not in body, [l for l in body.splitlines() if "@@" in l][:3]
     (L.ROOT / "docs/RESULTS_E08.md").write_text(body)
     print("wrote docs/RESULTS_E08.md", len(body.splitlines()), "lines")
 
@@ -787,6 +874,6 @@ if __name__ == "__main__":
     p.add_argument("--only", nargs="+"); p.add_argument("--par", type=int, default=3); p.add_argument("--strict", action="store_true"); p.add_argument("--final", action="store_true"); p.add_argument("--timeout", type=int)
     p = sub.add_parser("extra"); p.add_argument("--stages", nargs="+", default=["s1"]); p.add_argument("--versions", nargs="+", default=list(L.VERSIONS))
     p.add_argument("--only", nargs="+"); p.add_argument("--par", type=int, default=3)
-    p = sub.add_parser("tables"); p = sub.add_parser("report")
+    p = sub.add_parser("tables"); p = sub.add_parser("report"); p = sub.add_parser("relabel")
     a = ap.parse_args()
-    {"tables": cmd_tables, "report": cmd_report, "calib": cmd_calib, "formal": cmd_formal, "mutants": cmd_mutants, "perturb": cmd_perturb, "arb": cmd_arb, "guar": cmd_guar, "extra": cmd_extra}[a.cmd](a)
+    {"tables": cmd_tables, "report": cmd_report, "relabel": cmd_relabel, "calib": cmd_calib, "formal": cmd_formal, "mutants": cmd_mutants, "perturb": cmd_perturb, "arb": cmd_arb, "guar": cmd_guar, "extra": cmd_extra}[a.cmd](a)

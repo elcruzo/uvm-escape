@@ -146,7 +146,8 @@
   "would_time_out": false,
   "escape": true,
   "bench_silent": false,
-  "kind": "SCOREBOARD ESCAPE; L2 FLAGS"
+  "kind": "ACCEPTED WITH VIOLATION; Python L2 equivalent flags",
+  "kind_revision_1": "SCOREBOARD ESCAPE; L2 FLAGS"
  },
  "lines": 6
 }

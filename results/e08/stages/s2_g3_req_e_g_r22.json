@@ -151,7 +151,8 @@
   "would_time_out": false,
   "escape": true,
   "bench_silent": true,
-  "kind": "ESCAPE; L2 AND L3 SILENT"
+  "kind": "ACCEPTED WITH VIOLATION; Python L2 and L3 equivalents silent",
+  "kind_revision_1": "ESCAPE; L2 AND L3 SILENT"
  },
  "lines": 7
 }
