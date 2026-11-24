@@ -1,11 +1,21 @@
 # Patent-literature search: formal conformance checking of testbench checkers
 
 Date of search and of this document: 2026-11-24. Author: agent (subagent of the lead). Commit
-range: uncommitted. Status: **first search, not audited (AGENTS.md, Section 3.4). One database
-(USPTO Patent Public Search) was searched in full text; Google Patents was reached for 22 queries
-and then refused further automated queries; Espacenet, WIPO Patentscope and Lens.org were not
-reached. The record is therefore a search of United States patents and published applications,
-with a small worldwide sample.**
+range: uncommitted. Revision 2, after the independent audit `docs/AUDIT_PATENT_SEARCH.md`
+(verdict: accurate with listed corrections); the corrections applied are listed in Section 1.9.
+
+Status, stated plainly:
+
+1. **Legal status was not obtained for any document.** Neither this search nor its audit reached
+   USPTO Patent Center or any register. Four status lines were read on Google Patents pages
+   (D01, D05, D08, D09); the audit could not reproduce them. Whether any patent named here is in
+   force, lapsed or expired, and whether any application is pending, granted or abandoned, is
+   not known.
+2. **No non-US patent database was reached, by the search or by its audit.** Espacenet, WIPO
+   Patentscope, Lens.org and DEPATISnet refused or required a challenge. The record is a search
+   of the United States full-text collections (USPTO Patent Public Search), plus 22 queries on
+   Google Patents before it refused automated queries.
+3. **This document is not legal advice** and contains no claim construction (Section 1.2).
 
 ## Contents
 
@@ -42,8 +52,7 @@ project (Section 1.3), and what the project itself has already made public (Sect
    examination.
 6. Evidence labels follow AGENTS.md, Section 3.1. A statement about the content of a patent
    document is *verified* (read directly in the full-text record named in Section 1.5) unless it
-   is marked otherwise. A statement about law in Section 2.4 is *secondhand* (general background
-   known to the agent; no statute or guideline was read in this search).
+   is marked otherwise. No statement of law is made; Section 2.4 lists topics for counsel.
 
 ### 1.3 The technical elements
 
@@ -89,7 +98,7 @@ project (Section 1.3), and what the project itself has already made public (Sect
 
 | Database | Result on 2026-11-24 | Use |
 |---|---|---|
-| USPTO Patent Public Search (`ppubs.uspto.gov`), collections US-PGPUB, USPAT, USOCR | Reached. Session: `POST https://ppubs.uspto.gov/api/users/me/session`; search: `POST /api/searches/searchWithBeFamily` (BRS syntax, family filtering on); document: `GET /api/patents/highlight/<guid>?source=<USPAT or US-PGPUB>&includeSections=true`. | All 66 queries of Section 1.7; full text of every document of Section 3. |
+| USPTO Patent Public Search (`ppubs.uspto.gov`), collections US-PGPUB, USPAT, USOCR | Reached. Session: `POST https://ppubs.uspto.gov/api/users/me/session`; search: `POST /api/searches/searchWithBeFamily` (BRS syntax, family filtering on); document: `GET /api/patents/highlight/<guid>?queryId=1&source=<USPAT or US-PGPUB>&includeSections=true&uniqueId=` (without `queryId` the request returns HTTP 400). | All 67 queries of Section 1.7; full text of every document of Section 3. |
 | Google Patents (`patents.google.com`) | Reached for 22 queries (`/xhr/query?url=q%3D...`) and four document pages (`/patent/<number>/en`: US20240419880A1, US9443044B2, US11941335B1, US20140089872A1), then every request returned the page "We're sorry... your computer or network may be sending automated queries". Four later attempts in the same session, one of them through the fetch tool (HTTP 503), were refused. The refusal was not circumvented. | Queries G1 to G22 of Section 1.6; status, citation lists and priority dates of D01, D05, D08 and D09. |
 | Espacenet (`worldwide.espacenet.com`) | Not reached: HTTP 403 to `curl` and to the fetch tool. | None. |
 | WIPO Patentscope (`patentscope.wipo.int`) | Not reached: the result page returned a picture CAPTCHA ("Please select the picture with snow"). Not circumvented. | None. |
@@ -139,7 +148,7 @@ paragraph), `ADJ`; `$` truncation. "Families" is `numberOfFamilies` of the respo
 a second pass on the same day. The titles of all families were read for every query. Results
 are sorted by publication date, newest first. U1 and U2 are tests of the interface (U2 uses
 adjacency where OR was intended and is superseded by U3). U63 to U66 were added late in the
-session (Section 1.4, item 1).
+session (Section 1.4, item 1); U67 was added in revision 2.
 
 | # | Query | Families |
 |---|---|---|
@@ -209,6 +218,7 @@ session (Section 1.4, item 1).
 | U64 | `((learn$ OR infer$) NEAR6 (automaton OR automata OR "state machine" OR "finite state")) AND ((membership OR equivalence) NEAR3 quer$) AND (hardware OR circuit OR testbench OR "test bench") AND (G06F30/$ OR G06F11/$).cpc.` | 4 |
 | U65 | `(("abstract syntax tree" OR "syntax tree") SAME (testbench OR "test bench" OR "verification component" OR UVM OR "class") SAME (translat$ OR convert$ OR transform$)) AND (SystemVerilog OR "system verilog") AND (formal OR emulat$ OR "executable model" OR Python OR "C++")` | 0 |
 | U66 | `((matrix OR table) NEAR10 requirement$1 NEAR10 (checker OR scoreboard OR assertion$1 OR testbench OR "test bench")) AND ("formal verification" OR "model checking") AND (escape$1 OR undetect$ OR "not detected" OR unsound OR sound$) AND (G06F30/33$ OR G06F11/36$).cpc.` | 0 |
+| U67 | `("7257802" OR "20050144585" OR "7260798" OR "20050198606").urpn.` | 24 |
 
 ### 1.8 Assignees and classes covered
 
@@ -216,13 +226,30 @@ session (Section 1.4, item 1).
 |---|---|
 | Synopsys, SpringSoft, Certess | G12, G20, G21, U27, U52, U60; documents D02, D07, D10, D12, D20 |
 | Cadence, Jasper | G10, U28; documents D05, D06, D15, D19 |
-| Siemens, Mentor, OneSpin | U9, U26; documents D03, D04 |
+| Siemens, Mentor, OneSpin | U9, U26, U67; documents D03, D04, D22 |
 | IBM | starting document; documents D01, D09, D13, D21 |
 | Breker, Axiomise, Real Intent | U24 (seven Real Intent documents of 2000 to 2016, none on checker validation; no Breker or Axiomise hit; one Axiomise application, WO 2025/229333 A1 "Deadlock/livelock detection", appeared in G17 and is unrelated) |
-| Arm, Nvidia, Google, Qualcomm, AMD, Apple, Amazon | U25 (one hit: US 12,175,178 B1, Section 3.22) |
-| Intel | appeared in U18 and U21 (Section 3.22) |
+| Arm, Nvidia, Google, Qualcomm, AMD, Apple, Amazon | U25 (one hit: US 12,175,178 B1, Section 3.23) |
+| Intel | appeared in U18 and U21 (Section 3.23) |
 | AI-for-EDA companies | U21, U22, U43, U49, U55; documents D17 |
 | CPC G06F 30/33, 30/3308, 30/3323, 30/398, G06F 11/36xx | used as a filter inside keyword queries (the `.cpc.` terms of Section 1.7). No class was enumerated in full. |
+
+### 1.9 Corrections of revision 2
+
+Source: `docs/AUDIT_PATENT_SEARCH.md`, Section 7. Each earlier statement is named with its
+correction (AGENTS.md, Section 3.4, rule 4).
+
+| # | Earlier statement | Correction |
+|---|---|---|
+| 1 | Section 3.14 (D14), T5: dependent claims 5, 6, 16, 17 were read and "none of those recites the behavioural model". | Understated. Claims 14, 18, 19 and 20 recite a synthesizable behavioural model of an active verification component. They are now quoted and entered; claims 2 and 16 are named for T4. |
+| 2 | Section 3.8 (D08): claim 18 attributed to the application only. | Wrong. The granted patent has independent claims 1, 13 and 18. Claim 18 is quoted and compared. |
+| 3 | Section 3.20 (D20): independent claims 1 and 8. | Incomplete. Claim 15 is a third independent claim. The date 2012-07-30 is not in the USPTO record. |
+| 4 | Sections 3 and 4, T5: no document on synthesis of testbench code for emulation. | Omission. US 7,257,802 B2, US 2005/0144585 A1 and US 7,260,798 B2 (Mentor Graphics) are added as D22; US 8,443,316 B1 is moved from "not opened" to "opened". |
+| 5 | Section 2.2, T1: the witness's configuration, write times and the scoreboard's lead listed as not disclosed. | Overstated. The gist `README.md` publishes them; only their role as free variables of the search is unpublished. The second sentence on the finding (issue, line 7) is added. The line reference of the gist quotation is corrected. |
+| 6 | Sections 2.2, 2.4, 3.3, 3.10, 3.14, 3.21, 4, 5 and 6: sentences that characterised a document as "prior art", a publication as "enabling" or "the first public disclosure", or that stated law. | Reworded into statements of what a document says and when it was published, or into questions for counsel. |
+| 7 | Section 2.1: privacy of the repository labelled secondhand. | Verified by the audit (authenticated API, field `private` = true, 2026-11-24). |
+| 8 | Section 5, question 2: T2 and T3 "are not" disclosed. | Aligned with Section 2.2: both are published in part. |
+| 9 | Section 1.5: document endpoint without `queryId`. | Corrected. |
 
 ## 2. The project's own public disclosure of 2026-11-23
 
@@ -233,14 +260,14 @@ session (Section 1.4, item 1).
 | Venue 1 | Public issue `lowRISC/opentitan#32615`, https://github.com/lowRISC/opentitan/issues/32615 | verified: unauthenticated `GET https://api.github.com/repos/lowRISC/opentitan/issues/32615`, 2026-11-24; state `open` |
 | Venue 2 | Public gist `157f6af56a69a8cf09173caa1521e1f0`, 18 files | verified: unauthenticated `GET https://api.github.com/gists/157f6af56a69a8cf09173caa1521e1f0`; field `public` = true; one revision |
 | Venue 3 | Follow-up comment `issuecomment-7122264256` on the same issue | verified: unauthenticated `GET .../issues/32615/comments` |
-| Time of publication, UTC | Gist: 2026-11-24T03:23:33Z. Issue: 2026-11-24T03:23:51Z. Comment: 2026-11-24T04:42:27Z. | verified: fields `created_at` of the three responses |
-| Time of publication, workstation zone | 2026-11-23, 22:23 and 23:42, UTC-05:00 (`date "+%Z %z"` prints `EST -0500`) | verified |
+| Time of publication, UTC | Gist created: 2026-11-24T03:23:33Z. Issue created: 2026-11-24T03:23:51Z. Comment created: 2026-11-24T04:42:27Z. | verified: fields `created_at` of the three API responses, 2026-11-24; confirmed independently by the audit (its Section 3.1) |
+| The same instants in US Eastern time (UTC-05:00) | 2026-11-23 22:23:33, 22:23:51 and 23:42:27. All three fall on 2026-11-23 in US Eastern time and on 2026-11-24 in UTC. The workstation is in that zone (`date "+%Z %z"` prints `EST -0500`). | verified |
 | Date recorded in the repository | 2026-11-23 (`upstream/FILED.md:5`) | verified |
 | Publishing account | GitHub account `elcruzo` | verified: field `user.login` of the issue and of the comment |
 | Named person | The issue ends "Reported by Ayomide Caleb Adekoya" (`upstream/ISSUE_FILED.md:176`); `upstream/FILED.md:8` records "on the owner's instruction". | verified |
 | Statement on AI | "Disclosure: this analysis was carried out with AI assistance (Claude)." (`upstream/ISSUE_FILED.md:174`) | verified |
 | Text published | Issue body: 17048 characters; it contains the sentence quoted in item 1 of Section 2.2. Gist: 17 of 18 files are byte-identical to `upstream/repro/`; `README.md` differs by one added paragraph (the layout note). | verified: comparison of the API responses with the local files, 2026-11-24 |
-| The repository | `origin` is `https://github.com/elcruzo/uvm-escape.git`. An unauthenticated `GET https://api.github.com/repos/elcruzo/uvm-escape` returns HTTP 404, which is the response for a private or a non-existent repository. The assignment states that the repository is private. | 404: verified. Private: secondhand (assignment). |
+| The repository | `origin` is `https://github.com/elcruzo/uvm-escape.git`. An unauthenticated `GET https://api.github.com/repos/elcruzo/uvm-escape` returns HTTP 404. The authenticated API reports `private` = true. | 404: verified here. Private: verified by the audit (`gh api repos/elcruzo/uvm-escape --jq .private`, 2026-11-24). |
 
 **The two dates.** The publication carries the calendar date 2026-11-23 in the zone of the
 workstation and 2026-11-24 in UTC. The repository records 2026-11-23. Which calendar date counts
@@ -249,14 +276,16 @@ depends on the office and the rule concerned (Section 5, question 1).
 ### 2.2 What the published text discloses, element by element
 
 Sources: `upstream/ISSUE_FILED.md` (issue), the gist files as retrieved on 2026-11-24, and
-`upstream/COMMENT_01_FILED.md` (comment). Line numbers refer to the local copies.
+`upstream/COMMENT_01_FILED.md` (comment). Line numbers refer to the local copies; for the gist
+`README.md` the local copy is `upstream/repro/README.md`, whose lines are three lower than in
+the gist version from the layout note onward.
 
 | Element | Disclosed | Not disclosed |
 |---|---|---|
-| T1 | 1. The sentence "Bounded model checking of a formal port of this scoreboard and monitor against the unmodified `pwm_core`/`pwm_chan` RTL, searching for a rejection of the design. The port is our own re-implementation and is not part of the evidence below." (issue, line 106). 2. That a counterexample of that bounded model check exists and has 22 cycles: the gist file `formal_witness_p2.txt`, described as "Counterexample of a bounded model check, cut off at 22 cycles" (gist `README.md`, line 62), with its configuration lines and per-cycle columns. 3. The result of the search: the false-alarm mechanism, its trigger condition and a one-line change. | The product machine (how the port, the RTL and the write events are composed); the free variables (configuration, write times, the scoreboard's lead over the register update); the cover and assume statements; counterexample-guided exclusion of found classes; vacuity and planted-defect controls; the abort on undriven wires; the tools (SymbiYosys, Yosys, sv2v, solvers are not named anywhere in the issue, the comment or the gist: search of the gist text for `sby`, `symbiyosys`, `yosys`, `sv2v`, `conf_rtl`, `oracle` returns no line); the port itself (no file of `checker_models/` is in the gist); the bounded statements. |
+| T1 | 1. The sentence "Bounded model checking of a formal port of this scoreboard and monitor against the unmodified `pwm_core`/`pwm_chan` RTL, searching for a rejection of the design. The port is our own re-implementation and is not part of the evidence below." (issue, line 106). 2. The sentence "This was found by analysis and confirmed by running the unmodified monitor and scoreboard classes in a reduced Verilator environment" (issue, line 7). 3. That a counterexample of that bounded model check exists and has 22 cycles: the gist file `formal_witness_p2.txt`, described as "Counterexample of a bounded model check, cut off at 22 cycles" (`upstream/repro/README.md`, line 59; line 62 of the gist version), with its configuration lines and per-cycle columns, two of which the replay does not read. 4. For that witness, in the gist `README.md` (local lines 51 to 63): the configuration; the cycles at which `CNTR_EN` and `PWM_EN` take effect in the core domain; the cycles at which the scoreboard is given `CFG` and `PWM_EN` ("cycle 2 / cycle 19"); and "The lead of the scoreboard over the core-domain update (3 to 4 core cycles) stands for the register CDC latency of the real design." 5. The result of the search: the false-alarm mechanism, its trigger condition and a one-line change. | The product machine (how the port, the RTL and the write events are composed); that the configuration, the write times and the scoreboard's lead are free variables of the search (their values for one witness are published, item 4); the cover and assume statements; counterexample-guided exclusion of found classes; vacuity and planted-defect controls; the abort on undriven wires; the tools (SymbiYosys, Yosys, sv2v and the solvers are named nowhere in the issue, the comment or the gist: a search of the gist text for `sby`, `symbiyosys`, `yosys`, `sv2v`, `conf_rtl`, `oracle` returns no line; confirmed by the audit); the port itself (no file of `checker_models/` is in the gist); the bounded statements. |
 | T2 | Nothing on the search direction "accepted by the checker, forbidden by the specification". The issue states that "a reference model that we wrote from the documentation reports no specification violation in any of them" (line 112): the existence of a documentation-derived reference model, used to classify traces. | The composition of the checker model with the specification model in one formal query; the escape search; free pins; the partition into cells; every escape result (E06). |
 | T3 | One row of the fix-evaluation table: "our reference model flags blink alignment that the documentation leaves unspecified" (line 153). It shows that the reference model reports behaviour on which the documentation is silent, as a category of its own. | Two verdict layers as a design; several hypotheses evaluated in parallel; the rule that a violation requires every surviving hypothesis to be contradicted; `silent_id`; the list of silent defaults; `STRICT`. |
-| T4 | 1. The replay of pin traces through the unmodified `pwm_monitor.sv`, `pwm_item.sv` and `pwm_scoreboard.sv` under Verilator with the Accellera UVM library, in a reduced environment (issue, lines 110 to 118). 2. The complete source of that reduced replay environment for PWM `master` (gist: `replay_tb.sv`, the stand-in packages, `repro.py`), enabling in the ordinary sense. 3. By example, that a formal counterexample is replayed through the real classes: `formal_witness_p2` is one of the two replayed traces. 4. That the port "is not part of the evidence". 5. The paths of the originating repository for each gist file (gist `README.md`, table "Origin"), including `results/e03/rtl_m_real_trace0.txt`. | The differential validation of the port against the real classes (cross-check of verdicts and item counts over many traces); the rule that replay is the acceptance gate for every witness; the four-check witness classification; the Python port; the re-simulation check of a witness against the original RTL; the PATTGEN, SPI Host and CSRNG replay engines. |
+| T4 | 1. The replay of pin traces through the unmodified `pwm_monitor.sv`, `pwm_item.sv` and `pwm_scoreboard.sv` under Verilator with the Accellera UVM library, in a reduced environment (issue, lines 110 to 118). 2. The complete source of that reduced replay environment for PWM `master` (gist: `replay_tb.sv`, the stand-in packages, `repro.py`), with the commands to build and run it (gist `README.md`, section "Commands"). 3. By example, that a formal counterexample is replayed through the real classes: `formal_witness_p2` is one of the two replayed traces. 4. That the port "is not part of the evidence". 5. The paths of the originating repository for each gist file (gist `README.md`, table "Origin"), including `results/e03/rtl_m_real_trace0.txt`. | The differential validation of the port against the real classes (cross-check of verdicts and item counts over many traces); the rule that replay is the acceptance gate for every witness; the four-check witness classification; the Python port; the re-simulation check of a witness against the original RTL; the PATTGEN, SPI Host and CSRNG replay engines. |
 | T5 | Nothing. The port is called "our own re-implementation". | Any derivation procedure. |
 | T6 | Nothing. The issue gives sweep counts (990 runs) and a frequency estimate for one failure class. | The per-requirement partition and every metric. |
 | T7 | Nothing. | The benchmark, its tasks and graders. |
@@ -269,39 +298,34 @@ heartbeat timing, `A == B` heartbeat, an uninitialised `duty_cycle`). It states 
 
 | # | Point | State of knowledge |
 |---|---|---|
-| 1 | Exact date and time of first public availability | Section 2.1: 2026-11-24T03:23:33Z (gist), 03:23:51Z (issue). |
+| 1 | Exact date and time at which the texts became publicly readable | Section 2.1: 2026-11-24T03:23:33Z (gist), 03:23:51Z (issue), 04:42:27Z (comment). No earlier publication is recorded in the repository; whether one exists is item 4. |
 | 2 | Who published, and on whose behalf | Account `elcruzo`; named person in the text; "on the owner's instruction" (`upstream/FILED.md:8`). Whether owner and named person are the same person is not stated in the files read. |
 | 3 | Who conceived each element | Not recorded in the files read. The repository attributes work to agents ("oracle agent", "checker-port agent", "lead"); the issue states AI assistance. |
 | 4 | Whether anything else has been made public | Not established by this search. Items to check: the visibility and history of `elcruzo/uvm-escape`; `paper/main.pdf` (a draft, AGENTS.md Section 7; no submission is recorded in the files read); `bench/`; any talk, message or post outside the repository. `upstream/FILED.md` records one issue, one gist and one comment and no pull request. |
 | 5 | What remains undisclosed | Section 2.2, right column, provided item 4 holds. |
-| 6 | Whether the disclosed sentence on T1 is an enabling description | Not assessed here. It is one sentence; Section 2.2 lists what it leaves out. |
-| 7 | Third-party publications close in time | arXiv:2611.26588v1, submitted 2026-11-19 (`docs/PRIOR_ART_VERIFIED.md`, C2), by other authors: inserted design bugs, an LLM cross-check of passing regression traces against the specification, and formal qualification of each scoreboard escape. It precedes the project's disclosure by five days. `docs/LANDSCAPE.md` holds the record of other non-patent work. |
+| 6 | How much of T1 the published text lets a reader carry out | Not assessed here; a question for counsel. The text is two sentences, one witness trace and its timing table; Section 2.2 lists what it leaves out. |
+| 7 | Third-party publications close in time | arXiv:2611.26588v1, by other authors, carries the submission date 2026-11-19 (`docs/PRIOR_ART_VERIFIED.md`, C2), five days before the instants of Section 2.1. Content as recorded there: inserted design bugs, an LLM cross-check of passing regression traces against the specification, and formal qualification of each scoreboard escape. `docs/LANDSCAPE.md` holds the record of other non-patent work. |
 | 8 | Confidentiality of the undisclosed material | The work was carried out with a hosted AI service. The terms under which that service handles the material were not read in this search. |
 
-### 2.4 Background on disclosure dates (a topic for counsel, not a conclusion)
+### 2.4 Disclosure dates: topics to raise with counsel
 
-Label for this subsection: secondhand. The statements are general background as the agent knows
-it; no statute, treaty or office guideline was read in this search, and none of them is applied
-to the facts of Section 2.1.
+This subsection states no rule of law. No statute, treaty or office guideline was read in this
+search. The items are topics, in the order in which the facts of Sections 2.1 to 2.3 raise them.
 
-1. Patent offices assess novelty against what was public before a reference date of the
-   application. A publication by the applicant can therefore count against the applicant's own
-   later application.
-2. Jurisdictions differ in whether, and for how long, they disregard the applicant's own earlier
-   disclosure. The United States is generally described as disregarding an inventor's own
-   disclosure made within one year before the effective filing date. The European Patent
-   Convention is generally described as having no general grace period, with narrow exceptions
-   (evident abuse; certain international exhibitions). Japan and the Republic of Korea are
-   generally described as having grace periods that require procedural steps by the applicant.
-   China is generally described as having a short period limited to enumerated circumstances.
-3. A grace period, where it exists, concerns the applicant's own disclosure. It is generally
-   described as not removing third-party publications from the prior art, subject to rules that
-   differ by jurisdiction.
-4. The reference date can depend on a priority claim, so the order of first filing, publication
-   and later filings matters.
-5. The disclosure of Section 2.1 reveals some elements in part and others not at all (Section
-   2.2). Whether an undisclosed element is patentable over the disclosed ones is a legal question
-   (Section 5, question 3).
+1. Whether, and in which jurisdictions, the applicant's own publication of Section 2.1 is taken
+   into account against a later application by the same applicant.
+2. Whether any jurisdiction of interest disregards such a publication for a period (a "grace
+   period"), for how long, under what conditions, and with what procedural steps. The agent's
+   general understanding, unverified, is that jurisdictions differ substantially on this point;
+   counsel states the rule for each.
+3. Whether such a period, where it exists, has any effect on publications by third parties, such
+   as the paper of Section 2.3, item 7.
+4. Which calendar date each office assigns to the instants of Section 2.1, which fall on
+   2026-11-23 in US Eastern time and on 2026-11-24 in UTC.
+5. How a priority claim affects the date against which publications are assessed, and therefore
+   the order of first filing, further publication and later filings.
+6. The publication covers some elements in part and others not at all (Section 2.2). What that
+   means for each element is a legal question (Section 5, questions 2 and 3).
 
 ## 3. Document-by-document record
 
@@ -393,7 +417,7 @@ errors". No formal method appears in the passages read (search for `formal`: no 
 | Assignee (record) | Onespin Solutions GmbH (US 8,166,430 B2); none shown for US 7,571,398 B2 |
 | Inventors | Bormann; Busch |
 | Earliest date | 2005-09-15 (priority); US 7,571,398 B2 filed 2006-07-24, granted 2009-08-04; US 8,166,430 B2 filed 2009-06-22, granted 2012-04-24 |
-| Status | Not shown. The priority date is more than 21 years before this search; expiry is to be checked. |
+| Status | Not obtained. Priority date 2005-09-15. The audit read a term adjustment of 182 days on US 8,166,430 B2. |
 | CPC | G06F 30/398, G06F 30/3323 |
 | Independent claims | US 8,166,430 B2: 1 to 4 (all four are independent). US 7,571,398 B2: claim 1 read. |
 | Cited by (query U39) | Nine families, among them US 9,177,089 B2 and US 9,158,874 B1 (Cadence; D19), US 10,546,083 B1 (Cadence), US 9,760,663 B2 (Synopsys) |
@@ -528,17 +552,19 @@ property detects by sequential equivalence checking of the faulty and the origin
 | Earliest date | 2012-09-25 (filing); granted 2014-04-01 |
 | Status | The Google Patents page of the application shows "Granted", "Active" and an anticipated expiration of 2032-09-25 (2026-11-24). |
 | CPC | G06F 30/33, G06F 30/3323 |
-| Independent claims | 1 and 13 (methods); a further independent claim of the application (18, a processing unit) was read in the application only |
+| Independent claims | 1 and 13 (methods), 18 (processing unit). Corrected in revision 2: revision 1 attributed claim 18 to the application only. |
 
-Claims 1 and 13 of the patent:
+Claims 1, 13 and 18 of the patent:
 
 > 1. A method to determine test coverage of a design, comprising: defining a hardware description language (HDL) system architecture within an HDL interface configured to define HDL code, wherein the HDL system architecture comprises a control vector further comprising a binary vector; modifying a component of the HDL system architecture with the HDL interface by operating on the HDL system architecture with the control vector; simulating a functionality of the HDL system architecture with a simulator using a test case of a plurality of test cases to determine if a modification of the component is detected; and verifying a physical system architecture synthesized from the HDL system architecture within a verification tool to determine if the modification of the component is detected.
 
 > 13. A method to determine test coverage of a design, comprising: constructing an abstract representation of the design comprising software code, further within a software code interface, wherein the abstract representation of the design comprises a first feature configured to modify each component of the abstract representation of the design; modifying a component of the abstract representation of the design with the first feature within the software code interface; simulating a function of the abstract representation of the design with one or more test stimuli of a plurality of test stimuli within a simulator to determine if a modification of the component is detected by a simulation; synthesizing the abstract representation of the design into a physical representation of the design within a verification tool; verifying a function of the physical representation of the design within the verification tool to determine if a modification of the component is detected by a verification; and comparing results of the simulation to results of the verification to determine if the modification of the component is detected by the verification.
 
+> 18. A processing unit configured to determine test coverage of a design, comprising: hardware description language (HDL) interface configured to define a processor system architecture as a register transfer level (RTL) abstraction of the design comprising a number of components; a test bench configured to define a plurality of test cases configured to test a functionality of the RTL abstraction of the design; a simulator configured to simulate the plurality of test cases against the RTL abstraction of the design; and an instrumentation tool configured to modify the RTL abstraction of the design by augmenting the RTL abstraction of the design such that a control vector can be injected into the RTL abstraction of the design, wherein the control vector is configured to modify components of the RTL abstraction of the design and comprises a binary vector comprising a number of bits that equals the number of components and configured to be modified such that, for a respective bit, a bit value of zero leaves a corresponding component unaffected, and a bit value of non-zero modifies the corresponding component.
+
 | Element | Claims | Description |
 |---|---|---|
-| T2, T6 | Not met: claim 1 requires a "control vector further comprising a binary vector" that modifies components of the HDL architecture; claim 13 requires a design representation with "a first feature configured to modify each component". The project instruments no design with such a vector. | Discloses comparing what simulation detects with what a formal property set detects for the same design modification. |
+| T2, T6 | Not met on the plain words: claim 1 requires a "control vector further comprising a binary vector" that modifies components of the HDL architecture; claim 13 requires a design representation with "a first feature configured to modify each component"; claim 18 requires "an instrumentation tool configured to modify the RTL abstraction of the design" so that a control vector with one bit per component can be injected. The project's search uses no modified design. Its RTL mutants (E06, Section 3.4.1) are separate copies of one source file with a textual substitution, one mutant per run; no control vector selects among components. Whether a set of such mutant copies is an RTL abstraction "augment[ed] ... such that a control vector can be injected" is for an attorney to construe if the mutant campaign is relied on. | Discloses comparing what simulation detects with what a formal property set detects for the same design modification. |
 | T4 | Not met: claim 13 compares simulation and formal detection of a design modification; T4 compares a checker model with the checker code on the same trace. | A comparison of simulation results with formal results is disclosed, for a different purpose. |
 | T1, T3, T5, T7 | Not met. | No. |
 
@@ -587,7 +613,7 @@ reference system"; and, in the patent, choosing which mutations to re-test after
 
 | Element | Claims | Description |
 |---|---|---|
-| T2, T6 | Not met for the formal search: no mutated circuit is simulated. For the mutant campaign of `docs/RESULTS_E06.md`, Section 3.4.1 (one mutant at a time, simulated, the trace judged by the real checker, counts per mutant): possibly — an attorney must construe claim 1 of the application, and must first establish whether any claim of this family was granted and is in force. | Discloses mutation-based rating of a simulation test program, with an independent reference for expected values. This is the classical prior art for "does the testbench detect a changed design". |
+| T2, T6 | Not met for the formal search: no mutated circuit is simulated. For the mutant campaign of `docs/RESULTS_E06.md`, Section 3.4.1 (one mutant at a time, simulated, the trace judged by the real checker, counts per mutant): possibly — an attorney must construe claim 1 of the application, and must first establish whether any claim of this family was granted and is in force. | Discloses mutation-based rating of a simulation test program, with an independent reference for expected values. The two applications were published on 2009-09-03 and 2010-03-04 and carry the priority date 2004-07-30. |
 | T1, T3, T4, T5, T7 | Not met. | No. |
 
 ### 3.11 D11: US 2025/0190117 A1
@@ -673,12 +699,27 @@ Claim 1:
 | Status | Not shown. No granted US patent with this title or by this inventor is in USPAT (queries U61, U62). Whether the application is abandoned is to be checked. |
 | CPC | G06F 30/331 |
 | Independent claims | 1 (method), 9 (system), 15 (storage medium) |
+| Dependent claims read | 2, 5, 6, 14, 16, 17, 18, 19, 20. Claims 2 and 16 limit the playback to a software simulation of a passive verification component. Claims 14 and 18 to 20 recite a synthesizable behavioural model of an active verification component. Revision 1 had read 5, 6, 16 and 17 only. |
 
 Claims 1 and 15 as published:
 
 > 1. A method, comprising: a computer system playing back a series of recorded signals relating to a verification component for a circuit under test; wherein the computer system is configured to verify operation of at least a portion of the circuit under test using the verification component.
 
 > 15. A computer-readable storage medium having instructions stored thereon that are executable by a processor of a computer system to cause the computer system to perform operations comprising: recording a series of signals relating to a verification component for a circuit under test; and playing back the recorded series of signals.
+
+Dependent claims 2, 14, 16, 18, 19 and 20 as published:
+
+> 2. The method of claim 1, wherein the playing back includes the computer system providing the series of recorded signals to a software simulation of the verification component, and wherein the verification component is a passive verification component.
+
+> 14. The computer system of claim 9, wherein the playing back includes generating a synthesizable behavioral model of the verification component, and wherein the verification component is an active verification component.
+
+> 16. The computer-readable storage medium of claim 15, wherein the verification component is a passive verification component; and wherein playing back the recorded series of signals comprises playing back to a software simulation of the passive verification component.
+
+> 18. The computer-readable storage medium of claim 15, wherein the verification component is an active verification component; and wherein playing back the recorded series of signals comprises building a synthesizable behavioral model of the active verification component.
+
+> 19. The computer-readable storage medium of claim 18, wherein the operations further comprise configuring an emulator to emulate the synthesizable behavioral model of the active verification component and at least a portion of the circuit under test.
+
+> 20. The computer-readable storage medium of claim 18, wherein the operations further comprise using hardware description language (HDL) data, Verilog data, or graphic database system II (GDSII) data to build the synthesizable behavioral model of the active verification component.
 
 Description (paragraphs [0020] to [0023], read): "signals are captured from an emulator,
 recorded, and then played back to one or more passive verification components that are simulated
@@ -688,8 +729,8 @@ outputs.
 
 | Element | Claims | Description |
 |---|---|---|
-| T4 | Possibly — an attorney must construe, and must first establish the status of the application. The replay engine records pin traces of the design and plays them back to the unmodified monitor and scoreboard in a simulator. The published claim 1 recites "playing back a series of recorded signals relating to a verification component for a circuit under test" and verifying the circuit "using the verification component". The claims as published do not recite a formal model, a comparison of two checker implementations, or a counterexample. | Discloses the replay of recorded design signals into simulated checkers. This is prior art, in the ordinary sense, to the replay mechanism taken alone. It does not disclose replay as a validation of a formal checker model or as an acceptance gate for formal counterexamples. |
-| T5 | Not met by the published independent claims, which recite playback only. The dependent claims were read in part (5, 6, 16, 17); none of those recites the behavioural model. | Discloses, in the abstract and description, constructing "a representative behavior model of a verification component" by providing inputs to the simulated component and recording its outputs, and synthesizing that model to hardware. This is prior art in the ordinary sense to the general idea of the learning route of T5 (a model of a testbench component obtained from its observed input/output behaviour). The passages read describe extraction for one particular simulation and do not mention automata learning, membership queries or equivalence queries. |
+| T4 | Possibly — an attorney must construe, after the status of the application has been obtained. The replay engine records pin traces of the design and plays them back to the unmodified monitor and scoreboard in a simulator. Published claim 1 recites "playing back a series of recorded signals relating to a verification component for a circuit under test" and verifying the circuit "using the verification component"; dependent claims 2 and 16 add that the playback is to "a software simulation" of "a passive verification component". The description gives a checker as an example of a passive component ([0022]). The claims as published recite no formal model, no comparison of two checker implementations and no counterexample. | The application, published on 2013-01-24, describes the replay of recorded design signals into simulated checkers. The passages read do not describe replay as a validation of a formal checker model or as an acceptance gate for formal counterexamples. |
+| T5 | Corrected in revision 2. Dependent claims 14 and 18 to 20 recite "generating" or "building a synthesizable behavioral model" of the verification component; claim 19 adds emulating that model with the circuit under test, claim 20 the data from which it is built. Each of these claims is limited by its words to "an active verification component". The description defines a passive component as one "not configured to provide data to a circuit under test" and names a checker as an example ([0022]); a monitor and scoreboard supply no data to the design. On the plain words the limitation "active verification component" is therefore not met by a model of a checker; whether it is, is for an attorney to construe. The claims recite no derivation from class source code, no formal model and no automata learning. | The application, published on 2013-01-24, describes in its abstract constructing "a representative behavior model of a verification component" by providing input signals to the simulated component, recording its output signals, and synthesizing the model to hardware; [0020] speaks of "a hardware-synthesizable behavioral model of the active verification component". The subject is a model of a testbench component obtained from its observed input and output behaviour, for emulation. The passages read describe extraction for one particular simulation; they do not mention automata learning, membership or equivalence queries, class-based code, or formal verification (the word "formal" does not occur in the description). |
 | T1, T2, T3, T6, T7 | Not met. | No. The word "formal" does not occur in the description. |
 
 ### 3.15 D15: US 9,009,635 B1
@@ -819,10 +860,10 @@ Claim 1:
 |---|---|
 | Title | Emulation-based functional qualification |
 | Assignee | Synopsys, Inc. |
-| Earliest date | 2012-07-30 (Google Patents result list, query G4); filed 2013-07-30; granted 2015-03-31 |
+| Earliest date | Filed 2013-07-30; granted 2015-03-31. The USPTO record shows no priority or related application. The date 2012-07-30 appeared in a Google Patents result list (query G4) and is not confirmed. |
 | Status | Not shown. |
 | CPC | G06F 30/331, G06F 30/398 |
-| Independent claims read | 1 (test system), 8 (method) |
+| Independent claims | 1 (test system), 8 (method), 15 (computer-readable medium; the steps of claim 8 as code). All three read. |
 
 Claim 8:
 
@@ -830,7 +871,7 @@ Claim 8:
 
 | Element | Claims | Description |
 |---|---|---|
-| T2, T5, T6 | Not met: the claims require programming "a prototype board" with the mutated design and a verification module. | Mutation-based qualification moved to hardware; the document appeared under the phrase "synthesizable testbench" (query U18). The description was not searched further. |
+| T2, T5, T6 | Not met on the plain words: claims 1, 8 and 15 each require programming "a prototype board according to the integrated circuit design and a verification module" and storing test patterns and simulated responses in a memory of that board. The project uses no prototype board or emulator; its mutants are simulated in software. | Mutation-based qualification moved to hardware, with a "verification module" programmed onto the board beside the mutated design. The document appeared under the phrase "synthesizable testbench" (query U18). The description was not searched further; how the verification module is obtained was not read. |
 | T1, T3, T4, T7 | Not met. | No. |
 
 ### 3.21 D21: automata-learning documents (learning route of T5)
@@ -845,8 +886,7 @@ descriptions were not searched.
 | US 7,685,547 B1 | Method, system, and computer program product for generating automated assumption for compositional verification | Cadence Design Systems, Inc. | 2007-07-02 (filing); granted 2010-03-23 | 1, 34, 45; claim 1 read |
 | US 10,970,449 B2 | Learning framework for software-hardware model generation and verification | International Business Machines Corporation | 2017-09-20 (filing); granted 2021-04-06 | 1, 15, 17; claim 1 read |
 
-Status: not shown for any of the three. The filing date of US 6,526,544 B1 is more than 27 years
-before this search.
+Status: not obtained for any of the three. Filing dates are in the table.
 
 Claim 1 of US 6,526,544 B1:
 
@@ -865,7 +905,93 @@ Claim 1 of US 10,970,449 B2:
 | T5 (learning route) | US 6,526,544 B1: not met on the plain words (the claim recites a searcher that takes accepting sequences from a specification automaton and a tester that applies them to a black box; no model of the black box is learned). US 7,685,547 B1: possibly — an attorney must construe, if the project's learner computes a minimal incomplete deterministic finite automaton from two sets of behaviours and generalises it by a learning process; the header read names the algorithms `lstar` and `kv` and no such step, and the claim concerns "automated assumption for compositional verification of an electronic circuit design". US 10,970,449 B2: not met on the plain words (the claim requires a concrete software model, learning "a function call hierarchy", modifying the code of the concrete model to add an observable event, and assume-guarantee reasoning). | The abstracts disclose black-box checking of a system against a specification automaton (1999), learning a deterministic finite automaton as an assumption (2007), and learning a regular language that represents the behaviour of hardware or software logic (2017). None of the abstracts concerns a testbench checker as the system to be learned. |
 | T1 to T4, T6, T7 | Not met. | Not searched. |
 
-### 3.22 Documents opened and set aside
+### 3.22 D22: US 7,257,802 B2, its publication US 2005/0144585 A1, and US 7,260,798 B2
+
+Added in revision 2 (audit, Section 4). All three were read in the USPTO full-text record.
+
+| Field | Value |
+|---|---|
+| Titles | "Method and system for hardware accelerated verification of digital circuit design and its testbench" (US 7,257,802 B2 and US 2005/0144585 A1); "Compilation of remote procedure calls between a timed HDL model on a reconfigurable hardware platform and an untimed model on a sequential computing platform" (US 7,260,798 B2) |
+| Assignee | Mentor Graphics Corporation (none shown on the application) |
+| Inventors | Daw; Gupta; Krishnamurthy (first family). Gupta; Kulshrestha; Badaya; Krishnamurthy; Banerjee (second) |
+| Earliest date | 2003-12-29 (priority, all three) |
+| Filed, published, granted | US 7,257,802 B2: filed 2004-10-26, published as US 2005/0144585 A1 on 2005-06-30, granted 2007-08-14. US 7,260,798 B2: filed 2004-12-29, granted 2007-08-21. |
+| Status | Not obtained. |
+| Independent claims | US 7,257,802 B2: claim 1 only (22 claims). US 2005/0144585 A1 as published: claims 1 and 24 (32 claims). US 7,260,798 B2: claim 1 only (21 claims). |
+
+Claim 1 of US 7,257,802 B2:
+
+> 1. A method for verifying a circuit design by mapping a circuit design and an associated testbench onto a reconfigurable hardware platform, said method comprising the steps of: synthesizing the circuit design into a structural model; mapping the structural model of the circuit design onto a reconfigurable hardware platform; transforming a behavioral model of a testbench into a structural model maintaining exact simulation semantics of the behavioral model, said structural model including a plurality of finite state machines (FSMs) corresponding to each time advancing and time non-advancing block of code in said behavioral model; mapping and executing said finite state machines onto the reconfigurable hardware platform, generating a global scheduler for synchronized execution of said finite state machines; automatically partitioning portions of said structural model of the testbench for execution on a sequential computation platform; and automatically synthesizing an interface for interaction between the reconfigurable hardware platform and the sequential computation platform to enable execution of said portions partitioned by the computation platform.
+
+Claims 1 and 24 of US 2005/0144585 A1 as published:
+
+> 1. A method for verifying a digital circuit design by mapping the design as well as its testbench onto a reconfigurable hardware platform, said method comprising the steps of: synthesizing the design into a structural model; transforming a behavioral model of the testbench into a structural model maintaining exact simulation semantics, said structural model comprising a plurality of finite state machines (FSMs) corresponding to each timed and untimed parallel block of code in said behavioral model; mapping and executing said FSMs onto the reconfigurable hardware platform, generating a global scheduler for synchronized execution of said FSMs; automatically partitioning portions of said testbench for execution on a sequential computation platform; and automatically synthesizing an interface for interaction between the reconfigurable hardware platform and the sequential computation platform to enable execution of said portions partitioned by the computation platform.
+
+> 24. A method for verifying a digital circuit design, said method comprising steps of: mapping the design onto a reconfigurable hardware platform; transforming a behavioral model of a testbench into a structural model, said structural model comprising a plurality of finite state machines (FSMs) corresponding to a plurality of timed and untimed parallel blocks of code in said behavioral model; and mapping said FSMs onto the reconfigurable hardware platform.
+
+Claim 1 of US 7,260,798 B2:
+
+> 1. A method for creating a system for verifying a digital circuit design using a testbench that comprises an HDL component and an HAL component, the method comprising: synthesizing the digital circuit design into a structural model; transforming the HDL component of the testbench into a structural model maintaining exact simulation semantics, wherein the structural model includes a plurality of finite state machines (FSMs) corresponding to timed and untimed parallel blocks of code in the behavioral model; mapping the FSMs onto a reconfigurable hardware platform; and automatically synthesizing a communication interface between the FSMs running on the reconfigurable hardware platform and the HAL component of the testbench running on a sequential computation platform.
+
+What the claims cover, in their words: verifying a circuit design by synthesizing the design
+into a structural model; "transforming a behavioral model of a testbench into a structural
+model maintaining exact simulation semantics", that model being a plurality of finite state
+machines corresponding to the time-advancing and time non-advancing blocks of code; mapping and
+executing those machines on "a reconfigurable hardware platform" with a generated global
+scheduler; automatically partitioning portions of the testbench for execution on "a sequential
+computation platform"; and automatically synthesizing the interface between the two platforms.
+Claim 24 of the application as published is shorter: mapping the design onto the platform,
+transforming the behavioural testbench into finite state machines, and mapping those machines
+onto the platform. US 7,260,798 B2 claims the same transformation for the HDL component of a
+testbench and a synthesized communication interface to the component that stays on the
+workstation.
+
+What the claims do not cover, in their words: every independent claim requires a reconfigurable
+hardware platform onto which the design or the state machines are mapped. No claim recites a
+formal tool, a model checker, a property, a specification model, a class, or a comparison of the
+transformed testbench with the original.
+
+Description (passages read, paragraphs (47) and (48) of the USPTO text of US 7,257,802 B2): "both
+the DUT and the testbench may be implemented onto the same reconfigurable hardware platform. Such
+a configuration is shown in FIG. 14, where a stimulus generator 1401, a checker 1402, and the DUT
+1403 are all implemented on a reconfigurable hardware platform 1400 such as a hardware
+emulator"; "the stimulus generator 1401 and the checker 1402 may be implemented using finite
+state machines". A search of the description for `class`, `object-oriented`, `formal`,
+`scoreboard` and `monitor` returns no relevant match (the only match is the word "classified");
+the audit reports the same for `class`, `object-oriented` and `formal`. The testbench code of the
+description is behavioural HDL, not class-based code.
+
+Citing documents (query U67, 24 families; all titles read). Three were opened because their
+titles concern the transformation of behavioural or assertion code; none mentions formal
+verification, model checking, class-based or object-oriented code, or a scoreboard in its
+description (pattern search, 0 matches each).
+
+| Citing document | Title | Assignee | Filed | First independent claim, in brief |
+|---|---|---|---|---|
+| US 8,161,439 B2 | Method and apparatus for processing assertions in assertion-based verification of a logic design | Cadence | 2008-02-11 | An assertion evaluation engine encoded as a non-deterministic finite automaton and implemented in reconfigurable hardware of an accelerator, with a hardware FIFO of evaluation attempts. |
+| US 8,161,436 B1 | Method and system for transforming fork-join blocks in a hardware description language (HDL) specification | Xilinx | 2009-10-20 | Rewriting each sub-statement of a fork-join block as a free-running HDL process with synchronisation variables. |
+| US 8,156,457 B2 | Concurrent simulation of hardware designs with behavioral characteristics | Synopsys | 2009-09-24 | A data-flow representation of an HDL description that preserves behavioural and synthesizable characteristics, from which code is generated and executed concurrently. |
+
+The other 21 citing families concern emulation debug, simulation profiling, high-level synthesis
+and unrelated software; none has a title on class-based testbenches or formal use. Nothing
+closer to class-based or formal use was found by following the citations.
+
+Also opened in revision 2: US 8,443,316 B1 (publication US 2013/0117722 A1; Synopsys;
+"Accelerating coverage convergence and debug using symbolic properties and local multi-path
+analysis"; filed 2011-11-09; granted 2013-05-14; independent claims 1, 7, 13 with the same
+steps). Its claim 1 recites "generating symbolic variables and symbolic expressions for
+variables and variable expressions, respectively, in hardware code of the design and a test
+bench", collecting symbolic properties over multiple simulation runs and solving constraints "to
+generate directed stimuli for the design". It derives stimuli; it derives no model of a checker.
+
+| Element | Claims | Description |
+|---|---|---|
+| T5 | Not met on the plain words by the project as read: every independent claim of the three documents requires mapping onto "a reconfigurable hardware platform". The prototype `tools/extract/sv2py.py` translates class methods into Python coroutines for a software kernel, and the audited ports are hand-written SystemVerilog given to a formal tool; neither is mapped onto reconfigurable hardware. The step "transforming a behavioral model of a testbench into a structural model ... including a plurality of finite state machines" is the part an attorney must construe if a derived checker model is ever emulated or prototyped. Status not obtained; the priority date is 2003-12-29. | The documents, published from 2005-06-30, describe the automatic transformation of behavioural testbench code, a checker included, into synthesizable finite state machines that keep the simulation semantics. They do not describe class-based (object-oriented) testbench code, and they do not describe giving the transformed testbench to a formal tool. Their purpose is hardware-accelerated simulation. |
+| T1 | Not met: no formal search. | The checker is placed with the design on one platform (FIG. 14) for accelerated simulation; no search for a rejection of a correct design is described in the passages read. |
+| T4 | Not met: "maintaining exact simulation semantics" is a property of the claimed transformation; no claim recites a comparison of the transformed testbench with the original on recorded traces. | Not found in the passages read. |
+| T2, T3, T6, T7 | Not met. | No. |
+
+### 3.23 Documents opened and set aside
 
 Each was opened because its title or a query hit suggested relevance; the first independent
 claim and the abstract were read; none has a limitation that corresponds to T1 to T7 as
@@ -888,28 +1014,31 @@ Titles seen in result lists and not opened, which a professional search should o
 7,412,674 B1 (Jasper, "System and method for measuring progress for formal verification of a
 design using analysis region"); US 10,546,083 B1 and US 9,158,874 B1 (Cadence, formal coverage);
 US 9,760,663 B2 (Synopsys, "Automatic generation of properties to assist hardware emulation");
-US 2015/0254383 A1 (StarDFX, concurrent simulation for test quality); US 2012/0266118 A1 and US
-2013/0117722 A1 (Synopsys, coverage convergence using symbolic properties); US 7,694,253 B2
+US 2015/0254383 A1 (StarDFX, concurrent simulation for test quality); US 2012/0266118 A1
+(Synopsys, coverage convergence using symbolic properties); US 7,694,253 B2
 (University of California, mutant-based input sequence generation); US 8,127,261 B2 (IBM, "System
 for quickly specifying formal verification environments"); US 2026/0154581 A1 (Quantiphi, "System
 and method for evaluating artificial intelligence agents"); US 2025/0328786 A1 (a framework to
 evaluate LLMs); US 2026/0023539 A1 (Intel, agentic LLM for synthesizable RTL); US 2025/0298721 A1
 (Microsoft, "Generative AI-based tool for debug"); CN 121881937 A ("Chip verification platform
-verification quality analysis method", seen as a citing document of D09) and CN 120974998 A
+verification quality analysis method", seen as a citing document of D09); US 8,612,905 B1 and US
+7,661,050 B2 and CN 114741123 A (leads of the audit, its Section 4, not opened there either); and CN 120974998 A
 ("Verification platform code inspection methods", query G22).
 
 ## 4. Per-element summary, T1 to T7
 
 Every entry is limited to the search of Section 1 (United States full text, plus 22 worldwide
-queries). "Nothing found" is a statement about this search, not about the literature.
+queries) and to the reading depth of Section 6. "Nothing found" is a statement about this
+search, not about the literature. The last column lists claims for counsel to examine; it is
+not a clearance result, and an empty entry does not mean that no relevant claim exists.
 
-| Element | Closest documents | Does anything found disclose the element? | Does anything found appear to claim it as the project practises it? |
+| Element | Closest documents | What the documents found describe | Claims whose plain words were compared with the project's practice |
 |---|---|---|---|
 | T1 | D12 (a synthesizable test-bench composed with the DUT in a formal tool, for input constraints); D01 (testbench errors of a formal testbench corrected by iteration); D15 (errors in assertion coding found by cross-tool comparison) | Nothing found discloses model checking a formal model of a simulation scoreboard or monitor against the unmodified design to find a false failure. Queries U3 to U6, U8, U29 to U31, U33, U35, U37, G1, G2, G6, G16, G18, G19 are the direct attempts; none returned such a document. | Nothing found. D18 shares one step with the exclusion loop (Section 3.18). |
 | T2 | D01, D02, D06, D07, D09, D10, D11 (all by design mutation or fault injection); D03 (completeness of a property set, without mutation) | The mutation route is disclosed many times since 2004. Nothing found discloses composing a checker model with an independently derived specification model and searching free behaviours for "accepted and forbidden". D03 pursues a related aim for property sets by a different method. | Nothing found for the mutation-free search. For the project's use of RTL mutants (planted-defect controls; the campaign of E06, Section 3.4.1): D01, D07 and D10 are marked "possibly — an attorney must construe". |
 | T3 | D16 | Nothing found discloses an oracle with several admissible interpretations and a separate layer for documentation silence. D16 treats ambiguity as something to resolve. Queries U10 to U14, U43. | Nothing found for the two layers. D16 is marked "possibly" for the generation of verification statements from documentation. |
 | T4 | D14 (replay of recorded signals into simulated checkers); D15 (cross-tool differential check of assertions); D08 (simulation and formal detection compared) | The replay mechanism alone is disclosed (D14, 2011). Differential checking of a checking artefact across tools is disclosed (D15, 2013). Nothing found discloses the combination: validating a formal model of testbench checker code against the original code in a simulator, and gating formal counterexamples on that replay. Queries U15, U16, U56, U57, G7. | D14 (published claims, status unknown) and D15 are marked "possibly — an attorney must construe". Nothing found claims the combination. |
-| T5 | D12 (class-based constrained-random stimulus to a formal model); D14 (behavioural model of a verification component from recorded inputs and outputs); D21 (automata learning in formal verification); D13 (formal driver to simulation monitor) | Partly. The stimulus and constraint side is disclosed and claimed (D12, 2008). A model of a verification component built from observed behaviour is disclosed (D14, 2011). Automata learning is disclosed for abstract models of designs and for assumptions (D21). Nothing found discloses translating scoreboard or monitor classes into a formal model, or learning an automaton of a checker's accept/reject behaviour. Queries U17 to U19, U41, U42, U46 to U48, U54, U63 to U65, G8, G9, G14, G15. | D12 for its own transformation; D21 for their own learning procedures. Nothing found appears to claim either route of the prototype of Section 1.3; the prototype was read in its headers only. |
+| T5 | D22 (behavioural testbench, checker included, transformed automatically into synthesizable finite state machines for a reconfigurable hardware platform; priority 2003-12-29); D12 (class-based constrained-random stimulus converted for formal property verification; filed 2008-06-23); D14 (synthesizable behavioural model of a verification component built from recorded inputs and outputs; filed 2011-07-20); D21 (automata learning in formal verification); D13 (formal driver to simulation monitor) | Automatic derivation of a synthesizable state-machine model from testbench code, with the checker, is described for behavioural (not class-based) code and for emulation (not formal use) in D22. The conversion of class-based code for a formal tool is described for the stimulus and constraint side in D12, which also states that a synthesizable test-bench can be given to a formal tool as a module. A model of a testbench component obtained from its observed behaviour is described in D14. Automata learning is described for abstract models of designs and for assumptions (D21). Not found in any document read: translating class-based scoreboard or monitor code into a formal model, or learning an automaton of a checker's accept/reject behaviour. Queries U17 to U19, U41, U42, U46 to U48, U54, U63 to U65, U67, G8, G9, G14, G15; the audit ran 15 further queries on T1 and T5 and reports the same for class-based code. | D22 (every independent claim requires a reconfigurable hardware platform); D12 (requires replacing a randomisation statement and generating an assume property); D14, claims 14 and 18 to 20 (limited to an active verification component; published application); D21 (their own learning procedures). On the plain words none of these limitations is met by the prototype of Section 1.3, which was read in its headers only. |
 | T6 | D02 (checker sensitivity as a probability); D03 (quality factor of properties and monitors); D01, D04, D05, D19 (formal coverage per gate, assignment, signal, proof core); D18 | Checker-quality and coverage metrics are disclosed in several forms. Nothing found discloses a metric per documentation requirement obtained by formal search against a specification oracle. Queries U20, U50, U51, U66. | D02 and D03 are marked "possibly — an attorney must construe". |
 | T7 | D17 | Nothing found. Queries U21, U22, U49, U55. Patent applications on AI-agent evaluation filed since mid-2025 are largely unpublished on the search date. | Nothing found. |
 
@@ -917,12 +1046,15 @@ queries). "Nothing found" is a statement about this search, not about the litera
 
 Disclosure and timing.
 
-1. The first public disclosure is 2026-11-24T03:23Z, which is 2026-11-23 in the zone of the
-   publisher. Which date does each office of interest use, and what is the latest safe filing
+1. The earliest public disclosure recorded in the repository is that of 2026-11-24T03:23:33Z
+   (gist) and 03:23:51Z (issue), which is 2026-11-23 in US Eastern time, the zone of the
+   publisher. Whether an earlier one exists is not established (Section 2.3, item 4). Which date does each office of interest use, and what is the latest safe filing
    date in each?
 2. Given that disclosure, what is the grace-period position in the United States, at the EPO,
-   and in any other jurisdiction of interest? Does the position differ per element, since T1 and
-   T4 are disclosed in part and T2, T3, T5, T6 and T7 are not (Section 2.2)?
+   and in any other jurisdiction of interest? Does the position differ per element? Section
+   2.2 records that the published text contains parts of T1 and T4, a mention each for T2 (the
+   existence of a documentation-derived reference model) and T3 (behaviour "that the
+   documentation leaves unspecified"), and nothing on T5, T6 and T7.
 3. Can the undisclosed elements still be protected where no grace period applies? In particular:
    does the single sentence on T1 (issue, line 106), with a published counterexample trace but
    without the method, tools or model, count as a disclosure that anticipates or renders obvious
@@ -959,18 +1091,22 @@ Freedom to operate, raised by specific claims.
 13. US 8,166,430 B2 (D03), claims 3 and 4: is the family still in force (priority 2005-09-15)?
     If so, how are "quality factor" and steps a) to c) construed?
 14. US 2013/0024178 A1 (D14): was it granted under another number or abandoned? Its published
-    claim 1 is broad in its plain words and concerns the replay of recorded signals into a
-    verification component.
+    claims 1, 2 and 16 concern the replay of recorded signals into a (passive) verification
+    component; its published claims 14 and 18 to 20 concern a synthesizable behavioural model
+    of an active verification component.
 15. US 9,009,635 B1 (D15), claim 1: does a comparison of a checker port with the original
     checker across tools fall under it?
 16. US 2024/0419880 A1 (D01, pending), US 10,592,624 B2 (D07) and the Certess family (D10): do
     the project's uses of RTL mutants (planted-defect controls in formal stages; the simulation
     campaign of E06) fall under any claim in force? Should D01 be monitored until grant?
-17. US 7,797,123 B2 (D12) and the documents of D21: the project has begun to derive checker
-    models mechanically (`tools/extract/`: translation of the class source; automata learning
-    with the real classes as membership oracle). Which transformations and learning procedures
-    do these claims cover, and is the published description of US 2013/0024178 A1 (D14) prior
-    art to the learning route?
+17. Derivation of checker models (T5). The project has begun to derive checker models
+    mechanically (`tools/extract/`: translation of the class source; automata learning with the
+    real classes as membership oracle). How do the following bear on that work and on any claim
+    the owner might draft: US 7,257,802 B2 and US 7,260,798 B2 (D22; behavioural testbench to
+    finite state machines on a reconfigurable hardware platform; priority 2003-12-29; status
+    not obtained); US 7,797,123 B2 (D12); the documents of D21; and US 2013/0024178 A1 (D14;
+    published 2013-01-24), whose description and claims 14 and 18 to 20 concern a behavioural
+    model of a verification component?
 18. US 2023/0148108 A1 (D16), US 2026/0080137 A1 and US 2026/0080138 A1 (D17), all published
     applications: do they bear on producing an oracle from documentation with a language model,
     on a model of a design produced by a language model, or on the correction of verification
@@ -981,8 +1117,7 @@ Freedom to operate, raised by specific claims.
 OpenTitan and open-source material.
 
 20. Does the research use of OpenTitan matter? Its licence is to be read by counsel (the files
-    read here do not state it; it is generally described as Apache-2.0, which contains a patent
-    licence and a termination clause: secondhand). Does filing on methods demonstrated on
+    read here do not state it, and it was not read in this search). Does filing on methods demonstrated on
     OpenTitan, or asserting such a patent, interact with that licence?
 21. The gist republishes OpenTitan-derived files (`pwm_reg_pkg.sv`, a generated RAL package) and
     the project's own harness without a licence statement being recorded in the files read. Does
@@ -999,21 +1134,29 @@ Search.
 ## 6. What was not searched
 
 1. **Databases.** Espacenet, WIPO Patentscope, Lens.org and USPTO Patent Center were not
-   searched (Section 1.5). Google Patents was searched with 22 queries only. Non-US documents
+   searched (Section 1.5). The audit did not reach them either, nor EPO OPS, the EPO Register
+   or DEPATISnet (its Section 1.2). Google Patents was searched with 22 queries only; the audit
+   did not reach it. Non-US documents
    without a US family member are essentially outside this record; Chinese-language filings on
    verification platforms are numerous in the 22 result lists and were not examined.
-2. **Unpublished applications.** Applications are published about 18 months after their earliest
-   date. Anything first filed after about May 2025 is not visible. This affects T7 and all
-   language-model-related filings most.
-3. **Legal status, assignments, continuations.** Not checked, except the status lines of D01,
-   D05, D08 and D09. Family members outside the United States were not listed.
+2. **Unpublished applications.** An application that has been filed and not yet published is
+   not in any database searched. The most recent filing dates seen in the results are in 2026
+   for a few applications and thin out from mid-2025; counsel states the publication rules. T7
+   and all language-model-related subject matter are the most affected.
+3. **Legal status, assignments, continuations.** Legal status was not obtained for any
+   document. The status lines of D01, D05, D08 and D09 were read on Google Patents pages and
+   could not be reproduced by the audit. Assignments and continuations were not checked. Family
+   members outside the United States were not listed.
 4. **Classification.** No CPC class was enumerated. G06F 30/3323, G06F 30/33, G06F 30/3308, G06F
    30/398 and G06F 11/36xx were used as filters on keyword queries only.
 5. **Citations.** Backward citations were followed for D01 and D09 (via their Google Patents
-   pages). Forward citations were followed for D02, D03 and D12 only. The examiner's search
+   pages). Forward citations were followed for D02, D03, D12 and D22 only. The examiner's search
    record of D01 was not read.
 6. **Depth of reading.** For the documents of Section 3 the independent claims named as read
-   in each table were read; the others are named there. Dependent claims were not analysed.
+   in each table were read; the others are named there. Dependent claims were not analysed,
+   except those of D14 named in Section 3.14. The audit notes dependent claim 6 of D02
+   ("modifying the first design behaviors, and inputting the modified first design behaviors to
+   the checker system"), which was not analysed here.
    Descriptions were searched by pattern and read in the matching passages only. The claims of
    US 11,150,298 B1 were not read.
 7. **Assignees.** Breker and Axiomise returned no relevant US document; this was not confirmed
@@ -1027,15 +1170,18 @@ Search.
    was refused.
 9. **Non-patent literature.** Out of scope here. The repository's record is `docs/LANDSCAPE.md`
    and `docs/PRIOR_ART_VERIFIED.md`; `README.md`, Section 8.3, names two items still unread.
-   Non-patent literature is prior art in the same way as patents and must be part of any
-   assessment by counsel.
+   This record contains no non-patent literature; counsel decides what an assessment must
+   include.
 10. **Work in progress.** The derivation prototype (`tools/extract/`) and the soundness matrix
     (`docs/DESIGN_SOUNDNESS_MATRIX.md`) appeared during the session. They were covered by four
     added queries (U63 to U66) and a reading of file headers. Terms specific to them (program
     translation of hardware verification languages, grammar inference, conformance testing of
     learned models, requirement traceability matrices) were not searched further.
-11. **Review.** This document has not been examined by an independent checker (AGENTS.md,
-    Section 3.4, rule 1). The "possibly" and "not met" entries are a lay reading (Section 1.2).
+11. **Review.** Revision 1 was examined by an independent checker
+    (`docs/AUDIT_PATENT_SEARCH.md`: accurate with listed corrections; all 31 claim quotations of
+    revision 1 verbatim). The text added in revision 2 (Sections 1.9, 3.22, the added claims of
+    Sections 3.8 and 3.14, and the rewordings) has not been examined. The "possibly" and "not
+    met" entries are a lay reading (Section 1.2).
 12. **Reproduction.** The search scripts were scratch files outside the repository and were
     removed after the session; Sections 1.5 to 1.7 give the endpoints and every query string.
     The quoted claims can be checked against the USPTO record of each document.
