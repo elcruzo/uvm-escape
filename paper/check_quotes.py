@@ -3,8 +3,8 @@
 
   python3 paper/check_quotes.py
 
-1. Every \\pquote{...} (a quotation from arXiv:2611.26588) occurs verbatim, up to whitespace, in
-   docs/PRIOR_ART_VERIFIED.md.
+1. Every \\pquote{...} (a quotation from another paper) occurs verbatim, up to whitespace, in
+   docs/PRIOR_ART_VERIFIED.md, docs/NOVELTY_SEARCH.md or docs/AUDIT_NOVELTY_SEARCH.md.
 2. Lists every \\todo{...} gap.
 3. Every sentence containing 'uvm_fatal' together with 'legal' or 'false alarm' in the abstract,
    Section 5.2 statement and conclusion is accompanied by \\qual (reported for manual reading).
@@ -14,7 +14,10 @@ import pathlib, re, sys
 HERE = pathlib.Path(__file__).resolve().parent
 tex = (HERE / "main.tex").read_text()
 tex = tex[tex.index("\\begin{document}"):]          # macros are defined in the preamble; check the body only
-ref = re.sub(r"\s+", " ", (HERE.parent / "docs/PRIOR_ART_VERIFIED.md").read_text())
+# Admitted sources of quotations: the verified record of arXiv:2611.26588, and the verified quotations of
+# the novelty record and of its audit.
+SOURCES = ["docs/PRIOR_ART_VERIFIED.md", "docs/NOVELTY_SEARCH.md", "docs/AUDIT_NOVELTY_SEARCH.md"]
+ref = " ".join(re.sub(r"\s+", " ", (HERE.parent / p).read_text()) for p in SOURCES)
 
 
 def args(macro):

@@ -1,8 +1,23 @@
-% Bibliography for paper/main.tex.
-% Rule: an entry appears here only if every field was read in a primary source or in
-% docs/PRIOR_ART_VERIFIED.md. Fields that were not verified are omitted, not guessed.
+% Bibliography for paper/main.tex -- replacement drafted 2026-11-24 for the related-work section
+% /tmp/paperbuild2/related.tex.
+% Rule: an entry appears here only if the work is confirmed by docs/NOVELTY_SEARCH.md (revision 2), by
+% docs/AUDIT_NOVELTY_SEARCH.md or by docs/PRIOR_ART_VERIFIED.md, or is this project's own artifact record.
+% Only the fields those records state are given. Fields that were not verified (pages, publisher, DOI,
+% first names, months) are omitted, not guessed. "Audit" below is docs/AUDIT_NOVELTY_SEARCH.md.
+%
+% Entries of the former paper/refs.bib that are NOT carried over, because neither the novelty record nor
+% its audit examined them (their only source is docs/LANDSCAPE.md, or a primary page read by an earlier
+% agent). Keys: mcy, gatetruth, buggen, hiersva, cvdp, fveval, uvmverilator, forbench, tapeoutbench,
+% analogbench, iclayout. They can be restored from paper/refs.bib (lines 24-31 and 61-138) if the lead
+% decides that the LANDSCAPE record suffices. The key gatetruth is still cited in the benchmark section of the
+% previous draft (prev_main.tex, line 2596); that citation needs the entry restored or the sentence changed.
 
-% Source: docs/PRIOR_ART_VERIFIED.md, Section 1 and rows C1, C2.
+% ---------------------------------------------------------------------------------------------------
+% Kept from paper/refs.bib
+% ---------------------------------------------------------------------------------------------------
+
+% Source: docs/PRIOR_ART_VERIFIED.md, Section 1 and rows C1, C2. Existence also confirmed by the audit,
+% Section 7 row 4 (Semantic Scholar record, five authors).
 @misc{verifytheverifier,
   author       = {Sanchez Villalobos, Ana E. and Quinn, Michael D. and Tyagi, Aakash and Luu, Minh D. and Houngninou, David Kebo},
   title        = {Verify the Verifier: Specification-Grounded {LLM} Cross-Checking for Bugs That Escape {UVM} Scoreboards},
@@ -13,7 +28,7 @@
 }
 
 % Source: docs/PRIOR_ART_VERIFIED.md, Section 3.8 (reference [8] of arXiv:2611.26588, as listed there).
-% Pages and publisher were not recorded and are omitted.
+% Pages and publisher were not recorded and are omitted. Not examined by the novelty audit.
 @inproceedings{certitude,
   author    = {Hampton, M. and Petithomme, S.},
   title     = {Leveraging a commercial mutation analysis tool for research},
@@ -21,16 +36,11 @@
   year      = {2007}
 }
 
-% Source: the BibTeX entry published on the page itself, read 2026-11-23.
-@misc{tapeoutbench,
-  author = {{Simra AI}},
-  title  = {{TapeoutBench} v0.1: coding agents on 13 steps of a chip tapeout},
-  year   = {2026},
-  note   = {One attempt per setup per task. \url{https://tapeoutbench.simratech.com/v0.1/}},
-  url    = {https://tapeoutbench.simratech.com/v0.1/}
-}
-
 % Source: artifacts/opentitan_pwm/PROVENANCE.txt (repository URL, commits, licence).
+% Checked against docs/FACT_CHECK_LEDGER.md (rows R-09, U-01, XA-001, XA-018: both hashes and the master
+% committer date 2026-11-23 VERIFIED; the only row on refs.bib fields, XC-022, is VERIFIED) and
+% docs/SELF_REVIEW_02.md (item 4 asks only for alignment with the novelty record): no correction to this
+% entry is recorded, and it is unchanged.
 @misc{opentitan,
   author = {{lowRISC contributors}},
   title  = {{OpenTitan}},
@@ -47,92 +57,124 @@
   url    = {https://github.com/elcruzo/uvm-escape}
 }
 
-% ---- Entries below: every field is as recorded in docs/LANDSCAPE.md (entry id given). The primary sources
-% ---- were read by the agent that compiled that record, to the depth stated there, not by the author of the paper.
-
-% LANDSCAPE B03. VERIFIED (abstract on the conference page). Paper and artifacts not located.
+% Source: docs/NOVELTY_SEARCH.md, Section 2.3 (conference page re-fetched; abstract only; OpenReview forum
+% id Hbh2iIrUj6 established; full text NOT OBTAINED); audit, Section 7 row 5 (same result).
+% Author and title as in the former entry (docs/LANDSCAPE.md, B03); the novelty record confirms the title
+% and the conference page, not the author field.
 @misc{beyondmutation,
   author = {Huang, Yu-Hui},
   title  = {Beyond Mutation Coverage: Auditing Verdict Reliability in {RTL} Generation Benchmarks},
   year   = {2026},
-  note   = {Poster, NeurIPS 2026 Workshop ``AI for Chip Design''. \url{https://neurips.cc/virtual/2026/161622}}
+  note   = {Poster, NeurIPS 2026 Workshop ``AI for Chip Design''. Abstract only was read. \url{https://neurips.cc/virtual/2026/161622}}
 }
 
-% LANDSCAPE B06. VERIFIED (page). Date not read.
-@misc{mcy,
-  author = {{YosysHQ}},
-  title  = {{MCY}: Mutation Cover with {Yosys}},
-  note   = {Documentation. \url{https://mcy.readthedocs.io/en/latest/}}
+% ---------------------------------------------------------------------------------------------------
+% Added for the related-work section
+% ---------------------------------------------------------------------------------------------------
+
+% Source: audit, Section 1.4 row 2 (read in full; 8 pages); docs/NOVELTY_SEARCH.md, Section 3.4 row 1.
+% First names and page numbers not recorded (the PDF carries no printed page numbers).
+@inproceedings{compmon,
+  author    = {Adler, R. and Krsti{\'c}, S. and Seligman, E. and Yang, J.},
+  title     = {{CompMon}: Ensuring Rigorous Protocol Specification and {IP} Compliance},
+  booktitle = {DVCon U.S.},
+  year      = {2011}
 }
 
-% LANDSCAPE B02. VERIFIED (abstract; README).
-@misc{gatetruth,
-  author = {Bhadra, Meet},
-  title  = {{GateTruth}},
-  year   = {2026},
-  note   = {arXiv:2608.12635. \url{https://arxiv.org/abs/2608.12635}}
+% Source: audit, Section 1.4 row 6 (read in full; 6 pages) and Section 7 row 1; docs/NOVELTY_SEARCH.md,
+% Section 3.4 row 2 (read in full). Year and region as the DVCon archive page states them; Semantic Scholar
+% gives 2017 (audit, Section 1.4 row 6).
+@inproceedings{scaria2018,
+  author    = {Scaria, S. and Sood, S. and Seligman, E.},
+  title     = {Let's be Formal While Talking About Verification Quality: A Novel Approach to Qualify Assertion Based {VIPs}},
+  booktitle = {DVCon U.S.},
+  year      = {2018},
+  note      = {Year and region as listed by the DVCon proceedings archive}
 }
 
-% LANDSCAPE B05. VERIFIED (abstract). Full title not recorded; the name is used.
-@misc{buggen,
-  author = {Jasper and Luu and Pan and Tyagi and Quinn and Hu and Houngninou},
-  title  = {{BugGen}},
-  year   = {2025},
-  note   = {arXiv:2506.10501. \url{https://arxiv.org/abs/2506.10501}}
+% Source: audit, Section 1.4 row 1 (read in full; 6 pages); docs/NOVELTY_SEARCH.md, Section 3.1 row 1.
+@inproceedings{agarwal2010,
+  author    = {Agarwal, A. and Gupta, G.},
+  title     = {Combining Simulation with Formal Techniques to Reduce the Overall Verification Cycle},
+  booktitle = {DVCon U.S.},
+  year      = {2010}
 }
 
-% LANDSCAPE A12. VERIFIED (abstract). First names not recorded.
-@misc{hiersva,
-  author = {Nie and Zhu and Zhang and Zeng and Wang and Zhang and Wang and Shi, C.-J. Richard},
-  title  = {{HierSVA}},
-  year   = {2026},
-  note   = {arXiv:2606.13706. \url{https://arxiv.org/abs/2606.13706}}
+% Source: audit, Section 1.4 row 3 (read in full; 6 pages); docs/NOVELTY_SEARCH.md, Section 3.1 row 2.
+@inproceedings{chichen2010,
+  author    = {Chi, R. and Chen, X.},
+  title     = {Reusing Testbench Components in a Hybrid Simulation-Formal Environment},
+  booktitle = {DVCon U.S.},
+  year      = {2010}
 }
 
-% LANDSCAPE A03. VERIFIED (full text searched; README read).
-@misc{cvdp,
-  author = {Pinckney and Deng and Ho and Tsai and Liu and Zhou and Khailany and Ren},
-  title  = {{CVDP}: Comprehensive {Verilog} Design Problems},
-  year   = {2025},
-  note   = {arXiv:2506.14074. \url{https://arxiv.org/abs/2506.14074}}
+% Source: audit, Section 1.4 row 4 (read in full; 8 pages); docs/NOVELTY_SEARCH.md, Section 3.4 row 5.
+@inproceedings{cerisier2018,
+  author    = {Cerisier, F. and Carmagnat, A. and Basili, A. and Curchod, G.},
+  title     = {Qualification of a Verification {IP} under Requirement Based Verification standards: An approach to the verification of the verification},
+  booktitle = {DVCon Europe},
+  year      = {2018}
 }
 
-% LANDSCAPE A10. VERIFIED (abstract).
-@misc{fveval,
-  author = {Kang and Liu and Bany Hamad and Suhaib and Ren},
-  title  = {{FVEval}},
-  year   = {2024},
-  note   = {arXiv:2410.23299. \url{https://arxiv.org/abs/2410.23299}}
+% Source: audit, Section 1.4 row 9 (pages 1 to 4 of 12 read) and Section 4.4; docs/NOVELTY_SEARCH.md,
+% Section 3.1 row 3. Pages and DOI not recorded.
+@inproceedings{jahangirova2016,
+  author    = {Jahangirova, G. and Clark, D. and Harman, M. and Tonella, P.},
+  title     = {Test Oracle Assessment and Improvement},
+  booktitle = {ISSTA},
+  year      = {2016}
 }
 
-% LANDSCAPE C01. VERIFIED (pages).
-@misc{uvmverilator,
-  author = {{Antmicro}},
-  title  = {Support for upstream {UVM} 2017 in {Verilator}},
-  year   = {2025},
-  note   = {Blog post, 28 October 2025. \url{https://antmicro.com/blog/2025/10/support-for-upstream-uvm-2017-in-verilator}}
+% Source: audit, Section 1.4 row 8 (18 pages; read in part) and Section 4.1; docs/NOVELTY_SEARCH.md,
+% Section 3.2 row 1.
+@techreport{barnett2001,
+  author      = {Barnett, M. and Nachmanson, L. and Schulte, W.},
+  title       = {Conformance Checking of Components Against Their Non-deterministic Specifications},
+  institution = {Microsoft Research},
+  number      = {MSR-TR-2001-56},
+  month       = jun,
+  year        = {2001}
 }
 
-% LANDSCAPE C02. VERIFIED (abstract; passages).
-@misc{forbench,
-  author = {Yang and Che and Zheng and Hu and Zhang},
-  title  = {Forbench},
-  year   = {2026},
-  note   = {arXiv:2608.01045. \url{https://arxiv.org/abs/2608.01045}}
+% Source: docs/NOVELTY_SEARCH.md, Section 3.4 row 3 (abstract only, archived publisher page) and Section 5
+% item 4 (DOI); audit, Section 7 row 9 (located by DOI for the citation-forward search).
+@inproceedings{jard2000,
+  author    = {Jard, C. and J{\'e}ron, T. and Morel, P.},
+  title     = {Verification of Test Suites},
+  booktitle = {TestCom},
+  series    = {IFIP AICT},
+  volume    = {48},
+  pages     = {3--18},
+  year      = {2000},
+  doi       = {10.1007/978-0-387-35516-0_1}
 }
 
-% LANDSCAPE A21. VERIFIED (full text searched).
-@misc{analogbench,
-  author = {{Analog Design Bench Team}},
-  title  = {Long-Horizon Analog Design Bench},
-  year   = {2026},
-  note   = {arXiv:2609.33356. \url{https://arxiv.org/abs/2609.33356}}
+% Source: audit, Section 5 row 1 (CONFIRMED: bibliographic record and archived abstract; not read in full;
+% not to be quoted).
+@inproceedings{clarke2000,
+  author    = {Clarke, E. and Grumberg, O. and Jha, S. and Lu, Y. and Veith, H.},
+  title     = {Counterexample-Guided Abstraction Refinement},
+  booktitle = {CAV},
+  series    = {Lecture Notes in Computer Science},
+  pages     = {154--169},
+  year      = {2000},
+  doi       = {10.1007/10722167_15}
 }
 
-% LANDSCAPE A23. VERIFIED (full text searched). Remaining authors not recorded.
-@misc{iclayout,
-  author = {Li and Ma and Weng and Zou and Du and Hao and Zhao and Li and others},
-  title  = {{ICLayout-Bench}},
-  year   = {2026},
-  note   = {arXiv:2611.12982. \url{https://arxiv.org/abs/2611.12982}}
+% Source: audit, Section 1.4 row 10 (22 pages; page 3 and Definitions 1 to 3 read) and Section 6.1.
+% Only the first author is recorded; the co-authors are not named in the record or the audit.
+@inproceedings{francalanza2017,
+  author    = {Francalanza, A. and others},
+  title     = {A Foundation for Runtime Monitoring},
+  booktitle = {RV},
+  year      = {2017}
+}
+
+% Source: audit, Section 1.4 row 11 (26 pages; pages 2 to 6 read) and Section 6.1. The year is that of
+% the arXiv identifier and of the audit's table in Section 6.2 ("Aceto et al. 2019").
+@misc{aceto2019,
+  author       = {Aceto, L. and Achilleos, A. and Francalanza, A. and Ing{\'o}lfsd{\'o}ttir, A. and Lehtinen, K.},
+  title        = {An Operational Guide to Monitorability},
+  year         = {2019},
+  howpublished = {arXiv:1906.00766v1}
 }
