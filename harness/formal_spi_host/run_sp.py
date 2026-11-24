@@ -16,7 +16,7 @@ Result (also written to build/formal_spi_host/NAME.json): covers {name: step or 
 status.  A run whose log contains "has no driver" or "implicitly declared" is VOID (exit 2).
 """
 from __future__ import annotations
-import argparse, contextlib, io, json, os, pathlib, re, shutil, subprocess, sys, time
+import argparse, contextlib, io, json, os, pathlib, re, shutil, subprocess, sys, threading, time
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 HERE = ROOT / "harness/formal_spi_host"
 B = ROOT / "build/formal_spi_host"
@@ -24,17 +24,23 @@ sys.path.insert(0, str(ROOT / "rtl_harness/spi_host"))
 IMAGE = "tapeout-toolchain:20261123"
 
 
+_FLAT_LOCK = threading.Lock()
+
+
 def flat_rtl(variant: str) -> pathlib.Path:
+    """sv2v translation of the variant, in a scratch directory private to this process and
+    thread; one translation at a time inside a process (two threads of one driver translated the
+    same variant into one directory on 2026-11-24 and one stage was lost)."""
     import check_sv2v as K
     d = B / "flat"; d.mkdir(parents=True, exist_ok=True)
-    tmp = d / f"tmp_{variant}_{os.getpid()}"; tmp.mkdir(exist_ok=True)
-    with contextlib.redirect_stdout(io.StringIO()):
+    with _FLAT_LOCK:
+        tmp = d / f"tmp_{variant}_{os.getpid()}_{threading.get_ident()}"; tmp.mkdir(exist_ok=True)
         f = K.translate(variant, tmp)
-    out = d / f"spi_host_rtl_flat_{variant}.v"
-    if not out.exists() or out.read_bytes() != f.read_bytes():
-        t = d / f".{variant}_{os.getpid()}.v"
-        shutil.copy(f, t); os.replace(t, out)
-    shutil.rmtree(tmp, ignore_errors=True)
+        out = d / f"spi_host_rtl_flat_{variant}.v"
+        if not out.exists() or out.read_bytes() != f.read_bytes():
+            t = d / f".{variant}_{os.getpid()}_{threading.get_ident()}.v"
+            shutil.copy(f, t); os.replace(t, out)
+        shutil.rmtree(tmp, ignore_errors=True)
     return out
 
 

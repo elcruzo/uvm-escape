@@ -92,9 +92,9 @@
      "intren": 0,
      "tx2_at": 5
     },
-    "lines": 10,
+    "lines": 9,
     "has_eot": false,
-    "resim_identical": false,
+    "resim_identical": true,
     "port": {
      "verdict": "ACCEPT",
      "n_items": 1,
@@ -150,6 +150,13 @@
      "warnings": [],
      "race": [],
      "reports": []
+    },
+    "port_intended": {
+     "verdict": "REJECT",
+     "errors": [
+      "csn_lead_count"
+     ],
+     "first_err_line": 7
     }
    }
   }

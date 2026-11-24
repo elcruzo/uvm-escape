@@ -187,5 +187,93 @@
    "attempts": 1
   }
  },
- "wall_s": 1842.8
+ "wall_s": 1842.8,
+ "sim_vac": {
+  "cfg": {
+   "cpol": 1,
+   "cpha": 1,
+   "fullcyc": 0,
+   "csnlead": 0,
+   "csntrail": 0,
+   "csnidle": 0,
+   "clkdiv": 0,
+   "n_cmd": 1,
+   "len1": 0,
+   "dir1": 3,
+   "data1": 2781035610,
+   "len2": 0,
+   "dir2": 3,
+   "data2": 305419896,
+   "tx1_at": 2,
+   "cmd1_gap": 3,
+   "cmd2_gap": 3,
+   "tx2_at": 8,
+   "rx_lag": 9,
+   "rx_gap": 4,
+   "eot_gap": 17,
+   "dev_mode": 1,
+   "dev_bits": 6502287077985488745
+  },
+  "lines": 60,
+  "last_step": 86,
+  "port": {
+   "verdict": "ACCEPT",
+   "n_items": 1,
+   "n_compared": 5,
+   "n_ignored": 0,
+   "n_tx_bytes": 1,
+   "n_rx_bytes": 4,
+   "first_err_line": null,
+   "errors": [],
+   "cfg_oob": 0,
+   "scn_oob": 0,
+   "oob": [],
+   "race_id": 0,
+   "stall_seen": 0,
+   "err_id": 0
+  },
+  "oracle": {
+   "spec": [],
+   "silent": [
+    "S-01",
+    "S-04",
+    "S-08"
+   ],
+   "first": {
+    "S-08": 0,
+    "S-01": 6,
+    "S-04": 25
+   },
+   "has_verdict": true,
+   "cfg_oob": false,
+   "oob": [],
+   "viol_line": null,
+   "open": [],
+   "eot": 59
+  },
+  "replay": {
+   "verdict": "ACCEPT",
+   "components": {
+    "scb": "ACCEPT",
+    "agent": "ACCEPT",
+    "spi_if": "ACCEPT",
+    "sva": "ACCEPT",
+    "tb_assert": "ACCEPT"
+   },
+   "n_items": 1,
+   "n_compared": 5,
+   "n_ignored": 0,
+   "sequence_order_ok": true,
+   "race_free": true,
+   "wiring_ok": true,
+   "regression_subslice": false,
+   "off_regression": [
+    "R1: LEN 0 != 3",
+    "R2: sd_i[1] = 0 with csb = 0"
+   ],
+   "warnings": [],
+   "race": [],
+   "reports": []
+  }
+ }
 }

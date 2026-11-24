@@ -1,0 +1,84 @@
+{
+ "master": {
+  "class late_launch_half": {
+   "n": 207,
+   "dependent": 207,
+   "all_accept": 0,
+   "all_reject": 0
+  },
+  "class late_launch_1": {
+   "n": 105,
+   "dependent": 105,
+   "all_accept": 0,
+   "all_reject": 0
+  },
+  "class sck_inverted": {
+   "n": 3,
+   "dependent": 0,
+   "all_accept": 3,
+   "all_reject": 0
+  },
+  "mutant e07_sck_idle_inv_m": {
+   "n": 17,
+   "dependent": 0,
+   "all_accept": 17,
+   "all_reject": 0
+  },
+  "mutant e07_sck_idle_csb_m": {
+   "n": 98,
+   "dependent": 50,
+   "all_accept": 48,
+   "all_reject": 0
+  },
+  "mutant e07_sd_o_late_m": {
+   "n": 85,
+   "dependent": 85,
+   "all_accept": 0,
+   "all_reject": 0
+  }
+ },
+ "eg": {
+  "class late_launch_1": {
+   "n": 109,
+   "dependent": 109,
+   "all_accept": 0,
+   "all_reject": 0
+  },
+  "class late_launch_half": {
+   "n": 205,
+   "dependent": 205,
+   "all_accept": 0,
+   "all_reject": 0
+  },
+  "class extra_byte": {
+   "n": 9,
+   "dependent": 0,
+   "all_accept": 9,
+   "all_reject": 0
+  },
+  "class sck_inverted": {
+   "n": 5,
+   "dependent": 0,
+   "all_accept": 5,
+   "all_reject": 0
+  },
+  "mutant e07_sck_idle_inv_e": {
+   "n": 4,
+   "dependent": 0,
+   "all_accept": 4,
+   "all_reject": 0
+  },
+  "mutant e07_sck_idle_csb_e": {
+   "n": 101,
+   "dependent": 0,
+   "all_accept": 101,
+   "all_reject": 0
+  },
+  "mutant e07_sd_o_late_e": {
+   "n": 86,
+   "dependent": 86,
+   "all_accept": 0,
+   "all_reject": 0
+  }
+ }
+}

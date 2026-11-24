@@ -62,7 +62,7 @@
     "TGT=0"
    ],
    "checker_dir": "live",
-   "wall_s": 29.1,
+   "wall_s": 157.0,
    "covers": {},
    "mode": "bmc",
    "expect": "pass,fail",
@@ -73,6 +73,7 @@
    "fail_step": 37,
    "last_frame": 37,
    "status": "FAIL",
+   "attempts": 1,
    "witness": {
     "lines": 36,
     "cfg": {
@@ -104,86 +105,76 @@
     "oracle": {
      "default": {
       "spec": [
-       "REQ-01",
-       "REQ-17"
+       "REQ-01"
       ],
       "silent": [],
       "first": {
-       "REQ-01": 0,
-       "REQ-17": 0
+       "REQ-01": 2
       },
       "has_verdict": true,
       "cfg_oob": false,
       "oob": [],
-      "viol_line": 0,
+      "viol_line": 2,
       "open": [],
       "eot": 35
      },
      "stretch0": {
       "spec": [
-       "REQ-01",
-       "REQ-17"
+       "REQ-01"
       ],
       "silent": [],
       "first": {
-       "REQ-01": 0,
-       "REQ-17": 0
+       "REQ-01": 2
       },
       "has_verdict": true,
       "cfg_oob": false,
       "oob": [],
-      "viol_line": 0,
+      "viol_line": 2,
       "open": [],
       "eot": 35
      },
      "skew0": {
       "spec": [
-       "REQ-01",
-       "REQ-17"
+       "REQ-01"
       ],
       "silent": [],
       "first": {
-       "REQ-01": 0,
-       "REQ-17": 0
+       "REQ-01": 2
       },
       "has_verdict": true,
       "cfg_oob": false,
       "oob": [],
-      "viol_line": 0,
+      "viol_line": 2,
       "open": [],
       "eot": 35
      },
      "eot1": {
       "spec": [
-       "REQ-01",
-       "REQ-17"
+       "REQ-01"
       ],
       "silent": [],
       "first": {
-       "REQ-01": 0,
-       "REQ-17": 0
+       "REQ-01": 2
       },
       "has_verdict": true,
       "cfg_oob": false,
       "oob": [],
-      "viol_line": 0,
+      "viol_line": 2,
       "open": [],
       "eot": 35
      },
      "rxamb0": {
       "spec": [
-       "REQ-01",
-       "REQ-17"
+       "REQ-01"
       ],
       "silent": [],
       "first": {
-       "REQ-01": 0,
-       "REQ-17": 0
+       "REQ-01": 2
       },
       "has_verdict": true,
       "cfg_oob": false,
       "oob": [],
-      "viol_line": 0,
+      "viol_line": 2,
       "open": [],
       "eot": 35
      }
@@ -235,7 +226,7 @@
     "TGT=1"
    ],
    "checker_dir": "live",
-   "wall_s": 13.3,
+   "wall_s": 74.4,
    "covers": {},
    "mode": "bmc",
    "expect": "pass,fail",
@@ -243,7 +234,8 @@
    "failed": [],
    "fail_step": null,
    "last_frame": 59,
-   "status": "PASS"
+   "status": "PASS",
+   "attempts": 1
   },
   "r03": {
    "name": "c1_m_r03",
@@ -262,7 +254,7 @@
     "TGT=2"
    ],
    "checker_dir": "live",
-   "wall_s": 31.5,
+   "wall_s": 127.2,
    "covers": {},
    "mode": "bmc",
    "expect": "pass,fail",
@@ -273,11 +265,12 @@
    "fail_step": 37,
    "last_frame": 37,
    "status": "FAIL",
+   "attempts": 1,
    "witness": {
     "lines": 36,
     "cfg": {
      "version": "master",
-     "cpol": 1,
+     "cpol": 0,
      "cpha": 0,
      "fullcyc": 0,
      "csnlead": 0,
@@ -308,11 +301,9 @@
       ],
       "silent": [
        "S-01",
-       "S-08",
        "S-10"
       ],
       "first": {
-       "S-08": 0,
        "S-01": 3,
        "S-10": 4,
        "REQ-03": 20
@@ -330,11 +321,9 @@
       ],
       "silent": [
        "S-01",
-       "S-08",
        "S-10"
       ],
       "first": {
-       "S-08": 0,
        "S-01": 3,
        "S-10": 4,
        "REQ-03": 20
@@ -352,11 +341,9 @@
       ],
       "silent": [
        "S-01",
-       "S-08",
        "S-10"
       ],
       "first": {
-       "S-08": 0,
        "S-01": 3,
        "S-10": 4,
        "REQ-03": 20
@@ -374,11 +361,9 @@
       ],
       "silent": [
        "S-01",
-       "S-08",
        "S-10"
       ],
       "first": {
-       "S-08": 0,
        "S-01": 3,
        "S-10": 4,
        "REQ-03": 20
@@ -396,11 +381,9 @@
       ],
       "silent": [
        "S-01",
-       "S-08",
        "S-10"
       ],
       "first": {
-       "S-08": 0,
        "S-01": 3,
        "S-10": 4,
        "REQ-03": 20
@@ -460,7 +443,7 @@
     "TGT=3"
    ],
    "checker_dir": "live",
-   "wall_s": 27.5,
+   "wall_s": 129.2,
    "covers": {},
    "mode": "bmc",
    "expect": "pass,fail",
@@ -471,6 +454,7 @@
    "fail_step": 41,
    "last_frame": 41,
    "status": "FAIL",
+   "attempts": 1,
    "witness": {
     "lines": 40,
     "cfg": {
@@ -648,7 +632,7 @@
     "TGT=4"
    ],
    "checker_dir": "live",
-   "wall_s": 14.9,
+   "wall_s": 53.1,
    "covers": {},
    "mode": "bmc",
    "expect": "pass,fail",
@@ -656,7 +640,8 @@
    "failed": [],
    "fail_step": null,
    "last_frame": 59,
-   "status": "PASS"
+   "status": "PASS",
+   "attempts": 1
   },
   "r06": {
    "name": "c1_m_r06",
@@ -675,7 +660,7 @@
     "TGT=5"
    ],
    "checker_dir": "live",
-   "wall_s": 12.2,
+   "wall_s": 39.5,
    "covers": {},
    "mode": "bmc",
    "expect": "pass,fail",
@@ -683,7 +668,8 @@
    "failed": [],
    "fail_step": null,
    "last_frame": 59,
-   "status": "PASS"
+   "status": "PASS",
+   "attempts": 1
   },
   "r07": {
    "name": "c1_m_r07",
@@ -702,7 +688,7 @@
     "TGT=6"
    ],
    "checker_dir": "live",
-   "wall_s": 12.5,
+   "wall_s": 39.3,
    "covers": {},
    "mode": "bmc",
    "expect": "pass,fail",
@@ -710,7 +696,8 @@
    "failed": [],
    "fail_step": null,
    "last_frame": 59,
-   "status": "PASS"
+   "status": "PASS",
+   "attempts": 1
   },
   "r08": {
    "name": "c1_m_r08",
@@ -729,7 +716,7 @@
     "TGT=7"
    ],
    "checker_dir": "live",
-   "wall_s": 12.9,
+   "wall_s": 31.9,
    "covers": {},
    "mode": "bmc",
    "expect": "pass,fail",
@@ -738,7 +725,8 @@
    "fail_step": null,
    "last_frame": null,
    "status": "ERROR",
-   "tail": "e cells in `\\sp_conf_free'.\n<suppressed ~15 debug messages>\nRemoved a total of 5 cells.\n\n11.3. Executing OPT_DFF pass (perform DFF optimizations).\nSetting constant 1-bit at position 0 on $auto$async2sync.cc:118:execute$64525 ($ff) from module sp_conf_free.\n\n11.4. Executing OPT_CLEAN pass (remove unused cells and wires).\nFinding unused cells or wires in module \\sp_conf_free..\nRemoved 371 unused cells and 535 unused wires.\n<suppressed ~372 debug messages>\n\n11.5. Rerunning OPT passes. (Removed registers in this run.)\n\n11.6. Executing OPT_EXPR pass (perform const folding).\nOptimizing module sp_conf_free.\n\n11.7. Executing OPT_MERGE pass (detect identical cells).\nFinding identical cells in module `\\sp_conf_free'.\nComputing hashes of 7959 cells of `\\sp_conf_free'.\nFinding duplicate cells in `\\sp_conf_free'.\nRemoved a total of 0 cells.\n\n11.8. Executing OPT_DFF pass (perform DFF optimizations).\n\n11.9. Executing OPT_CLEAN pass (remove unused cells and wires).\nFinding unused cells or wires in module \\sp_conf_free..\n\n11.10. Finished fast OPT passes.\n\n12. Executing OPT_CLEAN pass (remove unused cells and wires).\nFinding unused cells or wires in module \\sp_conf_free..\n\n13. Executing RTLIL backend.\nOutput filename: ../model/design_prep.il\n\nEnd of script. Logfile hash: 0da6b63a83, time: 0.94s, user: 0.89s, system: 0.06s, MEM: 65.61 MB peak\nYosys 0.71+77 (git sha1 11d972c20, Release, GNU /usr/bin/aarch64-linux-gnu-g++ 15.2.0)\nTime spent: 38% 5x opt_clean (0 sec), 18% 2x opt_expr (0 sec), ...\n"
+   "tail": "ells in `\\sp_conf_free'.\n<suppressed ~15 debug messages>\nRemoved a total of 5 cells.\n\n11.3. Executing OPT_DFF pass (perform DFF optimizations).\nSetting constant 1-bit at position 0 on $auto$async2sync.cc:118:execute$64563 ($ff) from module sp_conf_free.\n\n11.4. Executing OPT_CLEAN pass (remove unused cells and wires).\nFinding unused cells or wires in module \\sp_conf_free..\nRemoved 378 unused cells and 542 unused wires.\n<suppressed ~379 debug messages>\n\n11.5. Rerunning OPT passes. (Removed registers in this run.)\n\n11.6. Executing OPT_EXPR pass (perform const folding).\nOptimizing module sp_conf_free.\n\n11.7. Executing OPT_MERGE pass (detect identical cells).\nFinding identical cells in module `\\sp_conf_free'.\nComputing hashes of 8009 cells of `\\sp_conf_free'.\nFinding duplicate cells in `\\sp_conf_free'.\nRemoved a total of 0 cells.\n\n11.8. Executing OPT_DFF pass (perform DFF optimizations).\n\n11.9. Executing OPT_CLEAN pass (remove unused cells and wires).\nFinding unused cells or wires in module \\sp_conf_free..\n\n11.10. Finished fast OPT passes.\n\n12. Executing OPT_CLEAN pass (remove unused cells and wires).\nFinding unused cells or wires in module \\sp_conf_free..\n\n13. Executing RTLIL backend.\nOutput filename: ../model/design_prep.il\n\nEnd of script. Logfile hash: fe364d96b0, time: 2.49s, user: 1.57s, system: 0.71s, MEM: 63.29 MB peak\nYosys 0.71+77 (git sha1 11d972c20, Release, GNU /usr/bin/aarch64-linux-gnu-g++ 15.2.0)\nTime spent: 28% 5x opt_clean (0 sec), 25% 2x write_rtlil (0 sec), ...\n",
+   "attempts": 1
   },
   "r09": {
    "name": "c1_m_r09",
@@ -757,7 +745,7 @@
     "TGT=8"
    ],
    "checker_dir": "live",
-   "wall_s": 28.5,
+   "wall_s": 65.0,
    "covers": {},
    "mode": "bmc",
    "expect": "pass,fail",
@@ -768,11 +756,12 @@
    "fail_step": 37,
    "last_frame": 37,
    "status": "FAIL",
+   "attempts": 1,
    "witness": {
     "lines": 36,
     "cfg": {
      "version": "master",
-     "cpol": 1,
+     "cpol": 0,
      "cpha": 0,
      "fullcyc": 0,
      "csnlead": 0,
@@ -805,21 +794,19 @@
       ],
       "silent": [
        "S-01",
-       "S-08",
        "S-10"
       ],
       "first": {
-       "S-08": 0,
        "S-01": 3,
        "S-10": 4,
-       "REQ-09": 13,
-       "REQ-10": 13,
-       "REQ-11": 13
+       "REQ-09": 17,
+       "REQ-10": 17,
+       "REQ-11": 17
       },
       "has_verdict": true,
       "cfg_oob": false,
       "oob": [],
-      "viol_line": 13,
+      "viol_line": 17,
       "open": [],
       "eot": 35
      },
@@ -831,21 +818,19 @@
       ],
       "silent": [
        "S-01",
-       "S-08",
        "S-10"
       ],
       "first": {
-       "S-08": 0,
        "S-01": 3,
        "S-10": 4,
-       "REQ-09": 13,
-       "REQ-10": 13,
-       "REQ-11": 13
+       "REQ-09": 17,
+       "REQ-10": 17,
+       "REQ-11": 17
       },
       "has_verdict": true,
       "cfg_oob": false,
       "oob": [],
-      "viol_line": 13,
+      "viol_line": 17,
       "open": [],
       "eot": 35
      },
@@ -857,21 +842,19 @@
       ],
       "silent": [
        "S-01",
-       "S-08",
        "S-10"
       ],
       "first": {
-       "S-08": 0,
        "S-01": 3,
        "S-10": 4,
-       "REQ-09": 13,
-       "REQ-10": 13,
-       "REQ-11": 13
+       "REQ-09": 17,
+       "REQ-10": 17,
+       "REQ-11": 17
       },
       "has_verdict": true,
       "cfg_oob": false,
       "oob": [],
-      "viol_line": 13,
+      "viol_line": 17,
       "open": [],
       "eot": 35
      },
@@ -883,21 +866,19 @@
       ],
       "silent": [
        "S-01",
-       "S-08",
        "S-10"
       ],
       "first": {
-       "S-08": 0,
        "S-01": 3,
        "S-10": 4,
-       "REQ-09": 13,
-       "REQ-10": 13,
-       "REQ-11": 13
+       "REQ-09": 17,
+       "REQ-10": 17,
+       "REQ-11": 17
       },
       "has_verdict": true,
       "cfg_oob": false,
       "oob": [],
-      "viol_line": 13,
+      "viol_line": 17,
       "open": [],
       "eot": 35
      },
@@ -909,21 +890,19 @@
       ],
       "silent": [
        "S-01",
-       "S-08",
        "S-10"
       ],
       "first": {
-       "S-08": 0,
        "S-01": 3,
        "S-10": 4,
-       "REQ-09": 13,
-       "REQ-10": 13,
-       "REQ-11": 13
+       "REQ-09": 17,
+       "REQ-10": 17,
+       "REQ-11": 17
       },
       "has_verdict": true,
       "cfg_oob": false,
       "oob": [],
-      "viol_line": 13,
+      "viol_line": 17,
       "open": [],
       "eot": 35
      }
@@ -975,7 +954,7 @@
     "TGT=9"
    ],
    "checker_dir": "live",
-   "wall_s": 28.5,
+   "wall_s": 66.3,
    "covers": {},
    "mode": "bmc",
    "expect": "pass,fail",
@@ -986,11 +965,12 @@
    "fail_step": 37,
    "last_frame": 37,
    "status": "FAIL",
+   "attempts": 1,
    "witness": {
     "lines": 36,
     "cfg": {
      "version": "master",
-     "cpol": 1,
+     "cpol": 0,
      "cpha": 0,
      "fullcyc": 0,
      "csnlead": 0,
@@ -1023,21 +1003,19 @@
       ],
       "silent": [
        "S-01",
-       "S-08",
        "S-10"
       ],
       "first": {
-       "S-08": 0,
        "S-01": 3,
        "S-10": 4,
-       "REQ-09": 13,
-       "REQ-10": 13,
-       "REQ-11": 13
+       "REQ-09": 17,
+       "REQ-10": 17,
+       "REQ-11": 17
       },
       "has_verdict": true,
       "cfg_oob": false,
       "oob": [],
-      "viol_line": 13,
+      "viol_line": 17,
       "open": [],
       "eot": 35
      },
@@ -1049,21 +1027,19 @@
       ],
       "silent": [
        "S-01",
-       "S-08",
        "S-10"
       ],
       "first": {
-       "S-08": 0,
        "S-01": 3,
        "S-10": 4,
-       "REQ-09": 13,
-       "REQ-10": 13,
-       "REQ-11": 13
+       "REQ-09": 17,
+       "REQ-10": 17,
+       "REQ-11": 17
       },
       "has_verdict": true,
       "cfg_oob": false,
       "oob": [],
-      "viol_line": 13,
+      "viol_line": 17,
       "open": [],
       "eot": 35
      },
@@ -1075,21 +1051,19 @@
       ],
       "silent": [
        "S-01",
-       "S-08",
        "S-10"
       ],
       "first": {
-       "S-08": 0,
        "S-01": 3,
        "S-10": 4,
-       "REQ-09": 13,
-       "REQ-10": 13,
-       "REQ-11": 13
+       "REQ-09": 17,
+       "REQ-10": 17,
+       "REQ-11": 17
       },
       "has_verdict": true,
       "cfg_oob": false,
       "oob": [],
-      "viol_line": 13,
+      "viol_line": 17,
       "open": [],
       "eot": 35
      },
@@ -1101,21 +1075,19 @@
       ],
       "silent": [
        "S-01",
-       "S-08",
        "S-10"
       ],
       "first": {
-       "S-08": 0,
        "S-01": 3,
        "S-10": 4,
-       "REQ-09": 13,
-       "REQ-10": 13,
-       "REQ-11": 13
+       "REQ-09": 17,
+       "REQ-10": 17,
+       "REQ-11": 17
       },
       "has_verdict": true,
       "cfg_oob": false,
       "oob": [],
-      "viol_line": 13,
+      "viol_line": 17,
       "open": [],
       "eot": 35
      },
@@ -1127,21 +1099,19 @@
       ],
       "silent": [
        "S-01",
-       "S-08",
        "S-10"
       ],
       "first": {
-       "S-08": 0,
        "S-01": 3,
        "S-10": 4,
-       "REQ-09": 13,
-       "REQ-10": 13,
-       "REQ-11": 13
+       "REQ-09": 17,
+       "REQ-10": 17,
+       "REQ-11": 17
       },
       "has_verdict": true,
       "cfg_oob": false,
       "oob": [],
-      "viol_line": 13,
+      "viol_line": 17,
       "open": [],
       "eot": 35
      }
@@ -1193,7 +1163,7 @@
     "TGT=10"
    ],
    "checker_dir": "live",
-   "wall_s": 30.5,
+   "wall_s": 58.3,
    "covers": {},
    "mode": "bmc",
    "expect": "pass,fail",
@@ -1204,6 +1174,7 @@
    "fail_step": 37,
    "last_frame": 37,
    "status": "FAIL",
+   "attempts": 1,
    "witness": {
     "lines": 36,
     "cfg": {
@@ -1244,12 +1215,12 @@
       "first": {
        "S-01": 3,
        "S-10": 4,
-       "REQ-11": 17
+       "REQ-11": 15
       },
       "has_verdict": true,
       "cfg_oob": false,
       "oob": [],
-      "viol_line": 17,
+      "viol_line": 15,
       "open": [],
       "eot": 35
      },
@@ -1264,12 +1235,12 @@
       "first": {
        "S-01": 3,
        "S-10": 4,
-       "REQ-11": 17
+       "REQ-11": 15
       },
       "has_verdict": true,
       "cfg_oob": false,
       "oob": [],
-      "viol_line": 17,
+      "viol_line": 15,
       "open": [],
       "eot": 35
      },
@@ -1284,12 +1255,12 @@
       "first": {
        "S-01": 3,
        "S-10": 4,
-       "REQ-11": 17
+       "REQ-11": 15
       },
       "has_verdict": true,
       "cfg_oob": false,
       "oob": [],
-      "viol_line": 17,
+      "viol_line": 15,
       "open": [],
       "eot": 35
      },
@@ -1304,12 +1275,12 @@
       "first": {
        "S-01": 3,
        "S-10": 4,
-       "REQ-11": 17
+       "REQ-11": 15
       },
       "has_verdict": true,
       "cfg_oob": false,
       "oob": [],
-      "viol_line": 17,
+      "viol_line": 15,
       "open": [],
       "eot": 35
      },
@@ -1324,12 +1295,12 @@
       "first": {
        "S-01": 3,
        "S-10": 4,
-       "REQ-11": 17
+       "REQ-11": 15
       },
       "has_verdict": true,
       "cfg_oob": false,
       "oob": [],
-      "viol_line": 17,
+      "viol_line": 15,
       "open": [],
       "eot": 35
      }
@@ -1381,7 +1352,7 @@
     "TGT=11"
    ],
    "checker_dir": "live",
-   "wall_s": 28.1,
+   "wall_s": 56.3,
    "covers": {},
    "mode": "bmc",
    "expect": "pass,fail",
@@ -1392,11 +1363,12 @@
    "fail_step": 37,
    "last_frame": 37,
    "status": "FAIL",
+   "attempts": 1,
    "witness": {
     "lines": 36,
     "cfg": {
      "version": "master",
-     "cpol": 1,
+     "cpol": 0,
      "cpha": 0,
      "fullcyc": 0,
      "csnlead": 0,
@@ -1427,19 +1399,17 @@
       ],
       "silent": [
        "S-01",
-       "S-08",
        "S-10"
       ],
       "first": {
-       "S-08": 0,
        "S-01": 3,
        "S-10": 4,
-       "REQ-12": 19
+       "REQ-12": 15
       },
       "has_verdict": true,
       "cfg_oob": false,
       "oob": [],
-      "viol_line": 19,
+      "viol_line": 15,
       "open": [],
       "eot": 35
      },
@@ -1449,19 +1419,17 @@
       ],
       "silent": [
        "S-01",
-       "S-08",
        "S-10"
       ],
       "first": {
-       "S-08": 0,
        "S-01": 3,
        "S-10": 4,
-       "REQ-12": 19
+       "REQ-12": 15
       },
       "has_verdict": true,
       "cfg_oob": false,
       "oob": [],
-      "viol_line": 19,
+      "viol_line": 15,
       "open": [],
       "eot": 35
      },
@@ -1471,19 +1439,17 @@
       ],
       "silent": [
        "S-01",
-       "S-08",
        "S-10"
       ],
       "first": {
-       "S-08": 0,
        "S-01": 3,
        "S-10": 4,
-       "REQ-12": 19
+       "REQ-12": 15
       },
       "has_verdict": true,
       "cfg_oob": false,
       "oob": [],
-      "viol_line": 19,
+      "viol_line": 15,
       "open": [],
       "eot": 35
      },
@@ -1493,19 +1459,17 @@
       ],
       "silent": [
        "S-01",
-       "S-08",
        "S-10"
       ],
       "first": {
-       "S-08": 0,
        "S-01": 3,
        "S-10": 4,
-       "REQ-12": 19
+       "REQ-12": 15
       },
       "has_verdict": true,
       "cfg_oob": false,
       "oob": [],
-      "viol_line": 19,
+      "viol_line": 15,
       "open": [],
       "eot": 35
      },
@@ -1515,19 +1479,17 @@
       ],
       "silent": [
        "S-01",
-       "S-08",
        "S-10"
       ],
       "first": {
-       "S-08": 0,
        "S-01": 3,
        "S-10": 4,
-       "REQ-12": 19
+       "REQ-12": 15
       },
       "has_verdict": true,
       "cfg_oob": false,
       "oob": [],
-      "viol_line": 19,
+      "viol_line": 15,
       "open": [],
       "eot": 35
      }
@@ -1579,15 +1541,16 @@
     "TGT=12"
    ],
    "checker_dir": "live",
-   "wall_s": 604.2,
+   "wall_s": 304.6,
    "covers": {},
    "mode": "bmc",
    "expect": "pass,fail",
    "undriven_clk_only": true,
    "failed": [],
    "fail_step": null,
-   "last_frame": 53,
-   "status": "TIMEOUT"
+   "last_frame": 51,
+   "status": "TIMEOUT",
+   "attempts": 1
   },
   "r14": {
    "name": "c1_m_r14",
@@ -1606,7 +1569,7 @@
     "TGT=13"
    ],
    "checker_dir": "live",
-   "wall_s": 79.5,
+   "wall_s": 117.3,
    "covers": {},
    "mode": "bmc",
    "expect": "pass,fail",
@@ -1614,7 +1577,8 @@
    "failed": [],
    "fail_step": null,
    "last_frame": 59,
-   "status": "PASS"
+   "status": "PASS",
+   "attempts": 1
   },
   "r15": {
    "name": "c1_m_r15",
@@ -1633,7 +1597,7 @@
     "TGT=14"
    ],
    "checker_dir": "live",
-   "wall_s": 20.4,
+   "wall_s": 70.6,
    "covers": {},
    "mode": "bmc",
    "expect": "pass,fail",
@@ -1641,7 +1605,8 @@
    "failed": [],
    "fail_step": null,
    "last_frame": 59,
-   "status": "PASS"
+   "status": "PASS",
+   "attempts": 1
   },
   "r16": {
    "name": "c1_m_r16",
@@ -1660,7 +1625,7 @@
     "TGT=15"
    ],
    "checker_dir": "live",
-   "wall_s": 12.2,
+   "wall_s": 25.9,
    "covers": {},
    "mode": "bmc",
    "expect": "pass,fail",
@@ -1669,7 +1634,8 @@
    "fail_step": null,
    "last_frame": null,
    "status": "ERROR",
-   "tail": "e cells in `\\sp_conf_free'.\n<suppressed ~15 debug messages>\nRemoved a total of 5 cells.\n\n11.3. Executing OPT_DFF pass (perform DFF optimizations).\nSetting constant 1-bit at position 0 on $auto$async2sync.cc:118:execute$64575 ($ff) from module sp_conf_free.\n\n11.4. Executing OPT_CLEAN pass (remove unused cells and wires).\nFinding unused cells or wires in module \\sp_conf_free..\nRemoved 373 unused cells and 537 unused wires.\n<suppressed ~374 debug messages>\n\n11.5. Rerunning OPT passes. (Removed registers in this run.)\n\n11.6. Executing OPT_EXPR pass (perform const folding).\nOptimizing module sp_conf_free.\n\n11.7. Executing OPT_MERGE pass (detect identical cells).\nFinding identical cells in module `\\sp_conf_free'.\nComputing hashes of 7959 cells of `\\sp_conf_free'.\nFinding duplicate cells in `\\sp_conf_free'.\nRemoved a total of 0 cells.\n\n11.8. Executing OPT_DFF pass (perform DFF optimizations).\n\n11.9. Executing OPT_CLEAN pass (remove unused cells and wires).\nFinding unused cells or wires in module \\sp_conf_free..\n\n11.10. Finished fast OPT passes.\n\n12. Executing OPT_CLEAN pass (remove unused cells and wires).\nFinding unused cells or wires in module \\sp_conf_free..\n\n13. Executing RTLIL backend.\nOutput filename: ../model/design_prep.il\n\nEnd of script. Logfile hash: 4e6d6e44e9, time: 1.06s, user: 0.93s, system: 0.08s, MEM: 64.24 MB peak\nYosys 0.71+77 (git sha1 11d972c20, Release, GNU /usr/bin/aarch64-linux-gnu-g++ 15.2.0)\nTime spent: 40% 5x opt_clean (0 sec), 21% 2x opt_expr (0 sec), ...\n"
+   "tail": "ells in `\\sp_conf_free'.\n<suppressed ~15 debug messages>\nRemoved a total of 5 cells.\n\n11.3. Executing OPT_DFF pass (perform DFF optimizations).\nSetting constant 1-bit at position 0 on $auto$async2sync.cc:118:execute$64613 ($ff) from module sp_conf_free.\n\n11.4. Executing OPT_CLEAN pass (remove unused cells and wires).\nFinding unused cells or wires in module \\sp_conf_free..\nRemoved 376 unused cells and 540 unused wires.\n<suppressed ~377 debug messages>\n\n11.5. Rerunning OPT passes. (Removed registers in this run.)\n\n11.6. Executing OPT_EXPR pass (perform const folding).\nOptimizing module sp_conf_free.\n\n11.7. Executing OPT_MERGE pass (detect identical cells).\nFinding identical cells in module `\\sp_conf_free'.\nComputing hashes of 8009 cells of `\\sp_conf_free'.\nFinding duplicate cells in `\\sp_conf_free'.\nRemoved a total of 0 cells.\n\n11.8. Executing OPT_DFF pass (perform DFF optimizations).\n\n11.9. Executing OPT_CLEAN pass (remove unused cells and wires).\nFinding unused cells or wires in module \\sp_conf_free..\n\n11.10. Finished fast OPT passes.\n\n12. Executing OPT_CLEAN pass (remove unused cells and wires).\nFinding unused cells or wires in module \\sp_conf_free..\n\n13. Executing RTLIL backend.\nOutput filename: ../model/design_prep.il\n\nEnd of script. Logfile hash: 1f231940a9, time: 1.49s, user: 1.13s, system: 0.30s, MEM: 65.80 MB peak\nYosys 0.71+77 (git sha1 11d972c20, Release, GNU /usr/bin/aarch64-linux-gnu-g++ 15.2.0)\nTime spent: 33% 5x opt_clean (0 sec), 24% 2x write_rtlil (0 sec), ...\n",
+   "attempts": 1
   },
   "r17": {
    "name": "c1_m_r17",
@@ -1688,7 +1654,7 @@
     "TGT=16"
    ],
    "checker_dir": "live",
-   "wall_s": 26.8,
+   "wall_s": 62.7,
    "covers": {},
    "mode": "bmc",
    "expect": "pass,fail",
@@ -1699,11 +1665,12 @@
    "fail_step": 37,
    "last_frame": 37,
    "status": "FAIL",
+   "attempts": 1,
    "witness": {
     "lines": 36,
     "cfg": {
      "version": "master",
-     "cpol": 1,
+     "cpol": 0,
      "cpha": 0,
      "fullcyc": 0,
      "csnlead": 0,
@@ -1734,12 +1701,12 @@
       ],
       "silent": [],
       "first": {
-       "REQ-17": 0
+       "REQ-17": 2
       },
       "has_verdict": true,
       "cfg_oob": false,
       "oob": [],
-      "viol_line": 0,
+      "viol_line": 2,
       "open": [],
       "eot": 35
      },
@@ -1749,12 +1716,12 @@
       ],
       "silent": [],
       "first": {
-       "REQ-17": 0
+       "REQ-17": 2
       },
       "has_verdict": true,
       "cfg_oob": false,
       "oob": [],
-      "viol_line": 0,
+      "viol_line": 2,
       "open": [],
       "eot": 35
      },
@@ -1764,12 +1731,12 @@
       ],
       "silent": [],
       "first": {
-       "REQ-17": 0
+       "REQ-17": 2
       },
       "has_verdict": true,
       "cfg_oob": false,
       "oob": [],
-      "viol_line": 0,
+      "viol_line": 2,
       "open": [],
       "eot": 35
      },
@@ -1779,12 +1746,12 @@
       ],
       "silent": [],
       "first": {
-       "REQ-17": 0
+       "REQ-17": 2
       },
       "has_verdict": true,
       "cfg_oob": false,
       "oob": [],
-      "viol_line": 0,
+      "viol_line": 2,
       "open": [],
       "eot": 35
      },
@@ -1794,12 +1761,12 @@
       ],
       "silent": [],
       "first": {
-       "REQ-17": 0
+       "REQ-17": 2
       },
       "has_verdict": true,
       "cfg_oob": false,
       "oob": [],
-      "viol_line": 0,
+      "viol_line": 2,
       "open": [],
       "eot": 35
      }
@@ -1851,7 +1818,7 @@
     "TGT=17"
    ],
    "checker_dir": "live",
-   "wall_s": 12.3,
+   "wall_s": 32.0,
    "covers": {},
    "mode": "bmc",
    "expect": "pass,fail",
@@ -1859,7 +1826,8 @@
    "failed": [],
    "fail_step": null,
    "last_frame": 59,
-   "status": "PASS"
+   "status": "PASS",
+   "attempts": 1
   },
   "s0_only": {
    "name": "c1_m_s0_only",
@@ -1878,7 +1846,7 @@
     "TGT=18"
    ],
    "checker_dir": "live",
-   "wall_s": 31.5,
+   "wall_s": 44.4,
    "covers": {},
    "mode": "bmc",
    "expect": "pass,fail",
@@ -1889,13 +1857,14 @@
    "fail_step": 39,
    "last_frame": 39,
    "status": "FAIL",
+   "attempts": 1,
    "witness": {
     "lines": 38,
     "cfg": {
      "version": "master",
      "cpol": 0,
-     "cpha": 1,
-     "fullcyc": 0,
+     "cpha": 0,
+     "fullcyc": 1,
      "csnlead": 0,
      "csntrail": 0,
      "csnidle": 0,
@@ -1924,15 +1893,13 @@
        "S-01",
        "S-05",
        "S-07",
-       "S-10",
-       "S-14"
+       "S-10"
       ],
       "first": {
        "S-01": 3,
        "S-10": 4,
-       "S-05": 20,
-       "S-07": 26,
-       "S-14": 37
+       "S-05": 18,
+       "S-07": 23
       },
       "has_verdict": true,
       "cfg_oob": false,
@@ -1952,12 +1919,12 @@
       "first": {
        "S-01": 3,
        "S-10": 4,
-       "REQ-02": 20
+       "REQ-02": 18
       },
       "has_verdict": true,
       "cfg_oob": false,
       "oob": [],
-      "viol_line": 20,
+      "viol_line": 18,
       "open": [],
       "eot": 37
      },
@@ -1967,15 +1934,13 @@
        "S-01",
        "S-05",
        "S-07",
-       "S-10",
-       "S-14"
+       "S-10"
       ],
       "first": {
        "S-01": 3,
        "S-10": 4,
-       "S-05": 20,
-       "S-07": 26,
-       "S-14": 37
+       "S-05": 18,
+       "S-07": 23
       },
       "has_verdict": true,
       "cfg_oob": false,
@@ -1985,9 +1950,7 @@
       "eot": 37
      },
      "eot1": {
-      "spec": [
-       "REQ-18"
-      ],
+      "spec": [],
       "silent": [
        "S-01",
        "S-05",
@@ -1997,14 +1960,13 @@
       "first": {
        "S-01": 3,
        "S-10": 4,
-       "S-05": 20,
-       "S-07": 26,
-       "REQ-18": 37
+       "S-05": 18,
+       "S-07": 23
       },
       "has_verdict": true,
       "cfg_oob": false,
       "oob": [],
-      "viol_line": 37,
+      "viol_line": null,
       "open": [],
       "eot": 37
      },
@@ -2014,15 +1976,13 @@
        "S-01",
        "S-05",
        "S-07",
-       "S-10",
-       "S-14"
+       "S-10"
       ],
       "first": {
        "S-01": 3,
        "S-10": 4,
-       "S-05": 20,
-       "S-07": 26,
-       "S-14": 37
+       "S-05": 18,
+       "S-07": 23
       },
       "has_verdict": true,
       "cfg_oob": false,
@@ -2079,7 +2039,7 @@
     "TGT=19"
    ],
    "checker_dir": "live",
-   "wall_s": 33.0,
+   "wall_s": 38.9,
    "covers": {},
    "mode": "bmc",
    "expect": "pass,fail",
@@ -2090,13 +2050,14 @@
    "fail_step": 39,
    "last_frame": 39,
    "status": "FAIL",
+   "attempts": 1,
    "witness": {
     "lines": 38,
     "cfg": {
      "version": "master",
-     "cpol": 1,
+     "cpol": 0,
      "cpha": 0,
-     "fullcyc": 1,
+     "fullcyc": 0,
      "csnlead": 0,
      "csntrail": 0,
      "csnidle": 0,
@@ -2126,16 +2087,14 @@
        "S-05",
        "S-06",
        "S-07",
-       "S-08",
        "S-10"
       ],
       "first": {
-       "S-08": 0,
        "S-01": 3,
        "S-10": 4,
-       "S-06": 14,
-       "S-05": 15,
-       "S-07": 31
+       "S-06": 16,
+       "S-05": 17,
+       "S-07": 26
       },
       "has_verdict": true,
       "cfg_oob": false,
@@ -2151,20 +2110,18 @@
       "silent": [
        "S-01",
        "S-06",
-       "S-08",
        "S-10"
       ],
       "first": {
-       "S-08": 0,
        "S-01": 3,
        "S-10": 4,
-       "S-06": 14,
-       "REQ-02": 15
+       "S-06": 16,
+       "REQ-02": 17
       },
       "has_verdict": true,
       "cfg_oob": false,
       "oob": [],
-      "viol_line": 15,
+      "viol_line": 17,
       "open": [],
       "eot": 37
      },
@@ -2175,20 +2132,18 @@
       ],
       "silent": [
        "S-01",
-       "S-08",
        "S-10"
       ],
       "first": {
-       "S-08": 0,
        "S-01": 3,
        "S-10": 4,
-       "REQ-09": 14,
-       "REQ-10": 14
+       "REQ-09": 16,
+       "REQ-10": 16
       },
       "has_verdict": true,
       "cfg_oob": false,
       "oob": [],
-      "viol_line": 14,
+      "viol_line": 16,
       "open": [],
       "eot": 37
      },
@@ -2199,16 +2154,14 @@
        "S-05",
        "S-06",
        "S-07",
-       "S-08",
        "S-10"
       ],
       "first": {
-       "S-08": 0,
        "S-01": 3,
        "S-10": 4,
-       "S-06": 14,
-       "S-05": 15,
-       "S-07": 31
+       "S-06": 16,
+       "S-05": 17,
+       "S-07": 26
       },
       "has_verdict": true,
       "cfg_oob": false,
@@ -2224,16 +2177,14 @@
        "S-05",
        "S-06",
        "S-07",
-       "S-08",
        "S-10"
       ],
       "first": {
-       "S-08": 0,
        "S-01": 3,
        "S-10": 4,
-       "S-06": 14,
-       "S-05": 15,
-       "S-07": 31
+       "S-06": 16,
+       "S-05": 17,
+       "S-07": 26
       },
       "has_verdict": true,
       "cfg_oob": false,
@@ -2290,7 +2241,7 @@
     "TGT=20"
    ],
    "checker_dir": "live",
-   "wall_s": 24.0,
+   "wall_s": 34.7,
    "covers": {},
    "mode": "bmc",
    "expect": "pass,fail",
@@ -2301,13 +2252,14 @@
    "fail_step": 38,
    "last_frame": 38,
    "status": "FAIL",
+   "attempts": 1,
    "witness": {
     "lines": 37,
     "cfg": {
      "version": "master",
      "cpol": 0,
-     "cpha": 0,
-     "fullcyc": 1,
+     "cpha": 1,
+     "fullcyc": 0,
      "csnlead": 0,
      "csntrail": 0,
      "csnidle": 0,
@@ -2453,15 +2405,16 @@
     "TGT=21"
    ],
    "checker_dir": "live",
-   "wall_s": 603.4,
+   "wall_s": 303.6,
    "covers": {},
    "mode": "bmc",
    "expect": "pass,fail",
    "undriven_clk_only": true,
    "failed": [],
    "fail_step": null,
-   "last_frame": 58,
-   "status": "TIMEOUT"
+   "last_frame": 57,
+   "status": "TIMEOUT",
+   "attempts": 1
   },
   "x01": {
    "name": "c1_m_x01",
@@ -2480,7 +2433,7 @@
     "TGT=22"
    ],
    "checker_dir": "live",
-   "wall_s": 30.0,
+   "wall_s": 35.4,
    "covers": {},
    "mode": "bmc",
    "expect": "pass,fail",
@@ -2491,12 +2444,13 @@
    "fail_step": 47,
    "last_frame": 47,
    "status": "FAIL",
+   "attempts": 1,
    "witness": {
     "lines": 46,
     "cfg": {
      "version": "master",
      "cpol": 0,
-     "cpha": 1,
+     "cpha": 0,
      "fullcyc": 1,
      "csnlead": 0,
      "csntrail": 0,
@@ -2526,13 +2480,11 @@
       "spec": [],
       "silent": [
        "S-01",
-       "S-07",
        "S-10",
        "S-13"
       ],
       "first": {
        "S-01": 3,
-       "S-07": 4,
        "S-10": 4,
        "S-13": 29
       },
@@ -2547,13 +2499,11 @@
       "spec": [],
       "silent": [
        "S-01",
-       "S-07",
        "S-10",
        "S-13"
       ],
       "first": {
        "S-01": 3,
-       "S-07": 4,
        "S-10": 4,
        "S-13": 29
       },
@@ -2568,13 +2518,11 @@
       "spec": [],
       "silent": [
        "S-01",
-       "S-07",
        "S-10",
        "S-13"
       ],
       "first": {
        "S-01": 3,
-       "S-07": 4,
        "S-10": 4,
        "S-13": 29
       },
@@ -2589,13 +2537,11 @@
       "spec": [],
       "silent": [
        "S-01",
-       "S-07",
        "S-10",
        "S-13"
       ],
       "first": {
        "S-01": 3,
-       "S-07": 4,
        "S-10": 4,
        "S-13": 29
       },
@@ -2612,12 +2558,10 @@
       ],
       "silent": [
        "S-01",
-       "S-07",
        "S-10"
       ],
       "first": {
        "S-01": 3,
-       "S-07": 4,
        "S-10": 4,
        "REQ-13": 29
       },
@@ -2657,7 +2601,7 @@
      "warnings": [],
      "race": [],
      "reports": [
-      "CHECKER_REPORT comp=scb cycle=29 sev=FATAL id=uvm_test_top.env.scoreboard file=spi_host_scoreboard.sv:228 msg= READ:  SPI bus data 0 did not match TL data 1   len          1    byte      SPI Bus     TL Bus    [0]   00   01"
+      "CHECKER_REPORT comp=scb cycle=29 sev=FATAL id=uvm_test_top.env.scoreboard file=spi_host_scoreboard.sv:228 msg= READ:  SPI bus data 10 did not match TL data 30   len          1    byte      SPI Bus     TL Bus    [0]   10   30"
      ]
     }
    }
@@ -2679,7 +2623,7 @@
     "TGT=23"
    ],
    "checker_dir": "live",
-   "wall_s": 79.2,
+   "wall_s": 78.4,
    "covers": {},
    "mode": "bmc",
    "expect": "pass,fail",
@@ -2687,7 +2631,8 @@
    "failed": [],
    "fail_step": null,
    "last_frame": 59,
-   "status": "PASS"
+   "status": "PASS",
+   "attempts": 1
   },
   "x04": {
    "name": "c1_m_x04",
@@ -2706,7 +2651,7 @@
     "TGT=24"
    ],
    "checker_dir": "live",
-   "wall_s": 15.6,
+   "wall_s": 11.7,
    "covers": {},
    "mode": "bmc",
    "expect": "pass,fail",
@@ -2714,7 +2659,8 @@
    "failed": [],
    "fail_step": null,
    "last_frame": 59,
-   "status": "PASS"
+   "status": "PASS",
+   "attempts": 1
   },
   "x06": {
    "name": "c1_m_x06",
@@ -2733,7 +2679,7 @@
     "TGT=25"
    ],
    "checker_dir": "live",
-   "wall_s": 19.9,
+   "wall_s": 15.2,
    "covers": {},
    "mode": "bmc",
    "expect": "pass,fail",
@@ -2741,7 +2687,8 @@
    "failed": [],
    "fail_step": null,
    "last_frame": 59,
-   "status": "PASS"
+   "status": "PASS",
+   "attempts": 1
   },
   "x07": {
    "name": "c1_m_x07",
@@ -2760,7 +2707,7 @@
     "TGT=26"
    ],
    "checker_dir": "live",
-   "wall_s": 33.0,
+   "wall_s": 27.4,
    "covers": {},
    "mode": "bmc",
    "expect": "pass,fail",
@@ -2771,11 +2718,12 @@
    "fail_step": 39,
    "last_frame": 39,
    "status": "FAIL",
+   "attempts": 1,
    "witness": {
     "lines": 38,
     "cfg": {
      "version": "master",
-     "cpol": 1,
+     "cpol": 0,
      "cpha": 0,
      "fullcyc": 0,
      "csnlead": 0,
@@ -2807,14 +2755,10 @@
       "silent": [
        "S-01",
        "S-04",
-       "S-07",
-       "S-08",
        "S-10"
       ],
       "first": {
-       "S-08": 0,
        "S-01": 3,
-       "S-07": 3,
        "S-10": 4,
        "S-04": 21
       },
@@ -2830,14 +2774,10 @@
       "silent": [
        "S-01",
        "S-04",
-       "S-07",
-       "S-08",
        "S-10"
       ],
       "first": {
-       "S-08": 0,
        "S-01": 3,
-       "S-07": 3,
        "S-10": 4,
        "S-04": 21
       },
@@ -2853,14 +2793,10 @@
       "silent": [
        "S-01",
        "S-04",
-       "S-07",
-       "S-08",
        "S-10"
       ],
       "first": {
-       "S-08": 0,
        "S-01": 3,
-       "S-07": 3,
        "S-10": 4,
        "S-04": 21
       },
@@ -2876,14 +2812,10 @@
       "silent": [
        "S-01",
        "S-04",
-       "S-07",
-       "S-08",
        "S-10"
       ],
       "first": {
-       "S-08": 0,
        "S-01": 3,
-       "S-07": 3,
        "S-10": 4,
        "S-04": 21
       },
@@ -2899,14 +2831,10 @@
       "silent": [
        "S-01",
        "S-04",
-       "S-07",
-       "S-08",
        "S-10"
       ],
       "first": {
-       "S-08": 0,
        "S-01": 3,
-       "S-07": 3,
        "S-10": 4,
        "S-04": 21
       },
@@ -2967,7 +2895,7 @@
     "TGT=27"
    ],
    "checker_dir": "live",
-   "wall_s": 96.9,
+   "wall_s": 49.5,
    "covers": {},
    "mode": "bmc",
    "expect": "pass,fail",
@@ -2975,7 +2903,8 @@
    "failed": [],
    "fail_step": null,
    "last_frame": 59,
-   "status": "PASS"
+   "status": "PASS",
+   "attempts": 1
   },
   "x09": {
    "name": "c1_m_x09",
@@ -2994,7 +2923,7 @@
     "TGT=28"
    ],
    "checker_dir": "live",
-   "wall_s": 36.0,
+   "wall_s": 18.5,
    "covers": {},
    "mode": "bmc",
    "expect": "pass,fail",
@@ -3005,6 +2934,7 @@
    "fail_step": 21,
    "last_frame": 21,
    "status": "FAIL",
+   "attempts": 1,
    "witness": {
     "lines": 20,
     "cfg": {
@@ -3191,7 +3121,7 @@
     "TGT=29"
    ],
    "checker_dir": "live",
-   "wall_s": 23.6,
+   "wall_s": 10.0,
    "covers": {},
    "mode": "bmc",
    "expect": "pass,fail",
@@ -3199,7 +3129,8 @@
    "failed": [],
    "fail_step": null,
    "last_frame": 59,
-   "status": "PASS"
+   "status": "PASS",
+   "attempts": 1
   },
   "x11": {
    "name": "c1_m_x11",
@@ -3218,7 +3149,7 @@
     "TGT=30"
    ],
    "checker_dir": "live",
-   "wall_s": 158.9,
+   "wall_s": 42.5,
    "covers": {},
    "mode": "bmc",
    "expect": "pass,fail",
@@ -3226,8 +3157,9 @@
    "failed": [],
    "fail_step": null,
    "last_frame": 59,
-   "status": "PASS"
+   "status": "PASS",
+   "attempts": 1
   }
  },
- "wall_s": 840.5
+ "timeout_s": 300
 }

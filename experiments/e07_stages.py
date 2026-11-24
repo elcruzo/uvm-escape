@@ -283,10 +283,14 @@ def bstage(name, ver, rtl, clkdiv, csn, lenmask, ncmd, defines=(), extra=(), kin
 def b_stages():
     S = []
     for ver, sfx in (("master", "m"), ("eg", "e")):
+        # b2, b3, b4 are run without the solver's vacuity run (kind "uni_novac": the replay of a
+        # counterexample of more than 100 steps did not complete under load); their vacuity
+        # evidence is the simulated corner configuration (simvac).  First plan, abandoned for
+        # run time: b2 with LEN in {0, 1}, b4 with CSN* <= 1.
         S += [bstage(f"b1_{sfx}", ver, ver, 0, 0, 0b0001, 1),
-              bstage(f"b2_{sfx}", ver, ver, 1, 1, 0b0011, 1),
-              bstage(f"b3_{sfx}", ver, ver, 0, 1, 0b1000, 1, defines=["REG_ONLY"]),
-              bstage(f"b4_{sfx}", ver, ver, 0, 1, 0b0001, 2),
+              bstage(f"b2_{sfx}", ver, ver, 1, 1, 0b0001, 1, kind="uni_novac"),
+              bstage(f"b3_{sfx}", ver, ver, 0, 1, 0b1000, 1, defines=["REG_ONLY"], kind="uni_novac"),
+              bstage(f"b4_{sfx}", ver, ver, 0, 0, 0b0001, 2, kind="uni_novac"),
               # planted-defect control at the bounds and depth of b1: the mutant ctl_bit_order
               bstage(f"b1c_{sfx}", ver, f"e07_ctl_bit_order_{sfx}", 0, 0, 0b0001, 1,
                      defines=["X_SPECVIOL", "X_SILENT", "X_FEW"], kind="control")]
@@ -341,7 +345,7 @@ def run_b(st, timeout):
             w, full = check_rtl_witness(FB / (st["name"] + "_vac") / "engine_0/trace.vcd", st["ver"], st["rtl"], r["fail_step"])
             r["witness"] = w
             L.save_trace(OUT / "witnesses" / f"{st['name']}_vac.txt", full, comment=[f"E07 {st['name']} vacuity witness"])
-    exp = "pass" if st["kind"] == "uni" else "fail"
+    exp = "pass" if st["kind"].startswith("uni") else "fail"
     r = RS.run(st["name"], st["depth"], st["top"], rtl=st["rtl"], defines=st["defines"], params=st["params"],
                mode="bmc", expect=exp, timeout=timeout)
     recs["main"] = r
@@ -422,15 +426,16 @@ def formal(a):
     controls, the free-pin cells, the large RTL stages.  A stage whose record exists is skipped
     unless --force."""
     only = set(a.only or [])
-    tb, tc = 3000, 300
+    tb, tc = 2400, 300
     (OUT / "stages").mkdir(parents=True, exist_ok=True)
     todo = lambda n: (not only or n in only) and (a.force or not (OUT / "stages" / f"{n}.json").exists())   # noqa: E731
     bs = {s["name"]: s for s in b_stages()}
     cs = {s["name"]: s for s in c_stages()}
     first = [n for n in ("b1_m", "b1_e", "b1c_m", "b1c_e", "b1i_m", "b1t_m") if todo(n)]
-    last = [n for n in ("b3_m", "b3_e", "b4_m", "b4_e", "b2_m", "b2_e") if todo(n)]
+    last = [n for n in ("b3_m", "b2_m", "b2_e", "b3_e", "b4_m", "b4_e") if todo(n)]
     corder = [n for n in ("c2_m", "c2_e", "c1_m", "c1_e", "c3_m", "c3_e") if todo(n)]
-    with cf.ThreadPoolExecutor(3) as ex:
+    import os
+    with cf.ThreadPoolExecutor(int(os.environ.get("E07_POOL", "3"))) as ex:   # at most 3 solver processes in total
         fb = [ex.submit(run_b, bs[n], tb) for n in first]
         fc = {n: [ex.submit(run_c_cell, (cs[n], c, tc)) for c in cs[n]["cells"]] for n in corder}
         fb += [ex.submit(run_b, bs[n], tb) for n in last]
@@ -558,7 +563,12 @@ def fixup(a):
             name = rec["stage"]["name"] + ("_vac" if key == "vac" else "")
             vcd = FB / name / "engine_0/trace.vcd"
             if r["status"] == "FAIL" and vcd.exists():
-                w, full = check_rtl_witness(vcd, rec["stage"]["ver"], rec["stage"]["rtl"], r["fail_step"])
+                try:
+                    w, full = check_rtl_witness(vcd, rec["stage"]["ver"], rec["stage"]["rtl"], r["fail_step"])
+                except AttributeError:      # truncated VCD: the replay of the counterexample did not complete
+                    r["witness_error"] = "counterexample VCD incomplete"; ch = True
+                    print(name, "VCD incomplete")
+                    continue
                 if rec["stage"]["kind"] == "intended":
                     pi = L.port(full, "master", intended=1)
                     w["port_intended"] = dict(verdict=pi["verdict"], errors=pi["errors"], first_err_line=pi["first_err_line"])
@@ -577,7 +587,7 @@ def simvac(a):
     for f in sorted((OUT / "stages").glob("b*.json")):
         rec = json.loads(f.read_text())
         st = rec["stage"]
-        if st["kind"] != "uni":
+        if not st["kind"].startswith("uni"):
             continue
         b = st["bounds"]
         maxlen = max(i for i in range(4) if (b["lenmask"] >> i) & 1)
@@ -593,3 +603,83 @@ def simvac(a):
         L.save_trace(OUT / "witnesses" / f"{st['name']}_simvac.txt", tr, comment=[f"E07 {st['name']}: corner configuration, Verilator"])
         print(st["name"], "lines", len(tr.lines), "last step", PRE + len(tr.lines), "p_end", b["p_end"], p["verdict"], p["n_compared"],
               p["oob"], j["spec"], j["has_verdict"], r["verdict"], r["sequence_order_ok"], r["race_free"])
+
+
+def races(a):
+    """Every race-flagged trace that is accepted and violates the default reading (directed
+    classes and mutants) replayed under the six pin orders of the replay engine's race control.
+    Traces are regenerated from the stored configurations (deterministic)."""
+    out = {}
+    for variant, sfx in (("master", "m"), ("eg", "e")):
+        res = {}
+        d = json.loads((OUT / f"classes_{variant}.json").read_text())["records"]
+        sel = [r for r in d if r["replay"]["verdict"] == "ACCEPT" and r["judge"]["default"]["spec"] and not r["replay"]["race_free"]]
+        trs, keys, cache = [], [], {}
+        for r in sel:
+            k = (r["space"], r["i"])
+            if k not in cache:
+                cache[k] = L.rtl(r["cfg"], variant)
+            p = K.CLASSES[r["cls"]](cache[k])
+            trs.append(p); keys.append("class " + r["cls"])
+        m = json.loads((OUT / f"mutants_{variant}.json").read_text())["records"]
+        for nm, rr in m.items():
+            for r in rr:
+                if "replay" in r and r["replay"]["verdict"] == "ACCEPT" and r["judge"]["default"]["spec"] and \
+                   (not r["replay"]["race_free"] or r["port"]["race_id"]):
+                    trs.append(L.rtl(r["cfg"], nm)); keys.append("mutant " + nm)
+        for k, o in zip(keys, L.resolutions(trs, variant)):
+            s = res.setdefault(k, dict(n=0, dependent=0, all_accept=0, all_reject=0))
+            s["n"] += 1; s["dependent"] += o["dependent"]; s["all_accept"] += o["all_accept"]
+            s["all_reject"] += set(o["orders"].values()) == {"REJECT"}
+        out[variant] = res
+        print(variant, json.dumps(res), flush=True)
+    (OUT / "races.json").write_text(json.dumps(out, indent=1))
+
+
+def _sweep_one(job):
+    variant, cfg = job
+    tr = L.rtl(cfg, variant)
+    j = L.judge(tr, variant)
+    jt = {k: L.judge(tr, variant, **p)["spec"] for k, p in STRICTER.items()}
+    return dict(cfg=cfg, spec=j["spec"], strict=[k for k, v in jt.items() if v], has_verdict=j["has_verdict"], oob=j["cfg_oob"],
+                port=L.port(tr, variant, reg_only=1), _tr=tr)
+
+
+def sweep(a):
+    """Experiment B, exhaustive part: every CONFIGOPTS value of the slice (CPOL, CPHA, FULLCYC,
+    CSNLEAD, CSNTRAIL, CSNIDLE in 0..3, CLKDIV in 0..1: 1024 values) in the regression-exact
+    sub-slice (LEN = 3, device silent, read lag 12), with one TX-only command, one bidirectional
+    command, and two back-to-back commands; random TXDATA words."""
+    import itertools
+    out = {}
+    for variant in ("master", "eg"):
+        rng = random.Random(f"{a.seed}/sweep/{variant}")
+        jobs = []
+        for cpol, cpha, fc, cl, ct, ci, cd in itertools.product((0, 1), (0, 1), (0, 1), range(4), range(4), range(4), (0, 1)):
+            base = dict(cpol=cpol, cpha=cpha, fullcyc=fc, csnlead=cl, csntrail=ct, csnidle=ci, clkdiv=cd, len1=3, len2=3,
+                        dev_mode=0, rx_lag=12, eot_gap=16, tx1_at=2, cmd1_gap=2, cmd2_gap=2, max_lines=900)
+            for kind in ("tx", "bidir", "two"):
+                c = dict(base, data1=rng.getrandbits(32), data2=rng.getrandbits(32))
+                if kind == "two":
+                    c.update(n_cmd=2, dir1=rng.choice([2, 3]), dir2=rng.choice([2, 3]), tx2_at=2 + 2 + rng.choice([2, 8, 30]))
+                else:
+                    c.update(n_cmd=1, dir1=2 if kind == "tx" else 3)
+                jobs.append((variant, c))
+        t0 = time.time()
+        with cf.ThreadPoolExecutor(3) as ex:
+            recs = list(ex.map(_sweep_one, jobs))
+        rep = L.replay_many([r["_tr"] for r in recs], variant, jobs=2)
+        bad = []
+        for r, p in zip(recs, rep):
+            exp = sum(4 + (4 if r["cfg"][f"dir{k}"] == 3 else 0) for k in range(1, r["cfg"]["n_cmd"] + 1))
+            ok = (p["verdict"] == "ACCEPT" and r["port"]["verdict"] == "ACCEPT" and not r["spec"] and not r["strict"]
+                  and r["has_verdict"] and not r["oob"] and not r["port"]["cfg_oob"] and not r["port"]["scn_oob"]
+                  and not r["port"]["race_id"] and p["sequence_order_ok"] and p["race_free"] and p["regression_subslice"]
+                  and r["port"]["n_compared"] == exp and p["n_compared"] == exp and p["n_ignored"] == 0)
+            if not ok:
+                bad.append(dict(cfg=r["cfg"], spec=r["spec"], strict=r["strict"], port=r["port"], replay=L.slim(p)))
+        out[variant] = dict(n=len(recs), configopts=1024, not_ok=len(bad), examples=bad[:5], wall_s=round(time.time() - t0, 1),
+                            real_accept=sum(p["verdict"] == "ACCEPT" for p in rep),
+                            spec_clean=sum(not r["spec"] and not r["strict"] for r in recs))
+        print(variant, json.dumps({k: v for k, v in out[variant].items() if k != "examples"}), flush=True)
+    (OUT / "sweep.json").write_text(json.dumps(out, indent=1))

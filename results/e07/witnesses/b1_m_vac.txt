@@ -1,4 +1,4 @@
-# E07 b1_m vacuity witness
+# E07 b1_m_vac: failed ['a_vac']
 version=master
 cpol=0
 cpha=0

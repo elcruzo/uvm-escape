@@ -98,9 +98,9 @@
      "intren": 0,
      "tx2_at": 6
     },
-    "lines": 23,
+    "lines": 22,
     "has_eot": false,
-    "resim_identical": false,
+    "resim_identical": true,
     "port": {
      "verdict": "REJECT",
      "n_items": 1,
