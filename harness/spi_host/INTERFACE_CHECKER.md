@@ -245,3 +245,13 @@ binding for checker ports and harnesses. In summary: Q3 same-step clocking retur
 the trail window; hypothesis H-2b's CPHA=1 slack is refuted); Q4 the monitor reads `sio` of line
 *i*; Q6 a delay ending on an edge reads the line before it; Q9 `$time` is in nanoseconds, so the
 master lead check is vacuous. Q5 is untested.
+
+## Time unit of the real bench (verified 2026-11-24)
+
+The audit of the replay engine could not confirm the real bench's time unit from the working tree.
+It is set in `hw/dv/tools/dvsim/common_sim_cfg.hjson`: `timescale: "1ns/1ps"` (line 58 at master
+d19cc6e4; line 56 at the earlgrey commit 5f6c2406), passed to Xcelium as `-timescale {timescale}`
+with `-enable_strict_timescale` and to VCS as `-timescale={timescale}` (read through the GitHub
+API at both commits). The replay engine's `1ns/1ps` therefore matches the real bench, and the
+conclusion of `harness/replay_spi_host/SETTLED.md` Q9 (the master lead check is vacuous) holds for
+the real bench's time unit.
