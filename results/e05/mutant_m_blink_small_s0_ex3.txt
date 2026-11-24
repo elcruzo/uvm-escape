@@ -7,9 +7,13 @@ blink_en=1
 htbt_en=0
 dc_a=23878
 dc_b=59375
-blink_x=2
+blink_x=0
 blink_y=0
 ---
+0 0 0 0
+0 0 0 0
+0 0 0 0
+0 0 0 0
 0 0 0 0
 0 0 0 0
 0 0 0 0

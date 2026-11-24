@@ -1,4 +1,4 @@
-// MUTANT m_first_pulse (experiment E05; base master pwm_chan.sv). Fault: start-up glitch: the output is active from the enable until the first pulse-cycle boundary.
+// MUTANT m_first_pulse (experiment E05; base master pwm_chan.sv). Fault: start-up glitch: the output is active from the enable until the third pulse-cycle boundary.
 // Every changed line carries the comment 'MUTANT'.
 // Copyright lowRISC contributors (OpenTitan project).
 // Licensed under the Apache License, Version 2.0, see LICENSE for details.

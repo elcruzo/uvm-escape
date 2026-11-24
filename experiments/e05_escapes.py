@@ -164,7 +164,16 @@ def summary():
 
 def tables():
     """Markdown tables for docs/RESULTS_E05.md (stage table, mutant table, controls)."""
-    L = ["| Stage | Defines (base; exclusions) | Parameters | Depth | Result | Wall s | Witness class (all tags) | Real UVM: verdict, n_items, n_compared | Baseline RTL clean |", "|---|---|---|---|---|---|---|---|---|"]
+    def lead(w):
+        """Scoreboard lead of the witness: core-domain rise minus bus-side rise, (CFG, PWM_EN)."""
+        try:
+            cy = [tuple(int(x) for x in l.split()) for l in (ROOT / w["trace"]).read_text().split("---")[1].split("\n") if l.strip()]
+            first = lambda col: next((i for i, c in enumerate(cy) if c[col]), None)
+            f = lambda core, tl: "-" if first(core) is None or first(tl) is None else str(first(core) - first(tl))
+            return f"{f(0, 5)}, {f(3, 4)}"
+        except Exception:
+            return "?"
+    L = ["| Stage | Defines (base; exclusions) | Parameters | Depth | Result | Wall s | Witness class (all tags) | Real UVM: verdict, n_items, n_compared | Baseline RTL clean | Lead (CFG, PWM_EN) |", "|---|---|---|---|---|---|---|---|---|---|"]
     for f in sorted((RES / "stages").glob("*.json")):
         base = CHAINS[f.stem][3] if f.stem in CHAINS else []
         for s in json.loads(f.read_text()):
@@ -175,7 +184,7 @@ def tables():
             if w and not w["status"].startswith("CONFIRMED"):
                 cls += " NOT CONFIRMED: " + w["status"][14:80]
             L.append(f"| `{s['stage']}` | {' '.join(base)}; {' '.join(s['exclusions']) or 'none'} | {s['params']} | {s['depth']} | {res} | {s['wall_s']} | {cls} | "
-                     f"{(rp.get('verdict') + ', ' + str(rp.get('n_items')) + ', ' + str(rp.get('n_compared'))) if rp else 'n/a'} | {w.get('rtl_baseline_clean', 'n/a') if w else 'n/a'} |")
+                     f"{(rp.get('verdict') + ', ' + str(rp.get('n_items')) + ', ' + str(rp.get('n_compared'))) if rp else 'n/a'} | {w.get('rtl_baseline_clean', 'n/a') if w else 'n/a'} | {lead(w) if w else 'n/a'} |")
     L += ["", "| Campaign | Class | Mutant | Configurations | Baseline unclean (oracle) | Baseline rejected (checker) | Valid | Flagged by oracle | Accepted by real UVM | of these with n_compared > 0 | Acceptance rate |", "|---|---|---|---|---|---|---|---|---|---|---|"]
     mj = RES / "mutants.json"
     if mj.exists():

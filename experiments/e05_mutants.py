@@ -16,6 +16,7 @@ For every campaign (mutant, trigger region) and every random configuration of th
      scoreboard-side writes 3 or 4 cycles before the core-domain register changes
      (harness/replay/AUDIT_01.md), and record the verdict and n_compared.
 Acceptance rate = accepted / flagged. A campaign named "control" is expected to be rejected.
+Campaigns of kind "refuted" (docs/AUDIT_E05.md) are kept for the record and are not escapes.
 """
 import argparse, json, pathlib, random, sys, tempfile
 ROOT = pathlib.Path(__file__).resolve().parents[1]
@@ -104,9 +105,9 @@ def reg_blink_tiny_eg(rng):
 
 
 def reg_blink_small_m(rng):
-    c = base_cfg(rng, "blink"); c["blink_x"] = rng.randint(0, 2); c["blink_y"] = rng.randint(0, 2)
+    c = base_cfg(rng, "blink"); c["blink_x"] = rng.randint(0, 3); c["blink_y"] = rng.randint(0, 3)
     while msb(c, c["dc_a"]) == msb(c, c["dc_a"] >> 1) and msb(c, c["dc_b"]) == msb(c, c["dc_b"] >> 1):
-        c = base_cfg(rng, "blink"); c["blink_x"] = rng.randint(0, 2); c["blink_y"] = rng.randint(0, 2)
+        c = base_cfg(rng, "blink"); c["blink_x"] = rng.randint(0, 3); c["blink_y"] = rng.randint(0, 3)
     return c
 
 
@@ -134,21 +135,25 @@ CAMPAIGNS = [
     ("m_blindstart_fp", "M-IGNORED",     "master", "m_first_pulse",  reg_plain,        "after", (0, 2), "escape"),
     ("m_firstact_late", "M-FIRSTACT",    "master", "m_first_missing", reg_plain,       "after", (0, 2), "escape"),
     ("m_fullcycle",     "M-FULLCYCLE",   "master", "m_fullcycle",    reg_plain,        "after", (0, 2), "escape"),
-    ("m_late_start",    "M-START",       "master", "m_late_start",   reg_any,          "after", (0, 2), "escape"),
+    # M-START in the form that survives docs/AUDIT_E05.md: a mid-run restart of the phase counter
+    # that repeats the reported start pulse (CNTR_EN stays asserted).
+    ("m_start_restart", "M-START",       "master", "m_restart",      reg_plain,        "after", (0, 2), "escape"),
+    ("m_late_start",    "refuted:late-start", "master", "m_late_start", reg_any,        "after", (0, 2), "refuted"),
     # Hypothesis M11 (FIDELITY.md): not confirmable by replay, see docs/RESULTS_E05.md 3.6.
     ("m_resetdc",       "M-RESETDC",     "master", "m_stuck0",       reg_resetdc,      "after", (0, 2), "unconfirmable"),
     ("m_blink_small",   "M-BLINKSMALL",  "master", "m_duty_half",    reg_blink_small_m, "after", (0, 2), "escape"),
     ("m_blink_small_s0", "M-BLINKSMALL", "master", "m_stuck0",       reg_blink_small_m, "after", (0, 2), "escape"),
     ("m_resync",        "M-RESYNC",      "master", "m_blink_short",  reg_blink_large_m, "after", (0, 2), "escape"),
-    # sub-beat displacement: the monitor divides elapsed time by CLK_DIV+1 (pwm_monitor.sv:107)
-    ("m_subbeat",       "M-SUBBEAT",     "master", "m_extra_reg",    reg_div_ge1,      "after", (0, 2), "escape"),
+    # One-clock latency at CLK_DIV >= 1. Refuted as an escape class by docs/AUDIT_E05.md (the
+    # documentation admits a latency above two clocks); kept as an observation on the checker.
+    ("m_subbeat",       "refuted:M-SUBBEAT", "master", "m_extra_reg", reg_div_ge1,     "after", (0, 2), "refuted"),
     ("m_ctl_subbeat_div0", "control",    "master", "m_extra_reg",    reg_div0,         "after", (0, 2), "control"),
     ("m_ctl_blink_large", "control",     "master", "m_duty_half",    reg_blink_large_m, "after", (0, 2), "control"),
     ("m_ctl_duty",      "control",       "master", "m_duty_half",    reg_duty_differs, "after", (0, 2), "control"),
     ("m_ctl_phase",     "control",       "master", "m_phase_ignored", reg_phase,       "after", (0, 2), "control"),
     ("m_ctl_stuck0",    "control",       "master", "m_stuck0",       reg_plain,        "after", (0, 2), "control"),
     # boundary of M-IGNORED: PWM_EN written 6 to 10 pulse periods after the counter start
-    ("m_ctl_en_ignored_late", "control", "master", "m_en_ignored",   reg_plain,        "after", (6, 10), "control"),
+    ("m_ctl_en_ignored_late", "boundary probe", "master", "m_en_ignored", reg_plain,   "after", (6, 10), "probe"),
 ]
 
 
@@ -174,6 +179,8 @@ def campaign(c, n, seed, tmp):
         lead = rng.choice([3, 4])
         seq = (cfg["blink_x"] + cfg["blink_y"] + 2) if cfg["blink_en"] else 1
         n_cyc = min(en_at + 40 + period * max(14, 3 * seq if not cfg["htbt_en"] else 40), 2500)
+        if mutant == "m_restart":
+            n_cyc = max(n_cyc, cntr_at + 301 + 20 * period)   # the restart occurs 301 clocks after the start
         ref = RTL.run(cfg, n_cyc, cntr_at, version, out=tmp + '.rtl', en_wr_at=en_at)
         if S.judge_trace(ref, **VW.BASELINE_PARAMS[version])[0]:
             st["baseline_unclean"] += 1; continue

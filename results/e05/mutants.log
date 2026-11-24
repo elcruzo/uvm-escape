@@ -25,3 +25,6 @@ m_resync           M-RESYNC       m_blink_short    n=200 valid=200 (baseline unc
 m_ctl_en_ignored_late control        m_en_ignored     n=200 valid=42 (baseline unclean 0, rejected 158) flagged=42 accepted=25 (with n_compared>0: 25) rate=0.5952
 m_subbeat          M-SUBBEAT      m_extra_reg      n=200 valid=200 (baseline unclean 0, rejected 0) flagged=200 accepted=200 (with n_compared>0: 200) rate=1.0
 m_ctl_subbeat_div0 control        m_extra_reg      n=200 valid=200 (baseline unclean 0, rejected 0) flagged=200 accepted=0 (with n_compared>0: 0) rate=0.0
+m_start_restart    M-START        m_restart        n=200 valid=200 (baseline unclean 0, rejected 0) flagged=200 accepted=105 (with n_compared>0: 105) rate=0.525
+m_blink_small      M-BLINKSMALL   m_duty_half      n=200 valid=200 (baseline unclean 0, rejected 0) flagged=198 accepted=198 (with n_compared>0: 0) rate=1.0
+m_blink_small_s0   M-BLINKSMALL   m_stuck0         n=200 valid=200 (baseline unclean 0, rejected 0) flagged=200 accepted=200 (with n_compared>0: 0) rate=1.0
