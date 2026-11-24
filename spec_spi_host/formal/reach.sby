@@ -1,0 +1,14 @@
+[options]
+mode bmc
+depth 52
+expect fail
+aigsmt none
+[engines]
+abc bmc3
+[script]
+read_verilog -sv -formal spi_host_spec_oracle.sv
+read_verilog -sv -formal -DREACH sanity_top.sv
+prep -top sanity_top
+[files]
+spec_spi_host/spi_host_spec_oracle.sv
+spec_spi_host/formal/sanity_top.sv
