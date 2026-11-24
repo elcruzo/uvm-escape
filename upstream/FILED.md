@@ -35,3 +35,15 @@ Posted on the owner's instruction: https://github.com/lowRISC/opentitan/issues/3
 amended to state that the only public nightly record (February 2025, older scoreboard;
 `docs/EVIDENCE_NIGHTLY.md`) cannot test the predictions, and item 4 amended to say the start-up
 case was executed in the reduced environment. No maintainer response at the time of posting.
+
+## Follow-up comment 2: correction (posted on the owner's instruction)
+
+https://github.com/lowRISC/opentitan/issues/32615#issuecomment-7132279496 (created 2026-11-24T13:03:06Z; text in
+`upstream/COMMENT_02_FILED.md`). It corrects five overstated or incomplete statements of
+follow-up comment 1, as found by `docs/SELF_REVIEW_02.md`, Section 7: the `DC_RESN >= 1`
+condition of the start-up case; the scope and the pulse-cycle count of the heartbeat `A == B`
+case; the wider trigger regions of the two blink cases; the statement that the February 2025
+public report "predates this scoreboard" (not established; the report was produced with the
+earlier scoreboard); and the rate ranges. The issue was open with no maintainer comment at the
+time of posting. This is a further public act: the disclosure timeline in `docs/patent/` needs
+this entry.
