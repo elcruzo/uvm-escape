@@ -9,7 +9,7 @@ matching options and hold = 0. Hence each trace is checked on four instances per
 
 Compared per (trace, instance):
   1. a 64-bit hash over EVERY line of: chk_err, item_valid, cfg_oob, scn_oob, sim_ended, eot_done,
-     tx_state, wq_cnt, rxq_cnt, sq_cnt, race_id, err_id, n_items, oob_id, n_compared, n_ignored.
+     tx_state, wq_cnt, rxq_cnt, sq_cnt, race_id, stall_seen, err_id, n_items, oob_id, n_compared, n_ignored.
      On a line with cfg_oob = 1 (a bound of the SV port is exceeded) only the stimulus-dependent
      bits of oob_id enter the hash;
   2. the final chk_err, n_compared, n_ignored, n_items, err_id, oob_id;
@@ -45,7 +45,7 @@ import gen as G                      # noqa: E402
 INST = [("master", 0, 0, 1), ("master", 1, 0, 1), ("master", 0, 3, 1), ("master", 0, 0, 0),
         ("eg", 0, 0, 1), ("eg", 1, 0, 1), ("eg", 0, 3, 1), ("eg", 0, 0, 0)]
 M64 = (1 << 64) - 1
-STIM_OOB = 0x3FFF1
+STIM_OOB = 0x7FFF1
 BUILD = ROOT / "build/spi_host_xcheck"
 
 
@@ -128,9 +128,9 @@ def py_result(cfg, rows, inst, dump=False):
     for cyc, r in enumerate(rows):
         o = chk.step(r, hold=0)
         if o["cfg_oob"]:
-            h = (h * 1000003 + ((1 << 18) | (o["oob_id"] & STIM_OOB))) & M64
+            h = (h * 1000003 + ((1 << 19) | (o["oob_id"] & STIM_OOB))) & M64
         else:
-            w1 = (o["chk_err"] << 21) | (o["item_valid"] << 20) | (o["cfg_oob"] << 19) | (o["scn_oob"] << 18) | \
+            w1 = (o["stall_seen"] << 22) | (o["chk_err"] << 21) | (o["item_valid"] << 20) | (o["cfg_oob"] << 19) | (o["scn_oob"] << 18) | \
                  (o["sim_ended"] << 17) | (o["eot_done"] << 16) | (o["tx_state"] << 14) | (o["wq_cnt"] << 12) | \
                  (o["rxq_cnt"] << 8) | (o["sq_cnt"] << 2) | o["race_id"]
             for w in (w1, (o["err_id"] << 16) | (o["n_items"] & 0xFFFF), o["oob_id"], o["n_compared"] & 0xFFFFFFFF,

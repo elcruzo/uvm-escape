@@ -10,8 +10,9 @@
 //
 // FIDELITY: the behaviour of the UVM code is reproduced as it is, apparent defects included.
 // chk_err is sticky and becomes 1 on the line on which the bench would issue `uvm_error or
-// `uvm_fatal, or on the eot line if check_phase (mS:817-831) would report. A `uvm_fatal ends the
-// simulation: from that line the checker state and the counters are frozen. Mapping table,
+// `uvm_fatal, or on the eot line if check_phase (mS:817-831) would report. The first report of
+// either severity ends the simulation (max_quit_count = 1, dv_base_test.sv:14, 115-116): from
+// that line the checker state and the counters are frozen. Mapping table,
 // abstractions, time-to-cycle conversions, start-up analysis: checker_models/spi_host/FIDELITY.md.
 //
 // Timing convention (harness/spi_host/INTERFACE.md Section 4): every always_ff fires on the
@@ -50,7 +51,7 @@
 //   B4 [4]  line index >= 1000
 //   B5 [5]  cmd_len > 3
 //   TPS [17] T_PS odd and below 5, or below 2
-// Scenario flags (scn_oob, sticky): O2 [6], O3 [7], O4 [8], O5 [9], N2 [10], N3 [11], N4 [12],
+// Scenario flags (scn_oob, sticky): O2 [6], O3 [7], O4 [8], O5 [9], N2 [10], N3 [11], N4 [12], N5 [18],
 //   and with REG_ONLY: R1 [13], R2 [14], R3 [15], R4 [16]. Definitions: FIDELITY.md Section 6.
 // Outside the scenario and modelled as stated: cmd_speed != 0 is treated as Standard; cmd_csaat = 1
 // is treated as 0 (both raise O2).
@@ -112,7 +113,11 @@ module spi_host_checker_master #(
   output logic        scn_oob,
   // debug
   output logic [15:0] err_id,        // sticky, one bit per report site (FIDELITY.md Section 6.3)
-  output logic [17:0] oob_id,        // sticky, one bit per bound / scenario condition
+  output logic [18:0] oob_id,        // sticky, one bit per bound / scenario condition
+  output logic        stall_seen,    // sticky: st_txstall or st_rxstall was 1 on a line up to eot.
+                                     // Not part of scn_oob (R4 with REG_ONLY is). master: one
+                                     // stalled iteration of check_csaat removes the trail bound for
+                                     // the rest of that fork (mS:397, 413-431); FIDELITY.md 3.3
   output logic [1:0]  race_id,       // sticky, informative: [0] sck edge on the line of a csb edge;
                                      // [1] sd_i changes on the line of a sampling edge with csb low
   output logic [15:0] n_items,       // items published by the monitor
@@ -120,7 +125,7 @@ module spi_host_checker_master #(
   output logic [5:0]  sq_cnt,        // plain_item.plain_data_q.size() of the scoreboard's plain_item
   output logic [3:0]  rxq_cnt,       // rx_data_q.size()
   output logic [1:0]  wq_cnt,        // write_segment_q.size()
-  output logic        sim_ended,     // a uvm_fatal has ended the simulation
+  output logic        sim_ended,     // a report has ended the simulation
   output logic        eot_done       // check_phase has run
 );
 
@@ -132,8 +137,8 @@ module spi_host_checker_master #(
   // oob_id bits
   localparam int O_B1 = 0, O_B2W = 1, O_B2R = 2, O_B3 = 3, O_B4 = 4, O_B5 = 5, O_O2 = 6, O_O3 = 7, O_O4 = 8,
                  O_O5 = 9, O_N2 = 10, O_N3 = 11, O_N4 = 12, O_R1 = 13, O_R2 = 14, O_R3 = 15, O_R4 = 16,
-                 O_TPS = 17;
-  localparam logic [17:0] CFG_MASK = 18'h2003F;
+                 O_TPS = 17, O_N5 = 18;
+  localparam logic [18:0] CFG_MASK = 19'h2003F;
   localparam bit TPS_BAD = !((T_PS >= 5) || ((T_PS >= 2) && ((T_PS % 2) == 0)));
 
   // ------------------------------------------------------------------------------------------
@@ -143,7 +148,9 @@ module spi_host_checker_master #(
   logic [3:0]  sdi_p_q, sden_p_q;                // INTENDED[1] only
   logic        chk_q, frozen_q, done_q;
   logic [15:0] err_q;
-  logic [17:0] oob_q;
+  logic [18:0] oob_q;
+  logic        stall_seen_q;
+  logic [1:0]  n_rxcmd_q, n_rd_q;
   logic [15:0] n_cmp_q, n_ign_q, n_items_q;
   // monitor (M:46-135)
   logic        mon_active_q, mon_lead_q, mon_first_q, plain_null_q;
@@ -185,7 +192,9 @@ module spi_host_checker_master #(
   logic [3:0]  sdi_p_d, sden_p_d;
   logic        chk_d, frozen_d, done_d;
   logic [15:0] err_d;
-  logic [17:0] oob_d;
+  logic [18:0] oob_d;
+  logic        stall_seen_d;
+  logic [1:0]  n_rxcmd_d, n_rd_d;
   logic [15:0] n_cmp_d, n_ign_d, n_items_d;
   logic        mon_active_d, mon_lead_d, mon_first_d, plain_null_d;
   logic [1:0]  race_d;
@@ -243,6 +252,7 @@ module spi_host_checker_master #(
     oob_d = oob_q;           n_cmp_d = n_cmp_q;       n_ign_d = n_ign_q;       n_items_d = n_items_q;
     mon_active_d = mon_active_q; mon_lead_d = mon_lead_q; plain_null_d = plain_null_q;
     mon_first_d = mon_first_q; race_d = race_q; mon_push = 1'b0;
+    stall_seen_d = stall_seen_q; n_rxcmd_d = n_rxcmd_q; n_rd_d = n_rd_q;
     sq_h_d = sq_h_q;         sq_v_d = sq_v_q;         sq_cnt_d = sq_cnt_q;
     hw_data_d = hw_data_q;   hw_n_d = hw_n_q;         wq_cnt_d = wq_cnt_q;
     wq0_len_d = wq0_len_q;   wq0_dir_d = wq0_dir_q;   wq0_data_d = wq0_data_q; wq0_n_d = wq0_n_q;
@@ -291,6 +301,12 @@ module spi_host_checker_master #(
       if (!csb && !sd_i[1]) oob_d[O_R2] = 1'b1;
       if (stall) oob_d[O_R4] = 1'b1;
     end
+    if (stall && !eot_seen_q) stall_seen_d = 1'b1;
+    // N5: number of RXDATA reads against the number of commands with an RX part (INTERFACE.md 1.4)
+    if (cmd_wr && cmd_dir[0]) n_rxcmd_d = (n_rxcmd_q == 2'd3) ? 2'd3 : n_rxcmd_q + 2'd1;
+    if (rx_rd)                n_rd_d    = (n_rd_q == 2'd3) ? 2'd3 : n_rd_q + 2'd1;
+    if (rx_rd && n_rd_d > n_rxcmd_q) oob_d[O_N5] = 1'b1;
+    if (eot && !eot_seen_q && n_rd_d != n_rxcmd_d) oob_d[O_N5] = 1'b1;
     if (rx_rd) begin
       if (!rise_seen_q || since_rise1_q < 3'd7) oob_d[O_O5] = 1'b1;
       if (REG_ONLY && (!rise_seen_q || rise || since_rise_q < 4'd11)) oob_d[O_R3] = 1'b1;
@@ -589,12 +605,14 @@ module spi_host_checker_master #(
         tx_state_d = csb ? TX_WCSB : TX_WEDGE;
       end
 
-      // ---- D: check_csn_idle samples (mS:120-127): `uvm_error, the simulation continues
+      // ---- D: check_csn_idle samples (mS:120-127): `uvm_error. The bench ends at the first
+      // uvm_error too (max_quit_count = 1, dv_base_test.sv:14, 115-116).
       if (!stop && idle_rem_q != 3'd0) begin
         if (!csb) begin
-          chk_d = 1'b1; err_d[E_IDLE] = 1'b1;                                     // mS:123-125
+          chk_d = 1'b1; err_d[E_IDLE] = 1'b1; frozen_d = 1'b1; stop = 1'b1;       // mS:123-125
+        end else begin
+          idle_rem_d = idle_rem_q - 3'd1;
         end
-        idle_rem_d = idle_rem_q - 3'd1;
       end
       // ---- D: check_csn_lead comparison (mS:172-181)
       if (!stop && lead_end && INTENDED[0]) begin
@@ -654,6 +672,7 @@ module spi_host_checker_master #(
       n_cmp_q <= '0;    n_ign_q <= '0;    n_items_q <= '0;
       mon_active_q <= 1'b0; mon_lead_q <= 1'b0; plain_null_q <= 1'b1;
       mon_first_q <= 1'b0; race_q <= '0;
+      stall_seen_q <= 1'b0; n_rxcmd_q <= '0; n_rd_q <= '0;
       sq_h_q <= '0;     sq_v_q <= '0;     sq_cnt_q <= '0;
       hw_data_q <= '0;  hw_n_q <= '0;     wq_cnt_q <= '0;
       wq0_len_q <= '0;  wq0_dir_q <= '0;  wq0_data_q <= '0; wq0_n_q <= '0;
@@ -674,6 +693,7 @@ module spi_host_checker_master #(
       n_cmp_q <= n_cmp_d;  n_ign_q <= n_ign_d;  n_items_q <= n_items_d;
       mon_active_q <= mon_active_d; mon_lead_q <= mon_lead_d; plain_null_q <= plain_null_d;
       mon_first_q <= mon_first_d; race_q <= race_d;
+      stall_seen_q <= stall_seen_d; n_rxcmd_q <= n_rxcmd_d; n_rd_q <= n_rd_d;
       sq_h_q <= sq_h_d;    sq_v_q <= sq_v_d;    sq_cnt_q <= sq_cnt_d;
       hw_data_q <= hw_data_d; hw_n_q <= hw_n_d; wq_cnt_q <= wq_cnt_d;
       wq0_len_q <= wq0_len_d; wq0_dir_q <= wq0_dir_d; wq0_data_q <= wq0_data_d; wq0_n_q <= wq0_n_d;
@@ -703,6 +723,7 @@ module spi_host_checker_master #(
   assign err_id     = err_d;
   assign oob_id     = oob_d;
   assign race_id    = race_d;
+  assign stall_seen = stall_seen_d;
   assign n_items    = n_items_d;
   assign tx_state   = tx_state_d;
   assign sq_cnt     = sq_cnt_d;

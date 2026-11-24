@@ -1,8 +1,8 @@
 # replay_diff.py seed=20261124 n_rtl=60 mut_per_rtl=8 n_syn=150 mut_per_syn=6 limit_validation=0
-== master: 3575 traces, replay 79 s
-  in   :  2442 traces; agree 2442, disagree 0; replay ACCEPT 1625 REJECT 817; agree but different report site 0
-  race :   590 traces; agree 590, disagree 0; replay ACCEPT 172 REJECT 418; agree but different report site 0
-  oob  :   543 traces; agree 530, disagree 13; replay ACCEPT 186 REJECT 357; agree but different report site 0
+== master: 3575 traces, replay 190 s
+  in   :  2468 traces; agree 2468, disagree 0; replay ACCEPT 1625 REJECT 843; agree but different report site 0
+  race :   522 traces; agree 522, disagree 0; replay ACCEPT 172 REJECT 350; agree but different report site 0
+  oob  :   585 traces; agree 572, disagree 13; replay ACCEPT 186 REJECT 399; agree but different report site 0
   harness errors 0; default-mode port differs from engine-mode port in verdict or first-error line on non-oob traces: 0; replay sequence-order warning without a port flag: 0 (not counted: 54 traces whose only warning is an event on line 0, which the port models); replay race flag without port race_id: 0
   disagreements by unmodelled COMMAND field (FIDELITY.md A8, B5): oob len>3: 6, oob speed!=0: 2, oob speed!=0+csaat=1: 5
   per class: kind: agree/disagree (replay ACCEPT/REJECT); first report sites of the rejections
@@ -13,20 +13,20 @@
     dir:csb_gap            in: 9/0 (9/0)  race: 0/0 (0/0)  oob: 0/0 (0/0)  sites -
     dir:csb_gap-1          in: 3/0 (0/3)  race: 0/0 (0/0)  oob: 0/0 (0/0)  sites :125 x3
     dir:extra_byte         in: 12/0 (0/12)  race: 0/0 (0/0)  oob: 0/0 (0/0)  sites :447 x5, :458 x7
-    dir:extra_clocks       in: 5/0 (0/5)  race: 7/0 (0/7)  oob: 0/0 (0/0)  sites :447 x3, :458 x9
+    dir:extra_clocks       in: 10/0 (0/10)  race: 2/0 (0/2)  oob: 0/0 (0/0)  sites :447 x3, :458 x9
     dir:extra_edge1_cpha1  in: 2/0 (2/0)  race: 0/0 (0/0)  oob: 0/0 (0/0)  sites -
     dir:line0_csb          in: 0/0 (0/0)  race: 0/0 (0/0)  oob: 12/0 (0/12)  sites :183 x12
     dir:line0_event        in: 12/0 (12/0)  race: 0/0 (0/0)  oob: 0/0 (0/0)  sites -
     dir:line0_sck          in: 4/0 (4/0)  race: 8/0 (8/0)  oob: 0/0 (0/0)  sites -
     dir:no_sck             in: 12/0 (0/12)  race: 0/0 (0/0)  oob: 0/0 (0/0)  sites :183 x12
-    dir:read_extra         in: 5/0 (0/5)  race: 0/0 (0/0)  oob: 7/0 (0/7)  sites :220 x9, :228 x3
-    dir:read_missing       in: 12/0 (0/12)  race: 0/0 (0/0)  oob: 0/0 (0/0)  sites :830 x12
+    dir:read_extra         in: 0/0 (0/0)  race: 0/0 (0/0)  oob: 12/0 (0/12)  sites :220 x9, :228 x3
+    dir:read_missing       in: 0/0 (0/0)  race: 0/0 (0/0)  oob: 12/0 (0/12)  sites :830 x12
     dir:rx_lag_0-7         in: 0/0 (0/0)  race: 0/0 (0/0)  oob: 60/0 (60/0)  sites -
     dir:rx_lag_8-40        in: 96/0 (96/0)  race: 0/0 (0/0)  oob: 0/0 (0/0)  sites -
-    dir:short              in: 5/0 (0/5)  race: 7/0 (0/7)  oob: 0/0 (0/0)  sites :228 x6, :822 x6
+    dir:short              in: 12/0 (0/12)  race: 0/0 (0/0)  oob: 0/0 (0/0)  sites :228 x6, :822 x6
     dir:trail+n            in: 12/0 (0/12)  race: 0/0 (0/0)  oob: 0/0 (0/0)  sites :447 x12
     dir:trail+n_stall      in: 12/0 (8/4)  race: 0/0 (0/0)  oob: 0/0 (0/0)  sites :447 x4
-    dir:truncate           in: 1/0 (0/1)  race: 8/0 (0/8)  oob: 3/0 (0/3)  sites :220 x1, :228 x1, :447 x3, :822 x7
+    dir:truncate           in: 5/0 (0/5)  race: 4/0 (0/4)  oob: 3/0 (0/3)  sites :220 x1, :228 x1, :447 x3, :822 x7
     idle_short_1           in: 9/0 (0/9)  race: 0/0 (0/0)  oob: 0/0 (0/0)  sites :125 x9
     late_launch_1          in: 43/0 (43/0)  race: 41/0 (41/0)  oob: 0/0 (0/0)  sites -
     late_launch_half       in: 0/0 (0/0)  race: 84/0 (84/0)  oob: 0/0 (0/0)  sites -
@@ -36,7 +36,7 @@
     oe_off                 in: 104/0 (11/93)  race: 0/0 (0/0)  oob: 0/0 (0/0)  sites :338 x93
     oe_off_on_ones         in: 91/0 (91/0)  race: 0/0 (0/0)  oob: 0/0 (0/0)  sites -
     rtl                    in: 104/0 (104/0)  race: 0/0 (0/0)  oob: 0/0 (0/0)  sites -
-    rtl:mut                in: 218/0 (135/83)  race: 99/0 (10/89)  oob: 157/6 (48/115)  sites :125 x20, :183 x17, :220 x31, :228 x28, :338 x97, :447 x17, :458 x31, :822 x32, :830 x14
+    rtl:mut                in: 225/0 (135/90)  race: 82/0 (10/72)  oob: 167/6 (48/125)  sites :125 x20, :183 x17, :220 x31, :228 x28, :338 x97, :447 x17, :458 x31, :822 x32, :830 x14
     rtl:rtl                in: 60/0 (60/0)  race: 0/0 (0/0)  oob: 0/0 (0/0)  sites -
     rx_bit_flip            in: 53/0 (0/53)  race: 0/0 (0/0)  oob: 0/0 (0/0)  sites :228 x53
     sck_idle_level         in: 104/0 (104/0)  race: 0/0 (0/0)  oob: 0/0 (0/0)  sites -
@@ -44,30 +44,30 @@
     sck_period_x2          in: 102/0 (49/53)  race: 0/0 (0/0)  oob: 0/0 (0/0)  sites :447 x53
     sck_stretch            in: 104/0 (104/0)  race: 0/0 (0/0)  oob: 0/0 (0/0)  sites -
     syn:ideal              in: 150/0 (150/0)  race: 0/0 (0/0)  oob: 0/0 (0/0)  sites -
-    syn:mut                in: 368/0 (236/132)  race: 235/0 (26/209)  oob: 290/7 (78/219)  sites :125 x43, :183 x35, :220 x49, :228 x38, :338 x211, :447 x52, :458 x43, :822 x79, :830 x10
+    syn:mut                in: 388/0 (236/152)  race: 200/0 (26/174)  oob: 305/7 (78/234)  sites :125 x43, :183 x35, :220 x49, :228 x38, :338 x211, :447 x52, :458 x43, :822 x79, :830 x10
     trail_long_1           in: 104/0 (0/104)  race: 0/0 (0/0)  oob: 0/0 (0/0)  sites :447 x104
     trail_long_4           in: 104/0 (0/104)  race: 0/0 (0/0)  oob: 0/0 (0/0)  sites :447 x104
     trail_short            in: 93/0 (93/0)  race: 0/0 (0/0)  oob: 0/0 (0/0)  sites -
   DIS (1654, 'rtl', 'event_field', 'oob', "replay ('REJECT', 2, 4, 0, 98) site 822 | port ('ACCEPT', 2, 2, 16, None) site None errors [] oob ['B5', 'O2', 'O3'] race [] commands(len,dir,speed,csaat) [(1, 2, 0, 0), (7, 2, 0, 0)]")
-  DIS (1711, 'rtl', 'flip_csb+truncate+event_field', 'oob', "replay ('REJECT', 1, 1, 0, 28) site 338 | port ('REJECT', 1, 14, 4, 174) site 220 errors ['rx_mismatch', 'rx_data_q_empty'] oob ['O2'] race [] commands(len,dir,speed,csaat) [(3, 3, 2, 1)]")
+  DIS (1711, 'rtl', 'flip_csb+truncate+event_field', 'oob', "replay ('REJECT', 1, 1, 0, 28) site 338 | port ('REJECT', 1, 0, 4, 174) site 220 errors ['rx_data_q_empty'] oob ['O2'] race [] commands(len,dir,speed,csaat) [(3, 3, 2, 1)]")
   DIS (1733, 'rtl', 'event_field', 'oob', "replay ('REJECT', 2, 9, 0, 189) site 338 | port ('ACCEPT', 2, 14, 0, None) site None errors [] oob ['O2'] race [] commands(len,dir,speed,csaat) [(3, 3, 0, 0), (1, 3, 1, 1)]")
   DIS (1860, 'rtl', 'event_field', 'oob', "replay ('REJECT', 1, 1, 0, 20) site 338 | port ('ACCEPT', 1, 4, 0, None) site None errors [] oob ['O2'] race [] commands(len,dir,speed,csaat) [(3, 2, 1, 0)]")
   DIS (1891, 'rtl', 'event_field', 'oob', "replay ('REJECT', 2, 5, 0, 118) site 338 | port ('ACCEPT', 2, 6, 0, None) site None errors [] oob ['O2'] race [] commands(len,dir,speed,csaat) [(3, 2, 0, 0), (1, 2, 1, 1)]")
   DIS (1953, 'rtl', 'event_field+active', 'oob', "replay ('REJECT', 2, 5, 0, 272) site 338 | port ('ACCEPT', 2, 4, 32, None) site None errors [] oob ['B5', 'O2', 'O3'] race [] commands(len,dir,speed,csaat) [(4, 2, 0, 0), (3, 2, 0, 0)]")
   DIS (2188, 'syn', 'event_field', 'oob', "replay ('REJECT', 1, 1, 0, 65) site 822 | port ('ACCEPT', 1, 0, 8, None) site None errors [] oob ['B5', 'O2', 'O3'] race [] commands(len,dir,speed,csaat) [(4, 2, 0, 0)]")
-  DIS (2398, 'syn', 'event_field', 'oob', "replay ('REJECT', 2, 7, 0, 73) site 338 | port ('REJECT', 1, 7, 16, 54) site 220 errors ['rx_mismatch', 'rx_data_q_empty'] oob ['B5', 'O2', 'O3'] race [] commands(len,dir,speed,csaat) [(4, 3, 0, 0), (0, 2, 0, 0)]")
+  DIS (2398, 'syn', 'event_field', 'oob', "replay ('REJECT', 2, 7, 0, 73) site 338 | port ('REJECT', 1, 0, 16, 54) site 220 errors ['rx_data_q_empty'] oob ['B5', 'O2', 'O3'] race [] commands(len,dir,speed,csaat) [(4, 3, 0, 0), (0, 2, 0, 0)]")
   DIS (2675, 'syn', 'dup+event_field', 'oob', "replay ('REJECT', 2, 2, 0, 73) site 338 | port ('ACCEPT', 2, 6, 0, None) site None errors [] oob ['O2'] race [] commands(len,dir,speed,csaat) [(0, 2, 0, 0), (0, 3, 1, 1)]")
-  DIS (2773, 'syn', 'eot_early+event_field+oe', 'oob', "replay ('REJECT', 2, 10, 0, 258) site 822 | port ('REJECT', 2, 11, 16, 254) site 220 errors ['rx_mismatch', 'rx_data_q_empty'] oob ['B5', 'O2', 'O3', 'N4'] race [] commands(len,dir,speed,csaat) [(3, 2, 0, 0), (7, 3, 0, 0)]")
+  DIS (2773, 'syn', 'eot_early+event_field+oe', 'oob', "replay ('REJECT', 2, 10, 0, 258) site 822 | port ('REJECT', 2, 4, 16, 254) site 220 errors ['rx_data_q_empty'] oob ['B5', 'O2', 'O3', 'N4'] race [] commands(len,dir,speed,csaat) [(3, 2, 0, 0), (7, 3, 0, 0)]")
   DIS (2813, 'syn', 'event_field', 'oob', "replay ('ACCEPT', 1, 1, 4, None) site None | port ('ACCEPT', 1, 1, 0, None) site None errors [] oob ['O2'] race [] commands(len,dir,speed,csaat) [(0, 2, 1, 1)]")
-  DIS (2844, 'syn', 'event_field+flip_sck+event_move', 'oob', "replay ('REJECT', 1, 6, 0, 125) site 822 | port ('REJECT', 1, 6, 16, 108) site 220 errors ['rx_mismatch', 'rx_data_q_empty'] oob ['B5', 'O2', 'O3'] race [] commands(len,dir,speed,csaat) [(7, 3, 0, 0)]")
+  DIS (2844, 'syn', 'event_field+flip_sck+event_move', 'oob', "replay ('REJECT', 1, 6, 0, 125) site 822 | port ('REJECT', 1, 0, 16, 108) site 220 errors ['rx_data_q_empty'] oob ['B5', 'O2', 'O3'] race [] commands(len,dir,speed,csaat) [(7, 3, 0, 0)]")
   DIS (2895, 'syn', 'event_field', 'oob', "replay ('REJECT', 2, 3, 0, 50) site 338 | port ('ACCEPT', 2, 4, 0, None) site None errors [] oob ['O2'] race [] commands(len,dir,speed,csaat) [(1, 2, 0, 0), (1, 2, 2, 0)]")
   control sva [master]: 776 traces, 775 with control reports; number of reports equal to the port's INTENDED[1] count in 776 of 776
   control en_scb=0 [master]: verdict, n_items, n_compared, n_ignored equal in 65 of 65 (all ACCEPT: True)
   control lead [master, build variant ps = 1 ps time unit, NOT the bench]: verdict, first-error line and report site equal to the port's INTENDED[0] model in 776 of 776; 427 rejected at spi_host_scoreboard.sv:179
-== eg: 3575 traces, replay 98 s
-  in   :  2448 traces; agree 2448, disagree 0; replay ACCEPT 1994 REJECT 454; agree but different report site 0
-  race :   587 traces; agree 587, disagree 0; replay ACCEPT 218 REJECT 369; agree but different report site 0
-  oob  :   540 traces; agree 529, disagree 11; replay ACCEPT 261 REJECT 279; agree but different report site 0
+== eg: 3575 traces, replay 253 s
+  in   :  2457 traces; agree 2457, disagree 0; replay ACCEPT 2019 REJECT 438; agree but different report site 0
+  race :   526 traces; agree 526, disagree 0; replay ACCEPT 193 REJECT 333; agree but different report site 0
+  oob  :   592 traces; agree 581, disagree 11; replay ACCEPT 261 REJECT 331; agree but different report site 0
   harness errors 0; default-mode port differs from engine-mode port in verdict or first-error line on non-oob traces: 0; replay sequence-order warning without a port flag: 0 (not counted: 51 traces whose only warning is an event on line 0, which the port models); replay race flag without port race_id: 0
   disagreements by unmodelled COMMAND field (FIDELITY.md A8, B5): oob len>3: 4, oob speed!=0: 4, oob speed!=0+csaat=1: 3
   per class: kind: agree/disagree (replay ACCEPT/REJECT); first report sites of the rejections
@@ -78,20 +78,20 @@
     dir:csb_gap            in: 10/0 (10/0)  race: 0/0 (0/0)  oob: 0/0 (0/0)  sites -
     dir:csb_gap-1          in: 2/0 (2/0)  race: 0/0 (0/0)  oob: 0/0 (0/0)  sites -
     dir:extra_byte         in: 12/0 (12/0)  race: 0/0 (0/0)  oob: 0/0 (0/0)  sites -
-    dir:extra_clocks       in: 8/0 (6/2)  race: 4/0 (4/0)  oob: 0/0 (0/0)  sites :219 x2
+    dir:extra_clocks       in: 11/0 (9/2)  race: 1/0 (1/0)  oob: 0/0 (0/0)  sites :219 x2
     dir:extra_edge1_cpha1  in: 2/0 (2/0)  race: 0/0 (0/0)  oob: 0/0 (0/0)  sites -
     dir:line0_csb          in: 0/0 (0/0)  race: 0/0 (0/0)  oob: 12/0 (12/0)  sites -
     dir:line0_event        in: 12/0 (12/0)  race: 0/0 (0/0)  oob: 0/0 (0/0)  sites -
     dir:line0_sck          in: 8/0 (8/0)  race: 4/0 (4/0)  oob: 0/0 (0/0)  sites -
     dir:no_sck             in: 12/0 (0/12)  race: 0/0 (0/0)  oob: 0/0 (0/0)  sites :107 x8, :580 x4
-    dir:read_extra         in: 6/0 (1/5)  race: 0/0 (0/0)  oob: 6/0 (0/6)  sites :107 x8, :115 x3
-    dir:read_missing       in: 12/0 (0/12)  race: 0/0 (0/0)  oob: 0/0 (0/0)  sites :588 x12
+    dir:read_extra         in: 1/0 (1/0)  race: 0/0 (0/0)  oob: 11/0 (0/11)  sites :107 x8, :115 x3
+    dir:read_missing       in: 0/0 (0/0)  race: 0/0 (0/0)  oob: 12/0 (0/12)  sites :588 x12
     dir:rx_lag_0-7         in: 0/0 (0/0)  race: 0/0 (0/0)  oob: 60/0 (60/0)  sites -
     dir:rx_lag_8-40        in: 96/0 (96/0)  race: 0/0 (0/0)  oob: 0/0 (0/0)  sites -
-    dir:short              in: 5/0 (0/5)  race: 7/0 (0/7)  oob: 0/0 (0/0)  sites :115 x4, :580 x8
+    dir:short              in: 12/0 (0/12)  race: 0/0 (0/0)  oob: 0/0 (0/0)  sites :115 x4, :580 x8
     dir:trail+n            in: 12/0 (12/0)  race: 0/0 (0/0)  oob: 0/0 (0/0)  sites -
     dir:trail+n_stall      in: 12/0 (12/0)  race: 0/0 (0/0)  oob: 0/0 (0/0)  sites -
-    dir:truncate           in: 2/0 (0/2)  race: 8/0 (1/7)  oob: 2/0 (2/0)  sites :107 x2, :115 x2, :580 x5
+    dir:truncate           in: 7/0 (1/6)  race: 3/0 (0/3)  oob: 2/0 (2/0)  sites :107 x2, :115 x2, :580 x5
     idle_short_1           in: 9/0 (9/0)  race: 0/0 (0/0)  oob: 0/0 (0/0)  sites -
     late_launch_1          in: 43/0 (43/0)  race: 41/0 (41/0)  oob: 0/0 (0/0)  sites -
     late_launch_half       in: 0/0 (0/0)  race: 84/0 (84/0)  oob: 0/0 (0/0)  sites -
@@ -101,7 +101,7 @@
     oe_off                 in: 104/0 (11/93)  race: 0/0 (0/0)  oob: 0/0 (0/0)  sites :219 x93
     oe_off_on_ones         in: 91/0 (91/0)  race: 0/0 (0/0)  oob: 0/0 (0/0)  sites -
     rtl                    in: 104/0 (104/0)  race: 0/0 (0/0)  oob: 0/0 (0/0)  sites -
-    rtl:mut                in: 209/0 (154/55)  race: 121/0 (26/95)  oob: 147/3 (77/73)  sites :107 x32, :115 x35, :219 x107, :580 x40, :588 x9
+    rtl:mut                in: 211/0 (160/51)  race: 107/0 (20/87)  oob: 159/3 (77/85)  sites :107 x32, :115 x35, :219 x107, :580 x40, :588 x9
     rtl:rtl                in: 60/0 (60/0)  race: 0/0 (0/0)  oob: 0/0 (0/0)  sites -
     rx_bit_flip            in: 53/0 (0/53)  race: 0/0 (0/0)  oob: 0/0 (0/0)  sites :115 x53
     sck_idle_level         in: 104/0 (104/0)  race: 0/0 (0/0)  oob: 0/0 (0/0)  sites -
@@ -109,7 +109,7 @@
     sck_period_x2          in: 102/0 (102/0)  race: 0/0 (0/0)  oob: 0/0 (0/0)  sites -
     sck_stretch            in: 104/0 (104/0)  race: 0/0 (0/0)  oob: 0/0 (0/0)  sites -
     syn:ideal              in: 150/0 (150/0)  race: 0/0 (0/0)  oob: 0/0 (0/0)  sites -
-    syn:mut                in: 373/0 (264/109)  race: 217/0 (55/162)  oob: 302/8 (110/200)  sites :107 x92, :115 x69, :219 x200, :580 x90, :588 x20
+    syn:mut                in: 382/0 (279/103)  race: 185/0 (40/145)  oob: 325/8 (110/223)  sites :107 x92, :115 x69, :219 x200, :580 x90, :588 x20
     trail_long_1           in: 104/0 (104/0)  race: 0/0 (0/0)  oob: 0/0 (0/0)  sites -
     trail_long_4           in: 104/0 (104/0)  race: 0/0 (0/0)  oob: 0/0 (0/0)  sites -
     trail_short            in: 93/0 (93/0)  race: 0/0 (0/0)  oob: 0/0 (0/0)  sites -
@@ -119,7 +119,7 @@
   DIS (2181, 'syn', 'event_field', 'oob', "replay ('REJECT', 1, 1, 0, 17) site 219 | port ('ACCEPT', 1, 8, 0, None) site None errors [] oob ['O2'] race [] commands(len,dir,speed,csaat) [(3, 3, 2, 1)]")
   DIS (2270, 'syn', 'event_field', 'oob', "replay ('REJECT', 1, 2, 0, 64) site 580 | port ('ACCEPT', 1, 0, 16, None) site None errors [] oob ['B5', 'O2', 'O3'] race [] commands(len,dir,speed,csaat) [(4, 2, 0, 0)]")
   DIS (2336, 'syn', 'event_field', 'oob', "replay ('REJECT', 2, 10, 0, 243) site 580 | port ('ACCEPT', 2, 8, 16, None) site None errors [] oob ['B5', 'O2', 'O3'] race [] commands(len,dir,speed,csaat) [(3, 3, 0, 0), (4, 2, 0, 0)]")
-  DIS (2634, 'syn', 'event_field+event_move+sck_inv', 'oob', "replay ('REJECT', 1, 1, 0, 13) site 219 | port ('REJECT', 2, 1, 7, 47) site 219 errors ['tx_mismatch'] oob ['O2', 'O3'] race ['line 11: sio changes (e -> f) on the line of a sampling edge', 'line 15: sio changes (f -> e) on the line of a sampling edge'] commands(len,dir,speed,csaat) [(0, 2, 2, 1), (1, 3, 0, 0)]")
+  DIS (2634, 'syn', 'event_field+event_move+sck_inv', 'oob', "replay ('REJECT', 1, 1, 0, 13) site 219 | port ('REJECT', 2, 1, 7, 47) site 219 errors ['tx_mismatch'] oob ['O2', 'O3'] race ['line 11: R5 sio changes (e -> f) on the line of a sampling edge', 'line 15: R5 sio changes (f -> e) on the line of a sampling edge'] commands(len,dir,speed,csaat) [(0, 2, 2, 1), (1, 3, 0, 0)]")
   DIS (2696, 'syn', 'event_field', 'oob', "replay ('REJECT', 1, 1, 0, 17) site 219 | port ('ACCEPT', 1, 1, 0, None) site None errors [] oob ['O2'] race [] commands(len,dir,speed,csaat) [(0, 2, 1, 0)]")
   DIS (2848, 'syn', 'event_field', 'oob', "replay ('REJECT', 1, 4, 0, 167) site 580 | port ('ACCEPT', 1, 0, 32, None) site None errors [] oob ['B5', 'O2', 'O3'] race [] commands(len,dir,speed,csaat) [(300, 2, 0, 0)]")
   DIS (3012, 'syn', 'event_field', 'oob', "replay ('REJECT', 1, 1, 0, 14) site 219 | port ('ACCEPT', 1, 8, 0, None) site None errors [] oob ['O2'] race [] commands(len,dir,speed,csaat) [(3, 3, 1, 0)]")

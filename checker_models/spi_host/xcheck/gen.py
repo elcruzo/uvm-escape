@@ -378,7 +378,7 @@ def m_cfg(rng, cfg, L, info):
     if k in ("cpol", "cpha"):
         cfg[k] ^= 1
     elif k == "clkdiv":
-        cfg[k] = rng.choice([0, 1, 1 - cfg[k], 2])
+        cfg[k] = rng.choice([0, 1, 1 - (cfg[k] & 1), 2])
     else:
         cfg[k] = rng.choice([0, 1, 2, 3, 3, 5])
     return cfg, list(L)

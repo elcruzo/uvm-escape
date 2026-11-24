@@ -76,6 +76,7 @@ if __name__ == "__main__":
             stat["skipped: events after eot (the replay analyses up to eot only)"] += 1
             continue
         m = PM.run(tr, "master", reg_only=1, hold=0)
+        stat[("N5", "raised" if m.oob_id >> PM.O_N5 & 1 else "not raised")] += 1
         rs = replay_set(tr)
         for name, bit in PAIRS:
             a_, b_ = name in rs, bool(m.oob_id >> bit & 1)
@@ -90,6 +91,7 @@ if __name__ == "__main__":
     for name, _ in PAIRS:
         print(f"{name:9s} {stat[(name, 'both')]:6d} {stat[(name, 'neither')]:8d} {stat[(name, 'replay only')]:12d} "
               f"{stat[(name, 'port only')]:10d}")
+    print(f"N5 (no counterpart in the replay analysis): raised {stat[('N5', 'raised')]}, not raised {stat[('N5', 'not raised')]}")
     for k in sorted(ex, key=str):
         if k[1] in ("replay only", "port only"):
             print("example", k, ex[k])

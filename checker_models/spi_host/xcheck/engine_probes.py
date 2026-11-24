@@ -19,7 +19,8 @@ scheduling does not decide (races) and two properties of the engine itself:
                                                                       -> the read is not compared
   P5  `uvm_fatal of check_csaat in the delay phase, clkdiv = 1 (the quarter period ends on the next
       clock edge), sampling edge on the next line                     -> that edge is not sampled
-  P6  RX mismatch at byte k: counter of the engine                    -> n_rx_bytes = 4 + (k + 1)
+  P6  RX mismatch at byte k: counter of the engine                    -> n_rx_bytes = k + 1 (4 + k + 1 before the
+      engine's correction)
   P7  second command queued; 8 extra bits clocked before csb rises    -> compared as the second
       command's byte (earlgrey: ACCEPT if they match; master: mS:458)
   P8  csb rises on the line of the first start edge (master)          -> mS:183
@@ -139,7 +140,7 @@ if __name__ == "__main__":
         sel = [p for p in probes if p[1] == ver]
         res = BATCH.run_many([p[2] for p in sel], version=ver, jobs=2, items=True, timeout=30)
         for (name, _, tr), r in zip(sel, res):
-            m = PM.run(tr, ver, engine_finish=1, hold=1)
+            m = PM.run(tr, ver, hold=1)
             d = PM.run(tr, ver)
             fl = None
             for rep in r.get("reports", []):

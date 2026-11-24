@@ -22,10 +22,10 @@ ok   [master] P7 extra byte of the first csb assertion consumed as the second co
 ok   [master] P8 rise on the first start-edge line cpha=0: replay ('REJECT', 1, 0, 1, 8) left [1] | port ('REJECT', 1, 0, 1, 8) default-mode n_compared 0
 ok   [master] P8 rise on the first start-edge line cpha=1: replay ('REJECT', 1, 0, 0, 7) left [0] | port ('REJECT', 1, 0, 0, 7) default-mode n_compared 0
 ok   [master] P4 TX mismatch and RXDATA read on one line: replay ('REJECT', 2, 2, 0, 42) left [0, 0] | port ('REJECT', 2, 2, 0, 42) default-mode n_compared 2
-ok   [master] P6 RX mismatch at byte 0: replay ('REJECT', 1, 9, 0, 91) left [0] | port ('REJECT', 1, 9, 0, 91) default-mode n_compared 5
-ok   [master] P6 RX mismatch at byte 1: replay ('REJECT', 1, 10, 0, 84) left [0] | port ('REJECT', 1, 10, 0, 84) default-mode n_compared 6
-ok   [master] P6 RX mismatch at byte 2: replay ('REJECT', 1, 11, 0, 87) left [0] | port ('REJECT', 1, 11, 0, 87) default-mode n_compared 7
-ok   [master] P6 RX mismatch at byte 3: replay ('REJECT', 1, 12, 0, 86) left [0] | port ('REJECT', 1, 12, 0, 86) default-mode n_compared 8
+ok   [master] P6 RX mismatch at byte 0: replay ('REJECT', 1, 5, 0, 91) left [0] | port ('REJECT', 1, 5, 0, 91) default-mode n_compared 5
+ok   [master] P6 RX mismatch at byte 1: replay ('REJECT', 1, 6, 0, 84) left [0] | port ('REJECT', 1, 6, 0, 84) default-mode n_compared 6
+ok   [master] P6 RX mismatch at byte 2: replay ('REJECT', 1, 7, 0, 87) left [0] | port ('REJECT', 1, 7, 0, 87) default-mode n_compared 7
+ok   [master] P6 RX mismatch at byte 3: replay ('REJECT', 1, 8, 0, 86) left [0] | port ('REJECT', 1, 8, 0, 86) default-mode n_compared 8
 ok   [master] P5 trail fatal (clkdiv = 1), sampling edge on the following lines: replay ('REJECT', 1, 1, 0, 49) left [0] | port ('REJECT', 1, 1, 0, 49) default-mode n_compared 1
 ok   [eg] P1a rise on the first sampling edge cpol=0 cpha=0: replay ('REJECT', 1, 0, 1, 56) left [1] | port ('REJECT', 1, 0, 1, 56) default-mode n_compared 0
 ok   [eg] P1b rise on the 11th sampling edge cpol=0 cpha=0: replay ('REJECT', 1, 1, 2, 56) left [2] | port ('REJECT', 1, 1, 2, 56) default-mode n_compared 1
@@ -41,9 +41,9 @@ ok   [eg] P1b rise on the 11th sampling edge cpol=1 cpha=1: replay ('REJECT', 1,
 ok   [eg] P2 fall on the first sck edge cpol=1 cpha=1: replay ('REJECT', 1, 1, 7, 64) left [7] | port ('REJECT', 1, 1, 7, 64) default-mode n_compared 1
 ok   [eg] P7 extra byte of the first csb assertion consumed as the second command: replay ('ACCEPT', 2, 2, 8, None) left [0, 8] | port ('ACCEPT', 2, 2, 8, None) default-mode n_compared 2
 ok   [eg] P4 TX mismatch and RXDATA read on one line: replay ('REJECT', 2, 2, 0, 49) left [0, 0] | port ('REJECT', 2, 2, 0, 49) default-mode n_compared 2
-ok   [eg] P6 RX mismatch at byte 0: replay ('REJECT', 1, 9, 0, 91) left [0] | port ('REJECT', 1, 9, 0, 91) default-mode n_compared 5
-ok   [eg] P6 RX mismatch at byte 1: replay ('REJECT', 1, 10, 0, 87) left [0] | port ('REJECT', 1, 10, 0, 87) default-mode n_compared 6
-ok   [eg] P6 RX mismatch at byte 2: replay ('REJECT', 1, 11, 0, 89) left [0] | port ('REJECT', 1, 11, 0, 89) default-mode n_compared 7
-ok   [eg] P6 RX mismatch at byte 3: replay ('REJECT', 1, 12, 0, 86) left [0] | port ('REJECT', 1, 12, 0, 86) default-mode n_compared 8
+ok   [eg] P6 RX mismatch at byte 0: replay ('REJECT', 1, 5, 0, 91) left [0] | port ('REJECT', 1, 5, 0, 91) default-mode n_compared 5
+ok   [eg] P6 RX mismatch at byte 1: replay ('REJECT', 1, 6, 0, 87) left [0] | port ('REJECT', 1, 6, 0, 87) default-mode n_compared 6
+ok   [eg] P6 RX mismatch at byte 2: replay ('REJECT', 1, 7, 0, 89) left [0] | port ('REJECT', 1, 7, 0, 89) default-mode n_compared 7
+ok   [eg] P6 RX mismatch at byte 3: replay ('REJECT', 1, 8, 0, 86) left [0] | port ('REJECT', 1, 8, 0, 86) default-mode n_compared 8
 47 probes, 0 disagreements
 exit 0

@@ -1,13 +1,39 @@
-# xcheck.py n=24000 seed=20261124 chunk=1000: 24000 traces, 3039924 lines, 151 s
+# xcheck.py n=24000 seed=20261124 chunk=1000: 24000 traces, 3039924 lines, 1769 s
 traces per class: ideal 5200, multi 1953, mutant 11508, random 3629, wide 1710
 instance                     agree  disagree  accept  reject  (of these scn_oob)  cfg_oob  ideal_ok  ideal_fail
-0 master reg_only=0 intended=0 en_scb=1     24000      0   10841   10985      8245         2174     5200        0
-1 master reg_only=1 intended=0 en_scb=1     24000      0   10841   10985     19918         2174     5200        0
-2 master reg_only=0 intended=3 en_scb=1     24000      0     556   21275      8250         2169        0        0
-3 master reg_only=0 intended=0 en_scb=0     24000      0   21843       0      8262         2157        0        0
-4 eg reg_only=0 intended=0 en_scb=1         24000      0   12360    9459      8238         2181     5200        0
-5 eg reg_only=1 intended=0 en_scb=1         24000      0   12360    9459     19911         2181     5200        0
-6 eg reg_only=0 intended=3 en_scb=1         24000      0    3600   18219      8238         2181        0        0
-7 eg reg_only=0 intended=0 en_scb=0         24000      0   21843       0      8262         2157        0        0
+0 master reg_only=0 intended=0 en_scb=1     24000      0   10841   10986      8545         2173     5200        0
+1 master reg_only=1 intended=0 en_scb=1     24000      0   10841   10986     19954         2173     5200        0
+2 master reg_only=0 intended=3 en_scb=1     24000      0     556   21275      8549         2169        0        0
+3 master reg_only=0 intended=0 en_scb=0     24000      0   21843       0      8561         2157        0        0
+4 eg reg_only=0 intended=0 en_scb=1         24000      0   12360    9459      8537         2181     5200        0
+5 eg reg_only=1 intended=0 en_scb=1         24000      0   12360    9459     19946         2181     5200        0
+6 eg reg_only=0 intended=3 en_scb=1         24000      0    3600   18219      8537         2181        0        0
+7 eg reg_only=0 intended=0 en_scb=0         24000      0   21843       0      8561         2157        0        0
+TOTAL disagreements 0, ideal expectation failures 0
+exit 0
+# xcheck.py n=24000 seed=5150 chunk=1000: 24000 traces, 3043203 lines, 509 s
+traces per class: ideal 5348, multi 2031, mutant 11323, random 3545, wide 1753
+instance                     agree  disagree  accept  reject  (of these scn_oob)  cfg_oob  ideal_ok  ideal_fail
+0 master reg_only=0 intended=0 en_scb=1     24000      0   11129   10680      8425         2191     5348        0
+1 master reg_only=1 intended=0 en_scb=1     24000      0   11129   10680     19970         2191     5348        0
+2 master reg_only=0 intended=3 en_scb=1     24000      0     550   21273      8439         2177        0        0
+3 master reg_only=0 intended=0 en_scb=0     24000      0   21831       0      8447         2169        0        0
+4 eg reg_only=0 intended=0 en_scb=1         24000      0   12623    9176      8415         2201     5348        0
+5 eg reg_only=1 intended=0 en_scb=1         24000      0   12623    9176     19960         2201     5348        0
+6 eg reg_only=0 intended=3 en_scb=1         24000      0    3588   18211      8415         2201        0        0
+7 eg reg_only=0 intended=0 en_scb=0         24000      0   21831       0      8447         2169        0        0
+TOTAL disagreements 0, ideal expectation failures 0
+exit 0
+# xcheck.py n=24000 seed=77001 chunk=1000: 24000 traces, 3060840 lines, 482 s
+traces per class: ideal 5286, multi 1922, mutant 11520, random 3562, wide 1710
+instance                     agree  disagree  accept  reject  (of these scn_oob)  cfg_oob  ideal_ok  ideal_fail
+0 master reg_only=0 intended=0 en_scb=1     24000      0   11127   10734      8526         2139     5286        0
+1 master reg_only=1 intended=0 en_scb=1     24000      0   11127   10734     19920         2139     5286        0
+2 master reg_only=0 intended=3 en_scb=1     24000      0     543   21328      8536         2129        0        0
+3 master reg_only=0 intended=0 en_scb=0     24000      0   21885       0      8550         2115        0        0
+4 eg reg_only=0 intended=0 en_scb=1         24000      0   12651    9200      8516         2149     5286        0
+5 eg reg_only=1 intended=0 en_scb=1         24000      0   12651    9200     19910         2149     5286        0
+6 eg reg_only=0 intended=3 en_scb=1         24000      0    3710   18141      8516         2149        0        0
+7 eg reg_only=0 intended=0 en_scb=0         24000      0   21885       0      8550         2115        0        0
 TOTAL disagreements 0, ideal expectation failures 0
 exit 0

@@ -44,10 +44,10 @@ Before both runs sd_i is recomputed from sd_o, sd_en and the pull-ups (gen.rewir
 drives that resolved level, the port reads sd_i.
 
 Compared: verdict, number of monitor items, n_compared, n_ignored, line of the first checker
-report. The port runs with engine_finish = 1 and hold = 1, the two properties of the replay engine
-that are not properties of the bench (spi_host_checker_model.py docstring): Verilator completes
-the time slot after $finish, and the engine calls check_phase one cycle after the eot line. The
-port is run a second time with the default options (the semantics of the SystemVerilog ports);
+report. The replay engine ends a run at the first checker report and freezes its counters there
+(its revision after harness/replay_spi_host/AUDIT_01.md), as the ports do. The port runs with
+hold = 1: the engine calls check_phase one cycle after the eot line. The port is run a second
+time with hold = 0 (the semantics of the SystemVerilog ports);
 verdict and first-error line of the two runs must be equal on every trace without scn_oob.
 
 Classification of a trace:
@@ -277,8 +277,8 @@ def run_version(version, a, fo):
             stat["harness_error"] += 1
             dis.append((k, src, cls, "HARNESS_ERROR", r.get("log_tail", "")[-300:]))
             continue
-        m = PM.run(tr, version, engine_finish=1, hold=1)
-        d = PM.run(tr, version, engine_finish=0, hold=0)
+        m = PM.run(tr, version, hold=1)
+        d = PM.run(tr, version, hold=0)
         rep = (r["verdict"], r["n_items"], r["n_compared"], r["n_ignored"], first_line(r))
         por = (m.verdict, m.n_items, m.n_compared, m.n_ignored, m.first_err_line)
         kind = "oob" if (m.scn_oob or m.cfg_oob) else ("in" if r["race_free"] else "race")
@@ -380,7 +380,7 @@ def controls(version, a, fo):
         resp = BATCH.run_many(traces, version=version, jobs=a.jobs, timeout=a.timeout, build_variant="ps")
         eqp = rej = 0
         for tr, r in zip(traces, resp):
-            m = PM.run(tr, version, intended=1, engine_finish=1)
+            m = PM.run(tr, version, intended=1)
             ok = (r["verdict"], first_line(r), first_site(r)) == (m.verdict, m.first_err_line, m.reports[0][2] if m.reports else None)
             eqp += ok
             rej += first_site(r) == 179

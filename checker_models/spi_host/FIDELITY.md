@@ -1,8 +1,8 @@
 # SPI Host checker ports: fidelity notes
 
 Date: 2026-11-24. Scope: scenario v1 of `harness/spi_host/SCENARIO.md` (one or two single-segment
-Standard-mode commands, one chip-select), both pinned versions. Status: delivered, not audited
-(`AGENTS.md` 3.4 requires an independent audit before use). Nothing under `spec_spi_host/` was
+Standard-mode commands, one chip-select), both pinned versions. Status: revision 2, after the
+independent audit `AUDIT_01.md` (verdict: fit with listed corrections); changes in Section 13. Nothing under `spec_spi_host/` was
 read. No file outside `checker_models/spi_host/` was written, except generated files under `build/`:
 `build/spi_host_xcheck/` (binary of `xcheck_tb.sv`) and `build/spi_host_replay_master_ps/` (the
 replay engine's own control build with a 1 ps time unit, built through `replay.build`; 35 MB, may be
@@ -79,7 +79,8 @@ engine (Verilator 5.050, 2-state, Accellera UVM 1800.2-2020). The bench runs on 
    | D, delay phase | `#` delays that end inside the cycle or on the edge that ends it (before the next pin update) | `check_csn_idle` samples (`mS`:121-122); `check_csn_lead` end (`mS`:162-163); `check_csaat` final check (`mS`:442-445) |
    | E | — | `check_phase` on the `eot` line |
 
-5. A `uvm_fatal` ends the simulation. The ports stop at the statement: the remaining phases of
+5. The first report of either severity ends the simulation (`uvm_fatal`, and `uvm_error` through
+   `max_quit_count` = 1; Section 3.6 item 1). The ports stop at the statement: the remaining phases of
    the line do not run, the checker state and the counters are frozen, `sim_ended` = 1. The
    stimulus trackers behind `scn_oob` / `cfg_oob` keep running (Section 6).
 
@@ -98,7 +99,7 @@ byte of a segment (the last sampling edge), *W* = (`csntrail`+2)(`clkdiv`+1).
 | T1 | `check_csn_idle`: `for (i < 2(csnidle+1)) begin #(quarter_period * 1ps); if (csb === 0) uvm_error` (`mS`:117-126) | sample *k* at *k* `Q` after the rising edge, *k* = 1..2(`csnidle`+1) | `csb` is read on every line *r* .. *r* + (`csnidle`+1)(`clkdiv`+1) - 1; state `idle_rem` counts the remaining lines; a low value sets `err_id[4]` on that line | `SETTLED.md` Q6; `RES`:21-24; class `idle_short_1` (`RES`:1687) |
 | T2 | the same loop: the thread does not wait for a new rising edge while it runs (`mS`:109-129) | busy for 2(`csnidle`+1) `Q` | a rising edge on a line of the window is ignored; an edge on the line after the window starts a new window | reading; verified through the `in` traces of Section 10.2 with `flip_csb` mutations |
 | T3 | `check_csn_lead`: `start_time = $time` at the falling edge; `wait_start_sck_edge(); #(Q * 1ps); end_time = $time` (`mS`:153-163) | `end_time` = time of the start edge + `Q` | the fork ends in the delay phase of the line *e* of the start edge (ceil(`Q`/`T`) - 1 = 0 for `clkdiv` <= 1); a rising edge of `csb` on a line <= *e* ends the fork first | reading; classes `no_sck`, `truncate`, `P1a` |
-| T4 | `(end_time - start_time) / spi_clk_half_period > csnlead + 1` (`mS`:173-174) | `$time` is in ns (`timescale 1ns/1ps`, no time unit in the package), the divisor in ps | quotient = floor(((*e* - *f*) `T` + `Q`) / 1000 / `H`) = 0 for *e* - *f* < 1000 (`clkdiv`+1) lines: **no report within bound B4**. Parameter `INTENDED[0]` computes floor(((*e* - *f*) `T` + `Q`) / `H`) instead: *e* - *f* for `clkdiv` = 0, (*e* - *f* + 1) >> 1 for `clkdiv` = 1 | `SETTLED.md` Q9; `RES`:4-7; control `lead` of Section 10.3 |
+| T4 | `(end_time - start_time) / spi_clk_half_period > csnlead + 1` (`mS`:173-174) | `$time` is in ns (`timescale 1ns/1ps`, no time unit in the package), the divisor in ps | quotient = floor(((*e* - *f*) `T` + `Q`) / 1000 / `H`) = 0 for *e* - *f* < 1000 (`clkdiv`+1) lines: **no report within bound B4**. Parameter `INTENDED[0]` computes floor(((*e* - *f*) `T` + `Q`) / `H`) instead: *e* - *f* for `clkdiv` = 0, (*e* - *f* + 1) >> 1 for `clkdiv` = 1 | `SETTLED.md` Q9; `RES`:4-7; control `lead` of Section 10.3. The time unit of the real bench is verified as `timescale: "1ns/1ps"` at both commits (`hw/dv/tools/dvsim/common_sim_cfg.hjson` line 58 at d19cc6e4, line 56 at 5f6c2406; `harness/spi_host/INTERFACE_CHECKER.md`, section "Time unit of the real bench"), so the vacuity holds upstream and not only in the engine. |
 | T5 | `check_csaat` loop: `for (i < num_times) begin csr_rd(status, backdoor); ...; wait_clks(1); end` (`mS`:401-432) | iteration 0 in the time step of the fork; the first `wait_clks(1)` returns in the same time step | iteration *n* >= 1 reads `st_txstall`, `st_rxstall` and `csb` of line *s* + *n* - 1; state `ca_rem` = *W* at the fork, decremented on each later line | `SETTLED.md` Q3; `RES`:9-20 |
 | T6 | `#(spi_clk_half_period/2 * 1ps); if (csb === csaat) uvm_fatal` (`mS`:442-447) | `Q` after the clock phase of line *s* + *W* | `csb` of line *s* + *W* is read in the delay phase of that line; report line *s* + *W* | `SETTLED.md` Q3 (`RES`:9-20: "REJECT (...:447@*s*+*W*)") |
 | T7 | `repeat (2) @(sck); wait (csaat == 0); uvm_fatal` (`mS`:451-458) | — | the second edge of `sck` on a line > *s* with `csb` low reports on that line (`ca_edges`) | classes `extra_byte`, `extra_clocks`, `P3b` |
@@ -127,6 +128,13 @@ count: the final check `mS`:445-447 is never reached. The port: `ca_stall` is se
 `trail+n_stall` (Section 10.2). `spi_ctrl_reg.spien` = 1 in the slice, so `mS`:406-415 and
 `mS`:436-440 are not taken.
 
+This is the behaviour of the original code and is kept. Because the unmodified RTL never sets a
+stall bit in the slice (`SETTLED.md` Q8) and the status columns are free inputs of the ports, the
+sticky output `stall_seen` (a stall bit was 1 on a line up to `eot`; both versions) lets a harness
+assume it away or report it. It is not part of `scn_oob`; R4 (`REG_ONLY`) is the flag form. A
+master witness of `spec_viol && !chk_err` with `stall_seen` = 1 is not a finding about the trail
+check (`AUDIT_01.md` P1); hypothesis P-1 of Section 9.2 states the checker behaviour.
+
 ### 3.4 Quantities that are not converted
 
 `$time` values are not stored: `start_time` and `end_time` enter the verdict only through the
@@ -134,42 +142,52 @@ comparison `end_time > start_time` (`mS`:172), which is false exactly when threa
 (`mS`:153-156) ends before `end_time` is written (the variable then holds the value of an earlier
 iteration, or 0), and through T4.
 
-### 3.5 Races resolved as the replay engine resolves them
+### 3.5 Same-time-step races, resolved as the replay engine resolves them
 
-IEEE 1800-2017 does not order two processes woken by different pins that change in one time step.
-The replay engine marks such traces (`race`). The ports follow the engine; the output `race_id`
-(sticky, informative) marks the lines. Verified by `xcheck/engine_probes.py`
-(`xcheck/RESULTS_engine_probes.txt`).
+IEEE 1800-2017 does not order two processes woken in one time step by different nets; in the
+bench the pins reach `spi_if` through separate continuous assignments (`mT`:104, 108, 116-118),
+which adds orders the engine does not have. The replay engine marks such traces (`race`). The
+ports follow the engine; the sticky output `race_id` marks the lines. Engine behaviour: verified
+by `xcheck/engine_probes.py`. Assessment against the standard: `AUDIT_01.md` Section 7 and
+`harness/replay_spi_host/AUDIT_01.md` Section 8 (secondhand from the audits).
 
-| # | Situation | Engine and ports | Probe |
-|---|---|---|---|
-| R1 | sampling edge of `sck` on the line of the rising edge of `csb` | sampled only if `plain_sampling` is still in the wait it entered at the fork (`cpha` = 0 and no sampling edge since the falling edge); state `mon_first`. The behaviour is verified. Its explanation is a HYPOTHESIS about the engine: Verilator resumes waiting processes in the order in which they suspended, and `plain_sampling` (`M`:71) suspends before `csb_deassert_thread` (`M`:74) only in its first wait. | P1a, P1b |
-| R2 | `sck` edge on the line of the falling edge of `csb` | seen by no thread: monitor, `compare_tx_trans` and `check_csn_lead` start their edge waits after both pins have changed | P2 |
-| R3 | second `sck` edge after *s* on the line of the rising edge of `csb` | thread 3 of `check_csaat` wins: no report | P3a, P3b |
-| R4 | start edge of `check_csn_lead` on the line of the rising edge of `csb` | thread 1 wins: `mS`:183 | P8 |
-| R5 | `sd_i` changes on the line of a sampling edge | the new value is sampled (`SETTLED.md` Q4) | `late_launch_half` (`RES`:1691) |
+| # | Situation | Engine and ports | Another legal order | Verdicts of the slice that depend on it | Probe |
+|---|---|---|---|---|---|
+| R1 | sampling edge of `sck` on the line of the rising edge of `csb` | sampled only if `plain_sampling` is still in the wait it entered at the fork (`cpha` = 0 and no sampling edge since the falling edge); state `mon_first`. HYPOTHESIS about the engine: Verilator resumes waiting processes in the order in which they suspended; `plain_sampling` (`M`:71) suspends before `csb_deassert_thread` (`M`:74) only in its first wait. | the sample is taken, or not, at every such edge | one sample more or less in the item: whether the last byte of a segment completes (TX compare `err_id[0]`, RX bytes and `err_id[1]`, `[2]`, end-of-test tally `err_id[9]`, `[11]`), on master whether `check_csaat` is forked on that line, and `n_ignored`. Affects traces in which `csb` rises on a sampling-edge line (truncated or zero-trail transactions). | P1a, P1b |
+| R2 | `sck` edge on the line of the falling edge of `csb` | seen by no thread | monitor, `compare_tx_trans` and `check_csn_lead` see the edge | an extra first sample shifts every bit (TX and RX mismatch, `err_id[0]`, `[1]`) or supplies the missing one; on master the lead start edge moves, which decides `err_id[6]` for a `csb` pulse whose only start edge is on that line. Affects traces with zero lead. | P2 |
+| R3 | second `sck` edge after *s* on the line of the rising edge of `csb` (master) | thread 3 of `check_csaat` wins: no report | thread 2 (`mS`:453-458) runs first | ACCEPT or REJECT `err_id[8]` (`mS`:458) for exactly this alignment of an extra clock edge with the end of the transaction | P3a, P3b |
+| R5 | `sd_i` changes on the line of a sampling edge | the new value is sampled (`SETTLED.md` Q4: **the answer "the monitor reads `sio` of line *i*" holds for this engine only**) | the old value is sampled | TX compare `err_id[0]` and RX compare `err_id[1]` of every trace in which data is launched on the sampling-edge line (zero set-up time, class `late_launch_half`; H-16) | `late_launch_half` (`RES`:1691) |
 
-`race_id[0]` = an `sck` edge on the line of a `csb` edge; `race_id[1]` = `sd_i` differs from the
-previous line on a sampling-edge line with `csb` low on both lines. A formal harness that wants
-verdicts independent of R1 to R5 assumes `race_id == 0`.
+**Not a race** (formerly listed as R4): the start edge of `check_csn_lead` on the line of the
+rising edge of `csb`. Thread 2 needs a further `#` delay (`mS`:162) and thread 1 ends in the time
+step for every order: `mS`:183 follows from the standard. Probe P8.
 
-### 3.6 Two properties of the engine that are not properties of the bench
+`race_id[0]` = an `sck` edge on the line of a `csb` edge (R1, R2, R3 and the non-race above);
+`race_id[1]` = `sd_i` differs from the previous line on a sampling-edge line with `csb` low on both
+lines (R5). **`race_id == 0` is a required assumption of a formal run for every witness that is to
+be reported**: a witness with a race line has a verdict for this engine only. The unmodified RTL
+exercises none of the four races (104 of 104 recordings per version are `race_free`).
 
-1. **Finish.** Under Verilator the thread that executes `uvm_fatal` runs on to its next
-   suspension; other threads of later phases do not run (probe P4: an RXDATA read on the line of a
-   TX mismatch is not compared; probe P5: after the `check_csaat` report in the delay phase with
-   `clkdiv` = 1 the pins of the next line are not sampled). The only observable effect is on the
-   engine's byte counter after an RX report: `compare_rx_trans` continues through `mS`:234, so
-   `RTB`:357, 367 count 4 + (*k* + 1) bytes for a mismatch at byte *k* (probe P6). The Python
-   option `engine_finish=1` reproduces that counter and nothing else; `replay_diff.py` uses it.
-   The ports count *k* + 1.
-2. **End of test.** The engine calls `check_phase` one clock cycle after the `eot` line with the
-   pins held (`RTB`:567-583). The Python option `hold=1` reproduces it. The SV ports evaluate
-   `check_phase` on the `eot` line; the two are equal on every trace without N4.
+### 3.6 End of the simulation: bench, engine, ports
 
-Not reproduced, and without effect on any compared quantity: in the bench `max_quit_count` = 1
-(`B/dv_lib/dv_base_test.sv`:14, 115-116) ends the test at the first `uvm_error` (`mS`:123); the
-engine and the ports continue. `chk_err` is sticky, so the verdict is the same.
+1. **First report.** The real bench ends at the first `uvm_error` as well as at the first
+   `uvm_fatal`: `max_quit_count` = 1 (`B/dv_lib/dv_base_test.sv`:14, 115-116). The only
+   `uvm_error` sites of the slice are the idle report `mS`:123 and the end-of-test queue reports.
+   Since revision 2 the ports freeze state and counters at the first report of either severity
+   (`sim_ended`); the replay engine, after its own correction of 2026-11-24, freezes its counters
+   and items at the first checker report as well. Counters after the first report do not exist in
+   the bench. For an RX mismatch at byte *k* the ports count *k* + 1 compared bytes, as the loop
+   `mS`:221-233 executes; this is the faithful `n_compared` (`AUDIT_01.md` Section 3 item 3).
+2. **Phases after a report** do not run (probe P4: an RXDATA read on the line of a TX mismatch is
+   not compared; probe P5: after the `check_csaat` report in the delay phase with `clkdiv` = 1 the
+   pins of the next line are not sampled).
+3. **Engine before its correction.** Under Verilator the thread that executes `uvm_fatal` runs on
+   to its next suspension, and the engine's counter then gave 4 + (*k* + 1) for an RX mismatch at
+   byte *k*. The Python option `engine_finish=1` reproduces that old counter; it is no longer used
+   by any program of `xcheck/`.
+4. **End of test.** The engine calls `check_phase` one clock cycle after the `eot` line with the
+   pins held. The Python option `hold=1` reproduces it. The SV ports evaluate `check_phase` on the
+   `eot` line; the two are equal on every trace without N4.
 
 ## 4. Line-by-line mapping
 
@@ -199,7 +217,7 @@ without the `_q` suffix.
 |---|---|---|
 | `mS`:82 | `wait (cfg.en_scb == 1)` | parameter `EN_SCB`; 0 removes all scoreboard logic |
 | `mS`:84-96 | wait for reset release, `!sw_rst`, `&cio_csb_en_o === 1`; fork of the five threads; exit on reset or `event_sw_rst` | threads alive from line 0 (Section 7.2); no reset and no software reset in the slice |
-| `mS`:103-130 | `check_csn_idle` | `idle_rem`; conversions T1, T2; `err_id[4]` (`uvm_error`) |
+| `mS`:103-130 | `check_csn_idle` | `idle_rem`; conversions T1, T2; `err_id[4]` (`uvm_error`; ends the simulation, Section 3.6) |
 | `mS`:114, 147, 363 | `if (cfg.force_spi_fsm_vif.fast_mode == 1)` | constant 0 (set by `spi_host_upper_range_clkdiv_vseq` only) |
 | `mS`:133-186 | `check_csn_lead` | `lead_act`, `lead_cnt`; conversions T3, T4, T9; `err_id[6]` (`mS`:183), `err_id[5]` (`mS`:175, `INTENDED[0]` only) |
 | `mS`:190-195 | `wait_start_sck_edge`: negedge for `cpol` = `cpha`, posedge otherwise | `start` = `edge & ~samp` |
@@ -280,7 +298,7 @@ without the `_q` suffix.
 | A9 | Counters `n_compared`, `n_ignored`, `n_items` are 16 bits wide inside the SV ports (zero-extended at the outputs). | At most 5 compared bytes and 1 sample per line; B4 bounds the trace at 1000 lines. |
 | A10 | `chk_err` covers the scoreboard reports only. | The agent, interface, SVA and `tb.sv` checks cannot fire in the slice (Section 8.1). |
 | A11 | No X or Z. | 2-state models; contention and undriven lines are outside the scenario (Section 6.3). |
-| A12 | The counters after a `uvm_error` follow the engine (no `max_quit_count`). | Section 3.6. |
+| A12 | The first `uvm_error` freezes the ports like a `uvm_fatal`. | `max_quit_count` = 1; Section 3.6 item 1. |
 | A13 | Events on one line are processed in the order `rx_rd`, `tx_wr`, `cmd_wr`, `eot`. | Order of the engine (`RTB`: D items before A items). More than one event on a line raises O4. |
 
 ## 6. Bounds, flags, outputs
@@ -294,7 +312,7 @@ without the `_q` suffix.
 | 2 | B2 | a ninth byte for `rx_data_q` | the byte is dropped |
 | 3 | B3 | a 41st sample for one `plain_item` | the sample is dropped |
 | 4 | B4 | line index >= 1000 | the lead quotient of T4 is no longer provably 0 |
-| 5 | B5 | `cmd_len` > 3 on a `cmd_wr` line | the segment is not queued |
+| 5 | B5 | `cmd_len` > 3 on a `cmd_wr` line | the segment is not queued; verdict, counters and first-report line then differ from the original (the audit's one first-report-line difference, master, port line 82 against replay line 52, is such a trace: B5, O2, O3). Not modelled; covered by `cfg_oob`. |
 | 17 | TPS | parameter `T_PS` odd and below 5, or below 2 | — |
 
 `read_segment_q` (named in B2 of `INTERFACE_CHECKER.md`) has no bound: abstraction A5.
@@ -310,6 +328,7 @@ without the `_q` suffix.
 | 10 | N2 | `cmd_wr` on the line of its `tx_wr` or on the next line; `tx_wr` on the line of the previous `cmd_wr` or on the next line |
 | 11 | N3 | `csb` = 0 on a line, up to the `eot` line, on which no `cmd_wr` has occurred on an earlier line |
 | 12 | N4 | `eot` fewer than 16 lines after the last line with `csb` = 0, `st_active` = 1 or an event; or `csb` = 0 or `st_active` = 1 on the `eot` line |
+| 18 | N5 | an `rx_rd` when the number of `rx_rd` so far exceeds the number of earlier `cmd_wr` with `cmd_dir[0]` = 1 (RxOnly, Bidir); `eot` with the two numbers unequal (a missing or a surplus RXDATA read; `INTERFACE.md` 1.4; `AUDIT_01.md` F1) |
 | 13 | R1 | `REG_ONLY`: `cmd_len` != 3 |
 | 14 | R2 | `REG_ONLY`: `sd_i[1]` = 0 on a line with `csb` = 0, up to the `eot` line |
 | 15 | R3 | `REG_ONLY`: `rx_rd` before any rising edge of `csb`, or fewer than 12 lines after the last one |
@@ -331,8 +350,10 @@ contract. Events on line 0 raise no flag: they are modelled (Section 2 item 2).
 | U4 | X, Z, contention on a data line | 2-state |
 | U5 | device assumption of `INTERFACE.md` Section 5 (O6) | a property of the device side; the oracle's `cfg_oob` covers it |
 | U6 | a STATUS read whose predicted fields mismatch (`do_read_check`) | no port carries it |
-| U7 | race lines R1 to R5 of Section 3.5 | reported in `race_id`, which is not part of `scn_oob` |
+| U7 | race lines R1, R2, R3, R5 of Section 3.5 | reported in `race_id`, which is not part of `scn_oob` |
 | U8 | `cfg.tx_stall_check` = 1, `fast_mode` = 1, `en_cov` = 1, `NumCS` > 1 | test-level settings outside the slice |
+| U10 | an RXDATA read whose count is right (no N5) and which is later than O5 requires, but earlier than the last sampling edge of the command it belongs to (possible for the second command only) | deciding it needs the checker state; the original then compares the missing bytes with 0 (`mS`:222-223, hypothesis P-5). A search without the RTL constrains each read to follow the last sampling edge of its command, or discards witnesses whose only report is `mS`:220, 228 / `eS`:107, 115 on such a read |
+| U11 | `st_txstall` or `st_rxstall` = 1 with `REG_ONLY` = 0 | not a flag by decision (the stall columns are inputs of the checker); reported in `stall_seen` (Section 3.3) |
 | U9 | a trace without `eot` | no verdict (`INTERFACE.md` 1.6); the Python port runs `check_phase` after the last line as the engine does and logs it |
 
 ### 6.4 Outputs
@@ -344,7 +365,8 @@ contract. Events on line 0 raise no flag: they are modelled (Section 2 item 2).
 | `n_ignored` | samples pushed minus samples popped, over all items; on the `eot` line the samples no comparison has consumed |
 | `item_valid` | the monitor publishes a `plain_item` on this line |
 | `err_id[15:0]` | sticky: 0 TX mismatch; 1 RX mismatch; 2 `rx_data_q` empty; 3 CSID (never); 4 idle; 5 lead count (`INTENDED[0]` only); 6 lead order; 7 trail; 8 clock kept ticking; 9 end-of-test count; 10 end-of-test queues; 11 end-of-test `rx_data_q`; 12 `plain_item` null (never); 13 stability checker (`INTENDED[1]` only) |
-| `oob_id[17:0]`, `cfg_oob`, `scn_oob` | Sections 6.1, 6.2 |
+| `oob_id[18:0]`, `cfg_oob`, `scn_oob` | Sections 6.1, 6.2 |
+| `stall_seen` | sticky: a stall bit was 1 on a line up to `eot` (Section 3.3) |
 | `race_id[1:0]` | Section 3.5 |
 | `n_items`, `tx_state`, `sq_cnt`, `rxq_cnt`, `wq_cnt`, `sim_ended`, `eot_done` | debug |
 
@@ -483,7 +505,7 @@ and the unmodified RTL does not produce them.
 
 | ID | HYPOTHESIS | Citation | Deciding test |
 |---|---|---|---|
-| P-1 | `stall_flag` is never cleared: one stalled cycle inside the window disables the trail check for the rest of the transaction, not for that cycle only. | `mS`:397, 413-431 | `RDF` `dir:trail+n_stall` (engine: supported); on the bench, a stall test with a late `csb` |
+| P-1 | One stall observation disables the trail check permanently: `stall_flag` (`mS`:397) is set by a single backdoor read with `txstall` or `rxstall` (`mS`:404, 416-418) and never cleared, so `i--` (`mS`:430-431) runs in every later iteration, the loop `mS`:401-432 cannot end by count and the final check `mS`:442-447 is never reached for that fork; only threads 2 and 3 (`mS`:450-463) remain. The comment at `mS`:417 ("we ignore the current clock cycle") states a per-cycle intent. Output `stall_seen` marks the traces. | `mS`:397, 404, 413-431, 442-447 | `RDF` `dir:trail+n_stall` (engine: supported); on the bench, a stall test with a late `csb` |
 | P-2 | `check_csn_lead` reports "SPI Clock was ticking before CSB went low" (`mS`:183) for the opposite situation: `csb` rose before any data-launch edge. `end_time` is stale because it is declared outside the loop. A `csb` pulse without clock is rejected by master for that reason and by earlgrey only at the end of the test (`eS`:580) or at an RXDATA read without sampled bytes (`eS`:107). | `mS`:134, 153-163, 172, 182-183 | `RDF` `dir:no_sck` |
 | P-3 | Samples in a `plain_item` that is replaced at the next falling edge of `csb` are never examined; `check_phase` does not look at `plain_item`. Extra samples are invisible on earlgrey, and on master beyond the two-edge limit of `mS`:451-458 only if `csb` rises in time. | `mS`:199-205, 817-831; `M`:57 | `RDF` `dir:extra_byte` (earlgrey: 12 of 12 ACCEPT; the 8 extra samples are counted in `n_ignored`) |
 | P-4 | With a second command already queued, `compare_tx_trans` takes it in the time step of the last byte of the first, passes `wait(&csb == 0)` during the trail, and can consume samples that belong to the first `csb` assertion (extra clocks) as bytes of the second command. | `mS`:308-329 | probe P7 of Section 10.4 (engine: earlgrey ACCEPT, `n_ignored` = 8; master REJECT `mS`:458) |
@@ -501,29 +523,31 @@ Commands are run from the repository root. Results files are the unedited output
 Command: `python3 checker_models/spi_host/xcheck/xcheck.py --n 24000 --chunk 1000`
 (Verilator 5.050; output `xcheck/RESULTS_xcheck.txt`).
 
-Result (2026-11-24): 24000 traces, 3039924 lines, eight instances per trace (four per version:
-default parameters, `REG_ONLY` = 1, `INTENDED` = 3, `EN_SCB` = 0), Python port with `hold=0`.
+Result (2026-11-24, revision 2): three seeds, 24000 traces each, eight instances per trace (four
+per version: default parameters, `REG_ONLY` = 1, `INTENDED` = 3, `EN_SCB` = 0), Python port with
+`hold=0`. Command per seed: `xcheck.py --n 24000 --chunk 1000 --seed <S>`.
 
-| Instance | Agree | Disagree | Port ACCEPT | Port REJECT | of these with `scn_oob` | `cfg_oob` |
-|---|---|---|---|---|---|---|
-| master | 24000 | 0 | 10841 | 10985 | 8245 | 2174 |
-| master, `REG_ONLY` = 1 | 24000 | 0 | 10841 | 10985 | 19918 | 2174 |
-| master, `INTENDED` = 3 | 24000 | 0 | 556 | 21275 | 8250 | 2169 |
-| master, `EN_SCB` = 0 | 24000 | 0 | 21843 | 0 | 8262 | 2157 |
-| eg | 24000 | 0 | 12360 | 9459 | 8238 | 2181 |
-| eg, `REG_ONLY` = 1 | 24000 | 0 | 12360 | 9459 | 19911 | 2181 |
-| eg, `INTENDED` = 3 | 24000 | 0 | 3600 | 18219 | 8238 | 2181 |
-| eg, `EN_SCB` = 0 | 24000 | 0 | 21843 | 0 | 8262 | 2157 |
+| Seed | Traces | Lines | Agree, each of the 8 instances | Disagree | Ideal traces accepted as expected |
+|---|---|---|---|---|---|
+| 20261124 | 24000 | 3039924 | 24000 | 0 | all |
+| 5150 (the audit's) | 24000 | 3043203 | 24000 | 0 | all |
+| 77001 | 24000 | 3060840 | 24000 | 0 | all |
 
-1. Stimulus classes: 5200 ideal, 11508 mutant, 3629 random, 1953 multi-event, 1710 with a
-   configuration outside the bounds.
+The audit found one disagreeing trace with seed 5150 (`AUDIT_01.md` Section 6): the generator
+emitted `clkdiv` = -14, which the SV port reads as 0xfff2 (B1) and the Python port accepted
+without a flag. Both are corrected (Section 13 item 3); a statement of agreement holds for the
+seeds run, not for every seed. Accept / reject and flag counts per instance are in the results
+file.
+
+1. Stimulus classes (seed 20261124): 5200 ideal, 11508 mutant, 3629 random, 1953 multi-event,
+   1710 with a configuration outside the bounds.
 2. Compared per (trace, instance): a 64-bit hash over every line of all outputs (`chk_err`,
    `item_valid`, `cfg_oob`, `scn_oob`, `sim_ended`, `eot_done`, `tx_state`, `wq_cnt`, `rxq_cnt`,
-   `sq_cnt`, `race_id`, `err_id`, `n_items`, `oob_id`, `n_compared`, `n_ignored`), the final
+   `sq_cnt`, `race_id`, `stall_seen`, `err_id`, `n_items`, `oob_id`, `n_compared`, `n_ignored`), the final
    values, and the first line of `chk_err`, `scn_oob` and `cfg_oob`. On a line with `cfg_oob` = 1
    only the stimulus-dependent bits of `oob_id` enter the hash: after a bound is exceeded the two
    ports are not required to be equal.
-3. All 5200 ideal traces are accepted by the default instances of both versions with the expected
+3. All ideal traces are accepted by the default instances of both versions with the expected
    number of compared bytes, `n_ignored` = 0 and no flag.
 4. One defect of the SV ports was found by this check during development and corrected: the pop of
    an already queued second segment was deferred behind the clock phase, so an RX report on the
@@ -545,16 +569,21 @@ latch, no memory, no multiplier or divider. `verilator --lint-only -Wall -Wno-UN
 Command: `.venv/bin/python checker_models/spi_host/xcheck/replay_diff.py --controls --out
 checker_models/spi_host/xcheck/RESULTS_replay_diff.txt` (seed 20261124).
 
-Result (2026-11-24), 3575 traces per version:
+Result (2026-11-24, revision 2, against the replay engine after its own corrections: stop at the
+first report, RX byte counter), 3575 traces per version:
 
 | Version | Kind | Traces | Agree | Disagree | Replay ACCEPT | Replay REJECT |
 |---|---|---|---|---|---|---|
-| master | in (no flag, race-free) | 2442 | 2442 | 0 | 1625 | 817 |
-| master | race (no flag; the replay marks the trace race-dependent) | 590 | 590 | 0 | 172 | 418 |
-| master | oob (`scn_oob` or `cfg_oob`) | 543 | 530 | 13 | 186 | 357 |
-| eg | in | 2448 | 2448 | 0 | 1994 | 454 |
-| eg | race | 587 | 587 | 0 | 218 | 369 |
-| eg | oob | 540 | 529 | 11 | 261 | 279 |
+| master | in (no flag, race-free) | 2468 | 2468 | 0 | 1625 | 843 |
+| master | race (no flag; the replay marks the trace race-dependent) | 522 | 522 | 0 | 172 | 350 |
+| master | oob (`scn_oob` or `cfg_oob`) | 585 | 572 | 13 | 186 | 399 |
+| eg | in | 2457 | 2457 | 0 | 2019 | 438 |
+| eg | race | 526 | 526 | 0 | 193 | 333 |
+| eg | oob | 592 | 581 | 11 | 261 | 331 |
+
+The run of revision 1 (engine before its corrections, port with `engine_finish=1`) gave in
+2442 / 2448, race 590 / 587, all agreeing, and the same 24 oob disagreements. Flag N5 moved the
+traces with a missing or surplus RXDATA read to `oob`.
 
 1. "Agree" means equal verdict, number of monitor items, `n_compared`, `n_ignored`, line of the
    first checker report, and source line of that report (`ERR_SRC` of the Python port against the
@@ -566,8 +595,8 @@ Result (2026-11-24), 3575 traces per version:
    idle time, RXDATA reads 0 to 40 lines after the rising edge of `csb`, lengthened trail with and
    without a stall bit, extra clocks and bytes, `csb` gap at a byte boundary, `csb` pulse without
    clock, truncated transactions, missing and additional reads, `st_active` = 0).
-3. The port ran with `engine_finish=1`, `hold=1` (Section 3.6). The same traces with the default
-   options (the semantics of the SV ports, `hold=0`): verdict and first-error line are equal on
+3. The port ran with `hold=1` (Section 3.6 item 4). The same traces with `hold=0` (the semantics
+   of the SV ports): verdict and first-error line are equal on
    every `in` and `race` trace of both versions.
 4. Harness errors: 0. Traces with a sequence-order warning of the replay and no flag of the port:
    0 (54 and 51 traces carry only the replay's warning about an event on line 0, which the port
@@ -584,11 +613,12 @@ Result (2026-11-24), 3575 traces per version:
    The port is the side that deviates, by declared abstraction. No unresolved disagreement
    remains. Traces with `cmd_dir` in {0, 1}, `cmd_len` = 2 or `cmd_csaat` = 1 alone, invalid byte
    enables, missing or surplus TXDATA writes, early reads, short `eot` gaps, `csb` low before the
-   first command and configurations above the bounds are `oob` and agree (530 and 529 traces).
+   first command, a wrong number of RXDATA reads and configurations above the bounds are `oob` and
+   agree (572 and 581 traces).
 6. Race-dependent traces are reported in the row "race". They agree because the ports adopt the
-   engine's resolutions R1 to R5 (Section 3.5); for the real bench they are open (OQ1).
+   engine's resolutions R1, R2, R3, R5 (Section 3.5); for the real bench they are open (OQ1).
 7. Earlier runs of the same program found, and led to the correction of, three errors of the port
-   during development: the RX byte counter of the engine (Section 3.6 item 1), the
+   during development: the RX byte counter of the engine (Section 3.6 item 3), the
    time slot of the delay phase with `clkdiv` = 1 (no activity of the next line follows a
    `check_csaat` report), and the monitor's sample on the line of a rising edge of `csb` (R1).
 8. Per-class counts and the first report sites of the rejections are in the results file. Classes
@@ -603,7 +633,7 @@ Result (2026-11-24), 3575 traces per version:
    | `dir:extra_byte` (16 further SCK edges) | 0 / 12 (`:447`, `:458`) | 12 / 0 |
    | `dir:extra_edge1_cpha1` | 2 / 0 | 2 / 0 |
    | `dir:active0` | 12 / 0 | 12 / 0 |
-   | `dir:no_sck` | 0 / 12 (`:183`) | 0 / 12 (`:107`, `:580`) |
+   | `dir:no_sck` (the `in` traces; those with an RXDATA read are now `oob` by N5) | REJECT (`:183`) | REJECT (`:107`, `:580`) |
    | `dir:b2b_idle-1` | 0 / 9 (`:125`) | 10 / 0 |
    | `dir:line0_event` | 12 / 0 | 12 / 0 |
    | `dir:rx_lag_8-40` | 96 / 0 | 96 / 0 |
@@ -632,7 +662,7 @@ Result (2026-11-24): 47 probes (28 master, 19 eg), 0 disagreements in verdict, i
 `n_compared`, `n_ignored` and first-error line. P1a: sample taken (1 sample left) for `cpha` = 0,
 none for `cpha` = 1; P1b: no sample (2 left); P2: the edge is not seen; P3a ACCEPT, P3b `mS`:458;
 P4: `n_compared` = 2, the read is not compared; P5: `n_ignored` = 0 after the report; P6: engine
-counter 4 + 4 + (*k* + 1), port *k* + 1; P7: earlgrey ACCEPT with the 8 samples of the real second
+(corrected) and port count 4 + (*k* + 1) bytes in total; P7: earlgrey ACCEPT with the 8 samples of the real second
 transaction unexamined, master REJECT `mS`:458; P8: `mS`:183.
 
 ### 10.5 Scenario flags against the replay engine's trace analysis
@@ -644,6 +674,7 @@ with `REG_ONLY` = 1.
 | Condition | Both | Neither | Replay only | Port only | Reason for the difference |
 |---|---|---|---|---|---|
 | O2, O3, O4, O5, R1, R2, R4, B1 | 88, 379, 0, 90, 2773, 1729, 194, 178 | — | 0 | 0 | — |
+| N5 | — | — | — | raised on 209 of 6199 | the replay analysis has no read-count condition |
 | N2 | 6 | 6160 | 24 | 9 | replay only: `analyse` pairs the *k*-th COMMAND with the (*k*+1)-th TXDATA write by index and flags a write that precedes it; all 24 raise O3 in the port. Port only: any TXDATA write within one line of any COMMAND. |
 | N3 | 100 | 6051 | 0 | 48 | the port also flags `csb` = 0 on line 0 and a second early assertion |
 | N4 | 263 | 5935 | 0 | 1 | the port also flags activity on the `eot` line |
@@ -657,7 +688,7 @@ occurs in a canonical trace, so O4 is exercised by Section 10.1 only.
 
 | # | Question | Why it is open | Test |
 |---|---|---|---|
-| OQ1 | Do the simulators of the real bench resolve R1 to R5 (Section 3.5) as the engine does? | Verilator's order is the suspension order of the processes; IEEE 1800 fixes none. | The probes of `engine_probes.py` on the bench's simulators. Until then a formal result must not depend on a line with `race_id` != 0. |
+| OQ1 | Do the simulators of the real bench resolve R1, R2, R3, R5 (Section 3.5) as the engine does? | Verilator's order is the suspension order of the processes; IEEE 1800 fixes none. | The probes of `engine_probes.py` on the bench's simulators. A formal run assumes `race_id == 0` (Section 3.5). |
 | OQ2 | Q5 of `INTERFACE_CHECKER.md`: order of the monitor's push and the scoreboard's `wait_sck_edge` return at the last sampling edge of a byte. | No separate experiment (`SETTLED.md` Section 5). The ports are order-independent here because `mS`:265 waits for the queue size. | A simulator with a different process order. |
 | OQ3 | Earlgrey start-up with `spi_if.csb[1]` undriven (X) and the X to 0 transition of `rst_n` (Section 7.1 items 2, 4). | The engine is 2-state. | A 4-state simulation of the earlgrey bench start-up. |
 | OQ4 | Sequence-level checks (`csr_spinwait` time-outs, `STATUS.ACTIVE` used to end the test). | Sequences are not replayed (X15 of `SCENARIO.md`). | The dvsim bench. |
@@ -670,3 +701,16 @@ occurs in a canonical trace, so O4 is exercised by Section 10.1 only.
 `collect_curr_trans` and its three analysis ports; coverage; the generic read check; TL integrity,
 memory and alert checks of `cip_base_scoreboard`; `pre_abort`; the monitor's end-of-test
 watchdog; `spi_agent` drivers and sequences; pass-through; interrupts; C2, C3, C12, C13.
+
+## 13. Changes in revision 2 (after `AUDIT_01.md`)
+
+| # | Audit item | Change |
+|---|---|---|
+| 1 | F1 / P2: missing or extra RXDATA read rejected without a flag | New scenario flag N5 (`oob_id[18]`, part of `scn_oob`) in both SV ports and the Python port: stimulus-only count of reads against commands with an RX part. The checker behaviour itself is unchanged (it was exact: `dir:read_missing`, `dir:read_extra` agree with the replay). Not covered by a flag: U10. |
+| 2 | F2 / P1: one stall bit removes master's trail bound without a flag | Behaviour kept (it is the original's, `mS`:397-431). New sticky output `stall_seen` on both ports and in the Python outputs; Section 3.3; hypothesis P-1 restated with the lines. |
+| 3 | P3: generator and range check | `xcheck/gen.py` `m_cfg` no longer produces a negative `clkdiv`; `SpiHostChecker` raises `ValueError` for a configuration field outside the width of its port (`cpol`, `cpha`, `fullcyc` 0..1; `csn*` 0..15; `clkdiv` 0..65535). `xcheck.py` rerun with seeds 20261124, 5150 (the audit's) and 77001: Section 10.1. |
+| 4 | Section 4 item 1: first-report line on a `LEN` > 3 trace | Not modelled; covered by `cfg_oob` B5; recorded in Section 6.1. |
+| 5 | P5, Section 7: races | Section 3.5 rewritten: R1, R2, R3, R5 are races whose other legal order changes the listed verdicts; the former R4 is not a race; `race_id == 0` is a required assumption; the line-*i* sampling answer holds for this engine only. |
+| 6 | P4: `uvm_error` | Section 3.6 item 1: the bench ends at the first `uvm_error`; counters after the first report are not meaningful; the port's `n_compared` is the faithful one. Both SV ports and the Python port now freeze at the first report of either severity (`mS`:123 included). |
+| 7 | P6: time unit | Section 3.1 T4: verified `1ns/1ps` at both commits. |
+| 8 | Replay differential | The replay engine's own corrections (stop at the first report, RX byte counter) landed during this revision. `replay_diff.py` and `engine_probes.py` no longer use `engine_finish`; rerun against the corrected engine: Section 10.2. |

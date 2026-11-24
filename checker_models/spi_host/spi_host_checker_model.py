@@ -13,7 +13,7 @@ API
     run(trace_or_path, version=None, **options) -> Result
         Result is the tuple (rejected, items, log) with the attributes verdict, n_items,
         n_compared, n_ignored, n_tx_bytes, n_rx_bytes, first_err_line, err_id, errors, cfg_oob,
-        scn_oob, oob_id, oob, race_id, bytes, reports (the counters of
+        scn_oob, oob_id, oob, race_id, stall_seen, bytes, reports (the counters of
         harness/replay_spi_host/replay.py).
     SpiHostChecker(version, cfg, **options).step(inputs) -> dict of the per-line outputs
         (the outputs of the SystemVerilog ports after the same line).
@@ -27,7 +27,8 @@ Options
                 bit 0  check_csn_lead with consistent time units (mS:173); master only
                 bit 1  bound stability checker live (master: mA:95, 100 with the disable condition
                        inverted; eg: eA:43, 54 clocked by cio_sck_o); reads sd_i and sd_en
-    engine_finish  REPLAY-ENGINE COUNTER ONLY (default 0). Under Verilator a thread that executes
+    engine_finish  COUNTER OF THE REPLAY ENGINE BEFORE ITS CORRECTION, or with its option
+              --continue-after-report (default 0; not used by replay_diff.py any more). Under Verilator a thread that executes
               `uvm_fatal keeps running until it suspends, and replay_tb.sv counts 4 bytes for every
               RXDATA word that reaches the message at mS:234 plus the bytes listed in each
               mismatch message. With 1, n_compared / n_rx_bytes of a trace that ends in an RX
@@ -46,7 +47,8 @@ Order of processing inside one line (INTERFACE_CHECKER.md 1.3, SETTLED.md Q3, Q4
     D  delay phase   `#` delays that end inside the line or on the edge that ends it
                      (check_csn_idle samples, check_csn_lead end, check_csaat final check)
     E  end of test   check_phase
-A `uvm_fatal ends the simulation: the remaining phases of the line do not run.
+The first report (`uvm_error or `uvm_fatal; max_quit_count = 1 in the bench) ends the simulation:
+the remaining phases of the line do not run and state and counters are frozen.
 Before line 0 the pins are sck = 0, csb = 1 (replay_tb.sv:91-93; reset values of the design).
 """
 from __future__ import annotations
@@ -80,10 +82,10 @@ ERR_SRC = {E_TX: (338, 219), E_RX: (228, 115), E_RXQ: (220, 107), E_CSID: (320, 
 
 # oob_id bits (FIDELITY.md Section 6)
 (O_B1, O_B2W, O_B2R, O_B3, O_B4, O_B5, O_O2, O_O3, O_O4, O_O5, O_N2, O_N3, O_N4, O_R1, O_R2, O_R3,
- O_R4, O_TPS) = range(18)
+ O_R4, O_TPS, O_N5) = range(19)
 CFG_BITS = (O_B1, O_B2W, O_B2R, O_B3, O_B4, O_B5, O_TPS)
 OOB_NAMES = ["B1", "B2w", "B2r", "B3", "B4", "B5", "O2", "O3", "O4", "O5", "N2", "N3", "N4", "R1", "R2",
-             "R3", "R4", "TPS"]
+             "R3", "R4", "TPS", "N5"]
 
 VALID_TX_MASKS = (0b1000, 0b0100, 0b0010, 0b0001, 0b1100, 0b0110, 0b0011, 0b1111)  # P:182-183
 
@@ -120,6 +122,12 @@ def line_inputs(l):
 class SpiHostChecker:
     def __init__(self, version, cfg, en_scb=1, reg_only=0, intended=0, t_ps=10000, engine_finish=0):
         self.version = VERSIONS[version]
+        # range check of the configuration: the widths of the ports (INTERFACE.md Section 2)
+        for key, hi in (("cpol", 1), ("cpha", 1), ("fullcyc", 1), ("csnlead", 15), ("csntrail", 15),
+                        ("csnidle", 15), ("clkdiv", 0xFFFF)):
+            v = cfg.get(key, 0)
+            if not isinstance(v, int) or not 0 <= v <= hi:
+                raise ValueError(f"configuration field {key} = {v!r} is outside 0..{hi}")
         self.master = self.version == "master"
         self.cpol, self.cpha = cfg["cpol"] & 1, cfg["cpha"] & 1
         self.csnlead, self.csntrail, self.csnidle = cfg["csnlead"], cfg["csntrail"], cfg["csnidle"]
@@ -132,7 +140,7 @@ class SpiHostChecker:
         self.oob_id = 0
         self.race_id = 0          # bit 0: sck edge on the line of a csb edge; bit 1: sd_i changes
                                   # on the line of a sampling edge (csb low on both lines)
-        self.fatal = 0            # a uvm_fatal ended the simulation: the checker state is frozen
+        self.fatal = 0            # a report ended the simulation: the checker state is frozen
         self.done = 0             # check_phase has run
         self.first_err_line = None
         self.n_compared = self.n_tx_bytes = self.n_rx_bytes = 0
@@ -180,6 +188,9 @@ class SpiHostChecker:
         self.rise_seen = 0
         self.since_rise1 = 0      # line - 1 - (line of the first rising edge of csb), saturating at 7
         self.since_rise = 0       # line - 1 - (line of the last rising edge of csb), saturating at 11
+        self.n_rxcmd = 0          # cmd_wr with an RX part (direction RxOnly or Bidir), saturating at 3
+        self.n_rd = 0             # rx_rd events, saturating at 3
+        self.stall_seen = 0       # sticky: st_txstall or st_rxstall was 1 on a line up to eot
         # ---- intended SVA control model (not part of the checker as it behaves)
         self.sva_pos = self.sva_neg = 0      # {sd_i, sd_en} registers of the checker
         self.sva_pend = 0                    # eg: first block waiting for negedge (1) / posedge (2) of sck
@@ -214,7 +225,9 @@ class SpiHostChecker:
         self.reports.append((self.line, "FATAL" if fatal else "ERROR", src, ERR_NAMES[bit]))
         self.log.append(f"line {self.line}: {'uvm_fatal' if fatal else 'uvm_error'} "
                         f"spi_host_scoreboard.sv:{src} {ERR_NAMES[bit]}: {msg}")
-        if fatal:
+        # The bench ends at the first uvm_error as well as at the first uvm_fatal: max_quit_count
+        # = 1 (dv_base_test.sv:14, 115-116). The control-only stability checker does not end it.
+        if fatal or bit != E_SVA:
             self.fatal = 1
 
     # ------------------------------------------------------------------------------------------
@@ -248,6 +261,17 @@ class SpiHostChecker:
                 self._oob(O_R2)
             if x["st_txstall"] or x["st_rxstall"]:
                 self._oob(O_R4)
+        if (x["st_txstall"] or x["st_rxstall"]) and not self.eot_seen:
+            self.stall_seen = 1
+        # N5: number of RXDATA reads against the number of commands with an RX part
+        # (INTERFACE.md 1.4: one read per word the IP makes available)
+        n_rxcmd = min(3, self.n_rxcmd + 1) if (x["cmd_wr"] and x["cmd_dir"] & 1) else self.n_rxcmd
+        n_rd = min(3, self.n_rd + 1) if x["rx_rd"] else self.n_rd
+        if x["rx_rd"] and n_rd > self.n_rxcmd:
+            self._oob(O_N5)           # a read without an earlier command that receives
+        if x["eot"] and not self.eot_seen and n_rd != n_rxcmd:
+            self._oob(O_N5)           # a missing (or surplus) read at the end of the test
+        self.n_rxcmd, self.n_rd = n_rxcmd, n_rd
         if x["rx_rd"]:
             # O5: line - (line of the first rising edge) >= 8; R3: line - (last rising edge) >= 12
             if not self.rise_seen or self.since_rise1 < 7:
@@ -511,6 +535,7 @@ class SpiHostChecker:
         if self.idle_rem and not self.idle_new:
             if not csb:
                 self._report(E_IDLE, 0, "CSB has just being deasserted")
+                return
             self.idle_rem -= 1
         # ---- check_csn_lead: end_time, comparison (mS:162-181)
         if self.lead_end:
@@ -637,7 +662,8 @@ class SpiHostChecker:
     def outputs(self):
         return dict(chk_err=self.chk_err, n_compared=self.n_compared, n_ignored=self.n_ignored,
                     item_valid=self.item_valid, cfg_oob=self.cfg_oob, scn_oob=self.scn_oob,
-                    err_id=self.err_id, oob_id=self.oob_id, race_id=self.race_id, n_items=self.n_items,
+                    err_id=self.err_id, oob_id=self.oob_id, race_id=self.race_id,
+                    stall_seen=self.stall_seen, n_items=self.n_items,
                     tx_state=self.tx_state, sq_cnt=len(self.q), rxq_cnt=len(self.rxq),
                     wq_cnt=len(self.wq), sim_ended=self.fatal, eot_done=self.done)
 
@@ -655,6 +681,7 @@ class Result(tuple):
         self.first_err_line, self.err_id = chk.first_err_line, chk.err_id
         self.cfg_oob, self.scn_oob, self.oob_id = chk.cfg_oob, chk.scn_oob, chk.oob_id
         self.race_id = chk.race_id
+        self.stall_seen = chk.stall_seen
         self.oob = [OOB_NAMES[b] for b in range(len(OOB_NAMES)) if chk.oob_id >> b & 1]
         self.errors = [ERR_NAMES[b] for b in sorted(ERR_NAMES) if chk.err_id >> b & 1]
         self.bytes, self.reports = chk.bytes, chk.reports
@@ -664,7 +691,8 @@ class Result(tuple):
         return dict(verdict=self.verdict, n_items=self.n_items, n_compared=self.n_compared,
                     n_ignored=self.n_ignored, n_tx_bytes=self.n_tx_bytes, n_rx_bytes=self.n_rx_bytes,
                     first_err_line=self.first_err_line, errors=self.errors, cfg_oob=self.cfg_oob,
-                    scn_oob=self.scn_oob, oob=self.oob, race_id=self.race_id)
+                    scn_oob=self.scn_oob, oob=self.oob, race_id=self.race_id,
+                    stall_seen=self.stall_seen)
 
 
 def read_trace(path):

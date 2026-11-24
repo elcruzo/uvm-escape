@@ -32,7 +32,8 @@ module xcheck_tb;
   wire         cfg_oob   [N];
   wire         scn_oob   [N];
   wire [15:0]  err_id    [N];
-  wire [17:0]  oob_id    [N];
+  wire [18:0]  oob_id    [N];
+  wire         stall_seen[N];
   wire [1:0]   race_id   [N];
   wire [15:0]  n_items   [N];
   wire [1:0]   tx_state  [N];
@@ -48,7 +49,7 @@ module xcheck_tb;
       .rx_rd, .rx_rdata, .eot, .st_txstall, .st_rxstall, .st_active, .sck, .csb, .sd_o, .sd_en, .sd_i, \
       .chk_err(chk_err[k]), .n_compared(n_cmp[k]), .n_ignored(n_ign[k]), .item_valid(item_valid[k]), \
       .cfg_oob(cfg_oob[k]), .scn_oob(scn_oob[k]), .err_id(err_id[k]), .oob_id(oob_id[k]), \
-      .race_id(race_id[k]), .n_items(n_items[k]), .tx_state(tx_state[k]), .sq_cnt(sq_cnt[k]), \
+      .race_id(race_id[k]), .stall_seen(stall_seen[k]), .n_items(n_items[k]), .tx_state(tx_state[k]), .sq_cnt(sq_cnt[k]), \
       .rxq_cnt(rxq_cnt[k]), .wq_cnt(wq_cnt[k]), .sim_ended(sim_ended[k]), .eot_done(eot_done[k]))
 
   spi_host_checker_master                        u0 `PORTS(0);
@@ -62,7 +63,7 @@ module xcheck_tb;
 
   always #5 clk = ~clk;
 
-  localparam logic [17:0] STIM_OOB = 18'h3FFF1;   // oob_id bits that depend on the stimulus only
+  localparam logic [18:0] STIM_OOB = 19'h7FFF1;   // oob_id bits that depend on the stimulus only
 
   integer fi, fo, r, id, ncyc, cyc, k, dump_id;
   integer i_cpol, i_cpha, i_full, i_lead, i_trail, i_idle, i_div;
@@ -100,13 +101,13 @@ module xcheck_tb;
         for (k = 0; k < N; k = k + 1) begin
           if (cfg_oob[k]) begin
             // bound exceeded: only the flags that depend on the stimulus alone are compared
-            h[k] = h[k] * 64'd1000003 + {45'd0, 1'b1, oob_id[k] & STIM_OOB};
+            h[k] = h[k] * 64'd1000003 + {44'd0, 1'b1, oob_id[k] & STIM_OOB};
           end else begin
-            w1 = {10'd0, chk_err[k], item_valid[k], cfg_oob[k], scn_oob[k], sim_ended[k], eot_done[k],
+            w1 = {9'd0, stall_seen[k], chk_err[k], item_valid[k], cfg_oob[k], scn_oob[k], sim_ended[k], eot_done[k],
                   tx_state[k], wq_cnt[k], rxq_cnt[k], sq_cnt[k], race_id[k]};
             h[k] = h[k] * 64'd1000003 + {32'd0, w1};
             h[k] = h[k] * 64'd1000003 + {32'd0, err_id[k], n_items[k]};
-            h[k] = h[k] * 64'd1000003 + {46'd0, oob_id[k]};
+            h[k] = h[k] * 64'd1000003 + {45'd0, oob_id[k]};
             h[k] = h[k] * 64'd1000003 + {32'd0, n_cmp[k]};
             h[k] = h[k] * 64'd1000003 + {32'd0, n_ign[k]};
           end
