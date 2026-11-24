@@ -1,0 +1,2 @@
+csrng_cmd_stage.sv (master): genbits_fips is driven to 0 from the second cycle in which a word waits for genbits_ready (one added flop, one changed assignment).
+Mechanism: K4. Plausibility: contrived. Experiment E08 (docs/RESULTS_E08.md).

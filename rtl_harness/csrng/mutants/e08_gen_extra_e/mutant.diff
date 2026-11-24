@@ -1,0 +1,5 @@
+--- a/csrng_cmd_stage.sv
++++ b/csrng_cmd_stage.sv
+@@ -207 +207 @@
+-    .set_cnt_i(sfifo_cmd_rdata[12+:GenBitsCntrWidth]),
++    .set_cnt_i(sfifo_cmd_rdata[12+:GenBitsCntrWidth] + 1'b1),  // MUTANT

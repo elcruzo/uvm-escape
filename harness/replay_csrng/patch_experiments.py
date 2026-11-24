@@ -153,4 +153,9 @@ if __name__ == "__main__":
             hs = sorted(glob.glob(str(exe.parent / "Vreplay_tb_push_pull_if*__0.cpp")))
             emit(f"BARE      (object files are deleted after the build; generated-code evidence: build/csrng_hazard, SETTLED.md Section 6)")
         if not a.keep: shutil.rmtree(ROOT / f"build/csrng_replay_{v}_bare", ignore_errors=True)
-    (HERE / f"validation/PATCH_EXPERIMENTS_{v}.txt").write_text("\n".join(OUT) + "\n")
+    # A partial run (--only) replaces the lines of its own kinds and keeps the others.
+    f = HERE / f"validation/PATCH_EXPERIMENTS_{v}.txt"
+    kinds = {l.split()[0] for l in OUT if not l.startswith("#")}
+    old = [l for l in (f.read_text().splitlines() if f.exists() else [])
+           if not l.startswith("#") and l.split() and l.split()[0] not in kinds]
+    f.write_text("\n".join([OUT[0]] + old + OUT[1:]) + "\n")

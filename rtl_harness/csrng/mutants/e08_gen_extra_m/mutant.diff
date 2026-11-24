@@ -1,0 +1,5 @@
+--- a/csrng_ctr_drbg.sv
++++ b/csrng_ctr_drbg.sv
+@@ -175 +175 @@
+-          core_data.gen_ctr = cmd_req_glen_i;
++          core_data.gen_ctr = cmd_req_glen_i + 1'b1;  // MUTANT

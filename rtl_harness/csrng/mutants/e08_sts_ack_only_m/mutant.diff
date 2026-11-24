@@ -1,0 +1,5 @@
+--- a/csrng_cmd_stage.sv
++++ b/csrng_cmd_stage.sv
+@@ -570 +570 @@
+-  assign cmd_stage_ack_sts_o = cmd_ack_sts_q;
++  assign cmd_stage_ack_sts_o = cmd_ack_q ? err_sts : cmd_ack_sts_q;  // MUTANT

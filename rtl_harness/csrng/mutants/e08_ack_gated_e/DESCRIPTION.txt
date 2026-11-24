@@ -1,0 +1,2 @@
+csrng_cmd_stage.sv (earlgrey_1.0.0): The acknowledgement is gated with genbits_ready: it is dropped when the requester is not ready on the genbits bus.
+Mechanism: K2. Plausibility: plausible. Experiment E08 (docs/RESULTS_E08.md).

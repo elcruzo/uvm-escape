@@ -7,10 +7,12 @@
 The binary is built (or found cached) once per version; each trace is then one short run of the
 cached simulator binary (build/csrng_replay_<version>/replay_tb), dispatched from a thread pool
 of --jobs workers (default 2; the machine rule is at most two heavy processes). Results keep the
-input order and have the shape of replay.py's JSON, plus the key "trace".
+input order and have the shape of replay.py's JSON, plus the key "trace". Verdicts: ACCEPT,
+REJECT, TIMEOUT (no checker report, but the real bench could not end the test: "would_timeout"),
+INVALID.
 
 Spec file entries: either a path string, or an object
-  {"trace": PATH, "version": "master"|"eg", "concretise": bool, "drive_mid": bool,
+  {"trace": PATH, "version": "master"|"eg", "concretise": bool | "scoreboard", "drive_mid": bool,
    "act_before": bool, "arb_same": bool, "at": {"NAME": LINE}}
 Every key except "trace" is optional and overrides the command-line default for that entry.
 Without --version the version of each trace is its `version` header key.
@@ -50,8 +52,9 @@ def run_many(specs, version=None, jobs=2, items=False, concretise=False, timeout
         if err is None:
             try:
                 opts = dict(defaults); opts.update({k: spec[k] for k in OPT_KEYS if k in spec})
-                if spec.get("concretise", concretise):
-                    tr = replay.concretise(tr, ver, exes[ver])
+                cz = spec.get("concretise", concretise)
+                if cz:
+                    tr = replay.concretise(tr, ver, exes[ver], history="scoreboard" if cz == "scoreboard" else "reference")
                 text, meta = replay.prepare(tr, ver, opts.pop("at", None))
                 res = replay.simulate(exes[ver], text, meta, timeout=timeout, **opts)
             except (Exception, SystemExit) as e:
@@ -92,4 +95,4 @@ if __name__ == "__main__":
     if a.stats:
         print(f"{len(res)} traces in {dt:.2f} s = {len(res) / dt:.1f} traces/s (jobs={a.jobs}, "
               f"includes build check)", file=sys.stderr)
-    sys.exit(0 if all(r["verdict"] in ("ACCEPT", "REJECT") for r in res) else 2)
+    sys.exit(0 if all(r["verdict"] in ("ACCEPT", "REJECT", "TIMEOUT") for r in res) else 2)

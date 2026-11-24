@@ -1,0 +1,5 @@
+--- a/csrng_cmd_stage.sv
++++ b/csrng_cmd_stage.sv
+@@ -556 +556 @@
+-  assign cmd_stage_ack_o = cmd_ack_q;
++  assign cmd_stage_ack_o = cmd_ack_q && genbits_rdy_i;  // MUTANT

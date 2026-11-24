@@ -30,12 +30,16 @@ earlgrey :56-65):
   rsi          csr_wr(ral.reseed_interval, v): only if the header value    -1 (before ctrl)
                differs from the reset value; not part of csrng_init
 
-Prints JSON: {"verdict": "ACCEPT"|"REJECT"|"INVALID", "n_items", "n_compared",
+Prints JSON: {"verdict": "ACCEPT"|"REJECT"|"TIMEOUT"|"INVALID", "would_timeout", "n_items", "n_compared",
 "n_status_compared", "n_words_compared", "n_ignored", "n_checker_err", "n_harness_err",
 "last_cycle", "completed", "reports", "version", "writes", "warnings", "sequence_order_ok",
 "race", "race_reasons", "liveness", "scn_oob", "sva_err", "seq_err", "seq_pending", "model",
 ["items"]}.
   REJECT   at least one uvm_error / uvm_fatal raised by env.scoreboard or an agent of the env.
+  TIMEOUT  no checker report, and the real bench could not end the test from the final state of
+           the trace: a command without acknowledgement (test timeout, 200 ms), or the scoreboard
+           still in its seed wait (uvm_fatal after 1 s). "would_timeout" lists reason and source.
+           Never ACCEPT.
   INVALID  no verdict: harness error, simulator crash, or the monitor-liveness check failed (a
            monitor received no clocking event, wrote a number of items different from the number
            of handshakes of the trace, or the sampled clocking-block data differ from the trace:
@@ -328,9 +332,11 @@ def model_blocks(version, ops, n_blocks=8, exe=None):
     return blocks
 
 
-def concretise(tr: T.Trace, version=None, exe=None) -> T.Trace:
+def concretise(tr: T.Trace, version=None, exe=None, history="reference") -> T.Trace:
+    """history = "reference": tag k is block k of the reference history (INTERFACE.md Section 5).
+    history = "scoreboard": tag k is block k of the scoreboard's own history (README Section 6.6)."""
     version = version or tr.cfg["version"]
-    return T.concretise(tr, lambda ops: model_blocks(version, ops, exe=exe))
+    return T.concretise(tr, lambda ops: model_blocks(version, ops, exe=exe), history=history)
 
 
 def label(tr: T.Trace, version=None, exe=None) -> T.Trace:
@@ -467,6 +473,10 @@ def races(tr: T.Trace, cmds, actions):
         if c.seeded and c.last_line is not None and c.seed_line == c.last_line:
             r.append(f"seed handshake and last command word on line {c.last_line}: two scoreboard threads "
                      "receive their items in the same time step")
+    for i in T.twin(tr)["m11"]:
+        r.append(f"acknowledgement and glen-th rising edge of genbits_valid on line {i}: the two fork branches "
+                 "of csrng_monitor (master :76-85) are both runnable; the item carries glen or glen - 1 words "
+                 "depending on the simulator's process order")
     for i in range(n - 1):
         if L[i].er and L[i].ea and L[i].arb != L[i + 1].arb:
             r.append(f"cmd_arb_idx_q changes at the edge that ends the seed-handshake line {i}: the value "
@@ -621,6 +631,13 @@ def parse_output(out, meta, verbose=False):
                     bad.append(f"csrng_if.mon_cb showed {e['acks_sampled']} acknowledgement cycles; the trace has {e['expected_acks']}")
             if (not aborted and e["items"] != e["expected_items"]) or (aborted and e["items"] > e["expected_items"]):
                 bad.append(f"csrng_monitor wrote {e['items']} items; the original source prescribes {e['expected_items']} for the trace")
+            else:
+                got = [(i["cycle"], i["status"], i["n_words"]) for i in res["items"]]
+                want = [tuple(x) for x in (exp.get("items") or [])][:len(got)]
+                if exp.get("items") is not None and got != want:
+                    k = next(j for j in range(len(got)) if got[j] != want[j])
+                    bad.append(f"csrng_monitor item {k} is (line, status, words) = {got[k]}; the original source "
+                               f"prescribes {want[k]}")
             continue
         tol = 1 if aborted else 0
         if abs(e["items"] - e["handshakes_sampled"]) > tol:
@@ -649,6 +666,29 @@ def parse_output(out, meta, verbose=False):
         res["verdict"], res["invalid_reason"] = "INVALID", "run did not complete"
     else:
         res["verdict"] = "ACCEPT"
+    # Test-end semantics (README Section 5.5): what the real bench would do if the state at the
+    # end of the trace persisted. Never reported as ACCEPT.
+    wt = []
+    ver = meta.get("version")
+    if res.get("seq_pending"):
+        wt.append({"reason": "a command has no acknowledgement: the sequence stays in wait_cmd_ack_or_rst_n and the "
+                             "test ends in the test timeout (200 ms)",
+                   "source": ("csrng_base_vseq.sv:127" if ver == "master" else "csrng_base_vseq.sv:121") +
+                             "; dv_base_test.sv:15,117-118"})
+    if c["finished"] and c["n_chk_err"] == 0:
+        done = res["items"][:res["n_status_compared"]]
+        n_seeded = sum(1 for i in done if i["acmd"] in (T.INS, T.RES))
+        n_exec = sum(1 for m in res["model"] if ("Instantiate of app 0" in m or "Reseed of app 0" in m
+                                                 or "entropy" in m))
+        if n_seeded > n_exec:
+            wt.append({"reason": "the scoreboard thread of the instance is still in its seed wait"
+                                 + (f" and {res['n_ignored']} later item(s) were never processed" if res["n_ignored"] else "")
+                                 + ": uvm_fatal after 1 s (DV_SPINWAIT), or the test timeout",
+                       "source": "csrng_scoreboard.sv:142-159" if ver == "master" else "csrng_scoreboard.sv:109-123"})
+    res["would_timeout"] = wt
+    res["gen_open_at_end"] = bool(exp.get("gen_open"))
+    if res["verdict"] == "ACCEPT" and wt:
+        res["verdict"] = "TIMEOUT"
     if verbose:
         res["log"] = out
     return res
@@ -681,7 +721,7 @@ def run(trace, version=None, verbose=False, timeout=600, drive_mid=False, act_be
     exe = exe or build(version)
     unreal = None
     if do_concretise:
-        tr = concretise(tr, version, exe)
+        tr = concretise(tr, version, exe, history="scoreboard" if do_concretise == "scoreboard" else "reference")
         unreal = getattr(tr, "unrealised", [])
     text, meta = prepare(tr, version, at)
     if unreal is not None:
@@ -708,6 +748,8 @@ if __name__ == "__main__":
     ap.add_argument("--arb-same", action="store_true",
                     help="uvm_hdl_read returns arb_idx of the seed line itself (default: next line)")
     ap.add_argument("--concretise", action="store_true", help="compute gb_bus from gb_tag with the real model")
+    ap.add_argument("--concretise-scb", action="store_true",
+                    help="as --concretise, with tag k = block k of the SCOREBOARD's own history (replay only)")
     ap.add_argument("--label", action="store_true", help="print the trace with gb_tag computed from gb_bus")
     ap.add_argument("--concretise-only", action="store_true", help="print the concretised trace")
     ap.add_argument("--out")
@@ -720,13 +762,13 @@ if __name__ == "__main__":
     if a.rebuild:
         build(ver, force=True)
     if a.label or a.concretise_only:
-        t2 = label(tr0, ver) if a.label else concretise(tr0, ver)
+        t2 = label(tr0, ver) if a.label else concretise(tr0, ver, history="scoreboard" if a.concretise_scb else "reference")
         txt = T.dumps(t2)
         pathlib.Path(a.out).write_text(txt) if a.out else sys.stdout.write(txt)
         sys.exit(0)
     res = run(tr0, ver, a.verbose, drive_mid=a.drive_mid, act_before=a.act_before, arb_same=a.arb_same,
-              at=parse_at(a.at), do_concretise=a.concretise)
+              at=parse_at(a.at), do_concretise="scoreboard" if a.concretise_scb else a.concretise)
     if not a.items:
         res.pop("items", None)
     print(json.dumps(res, indent=1))
-    sys.exit(0 if res["verdict"] in ("ACCEPT", "REJECT") else 2)
+    sys.exit(0 if res["verdict"] in ("ACCEPT", "REJECT", "TIMEOUT") else 2)

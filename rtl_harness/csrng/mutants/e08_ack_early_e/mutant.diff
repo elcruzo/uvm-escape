@@ -1,0 +1,5 @@
+--- a/csrng_cmd_stage.sv
++++ b/csrng_cmd_stage.sv
+@@ -423 +423 @@
+-            if (!sfifo_genbits_full) begin
++            if (!sfifo_genbits_full || cmd_gen_cnt == '0) begin  // MUTANT

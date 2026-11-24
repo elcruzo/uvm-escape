@@ -1,0 +1,2 @@
+csrng_cmd_stage.sv (earlgrey_1.0.0): In the acknowledgement cycle the status output is taken from the combinational error-status mux (default INVALID_ACMD); in every other cycle from the status register.
+Mechanism: K3. Plausibility: contrived. Experiment E08 (docs/RESULTS_E08.md).

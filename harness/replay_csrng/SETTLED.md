@@ -73,6 +73,16 @@ number of words) equals the engine's on every RTL and perturbed trace of the val
 | M13 | Command words transferred while a Generate is open | queued; decoded in the time step in which the Generate item is written; a queued non-Generate command produces its item on that same line with the status of that line | | | `Q4_ack_on_header_line` (two items on one line) |
 | M14 | Generate with `glen` = 0 | as M1 | | 0 | `OOG glen_0` |
 
+Notes after `AUDIT_01.md`:
+
+1. M10 is the behaviour of the original code, not of patch P2: the audit derived it from the
+   unpatched source and executed the unpatched task (`AUDIT_01.md` Section 3.3.2).
+2. M11 depends on the simulator's process order: both fork branches are runnable in that time
+   step and IEEE 1800-2017 4.7 does not order them; another simulator may write the item with
+   `glen` - 1 words. The row is the Verilator order; such traces are flagged `race`.
+3. The command code is the 3-bit `acmd_e` (`M/rtl/csrng_pkg.sv:79-86`, `E :47-56`): a header
+   nibble 0xB is a Generate for the monitor and the scoreboard (`SETTLE R1_acmdB_*`).
+
 Consequences recorded for the checker port:
 
 1. An acknowledgement produces nothing unless a Generate is open and incomplete (M9). The
@@ -106,9 +116,9 @@ model uninstantiated, seed queues empty, no Generate open, `gb_valid` history 0.
 | The scoreboard reads `cmd_arb_idx_q` once per seed, in the time step of the item | `hdl_reads` in the JSON equals the number of seeds |
 | Value read for a handshake on line *i*: the column `c1` of line *i* + 1 (of line *i* on the last line). The testbench publishes it at the falling edge inside cycle *i*, so that the read does not race a testbench write | `Q9_arb_next_line`: index 1 on line *i* + 1 sends the seed to instance 1 and blocks instance 0; `Q9_arb_seed_line_only`: index 1 on line *i* only has no effect; `--arb-same` inverts both |
 | Basis of "line *i* + 1" for the real bench: IEEE 1800-2017 14.13 triggers the clocking-block event in the Observed region; the monitor and the scoreboard run after the design's nonblocking updates of that edge, so the backdoor read returns the post-edge register value. Label: derived (hypothesis for the real bench; test: the read on a commercial simulator). In the real RTL `cmd_arb_idx_q` is 0 on every line of the 68 survey traces (`rtl_harness/csrng/README.md` Section 6), so the choice does not affect any RTL trace of v1 | inspection; RTL survey |
-| A seeded Instantiate/Reseed blocks the instance's scoreboard thread until a seed is attributed to the instance; every later item of the instance waits in the fifo and is never checked if no seed arrives | `S3_no_seed_blocks`: accepted with `n_compared` = 1, `n_ignored` = 1 |
+| A seeded Instantiate/Reseed blocks the instance's scoreboard thread until a seed is attributed to the instance; every later item of the instance waits in the fifo and is never checked if no seed arrives | `S3_no_seed_blocks`: no checker report, `n_compared` = 1, `n_ignored` = 1, verdict `TIMEOUT` (seed wait) |
 | Seed handshake on the line of the command's last word: the Instantiate executes on that line, whichever thread runs first | `Q10a_seed_with_last_word` (flagged `race`) |
-| Seed handshake before the command's header: queued; the later command takes it without waiting | `Q10b_seed_before_command` (the model executes on the command's line; the trace's tag 0 is not realisable because the reference history gives that command no seed) |
+| Seed handshake before the command's header: queued; the later command takes it without waiting | `Q10b_seed_before_command` (the model executes on the command's line; the trace's tag 0 is not realisable because the reference history gives that command no seed: `REJECT` on a junk word). Concretised with the scoreboard's own history the same pins are `ACCEPT` (`README.md` Section 6.6): the tag abstraction cannot express this accepted trace |
 
 ## 6. The clocking hazard (Q14)
 
@@ -129,13 +139,18 @@ sees a handshake.
 | 5 | A static reference to the clocking **event** alone does not help (`+define+STATICEVT`: 0 items, 5 of 5), nor a static read of the interface wires `valid` and `ready` (`+define+STATICRD`: 0 of 5), nor a reset that falls after time 0 (`+define+RESET_FALL`: 0 of 5) | same script |
 | 6 | The replay engine built with neither static readers nor probe processes shows the same failure in both versions: the command-bus monitor writes 0 items for 4 handshakes in 20 of 20 runs, the genbits and entropy monitors work, and `replay.py` reports the run as `INVALID`. With the probe processes alone (`NOSTATIC`) all monitors work, 20 of 20 | `validation/PATCH_EXPERIMENTS_<version>.txt`, `BARE` and `NOSTATIC` lines (in the `BARE` build the probe counters do not exist, hence the wording "received no clocking event" in its `invalid_reason`) |
 
-Not established: why the compiler treats these two inputs as unread. The affected interface is
-the specialisation with default parameters (`HostDataWidth` = 32), read by the default
-specialisation of the parameterised monitor class; fact 3 shows that the 129-bit specialisation
-loses other inputs instead. Hypothesis: the use of a clocking-block input through a
-parameterised virtual interface is attributed to one specialisation only. Test: a reduced
-example with two specialisations and the compiler's debug dumps; phase 1 probe F (one
-specialisation) did not reproduce the defect.
+Not established: why the compiler treats these inputs as unread. The defect is not tied to a
+parameterised specialisation (an earlier version of this section proposed that; withdrawn after
+`AUDIT_01.md` Section 4.3): the audit reproduced the loss of a sampled clocking-block input
+with an unparameterised interface whose input is read only inside an interface task called
+through a virtual interface, where 196 of 400 runs lost the acknowledgement on two of three
+interface instances and the generated code updated `mon_cb.ack` for one instance only; a plain
+`wait_cmd_ack()` without any fork failed the same way, and a static reader of each instance's
+inputs removed the failure (400 of 400). The class of the defect is therefore: **the update of
+a clocking-block input that is read only through a virtual interface (from class code or from
+an interface task called through one) may be omitted for some interface instances**. It can
+affect `csrng_if.mon_cb.cmd_rsp` (acknowledgement, `genbits_valid`, status) as well as the
+`push_pull_if` inputs.
 
 Consequence beyond the command bus: any clocking-block input that only class code reads may be
 constant in a given build. The engine therefore does not rely on which inputs happen to be
@@ -165,8 +180,12 @@ kept.
    them. (Observed before the freeze existed: a missing word produced the data report and then
    the FIPS report of the same word.)
 3. There is no end-of-test check: an item never processed, a Generate still open, a command
-   without acknowledgement produce no report. They are visible as `n_ignored`, in `items`, and
-   as `seq_pending`.
+   without acknowledgement produce no report of the checker. On the real bench a test in that
+   state does not end normally: a pending command ends in the 200 ms test timeout
+   (`dv_base_test.sv:15,117-118`), a scoreboard thread left in its seed wait in a `uvm_fatal`
+   after 1 s (`M scb:142-159`, `E scb:109-123`). The engine reports such a run as `TIMEOUT`
+   with `would_timeout`, never as `ACCEPT` (`README.md` Section 5.5). `S3_no_seed_blocks` is
+   `TIMEOUT` for this reason.
 
 ## 8. Order between the command-bus monitor, the genbits path and the scoreboard
 

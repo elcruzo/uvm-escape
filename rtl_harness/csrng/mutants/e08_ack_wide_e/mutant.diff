@@ -1,0 +1,9 @@
+--- a/csrng_cmd_stage.sv
++++ b/csrng_cmd_stage.sv
+@@ -528 +528 @@
+-  assign cmd_stage_ack_o = cmd_ack_q;
++  assign cmd_stage_ack_o = cmd_ack_q || cmd_ack_q2;  // MUTANT
+@@ -550,0 +551,3 @@
++  // MUTANT: second acknowledgement cycle
++  logic cmd_ack_q2;
++  always_ff @(posedge clk_i) cmd_ack_q2 <= cmd_ack_q;

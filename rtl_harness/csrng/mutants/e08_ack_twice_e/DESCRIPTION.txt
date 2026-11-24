@@ -1,0 +1,2 @@
+csrng_cmd_stage.sv (earlgrey_1.0.0): A Generate is acknowledged when the state database acknowledges its last block and again when the genbits FIFO has drained.
+Mechanism: K2. Plausibility: plausible. Experiment E08 (docs/RESULTS_E08.md).

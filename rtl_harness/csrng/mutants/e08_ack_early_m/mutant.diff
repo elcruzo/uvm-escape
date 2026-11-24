@@ -1,0 +1,5 @@
+--- a/csrng_cmd_stage.sv
++++ b/csrng_cmd_stage.sv
+@@ -432 +432 @@
+-            if (!sfifo_genbits_rvld) begin
++            if (1'b1) begin  // MUTANT: was (!sfifo_genbits_rvld)

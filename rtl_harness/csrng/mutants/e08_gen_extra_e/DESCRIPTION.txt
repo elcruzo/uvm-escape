@@ -1,0 +1,2 @@
+csrng_cmd_stage.sv (earlgrey_1.0.0): A Generate produces glen + 1 blocks (count of remaining requests initialised one too high).
+Mechanism: K1. Plausibility: plausible. Experiment E08 (docs/RESULTS_E08.md).

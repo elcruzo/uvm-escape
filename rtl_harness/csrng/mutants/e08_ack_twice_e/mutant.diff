@@ -1,0 +1,4 @@
+--- a/csrng_cmd_stage.sv
++++ b/csrng_cmd_stage.sv
+@@ -416,0 +417 @@
++            cmd_final_ack = cmd_gen_flag_q && (cmd_gen_cnt == '0);  // MUTANT

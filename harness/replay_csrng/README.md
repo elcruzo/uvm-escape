@@ -31,6 +31,7 @@ counterpart of `harness/replay/` and `harness/replay_pattgen/`.
 | `patches/*.<version>.patch` | The patches (Section 3). |
 | `fetch_base.sh` | Recreates the files of `third_party/opentitan_{master,eg}_csrng/` that the engine compiles, with `git show`. |
 | `SETTLED.md` | Binding answers to the open questions of `harness/csrng/INTERFACE_CHECKER.md` Section 6. |
+| `AUDIT_01.md` | Independent audit (not written by the author of the engine); its corrections R1 to R8 are applied (Section 11). |
 | `validate.py`, `patch_experiments.py`, `validation/` | Validation runs, `RESULTS.txt`, `PATCH_EXPERIMENTS_<version>.txt`, traces. |
 
 ## 2. What is real and what is stubbed
@@ -51,6 +52,16 @@ read exactly once and from the stated location.
 | `dv_base_env_cfg`, `dv_base_env_cov`, `dv_base_scoreboard` | `.../hw/dv/sv/dv_lib/` of the matching commit |
 | `dv_base_reg_pkg` (all files), `dv_utils_pkg`, `dv_macros.svh`, `cip_macros.svh`, `str_utils_pkg`, `bus_params_pkg`, `common_ifs_pkg`, `pins_if`, `prim_mubi_pkg`, `prim_util_pkg`, `prim_assert.sv` | matching commit |
 | UVM | Accellera 1800.2-2020.3.1, Verilator fork, `third_party/uvm/verilator-uvm/src`; `UVM_REGEX_NO_DPI`, `UVM_CMDLINE_NO_DPI`; the HDL backdoor DPI is kept |
+
+Provenance of the AES model (verified, `RESULTS.txt` `MODEL` lines, both versions): each of
+the seven files has the git blob hash of `lowRISC/opentitan` at the pinned commit
+(`git hash-object <file>` equals `git rev-parse <commit>:<path>`; d19cc6e4 for `master`,
+5f6c2406 for `earlgrey_1.0.0`); the SHA-256 values are on the same lines. Reference vectors:
+16 blocks of the engine's model mode (Instantiate with seed and data, Generate 2 with data,
+Reseed, Update, Generate 3) equal an independent AES-256 CTR_DRBG written in `validate.py`
+whose block cipher is `openssl enc -aes-256-ecb` (self-checked with FIPS-197 C.3,
+`8ea2b7ca516745bfeafc49904b496089`). The audit made the same comparison with its own
+implementation (`AUDIT_01.md` Section 4.4).
 
 The AES model is linked as `INTERFACE_CHECKER.md` Section 5.2 records: C flags
 `-I<model dir> -I/opt/homebrew/opt/openssl@3/include`, link flags
@@ -122,6 +133,11 @@ were tested with the `PATCH` lines of `validation/RESULTS.txt`.
    IEEE 1800. The changed lines are type names; no statement, expression or timing control
    changes. `push_pull_monitor.sv` changes on lines 8-10, 12, 90, 99, 137, 138 only.
 5. Status: justified by inspection; no directed trace can distinguish the two spellings.
+6. Independent audit (`AUDIT_01.md` Section 3.2): in each version the 61 removed lines, with
+   the string replaced, are byte-identical to the 61 added lines (`cmp`); every declaration of
+   `DeviceDataWidth` in the unchanged headers defaults to `HostDataWidth`; no file of
+   `csrng_agent/` or `dv/` of either version sets `DeviceDataWidth`. Verdict:
+   behaviour-preserving.
 
 ### 3.2 P2: `csrng_if::wait_cmd_ack_or_rst_n` without `fork`
 
@@ -164,8 +180,21 @@ were tested with the `PATCH` lines of `validation/RESULTS.txt`.
    the acknowledgement (Generate with fewer words), a two-cycle acknowledgement, and both
    fork branches ending in the same time step. In each case the item lines, statuses and word
    counts equal those prescribed by the original source text (`ctrace.monitor_twin`).
-6. Status: justified by inspection for `rst_n` = 1 and confirmed by the directed traces; the
-   unpatched behaviour itself cannot be executed for comparison.
+6. Status: justified by inspection for `rst_n` = 1 and confirmed by the directed traces.
+7. Independent audit (`AUDIT_01.md` Section 3.3.3; supersedes an earlier statement here that
+   the unpatched behaviour cannot be executed): a UVM-free miniature
+   (`build/audit_csrng/zq_p2/zq_p7.sv`) runs the verbatim unpatched `master` and
+   `earlgrey_1.0.0` task bodies and the patched body on identical pseudo-random stimulus.
+   Wherever the unpatched text runs, it produces the same item event at the same time with the
+   same word count and status as the patch: 0 mismatches in 10,168 compared events. The
+   unpatched text ends in signal 11 in about 98 % of the free-running runs, also without UVM.
+   Verdict: behaviour-preserving while `rst_n` = 1; not equivalent with a reset. Limit: one
+   simulator.
+8. The acknowledgement missed on the line of the last command word (`SETTLED.md` M10) is the
+   behaviour of the original code, not of the patch: the original `wait_cmd_ack` has the same
+   `do @(mon_cb) ... while` form and waits for the next clocking event; the audit executed the
+   unpatched task started at an edge with the acknowledgement sampled 1, and it returned at the
+   following acknowledgement (`AUDIT_01.md` Section 3.3.2).
 
 ### 3.3 P3: `csrng_scoreboard::wait_es_item_or_disable`, output argument
 
@@ -188,7 +217,8 @@ were tested with the `PATCH` lines of `validation/RESULTS.txt`.
    Instantiate executes on the seed line), seed in the same time step (returns 0), and the
    `CTRL` write placed after a seeded Instantiate (returns 1: the scoreboard prints its
    "Aborting wait for entropy" message and skips the command, `M scb:659-664`).
-5. Status: justified by inspection and confirmed for both return values.
+5. Status: justified by inspection and confirmed for both return values; the audit exercised
+   both return values with its own traces in both versions (`AUDIT_01.md` Section 3.4).
 
 ### 3.4 P4 (`master` only): `process_csrng_cmd_fifo`, fifo `get` into an array element
 
@@ -210,7 +240,8 @@ were tested with the `PATCH` lines of `validation/RESULTS.txt`.
 4. Evidence: every item of every validation run passes through this statement; the status
    mismatch reports quote the status of the item just received (`RESULTS.txt`,
    `sts_wrong_held`).
-5. Status: justified by inspection.
+5. Status: justified by inspection; exercised by every `master` item of the validation and of
+   the audit's 1,312 differential runs (`AUDIT_01.md` Section 3.5).
 
 ### 3.5 P5: `csrng_env_pkg.sv` (package shell, not a checker file)
 
@@ -319,12 +350,13 @@ The counting functions are in the stub `csrng_cov_if`; the scoreboard source is 
 | Verdict | Condition |
 |---|---|
 | `REJECT` | At least one `uvm_error` or `uvm_fatal` from `env.scoreboard` or an agent of the environment (layer L1) |
-| `ACCEPT` | No such report, the run completed, and the liveness check passed |
+| `ACCEPT` | No such report, the run completed, the liveness check passed, and no component of Section 5.5 is set |
+| `TIMEOUT` | No such report, the run completed, the liveness check passed, and `would_timeout` is not empty (Section 5.5): the real bench could not end the test from the final state of the trace. Never to be read as an acceptance |
 | `INVALID` | No verdict: harness error, simulator crash, or liveness failure (Section 7). `invalid_reason` names it |
 
 ### 5.2 JSON keys
 
-`verdict`, `n_items`, `n_compared`, `n_status_compared`, `n_words_compared`, `n_ignored`,
+`verdict`, `would_timeout`, `gen_open_at_end`, `n_items`, `n_compared`, `n_status_compared`, `n_words_compared`, `n_ignored`,
 `n_checker_err`, `n_harness_err`, `last_cycle`, `completed`, `reports` (every checker report
 with its line, `file:line` and `orig_line`), `model`, `seeds` (lines of the entropy items),
 `liveness`, `version`, `writes`, `warnings`, `sequence_order_ok`, `race`, `race_reasons`,
@@ -350,7 +382,33 @@ relies on them carries that qualification.
 |---|---|
 | `scn_oob` | `SCENARIO.md` Section 6.3, three bits, from requester-side pins and the configuration |
 | `sequence_order_ok` | false if the action plan departs from `csrng_init` or `scn_oob[1]` is set (the requester or entropy source did what the drivers never do) |
-| `race` | true if the verdict may depend on an order the real bench does not fix: an action on a line with a monitor event; a seed handshake on the line of the last word of its command; `arb_idx` changing at the edge that ends a seed line |
+| `race` | true if the verdict may depend on an order the real bench does not fix: an action on a line with a monitor event; a seed handshake on the line of the last word of its command; `arb_idx` changing at the edge that ends a seed line; an acknowledgement on the line of the `glen`-th rising edge of `genbits_valid` while a Generate is open (`SETTLED.md` M11: the two fork branches of the monitor are both runnable, and the item carries `glen` or `glen` - 1 words according to the simulator's process order) |
+
+### 5.5 Test-end semantics: `would_timeout`
+
+The checker has no end-of-test check, and the real bench ends a test that cannot complete by a
+timeout. A run without checker report is therefore `TIMEOUT`, not `ACCEPT`, when one of the
+following holds at the end of the trace. Each entry of `would_timeout` carries the reason and
+the original source.
+
+| Component | Condition (computed by `replay.py`) | Real bench | Source |
+|---|---|---|---|
+| sequence pending | `seq_pending`: a command without the acknowledgement the sequence waits for (hand-written equivalent of Section 5.3) | the sequence stays in `wait_cmd_ack_or_rst_n`; the test ends in the test timeout of 200 ms | `M base_vseq:127`, `E base_vseq:121`; `OT/dv/sv/dv_lib/dv_base_test.sv:15,117-118` |
+| seed wait | among the items whose status was compared, more Instantiate/Reseed items than model executions (the scoreboard's own messages): the instance's thread is in `wait_es_item_or_disable`; later items are counted in `n_ignored` | `DV_SPINWAIT` raises `uvm_fatal` after 1 s, unless the test timeout comes first | `M scb:142-159`, `E scb:109-123` |
+
+Facts:
+
+1. The trace is finite and its last line is the end of the observation (`INTERFACE.md`
+   Section 2 item 4). `TIMEOUT` states what follows if the final state persists; a longer trace
+   that supplies the acknowledgement or the seed has another verdict.
+2. `gen_open_at_end` (a Generate collection open after the last line) is reported and does not
+   by itself set `TIMEOUT`: the monitor has no timeout, and an open collection without a
+   pending sequence does not stop the test.
+3. `earlgrey_1.0.0` `handle_disable` polls with a 1 s timeout as well (`E scb:78-81,98-101`);
+   it does not depend on the trace and is not reported per run. No trace of the validation
+   spans 200 ms of simulated time.
+4. `batch.py` and `validate.py` carry the verdict unchanged; the tables of Section 9 count
+   `TIMEOUT` in its own column.
 
 ## 6. Tags and real data
 
@@ -378,7 +436,15 @@ list of operations, the binary runs it in model mode (Section 4.5), and prints t
    that does not execute in the reference history, or a history that ended at a missing seed)
    cannot be realised: the line receives a junk word and is listed in the JSON key
    `concretise_unrealised`. Example: `SETTLE Q10b_seed_before_command`.
-4. Meaning of "tag = *k*": the bits on the bus are the bits the scoreboard predicts for block
+4. Limit (audit correction R6): a tag is realised against the reference history only. Data
+   equal to the scoreboard's own prediction, where the scoreboard's history differs from the
+   reference history, cannot be written as a tag 0..6: under `INTERFACE.md` Section 5 it is
+   tag 7 or unrealisable. The counterexample to completeness of the tag abstraction is a seed
+   handshake that precedes the Instantiate header: the scoreboard uses that seed, the reference
+   history does not, and a word equal to the scoreboard's prediction is accepted by the real
+   classes. No tag-level differential can show this trace; Section 6.6 gives the replay-only
+   way to express it.
+5. Meaning of "tag = *k*": the bits on the bus are the bits the scoreboard predicts for block
    *k*, provided the scoreboard's model has processed the same history as the reference
    history (`hist_ok` of `INTERFACE_CHECKER.md` Section 4). When the two histories differ, the
    scoreboard's prediction differs from `Bk` and the real comparison fails, which is what the
@@ -414,6 +480,22 @@ only, in the spelling of `reseed_interval` (`0x1` instead of `0x00000001`). The 
 `INTERFACE.md` Section 5 assigns to "the harness" is `replay.label` / `replay.concretise` of
 this directory; `tools/csrng_trace.py` contains none.
 
+### 6.6 Concretisation against the scoreboard's own history (replay only)
+
+`replay.py --concretise-scb` (`replay.concretise(..., history="scoreboard")`, batch spec
+`"concretise": "scoreboard"`) reads tag *k* as "block *k* that the scoreboard's model predicts
+for the Generate in progress". The history is `ctrace.scoreboard_ops`: every item in the order
+the monitor writes it (`ctrace.twin`), every command executed whatever its legality, a seeded
+Instantiate/Reseed taking the oldest seed handshake attributed to instance 0 wherever it lies;
+the blocks come from the real model as in Section 6.1.
+
+| Item | Fact |
+|---|---|
+| Purpose | To write the traces that the tag definition of `INTERFACE.md` cannot express (item 4 of Section 6.2) and to replay them |
+| Evidence | `SETTLE Q10b_seed_before_command`: with reference tags the word is junk and the run is `REJECT`; concretised with the scoreboard's history the same pins are `ACCEPT` with 3 compares, both versions |
+| Status of the tag column | In this mode `gb_tag` does not have the meaning of `INTERFACE.md` Section 5. The mode is not to be used to produce traces for the oracle or the formal models |
+| Not covered | A scoreboard history that depends on process order (`race`), or on `arb_idx` values other than 0 for the seeds of instance 0 |
+
 ## 7. Monitor liveness and the clocking hazard
 
 ### 7.1 The check (every run)
@@ -424,7 +506,7 @@ Three independent observations per interface:
 |---|---|---|
 | A. Static readers | `always @(<interface>.mon_cb)` blocks of the testbench that read the sampled clocking-block inputs: number of clocking events, number of handshakes, a hash of the data at each handshake (command words; generated words; `{fips, word}` at each rising edge of `genbits_valid`; seeds; the status in every cycle) | counts and hashes computed from the trace (`ctrace.expected_counts`) |
 | B. Probe processes | one process per monitor that waits on the monitor's own `cfg.vif.mon_cb` handle: clocking events received, handshakes seen in the sampled values | number of clock edges; A |
-| C. Items | subscribers on the analysis ports of the three `push_pull_monitor`s and of `csrng_monitor` | handshakes of the trace; for `csrng_monitor` the number of items the original source prescribes (`ctrace.monitor_twin`) |
+| C. Items | subscribers on the analysis ports of the three `push_pull_monitor`s and of `csrng_monitor` | handshakes of the trace; for `csrng_monitor` every item as (line, status, number of words) against what the original source prescribes (`ctrace.monitor_twin`; the twin decodes `acmd` with the 3 bits of `acmd_e`, as the monitor's cast does) |
 
 A run is `INVALID` if a probe received no clocking event, if its count differs from the number
 of clock edges by more than one, or if any comparison fails (for a run ended by a fatal, the
@@ -468,7 +550,8 @@ Facts:
 ## 9. Validation
 
 `validation/RESULTS.txt` is the unedited output of `validate.py master` and `validate.py eg`
-(2026-11-24; 696 and 744 replay runs). `validation/PATCH_EXPERIMENTS_<version>.txt` is the
+(2026-11-24, revision after `AUDIT_01.md`; 700 and 748 replay runs: 413 / 247 / 40 / 0 and
+435 / 271 / 42 / 0 `ACCEPT` / `REJECT` / `TIMEOUT` / `INVALID`). `validation/PATCH_EXPERIMENTS_<version>.txt` is the
 output of `patch_experiments.py`. Every statement of this section is verified by those files.
 Traces: `validation/traces/<version>/` (RTL traces labelled with tags; one example per
 perturbation class; the `settle_*`, `oog_*` and `mut_*` traces).
@@ -480,7 +563,7 @@ perturbation class; the `settle_*`, `oog_*` and `mut_*` traces).
 | G1 | Hand-written legal stream (seeded Instantiate with 2 data words, Generate `glen` 2 with 1 data word, seeded Reseed, Update with 3 data words, Generate `glen` 3, Uninstantiate): accepted; one flipped bit: rejected; liveness passes; no crash | 100 of 100 `ACCEPT` (11 compares each, one distinct outcome); 20 of 20 `REJECT` at `csrng_scoreboard.sv:678` | 100 of 100 `ACCEPT`; 20 of 20 `REJECT` at `:660` |
 | G2 | RTL traces of legal streams replay without checker error, every word labelled with its index | 34 of 34 | 34 of 34 |
 | G3 | The `earlgrey_1.0.0` engine passes G1 | n/a | passed |
-| Crashes, liveness failures, harness errors in the whole validation (`INVALID`) | | 0 of 696 runs | 0 of 744 runs |
+| Crashes, liveness failures, harness errors in the whole validation (`INVALID`) | | 0 of 700 runs | 0 of 748 runs |
 
 ### 9.2 Real RTL traces
 
@@ -489,7 +572,7 @@ Four directed and 30 random scenarios per version inside the grammar of `csrng_c
 
 | Quantity | `master` | `earlgrey_1.0.0` |
 |---|---|---|
-| Traces `ACCEPT` / `REJECT` / `INVALID` | 34 / 0 / 0 | 34 / 0 / 0 |
+| Traces `ACCEPT` / `REJECT` / `TIMEOUT` / `INVALID` | 34 / 0 / 0 / 0 | 34 / 0 / 0 / 0 |
 | Compares per trace (status + words): minimum, maximum, total | 1, 43, 473 | 2, 52, 565 |
 | Traces with zero compares | 0 | 0 |
 | Verdict, items and reports identical in a second replay | 34 of 34 | 34 of 34 |
@@ -503,7 +586,7 @@ command grammar.
 ### 9.3 Perturbation classes
 
 Each class is applied to every RTL trace to which it applies. "REJECT / ACCEPT (of)" counts
-traces; "compares" is the range of `n_compared`. An accepted perturbed trace is a **candidate
+traces; `TIMEOUT` runs (Section 5.5) are stated in the row and are in neither count; "compares" is the range of `n_compared`. An accepted perturbed trace is a **candidate
 escape of the scoreboard**; the last column says how many of the accepted traces the two other
 layers (hand-written equivalents) or the `sequence_order_ok` flag mark, as (`master`,
 `earlgrey_1.0.0`). No oracle has judged these traces; a class in which the documentation does
@@ -515,7 +598,7 @@ not forbid the perturbed behaviour is not an escape.
 | `surplus_word_copy` | one surplus word before the acknowledgement (copy of the last word) | 0 / 25 (25) | 6..43 | 0 / 29 (29) | 3..52 | none |
 | `surplus_word_other` | one surplus word before the acknowledgement (different data) | 0 / 25 (25) | 6..43 | 0 / 29 (29) | 3..52 | none |
 | `word_missing` | last word of a Generate with `glen` >= 2 missing | 23 / 0 (23) | 4..23 | 26 / 0 (26) | 4..24 | n/a |
-| `ack_missing_last` | acknowledgement of the last command missing | 0 / 34 (34) | 1..43 | 0 / 34 (34) | 2..52 | pending (34, 34) |
+| `ack_missing_last` | acknowledgement of the last command missing | 0 / 0 (34); **34 `TIMEOUT`** | 1..43 | 0 / 0 (34); **34 `TIMEOUT`** | 2..52 | n/a: no checker report, the sequence waits for the acknowledgement (test timeout) |
 | `ack_duplicated` | acknowledgement pulse duplicated | 0 / 32 (32) | 2..43 | 0 / 34 (34) | 2..52 | none |
 | `ack_widened` | acknowledgement two cycles wide | 0 / 32 (32) | 2..43 | 0 / 34 (34) | 2..52 | none |
 | `sts_wrong_at_ack` | status 1 on one acknowledgement line only | 0 / 32 (32) | 2..43 | 0 / 34 (34) | 2..52 | L3 (32, 34) |
@@ -534,8 +617,10 @@ Mechanism of each accepted class, from `SETTLED.md` Sections 3 and 8:
 
 1. `surplus_word_*`: the monitor stops reading `genbits_valid` at the `glen`-th rising edge;
    the item is already written.
-2. `ack_missing_last`, `ack_duplicated`, `ack_widened`, `cmd_without_ack`: an acknowledgement
-   produces nothing unless a Generate is open and incomplete; there is no end-of-test check.
+2. `ack_duplicated`, `ack_widened`, `cmd_without_ack`: an acknowledgement produces nothing
+   unless a Generate is open and incomplete. `ack_missing_last` draws no checker report for the
+   same reason and because there is no end-of-test check; it is `TIMEOUT`, not a candidate
+   escape of the bench.
 3. `sts_wrong_at_ack`, `sts_outside_ack_unsampled`: the status is sampled only on the line on
    which an item is written, never in the acknowledgement cycle (unless that cycle ends an
    incomplete Generate). A status that has returned to 0 by the next item is not seen.
@@ -546,8 +631,9 @@ Mechanism of each accepted class, from `SETTLED.md` Sections 3 and 8:
    no data comparison depends on the order. In three of them the exchange leaves the grammar
    (`scn_oob[0]`).
 
-All 296 (`master`) and 318 (`earlgrey_1.0.0`) accepted runs, including the three accepted
-mutant runs, are listed as `ESCAPE_CANDIDATE` lines in `RESULTS.txt`.
+All 262 (`master`) and 284 (`earlgrey_1.0.0`) accepted runs, including the three accepted
+mutant runs, are listed as `ESCAPE_CANDIDATE` lines in `RESULTS.txt`; the 34 and 36 `TIMEOUT`
+runs as `TIMEOUT_CANDIDATE` lines.
 
 ### 9.4 Real RTL outside the grammar (`OOG` lines)
 
@@ -558,20 +644,23 @@ the unmodified RTL. A rejection is a **candidate false alarm outside the regress
 | Stream | RTL response | `master` | `earlgrey_1.0.0` |
 |---|---|---|---|
 | Generate, Instantiate, Generate, Uninstantiate | first Generate acknowledged with status 3 two lines after its header, no word | `REJECT` at `:643`: the Generate item is written at that acknowledgement and carries 3; expected 0 | `REJECT` at `:629`, same |
-| Instantiate, Instantiate (1 data word), Generate | `master`: status 3 acknowledged on the line of the second Instantiate's last word. `earlgrey_1.0.0`: one line after it; the following Generate is accepted and not acknowledged within 4000 lines | `REJECT` at `:643`: the second item carries 3; expected 0 | `ACCEPT`, 2 compares; flagged by L3 and pending |
-| Instantiate, Uninstantiate, Update (1 data word), Instantiate | `master`: status 3 on the line of the Update's last word. `earlgrey_1.0.0`: one line after it; the following Instantiate is not acknowledged within 4000 lines | `REJECT` at `:643`: the third item carries 3; expected 0 | `ACCEPT`, 4 compares (the fourth item carries 3 and 3 is expected); flagged by L3 and pending |
+| Instantiate, Instantiate (1 data word), Generate | `master`: status 3 acknowledged on the line of the second Instantiate's last word. `earlgrey_1.0.0`: one line after it; the following Generate is accepted and not acknowledged within 4000 lines | `REJECT` at `:643`: the second item carries 3; expected 0 | `TIMEOUT` (sequence pending), 2 compares, no checker report; flagged by L3 |
+| Instantiate, Uninstantiate, Update (1 data word), Instantiate | `master`: status 3 on the line of the Update's last word. `earlgrey_1.0.0`: one line after it; the following Instantiate is not acknowledged within 4000 lines | `REJECT` at `:643`: the third item carries 3; expected 0 | `TIMEOUT` (sequence pending), 4 compares (the fourth item carries 3 and 3 is expected), no checker report; flagged by L3 |
 | `RESEED_INTERVAL` = 1: Instantiate, Generate, Generate, Uninstantiate | statuses 0, 0, 4, 0; the second Generate delivers no word | `REJECT` at `:643`: the item of the second Generate is written at its acknowledgement and carries 4; expected 0 | `REJECT` at `:629`, same |
 | Instantiate, `acmd` 7, Generate, Uninstantiate | statuses 0, 1, 0, 0 | `REJECT` at `:643` on the last item: it carries 0, the expected status is still 1 (the expectation is not reset after the erroneous command) | `REJECT` at `:629`, same |
 | Instantiate, Generate `glen` 0, Generate 1, Uninstantiate | `master` statuses 0, 2, 0, 0; `earlgrey_1.0.0` 0, 0, 0, 0 | `REJECT` at `:643` on the last item: it carries 0, the expected status is still 2 | `REJECT` at `:660`: data comparison of the following Generate |
 
-Real-RTL rejections: 6 of 6 streams (`master`), 4 of 6 (`earlgrey_1.0.0`). All ten carry
+Real-RTL rejections: 6 of 6 streams (`master`), 4 of 6 (`earlgrey_1.0.0`; the other two are
+`TIMEOUT`). All ten carry
 `scn_oob[0]` or `scn_oob[2]`: the regression sends none of these streams while the scoreboard is
 connected (`SCENARIO.md` Section 3.3).
 
 ### 9.5 RTL mutants (`MUTANT` lines)
 
 Scenario: seeded Instantiate, Generate 3, Generate 1, Uninstantiate; `genbits_ready` delays 30,
-90, and constant high.
+90, and constant high. The mutant list is pinned in `validate.py` (`MUTANTS`); other mutants in
+`rtl_harness/csrng/mutants/` (`e08_*`) belong to other work and are not run here. Both
+versions ran through this section in the revised validation.
 
 | Mutant (`rtl_harness/csrng/mutants/`) | Verdicts | Report |
 |---|---|---|
@@ -608,6 +697,19 @@ Facts that follow:
 
 `validation/PATCH_EXPERIMENTS_<version>.txt`; Sections 3 and 7.2, `SETTLED.md` Section 6.
 
+Starved engine (rebuilt after the audit, `patch_experiments.py <version> --only bare`): the
+engine compiled with neither static readers nor probe processes
+(`+define+REPLAY_NO_STATIC_CB +define+REPLAY_NO_PROBES`), on a legal stream (Instantiate,
+Generate 1, Generate 2, Uninstantiate):
+
+| Version | Runs | Command-bus monitor items / handshakes | Genbits, entropy monitors | `csrng_monitor` items | Verdict of `replay.py` |
+|---|---|---|---|---|---|
+| `master` | 20 | 0 / 4 in 20 of 20 | 3 / 3, 1 / 1 | 0 (4 prescribed) | `INVALID` (liveness) |
+| `earlgrey_1.0.0` | 20 | 0 / 4 in 20 of 20 | 3 / 3, 1 / 1 | 0 (4 prescribed) | `INVALID` (liveness) |
+
+Without the liveness check each of these runs would have read as "no checker report". With the
+probe processes alone (`master`, `NOSTATIC`): all monitors live, 20 of 20.
+
 ## 10. Fidelity limits
 
 1. The classes under test are compiled with the patches of Section 3. P2 is equivalent to the
@@ -627,7 +729,10 @@ Facts that follow:
 7. The reference history of Section 6 is an implementation of rules written by the checker
    side; it is not the oracle. It decides which bits "tag *k*" denotes, not what is legal.
 8. Order of processes inside one time step (monitor against monitor, scoreboard thread against
-   scoreboard thread) is that of Verilator; cases in which it can matter are flagged `race`.
+   scoreboard thread, the two fork branches of `csrng_monitor`) is that of Verilator; the cases
+   in which it can matter are flagged `race` (Section 5.4), including an acknowledgement on the
+   line of the `glen`-th rising edge. `SETTLE V5_ack_with_last_rise` and
+   `PATCH if_ack_and_last_rise_same_line` show the Verilator order only.
 9. Two out-of-grammar RTL runs per version (Section 9.4, rows 2 and 3) end at the line limit of
    4000 with a command outstanding. `master`: the RTL acknowledges the erroneous command on the
    line of its last word, and the host driver of the RTL harness, which starts to wait after
@@ -636,3 +741,20 @@ Facts that follow:
    The replayed lines are real RTL output in both cases.
 10. The perturbation classes are edits of traces, not designs. Reachability by a plausible
     design is shown only for the classes that a mutant reproduces (Section 9.5).
+
+## 11. Corrections after `AUDIT_01.md` (2026-11-24)
+
+| Audit item | Change |
+|---|---|
+| R1 | `ctrace.twin` decodes `acmd` with 3 bits; a header nibble 0xB with an open collection is no longer `INVALID`. Regression: `SETTLE R1_acmdB_glen2_open`, `R1_acmdB_glen1_word` |
+| R2 | `race` covers an acknowledgement on the line of the `glen`-th rising edge (Section 5.4, Section 10 item 8) |
+| R3 | Section 3.2 items 7 and 8 record the audit's execution of the unpatched text |
+| R4 | `SETTLED.md` Section 6.1: the description of the hazard is widened |
+| R5 | Verdict `TIMEOUT` with `would_timeout` (Section 5.5); validation tables restated (Section 9) |
+| R6 | Section 6.2 item 4 states the limit; Section 6.6 adds the replay-only concretisation |
+| R7 | `validate.py` uses a pinned mutant list (`MUTANTS`) |
+| R8 | The liveness check compares every `csrng_monitor` item as (line, status, words) |
+| Not done by the audit | Starved build: Section 9.7; `master` validation through the mutants: Section 9.5; AES provenance and reference vectors: Section 2.1 |
+
+Correction to an earlier statement of this file: Section 3.2 said that the unpatched behaviour
+of P2 cannot be executed for comparison. It can, in a miniature without UVM (item R3).

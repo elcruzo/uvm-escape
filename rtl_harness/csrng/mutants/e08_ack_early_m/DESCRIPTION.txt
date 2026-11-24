@@ -1,0 +1,2 @@
+csrng_cmd_stage.sv (master): A Generate is acknowledged when its last block has been produced, without waiting for the genbits FIFO to drain.
+Mechanism: K2. Plausibility: plausible. Experiment E08 (docs/RESULTS_E08.md).
