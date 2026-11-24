@@ -1,5 +1,3 @@
-[rtl_s3_p2_d] STOPPED before depth 67: c_reject unreached through step 32 (trace cycles 0..30) | wall None s | reached {'c_vac_any': 21, 'c_vac_n': 27, 'c_vac_invert': 29, 'c_vac_pulse': 29, 'c_vac_phase': 30} | unreached []
-[rtl_v_s2_p2_x4] c_few unreached to depth 71: every trace has at least N compared items | wall 167 s | reached {} | unreached ['c_few']
 trace0.vcd ['c_vac_any']: VACUITY WITNESS
    cfg {'clk_div': 0, 'dc_resn': 0, 'invert': 1, 'phase_delay': '0x4000', 'blink_en': 1, 'htbt_en': 1, 'dc_a': 0, 'dc_b': '0x4000', 'blink_x': 5, 'blink_y': '0x3fff'} | CNTR_EN at 6, PWM_EN at 11, scoreboard leads by 3/3
    RTL re-simulation identical: True | python port rejects: False  | oracle spec=[] silent=[]

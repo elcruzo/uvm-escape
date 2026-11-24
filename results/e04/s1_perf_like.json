@@ -1,0 +1,142 @@
+[
+ {
+  "label": "P=2",
+  "cfg": {
+   "clk_div": 0,
+   "dc_resn": 0,
+   "en": 1,
+   "invert": 0,
+   "phase_delay": 0,
+   "blink_en": 1,
+   "htbt_en": 1,
+   "dc_a": 0,
+   "dc_b": 0,
+   "blink_x": 65535,
+   "blink_y": 65535
+  },
+  "verdict": "REJECT",
+  "n_items": 65540,
+  "n_compared": 65532,
+  "fatal_cycle": "131090"
+ },
+ {
+  "label": "P=4 (CLK_DIV=1)",
+  "cfg": {
+   "clk_div": 1,
+   "dc_resn": 0,
+   "en": 1,
+   "invert": 0,
+   "phase_delay": 0,
+   "blink_en": 1,
+   "htbt_en": 1,
+   "dc_a": 0,
+   "dc_b": 0,
+   "blink_x": 65535,
+   "blink_y": 65535
+  },
+  "verdict": "REJECT",
+  "n_items": 65540,
+  "n_compared": 65532,
+  "fatal_cycle": "262170"
+ },
+ {
+  "label": "P=4 (DC_RESN=1), phase delay 0xFFFF",
+  "cfg": {
+   "clk_div": 0,
+   "dc_resn": 1,
+   "en": 1,
+   "invert": 0,
+   "phase_delay": 65535,
+   "blink_en": 1,
+   "htbt_en": 1,
+   "dc_a": 0,
+   "dc_b": 0,
+   "blink_x": 65535,
+   "blink_y": 65535
+  },
+  "verdict": "REJECT",
+  "n_items": 65540,
+  "n_compared": 65532,
+  "fatal_cycle": "262170"
+ },
+ {
+  "label": "P=6 (CLK_DIV=2)",
+  "cfg": {
+   "clk_div": 2,
+   "dc_resn": 0,
+   "en": 1,
+   "invert": 0,
+   "phase_delay": 0,
+   "blink_en": 1,
+   "htbt_en": 1,
+   "dc_a": 0,
+   "dc_b": 0,
+   "blink_x": 65535,
+   "blink_y": 65535
+  },
+  "verdict": "REJECT",
+  "n_items": 65540,
+  "n_compared": 65532,
+  "fatal_cycle": "393250"
+ },
+ {
+  "label": "P=2, A=B=0xFFFF",
+  "cfg": {
+   "clk_div": 0,
+   "dc_resn": 0,
+   "en": 1,
+   "invert": 0,
+   "phase_delay": 0,
+   "blink_en": 1,
+   "htbt_en": 1,
+   "dc_a": 65535,
+   "dc_b": 65535,
+   "blink_x": 65535,
+   "blink_y": 65535
+  },
+  "verdict": "ACCEPT",
+  "n_items": 65553,
+  "n_compared": 65545,
+  "fatal_cycle": "-"
+ },
+ {
+  "label": "P=2, X=Y=0",
+  "cfg": {
+   "clk_div": 0,
+   "dc_resn": 0,
+   "en": 1,
+   "invert": 0,
+   "phase_delay": 0,
+   "blink_en": 1,
+   "htbt_en": 1,
+   "dc_a": 0,
+   "dc_b": 0,
+   "blink_x": 0,
+   "blink_y": 0
+  },
+  "verdict": "ACCEPT",
+  "n_items": 65554,
+  "n_compared": 0,
+  "fatal_cycle": "-"
+ },
+ {
+  "label": "P=2, blink without heartbeat",
+  "cfg": {
+   "clk_div": 0,
+   "dc_resn": 0,
+   "en": 1,
+   "invert": 0,
+   "phase_delay": 0,
+   "blink_en": 1,
+   "htbt_en": 0,
+   "dc_a": 0,
+   "dc_b": 0,
+   "blink_x": 65535,
+   "blink_y": 65535
+  },
+  "verdict": "ACCEPT",
+  "n_items": 65554,
+  "n_compared": 65546,
+  "fatal_cycle": "-"
+ }
+]

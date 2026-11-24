@@ -27,12 +27,19 @@
   "c_few": 66
  },
  "unreached": [],
- "wall_s": 60,
+ "wall_s": 33,
  "last_step": 66,
  "undriven": false,
  "error": false,
- "driver_wall_s": 0,
+ "driver_wall_s": 35,
  "complete": true,
+ "sby_script": "[options]\nmode cover\ndepth 67\n[engines]\nsmtbmc yices\n[script]\nread_verilog -formal /work/build/formal/pwm_rtl_flat.v\nread_verilog -sv -formal  -DCHECKER_MASTER -DNO_ORACLE -DHTBT_ONLY -DHTBT_COARSE -DX_LATE_EN -DX_RESETDC -DX_HTBT_EQ -DX_SYNC_EXPIRED -DX_SYNC_SHORT -DVAC_ONLY -DP_MIN_CLK_DIV=0 -DP_MAX_CLK_DIV=0 -DP_MIN_DC_RESN=0 -DP_MAX_DC_RESN=0 -DP_MIN_CNTR_AT=6 -DP_MAX_CNTR_AT=7 -DP_MAX_BLINK_X=5 -DP_VAC_N=3 -DP_MIN_SKEW=3 -DP_MAX_SKEW=4 -DP_END=65 /work/spec/pwm_spec_oracle.sv\nread_verilog -sv -formal  -DCHECKER_MASTER -DNO_ORACLE -DHTBT_ONLY -DHTBT_COARSE -DX_LATE_EN -DX_RESETDC -DX_HTBT_EQ -DX_SYNC_EXPIRED -DX_SYNC_SHORT -DVAC_ONLY -DP_MIN_CLK_DIV=0 -DP_MAX_CLK_DIV=0 -DP_MIN_DC_RESN=0 -DP_MAX_DC_RESN=0 -DP_MIN_CNTR_AT=6 -DP_MAX_CNTR_AT=7 -DP_MAX_BLINK_X=5 -DP_VAC_N=3 -DP_MIN_SKEW=3 -DP_MAX_SKEW=4 -DP_END=65 /work/checker_models/pwm_checker_eg.sv\nread_verilog -sv -formal  -DCHECKER_MASTER -DNO_ORACLE -DHTBT_ONLY -DHTBT_COARSE -DX_LATE_EN -DX_RESETDC -DX_HTBT_EQ -DX_SYNC_EXPIRED -DX_SYNC_SHORT -DVAC_ONLY -DP_MIN_CLK_DIV=0 -DP_MAX_CLK_DIV=0 -DP_MIN_DC_RESN=0 -DP_MAX_DC_RESN=0 -DP_MIN_CNTR_AT=6 -DP_MAX_CNTR_AT=7 -DP_MAX_BLINK_X=5 -DP_VAC_N=3 -DP_MIN_SKEW=3 -DP_MAX_SKEW=4 -DP_END=65 /work/checker_models/pwm_checker_master.sv\nread_verilog -sv -formal  -DCHECKER_MASTER -DNO_ORACLE -DHTBT_ONLY -DHTBT_COARSE -DX_LATE_EN -DX_RESETDC -DX_HTBT_EQ -DX_SYNC_EXPIRED -DX_SYNC_SHORT -DVAC_ONLY -DP_MIN_CLK_DIV=0 -DP_MAX_CLK_DIV=0 -DP_MIN_DC_RESN=0 -DP_MAX_DC_RESN=0 -DP_MIN_CNTR_AT=6 -DP_MAX_CNTR_AT=7 -DP_MAX_BLINK_X=5 -DP_VAC_N=3 -DP_MIN_SKEW=3 -DP_MAX_SKEW=4 -DP_END=65 /work/harness/formal/conf_rtl.sv\nprep -top conf_rtl\n",
+ "sha256": {
+  "harness/formal/conf_rtl.sv": "081f262caa7e81ea",
+  "harness/formal/run_conf.sh": "e4266ec784320860",
+  "checker_models/pwm_checker_master.sv": "61384109f11a1923",
+  "build/formal/pwm_rtl_flat.v": "d3de774d0790d168"
+ },
  "command": "TOP=conf_rtl SOLVER=yices DOCKER=1 PARAMS=\"MIN_CLK_DIV=0 MAX_CLK_DIV=0 MIN_DC_RESN=0 MAX_DC_RESN=0 MIN_CNTR_AT=6 MAX_CNTR_AT=7 MAX_BLINK_X=5 VAC_N=3 MIN_SKEW=3 MAX_SKEW=4 END=65\" harness/formal/run_conf.sh rtl_v_s3_p2 67 live CHECKER_MASTER NO_ORACLE HTBT_ONLY HTBT_COARSE X_LATE_EN X_RESETDC X_HTBT_EQ X_SYNC_EXPIRED X_SYNC_SHORT VAC_ONLY",
  "witnesses": [
   {

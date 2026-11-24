@@ -1,0 +1,33 @@
+| Stage | Job | Space | Excluded classes | Depth | Wall time (s) | Outcome | `c_vac_*` covers reached (cover@step) |
+|---|---|---|---|---|---|---|---|
+| bench | `rtl_bench_yices` (yices) | plain, CLK_DIV=0, DC_RESN=0 | C1 | 47 | 112 | c_reject unreached to depth 47 | any@21, n@25, pulse@25, invert@25, phase@26 |
+| bench | `rtl_bench_bitwuzla` (bitwuzla) | plain, CLK_DIV=0, DC_RESN=0 | C1 | 47 | 202 | c_reject unreached to depth 47 | any@21, invert@25, n@25, pulse@25, phase@26 |
+| bench | `rtl_bench_z3` (z3) | plain, CLK_DIV=0, DC_RESN=0 | C1 | 47 | 1724 | c_reject unreached to depth 47 | any@21, n@25, invert@25, pulse@25, phase@26 |
+| i | `rtl_s1_d0r0` | plain, CLK_DIV=0, DC_RESN=0 (P=2) | C1 | 47 | 274 | c_reject unreached to depth 47 | any@21, n@25, pulse@25, invert@25, phase@26 |
+| i | `rtl_s1_d1r0_a` | plain, CLK_DIV=1, DC_RESN=0 (P=4) | C1 | 71 | 616 | c_reject unreached to depth 71 | any@31, n@39, pulse@39, invert@39, phase@41 |
+| i | `rtl_s1_d0r1_a` | plain, CLK_DIV=0, DC_RESN=1 (P=4) | C1 | 71 | 155 | c_reject reached at step 30: CONFIRMED FALSE ALARM | any@29, n@37, phase@37, pulse@37, invert@37 |
+| i | `rtl_s1_d0r1_b` | plain, CLK_DIV=0, DC_RESN=1 (P=4) | C1 C4 | 71 | 3719 | c_reject unreached to depth 71 | any@29, n@37, phase@37, pulse@37, invert@37 |
+| i | `rtl_s1_d1r1_b` | plain, CLK_DIV=1, DC_RESN=1 (P=8), CNTR_EN at 6..7 | C1 C4 | 113 | | not run | |
+| i | `rtl_s1_d0r1_skip0` | plain, CLK_DIV=0, DC_RESN=1, DUTY_CYCLE = reset value, DUTY_CYCLE write seen by the scoreboard | C1 ONLY_RESETDC CSR_SKIP0 | 71 | stopped | STOPPED before depth 71: c_reject unreached through step 55 (trace cycles 0..53) | any@31, invert@39, n@39, pulse@39, phase@40 |
+| i | `rtl_s1_d0r1_skip0n` | as rtl_s1_d0r1_skip0, CNTR_EN at 6..7 | C1 ONLY_RESETDC CSR_SKIP0 | 66 | 771 | c_reject unreached to depth 66 | any@31, invert@39, n@39, pulse@39, phase@40 |
+| control | `rtl_ctl_tight` | as rtl_s1_d0r0, C1 bound relaxed by one cycle | C1 | 47 | 51 | c_reject reached at step 22: CONFIRMED FALSE ALARM | any@21, invert@25, n@25, pulse@25, phase@26 |
+| control | `rtl_ctl_planted` | as rtl_s1_d0r0, planted defect in a copy of the checker port | C1 | 47 | 113 | c_reject reached at step 20 | any@21, n@25, pulse@25, phase@26 |
+| ii | `rtl_s2_p2_a` | blink, P=2, X,Y<=5 | C1 C4 | 71 | 128 | c_reject reached at step 20: CONFIRMED FALSE ALARM | any@21, n@27, invert@29, pulse@29, phase@30 |
+| ii | `rtl_s2_p2_b` | blink, P=2, X,Y<=5 | C1 C4 C3 | 71 | 328 | c_reject reached at step 24: CONFIRMED FALSE ALARM | any@21, n@27, invert@29, pulse@29, phase@30 |
+| ii | `rtl_s2_p2_c` | blink, P=2, X,Y<=5 | C1 C4 C2 | 71 | 434 | c_reject reached at step 27: CONFIRMED FALSE ALARM | any@21, n@27, invert@29, pulse@29, phase@30 |
+| ii | `rtl_s2_p2_d` | blink, P=2, X,Y<=5 | C1 C4 C2 C3 | 71 | 5600 | c_reject unreached to depth 71 | any@21, n@27, invert@29, pulse@29, phase@30 |
+| ii | `rtl_s2_p4_d` | blink, CLK_DIV=0, DC_RESN=1 (P=4), X,Y<=5 | C1 C4 C2 C3 | 107 | | not run | |
+| ii | `rtl_s2_small` | blink, P=2, X,Y<=3 (FIDELITY M1) | C1 C4 | 61 | stopped | STOPPED before depth 61: c_reject unreached through step 50 (trace cycles 0..48) | none |
+| iii | `rtl_s3_p2_a` | heartbeat, P=2, X<=5 | C1 C4 | 67 | 518 | c_reject reached at step 28: REJECTION, SILENT-DEFAULT ONLY | any@21, n@27, invert@29, pulse@29, phase@30 |
+| iii | `rtl_s3_p2_b` | heartbeat, P=2, X<=5 | C1 C4 S1 | 67 | 449 | c_reject reached at step 28: CONFIRMED FALSE ALARM | any@21, n@27, invert@29, pulse@29, phase@30 |
+| iii | `rtl_s3_p2_c` | heartbeat, P=2, X<=5 | C1 C4 C2 C3 | 67 | 232 | c_reject reached at step 28: REJECTION, SILENT-DEFAULT ONLY | any@21, n@27, pulse@29, invert@29, phase@30 |
+| iii | `rtl_s3_p2_d` | heartbeat, P=2, X<=5, A, B, Y free (16 bit) | C1 C4 S1 C2 C3 | 67 | stopped | STOPPED before depth 67: c_reject unreached through step 32 (trace cycles 0..30) | any@21, n@27, invert@29, pulse@29, phase@30 |
+| iii | `rtl_s3_p2_e` | heartbeat, P=2, X<=5, A,B in {0,0x4000,0x8000,0xC000}, Y in {0x3FFF,0x7FFF} | C1 C4 S1 C2 C3 | 67 | 5440 | c_reject unreached to depth 67 | any@21, n@27, invert@29, pulse@29, phase@30 |
+| iii | `rtl_s3_p4_d` | heartbeat, CLK_DIV=0, DC_RESN=1 (P=4), X<=5 | C1 C4 S1 C2 C3 | 99 | | not run | |
+| vacuity | `rtl_v_s1_d0r0` | plain, P=2 | C1 | 47 | 47 | c_few unreached to depth 47: every trace has at least N compared items | n/a |
+| vacuity | `rtl_v_s1_d1r0` | plain, CLK_DIV=1, DC_RESN=0 (P=4) | C1 | 71 | 84 | c_few unreached to depth 71: every trace has at least N compared items | n/a |
+| vacuity | `rtl_v_s1_d0r1` | plain, CLK_DIV=0, DC_RESN=1 (P=4) | C1 C4 | 71 | 129 | c_few unreached to depth 71: every trace has at least N compared items | n/a |
+| vacuity | `rtl_v_s2_p2` | blink, P=2, X,Y<=5 | C1 C4 C2 C3 | 71 | 82 | c_few reached at step 70: some trace has fewer than N compared items | n/a |
+| vacuity | `rtl_v_s2_p2_x4` | blink, P=2, X in 4..5, Y<=5 | C1 C4 C2 C3 | 71 | 167 | c_few unreached to depth 71: every trace has at least N compared items | n/a |
+| vacuity | `rtl_v_s3_p2` | heartbeat (reduced), P=2, X<=5 | C1 C4 S1 C2 C3 | 67 | 60 | c_few reached at step 66: some trace has fewer than N compared items | n/a |
+| vacuity | `rtl_v_s3_p2_x4` | heartbeat (reduced), P=2, X in 4..5 | C1 C4 S1 C2 C3 | 67 | 71 | c_few unreached to depth 67: every trace has at least N compared items | n/a |

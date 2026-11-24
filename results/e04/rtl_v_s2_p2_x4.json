@@ -19,18 +19,25 @@
  "model": "live",
  "timeout": 14400,
  "expect": null,
- "of": "rtl_s2_p2_x4",
+ "of": "rtl_s2_p2_d",
  "done": true,
  "reached": {},
  "unreached": [
   "c_few"
  ],
- "wall_s": 167,
+ "wall_s": 117,
  "last_step": 70,
  "undriven": false,
  "error": false,
- "driver_wall_s": 0,
+ "driver_wall_s": 119,
  "complete": true,
+ "sby_script": "[options]\nmode cover\ndepth 71\n[engines]\nsmtbmc yices\n[script]\nread_verilog -formal /work/build/formal/pwm_rtl_flat.v\nread_verilog -sv -formal  -DCHECKER_MASTER -DNO_ORACLE -DBLINK_ONLY -DX_LATE_EN -DX_RESETDC -DX_SYNC_EXPIRED -DX_SYNC_SHORT -DVAC_ONLY -DP_MIN_CLK_DIV=0 -DP_MAX_CLK_DIV=0 -DP_MIN_DC_RESN=0 -DP_MAX_DC_RESN=0 -DP_MIN_CNTR_AT=6 -DP_MAX_CNTR_AT=7 -DP_MIN_BLINK_X=4 -DP_MAX_BLINK_X=5 -DP_MAX_BLINK_Y=5 -DP_VAC_N=1 -DP_MIN_SKEW=3 -DP_MAX_SKEW=4 -DP_END=69 /work/spec/pwm_spec_oracle.sv\nread_verilog -sv -formal  -DCHECKER_MASTER -DNO_ORACLE -DBLINK_ONLY -DX_LATE_EN -DX_RESETDC -DX_SYNC_EXPIRED -DX_SYNC_SHORT -DVAC_ONLY -DP_MIN_CLK_DIV=0 -DP_MAX_CLK_DIV=0 -DP_MIN_DC_RESN=0 -DP_MAX_DC_RESN=0 -DP_MIN_CNTR_AT=6 -DP_MAX_CNTR_AT=7 -DP_MIN_BLINK_X=4 -DP_MAX_BLINK_X=5 -DP_MAX_BLINK_Y=5 -DP_VAC_N=1 -DP_MIN_SKEW=3 -DP_MAX_SKEW=4 -DP_END=69 /work/checker_models/pwm_checker_eg.sv\nread_verilog -sv -formal  -DCHECKER_MASTER -DNO_ORACLE -DBLINK_ONLY -DX_LATE_EN -DX_RESETDC -DX_SYNC_EXPIRED -DX_SYNC_SHORT -DVAC_ONLY -DP_MIN_CLK_DIV=0 -DP_MAX_CLK_DIV=0 -DP_MIN_DC_RESN=0 -DP_MAX_DC_RESN=0 -DP_MIN_CNTR_AT=6 -DP_MAX_CNTR_AT=7 -DP_MIN_BLINK_X=4 -DP_MAX_BLINK_X=5 -DP_MAX_BLINK_Y=5 -DP_VAC_N=1 -DP_MIN_SKEW=3 -DP_MAX_SKEW=4 -DP_END=69 /work/checker_models/pwm_checker_master.sv\nread_verilog -sv -formal  -DCHECKER_MASTER -DNO_ORACLE -DBLINK_ONLY -DX_LATE_EN -DX_RESETDC -DX_SYNC_EXPIRED -DX_SYNC_SHORT -DVAC_ONLY -DP_MIN_CLK_DIV=0 -DP_MAX_CLK_DIV=0 -DP_MIN_DC_RESN=0 -DP_MAX_DC_RESN=0 -DP_MIN_CNTR_AT=6 -DP_MAX_CNTR_AT=7 -DP_MIN_BLINK_X=4 -DP_MAX_BLINK_X=5 -DP_MAX_BLINK_Y=5 -DP_VAC_N=1 -DP_MIN_SKEW=3 -DP_MAX_SKEW=4 -DP_END=69 /work/harness/formal/conf_rtl.sv\nprep -top conf_rtl\n",
+ "sha256": {
+  "harness/formal/conf_rtl.sv": "081f262caa7e81ea",
+  "harness/formal/run_conf.sh": "e4266ec784320860",
+  "checker_models/pwm_checker_master.sv": "61384109f11a1923",
+  "build/formal/pwm_rtl_flat.v": "d3de774d0790d168"
+ },
  "command": "TOP=conf_rtl SOLVER=yices DOCKER=1 PARAMS=\"MIN_CLK_DIV=0 MAX_CLK_DIV=0 MIN_DC_RESN=0 MAX_DC_RESN=0 MIN_CNTR_AT=6 MAX_CNTR_AT=7 MIN_BLINK_X=4 MAX_BLINK_X=5 MAX_BLINK_Y=5 VAC_N=1 MIN_SKEW=3 MAX_SKEW=4 END=69\" harness/formal/run_conf.sh rtl_v_s2_p2_x4 71 live CHECKER_MASTER NO_ORACLE BLINK_ONLY X_LATE_EN X_RESETDC X_SYNC_EXPIRED X_SYNC_SHORT VAC_ONLY",
  "witnesses": [],
  "outcome": "c_few unreached to depth 71: every trace has at least N compared items"

@@ -1,0 +1,236 @@
+{
+ "name": "rtl_ctl_tight",
+ "stage": "control",
+ "depth": 47,
+ "params": "MIN_CLK_DIV=0 MAX_CLK_DIV=0 MIN_DC_RESN=0 MAX_DC_RESN=0 LATE_SLACK=1 MIN_SKEW=3 MAX_SKEW=4 END=45",
+ "defines": [
+  "CHECKER_MASTER",
+  "NO_ORACLE",
+  "VACUITY",
+  "PLAIN_ONLY",
+  "X_LATE_EN"
+ ],
+ "space": "as rtl_s1_d0r0, C1 bound relaxed by one cycle",
+ "solver": "yices",
+ "docker": true,
+ "model": "live",
+ "timeout": 14400,
+ "expect": "reject",
+ "done": true,
+ "reached": {
+  "c_vac_any": 21,
+  "c_reject": 22,
+  "c_vac_invert": 25,
+  "c_vac_n": 25,
+  "c_vac_pulse": 25,
+  "c_vac_phase": 26
+ },
+ "unreached": [
+  "c_few"
+ ],
+ "wall_s": 51,
+ "last_step": 46,
+ "undriven": false,
+ "error": false,
+ "driver_wall_s": 0,
+ "complete": true,
+ "command": "TOP=conf_rtl SOLVER=yices DOCKER=1 PARAMS=\"MIN_CLK_DIV=0 MAX_CLK_DIV=0 MIN_DC_RESN=0 MAX_DC_RESN=0 LATE_SLACK=1 MIN_SKEW=3 MAX_SKEW=4 END=45\" harness/formal/run_conf.sh rtl_ctl_tight 47 live CHECKER_MASTER NO_ORACLE VACUITY PLAIN_ONLY X_LATE_EN",
+ "witnesses": [
+  {
+   "witness": "trace0.vcd",
+   "covers": [
+    "c_vac_any"
+   ],
+   "kind": "VACUITY WITNESS",
+   "cfg": {
+    "clk_div": 0,
+    "dc_resn": 0,
+    "en": 1,
+    "invert": 1,
+    "phase_delay": 0,
+    "blink_en": 0,
+    "htbt_en": 0,
+    "dc_a": 0,
+    "dc_b": 0,
+    "blink_x": 0,
+    "blink_y": 0
+   },
+   "cntr_at": 6,
+   "en_wr_at": 9,
+   "skew_cfg": 4,
+   "skew_en": 4,
+   "cycles": 21,
+   "rtl_resimulation_identical": true,
+   "python_port_rejects": false,
+   "python_port_fatal": null,
+   "oracle_spec": [],
+   "oracle_silent": [],
+   "uvm_verdict": "ACCEPT",
+   "uvm_items": 6,
+   "uvm_compared": 2,
+   "uvm_reports": [],
+   "replay_mode": {
+    "force_writes": false,
+    "legacy_reset": false
+   },
+   "replay_skipped_writes": [
+    "WRITE_SKIPPED cycle=2 reg=blink_param_0 value=0x0 (equals mirrored value; csr_update skips it)",
+    "WRITE_SKIPPED cycle=2 reg=pwm_param_0 value=0x0 (equals mirrored value; csr_update skips it)"
+   ],
+   "trace_file": "rtl_ctl_tight_trace0.txt",
+   "excluded_by": []
+  },
+  {
+   "witness": "trace1.vcd",
+   "covers": [
+    "c_reject"
+   ],
+   "kind": "CONFIRMED FALSE ALARM",
+   "cfg": {
+    "clk_div": 0,
+    "dc_resn": 0,
+    "en": 1,
+    "invert": 1,
+    "phase_delay": 32768,
+    "blink_en": 0,
+    "htbt_en": 0,
+    "dc_a": 32768,
+    "dc_b": 32768,
+    "blink_x": 0,
+    "blink_y": 0
+   },
+   "cntr_at": 6,
+   "en_wr_at": 22,
+   "skew_cfg": 3,
+   "skew_en": 3,
+   "cycles": 22,
+   "rtl_resimulation_identical": true,
+   "python_port_rejects": true,
+   "python_port_fatal": {
+    "cycle": 20,
+    "observed": {
+     "period": 2,
+     "active_cnt": 0,
+     "inactive_cnt": 2,
+     "phase": 4294967295
+    },
+    "expected": {
+     "period": 2,
+     "active_cnt": 1,
+     "inactive_cnt": 1,
+     "phase": 32768
+    }
+   },
+   "oracle_spec": [],
+   "oracle_silent": [],
+   "uvm_verdict": "REJECT",
+   "uvm_items": 6,
+   "uvm_compared": 2,
+   "uvm_reports": [
+    "CHECKER_REPORT cycle=20 sev=FATAL id=uvm_test_top.env.scoreboard msg=PWM :: Channel = [0] did not MATCH"
+   ],
+   "replay_mode": {
+    "force_writes": false,
+    "legacy_reset": false
+   },
+   "replay_skipped_writes": [
+    "WRITE_SKIPPED cycle=3 reg=blink_param_0 value=0x0 (equals mirrored value; csr_update skips it)"
+   ],
+   "trace_file": "rtl_ctl_tight_trace1.txt",
+   "excluded_by": [
+    "X_LATE_EN"
+   ]
+  },
+  {
+   "witness": "trace2.vcd",
+   "covers": [
+    "c_vac_invert",
+    "c_vac_n",
+    "c_vac_pulse"
+   ],
+   "kind": "VACUITY WITNESS",
+   "cfg": {
+    "clk_div": 0,
+    "dc_resn": 0,
+    "en": 1,
+    "invert": 1,
+    "phase_delay": 0,
+    "blink_en": 0,
+    "htbt_en": 0,
+    "dc_a": 32768,
+    "dc_b": 32768,
+    "blink_x": 0,
+    "blink_y": 0
+   },
+   "cntr_at": 6,
+   "en_wr_at": 7,
+   "skew_cfg": 4,
+   "skew_en": 4,
+   "cycles": 25,
+   "rtl_resimulation_identical": true,
+   "python_port_rejects": false,
+   "python_port_fatal": null,
+   "oracle_spec": [],
+   "oracle_silent": [],
+   "uvm_verdict": "ACCEPT",
+   "uvm_items": 8,
+   "uvm_compared": 4,
+   "uvm_reports": [],
+   "replay_mode": {
+    "force_writes": false,
+    "legacy_reset": false
+   },
+   "replay_skipped_writes": [
+    "WRITE_SKIPPED cycle=2 reg=blink_param_0 value=0x0 (equals mirrored value; csr_update skips it)",
+    "WRITE_SKIPPED cycle=2 reg=pwm_param_0 value=0x0 (equals mirrored value; csr_update skips it)"
+   ],
+   "trace_file": "rtl_ctl_tight_trace2.txt",
+   "excluded_by": []
+  },
+  {
+   "witness": "trace3.vcd",
+   "covers": [
+    "c_vac_phase"
+   ],
+   "kind": "VACUITY WITNESS",
+   "cfg": {
+    "clk_div": 0,
+    "dc_resn": 0,
+    "en": 1,
+    "invert": 0,
+    "phase_delay": 32768,
+    "blink_en": 0,
+    "htbt_en": 0,
+    "dc_a": 32768,
+    "dc_b": 32768,
+    "blink_x": 0,
+    "blink_y": 0
+   },
+   "cntr_at": 6,
+   "en_wr_at": 14,
+   "skew_cfg": 4,
+   "skew_en": 4,
+   "cycles": 26,
+   "rtl_resimulation_identical": true,
+   "python_port_rejects": false,
+   "python_port_fatal": null,
+   "oracle_spec": [],
+   "oracle_silent": [],
+   "uvm_verdict": "ACCEPT",
+   "uvm_items": 8,
+   "uvm_compared": 4,
+   "uvm_reports": [],
+   "replay_mode": {
+    "force_writes": false,
+    "legacy_reset": false
+   },
+   "replay_skipped_writes": [
+    "WRITE_SKIPPED cycle=2 reg=blink_param_0 value=0x0 (equals mirrored value; csr_update skips it)"
+   ],
+   "trace_file": "rtl_ctl_tight_trace3.txt",
+   "excluded_by": []
+  }
+ ],
+ "outcome": "c_reject reached at step 22: CONFIRMED FALSE ALARM",
+ "note": "Run-1 record, archived unchanged at revision 2. conf_rtl.sv was edited between run-1 jobs; the 'command' and 'params' fields were regenerated after the run and may show END = depth - 2 where the job used P_END = depth - 1 (jobs started before 20:35, e.g. rtl_s2_p2_d used P_END=70). The script actually run is in the stored log (<job>.out) and in build/formal/<job>.sby of that time."
+}

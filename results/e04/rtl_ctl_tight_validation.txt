@@ -1,4 +1,3 @@
-[rtl_s1_d0r1_skip0n] c_reject unreached to depth 66 | wall 771 s | reached {'c_vac_any': 31, 'c_vac_invert': 39, 'c_vac_n': 39, 'c_vac_pulse': 39, 'c_vac_phase': 40} | unreached ['c_few', 'c_reject']
 trace0.vcd ['c_vac_any']: VACUITY WITNESS
    cfg {'clk_div': 0, 'dc_resn': 0, 'invert': 1, 'phase_delay': 0, 'blink_en': 0, 'htbt_en': 0, 'dc_a': 0, 'dc_b': 0, 'blink_x': 0, 'blink_y': 0} | CNTR_EN at 6, PWM_EN at 9, scoreboard leads by 4/4
    RTL re-simulation identical: True | python port rejects: False  | oracle spec=[] silent=[]

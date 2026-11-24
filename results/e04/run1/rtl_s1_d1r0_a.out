@@ -1,0 +1,127 @@
+SBY  0:50:12 [rtl_s1_d1r0_a] Removing directory '/work/build/formal/rtl_s1_d1r0_a'.
+SBY  0:50:12 [rtl_s1_d1r0_a] engine_0: smtbmc yices
+SBY  0:50:12 [rtl_s1_d1r0_a] base: starting process "cd rtl_s1_d1r0_a/src; yosys -ql ../model/design.log ../model/design.ys"
+SBY  0:50:12 [rtl_s1_d1r0_a] base: finished (returncode=0)
+SBY  0:50:12 [rtl_s1_d1r0_a] prep: starting process "cd rtl_s1_d1r0_a/model; yosys -ql design_prep.log design_prep.ys"
+SBY  0:50:12 [rtl_s1_d1r0_a] prep: finished (returncode=0)
+SBY  0:50:12 [rtl_s1_d1r0_a] smt2: starting process "cd rtl_s1_d1r0_a/model; yosys -ql design_smt2.log design_smt2.ys"
+SBY  0:50:12 [rtl_s1_d1r0_a] smt2: finished (returncode=0)
+SBY  0:50:12 [rtl_s1_d1r0_a] engine_0: starting process "cd rtl_s1_d1r0_a; yosys-smtbmc -s yices --presat --unroll -c --noprogress -t 71  --append 0 --dump-vcd engine_0/trace%.vcd --dump-yw engine_0/trace%.yw --dump-vlogtb engine_0/trace%_tb.v --dump-smtc engine_0/trace%.smtc model/design_smt2.smt2"
+SBY  0:50:12 [rtl_s1_d1r0_a] engine_0: ##   0:00:00  Solver: yices
+SBY  0:50:13 [rtl_s1_d1r0_a] engine_0: ##   0:00:00  Checking cover reachability in step 0..
+SBY  0:50:13 [rtl_s1_d1r0_a] engine_0: ##   0:00:00  Checking cover reachability in step 1..
+SBY  0:50:13 [rtl_s1_d1r0_a] engine_0: ##   0:00:00  Checking cover reachability in step 2..
+SBY  0:50:13 [rtl_s1_d1r0_a] engine_0: ##   0:00:00  Checking cover reachability in step 3..
+SBY  0:50:13 [rtl_s1_d1r0_a] engine_0: ##   0:00:00  Checking cover reachability in step 4..
+SBY  0:50:13 [rtl_s1_d1r0_a] engine_0: ##   0:00:00  Checking cover reachability in step 5..
+SBY  0:50:13 [rtl_s1_d1r0_a] engine_0: ##   0:00:00  Checking cover reachability in step 6..
+SBY  0:50:13 [rtl_s1_d1r0_a] engine_0: ##   0:00:00  Checking cover reachability in step 7..
+SBY  0:50:13 [rtl_s1_d1r0_a] engine_0: ##   0:00:00  Checking cover reachability in step 8..
+SBY  0:50:13 [rtl_s1_d1r0_a] engine_0: ##   0:00:00  Checking cover reachability in step 9..
+SBY  0:50:13 [rtl_s1_d1r0_a] engine_0: ##   0:00:00  Checking cover reachability in step 10..
+SBY  0:50:13 [rtl_s1_d1r0_a] engine_0: ##   0:00:00  Checking cover reachability in step 11..
+SBY  0:50:13 [rtl_s1_d1r0_a] engine_0: ##   0:00:00  Checking cover reachability in step 12..
+SBY  0:50:13 [rtl_s1_d1r0_a] engine_0: ##   0:00:00  Checking cover reachability in step 13..
+SBY  0:50:14 [rtl_s1_d1r0_a] engine_0: ##   0:00:01  Checking cover reachability in step 14..
+SBY  0:50:14 [rtl_s1_d1r0_a] engine_0: ##   0:00:01  Checking cover reachability in step 15..
+SBY  0:50:14 [rtl_s1_d1r0_a] engine_0: ##   0:00:01  Checking cover reachability in step 16..
+SBY  0:50:14 [rtl_s1_d1r0_a] engine_0: ##   0:00:01  Checking cover reachability in step 17..
+SBY  0:50:14 [rtl_s1_d1r0_a] engine_0: ##   0:00:01  Checking cover reachability in step 18..
+SBY  0:50:15 [rtl_s1_d1r0_a] engine_0: ##   0:00:02  Checking cover reachability in step 19..
+SBY  0:50:15 [rtl_s1_d1r0_a] engine_0: ##   0:00:02  Checking cover reachability in step 20..
+SBY  0:50:16 [rtl_s1_d1r0_a] engine_0: ##   0:00:03  Checking cover reachability in step 21..
+SBY  0:50:16 [rtl_s1_d1r0_a] engine_0: ##   0:00:04  Checking cover reachability in step 22..
+SBY  0:50:17 [rtl_s1_d1r0_a] engine_0: ##   0:00:04  Checking cover reachability in step 23..
+SBY  0:50:19 [rtl_s1_d1r0_a] engine_0: ##   0:00:06  Checking cover reachability in step 24..
+SBY  0:50:20 [rtl_s1_d1r0_a] engine_0: ##   0:00:07  Checking cover reachability in step 25..
+SBY  0:50:22 [rtl_s1_d1r0_a] engine_0: ##   0:00:09  Checking cover reachability in step 26..
+SBY  0:50:23 [rtl_s1_d1r0_a] engine_0: ##   0:00:11  Checking cover reachability in step 27..
+SBY  0:50:25 [rtl_s1_d1r0_a] engine_0: ##   0:00:13  Checking cover reachability in step 28..
+SBY  0:50:28 [rtl_s1_d1r0_a] engine_0: ##   0:00:15  Checking cover reachability in step 29..
+SBY  0:50:31 [rtl_s1_d1r0_a] engine_0: ##   0:00:18  Checking cover reachability in step 30..
+SBY  0:50:35 [rtl_s1_d1r0_a] engine_0: ##   0:00:22  Checking cover reachability in step 31..
+SBY  0:50:36 [rtl_s1_d1r0_a] engine_0: ##   0:00:23  Reached cover statement in step 31 at conf_rtl: c_vac_any
+SBY  0:50:36 [rtl_s1_d1r0_a] engine_0: ##   0:00:23  Writing trace to VCD file: engine_0/trace0.vcd
+SBY  0:50:37 [rtl_s1_d1r0_a] engine_0: ##   0:00:24  Writing trace to Verilog testbench: engine_0/trace0_tb.v
+SBY  0:50:37 [rtl_s1_d1r0_a] engine_0: ##   0:00:24  Writing trace to constraints file: engine_0/trace0.smtc
+SBY  0:50:37 [rtl_s1_d1r0_a] engine_0: ##   0:00:24  Writing trace to Yosys witness file: engine_0/trace0.yw
+SBY  0:50:37 [rtl_s1_d1r0_a] engine_0: ##   0:00:24  Checking cover reachability in step 31..
+SBY  0:50:42 [rtl_s1_d1r0_a] engine_0: ##   0:00:29  Checking cover reachability in step 32..
+SBY  0:50:47 [rtl_s1_d1r0_a] engine_0: ##   0:00:34  Checking cover reachability in step 33..
+SBY  0:50:53 [rtl_s1_d1r0_a] engine_0: ##   0:00:40  Checking cover reachability in step 34..
+SBY  0:50:58 [rtl_s1_d1r0_a] engine_0: ##   0:00:46  Checking cover reachability in step 35..
+SBY  0:51:05 [rtl_s1_d1r0_a] engine_0: ##   0:00:52  Checking cover reachability in step 36..
+SBY  0:51:12 [rtl_s1_d1r0_a] engine_0: ##   0:01:00  Checking cover reachability in step 37..
+SBY  0:51:20 [rtl_s1_d1r0_a] engine_0: ##   0:01:07  Checking cover reachability in step 38..
+SBY  0:51:29 [rtl_s1_d1r0_a] engine_0: ##   0:01:17  Checking cover reachability in step 39..
+SBY  0:51:32 [rtl_s1_d1r0_a] engine_0: ##   0:01:19  Reached cover statement in step 39 at conf_rtl: c_vac_n
+SBY  0:51:32 [rtl_s1_d1r0_a] engine_0: ##   0:01:19  Reached cover statement in step 39 at conf_rtl: c_vac_pulse
+SBY  0:51:32 [rtl_s1_d1r0_a] engine_0: ##   0:01:19  Writing trace to VCD file: engine_0/trace1.vcd
+SBY  0:51:33 [rtl_s1_d1r0_a] engine_0: ##   0:01:21  Writing trace to Verilog testbench: engine_0/trace1_tb.v
+SBY  0:51:33 [rtl_s1_d1r0_a] engine_0: ##   0:01:21  Writing trace to constraints file: engine_0/trace1.smtc
+SBY  0:51:33 [rtl_s1_d1r0_a] engine_0: ##   0:01:21  Writing trace to Yosys witness file: engine_0/trace1.yw
+SBY  0:51:34 [rtl_s1_d1r0_a] engine_0: ##   0:01:21  Checking cover reachability in step 39..
+SBY  0:51:35 [rtl_s1_d1r0_a] engine_0: ##   0:01:22  Reached cover statement in step 39 at conf_rtl: c_vac_invert
+SBY  0:51:35 [rtl_s1_d1r0_a] engine_0: ##   0:01:22  Writing trace to VCD file: engine_0/trace2.vcd
+SBY  0:51:36 [rtl_s1_d1r0_a] engine_0: ##   0:01:23  Writing trace to Verilog testbench: engine_0/trace2_tb.v
+SBY  0:51:36 [rtl_s1_d1r0_a] engine_0: ##   0:01:23  Writing trace to constraints file: engine_0/trace2.smtc
+SBY  0:51:36 [rtl_s1_d1r0_a] engine_0: ##   0:01:23  Writing trace to Yosys witness file: engine_0/trace2.yw
+SBY  0:51:36 [rtl_s1_d1r0_a] engine_0: ##   0:01:23  Checking cover reachability in step 39..
+SBY  0:51:43 [rtl_s1_d1r0_a] engine_0: ##   0:01:31  Checking cover reachability in step 40..
+SBY  0:51:53 [rtl_s1_d1r0_a] engine_0: ##   0:01:40  Checking cover reachability in step 41..
+SBY  0:51:54 [rtl_s1_d1r0_a] engine_0: ##   0:01:41  Reached cover statement in step 41 at conf_rtl: c_vac_phase
+SBY  0:51:54 [rtl_s1_d1r0_a] engine_0: ##   0:01:41  Writing trace to VCD file: engine_0/trace3.vcd
+SBY  0:51:55 [rtl_s1_d1r0_a] engine_0: ##   0:01:42  Writing trace to Verilog testbench: engine_0/trace3_tb.v
+SBY  0:51:55 [rtl_s1_d1r0_a] engine_0: ##   0:01:42  Writing trace to constraints file: engine_0/trace3.smtc
+SBY  0:51:55 [rtl_s1_d1r0_a] engine_0: ##   0:01:42  Writing trace to Yosys witness file: engine_0/trace3.yw
+SBY  0:51:55 [rtl_s1_d1r0_a] engine_0: ##   0:01:42  Checking cover reachability in step 41..
+SBY  0:52:03 [rtl_s1_d1r0_a] engine_0: ##   0:01:50  Checking cover reachability in step 42..
+SBY  0:52:11 [rtl_s1_d1r0_a] engine_0: ##   0:01:58  Checking cover reachability in step 43..
+SBY  0:52:20 [rtl_s1_d1r0_a] engine_0: ##   0:02:07  Checking cover reachability in step 44..
+SBY  0:52:30 [rtl_s1_d1r0_a] engine_0: ##   0:02:17  Checking cover reachability in step 45..
+SBY  0:52:41 [rtl_s1_d1r0_a] engine_0: ##   0:02:28  Checking cover reachability in step 46..
+SBY  0:52:50 [rtl_s1_d1r0_a] engine_0: ##   0:02:37  Checking cover reachability in step 47..
+SBY  0:52:58 [rtl_s1_d1r0_a] engine_0: ##   0:02:45  Checking cover reachability in step 48..
+SBY  0:53:07 [rtl_s1_d1r0_a] engine_0: ##   0:02:54  Checking cover reachability in step 49..
+SBY  0:53:16 [rtl_s1_d1r0_a] engine_0: ##   0:03:03  Checking cover reachability in step 50..
+SBY  0:53:27 [rtl_s1_d1r0_a] engine_0: ##   0:03:14  Checking cover reachability in step 51..
+SBY  0:53:43 [rtl_s1_d1r0_a] engine_0: ##   0:03:30  Checking cover reachability in step 52..
+SBY  0:53:53 [rtl_s1_d1r0_a] engine_0: ##   0:03:40  Checking cover reachability in step 53..
+SBY  0:54:04 [rtl_s1_d1r0_a] engine_0: ##   0:03:51  Checking cover reachability in step 54..
+SBY  0:54:17 [rtl_s1_d1r0_a] engine_0: ##   0:04:04  Checking cover reachability in step 55..
+SBY  0:54:30 [rtl_s1_d1r0_a] engine_0: ##   0:04:17  Checking cover reachability in step 56..
+SBY  0:54:43 [rtl_s1_d1r0_a] engine_0: ##   0:04:30  Checking cover reachability in step 57..
+SBY  0:54:57 [rtl_s1_d1r0_a] engine_0: ##   0:04:44  Checking cover reachability in step 58..
+SBY  0:55:15 [rtl_s1_d1r0_a] engine_0: ##   0:05:02  Checking cover reachability in step 59..
+SBY  0:55:39 [rtl_s1_d1r0_a] engine_0: ##   0:05:26  Checking cover reachability in step 60..
+SBY  0:55:57 [rtl_s1_d1r0_a] engine_0: ##   0:05:44  Checking cover reachability in step 61..
+SBY  0:56:12 [rtl_s1_d1r0_a] engine_0: ##   0:05:59  Checking cover reachability in step 62..
+SBY  0:56:33 [rtl_s1_d1r0_a] engine_0: ##   0:06:20  Checking cover reachability in step 63..
+SBY  0:56:58 [rtl_s1_d1r0_a] engine_0: ##   0:06:45  Checking cover reachability in step 64..
+SBY  0:57:14 [rtl_s1_d1r0_a] engine_0: ##   0:07:01  Checking cover reachability in step 65..
+SBY  0:57:34 [rtl_s1_d1r0_a] engine_0: ##   0:07:21  Checking cover reachability in step 66..
+SBY  0:57:57 [rtl_s1_d1r0_a] engine_0: ##   0:07:44  Checking cover reachability in step 67..
+SBY  0:58:30 [rtl_s1_d1r0_a] engine_0: ##   0:08:17  Checking cover reachability in step 68..
+SBY  0:59:17 [rtl_s1_d1r0_a] engine_0: ##   0:09:04  Checking cover reachability in step 69..
+SBY  1:00:00 [rtl_s1_d1r0_a] engine_0: ##   0:09:47  Checking cover reachability in step 70..
+SBY  1:00:27 [rtl_s1_d1r0_a] engine_0: ##   0:10:14  Unreached cover statement at conf_rtl: c_few
+SBY  1:00:27 [rtl_s1_d1r0_a] engine_0: ##   0:10:14  Unreached cover statement at conf_rtl: c_reject
+SBY  1:00:28 [rtl_s1_d1r0_a] engine_0: ##   0:10:15  Status: failed
+SBY  1:00:28 [rtl_s1_d1r0_a] engine_0: finished (returncode=1)
+SBY  1:00:28 [rtl_s1_d1r0_a] engine_0: Status returned by engine: FAIL
+SBY  1:00:28 [rtl_s1_d1r0_a] summary: Elapsed clock time [H:MM:SS (secs)]: 0:10:16 (616)
+SBY  1:00:28 [rtl_s1_d1r0_a] summary: Elapsed process time [H:MM:SS (secs)]: 0:10:20 (620)
+SBY  1:00:28 [rtl_s1_d1r0_a] summary: engine_0 (smtbmc yices) returned FAIL
+SBY  1:00:28 [rtl_s1_d1r0_a] summary: cover trace: rtl_s1_d1r0_a/engine_0/trace0.vcd
+SBY  1:00:28 [rtl_s1_d1r0_a] summary:   reached cover statement conf_rtl.c_vac_any at /work/harness/formal/conf_rtl.sv:194.7-194.60 step 31
+SBY  1:00:28 [rtl_s1_d1r0_a] summary: cover trace: rtl_s1_d1r0_a/engine_0/trace1.vcd
+SBY  1:00:28 [rtl_s1_d1r0_a] summary:   reached cover statement conf_rtl.c_vac_n at /work/harness/formal/conf_rtl.sv:195.7-195.57 step 39
+SBY  1:00:28 [rtl_s1_d1r0_a] summary:   reached cover statement conf_rtl.c_vac_pulse at /work/harness/formal/conf_rtl.sv:196.7-196.57 step 39
+SBY  1:00:28 [rtl_s1_d1r0_a] summary: cover trace: rtl_s1_d1r0_a/engine_0/trace2.vcd
+SBY  1:00:28 [rtl_s1_d1r0_a] summary:   reached cover statement conf_rtl.c_vac_invert at /work/harness/formal/conf_rtl.sv:197.7-197.67 step 39
+SBY  1:00:28 [rtl_s1_d1r0_a] summary: cover trace: rtl_s1_d1r0_a/engine_0/trace3.vcd
+SBY  1:00:28 [rtl_s1_d1r0_a] summary:   reached cover statement conf_rtl.c_vac_phase at /work/harness/formal/conf_rtl.sv:198.7-198.57 step 41
+SBY  1:00:28 [rtl_s1_d1r0_a] summary: unreached cover statements:
+SBY  1:00:28 [rtl_s1_d1r0_a] summary:   conf_rtl.c_few at /work/harness/formal/conf_rtl.sv:202.7-202.64
+SBY  1:00:28 [rtl_s1_d1r0_a] summary:   conf_rtl.c_reject at /work/harness/formal/conf_rtl.sv:189.7-189.38
+SBY  1:00:28 [rtl_s1_d1r0_a] DONE (FAIL, rc=2)

@@ -1,0 +1,41 @@
+{
+ "name": "rtl_ctl_planted",
+ "stage": "control",
+ "depth": 47,
+ "params": "MIN_CLK_DIV=0 MAX_CLK_DIV=0 MIN_DC_RESN=0 MAX_DC_RESN=0 MIN_SKEW=3 MAX_SKEW=4 END=45",
+ "defines": [
+  "CHECKER_MASTER",
+  "NO_ORACLE",
+  "VACUITY",
+  "PLAIN_ONLY",
+  "X_LATE_EN"
+ ],
+ "space": "as rtl_s1_d0r0, planted defect in a copy of the checker port",
+ "solver": "yices",
+ "docker": true,
+ "model": "build/formal/planted",
+ "timeout": 14400,
+ "expect": "reject",
+ "done": true,
+ "reached": {
+  "c_reject": 20,
+  "c_vac_any": 21,
+  "c_vac_n": 25,
+  "c_vac_pulse": 25,
+  "c_vac_phase": 26
+ },
+ "unreached": [
+  "c_few",
+  "c_vac_invert"
+ ],
+ "wall_s": 113,
+ "last_step": 46,
+ "undriven": false,
+ "error": false,
+ "driver_wall_s": 0,
+ "complete": true,
+ "command": "TOP=conf_rtl SOLVER=yices DOCKER=1 PARAMS=\"MIN_CLK_DIV=0 MAX_CLK_DIV=0 MIN_DC_RESN=0 MAX_DC_RESN=0 MIN_SKEW=3 MAX_SKEW=4 END=45\" harness/formal/run_conf.sh rtl_ctl_planted 47 build/formal/planted CHECKER_MASTER NO_ORACLE VACUITY PLAIN_ONLY X_LATE_EN",
+ "witnesses": [],
+ "outcome": "c_reject reached at step 20",
+ "note": "Run-1 record, archived unchanged at revision 2. conf_rtl.sv was edited between run-1 jobs; the 'command' and 'params' fields were regenerated after the run and may show END = depth - 2 where the job used P_END = depth - 1 (jobs started before 20:35, e.g. rtl_s2_p2_d used P_END=70). The script actually run is in the stored log (<job>.out) and in build/formal/<job>.sby of that time."
+}

@@ -25,15 +25,23 @@
   "c_vac_phase": 26
  },
  "unreached": [
+  "c_cfg_oob",
   "c_few",
   "c_reject"
  ],
- "wall_s": 274,
+ "wall_s": 143,
  "last_step": 46,
  "undriven": false,
  "error": false,
- "driver_wall_s": 0,
+ "driver_wall_s": 144,
  "complete": true,
+ "sby_script": "[options]\nmode cover\ndepth 47\n[engines]\nsmtbmc yices\n[script]\nread_verilog -formal /work/build/formal/pwm_rtl_flat.v\nread_verilog -sv -formal  -DCHECKER_MASTER -DNO_ORACLE -DVACUITY -DPLAIN_ONLY -DX_LATE_EN -DP_MIN_CLK_DIV=0 -DP_MAX_CLK_DIV=0 -DP_MIN_DC_RESN=0 -DP_MAX_DC_RESN=0 -DP_MIN_SKEW=3 -DP_MAX_SKEW=4 -DP_END=45 /work/spec/pwm_spec_oracle.sv\nread_verilog -sv -formal  -DCHECKER_MASTER -DNO_ORACLE -DVACUITY -DPLAIN_ONLY -DX_LATE_EN -DP_MIN_CLK_DIV=0 -DP_MAX_CLK_DIV=0 -DP_MIN_DC_RESN=0 -DP_MAX_DC_RESN=0 -DP_MIN_SKEW=3 -DP_MAX_SKEW=4 -DP_END=45 /work/checker_models/pwm_checker_eg.sv\nread_verilog -sv -formal  -DCHECKER_MASTER -DNO_ORACLE -DVACUITY -DPLAIN_ONLY -DX_LATE_EN -DP_MIN_CLK_DIV=0 -DP_MAX_CLK_DIV=0 -DP_MIN_DC_RESN=0 -DP_MAX_DC_RESN=0 -DP_MIN_SKEW=3 -DP_MAX_SKEW=4 -DP_END=45 /work/checker_models/pwm_checker_master.sv\nread_verilog -sv -formal  -DCHECKER_MASTER -DNO_ORACLE -DVACUITY -DPLAIN_ONLY -DX_LATE_EN -DP_MIN_CLK_DIV=0 -DP_MAX_CLK_DIV=0 -DP_MIN_DC_RESN=0 -DP_MAX_DC_RESN=0 -DP_MIN_SKEW=3 -DP_MAX_SKEW=4 -DP_END=45 /work/harness/formal/conf_rtl.sv\nprep -top conf_rtl\n",
+ "sha256": {
+  "harness/formal/conf_rtl.sv": "081f262caa7e81ea",
+  "harness/formal/run_conf.sh": "e4266ec784320860",
+  "checker_models/pwm_checker_master.sv": "61384109f11a1923",
+  "build/formal/pwm_rtl_flat.v": "d3de774d0790d168"
+ },
  "command": "TOP=conf_rtl SOLVER=yices DOCKER=1 PARAMS=\"MIN_CLK_DIV=0 MAX_CLK_DIV=0 MIN_DC_RESN=0 MAX_DC_RESN=0 MIN_SKEW=3 MAX_SKEW=4 END=45\" harness/formal/run_conf.sh rtl_s1_d0r0 47 live CHECKER_MASTER NO_ORACLE VACUITY PLAIN_ONLY X_LATE_EN",
  "witnesses": [
   {

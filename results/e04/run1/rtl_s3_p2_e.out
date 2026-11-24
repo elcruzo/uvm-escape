@@ -1,0 +1,164 @@
+SBY  2:00:44 [rtl_s3_p2_e] Removing directory '/work/build/formal/rtl_s3_p2_e'.
+SBY  2:00:44 [rtl_s3_p2_e] engine_0: smtbmc yices
+SBY  2:00:44 [rtl_s3_p2_e] base: starting process "cd rtl_s3_p2_e/src; yosys -ql ../model/design.log ../model/design.ys"
+SBY  2:00:46 [rtl_s3_p2_e] base: finished (returncode=0)
+SBY  2:00:46 [rtl_s3_p2_e] prep: starting process "cd rtl_s3_p2_e/model; yosys -ql design_prep.log design_prep.ys"
+SBY  2:00:47 [rtl_s3_p2_e] prep: finished (returncode=0)
+SBY  2:00:47 [rtl_s3_p2_e] smt2: starting process "cd rtl_s3_p2_e/model; yosys -ql design_smt2.log design_smt2.ys"
+SBY  2:00:47 [rtl_s3_p2_e] smt2: finished (returncode=0)
+SBY  2:00:47 [rtl_s3_p2_e] engine_0: starting process "cd rtl_s3_p2_e; yosys-smtbmc -s yices --presat --unroll -c --noprogress -t 67  --append 0 --dump-vcd engine_0/trace%.vcd --dump-yw engine_0/trace%.yw --dump-vlogtb engine_0/trace%_tb.v --dump-smtc engine_0/trace%.smtc model/design_smt2.smt2"
+SBY  2:00:47 [rtl_s3_p2_e] engine_0: ##   0:00:00  Solver: yices
+SBY  2:00:48 [rtl_s3_p2_e] engine_0: ##   0:00:00  Checking cover reachability in step 0..
+SBY  2:00:48 [rtl_s3_p2_e] engine_0: ##   0:00:00  Checking cover reachability in step 1..
+SBY  2:00:48 [rtl_s3_p2_e] engine_0: ##   0:00:00  Checking cover reachability in step 2..
+SBY  2:00:48 [rtl_s3_p2_e] engine_0: ##   0:00:00  Checking cover reachability in step 3..
+SBY  2:00:48 [rtl_s3_p2_e] engine_0: ##   0:00:01  Checking cover reachability in step 4..
+SBY  2:00:49 [rtl_s3_p2_e] engine_0: ##   0:00:01  Checking cover reachability in step 5..
+SBY  2:00:49 [rtl_s3_p2_e] engine_0: ##   0:00:01  Checking cover reachability in step 6..
+SBY  2:00:49 [rtl_s3_p2_e] engine_0: ##   0:00:01  Checking cover reachability in step 7..
+SBY  2:00:49 [rtl_s3_p2_e] engine_0: ##   0:00:02  Checking cover reachability in step 8..
+SBY  2:00:50 [rtl_s3_p2_e] engine_0: ##   0:00:02  Checking cover reachability in step 9..
+SBY  2:00:50 [rtl_s3_p2_e] engine_0: ##   0:00:02  Checking cover reachability in step 10..
+SBY  2:00:50 [rtl_s3_p2_e] engine_0: ##   0:00:02  Checking cover reachability in step 11..
+SBY  2:00:51 [rtl_s3_p2_e] engine_0: ##   0:00:03  Checking cover reachability in step 12..
+SBY  2:00:51 [rtl_s3_p2_e] engine_0: ##   0:00:03  Checking cover reachability in step 13..
+SBY  2:00:52 [rtl_s3_p2_e] engine_0: ##   0:00:04  Checking cover reachability in step 14..
+SBY  2:00:52 [rtl_s3_p2_e] engine_0: ##   0:00:04  Checking cover reachability in step 15..
+SBY  2:00:53 [rtl_s3_p2_e] engine_0: ##   0:00:05  Checking cover reachability in step 16..
+SBY  2:00:54 [rtl_s3_p2_e] engine_0: ##   0:00:06  Checking cover reachability in step 17..
+SBY  2:00:55 [rtl_s3_p2_e] engine_0: ##   0:00:07  Checking cover reachability in step 18..
+SBY  2:00:57 [rtl_s3_p2_e] engine_0: ##   0:00:09  Checking cover reachability in step 19..
+SBY  2:00:59 [rtl_s3_p2_e] engine_0: ##   0:00:11  Checking cover reachability in step 20..
+SBY  2:01:02 [rtl_s3_p2_e] engine_0: ##   0:00:14  Checking cover reachability in step 21..
+SBY  2:01:04 [rtl_s3_p2_e] engine_0: ##   0:00:16  Reached cover statement in step 21 at conf_rtl: c_vac_any
+SBY  2:01:04 [rtl_s3_p2_e] engine_0: ##   0:00:16  Writing trace to VCD file: engine_0/trace0.vcd
+SBY  2:01:06 [rtl_s3_p2_e] engine_0: ##   0:00:18  Writing trace to Verilog testbench: engine_0/trace0_tb.v
+SBY  2:01:06 [rtl_s3_p2_e] engine_0: ##   0:00:18  Writing trace to constraints file: engine_0/trace0.smtc
+SBY  2:01:06 [rtl_s3_p2_e] engine_0: ##   0:00:18  Writing trace to Yosys witness file: engine_0/trace0.yw
+SBY  2:01:07 [rtl_s3_p2_e] engine_0: ##   0:00:19  Checking cover reachability in step 21..
+SBY  2:01:11 [rtl_s3_p2_e] engine_0: ##   0:00:23  Checking cover reachability in step 22..
+SBY  2:01:18 [rtl_s3_p2_e] engine_0: ##   0:00:30  Checking cover reachability in step 23..
+SBY  2:01:28 [rtl_s3_p2_e] engine_0: ##   0:00:40  Checking cover reachability in step 24..
+SBY  2:01:39 [rtl_s3_p2_e] engine_0: ##   0:00:51  Checking cover reachability in step 25..
+SBY  2:01:49 [rtl_s3_p2_e] engine_0: ##   0:01:01  Checking cover reachability in step 26..
+SBY  2:02:03 [rtl_s3_p2_e] engine_0: ##   0:01:15  Checking cover reachability in step 27..
+SBY  2:02:05 [rtl_s3_p2_e] engine_0: ##   0:01:18  Reached cover statement in step 27 at conf_rtl: c_vac_n
+SBY  2:02:06 [rtl_s3_p2_e] engine_0: ##   0:01:18  Writing trace to VCD file: engine_0/trace1.vcd
+SBY  2:02:08 [rtl_s3_p2_e] engine_0: ##   0:01:21  Writing trace to Verilog testbench: engine_0/trace1_tb.v
+SBY  2:02:08 [rtl_s3_p2_e] engine_0: ##   0:01:21  Writing trace to constraints file: engine_0/trace1.smtc
+SBY  2:02:08 [rtl_s3_p2_e] engine_0: ##   0:01:21  Writing trace to Yosys witness file: engine_0/trace1.yw
+SBY  2:02:09 [rtl_s3_p2_e] engine_0: ##   0:01:21  Checking cover reachability in step 27..
+SBY  2:02:27 [rtl_s3_p2_e] engine_0: ##   0:01:39  Checking cover reachability in step 28..
+SBY  2:02:54 [rtl_s3_p2_e] engine_0: ##   0:02:06  Checking cover reachability in step 29..
+SBY  2:03:04 [rtl_s3_p2_e] engine_0: ##   0:02:16  Reached cover statement in step 29 at conf_rtl: c_vac_invert
+SBY  2:03:04 [rtl_s3_p2_e] engine_0: ##   0:02:16  Reached cover statement in step 29 at conf_rtl: c_vac_pulse
+SBY  2:03:04 [rtl_s3_p2_e] engine_0: ##   0:02:16  Writing trace to VCD file: engine_0/trace2.vcd
+SBY  2:03:06 [rtl_s3_p2_e] engine_0: ##   0:02:18  Writing trace to Verilog testbench: engine_0/trace2_tb.v
+SBY  2:03:06 [rtl_s3_p2_e] engine_0: ##   0:02:18  Writing trace to constraints file: engine_0/trace2.smtc
+SBY  2:03:06 [rtl_s3_p2_e] engine_0: ##   0:02:18  Writing trace to Yosys witness file: engine_0/trace2.yw
+SBY  2:03:06 [rtl_s3_p2_e] engine_0: ##   0:02:19  Checking cover reachability in step 29..
+SBY  2:03:29 [rtl_s3_p2_e] engine_0: ##   0:02:41  Checking cover reachability in step 30..
+SBY  2:03:37 [rtl_s3_p2_e] engine_0: ##   0:02:50  Reached cover statement in step 30 at conf_rtl: c_vac_phase
+SBY  2:03:37 [rtl_s3_p2_e] engine_0: ##   0:02:50  Writing trace to VCD file: engine_0/trace3.vcd
+SBY  2:03:40 [rtl_s3_p2_e] engine_0: ##   0:02:52  Writing trace to Verilog testbench: engine_0/trace3_tb.v
+SBY  2:03:40 [rtl_s3_p2_e] engine_0: ##   0:02:52  Writing trace to constraints file: engine_0/trace3.smtc
+SBY  2:03:40 [rtl_s3_p2_e] engine_0: ##   0:02:52  Writing trace to Yosys witness file: engine_0/trace3.yw
+SBY  2:03:40 [rtl_s3_p2_e] engine_0: ##   0:02:53  Checking cover reachability in step 30..
+SBY  2:04:07 [rtl_s3_p2_e] engine_0: ##   0:03:20  Checking cover reachability in step 31..
+SBY  2:04:41 [rtl_s3_p2_e] engine_0: ##   0:03:53  Checking cover reachability in step 32..
+SBY  2:05:17 [rtl_s3_p2_e] engine_0: ##   0:04:30  Checking cover reachability in step 33..
+SBY  2:06:00 [rtl_s3_p2_e] engine_0: ##   0:05:12  Checking cover reachability in step 34..
+SBY  2:06:48 [rtl_s3_p2_e] engine_0: ##   0:06:00  Checking cover reachability in step 35..
+SBY  2:07:45 [rtl_s3_p2_e] engine_0: ##   0:06:57  Checking cover reachability in step 36..
+SBY  2:08:45 [rtl_s3_p2_e] engine_0: ##   0:07:57  waiting for solver (1 minute)
+SBY  2:08:56 [rtl_s3_p2_e] engine_0: ##   0:08:08  Checking cover reachability in step 37..
+SBY  2:09:56 [rtl_s3_p2_e] engine_0: ##   0:09:08  waiting for solver (1 minute)
+SBY  2:10:09 [rtl_s3_p2_e] engine_0: ##   0:09:21  Checking cover reachability in step 38..
+SBY  2:11:09 [rtl_s3_p2_e] engine_0: ##   0:10:21  waiting for solver (1 minute)
+SBY  2:11:16 [rtl_s3_p2_e] engine_0: ##   0:10:28  Checking cover reachability in step 39..
+SBY  2:12:16 [rtl_s3_p2_e] engine_0: ##   0:11:28  waiting for solver (1 minute)
+SBY  2:12:23 [rtl_s3_p2_e] engine_0: ##   0:11:36  Checking cover reachability in step 40..
+SBY  2:13:23 [rtl_s3_p2_e] engine_0: ##   0:12:36  waiting for solver (1 minute)
+SBY  2:13:38 [rtl_s3_p2_e] engine_0: ##   0:12:50  Checking cover reachability in step 41..
+SBY  2:14:39 [rtl_s3_p2_e] engine_0: ##   0:13:51  waiting for solver (1 minute)
+SBY  2:15:03 [rtl_s3_p2_e] engine_0: ##   0:14:15  Checking cover reachability in step 42..
+SBY  2:16:03 [rtl_s3_p2_e] engine_0: ##   0:15:15  waiting for solver (1 minute)
+SBY  2:16:36 [rtl_s3_p2_e] engine_0: ##   0:15:49  Checking cover reachability in step 43..
+SBY  2:17:36 [rtl_s3_p2_e] engine_0: ##   0:16:49  waiting for solver (1 minute)
+SBY  2:18:08 [rtl_s3_p2_e] engine_0: ##   0:17:20  Checking cover reachability in step 44..
+SBY  2:19:08 [rtl_s3_p2_e] engine_0: ##   0:18:20  waiting for solver (1 minute)
+SBY  2:20:23 [rtl_s3_p2_e] engine_0: ##   0:19:35  Checking cover reachability in step 45..
+SBY  2:21:23 [rtl_s3_p2_e] engine_0: ##   0:20:35  waiting for solver (1 minute)
+SBY  2:22:07 [rtl_s3_p2_e] engine_0: ##   0:21:19  Checking cover reachability in step 46..
+SBY  2:23:07 [rtl_s3_p2_e] engine_0: ##   0:22:19  waiting for solver (1 minute)
+SBY  2:24:21 [rtl_s3_p2_e] engine_0: ##   0:23:34  Checking cover reachability in step 47..
+SBY  2:25:21 [rtl_s3_p2_e] engine_0: ##   0:24:34  waiting for solver (1 minute)
+SBY  2:26:55 [rtl_s3_p2_e] engine_0: ##   0:26:07  Checking cover reachability in step 48..
+SBY  2:27:55 [rtl_s3_p2_e] engine_0: ##   0:27:07  waiting for solver (1 minute)
+SBY  2:28:21 [rtl_s3_p2_e] engine_0: ##   0:27:33  Checking cover reachability in step 49..
+SBY  2:29:21 [rtl_s3_p2_e] engine_0: ##   0:28:33  waiting for solver (1 minute)
+SBY  2:31:44 [rtl_s3_p2_e] engine_0: ##   0:30:56  Checking cover reachability in step 50..
+SBY  2:32:44 [rtl_s3_p2_e] engine_0: ##   0:31:56  waiting for solver (1 minute)
+SBY  2:33:04 [rtl_s3_p2_e] engine_0: ##   0:32:16  Checking cover reachability in step 51..
+SBY  2:34:04 [rtl_s3_p2_e] engine_0: ##   0:33:16  waiting for solver (1 minute)
+SBY  2:35:16 [rtl_s3_p2_e] engine_0: ##   0:34:28  Checking cover reachability in step 52..
+SBY  2:36:16 [rtl_s3_p2_e] engine_0: ##   0:35:28  waiting for solver (1 minute)
+SBY  2:38:52 [rtl_s3_p2_e] engine_0: ##   0:38:04  Checking cover reachability in step 53..
+SBY  2:39:52 [rtl_s3_p2_e] engine_0: ##   0:39:04  waiting for solver (1 minute)
+SBY  2:41:40 [rtl_s3_p2_e] engine_0: ##   0:40:52  Checking cover reachability in step 54..
+SBY  2:42:40 [rtl_s3_p2_e] engine_0: ##   0:41:52  waiting for solver (1 minute)
+SBY  2:44:18 [rtl_s3_p2_e] engine_0: ##   0:43:30  Checking cover reachability in step 55..
+SBY  2:45:18 [rtl_s3_p2_e] engine_0: ##   0:44:30  waiting for solver (1 minute)
+SBY  2:47:00 [rtl_s3_p2_e] engine_0: ##   0:46:13  Checking cover reachability in step 56..
+SBY  2:48:00 [rtl_s3_p2_e] engine_0: ##   0:47:13  waiting for solver (1 minute)
+SBY  2:49:36 [rtl_s3_p2_e] engine_0: ##   0:48:48  Checking cover reachability in step 57..
+SBY  2:50:36 [rtl_s3_p2_e] engine_0: ##   0:49:48  waiting for solver (1 minute)
+SBY  2:54:36 [rtl_s3_p2_e] engine_0: ##   0:53:49  waiting for solver (5 minutes)
+SBY  2:56:32 [rtl_s3_p2_e] engine_0: ##   0:55:44  Checking cover reachability in step 58..
+SBY  2:57:32 [rtl_s3_p2_e] engine_0: ##   0:56:44  waiting for solver (1 minute)
+SBY  3:01:33 [rtl_s3_p2_e] engine_0: ##   1:00:45  waiting for solver (5 minutes)
+SBY  3:02:55 [rtl_s3_p2_e] engine_0: ##   1:02:07  Checking cover reachability in step 59..
+SBY  3:03:55 [rtl_s3_p2_e] engine_0: ##   1:03:07  waiting for solver (1 minute)
+SBY  3:04:53 [rtl_s3_p2_e] engine_0: ##   1:04:05  Checking cover reachability in step 60..
+SBY  3:05:53 [rtl_s3_p2_e] engine_0: ##   1:05:05  waiting for solver (1 minute)
+SBY  3:06:40 [rtl_s3_p2_e] engine_0: ##   1:05:53  Checking cover reachability in step 61..
+SBY  3:07:40 [rtl_s3_p2_e] engine_0: ##   1:06:53  waiting for solver (1 minute)
+SBY  3:08:40 [rtl_s3_p2_e] engine_0: ##   1:07:52  Checking cover reachability in step 62..
+SBY  3:09:40 [rtl_s3_p2_e] engine_0: ##   1:08:52  waiting for solver (1 minute)
+SBY  3:11:04 [rtl_s3_p2_e] engine_0: ##   1:10:16  Checking cover reachability in step 63..
+SBY  3:12:04 [rtl_s3_p2_e] engine_0: ##   1:11:16  waiting for solver (1 minute)
+SBY  3:15:13 [rtl_s3_p2_e] engine_0: ##   1:14:26  Checking cover reachability in step 64..
+SBY  3:16:13 [rtl_s3_p2_e] engine_0: ##   1:15:26  waiting for solver (1 minute)
+SBY  3:20:14 [rtl_s3_p2_e] engine_0: ##   1:19:26  waiting for solver (5 minutes)
+SBY  3:20:32 [rtl_s3_p2_e] engine_0: ##   1:19:44  Checking cover reachability in step 65..
+SBY  3:21:32 [rtl_s3_p2_e] engine_0: ##   1:20:44  waiting for solver (1 minute)
+SBY  3:25:32 [rtl_s3_p2_e] engine_0: ##   1:24:44  waiting for solver (5 minutes)
+SBY  3:27:08 [rtl_s3_p2_e] engine_0: ##   1:26:21  Checking cover reachability in step 66..
+SBY  3:27:14 [rtl_s3_p2_e] engine_0: ##   1:26:26  Reached cover statement in step 66 at conf_rtl: c_few
+SBY  3:27:14 [rtl_s3_p2_e] engine_0: ##   1:26:26  Writing trace to VCD file: engine_0/trace4.vcd
+SBY  3:27:20 [rtl_s3_p2_e] engine_0: ##   1:26:32  Writing trace to Verilog testbench: engine_0/trace4_tb.v
+SBY  3:27:20 [rtl_s3_p2_e] engine_0: ##   1:26:32  Writing trace to constraints file: engine_0/trace4.smtc
+SBY  3:27:20 [rtl_s3_p2_e] engine_0: ##   1:26:32  Writing trace to Yosys witness file: engine_0/trace4.yw
+SBY  3:27:20 [rtl_s3_p2_e] engine_0: ##   1:26:33  Checking cover reachability in step 66..
+SBY  3:28:20 [rtl_s3_p2_e] engine_0: ##   1:27:33  waiting for solver (1 minute)
+SBY  3:31:23 [rtl_s3_p2_e] engine_0: ##   1:30:35  Unreached cover statement at conf_rtl: c_reject
+SBY  3:31:24 [rtl_s3_p2_e] engine_0: ##   1:30:36  Status: failed
+SBY  3:31:24 [rtl_s3_p2_e] engine_0: finished (returncode=1)
+SBY  3:31:24 [rtl_s3_p2_e] engine_0: Status returned by engine: FAIL
+SBY  3:31:24 [rtl_s3_p2_e] summary: Elapsed clock time [H:MM:SS (secs)]: 1:30:40 (5440)
+SBY  3:31:24 [rtl_s3_p2_e] summary: Elapsed process time [H:MM:SS (secs)]: 1:27:09 (5229)
+SBY  3:31:24 [rtl_s3_p2_e] summary: engine_0 (smtbmc yices) returned FAIL
+SBY  3:31:24 [rtl_s3_p2_e] summary: cover trace: rtl_s3_p2_e/engine_0/trace0.vcd
+SBY  3:31:24 [rtl_s3_p2_e] summary:   reached cover statement conf_rtl.c_vac_any at /work/harness/formal/conf_rtl.sv:280.7-280.60 step 21
+SBY  3:31:24 [rtl_s3_p2_e] summary: cover trace: rtl_s3_p2_e/engine_0/trace1.vcd
+SBY  3:31:24 [rtl_s3_p2_e] summary:   reached cover statement conf_rtl.c_vac_n at /work/harness/formal/conf_rtl.sv:281.7-281.57 step 27
+SBY  3:31:24 [rtl_s3_p2_e] summary: cover trace: rtl_s3_p2_e/engine_0/trace2.vcd
+SBY  3:31:24 [rtl_s3_p2_e] summary:   reached cover statement conf_rtl.c_vac_invert at /work/harness/formal/conf_rtl.sv:283.7-283.67 step 29
+SBY  3:31:24 [rtl_s3_p2_e] summary:   reached cover statement conf_rtl.c_vac_pulse at /work/harness/formal/conf_rtl.sv:282.7-282.57 step 29
+SBY  3:31:24 [rtl_s3_p2_e] summary: cover trace: rtl_s3_p2_e/engine_0/trace3.vcd
+SBY  3:31:24 [rtl_s3_p2_e] summary:   reached cover statement conf_rtl.c_vac_phase at /work/harness/formal/conf_rtl.sv:284.7-284.57 step 30
+SBY  3:31:24 [rtl_s3_p2_e] summary: cover trace: rtl_s3_p2_e/engine_0/trace4.vcd
+SBY  3:31:24 [rtl_s3_p2_e] summary:   reached cover statement conf_rtl.c_few at /work/harness/formal/conf_rtl.sv:291.7-291.64 step 66
+SBY  3:31:24 [rtl_s3_p2_e] summary: unreached cover statements:
+SBY  3:31:24 [rtl_s3_p2_e] summary:   conf_rtl.c_reject at /work/harness/formal/conf_rtl.sv:271.7-271.38
+SBY  3:31:24 [rtl_s3_p2_e] DONE (FAIL, rc=2)

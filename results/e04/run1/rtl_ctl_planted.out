@@ -1,0 +1,109 @@
+SBY  1:14:52 [rtl_ctl_planted] Removing directory '/work/build/formal/rtl_ctl_planted'.
+SBY  1:14:52 [rtl_ctl_planted] engine_0: smtbmc yices
+SBY  1:14:52 [rtl_ctl_planted] base: starting process "cd rtl_ctl_planted/src; yosys -ql ../model/design.log ../model/design.ys"
+SBY  1:14:53 [rtl_ctl_planted] base: finished (returncode=0)
+SBY  1:14:54 [rtl_ctl_planted] prep: starting process "cd rtl_ctl_planted/model; yosys -ql design_prep.log design_prep.ys"
+SBY  1:14:54 [rtl_ctl_planted] prep: finished (returncode=0)
+SBY  1:14:54 [rtl_ctl_planted] smt2: starting process "cd rtl_ctl_planted/model; yosys -ql design_smt2.log design_smt2.ys"
+SBY  1:14:54 [rtl_ctl_planted] smt2: finished (returncode=0)
+SBY  1:14:54 [rtl_ctl_planted] engine_0: starting process "cd rtl_ctl_planted; yosys-smtbmc -s yices --presat --unroll -c --noprogress -t 47  --append 0 --dump-vcd engine_0/trace%.vcd --dump-yw engine_0/trace%.yw --dump-vlogtb engine_0/trace%_tb.v --dump-smtc engine_0/trace%.smtc model/design_smt2.smt2"
+SBY  1:14:54 [rtl_ctl_planted] engine_0: ##   0:00:00  Solver: yices
+SBY  1:14:54 [rtl_ctl_planted] engine_0: ##   0:00:00  Checking cover reachability in step 0..
+SBY  1:14:55 [rtl_ctl_planted] engine_0: ##   0:00:00  Checking cover reachability in step 1..
+SBY  1:14:55 [rtl_ctl_planted] engine_0: ##   0:00:00  Checking cover reachability in step 2..
+SBY  1:14:55 [rtl_ctl_planted] engine_0: ##   0:00:00  Checking cover reachability in step 3..
+SBY  1:14:55 [rtl_ctl_planted] engine_0: ##   0:00:00  Checking cover reachability in step 4..
+SBY  1:14:55 [rtl_ctl_planted] engine_0: ##   0:00:00  Checking cover reachability in step 5..
+SBY  1:14:55 [rtl_ctl_planted] engine_0: ##   0:00:00  Checking cover reachability in step 6..
+SBY  1:14:55 [rtl_ctl_planted] engine_0: ##   0:00:01  Checking cover reachability in step 7..
+SBY  1:14:56 [rtl_ctl_planted] engine_0: ##   0:00:01  Checking cover reachability in step 8..
+SBY  1:14:56 [rtl_ctl_planted] engine_0: ##   0:00:01  Checking cover reachability in step 9..
+SBY  1:14:56 [rtl_ctl_planted] engine_0: ##   0:00:01  Checking cover reachability in step 10..
+SBY  1:14:56 [rtl_ctl_planted] engine_0: ##   0:00:01  Checking cover reachability in step 11..
+SBY  1:14:57 [rtl_ctl_planted] engine_0: ##   0:00:02  Checking cover reachability in step 12..
+SBY  1:14:57 [rtl_ctl_planted] engine_0: ##   0:00:02  Checking cover reachability in step 13..
+SBY  1:14:57 [rtl_ctl_planted] engine_0: ##   0:00:03  Checking cover reachability in step 14..
+SBY  1:14:58 [rtl_ctl_planted] engine_0: ##   0:00:03  Checking cover reachability in step 15..
+SBY  1:14:59 [rtl_ctl_planted] engine_0: ##   0:00:04  Checking cover reachability in step 16..
+SBY  1:14:59 [rtl_ctl_planted] engine_0: ##   0:00:05  Checking cover reachability in step 17..
+SBY  1:15:00 [rtl_ctl_planted] engine_0: ##   0:00:05  Checking cover reachability in step 18..
+SBY  1:15:01 [rtl_ctl_planted] engine_0: ##   0:00:07  Checking cover reachability in step 19..
+SBY  1:15:02 [rtl_ctl_planted] engine_0: ##   0:00:08  Checking cover reachability in step 20..
+SBY  1:15:04 [rtl_ctl_planted] engine_0: ##   0:00:09  Reached cover statement in step 20 at conf_rtl: c_reject
+SBY  1:15:04 [rtl_ctl_planted] engine_0: ##   0:00:09  Writing trace to VCD file: engine_0/trace0.vcd
+SBY  1:15:05 [rtl_ctl_planted] engine_0: ##   0:00:11  Writing trace to Verilog testbench: engine_0/trace0_tb.v
+SBY  1:15:05 [rtl_ctl_planted] engine_0: ##   0:00:11  Writing trace to constraints file: engine_0/trace0.smtc
+SBY  1:15:05 [rtl_ctl_planted] engine_0: ##   0:00:11  Writing trace to Yosys witness file: engine_0/trace0.yw
+SBY  1:15:06 [rtl_ctl_planted] engine_0: ##   0:00:11  Checking cover reachability in step 20..
+SBY  1:15:08 [rtl_ctl_planted] engine_0: ##   0:00:13  Checking cover reachability in step 21..
+SBY  1:15:09 [rtl_ctl_planted] engine_0: ##   0:00:14  Reached cover statement in step 21 at conf_rtl: c_vac_any
+SBY  1:15:09 [rtl_ctl_planted] engine_0: ##   0:00:14  Writing trace to VCD file: engine_0/trace1.vcd
+SBY  1:15:10 [rtl_ctl_planted] engine_0: ##   0:00:15  Writing trace to Verilog testbench: engine_0/trace1_tb.v
+SBY  1:15:10 [rtl_ctl_planted] engine_0: ##   0:00:15  Writing trace to constraints file: engine_0/trace1.smtc
+SBY  1:15:10 [rtl_ctl_planted] engine_0: ##   0:00:16  Writing trace to Yosys witness file: engine_0/trace1.yw
+SBY  1:15:10 [rtl_ctl_planted] engine_0: ##   0:00:16  Checking cover reachability in step 21..
+SBY  1:15:12 [rtl_ctl_planted] engine_0: ##   0:00:18  Checking cover reachability in step 22..
+SBY  1:15:14 [rtl_ctl_planted] engine_0: ##   0:00:19  Checking cover reachability in step 23..
+SBY  1:15:16 [rtl_ctl_planted] engine_0: ##   0:00:21  Checking cover reachability in step 24..
+SBY  1:15:19 [rtl_ctl_planted] engine_0: ##   0:00:24  Checking cover reachability in step 25..
+SBY  1:15:20 [rtl_ctl_planted] engine_0: ##   0:00:25  Reached cover statement in step 25 at conf_rtl: c_vac_n
+SBY  1:15:20 [rtl_ctl_planted] engine_0: ##   0:00:25  Writing trace to VCD file: engine_0/trace2.vcd
+SBY  1:15:21 [rtl_ctl_planted] engine_0: ##   0:00:26  Writing trace to Verilog testbench: engine_0/trace2_tb.v
+SBY  1:15:21 [rtl_ctl_planted] engine_0: ##   0:00:26  Writing trace to constraints file: engine_0/trace2.smtc
+SBY  1:15:21 [rtl_ctl_planted] engine_0: ##   0:00:26  Writing trace to Yosys witness file: engine_0/trace2.yw
+SBY  1:15:21 [rtl_ctl_planted] engine_0: ##   0:00:27  Checking cover reachability in step 25..
+SBY  1:15:22 [rtl_ctl_planted] engine_0: ##   0:00:27  Reached cover statement in step 25 at conf_rtl: c_vac_pulse
+SBY  1:15:22 [rtl_ctl_planted] engine_0: ##   0:00:27  Writing trace to VCD file: engine_0/trace3.vcd
+SBY  1:15:24 [rtl_ctl_planted] engine_0: ##   0:00:29  Writing trace to Verilog testbench: engine_0/trace3_tb.v
+SBY  1:15:24 [rtl_ctl_planted] engine_0: ##   0:00:29  Writing trace to constraints file: engine_0/trace3.smtc
+SBY  1:15:24 [rtl_ctl_planted] engine_0: ##   0:00:29  Writing trace to Yosys witness file: engine_0/trace3.yw
+SBY  1:15:24 [rtl_ctl_planted] engine_0: ##   0:00:30  Checking cover reachability in step 25..
+SBY  1:15:27 [rtl_ctl_planted] engine_0: ##   0:00:32  Checking cover reachability in step 26..
+SBY  1:15:27 [rtl_ctl_planted] engine_0: ##   0:00:33  Reached cover statement in step 26 at conf_rtl: c_vac_phase
+SBY  1:15:27 [rtl_ctl_planted] engine_0: ##   0:00:33  Writing trace to VCD file: engine_0/trace4.vcd
+SBY  1:15:30 [rtl_ctl_planted] engine_0: ##   0:00:35  Writing trace to Verilog testbench: engine_0/trace4_tb.v
+SBY  1:15:30 [rtl_ctl_planted] engine_0: ##   0:00:35  Writing trace to constraints file: engine_0/trace4.smtc
+SBY  1:15:30 [rtl_ctl_planted] engine_0: ##   0:00:35  Writing trace to Yosys witness file: engine_0/trace4.yw
+SBY  1:15:30 [rtl_ctl_planted] engine_0: ##   0:00:35  Checking cover reachability in step 26..
+SBY  1:15:32 [rtl_ctl_planted] engine_0: ##   0:00:37  Checking cover reachability in step 27..
+SBY  1:15:34 [rtl_ctl_planted] engine_0: ##   0:00:39  Checking cover reachability in step 28..
+SBY  1:15:36 [rtl_ctl_planted] engine_0: ##   0:00:41  Checking cover reachability in step 29..
+SBY  1:15:38 [rtl_ctl_planted] engine_0: ##   0:00:44  Checking cover reachability in step 30..
+SBY  1:15:41 [rtl_ctl_planted] engine_0: ##   0:00:46  Checking cover reachability in step 31..
+SBY  1:15:44 [rtl_ctl_planted] engine_0: ##   0:00:49  Checking cover reachability in step 32..
+SBY  1:15:46 [rtl_ctl_planted] engine_0: ##   0:00:52  Checking cover reachability in step 33..
+SBY  1:15:49 [rtl_ctl_planted] engine_0: ##   0:00:54  Checking cover reachability in step 34..
+SBY  1:15:52 [rtl_ctl_planted] engine_0: ##   0:00:57  Checking cover reachability in step 35..
+SBY  1:15:55 [rtl_ctl_planted] engine_0: ##   0:01:00  Checking cover reachability in step 36..
+SBY  1:15:59 [rtl_ctl_planted] engine_0: ##   0:01:04  Checking cover reachability in step 37..
+SBY  1:16:02 [rtl_ctl_planted] engine_0: ##   0:01:07  Checking cover reachability in step 38..
+SBY  1:16:06 [rtl_ctl_planted] engine_0: ##   0:01:12  Checking cover reachability in step 39..
+SBY  1:16:11 [rtl_ctl_planted] engine_0: ##   0:01:17  Checking cover reachability in step 40..
+SBY  1:16:15 [rtl_ctl_planted] engine_0: ##   0:01:20  Checking cover reachability in step 41..
+SBY  1:16:18 [rtl_ctl_planted] engine_0: ##   0:01:23  Checking cover reachability in step 42..
+SBY  1:16:23 [rtl_ctl_planted] engine_0: ##   0:01:28  Checking cover reachability in step 43..
+SBY  1:16:31 [rtl_ctl_planted] engine_0: ##   0:01:36  Checking cover reachability in step 44..
+SBY  1:16:36 [rtl_ctl_planted] engine_0: ##   0:01:41  Checking cover reachability in step 45..
+SBY  1:16:41 [rtl_ctl_planted] engine_0: ##   0:01:46  Checking cover reachability in step 46..
+SBY  1:16:45 [rtl_ctl_planted] engine_0: ##   0:01:51  Unreached cover statement at conf_rtl: c_few
+SBY  1:16:45 [rtl_ctl_planted] engine_0: ##   0:01:51  Unreached cover statement at conf_rtl: c_vac_invert
+SBY  1:16:46 [rtl_ctl_planted] engine_0: ##   0:01:51  Status: failed
+SBY  1:16:46 [rtl_ctl_planted] engine_0: finished (returncode=1)
+SBY  1:16:46 [rtl_ctl_planted] engine_0: Status returned by engine: FAIL
+SBY  1:16:46 [rtl_ctl_planted] summary: Elapsed clock time [H:MM:SS (secs)]: 0:01:53 (113)
+SBY  1:16:46 [rtl_ctl_planted] summary: Elapsed process time [H:MM:SS (secs)]: 0:01:57 (117)
+SBY  1:16:46 [rtl_ctl_planted] summary: engine_0 (smtbmc yices) returned FAIL
+SBY  1:16:46 [rtl_ctl_planted] summary: cover trace: rtl_ctl_planted/engine_0/trace0.vcd
+SBY  1:16:46 [rtl_ctl_planted] summary:   reached cover statement conf_rtl.c_reject at /work/harness/formal/conf_rtl.sv:259.7-259.38 step 20
+SBY  1:16:46 [rtl_ctl_planted] summary: cover trace: rtl_ctl_planted/engine_0/trace1.vcd
+SBY  1:16:46 [rtl_ctl_planted] summary:   reached cover statement conf_rtl.c_vac_any at /work/harness/formal/conf_rtl.sv:264.7-264.60 step 21
+SBY  1:16:46 [rtl_ctl_planted] summary: cover trace: rtl_ctl_planted/engine_0/trace2.vcd
+SBY  1:16:46 [rtl_ctl_planted] summary:   reached cover statement conf_rtl.c_vac_n at /work/harness/formal/conf_rtl.sv:265.7-265.57 step 25
+SBY  1:16:46 [rtl_ctl_planted] summary: cover trace: rtl_ctl_planted/engine_0/trace3.vcd
+SBY  1:16:46 [rtl_ctl_planted] summary:   reached cover statement conf_rtl.c_vac_pulse at /work/harness/formal/conf_rtl.sv:266.7-266.57 step 25
+SBY  1:16:46 [rtl_ctl_planted] summary: cover trace: rtl_ctl_planted/engine_0/trace4.vcd
+SBY  1:16:46 [rtl_ctl_planted] summary:   reached cover statement conf_rtl.c_vac_phase at /work/harness/formal/conf_rtl.sv:268.7-268.57 step 26
+SBY  1:16:46 [rtl_ctl_planted] summary: unreached cover statements:
+SBY  1:16:46 [rtl_ctl_planted] summary:   conf_rtl.c_few at /work/harness/formal/conf_rtl.sv:272.7-272.64
+SBY  1:16:46 [rtl_ctl_planted] summary:   conf_rtl.c_vac_invert at /work/harness/formal/conf_rtl.sv:267.7-267.67
+SBY  1:16:46 [rtl_ctl_planted] DONE (FAIL, rc=2)

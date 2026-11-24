@@ -1,4 +1,3 @@
-[rtl_ctl_planted] c_reject reached at step 20 | wall 113 s | reached {'c_reject': 20, 'c_vac_any': 21, 'c_vac_n': 25, 'c_vac_pulse': 25, 'c_vac_phase': 26} | unreached ['c_few', 'c_vac_invert']
 trace0.vcd ['c_vac_any']: VACUITY WITNESS
    cfg {'clk_div': 0, 'dc_resn': 1, 'invert': 0, 'phase_delay': '0x1000', 'blink_en': 0, 'htbt_en': 0, 'dc_a': '0x7fff', 'dc_b': '0x7fff', 'blink_x': 0, 'blink_y': 0} | CNTR_EN at 6, PWM_EN at 7, scoreboard leads by 3/3
    RTL re-simulation identical: True | python port rejects: False  | oracle spec=[] silent=[]

@@ -1,0 +1,354 @@
+[
+ {
+  "kind": "witness",
+  "label": "rtl_ctl_tight_trace1.txt",
+  "trace": "results/e04/rtl_ctl_tight_trace1.txt",
+  "en": 19,
+  "cfg": 3,
+  "base": {
+   "verdict": "REJECT",
+   "n_items": 6,
+   "n_compared": 2,
+   "fatal_cycle": 20
+  },
+  "fix": {
+   "verdict": "ACCEPT",
+   "n_items": 6,
+   "n_compared": 1,
+   "fatal_cycle": null
+  }
+ },
+ {
+  "kind": "witness",
+  "label": "rtl_s1_d0r1_a_trace1.txt",
+  "trace": "results/e04/rtl_s1_d0r1_a_trace1.txt",
+  "en": 4,
+  "cfg": 3,
+  "base": {
+   "verdict": "REJECT",
+   "n_items": 5,
+   "n_compared": 1,
+   "fatal_cycle": 28
+  },
+  "fix": {
+   "verdict": "REJECT",
+   "n_items": 5,
+   "n_compared": 1,
+   "fatal_cycle": 28
+  }
+ },
+ {
+  "kind": "witness",
+  "label": "rtl_s2_p2_a_trace0.txt",
+  "trace": "results/e04/rtl_s2_p2_a_trace0.txt",
+  "en": 10,
+  "cfg": 2,
+  "base": {
+   "verdict": "REJECT",
+   "n_items": 5,
+   "n_compared": 1,
+   "fatal_cycle": 18
+  },
+  "fix": {
+   "verdict": "REJECT",
+   "n_items": 5,
+   "n_compared": 1,
+   "fatal_cycle": 18
+  }
+ },
+ {
+  "kind": "witness",
+  "label": "rtl_s2_p2_b_trace1.txt",
+  "trace": "results/e04/rtl_s2_p2_b_trace1.txt",
+  "en": 10,
+  "cfg": 2,
+  "base": {
+   "verdict": "REJECT",
+   "n_items": 7,
+   "n_compared": 1,
+   "fatal_cycle": 22
+  },
+  "fix": {
+   "verdict": "REJECT",
+   "n_items": 7,
+   "n_compared": 1,
+   "fatal_cycle": 22
+  }
+ },
+ {
+  "kind": "witness",
+  "label": "rtl_s2_p2_c_trace2.txt",
+  "trace": "results/e04/rtl_s2_p2_c_trace2.txt",
+  "en": 5,
+  "cfg": 3,
+  "base": {
+   "verdict": "REJECT",
+   "n_items": 8,
+   "n_compared": 2,
+   "fatal_cycle": 25
+  },
+  "fix": {
+   "verdict": "REJECT",
+   "n_items": 8,
+   "n_compared": 2,
+   "fatal_cycle": 25
+  }
+ },
+ {
+  "kind": "witness",
+  "label": "rtl_s3_p2_a_trace2.txt",
+  "trace": "results/e04/rtl_s3_p2_a_trace2.txt",
+  "en": 8,
+  "cfg": 3,
+  "base": {
+   "verdict": "REJECT",
+   "n_items": 9,
+   "n_compared": 1,
+   "fatal_cycle": 26
+  },
+  "fix": {
+   "verdict": "REJECT",
+   "n_items": 9,
+   "n_compared": 1,
+   "fatal_cycle": 26
+  }
+ },
+ {
+  "kind": "witness",
+  "label": "rtl_s3_p2_b_trace2.txt",
+  "trace": "results/e04/rtl_s3_p2_b_trace2.txt",
+  "en": 10,
+  "cfg": 3,
+  "base": {
+   "verdict": "REJECT",
+   "n_items": 9,
+   "n_compared": 1,
+   "fatal_cycle": 26
+  },
+  "fix": {
+   "verdict": "REJECT",
+   "n_items": 9,
+   "n_compared": 1,
+   "fatal_cycle": 26
+  }
+ },
+ {
+  "kind": "witness",
+  "label": "rtl_s3_p2_c_trace2.txt",
+  "trace": "results/e04/rtl_s3_p2_c_trace2.txt",
+  "en": 5,
+  "cfg": 2,
+  "base": {
+   "verdict": "REJECT",
+   "n_items": 9,
+   "n_compared": 1,
+   "fatal_cycle": 26
+  },
+  "fix": {
+   "verdict": "REJECT",
+   "n_items": 9,
+   "n_compared": 1,
+   "fatal_cycle": 26
+  }
+ },
+ {
+  "kind": "witness",
+  "label": "results/e03/rtl_m_real_trace0.txt (C1, E03)",
+  "trace": "results/e03/rtl_m_real_trace0.txt",
+  "en": 19,
+  "cfg": 2,
+  "base": {
+   "verdict": "REJECT",
+   "n_items": 6,
+   "n_compared": 2,
+   "fatal_cycle": 20
+  },
+  "fix": {
+   "verdict": "ACCEPT",
+   "n_items": 6,
+   "n_compared": 1,
+   "fatal_cycle": null
+  }
+ },
+ {
+  "kind": "fresh late enable",
+  "label": "plain 50%, P=2, G=18",
+  "expect": "C1",
+  "trace": "build/e04_fix/fresh/fresh0.txt",
+  "en": 23,
+  "cfg": 5,
+  "oracle_spec": [],
+  "oracle_silent": [],
+  "base": {
+   "verdict": "REJECT",
+   "n_items": 7,
+   "n_compared": 3,
+   "fatal_cycle": 24
+  },
+  "fix": {
+   "verdict": "ACCEPT",
+   "n_items": 53,
+   "n_compared": 45,
+   "fatal_cycle": null
+  }
+ },
+ {
+  "kind": "fresh late enable",
+  "label": "blink X=3 Y=3, A=50% B=25%, P=4, G=30 (the issue's blink configuration)",
+  "expect": "C1",
+  "trace": "build/e04_fix/fresh/fresh1.txt",
+  "en": 35,
+  "cfg": 5,
+  "oracle_spec": [],
+  "oracle_silent": [
+   "S-04",
+   "S-05"
+  ],
+  "base": {
+   "verdict": "REJECT",
+   "n_items": 7,
+   "n_compared": 3,
+   "fatal_cycle": 38
+  },
+  "fix": {
+   "verdict": "ACCEPT",
+   "n_items": 97,
+   "n_compared": 2,
+   "fatal_cycle": null
+  }
+ },
+ {
+  "kind": "fresh late enable",
+  "label": "blink X=20 Y=30, phase delay 0, k_e=4, P=2, G=18",
+  "expect": "C1",
+  "trace": "build/e04_fix/fresh/fresh2.txt",
+  "en": 22,
+  "cfg": 4,
+  "oracle_spec": [],
+  "oracle_silent": [],
+  "base": {
+   "verdict": "REJECT",
+   "n_items": 6,
+   "n_compared": 2,
+   "fatal_cycle": 22
+  },
+  "fix": {
+   "verdict": "ACCEPT",
+   "n_items": 103,
+   "n_compared": 83,
+   "fatal_cycle": null
+  }
+ },
+ {
+  "kind": "fresh late enable",
+  "label": "blink X=20 Y=30, phase delay 0x8000, k_e=4, P=2, G=18",
+  "expect": "C2",
+  "trace": "build/e04_fix/fresh/fresh3.txt",
+  "en": 22,
+  "cfg": 4,
+  "oracle_spec": [],
+  "oracle_silent": [],
+  "base": {
+   "verdict": "REJECT",
+   "n_items": 6,
+   "n_compared": 2,
+   "fatal_cycle": 22
+  },
+  "fix": {
+   "verdict": "REJECT",
+   "n_items": 30,
+   "n_compared": 18,
+   "fatal_cycle": 71
+  }
+ },
+ {
+  "kind": "fresh late enable",
+  "label": "blink X=4 Y=5, phase delay 0x8000, k_e=4, P=2, G=18",
+  "expect": "C2",
+  "trace": "build/e04_fix/fresh/fresh4.txt",
+  "en": 22,
+  "cfg": 4,
+  "oracle_spec": [],
+  "oracle_silent": [],
+  "base": {
+   "verdict": "REJECT",
+   "n_items": 6,
+   "n_compared": 2,
+   "fatal_cycle": 22
+  },
+  "fix": {
+   "verdict": "REJECT",
+   "n_items": 14,
+   "n_compared": 2,
+   "fatal_cycle": 39
+  }
+ },
+ {
+  "kind": "fresh late enable",
+  "label": "blink X=0 Y=6, P=2, G=18",
+  "expect": "C3",
+  "trace": "build/e04_fix/fresh/fresh5.txt",
+  "en": 23,
+  "cfg": 5,
+  "oracle_spec": [],
+  "oracle_silent": [],
+  "base": {
+   "verdict": "REJECT",
+   "n_items": 7,
+   "n_compared": 3,
+   "fatal_cycle": 24
+  },
+  "fix": {
+   "verdict": "REJECT",
+   "n_items": 17,
+   "n_compared": 6,
+   "fatal_cycle": 46
+  }
+ },
+ {
+  "kind": "fresh late enable",
+  "label": "heartbeat A=B=0x4000, X=4, Y=0x3fff, P=4, G=30",
+  "expect": "S1",
+  "trace": "build/e04_fix/fresh/fresh6.txt",
+  "en": 35,
+  "cfg": 5,
+  "oracle_spec": [],
+  "oracle_silent": [
+   "S-03"
+  ],
+  "base": {
+   "verdict": "REJECT",
+   "n_items": 7,
+   "n_compared": 3,
+   "fatal_cycle": 38
+  },
+  "fix": {
+   "verdict": "REJECT",
+   "n_items": 15,
+   "n_compared": 3,
+   "fatal_cycle": 74
+  }
+ },
+ {
+  "kind": "fresh late enable",
+  "label": "plain A=B=0x7fff, DC_RESN=1, G=30",
+  "expect": "C4",
+  "trace": "build/e04_fix/fresh/fresh7.txt",
+  "en": 35,
+  "cfg": 5,
+  "oracle_spec": [],
+  "oracle_silent": [],
+  "base": {
+   "verdict": "REJECT",
+   "n_items": 8,
+   "n_compared": 4,
+   "fatal_cycle": 46
+  },
+  "fix": {
+   "verdict": "REJECT",
+   "n_items": 11,
+   "n_compared": 3,
+   "fatal_cycle": 58
+  }
+ }
+]

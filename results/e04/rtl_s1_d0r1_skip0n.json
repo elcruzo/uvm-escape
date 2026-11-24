@@ -27,15 +27,23 @@
   "c_vac_phase": 40
  },
  "unreached": [
+  "c_cfg_oob",
   "c_few",
   "c_reject"
  ],
- "wall_s": 771,
+ "wall_s": 293,
  "last_step": 65,
  "undriven": false,
  "error": false,
- "driver_wall_s": 0,
+ "driver_wall_s": 295,
  "complete": true,
+ "sby_script": "[options]\nmode cover\ndepth 66\n[engines]\nsmtbmc yices\n[script]\nread_verilog -formal /work/build/formal/pwm_rtl_flat.v\nread_verilog -sv -formal  -DCHECKER_MASTER -DNO_ORACLE -DVACUITY -DPLAIN_ONLY -DX_LATE_EN -DONLY_RESETDC -DCSR_SKIP0 -DP_MIN_CLK_DIV=0 -DP_MAX_CLK_DIV=0 -DP_MIN_DC_RESN=1 -DP_MAX_DC_RESN=1 -DP_MIN_CNTR_AT=6 -DP_MAX_CNTR_AT=7 -DP_MIN_SKEW=3 -DP_MAX_SKEW=4 -DP_END=64 /work/spec/pwm_spec_oracle.sv\nread_verilog -sv -formal  -DCHECKER_MASTER -DNO_ORACLE -DVACUITY -DPLAIN_ONLY -DX_LATE_EN -DONLY_RESETDC -DCSR_SKIP0 -DP_MIN_CLK_DIV=0 -DP_MAX_CLK_DIV=0 -DP_MIN_DC_RESN=1 -DP_MAX_DC_RESN=1 -DP_MIN_CNTR_AT=6 -DP_MAX_CNTR_AT=7 -DP_MIN_SKEW=3 -DP_MAX_SKEW=4 -DP_END=64 /work/checker_models/pwm_checker_eg.sv\nread_verilog -sv -formal  -DCHECKER_MASTER -DNO_ORACLE -DVACUITY -DPLAIN_ONLY -DX_LATE_EN -DONLY_RESETDC -DCSR_SKIP0 -DP_MIN_CLK_DIV=0 -DP_MAX_CLK_DIV=0 -DP_MIN_DC_RESN=1 -DP_MAX_DC_RESN=1 -DP_MIN_CNTR_AT=6 -DP_MAX_CNTR_AT=7 -DP_MIN_SKEW=3 -DP_MAX_SKEW=4 -DP_END=64 /work/checker_models/pwm_checker_master.sv\nread_verilog -sv -formal  -DCHECKER_MASTER -DNO_ORACLE -DVACUITY -DPLAIN_ONLY -DX_LATE_EN -DONLY_RESETDC -DCSR_SKIP0 -DP_MIN_CLK_DIV=0 -DP_MAX_CLK_DIV=0 -DP_MIN_DC_RESN=1 -DP_MAX_DC_RESN=1 -DP_MIN_CNTR_AT=6 -DP_MAX_CNTR_AT=7 -DP_MIN_SKEW=3 -DP_MAX_SKEW=4 -DP_END=64 /work/harness/formal/conf_rtl.sv\nprep -top conf_rtl\n",
+ "sha256": {
+  "harness/formal/conf_rtl.sv": "081f262caa7e81ea",
+  "harness/formal/run_conf.sh": "e4266ec784320860",
+  "checker_models/pwm_checker_master.sv": "61384109f11a1923",
+  "build/formal/pwm_rtl_flat.v": "d3de774d0790d168"
+ },
  "command": "TOP=conf_rtl SOLVER=yices DOCKER=1 PARAMS=\"MIN_CLK_DIV=0 MAX_CLK_DIV=0 MIN_DC_RESN=1 MAX_DC_RESN=1 MIN_CNTR_AT=6 MAX_CNTR_AT=7 MIN_SKEW=3 MAX_SKEW=4 END=64\" harness/formal/run_conf.sh rtl_s1_d0r1_skip0n 66 live CHECKER_MASTER NO_ORACLE VACUITY PLAIN_ONLY X_LATE_EN ONLY_RESETDC CSR_SKIP0",
  "witnesses": [
   {

@@ -1,0 +1,82 @@
+{
+ "name": "rtl_v_s3_p2",
+ "stage": "vacuity",
+ "depth": 67,
+ "params": "MIN_CLK_DIV=0 MAX_CLK_DIV=0 MIN_DC_RESN=0 MAX_DC_RESN=0 MIN_CNTR_AT=6 MAX_CNTR_AT=7 MAX_BLINK_X=5 VAC_N=3 MIN_SKEW=3 MAX_SKEW=4 END=65",
+ "defines": [
+  "CHECKER_MASTER",
+  "NO_ORACLE",
+  "HTBT_ONLY",
+  "HTBT_COARSE",
+  "X_LATE_EN",
+  "X_RESETDC",
+  "X_HTBT_EQ",
+  "X_SYNC_EXPIRED",
+  "X_SYNC_SHORT",
+  "VAC_ONLY"
+ ],
+ "space": "heartbeat (reduced), P=2, X<=5",
+ "solver": "yices",
+ "docker": true,
+ "model": "live",
+ "timeout": 14400,
+ "expect": null,
+ "of": "rtl_s3_p2_e",
+ "done": true,
+ "reached": {
+  "c_few": 66
+ },
+ "unreached": [],
+ "wall_s": 60,
+ "last_step": 66,
+ "undriven": false,
+ "error": false,
+ "driver_wall_s": 0,
+ "complete": true,
+ "command": "TOP=conf_rtl SOLVER=yices DOCKER=1 PARAMS=\"MIN_CLK_DIV=0 MAX_CLK_DIV=0 MIN_DC_RESN=0 MAX_DC_RESN=0 MIN_CNTR_AT=6 MAX_CNTR_AT=7 MAX_BLINK_X=5 VAC_N=3 MIN_SKEW=3 MAX_SKEW=4 END=65\" harness/formal/run_conf.sh rtl_v_s3_p2 67 live CHECKER_MASTER NO_ORACLE HTBT_ONLY HTBT_COARSE X_LATE_EN X_RESETDC X_HTBT_EQ X_SYNC_EXPIRED X_SYNC_SHORT VAC_ONLY",
+ "witnesses": [
+  {
+   "witness": "trace0.vcd",
+   "covers": [
+    "c_few"
+   ],
+   "kind": "UNCHECKED TRACE",
+   "cfg": {
+    "clk_div": 0,
+    "dc_resn": 0,
+    "en": 1,
+    "invert": 0,
+    "phase_delay": 0,
+    "blink_en": 1,
+    "htbt_en": 1,
+    "dc_a": 32768,
+    "dc_b": 0,
+    "blink_x": 0,
+    "blink_y": 32767
+   },
+   "cntr_at": 7,
+   "en_wr_at": 8,
+   "skew_cfg": 4,
+   "skew_en": 4,
+   "cycles": 66,
+   "rtl_resimulation_identical": true,
+   "python_port_rejects": false,
+   "python_port_fatal": null,
+   "oracle_spec": [],
+   "oracle_silent": [],
+   "uvm_verdict": "ACCEPT",
+   "uvm_items": 28,
+   "uvm_compared": 0,
+   "uvm_reports": [],
+   "replay_mode": {
+    "force_writes": false,
+    "legacy_reset": false
+   },
+   "replay_skipped_writes": [],
+   "trace_file": "rtl_v_s3_p2_trace0.txt",
+   "excluded_by": []
+  }
+ ],
+ "outcome": "c_few reached at step 66: some trace has fewer than N compared items",
+ "note": "Run-1 record, archived unchanged at revision 2. conf_rtl.sv was edited between run-1 jobs; the 'command' and 'params' fields were regenerated after the run and may show END = depth - 2 where the job used P_END = depth - 1 (jobs started before 20:35, e.g. rtl_s2_p2_d used P_END=70). The script actually run is in the stored log (<job>.out) and in build/formal/<job>.sby of that time."
+}

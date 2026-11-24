@@ -144,32 +144,27 @@ module conf_rtl (
     assume (!(blink_en && htbt_en && dc_a == dc_b));
 `endif
 `ifdef X_SYNC_EXPIRED
-    // Class C2 (blink and heartbeat): the scoreboard's lead reaches the settle window.
-    // The scoreboard starts its blink sequence at its PWM_EN write (pwm_scoreboard.sv:165-167) and
-    // counts one expected pulse cycle per monitor item, compared or ignored (:568-574); the design
-    // starts at the core-domain write (pwm_chan.sv:92-102).  `sb_lead` (below) is the number of
-    // items the scoreboard counts before the design's first blink pulse cycle.  When the
-    // expectation changes blink phase it re-arms ignore_state_change = SettleTime = 4 (:571); the
-    // item that triggers the change and the next three are ignored (:375, :400).
-    //   (a) lead = 3: the design's first item of the new phase arrives with the counter at 0;
-    //       synchronize_blink_state selects "advance" instead of "rewind" from
-    //       ignore_state_change > 0 alone (:310, :322-324) and moves an expectation that is
-    //       already ahead one phase further; uvm_fatal at :384 on the same item.
-    //   (b) lead >= 4: the counter expires while the design is still in the old phase; that item
-    //       equals prev_item (or prev_item is null), no synchronisation runs (:358), and it is
-    //       compared against the new-phase expectation; uvm_fatal at :384.
-    // Conservative exclusion (it also removes accepted traces): lead, plus one when the masked
-    // phase delay is non-zero (the design then defers its duty update, pwm_chan.sv:58-63), is
-    // below 3.
+    // Classes C2 and C3 share one root cause (docs/RESULTS_E04.md, Section 3.2): the scoreboard
+    // starts its blink sequence at its PWM_EN write (pwm_scoreboard.sv:165-167) and counts one
+    // expected pulse cycle per monitor item, compared or ignored (:568-574); the design starts at
+    // the core-domain write (pwm_chan.sv:92-102).  The expectation therefore runs ahead of the
+    // design by an item lead.  `sb_lead` (below) is an input-space estimate of that lead.
+    // Failure branches: expiry of the four-item window re-armed at :571 while the design is still
+    // in the old phase (:375, :400, no synchronisation at :358); synchronisation in the wrong
+    // direction (:310, :322-324).
+    // This assumption is BROADER than the class.  It keeps sb_lead (plus one when the masked phase
+    // delay is non-zero) below 3 for every X, Y and duty; at P = 2 that leaves a
+    // CNTR_EN-to-PWM_EN gap of at most 5 core cycles (3 with a non-zero masked phase delay).
+    // A bounded statement obtained under it says nothing about larger gaps.
     assume (!blink_en || ({1'b0, sb_lead} + {4'd0, phase_nz} < 5'd3));
 `endif
 `ifdef X_SYNC_SHORT
-    // Class C3 (blink and heartbeat).  Same lead as C2.  "Rewind" reloads the counter of the phase
-    // the expectation is in (pwm_scoreboard.sv:314-321).  When a phase lasts S+1 <= lead pulse
-    // cycles (S = X in heartbeat mode, min(X, Y) in blink mode) the expectation has already
-    // passed through it, and the rewind lands in a phase the design has not entered.
-    // Conservative exclusion: lead (plus one for a non-zero masked phase delay) is below S+1; blink
-    // mode with X = 0 is removed entirely (its first phase is the partial pulse cycle alone).
+    // Class C3: same root cause as C2, short-phase trigger region.  When a phase lasts S+1 pulse
+    // cycles (S = X in heartbeat mode, min(X, Y) in blink mode) and S+1 does not exceed the item
+    // lead, the expectation has passed through that phase before the design enters it; "rewind"
+    // (pwm_scoreboard.sv:314-321) reloads the counter of the phase the expectation is in, or the
+    // window expires as in C2.  BROADER than the class: blink mode with X = 0 is removed at every
+    // gap, and for S <= 1 the lead (plus one for a non-zero masked phase delay) stays below S+1.
     assume (!blink_en || (!(blink_x == 16'd0 && !htbt_en) && (short_s >= 16'd2 || {1'b0, sb_lead} + {4'd0, phase_nz} < short_s[4:0] + 5'd1)));
 `endif
 `ifdef ONLY_RESETDC
@@ -273,6 +268,11 @@ module conf_rtl (
 `endif
 `ifndef NO_ORACLE
       c_reject_clean: cover (chk_err && !spec_viol && !silent_viol && since_err >= `P_ERR_SETTLE);
+`endif
+`ifdef VACUITY
+      // Port fidelity limit: SMALL_ARITH is exact for clk_div <= 3 only (FIDELITY 5.4).  Must be
+      // unreached in every run.
+      c_cfg_oob:      cover (cfg_oob);
 `endif
 `ifdef VAC_ONLY
       c_few:          cover (!chk_err && t == `P_END && cmp_en < `P_VAC_N);

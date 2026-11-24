@@ -2,18 +2,18 @@ clk_div=0
 dc_resn=1
 en=1
 invert=0
-phase_delay=35840
+phase_delay=32768
 blink_en=0
 htbt_en=0
 dc_a=49152
-dc_b=32767
+dc_b=32759
 blink_x=0
-blink_y=40960
+blink_y=1024
 ---
 0 0 0 0 0 0
 0 0 0 0 0 0
-0 0 0 0 0 0
 0 0 0 0 0 1
+0 0 0 0 1 1
 0 0 0 0 1 1
 0 0 0 0 1 1
 1 1 0 0 1 1

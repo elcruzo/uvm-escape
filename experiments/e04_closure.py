@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""E04: closure of the completeness direction for the OpenTitan PWM master scoreboard.
+"""E04: false-alarm classes of the OpenTitan PWM master scoreboard and bounded statements under
+listed assumptions (the file name is historical: E04 is not a closure, docs/RESULTS_E04.md Section 7).
 
 Counterexample-guided exclusion with the real RTL in the loop (harness/formal/conf_rtl.sv).  Each
 job is one bounded cover query; a reached c_reject is validated by
@@ -11,11 +12,12 @@ harness/formal/validate_rtl_witness.py (RTL re-simulation, Python port, oracle, 
   python3 experiments/e04_closure.py --adopt         # do not run; parse build/formal/<name>.out as it
                                                      # stands (finished or stopped) and revalidate
   python3 experiments/e04_closure.py --table         # print the stage table from results/e04
+  python3 experiments/e04_closure.py --compare       # run 2 (results/e04) against run 1 (results/e04/run1)
 
 At most --jobs (default 3) solver processes run at a time.  Results: results/e04/<name>.json,
 witness traces results/e04/<name>_trace*.txt, summary results/e04/summary.json.
 """
-import argparse, concurrent.futures, json, os, pathlib, re, subprocess, sys, threading, time
+import argparse, concurrent.futures, hashlib, json, os, pathlib, re, subprocess, sys, threading, time
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 OUT = ROOT / "results/e04"
 BF = ROOT / "build/formal"
@@ -92,8 +94,8 @@ JOBS = [
 VLOCK = threading.Lock()   # witness validation is serialised (it redirects stdout)
 
 
-def parse(name):
-    f = BF / f"{name}.out"
+def parse(name, suffix=""):
+    f = BF / f"{name}{suffix}.out"
     t = f.read_text() if f.exists() else ""
     reached = {m.group(2): int(m.group(1)) for m in re.finditer(r"Reached cover statement in step (\d+) at \S+: (\S+)", t)}
     unreached = sorted(set(re.findall(r"summary:\s+conf_rtl\.(c_\w+) at ", t)) - set(reached))
@@ -118,6 +120,10 @@ def run(j, adopt=False):
                 subprocess.run(["docker", "kill"] + ids, capture_output=True)
     r = dict(j, **parse(name), driver_wall_s=round(time.time() - t0))
     r["complete"] = r["done"] and not r["undriven"] and not r["error"]
+    sby = BF / f"{name}.sby"
+    r["sby_script"] = sby.read_text() if sby.exists() else None      # the script SBY actually ran (authoritative)
+    r["sha256"] = {f: hashlib.sha256((ROOT / f).read_bytes()).hexdigest()[:16] for f in
+                   ("harness/formal/conf_rtl.sv", "harness/formal/run_conf.sh", "checker_models/pwm_checker_master.sv", "build/formal/pwm_rtl_flat.v")}
     r["command"] = f'TOP=conf_rtl SOLVER={j["solver"]} DOCKER={int(j["docker"])} PARAMS="{j["params"]}" harness/formal/run_conf.sh {name} {j["depth"]} {j["model"]} ' + " ".join(j["defines"])
     r["witnesses"] = []
     if r["reached"] and j["model"] == "live":
@@ -172,14 +178,32 @@ def table():
     (OUT / "summary.json").write_text(json.dumps(allr, indent=1))
 
 
+def compare():
+    """Run 2 (current records) against run 1 (results/e04/run1): does each job reproduce?"""
+    print("| Job | Run 1 | Run 2 (frozen file) | `c_vac_*` steps equal | `c_cfg_oob` | Wall time run 1 / run 2 (s) | Reproduces |\n|---|---|---|---|---|---|---|")
+    for f in sorted((OUT / "run1").glob("rtl_*.json")):
+        a = json.loads(f.read_text()); g = OUT / f.name
+        b = json.loads(g.read_text()) if g.exists() else None
+        if b is None or b.get("sha256") is None:
+            print(f"| `{a['name']}` | {a['outcome']} | not rerun | | | {a['wall_s']} / | no statement |"); continue
+        vac = lambda r: {k: v for k, v in r["reached"].items() if k.startswith("c_vac")}
+        # c_few of a run-1 non-VAC_ONLY job may be void (K3); it is compared for the VAC_ONLY jobs only.
+        key = lambda r: (r["complete"], "c_reject" in r["reached"], r["reached"].get("c_reject"), ("c_few" in r["reached"]) if "VAC_ONLY" in r["defines"] else None)
+        same = key(a) == key(b) and (vac(a) == vac(b))
+        oob = "n/a" if "VAC_ONLY" in b["defines"] else ("unreached" if "c_cfg_oob" in b["unreached"] else "REACHED" if "c_cfg_oob" in b["reached"] else "?")
+        print(f"| `{a['name']}` | {a['outcome']} | {b['outcome']} | {'yes' if vac(a) == vac(b) else 'no'} | {oob} | {a['wall_s']} / {b['wall_s']} | {'**yes**' if same and b['complete'] else '**NO**'} |")
+
+
 def main():
-    ap = argparse.ArgumentParser()
+    ap = argparse.ArgumentParser(); ap.add_argument("--compare", action="store_true")
     ap.add_argument("--only"); ap.add_argument("--force", action="store_true"); ap.add_argument("--adopt", action="store_true")
     ap.add_argument("--jobs", type=int, default=3); ap.add_argument("--table", action="store_true")
     a = ap.parse_args()
     OUT.mkdir(parents=True, exist_ok=True)
     if a.table:
         return table()
+    if a.compare:
+        return compare()
     todo = [j for j in JOBS if (not a.only or re.search(a.only, j["name"])) and (a.force or a.adopt or not (OUT / f"{j['name']}.json").exists())]
     if a.adopt:
         todo = [j for j in todo if (BF / f"{j['name']}.out").exists()]

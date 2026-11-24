@@ -6,9 +6,9 @@ phase_delay=20480
 blink_en=0
 htbt_en=0
 dc_a=32768
-dc_b=0
+dc_b=1024
 blink_x=0
-blink_y=0
+blink_y=16384
 ---
 0 0 0 0 0 0
 0 0 0 0 0 0
