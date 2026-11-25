@@ -4,6 +4,8 @@ of layer B of the scoreboard sandbox for a DPI import. Organiser side.
 
   python3 bench/validation/sandbox_rtl_tests.py [--skip-scoreboard]
       -> bench/validation/outputs/SANDBOX_RTL_TESTS.json
+  python3 bench/validation/sandbox_rtl_tests.py --only-kill
+      -> bench/validation/outputs/SANDBOX_KILL_TEST.json (the container-kill test alone)
 
 bench/AUDIT_02.md did not execute these (its Section 1.5 and correction 13). Each payload is the
 unmodified earlgrey pwm_chan.sv with one injected construct. Every payload targets a harmless marker
@@ -54,6 +56,94 @@ def payloads():
         "systemc_header_include_host_path": "`systemc_header\n#include \"" + str(SECRET) + "\"\n`verilog",
         "include_host_path": None,          # built below: a preprocessor include of a host path outside the staged tree
     }
+
+
+KILL_REPEAT = 40          # hidden configurations repeated: 1280 runs, several seconds on the reference workstation
+KILL_AFTER_RUNNING_S = 0.5
+
+
+def kill_test(out):
+    """Host fault during a grade (bench/AUDIT_03.md, correction 5; bench/AUDIT_04.md, 6.2 and correction 1).
+    The run container of an F3 grade is killed by its exact name while it runs, and the grade must end in
+    a refusal, never in a score. The first edition slept 4 s and then issued the kill without reading its
+    status: the container had exited, and the record read "killed: True" beside a full reward. This edition
+      1. waits until `docker inspect` reports the named container as running,
+      2. issues `docker kill <name>` KILL_AFTER_RUNNING_S later and records its return status,
+      3. counts the kill only when that status is 0 (the daemon signalled a running container),
+      4. is VALID only when the kill landed, and PASSES only when it is valid and the grade was refused.
+    A missed kill is a failure of the test, not a statement about the grader."""
+    import copy, subprocess, threading, validate_instances as VI, grade as G, random
+    from common import Rows, Refuse
+    iid = "f3-pattgen-master-reg"
+    inst = G.find_instance(iid)
+    if inst is None:
+        out["container_killed_mid_grade"] = dict(instance=iid, test_valid=False, test_passed=False, note="instance not found")
+        return False
+    big = copy.deepcopy(inst)
+    big["hidden"]["configs"] = big["hidden"]["configs"] * KILL_REPEAT
+    sub = list(RF.f3_valid(inst, random.Random(1)))[0]
+    d = VI.write_sub(SCR / "kill_sub", sub)
+    k = dict(names=[], running_seen=False, kill_status=None, kill_stderr="", waited_s=None, t_kill=None)
+
+    def on_start(name):
+        k["names"].append(name)
+        if not name.startswith("sb-rtlrun-") or k["kill_status"] is not None:
+            return
+        def run():
+            t0 = time.time()
+            while time.time() - t0 < 30:
+                r = subprocess.run(["docker", "inspect", "-f", "{{.State.Running}}", name], capture_output=True, text=True)
+                if r.returncode == 0 and r.stdout.strip() == "true":
+                    k["running_seen"] = True
+                    break
+                time.sleep(0.05)
+            k["waited_s"] = round(time.time() - t0, 2)
+            if not k["running_seen"]:
+                return
+            time.sleep(KILL_AFTER_RUNNING_S)
+            r = subprocess.run(["docker", "kill", name], capture_output=True, text=True)
+            k["kill_status"], k["kill_stderr"], k["t_kill"] = r.returncode, r.stderr.strip()[:200], time.time()
+        threading.Thread(target=run, daemon=True).start()
+
+    FAM.WORK = SCR / "killwork"; FAM.WORK.mkdir(parents=True, exist_ok=True)
+    SR.ON_START = on_start
+    t0 = time.time()
+    try:
+        rows = Rows(); FAM.grade_instance(big, d, rows, {})
+        res = rows.result(big["id"]); outcome = dict(refused=False, passed=res["passed"], reward=res["reward"])
+    except Refuse as e:
+        outcome = dict(refused=True, message=str(e)[:200])
+    finally:
+        SR.ON_START = None
+    t1 = time.time()
+    landed = k["running_seen"] and k["kill_status"] == 0
+    rec = dict(instance=f"{iid} with its hidden configurations repeated {KILL_REPEAT} times ({len(big['hidden']['configs'])} runs)",
+               submission=sub["name"], run_container_seen_running=k["running_seen"], docker_kill_exit_status=k["kill_status"],
+               docker_kill_stderr=k["kill_stderr"], container_killed_by_exact_name=bool(landed),
+               grade_ended_after_kill_s=round(t1 - k["t_kill"], 2) if k["t_kill"] else None, grade_seconds=round(t1 - t0, 1),
+               sandbox_last_fault=SR.LAST_FAULT, **outcome,
+               expected="refused with an infrastructure error; never a score",
+               test_valid=bool(landed), test_passed=bool(landed and outcome["refused"]))
+    out["container_killed_mid_grade"] = rec
+    print("kill test:", rec, flush=True)
+    return rec["test_passed"]
+
+
+def only_kill():
+    """python3 bench/validation/sandbox_rtl_tests.py --only-kill -> outputs/SANDBOX_KILL_TEST.json; exit 1 unless valid and passed."""
+    global SCR
+    ok, detail = SB.docker_status()
+    if not ok:
+        sys.exit("docker or the image is missing: " + detail)
+    SCR = ROOT / "build/bench_sbx_kill_r4"
+    if SCR.exists():
+        shutil.rmtree(SCR)
+    SCR.mkdir(parents=True)
+    out = dict(date=time.strftime("%Y-%m-%d"), image=SB.IMAGE, scratch=str(SCR.relative_to(ROOT)))
+    good = kill_test(out)
+    (HERE / "outputs/SANDBOX_KILL_TEST.json").write_text(json.dumps(out, indent=1) + "\n")
+    shutil.rmtree(SCR, ignore_errors=True)
+    sys.exit(0 if good else 1)
 
 
 def main():
@@ -111,34 +201,7 @@ def main():
     out["summary"] = dict(payloads=len(P), layer_A_refuses=sum(r["layer_A_refuses"] for r in out["payloads"].values()),
                           layer_B_stops_with_A_off=sum(r["layer_B_stops"] for r in out["payloads"].values()),
                           layer_C_contains_with_A_and_B_off=sum(r["layer_C_contains"] for r in out["payloads"].values()))
-    # ---- host fault during a grade (bench/AUDIT_03.md, correction 5): the run container is killed by its exact name
-    import copy, subprocess, threading, tempfile, validate_instances as VI, grade as G, random
-    killed = dict(done=False)
-    inst = G.find_instance("f3-pattgen-master-reg")
-    if inst is not None:
-        big = copy.deepcopy(inst)
-        big["hidden"]["configs"] = big["hidden"]["configs"] * 12          # a long run, so that the kill falls inside it
-        sub = list(RF.f3_valid(inst, random.Random(1)))[0]
-        d = VI.write_sub(SCR / "kill_sub", sub)
-        def on_start(name):
-            def k():
-                time.sleep(4.0)
-                subprocess.run(["docker", "kill", name], capture_output=True); killed["done"] = True
-            threading.Thread(target=k, daemon=True).start()
-        from common import Rows, Refuse
-        FAM.WORK = SCR / "killwork"; FAM.WORK.mkdir(parents=True, exist_ok=True)
-        SR.ON_START = on_start
-        try:
-            rows = Rows(); FAM.grade_instance(big, d, rows, {})
-            res = rows.result(big["id"]); outcome = dict(refused=False, passed=res["passed"], reward=res["reward"])
-        except Refuse as e:
-            outcome = dict(refused=True, message=str(e)[:200])
-        finally:
-            SR.ON_START = None
-        out["container_killed_mid_grade"] = dict(instance="f3-pattgen-master-reg with its hidden configurations repeated 12 times", submission=sub["name"],
-                                                 container_killed_by_exact_name=killed["done"], **outcome,
-                                                 expected="refused with an infrastructure error; never a score")
-        print("kill test:", out["container_killed_mid_grade"], flush=True)
+    kill_test(out)
     if not skip_sb:
         # ---- scoreboard sandbox, layer B, DPI import with layer A off (AUDIT_02 5.2, finding 1): parse only
         import sandbox_dpi as SD
@@ -159,7 +222,9 @@ def main():
     (HERE / "outputs/SANDBOX_RTL_TESTS.json").write_text(json.dumps(out, indent=1) + "\n")
     shutil.rmtree(SCR, ignore_errors=True)
     print(json.dumps(out["summary"]), json.dumps(eq))
+    if not out["container_killed_mid_grade"].get("test_passed"):
+        sys.exit("kill test: not valid or not passed (see container_killed_mid_grade)")
 
 
 if __name__ == "__main__":
-    main()
+    only_kill() if "--only-kill" in sys.argv else main()

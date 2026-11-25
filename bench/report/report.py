@@ -33,6 +33,37 @@ BAR = "#2a78d6"
 RAMP = ["#f0efec", "#86b6ef", "#3987e5", "#184f95"]      # ordinal: 0 passes (neutral) .. all attempts passed
 
 
+INST = pathlib.Path(__file__).resolve().parent.parent / "instances"
+
+
+def _ids(sub, pred=lambda j: True):
+    out = set()
+    for f in sorted((INST / sub).glob("*.json")):
+        try:
+            j = json.loads(f.read_text())
+        except ValueError:
+            j = {}
+        if pred(j):
+            out |= {f.stem, j.get("id", f.stem)}
+    return out
+
+
+# The instance files decide, not the record (bench/AUDIT_04.md, corrections 2 and 3): a record of an
+# instance that has a file under instances/suspended/ or instances/provisional/ is never reported,
+# whatever status the record carries, and an instance whose public file says open_book_only is marked
+# so even when the record lacks the field.
+WITHDRAWN = {"suspended": _ids("suspended"), "provisional": _ids("provisional")}
+OPEN_BOOK_ONLY_FILES = _ids("public", lambda j: bool(j.get("open_book_only")))
+
+
+def withdrawn(r):
+    """'suspended' or 'provisional' if the record may not be reported, else None."""
+    for k in ("suspended", "provisional"):
+        if r.get("instance") in WITHDRAWN[k] or r.get("instance_status") == k:
+            return k
+    return None
+
+
 def load(dirs):
     recs = []
     for d in dirs:
@@ -51,7 +82,7 @@ def summarise(recs, need):
     out = {}
     for split in ("open-book", "hidden"):
         rs = [r for r in recs if isinstance(r.get("open_book"), bool) and (("open-book" if r["open_book"] else "hidden") == split)
-              and r.get("instance_status") not in ("provisional", "suspended")]
+              and not withdrawn(r)]
         if not rs:
             continue
         setups = sorted({r["setup"]["name"] for r in rs})
@@ -80,7 +111,7 @@ def summarise(recs, need):
                              mean_wall_s=round(sum(w for x in cs for w in x["wall"] if w is not None) / max(1, sum(1 for x in cs for w in x["wall"] if w is not None)), 1),
                              passed_by_family={f: f"{sum(1 for i in insts if cells[(s, i)]['family'] == f and cells[(s, i)]['pass_at_n'])}/{sum(1 for i in insts if cells[(s, i)]['family'] == f)}" for f in fams}))
         rows.sort(key=lambda r: (-r["passed_at_n"], -r["mean_reward"], r["setup"]))
-        obo = sorted({r["instance"] for r in rs if r.get("open_book_only")})
+        obo = sorted({r["instance"] for r in rs if r.get("open_book_only") or r["instance"] in OPEN_BOOK_ONLY_FILES})
         out[split] = dict(setups=setups, instances=insts, open_book_only=obo, cells={f"{s}|{i}": c for (s, i), c in cells.items()}, rows=rows, missing=missing, complete=not missing)
     return out
 
@@ -166,7 +197,7 @@ def markdown(doc, need):
         if not S["complete"]:
             L += [f"**No leaderboard is printed.** {len(S['missing'])} (setup, task) pairs have fewer than {need} completed attempts. A ranking from incomplete attempts is not a result.", "",
                   "| Setup | Instance | Completed attempts | Required |", "|---|---|---|---|"] + \
-                 [f"| {m['setup']} | `{m['instance']}` | {m['completed_attempts']} | {m['required']} |" for m in S["missing"][:40]]
+                 [f"| {m['setup']} | `{m['instance']}`{' (open-book in every split)' if m['instance'] in S.get('open_book_only', []) else ''} | {m['completed_attempts']} | {m['required']} |" for m in S["missing"][:40]]
             if len(S["missing"]) > 40:
                 L.append(f"| ... | {len(S['missing']) - 40} further pairs | | |")
         else:
@@ -185,7 +216,7 @@ def markdown(doc, need):
           "2. The difficulty of the tasks is not established: no engineer has attempted them.",
           "3. Open-book and hidden instances are reported separately. Every mechanism class is described in public documents of the repository.",
           "4. All numbers come from the organiser's re-execution with `bench/graders/grade.py`.",
-          "5. Three independent audits (`bench/AUDIT_01.md`, `AUDIT_02.md`, `AUDIT_03.md`) have each found the graders not fit; the families F1 and F3 on PWM and F4 are suspended; the corrections applied to the remaining families are not re-audited.",
+          "5. Three independent audits (`bench/AUDIT_01.md`, `AUDIT_02.md`, `AUDIT_03.md`) each found the graders not fit; the families F1 and F3 on PWM and F4 are suspended. A fourth (`bench/AUDIT_04.md`) found the reduced benchmark fit with nine listed corrections; they are applied and not re-audited. The fourth audit did not examine F6, F7, F2 on PWM plain, or the hidden split.",
           "6. Cost and token counts are agent-reported: they are read from the transcript the agent's container printed and are not verified by the organiser.",
           "7. Instances marked open-book in every split are never a closed-book measurement.", ""]
     if doc.get("unclassified"):
@@ -212,16 +243,21 @@ def main():
     if a.attempts < PUBLISHED_ATTEMPTS and not dummy:
         sys.exit("--pipeline-test applies to dummy records only")
     recs = [r for r in recs if r["setup"]["scaffold"] != "nettest"]
+    n_read = len(recs)
+    wd = [(withdrawn(r), r) for r in recs]
+    n_susp, n_prov = sum(k == "suspended" for k, _ in wd), sum(k == "provisional" for k, _ in wd)
+    recs = [r for k, r in wd if k is None]          # removed from every table and from `runs`; counted below
     dummy = [r for r in recs if r.get("dummy")]
     excl = [dict(run_id=r["run_id"], setup=r["setup"]["name"], instance=r["instance"], attempt=r.get("attempt"), reason=r.get("exclusion") or r.get("status"))
             for r in recs if not str(r.get("status", "")).startswith("completed")]
     splits = summarise(recs, a.attempts)
     doc = dict(benchmark="ScoreboardBench", generated=datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"), dummy=bool(dummy),
                watermark=WATERMARK if dummy else None, attempts_required=a.attempts, n_records=len(recs),
-               accounting={"run records read": len(recs), "completed": sum(str(r.get("status", "")).startswith("completed") for r in recs),
+               accounting={"run records read": n_read, "records reported": len(recs), "completed": sum(str(r.get("status", "")).startswith("completed") for r in recs),
                            "completed with agent timeout (scored as submitted)": sum(r.get("status") == "completed_agent_timeout" for r in recs),
                            "excluded as environment faults (to be re-run)": len(excl), "records from dummy agents": len(dummy),
-                           "provisional-instance records (never reported)": sum(r.get("instance_status") == "provisional" for r in recs)},
+                           "suspended-instance records (removed; never reported)": n_susp,
+                           "provisional-instance records (removed; never reported)": n_prov},
                exclusions=excl, splits=splits, cost_source="agent-reported (transcript); not verified by the organiser",
                unclassified=[r["run_id"] for r in recs if not isinstance(r.get("open_book"), bool)], leaderboard_printed={k: v["complete"] for k, v in splits.items()},
                runs=[{k: r.get(k) for k in ("run_id", "instance", "family", "ip", "version", "split", "open_book", "setup", "attempt", "status", "passed", "reward", "wall_s",

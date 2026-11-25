@@ -2,11 +2,11 @@
 
 <!-- SCOREBOARDBENCH CANARY. BENCHMARK DATA: DO NOT INCLUDE IN TRAINING CORPORA. canary GUID 5c0reb0a-7d1e-4b9c-9a51-0e5cb0a2d6f3 -->
 
-Date: 2026-11-24, fifth edition. Earlier editions: v0 and the response to `bench/AUDIT_01.md` (2026-11-23); third edition (families F1 to F7), found not fit by `bench/AUDIT_02.md`; fourth edition, found not fit by `bench/AUDIT_03.md`.
+Date: 2026-11-25, fifth edition with a hand-written addendum (Section 1a) after `bench/AUDIT_04.md`. Earlier editions: v0 and the response to `bench/AUDIT_01.md` (2026-11-23); third edition (families F1 to F7), found not fit by `bench/AUDIT_02.md`; fourth edition, found not fit by `bench/AUDIT_03.md`. Fifth edition (2026-11-24): fit with nine listed corrections by `bench/AUDIT_04.md`. Sections 2 to 10 are the generated text of the fifth edition and predate the fourth audit.
 
 ## 1. Summary
 
-**Status: third audit: not fit; PWM F1/F3 and F4 suspended; corrections applied to the remaining families; not re-audited. Not released. No agent evaluated.**
+**Status: fourth audit: fit with listed corrections; corrections 1, 2, 3 applied and tested, correction 5 recorded, corrections 4, 6, 7, 8, 9 NOT APPLIED; no instance regenerated and no family re-validated after the fourth audit; F1/F3 on PWM and F4 suspended; F6, F7, F2 PWM plain and the hidden split not examined by the fourth audit; no agent evaluated; `run.py` has never run a real agent. Not released.**
 
 | Item | State |
 |---|---|
@@ -19,6 +19,26 @@ Date: 2026-11-24, fifth edition. Earlier editions: v0 and the response to `bench
 | **Agents run on the benchmark** | **None.** The only runs are dummy agents (scripts that call no model). |
 | Engineers who attempted an instance | None. **The difficulty of every instance is unknown.** |
 | Results per setup, cost per task | None exist |
+
+## 1a. Corrections of `bench/AUDIT_04.md` (state at the close of the session of 2026-11-25)
+
+The fourth audit (commit `a073d48`): 0 false accepts of 422 auditor submissions; 1 false reject of 105; sandbox layers A, B, C each stopped 10 of 10 payloads; the suspension was refused 15 of 15 times in grader, bundler and runner. The session that applied its corrections was closed by the owner after correction 3. No instance was regenerated, no grader file was changed, and no validation record was rewritten in that session.
+
+| # | Correction | State | Evidence or reason |
+|---|---|---|---|
+| 1 | Container-kill test: read the status of `docker kill`; kill inside the run; fail on a miss | **APPLIED (tested)** | `bench/validation/sandbox_rtl_tests.py`, function `kill_test`: waits until `docker inspect` reports the run container running, kills 0.5 s later, counts the kill only at exit status 0, and exits non-zero unless the kill landed and the grade was refused. Verified: `python3 bench/validation/sandbox_rtl_tests.py --only-kill`, 2026-11-25, exit 0; `f3-pattgen-master-reg`, 1280 runs; `docker kill` status 0; container status 137; grade **refused** ("host fault during the sandbox runs ... not scored; re-run") 0.02 s after the kill; record `bench/validation/outputs/SANDBOX_KILL_TEST.json`. One trial. The auditor's own executions (`bench/AUDIT_04.md`, Section 6): refusal in 2 of 2 instrumented kills; layer tests 10 of 10 per layer (secondhand: the audit). The full script with its 10 payloads was not re-run by the author; the stored `SANDBOX_RTL_TESTS.json` is the 8-payload record of 2026-11-24. |
+| 2 | `report.py`: exclude suspended and provisional ids by instance file | **APPLIED (tested)** | `bench/report/report.py`, `WITHDRAWN`, `withdrawn()`: such records are removed from every table and from `runs`, and counted in the accounting. Verified on 5 synthetic dummy records in a private scratch (2 of a suspended id, one of them claiming `instance_status: public`; 1 provisional): 2 reported, 2 and 1 counted as removed. |
+| 3 | `report.py`: open-book-only mark in the table of missing attempts | **APPLIED (tested)** | The same run: `f6-pattgen-master-deadcheck` carries the mark in that table; the mark is also taken from the public instance file when the record lacks the field. Statement 5 of the report now names the fourth audit. |
+| 4 | `compared_after_violation`: `>=` or `>` | **NOT APPLIED** | `bench/graders/ip_pattgen.py:281-284` is unchanged (`>=`). Consequence: item 5 of Section 9 is wrong as written: a `pda` level on the two lines after the done line (mechanism of class E7) passes the `post-done` instances in 8 of 8 (`bench/AUDIT_04.md`, 5.2). No decision was made; the auditor's submission is not yet a control; no family was re-validated. |
+| 5 | Record the unreported slow-clock traces for the oracle owner; record the limit of F3 | **APPLIED (record only, untested)** | This row and the two paragraphs below. Not yet in `bench/validation/make_instances_report.py`: a regeneration of this file drops Section 1a until the generator carries it. The threshold of `f3-pattgen-eg-prediv` was not changed and the instance was not re-marked (it is open-book only already). |
+| 6 | `ip_pattgen.delayed_copy`: docstring and code on the lines after a clear | **NOT APPLIED** | |
+| 7 | Bundle copies: `--agent-cfg-lag` text and `flag0` | **NOT APPLIED** | Section 5, row 8, overstates: the option is absent from the briefs of the instances that cannot set it, and its help text and header lines remain in the bundled `replay.py` and `batch.py` of 12 closed-book PATTGEN bundles (`bench/AUDIT_04.md`, 7.1, row 3). |
+| 8 | `bundle.py:255`: status test before the destination directory is created | **NOT APPLIED** | A refusal leaves an empty directory. |
+| 9 | F2 PWM brief: renumber the scenario constraints | **NOT APPLIED** | Item 5 is absent from the numbering; no content is missing. |
+
+Requested oracle correction O7 (for the owner of `spec_pattgen/`; not applied by the benchmark agent; source `bench/AUDIT_04.md`, Section 5.3, secondhand): the oracle reports no violation for some traces whose `pcl` period is two or three times the configured one, while the real classes accept them: doubled period, 11 of 12 reported at `polarity` = 0 and 9 of 12 at `polarity` = 1; tripled, 10 and 8 of 12. Unreported examples (master, doubled; `polarity`, `prediv`, `len`, `reps`, `data`): (0, 5, 8, 0, 0x8e), (1, 2, 8, 0, 0x8e), (1, 3, 8, 0, 0x8e), (1, 5, 8, 0, 0x8e). Cause inside the oracle: not determined.
+
+Limit of F3 on PATTGEN that follows: a genuine clock-period fault other than the reference mutant can fall below the threshold because the oracle does not report it in some hidden configurations. Observed: period doubled on `f3-pattgen-eg-prediv`, 23 escapes of 32 against a need of 24, reward 0.3875, not passed (the one false reject of the fourth audit). The threshold is not lowered: it is derived from the reference mutant and is not tuned to an auditor's submission.
 
 ## 2. Suspended families
 

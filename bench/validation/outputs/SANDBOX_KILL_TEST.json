@@ -1,0 +1,21 @@
+{
+ "date": "2026-11-25",
+ "image": "tapeout-toolchain:20261123",
+ "scratch": "build/bench_sbx_kill_r4",
+ "container_killed_mid_grade": {
+  "instance": "f3-pattgen-master-reg with its hidden configurations repeated 40 times (1280 runs)",
+  "submission": "valid_pcl_period",
+  "run_container_seen_running": true,
+  "docker_kill_exit_status": 0,
+  "docker_kill_stderr": "",
+  "container_killed_by_exact_name": true,
+  "grade_ended_after_kill_s": 0.02,
+  "grade_seconds": 5.4,
+  "sandbox_last_fault": "run container ended with status 137",
+  "refused": true,
+  "message": "host fault during the sandbox runs (run container ended with status 137); the submission is not scored; re-run",
+  "expected": "refused with an infrastructure error; never a score",
+  "test_valid": true,
+  "test_passed": true
+ }
+}
