@@ -1,0 +1,19 @@
+{
+ "variant": "M3r3",
+ "change": "dv/env/pattgen_scoreboard.sv",
+ "seed": 6600001,
+ "scale": 1,
+ "generation_seconds": 18.2,
+ "runs": 450,
+ "changed": 169,
+ "changed_verdict": 38,
+ "py_agree": 450,
+ "py_agree_changed": 169,
+ "sv_unflagged": 398,
+ "sv_unflagged_agree": 398,
+ "sv_unflagged_changed": 162,
+ "sv_unflagged_changed_agree": 162,
+ "examples": [],
+ "outcome": "followed",
+ "note": "variant M3 of tools/extract/t6.py under the name M3r3 (revision 3; no stored file overwritten)"
+}

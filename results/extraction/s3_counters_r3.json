@@ -1,0 +1,126 @@
+[
+ {
+  "patterns": 300,
+  "real": {
+   "verdict": "ACCEPT",
+   "n_items": 300,
+   "n_compared": 300,
+   "n_ignored": 0
+  },
+  "executable": {
+   "verdict": "ACCEPT",
+   "n_items": 300,
+   "n_compared": 300,
+   "n_ignored": 0
+  },
+  "derived": {
+   "verdict": "ACCEPT",
+   "n_items": 255,
+   "n_compared": 255,
+   "n_ignored": 0,
+   "flags": [
+    "ovf"
+   ]
+  },
+  "phase": {
+   "verdict": "ACCEPT",
+   "n_items": 255,
+   "n_compared": 255,
+   "n_ignored": 0,
+   "flags": [
+    "ovf"
+   ]
+  }
+ },
+ {
+  "patterns": 255,
+  "real": {
+   "verdict": "ACCEPT",
+   "n_items": 255,
+   "n_compared": 255,
+   "n_ignored": 0
+  },
+  "executable": {
+   "verdict": "ACCEPT",
+   "n_items": 255,
+   "n_compared": 255,
+   "n_ignored": 0
+  },
+  "derived": {
+   "verdict": "ACCEPT",
+   "n_items": 255,
+   "n_compared": 255,
+   "n_ignored": 0,
+   "flags": []
+  },
+  "phase": {
+   "verdict": "ACCEPT",
+   "n_items": 255,
+   "n_compared": 255,
+   "n_ignored": 0,
+   "flags": []
+  }
+ },
+ {
+  "patterns": 256,
+  "real": {
+   "verdict": "ACCEPT",
+   "n_items": 256,
+   "n_compared": 256,
+   "n_ignored": 0
+  },
+  "executable": {
+   "verdict": "ACCEPT",
+   "n_items": 256,
+   "n_compared": 256,
+   "n_ignored": 0
+  },
+  "derived": {
+   "verdict": "ACCEPT",
+   "n_items": 255,
+   "n_compared": 255,
+   "n_ignored": 0,
+   "flags": [
+    "ovf"
+   ]
+  },
+  "phase": {
+   "verdict": "ACCEPT",
+   "n_items": 255,
+   "n_compared": 255,
+   "n_ignored": 0,
+   "flags": [
+    "ovf"
+   ]
+  }
+ },
+ {
+  "patterns": 130,
+  "real": {
+   "verdict": "ACCEPT",
+   "n_items": 130,
+   "n_compared": 130,
+   "n_ignored": 0
+  },
+  "executable": {
+   "verdict": "ACCEPT",
+   "n_items": 130,
+   "n_compared": 130,
+   "n_ignored": 0
+  },
+  "derived": {
+   "verdict": "ACCEPT",
+   "n_items": 130,
+   "n_compared": 130,
+   "n_ignored": 0,
+   "flags": []
+  },
+  "phase": {
+   "verdict": "ACCEPT",
+   "n_items": 130,
+   "n_compared": 130,
+   "n_ignored": 0,
+   "flags": []
+  }
+ }
+]

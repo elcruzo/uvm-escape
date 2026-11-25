@@ -1,0 +1,47 @@
+SBY  5:05:01 [miter] Removing directory '/t3/miter'.
+SBY  5:05:01 [miter] Copy '/t3/pg_phase_master.sv' to '/t3/miter/src/pg_phase_master.sv'.
+SBY  5:05:01 [miter] Copy '/t3/pgd_port.sv' to '/t3/miter/src/pgd_port.sv'.
+SBY  5:05:01 [miter] Copy '/t3/pgd_miter.sv' to '/t3/miter/src/pgd_miter.sv'.
+SBY  5:05:01 [miter] Copy '/t3/pattgen_checker_master.sv' to '/t3/miter/src/pattgen_checker_master.sv'.
+SBY  5:05:01 [miter] engine_0: smtbmc yices
+SBY  5:05:01 [miter] base: starting process "cd miter/src; yosys -ql ../model/design.log ../model/design.ys"
+SBY  5:06:22 [miter] base: finished (returncode=0)
+SBY  5:06:22 [miter] prep: starting process "cd miter/model; yosys -ql design_prep.log design_prep.ys"
+SBY  5:06:24 [miter] prep: finished (returncode=0)
+SBY  5:06:24 [miter] smt2: starting process "cd miter/model; yosys -ql design_smt2.log design_smt2.ys"
+SBY  5:06:24 [miter] smt2: finished (returncode=0)
+SBY  5:06:24 [miter] engine_0: starting process "cd miter; yosys-smtbmc -s yices --presat --unroll --noprogress -t 40  --append 0 --dump-vcd engine_0/trace.vcd --dump-yw engine_0/trace.yw --dump-vlogtb engine_0/trace_tb.v --dump-smtc engine_0/trace.smtc model/design_smt2.smt2"
+SBY  5:06:24 [miter] engine_0: ##   0:00:00  Solver: yices
+SBY  5:06:27 [miter] engine_0: ##   0:00:02  Checking assumptions in step 0..
+SBY  5:06:28 [miter] engine_0: ##   0:00:03  Checking assertions in step 0..
+SBY  5:06:29 [miter] engine_0: ##   0:00:04  Checking assumptions in step 1..
+SBY  5:06:29 [miter] engine_0: ##   0:00:05  Checking assertions in step 1..
+SBY  5:06:31 [miter] engine_0: ##   0:00:07  Checking assumptions in step 2..
+SBY  5:06:32 [miter] engine_0: ##   0:00:07  Checking assertions in step 2..
+SBY  5:06:39 [miter] engine_0: ##   0:00:14  Checking assumptions in step 3..
+SBY  5:06:39 [miter] engine_0: ##   0:00:15  Checking assertions in step 3..
+SBY  5:07:09 [miter] engine_0: ##   0:00:44  Checking assumptions in step 4..
+SBY  5:07:09 [miter] engine_0: ##   0:00:44  Checking assertions in step 4..
+SBY  5:08:09 [miter] engine_0: ##   0:01:44  waiting for solver (1 minute)
+SBY  5:08:52 [miter] engine_0: ##   0:02:27  Checking assumptions in step 5..
+SBY  5:08:54 [miter] engine_0: ##   0:02:29  Checking assertions in step 5..
+SBY  5:09:36 [miter] engine_0: ##   0:03:11  BMC failed!
+SBY  5:09:36 [miter] engine_0: ##   0:03:11  Value for anyconst pgd_miter.c_data (pgd_miter.sv:17.29-17.35): 15
+SBY  5:09:36 [miter] engine_0: ##   0:03:11  Value for anyconst pgd_miter.c_len (pgd_miter.sv:15.29-15.34): 0
+SBY  5:09:36 [miter] engine_0: ##   0:03:11  Value for anyconst pgd_miter.c_pol (pgd_miter.sv:18.29-18.34): 1
+SBY  5:09:36 [miter] engine_0: ##   0:03:11  Value for anyconst pgd_miter.c_prediv (pgd_miter.sv:14.29-14.37): 0
+SBY  5:09:36 [miter] engine_0: ##   0:03:11  Value for anyconst pgd_miter.c_reps (pgd_miter.sv:16.29-16.35): 0
+SBY  5:09:36 [miter] engine_0: ##   0:03:11  Assert failed in pgd_miter: a_err
+SBY  5:09:36 [miter] engine_0: ##   0:03:11  Writing trace to VCD file: engine_0/trace.vcd
+SBY  5:09:41 [miter] engine_0: ##   0:03:16  Writing trace to Verilog testbench: engine_0/trace_tb.v
+SBY  5:09:41 [miter] engine_0: ##   0:03:16  Writing trace to constraints file: engine_0/trace.smtc
+SBY  5:09:41 [miter] engine_0: ##   0:03:16  Writing trace to Yosys witness file: engine_0/trace.yw
+SBY  5:09:42 [miter] engine_0: ##   0:03:17  Status: failed
+SBY  5:09:42 [miter] engine_0: finished (returncode=1)
+SBY  5:09:42 [miter] engine_0: Status returned by engine: FAIL
+SBY  5:09:42 [miter] summary: Elapsed clock time [H:MM:SS (secs)]: 0:04:41 (281)
+SBY  5:09:42 [miter] summary: Elapsed process time [H:MM:SS (secs)]: 0:05:01 (301)
+SBY  5:09:42 [miter] summary: engine_0 (smtbmc yices) returned FAIL
+SBY  5:09:42 [miter] summary: counterexample trace: miter/engine_0/trace.vcd
+SBY  5:09:42 [miter] summary:   failed assertion pgd_miter.a_err at pgd_miter.sv:46.9-46.40 step 5
+SBY  5:09:42 [miter] DONE (FAIL, rc=2)

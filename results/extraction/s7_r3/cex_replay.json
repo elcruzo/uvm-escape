@@ -1,0 +1,74 @@
+{
+ "cfg": {
+  "prediv": 0,
+  "len": 0,
+  "reps": 0,
+  "data": 15,
+  "polarity": 1,
+  "inact_pcl": 0,
+  "inact_pda": 0
+ },
+ "lines": 6,
+ "plan": {
+  "cfg_at": -1,
+  "clear": false,
+  "disable": false,
+  "at": {
+   "agent": [
+    0,
+    2,
+    3,
+    4,
+    5
+   ],
+   "en": [
+    3
+   ],
+   "rd1": [
+    0,
+    1,
+    4,
+    5
+   ],
+   "rd0": [
+    2
+   ],
+   "dis": [],
+   "cd0": [
+    3
+   ]
+  }
+ },
+ "pins": "11 00 00 10 01 01",
+ "real": {
+  "verdict": "REJECT",
+  "n_compared": 1,
+  "n_ignored": 0
+ },
+ "real_files": [
+  "pattgen_scoreboard.sv:77"
+ ],
+ "derived_python": {
+  "verdict": "REJECT",
+  "n_compared": 1,
+  "n_ignored": 0
+ },
+ "hand_python": {
+  "verdict": "REJECT",
+  "n_compared": 1,
+  "n_ignored": 0
+ },
+ "hand_oob": false,
+ "miter_last": {
+  "h_err": 0,
+  "d_err": 1,
+  "h_ncmp": 1,
+  "d_ncmp": 1,
+  "h_nign": 0,
+  "d_nign": 0
+ },
+ "agrees_with_real": {
+  "derived": true,
+  "hand": true
+ }
+}

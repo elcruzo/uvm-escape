@@ -3,6 +3,8 @@
 Date: 2026-11-24. Author: agent (extraction study). Revision 1 (Sections 1 to 7 as first written): commit `d2166a6`.
 Revision 2 (corrections after `docs/AUDIT_E10.md`, marked "[R2]" in place and listed in Section 11; Sections 8 to 12):
 uncommitted. Revision 2 is not audited.
+Revision 3 (2026-11-25; Sections 13 to 16; the registered criteria completed except S8): uncommitted, not audited.
+Section 13 supersedes the outcome table of Section 9.
 
 Status of revision 2: eleven corrections applied (Section 11); stage 2 incomplete: of its eight registered
 criteria two pass (S2, S5), one is incomplete (S1) and five are not run (S3, S4, S6, S7, S8) because free disk
@@ -534,3 +536,175 @@ May not be written:
 7. Added at revision 2: any statement that the field-automation gap is closed, that the
    counters are flagged, or that the phase-level model is tractable, before Section 9 is
    completed and audited; sentences 5 and 6 above stand until then.
+
+## 13. Revision 3: outcomes of the registered criteria (2026-11-24 and 2026-11-25)
+
+Written as each outcome became known. The registration of Section 8 is unchanged. Outputs of
+revision 3 are stored under revision-specific names; no stored file is overwritten (`AGENTS.md`
+L13). Unaudited.
+
+### 13.1 Log of outcomes
+
+1. S1, remainder (2026-11-24, late evening). Modification M3, run under the variant name `M3r3` by the
+   scratch driver `build/extract_r3/m3.py`, which calls `tools/extract/t6.py: run` with the M3
+   replacement, seed 6600001, 450 runs. Real modified classes against real unmodified classes:
+   169 runs changed (38 in verdict). Executable model: 450 of 450 agree. SystemVerilog model: 398
+   unflagged, 398 agree; of the changed runs 162 unflagged, 162 agree. Outcome: followed.
+   Evidence: `results/extraction/t6_M3_r3.json`, `lower_master_M3r3.json`,
+   `translate_master_M3r3.json`. A first attempt ended without a result: the Verilator
+   build of the generated model was killed by signal 9; the second attempt is the one reported.
+2. S3 (night of 2026-11-24 to 2026-11-25). Scratch driver `build/extract_r3/s3.py` calling
+   `tools/extract/t6.py: counters` for 300, 255, 256 and 130 consecutive one-bit patterns. Real
+   classes and executable model: 300, 255, 256, 130 items and comparisons, ACCEPT. Micro-step
+   model and phase-level model, both: 300 patterns give 255 with `flag_ovf`; 256 give 255 with
+   `flag_ovf`; 255 and 130 are exact and unflagged. Outcome: PASS (the model raises a flag on
+   the 300-pattern trace). Evidence: `results/extraction/s3_counters_r3.json`.
+3. Regeneration check (same night; not a registered criterion). Both versions were
+   regenerated with the unchanged tools under the names `master@r3` and `eg@r3` (an empty
+   private directory in front of the include path). The regenerated `pg_phase_master_r3.sv` is
+   byte-identical to the stored scratch model `pg_phase_master.sv` after renaming, and
+   `pg_derived_master_r3.sv` differs from `pg_derived_master.sv` in the header comment only: the
+   models tested below are those the present tools generate. Earlgrey at revision 3: 849
+   statements, micro-step model 612 state bits, phase-level model 10 groups, 9,260 paths, 48
+   modules, 78 instances per cycle, 470 state bits, 85,171 lines (`lower_eg_r3.json`,
+   `phase_eg_r3.json`, `translate_eg_r3.json`). `translate_master_r3.json` reports 834
+   statements (the include-path effect of Section 10.1).
+4. S4 (same night). Command: `.venv/bin/python tools/extract/diff_models.py --version
+   master --seed 6600001 --cap 3,3 --models sv --k 2,8,8,1,1,1 --jobs 1 --tag S4_r3`. 450 runs
+   (replay 219 ACCEPT, 231 REJECT). `flag_sched` is raised on 411 runs (alone on 365, with
+   another flag on 46); 424 runs are flagged in total; 26 runs are unflagged, and all 26 agree
+   with the real classes in all compared quantities; unflagged disagreements: 0. Among the
+   flagged runs 21 differ from the real classes. Outcome: PASS. Evidence:
+   `results/extraction/dm_master_S4_r3.json`.
+5. S6 (same night). Commands: `.venv/bin/python tools/extract/diff_models.py --version master
+   --seed 9200001 --scale 4 --cap 3,3 --models svp --jobs 1 --tag S6_r3`; the same with
+   `--version eg --seed 9200002`. The earlgrey model simulated is `pg_phase_eg_r3.sv` (SHA-256
+   prefix `d959e8ad79e03b49`) copied to the scratch name `pg_phase_eg.sv` with the module names
+   renamed, because `diff_models.py` takes a base version name.
+
+   | Version | Runs | Replay ACCEPT / REJECT | Unflagged | Unflagged, all quantities agree | Unflagged, disagree | Flagged | Flags | Stage 1 unflagged (micro-step model, Section 3.4) |
+   |---|---|---|---|---|---|---|---|---|
+   | master | 1,800 | 879 / 921 | 1,568 (87.1 %) | 1,568 | 0 | 232 | `bound` 142, `bound` with `ovf` 10, `ovf` 74, `repeated` 6 | 1,565 (86.9 %) |
+   | earlgrey | 1,800 | 908 / 892 | 1,571 (87.3 %) | 1,571 | 0 | 229 | `bound` 138, `bound` with `ovf` 8, `ovf` 77, `repeated` 5, `bound` with `repeated` 1 | 1,546 (85.9 %) |
+
+   Flagged per group (master / earlgrey): A 69 / 57 of 480; B 26 / 14 of 240; C 9 / 14 of 200;
+   D 29 / 31 of 400; E 11 / 13 of 200; F 88 / 100 of 280. `oob_B1_items` and `oob_B2_exp`: 40 of
+   40 flagged in each version, as in stage 1. Outcome: PASS for both versions (no unflagged
+   disagreement; unflagged share not below stage 1). Evidence:
+   `results/extraction/dm_master_S6_r3.json`, `dm_eg_S6_r3.json`.
+
+   Limitation found by this run: the phase-level model raises no `order_dep`. The class
+   `l0_rd1_at_0`, which the two-instance testbench flagged in 24 (master) and 29 (earlgrey) of 40
+   runs on the micro-step model, is unflagged in 38 and 36 of 40 runs here. The parameter `REV`
+   of `pg_phase_<v>` has no effect: the order of simultaneously ready processes is fixed when the
+   scheduler is evaluated at generation time. The unflagged runs of that class agree with the
+   replay because the fixed order is the one Verilator chose; a run whose verdict depends on an
+   order the standard leaves open is not marked by this model.
+6. S7 (2026-11-25, 00:04:57 to 00:09:43). Command: `.venv/bin/python tools/extract/t3_miter.py
+   master --model phase --depth 40 --docker --timeout 3600 --solver yices --name
+   r3_s7_phase_d40`. The assertions of solver steps 0 to 3 hold (reached after 3, 5, 7 and 15 s);
+   at solver step 4, after 191 s, the solver returned a counterexample ("BMC failed"). The
+   miter's last cycle has `chk_err` = 0 in the hand port and 1 in the generated model, with equal
+   counters (1 comparison, 0 drops). The counterexample was converted to a trace of 6 lines
+   (`len` = 0, `reps` = 0, `data` = 0xf, `polarity` = 1; enable on line 3, done reads on lines 0,
+   1, 4, 5) and replayed: the real classes REJECT with one comparison (report at
+   `pattgen_scoreboard.sv:77`, the end-of-test check); the executable derived model REJECTS; the
+   Python hand port REJECTS. As complete traces the three agree; the two SystemVerilog models
+   differ inside the miter. Attribution: not made. Candidates, untested: the cycle in which each
+   model reports the end-of-test error, and the adapter `pgd_port.sv`, which is not validated
+   against the real classes (Section 3.5). Outcome: **FAIL** by the registered rule (a
+   counterexample that is replayed and not attributed). Depth: no trace of three lines separates
+   the models; a separating input exists at solver step 4. z3 was not run. Evidence:
+   `results/extraction/s7_r3/` (`logfile.txt`, `cex_trace.txt`, `cex_plan.json`,
+   `cex_replay.json`).
+7. S8: **NOT RUN.** The session was closed by the owner after S7. The drop-in wrapper for the
+   phase-level model was written (`t3_miter.py master --model phase --e2e`) and no product
+   machine was built.
+
+### 13.2 Outcome table
+
+| # | Criterion | Outcome | Evidence |
+|---|---|---|---|
+| S1 | T6 on M1 to M6 | **PASS.** All six followed by the executable model (450 of 450 each) and by the SystemVerilog model on every unflagged run (394, 391, 398, 391, 392, 396). M1, M2, M3, M5, M6 change 44, 10, 169, 157, 143 runs of the real classes. For M2 no changed run is unflagged in the SystemVerilog model. The 24 files under `tools/extract/` have equal SHA-256 prefixes from before M1 to after M3. | `results/extraction/t6_M1.json`, `t6_M2.json`, `t6_M3_r3.json`, `t6_M4.json`, `t6_M5.json`, `t6_M6.json`; `t6_M3.json` is the earlier run of the executable model only |
+| S2 | Generation stops on an untranslatable call | **PASS** (revision 2) | Section 9 |
+| S3 | Counter saturation | **PASS** | `s3_counters_r3.json` |
+| S4 | Micro-step budget flag | **PASS** | `dm_master_S4_r3.json` |
+| S5 | Phase-level model, T1 | **PASS**, master (revision 2); earlgrey not run through Yosys | Section 9 |
+| S6 | Phase-level model, T2 | **PASS**, both versions | `dm_master_S6_r3.json`, `dm_eg_S6_r3.json` |
+| S7 | T3 on the phase-level model | **FAIL**: counterexample at solver step 4 after 191 s, replayed, not attributed | `s7_r3/` |
+| S8 | Escape cover on oracle and generated model | **NOT RUN** | - |
+
+## 14. Hand-written decision inventory at revision 3
+
+Unchanged from Section 10.2; no file under `tools/extract/` was edited in revision 3. Derived:
+which fields the item comparison compares, flags included; the statements of the scoreboard and
+monitor (start and stop conditions, expectations, queue operations on `exp_item_q`, the body of
+the end-of-test check, pin sampling, `mon_pcl`). Hand-written: the comparison operator of two
+field values; the analysis FIFO; the register mirror and prediction; the moment of the
+end-of-test check; the classification of reports into verdict and counters; the order within a
+clock cycle and among simultaneously ready processes; the fourteen sequence-side actions.
+
+## 15. Claims a paper may make
+
+Section 12 stands without change: the ceiling is `docs/AUDIT_E10.md` Section 9. The following
+are results of revisions 2 and 3, **unaudited**, and may not be written in a paper before an
+audit:
+
+1. Unaudited: the six source modifications of the audit, including the field-automation flag,
+   are followed by the regenerated models on 450 traces each, and a boundary call without a stub
+   stops the generation.
+2. Unaudited: a second lowering with the scheduler evaluated at generation time has 50,871 cells
+   and 470 state bits (master) and agrees in simulation with the real classes on every unflagged
+   trace of 1,800 per version (1,568 and 1,571 unflagged); it has no order-dependence flag.
+3. Unaudited: a bounded equivalence check of that model against the hand-written port returned
+   a counterexample at solver step 4 that is not attributed.
+
+"May not be written" of Section 12 stands; in particular no wording joins extraction with a
+formal result.
+
+## 16. Standing of the extraction line
+
+Established (unaudited where it goes beyond `docs/AUDIT_E10.md`):
+
+1. A program translates the statements of the PATTGEN monitor and scoreboard (445 statements of
+   the checker classes, master) into an executable model and into two synthesizable
+   SystemVerilog models. Hand-written parts remain: about 1,190 to 1,380 lines of binding,
+   scheduler, library stubs and testbench, which contain the decisions of Section 14.
+2. In simulation the generated models agree with the unmodified classes on every trace on which
+   they raise no flag, on the stimuli stated. About 13 % of the traces are flagged; two stimulus
+   classes are flagged entirely.
+3. A change of the scoreboard or item source is followed by regeneration for the six changes
+   tested; a library call without a stub stops the generation.
+4. The phase-level model is accepted by Yosys and is 2.5 times smaller in cells than the
+   micro-step model.
+
+Failed:
+
+1. T3 failed twice. On the micro-step model it did not pass three trace lines in one hour. On
+   the phase-level model it produced, at solver step 4, a counterexample between the generated
+   model and the hand port that is not attributed; the adapter between them is unvalidated.
+2. No formal query of the project's kind was decided on a generated model. The escape cover on
+   the product of oracle and generated model was not run.
+3. The hand-written line count exceeds the budget of the hand ports when the testbench is
+   counted. There is no saving for PATTGEN.
+4. The phase-level model cannot mark order-dependent traces.
+
+Required for a formal use, none of it built:
+
+1. A validated adapter: the generated model behind the hand port's port list, simulated against
+   the real classes on the T2 stimulus, including the cycle of the end-of-test report; then the
+   attribution of the S7 counterexample.
+2. T3 to depth 40 on the phase-level model, or its failure by time, after item 1.
+3. One escape cover on the product of oracle and generated model, with its witness replayed on
+   the real classes under L3 and L8.
+4. A statement of order dependence that does not rely on a two-instance testbench, and a
+   solver-checked argument for the range invariants and the per-group independence of the
+   phase-level extraction.
+5. An independent audit of revisions 2 and 3.
+
+Until items 1 to 3 exist, the generated model is a simulated reference for the hand ports within
+its flags, and nothing more.
+
+Open for the lead (`README.md` Section 4, `MEMORY.md`, `AGENTS.md` Section 1): E10 revision 3:
+"stage 2: S1 to S6 pass, S7 (T3 on the phase-level model) FAIL with an unattributed
+counterexample at solver step 4, S8 NOT RUN; unaudited".

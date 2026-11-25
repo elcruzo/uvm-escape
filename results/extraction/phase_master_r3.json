@@ -1,0 +1,107 @@
+{
+ "version": "master@r3",
+ "groups": [
+  {
+   "index": 0,
+   "group": "scoreboard.run_phase",
+   "configurations": 1
+  },
+  {
+   "index": 1,
+   "group": "scoreboard.run_phase/dv_base_scoreboard.sv:26.0",
+   "configurations": 1
+  },
+  {
+   "index": 2,
+   "group": "scoreboard.run_phase/pattgen_scoreboard.sv:65.0",
+   "configurations": 8
+  },
+  {
+   "index": 3,
+   "group": "scoreboard.run_phase/pattgen_scoreboard.sv:65.0#1",
+   "configurations": 2
+  },
+  {
+   "index": 4,
+   "group": "monitor.run_phase/pattgen_monitor.sv:32.0",
+   "configurations": 8
+  },
+  {
+   "index": 5,
+   "group": "monitor.run_phase/pattgen_monitor.sv:32.1",
+   "configurations": 1
+  },
+  {
+   "index": 6,
+   "group": "monitor.run_phase/pattgen_monitor.sv:32.2",
+   "configurations": 8
+  },
+  {
+   "index": 7,
+   "group": "monitor.run_phase/pattgen_monitor.sv:32.0#1",
+   "configurations": 1
+  },
+  {
+   "index": 8,
+   "group": "monitor.run_phase/pattgen_monitor.sv:32.1#1",
+   "configurations": 1
+  },
+  {
+   "index": 9,
+   "group": "monitor.run_phase/pattgen_monitor.sv:32.2#1",
+   "configurations": 1
+  },
+  {
+   "index": 10,
+   "group": "env/pattgen_scoreboard.sv:183.0",
+   "configurations": 3
+  }
+ ],
+ "phase_paths": 3704,
+ "modules": 54,
+ "instances_per_cycle": 90,
+ "state_bits": 470,
+ "live_variables": 42,
+ "constant_variables": 50,
+ "dead_variables": 40,
+ "max_slices_of_a_group_per_phase": {
+  "A": 12,
+  "B": 12,
+  "C": 12,
+  "D": 12,
+  "E": 12,
+  "F": 12
+ },
+ "sweeps": {
+  "A": 2,
+  "B": 3,
+  "C": 3,
+  "D": 2,
+  "E": 1,
+  "F": 1
+ },
+ "generated_lines": 47019,
+ "sv_lines": 47290,
+ "schedule_lines": 116,
+ "underived_paths": {
+  "IndexError: pop from empty list": 223
+ },
+ "action_order": [
+  "ie",
+  "size",
+  "prediv",
+  "data0",
+  "data1",
+  "ctrl",
+  "agent",
+  "en",
+  "rd0",
+  "rd1",
+  "cd1",
+  "clr",
+  "dis",
+  "cd0"
+ ],
+ "max_len": 3,
+ "max_reps": 3
+}
