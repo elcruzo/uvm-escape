@@ -103,6 +103,16 @@ def level_ok(cn, tw):
     return not ("PQ" in lv and not tw["quiet"]) and not ("PD" in lv and (tw["silent"] or not tw["quiet"]))
 
 
+def baseline_at_enable_line(base, cfg, en_w, version):
+    """Oracle verdicts on the baseline RTL trace trimmed so that its enable lies on line en_w."""
+    en_b = next((i for i, v in enumerate(base.enable) if v), None)
+    if en_w is None or en_b is None or en_b < en_w:
+        return None
+    tr = L.PT.Trace(dict(cfg), [tuple(c[:4]) for c in base.cycles[en_b - en_w:]])
+    a, b = L.judge(tr, version), L.judge(tr, version, LAT_OPEN=0)
+    return dict(dropped_lines=en_b - en_w, spec=a["spec"], spec_lat_bound=b["spec"], first=a["first"])
+
+
 def one(meta, name, covers, s, has_eot, version, checker=None):
     tmp = RM.B / f"val_{meta['name']}_{name}_{threading.get_ident()}.txt"
     last = s[-1]
@@ -123,6 +133,12 @@ def one(meta, name, covers, s, has_eot, version, checker=None):
     base = L.R.run(cfg, 0, 16, 3, 5, "master" if version == "master" else "eg", out=tmp)
     b = L.judge(base, version); b_lb = L.judge(base, version, LAT_OPEN=0)
     tmp.unlink(missing_ok=True)
+    # Second baseline (results/e09/PREREG_ABLATIONS.md Section 7; docs/AUDIT_E09_02.md Section 3.3, D3):
+    # the same RTL trace trimmed so that its enable lies on the witness's enable line.
+    bt = baseline_at_enable_line(base, cfg, next((i for i, r in enumerate(rows) if r["enable"]), None), version)
+    # Real oracle of the stage: LAT_OPEN = 0 in a LAT0 stage, otherwise the default.
+    lat0 = "LAT0" in meta.get("defines", [])
+    o_real = o_lb if lat0 else o_def
     cn = [c for c, _ in covers]
     eot_line = len(rows) - 1
     rec = dict(witness=name, covers=cn, cover_steps=dict(covers), cfg=cfg, lines=len(rows),
@@ -137,7 +153,8 @@ def one(meta, name, covers, s, has_eot, version, checker=None):
                race_lines=race_lines(cfg, tr4.pcl, tr4.pda))
     rec["race_dependent"] = bool(rec["race_lines"])
     why = []
-    viol = bool(o_def["spec"]) and o_def["first"] is not None and o_def["first"] < eot_line
+    rec.update(baseline_trimmed=bt, real_oracle_lat_open=0 if lat0 else 1, oracle_real=o_real)
+    viol = bool(o_real["spec"]) and o_real["first"] is not None and o_real["first"] < eot_line
     is_e = any(c.startswith("e_") for c in cn)
     is_v = any(c.startswith("v_") for c in cn)
     is_p = any(re.match(r"[ev]_(N[01]{3}_)?P", c) for c in cn)   # tier P cover, with or without a grid node
@@ -149,6 +166,7 @@ def one(meta, name, covers, s, has_eot, version, checker=None):
         if port["rejects"]: why.append("python port rejects")
         if not viol: why.append("python oracle: no violation before the eot line")
         if b["spec"] or b_lb["spec"]: why.append("baseline RTL not clean")
+        if bt is None or bt["spec"] or bt["spec_lat_bound"]: why.append("baseline RTL trimmed to the enable line not clean")
         if rep["verdict"] != "ACCEPT": why.append(f"real classes: {rep['verdict']}")
         if not rep.get("sequence_order_ok"): why.append("sequence order")
         if rec["race_dependent"]: why.append("race-dependent")

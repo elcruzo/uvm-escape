@@ -1,0 +1,1039 @@
+{
+ "prereg_sha256": "1821556b9a886ed32db0d95a9a7777dfea916b5d548430dc6866fc522e2f1f07",
+ "pg_grid_sha256": "1e1067ee849778114c2a3c6711bb026753d983510a17ce2d9c238596e78b8cb5",
+ "spent_s": 1415.8,
+ "result": {
+  "e_rerun": {
+   "stage": "ab4_e_rerun",
+   "status": "DONE",
+   "cells": {
+    "N000_PD_DATA": {
+     "e": null,
+     "v": 13,
+     "vacuity_step": 13,
+     "vacuity_replay": "REJECT",
+     "vacuity_trace": "ab4_e_rerun_trace85.txt",
+     "planted": {
+      "nocmp": 13
+     },
+     "bound_adequacy": true,
+     "outcome": "HOLDS",
+     "reason": ""
+    },
+    "N000_PD_LEN_lt": {
+     "e": null,
+     "v": 13,
+     "vacuity_step": 13,
+     "vacuity_replay": "REJECT",
+     "vacuity_trace": "ab4_e_rerun_trace82.txt",
+     "planted": {
+      "noeot": 13
+     },
+     "bound_adequacy": true,
+     "outcome": "HOLDS",
+     "reason": ""
+    },
+    "N000_PD_REPS_lt": {
+     "e": null,
+     "v": 13,
+     "vacuity_step": 13,
+     "vacuity_replay": "REJECT",
+     "vacuity_trace": "ab4_e_rerun_trace80.txt",
+     "planted": {
+      "noeot": 13
+     },
+     "bound_adequacy": true,
+     "outcome": "HOLDS",
+     "reason": ""
+    },
+    "N000_PQ_DATA": {
+     "e": null,
+     "v": 12,
+     "vacuity_step": 12,
+     "vacuity_replay": "REJECT",
+     "vacuity_trace": "ab4_e_rerun_trace27.txt",
+     "planted": {
+      "nocmp": 12
+     },
+     "bound_adequacy": true,
+     "outcome": "HOLDS",
+     "reason": ""
+    },
+    "N001_PD_DATA": {
+     "e": null,
+     "v": 13,
+     "vacuity_step": 13,
+     "vacuity_replay": "REJECT",
+     "vacuity_trace": "ab4_e_rerun_trace89.txt",
+     "planted": {
+      "nocmp": 13
+     },
+     "bound_adequacy": true,
+     "outcome": "HOLDS",
+     "reason": ""
+    },
+    "N001_PD_LEN_lt": {
+     "e": null,
+     "v": 13,
+     "vacuity_step": 13,
+     "vacuity_replay": "REJECT",
+     "vacuity_trace": "ab4_e_rerun_trace93.txt",
+     "planted": {
+      "noeot": 13
+     },
+     "bound_adequacy": true,
+     "outcome": "HOLDS",
+     "reason": ""
+    },
+    "N001_PD_REPS_lt": {
+     "e": null,
+     "v": 13,
+     "vacuity_step": 13,
+     "vacuity_replay": "REJECT",
+     "vacuity_trace": "ab4_e_rerun_trace84.txt",
+     "planted": {
+      "noeot": 13
+     },
+     "bound_adequacy": true,
+     "outcome": "HOLDS",
+     "reason": ""
+    },
+    "N001_PQ_DATA": {
+     "e": null,
+     "v": 12,
+     "vacuity_step": 12,
+     "vacuity_replay": "REJECT",
+     "vacuity_trace": "ab4_e_rerun_trace57.txt",
+     "planted": {
+      "nocmp": 12
+     },
+     "bound_adequacy": true,
+     "outcome": "HOLDS",
+     "reason": ""
+    },
+    "N100_PD_DATA": {
+     "e": null,
+     "v": 13,
+     "vacuity_step": 13,
+     "vacuity_replay": "REJECT",
+     "vacuity_trace": "ab4_e_rerun_trace75.txt",
+     "planted": {
+      "nocmp": 13
+     },
+     "bound_adequacy": true,
+     "outcome": "HOLDS",
+     "reason": ""
+    },
+    "N100_PD_LEN_lt": {
+     "e": null,
+     "v": 13,
+     "vacuity_step": 13,
+     "vacuity_replay": "REJECT",
+     "vacuity_trace": "ab4_e_rerun_trace81.txt",
+     "planted": {
+      "noeot": 13
+     },
+     "bound_adequacy": true,
+     "outcome": "HOLDS",
+     "reason": ""
+    },
+    "N100_PD_REPS_lt": {
+     "e": null,
+     "v": 13,
+     "vacuity_step": 13,
+     "vacuity_replay": "REJECT",
+     "vacuity_trace": "ab4_e_rerun_trace70.txt",
+     "planted": {
+      "noeot": 13
+     },
+     "bound_adequacy": true,
+     "outcome": "HOLDS",
+     "reason": ""
+    },
+    "N101_PD_DATA": {
+     "e": null,
+     "v": 13,
+     "vacuity_step": 13,
+     "vacuity_replay": "REJECT",
+     "vacuity_trace": "ab4_e_rerun_trace91.txt",
+     "planted": {
+      "nocmp": 13
+     },
+     "bound_adequacy": true,
+     "outcome": "HOLDS",
+     "reason": ""
+    },
+    "N101_PD_LEN_lt": {
+     "e": null,
+     "v": 13,
+     "vacuity_step": 13,
+     "vacuity_replay": "REJECT",
+     "vacuity_trace": "ab4_e_rerun_trace87.txt",
+     "planted": {
+      "noeot": 13
+     },
+     "bound_adequacy": true,
+     "outcome": "HOLDS",
+     "reason": ""
+    },
+    "N101_PD_REPS_lt": {
+     "e": null,
+     "v": 13,
+     "vacuity_step": 13,
+     "vacuity_replay": "REJECT",
+     "vacuity_trace": "ab4_e_rerun_trace90.txt",
+     "planted": {
+      "noeot": 13
+     },
+     "bound_adequacy": true,
+     "outcome": "HOLDS",
+     "reason": ""
+    },
+    "N110_PD_DATA": {
+     "e": null,
+     "v": 13,
+     "vacuity_step": 13,
+     "vacuity_replay": "REJECT",
+     "vacuity_trace": "ab4_e_rerun_trace83.txt",
+     "planted": {
+      "nocmp": 13
+     },
+     "bound_adequacy": true,
+     "outcome": "HOLDS",
+     "reason": ""
+    },
+    "N110_PD_LEN_lt": {
+     "e": null,
+     "v": 13,
+     "vacuity_step": 13,
+     "vacuity_replay": "REJECT",
+     "vacuity_trace": "ab4_e_rerun_trace72.txt",
+     "planted": {
+      "noeot": 13
+     },
+     "bound_adequacy": true,
+     "outcome": "HOLDS",
+     "reason": ""
+    },
+    "N110_PD_REPS_lt": {
+     "e": null,
+     "v": 13,
+     "vacuity_step": 13,
+     "vacuity_replay": "REJECT",
+     "vacuity_trace": "ab4_e_rerun_trace71.txt",
+     "planted": {
+      "noeot": 13
+     },
+     "bound_adequacy": true,
+     "outcome": "HOLDS",
+     "reason": ""
+    },
+    "N110_PQ_DATA": {
+     "e": null,
+     "v": 12,
+     "vacuity_step": 12,
+     "vacuity_replay": "REJECT",
+     "vacuity_trace": "ab4_e_rerun_trace61.txt",
+     "planted": {
+      "nocmp": 12
+     },
+     "bound_adequacy": true,
+     "outcome": "HOLDS",
+     "reason": ""
+    },
+    "N110_P_DATA": {
+     "e": null,
+     "v": 12,
+     "vacuity_step": 12,
+     "vacuity_replay": "REJECT",
+     "vacuity_trace": "ab4_e_rerun_trace60.txt",
+     "planted": {
+      "nocmp": 12
+     },
+     "bound_adequacy": true,
+     "outcome": "HOLDS",
+     "reason": ""
+    },
+    "N111_PD_DATA": {
+     "e": null,
+     "v": 13,
+     "vacuity_step": 13,
+     "vacuity_replay": "REJECT",
+     "vacuity_trace": "ab4_e_rerun_trace92.txt",
+     "planted": {
+      "nocmp": 13
+     },
+     "bound_adequacy": true,
+     "outcome": "HOLDS",
+     "reason": ""
+    },
+    "N111_PD_LEN_lt": {
+     "e": null,
+     "v": 13,
+     "vacuity_step": 13,
+     "vacuity_replay": "REJECT",
+     "vacuity_trace": "ab4_e_rerun_trace88.txt",
+     "planted": {
+      "noeot": 13
+     },
+     "bound_adequacy": true,
+     "outcome": "HOLDS",
+     "reason": ""
+    },
+    "N111_PD_REPS_lt": {
+     "e": null,
+     "v": 13,
+     "vacuity_step": 13,
+     "vacuity_replay": "REJECT",
+     "vacuity_trace": "ab4_e_rerun_trace86.txt",
+     "planted": {
+      "noeot": 13
+     },
+     "bound_adequacy": true,
+     "outcome": "HOLDS",
+     "reason": ""
+    },
+    "N111_PQ_DATA": {
+     "e": null,
+     "v": 12,
+     "vacuity_step": 12,
+     "vacuity_replay": "REJECT",
+     "vacuity_trace": "ab4_e_rerun_trace64.txt",
+     "planted": {
+      "nocmp": 12
+     },
+     "bound_adequacy": true,
+     "outcome": "HOLDS",
+     "reason": ""
+    },
+    "N111_P_DATA": {
+     "e": null,
+     "v": 12,
+     "vacuity_step": 12,
+     "vacuity_replay": "REJECT",
+     "vacuity_trace": "ab4_e_rerun_trace64.txt",
+     "planted": {
+      "nocmp": 12
+     },
+     "bound_adequacy": true,
+     "outcome": "HOLDS",
+     "reason": ""
+    }
+   },
+   "info": {
+    "N010_PD_REPS_gt": {
+     "e": null,
+     "v": 19
+    },
+    "N010_PQ_REPS_gt": {
+     "e": null,
+     "v": 14
+    },
+    "N101_PD_LEN": {
+     "e": null,
+     "v": 13
+    },
+    "N101_PD_LEN_gt": {
+     "e": null,
+     "v": 19
+    },
+    "N101_PD_REPS": {
+     "e": null,
+     "v": 13
+    }
+   },
+   "counts": {
+    "HOLDS": 24
+   },
+   "witness_kinds": {
+    "DETECTED": 65,
+    "CONFIRMED ESCAPE": 72,
+    "OTHER": 8
+   }
+  },
+  "m_lat0": {
+   "stage": "ab4_m_lat0",
+   "status": "DONE",
+   "cells": {
+    "N000_PD_DATA": {
+     "e": null,
+     "v": 13,
+     "vacuity_step": 13,
+     "vacuity_replay": "REJECT",
+     "vacuity_trace": "ab4_m_lat0_trace86.txt",
+     "planted": {
+      "both": 13
+     },
+     "bound_adequacy": true,
+     "outcome": "HOLDS",
+     "reason": ""
+    },
+    "N000_PD_LEN_lt": {
+     "e": null,
+     "v": 13,
+     "vacuity_step": 13,
+     "vacuity_replay": "REJECT",
+     "vacuity_trace": "ab4_m_lat0_trace70.txt",
+     "planted": {
+      "both": 13
+     },
+     "bound_adequacy": true,
+     "outcome": "HOLDS",
+     "reason": ""
+    },
+    "N000_PD_REPS_lt": {
+     "e": null,
+     "v": 13,
+     "vacuity_step": 13,
+     "vacuity_replay": "REJECT",
+     "vacuity_trace": "ab4_m_lat0_trace83.txt",
+     "planted": {
+      "both": 13
+     },
+     "bound_adequacy": true,
+     "outcome": "HOLDS",
+     "reason": ""
+    },
+    "N000_PQ_DATA": {
+     "e": null,
+     "v": 12,
+     "vacuity_step": 12,
+     "vacuity_replay": "REJECT",
+     "vacuity_trace": "ab4_m_lat0_trace41.txt",
+     "planted": {
+      "both": 12
+     },
+     "bound_adequacy": true,
+     "outcome": "HOLDS",
+     "reason": ""
+    },
+    "N001_PD_DATA": {
+     "e": null,
+     "v": 13,
+     "vacuity_step": 13,
+     "vacuity_replay": "REJECT",
+     "vacuity_trace": "ab4_m_lat0_trace72.txt",
+     "planted": {
+      "both": 13
+     },
+     "bound_adequacy": true,
+     "outcome": "HOLDS",
+     "reason": ""
+    },
+    "N001_PD_LEN_lt": {
+     "e": null,
+     "v": 13,
+     "vacuity_step": 13,
+     "vacuity_replay": "REJECT",
+     "vacuity_trace": "ab4_m_lat0_trace71.txt",
+     "planted": {
+      "both": 13
+     },
+     "bound_adequacy": true,
+     "outcome": "HOLDS",
+     "reason": ""
+    },
+    "N001_PD_REPS_lt": {
+     "e": null,
+     "v": 13,
+     "vacuity_step": 13,
+     "vacuity_replay": "REJECT",
+     "vacuity_trace": "ab4_m_lat0_trace82.txt",
+     "planted": {
+      "both": 13
+     },
+     "bound_adequacy": true,
+     "outcome": "HOLDS",
+     "reason": ""
+    },
+    "N001_PQ_DATA": {
+     "e": null,
+     "v": 12,
+     "vacuity_step": 12,
+     "vacuity_replay": "REJECT",
+     "vacuity_trace": "ab4_m_lat0_trace65.txt",
+     "planted": {
+      "both": 12
+     },
+     "bound_adequacy": true,
+     "outcome": "HOLDS",
+     "reason": ""
+    },
+    "N100_PD_DATA": {
+     "e": null,
+     "v": 13,
+     "vacuity_step": 13,
+     "vacuity_replay": "REJECT",
+     "vacuity_trace": "ab4_m_lat0_trace94.txt",
+     "planted": {
+      "both": 13
+     },
+     "bound_adequacy": true,
+     "outcome": "HOLDS",
+     "reason": ""
+    },
+    "N100_PD_LEN_lt": {
+     "e": null,
+     "v": 13,
+     "vacuity_step": 13,
+     "vacuity_replay": "REJECT",
+     "vacuity_trace": "ab4_m_lat0_trace77.txt",
+     "planted": {
+      "both": 13
+     },
+     "bound_adequacy": true,
+     "outcome": "HOLDS",
+     "reason": ""
+    },
+    "N100_PD_REPS_lt": {
+     "e": null,
+     "v": 13,
+     "vacuity_step": 13,
+     "vacuity_replay": "REJECT",
+     "vacuity_trace": "ab4_m_lat0_trace90.txt",
+     "planted": {
+      "both": 13
+     },
+     "bound_adequacy": true,
+     "outcome": "HOLDS",
+     "reason": ""
+    },
+    "N101_PD_DATA": {
+     "e": null,
+     "v": 13,
+     "vacuity_step": 13,
+     "vacuity_replay": "REJECT",
+     "vacuity_trace": "ab4_m_lat0_trace95.txt",
+     "planted": {
+      "both": 13
+     },
+     "bound_adequacy": true,
+     "outcome": "HOLDS",
+     "reason": ""
+    },
+    "N101_PD_LEN_lt": {
+     "e": null,
+     "v": 13,
+     "vacuity_step": 13,
+     "vacuity_replay": "REJECT",
+     "vacuity_trace": "ab4_m_lat0_trace76.txt",
+     "planted": {
+      "both": 13
+     },
+     "bound_adequacy": true,
+     "outcome": "HOLDS",
+     "reason": ""
+    },
+    "N101_PD_REPS_lt": {
+     "e": null,
+     "v": 13,
+     "vacuity_step": 13,
+     "vacuity_replay": "REJECT",
+     "vacuity_trace": "ab4_m_lat0_trace92.txt",
+     "planted": {
+      "both": 13
+     },
+     "bound_adequacy": true,
+     "outcome": "HOLDS",
+     "reason": ""
+    },
+    "N110_PD_DATA": {
+     "e": null,
+     "v": 13,
+     "vacuity_step": 13,
+     "vacuity_replay": "REJECT",
+     "vacuity_trace": "ab4_m_lat0_trace84.txt",
+     "planted": {
+      "both": 13
+     },
+     "bound_adequacy": true,
+     "outcome": "HOLDS",
+     "reason": ""
+    },
+    "N110_PD_LEN_lt": {
+     "e": null,
+     "v": 13,
+     "vacuity_step": 13,
+     "vacuity_replay": "REJECT",
+     "vacuity_trace": "ab4_m_lat0_trace74.txt",
+     "planted": {
+      "both": 13
+     },
+     "bound_adequacy": true,
+     "outcome": "HOLDS",
+     "reason": ""
+    },
+    "N110_PD_REPS_lt": {
+     "e": null,
+     "v": 13,
+     "vacuity_step": 13,
+     "vacuity_replay": "REJECT",
+     "vacuity_trace": "ab4_m_lat0_trace81.txt",
+     "planted": {
+      "both": 13
+     },
+     "bound_adequacy": true,
+     "outcome": "HOLDS",
+     "reason": ""
+    },
+    "N110_PQ_DATA": {
+     "e": null,
+     "v": 12,
+     "vacuity_step": 12,
+     "vacuity_replay": "REJECT",
+     "vacuity_trace": "ab4_m_lat0_trace57.txt",
+     "planted": {
+      "both": 12
+     },
+     "bound_adequacy": true,
+     "outcome": "HOLDS",
+     "reason": ""
+    },
+    "N110_P_DATA": {
+     "e": null,
+     "v": 12,
+     "vacuity_step": 12,
+     "vacuity_replay": "REJECT",
+     "vacuity_trace": "ab4_m_lat0_trace57.txt",
+     "planted": {
+      "both": 12
+     },
+     "bound_adequacy": true,
+     "outcome": "HOLDS",
+     "reason": ""
+    },
+    "N111_PD_DATA": {
+     "e": null,
+     "v": 13,
+     "vacuity_step": 13,
+     "vacuity_replay": "REJECT",
+     "vacuity_trace": "ab4_m_lat0_trace85.txt",
+     "planted": {
+      "both": 13
+     },
+     "bound_adequacy": true,
+     "outcome": "HOLDS",
+     "reason": ""
+    },
+    "N111_PD_LEN_lt": {
+     "e": null,
+     "v": 13,
+     "vacuity_step": 13,
+     "vacuity_replay": "REJECT",
+     "vacuity_trace": "ab4_m_lat0_trace75.txt",
+     "planted": {
+      "both": 13
+     },
+     "bound_adequacy": true,
+     "outcome": "HOLDS",
+     "reason": ""
+    },
+    "N111_PD_REPS_lt": {
+     "e": null,
+     "v": 13,
+     "vacuity_step": 13,
+     "vacuity_replay": "REJECT",
+     "vacuity_trace": "ab4_m_lat0_trace78.txt",
+     "planted": {
+      "both": 13
+     },
+     "bound_adequacy": true,
+     "outcome": "HOLDS",
+     "reason": ""
+    },
+    "N111_PQ_DATA": {
+     "e": null,
+     "v": 12,
+     "vacuity_step": 12,
+     "vacuity_replay": "REJECT",
+     "vacuity_trace": "ab4_m_lat0_trace47.txt",
+     "planted": {
+      "both": 12
+     },
+     "bound_adequacy": true,
+     "outcome": "HOLDS",
+     "reason": ""
+    },
+    "N111_P_DATA": {
+     "e": null,
+     "v": 12,
+     "vacuity_step": 12,
+     "vacuity_replay": "REJECT",
+     "vacuity_trace": "ab4_m_lat0_trace47.txt",
+     "planted": {
+      "both": 12
+     },
+     "bound_adequacy": true,
+     "outcome": "HOLDS",
+     "reason": ""
+    }
+   },
+   "info": {
+    "N010_PD_REPS_gt": {
+     "e": 19,
+     "v": 19
+    },
+    "N010_PQ_REPS_gt": {
+     "e": 14,
+     "v": 14
+    }
+   },
+   "counts": {
+    "HOLDS": 24
+   },
+   "witness_kinds": {
+    "DETECTED": 66,
+    "CONFIRMED ESCAPE": 78,
+    "OTHER": 8
+   }
+  },
+  "e_lat0": {
+   "stage": "ab4_e_lat0",
+   "status": "DONE",
+   "cells": {
+    "N000_PD_DATA": {
+     "e": null,
+     "v": 13,
+     "vacuity_step": 13,
+     "vacuity_replay": "REJECT",
+     "vacuity_trace": "ab4_e_lat0_trace89.txt",
+     "planted": {
+      "both": 13
+     },
+     "bound_adequacy": true,
+     "outcome": "HOLDS",
+     "reason": ""
+    },
+    "N000_PD_LEN_lt": {
+     "e": null,
+     "v": 13,
+     "vacuity_step": 13,
+     "vacuity_replay": "REJECT",
+     "vacuity_trace": "ab4_e_lat0_trace79.txt",
+     "planted": {
+      "both": 13
+     },
+     "bound_adequacy": true,
+     "outcome": "HOLDS",
+     "reason": ""
+    },
+    "N000_PD_REPS_lt": {
+     "e": null,
+     "v": 13,
+     "vacuity_step": 13,
+     "vacuity_replay": "REJECT",
+     "vacuity_trace": "ab4_e_lat0_trace85.txt",
+     "planted": {
+      "both": 13
+     },
+     "bound_adequacy": true,
+     "outcome": "HOLDS",
+     "reason": ""
+    },
+    "N000_PQ_DATA": {
+     "e": null,
+     "v": 12,
+     "vacuity_step": 12,
+     "vacuity_replay": "REJECT",
+     "vacuity_trace": "ab4_e_lat0_trace71.txt",
+     "planted": {
+      "both": 12
+     },
+     "bound_adequacy": true,
+     "outcome": "HOLDS",
+     "reason": ""
+    },
+    "N001_PD_DATA": {
+     "e": null,
+     "v": 13,
+     "vacuity_step": 13,
+     "vacuity_replay": "REJECT",
+     "vacuity_trace": "ab4_e_lat0_trace75.txt",
+     "planted": {
+      "both": 13
+     },
+     "bound_adequacy": true,
+     "outcome": "HOLDS",
+     "reason": ""
+    },
+    "N001_PD_LEN_lt": {
+     "e": null,
+     "v": 13,
+     "vacuity_step": 13,
+     "vacuity_replay": "REJECT",
+     "vacuity_trace": "ab4_e_lat0_trace82.txt",
+     "planted": {
+      "both": 13
+     },
+     "bound_adequacy": true,
+     "outcome": "HOLDS",
+     "reason": ""
+    },
+    "N001_PD_REPS_lt": {
+     "e": null,
+     "v": 13,
+     "vacuity_step": 13,
+     "vacuity_replay": "REJECT",
+     "vacuity_trace": "ab4_e_lat0_trace84.txt",
+     "planted": {
+      "both": 13
+     },
+     "bound_adequacy": true,
+     "outcome": "HOLDS",
+     "reason": ""
+    },
+    "N001_PQ_DATA": {
+     "e": null,
+     "v": 12,
+     "vacuity_step": 12,
+     "vacuity_replay": "REJECT",
+     "vacuity_trace": "ab4_e_lat0_trace42.txt",
+     "planted": {
+      "both": 12
+     },
+     "bound_adequacy": true,
+     "outcome": "HOLDS",
+     "reason": ""
+    },
+    "N100_PD_DATA": {
+     "e": null,
+     "v": 13,
+     "vacuity_step": 13,
+     "vacuity_replay": "REJECT",
+     "vacuity_trace": "ab4_e_lat0_trace93.txt",
+     "planted": {
+      "both": 13
+     },
+     "bound_adequacy": true,
+     "outcome": "HOLDS",
+     "reason": ""
+    },
+    "N100_PD_LEN_lt": {
+     "e": null,
+     "v": 13,
+     "vacuity_step": 13,
+     "vacuity_replay": "REJECT",
+     "vacuity_trace": "ab4_e_lat0_trace92.txt",
+     "planted": {
+      "both": 13
+     },
+     "bound_adequacy": true,
+     "outcome": "HOLDS",
+     "reason": ""
+    },
+    "N100_PD_REPS_lt": {
+     "e": null,
+     "v": 13,
+     "vacuity_step": 13,
+     "vacuity_replay": "REJECT",
+     "vacuity_trace": "ab4_e_lat0_trace80.txt",
+     "planted": {
+      "both": 13
+     },
+     "bound_adequacy": true,
+     "outcome": "HOLDS",
+     "reason": ""
+    },
+    "N101_PD_DATA": {
+     "e": null,
+     "v": 13,
+     "vacuity_step": 13,
+     "vacuity_replay": "REJECT",
+     "vacuity_trace": "ab4_e_lat0_trace96.txt",
+     "planted": {
+      "both": 13
+     },
+     "bound_adequacy": true,
+     "outcome": "HOLDS",
+     "reason": ""
+    },
+    "N101_PD_LEN_lt": {
+     "e": null,
+     "v": 13,
+     "vacuity_step": 13,
+     "vacuity_replay": "REJECT",
+     "vacuity_trace": "ab4_e_lat0_trace90.txt",
+     "planted": {
+      "both": 13
+     },
+     "bound_adequacy": true,
+     "outcome": "HOLDS",
+     "reason": ""
+    },
+    "N101_PD_REPS_lt": {
+     "e": null,
+     "v": 13,
+     "vacuity_step": 13,
+     "vacuity_replay": "REJECT",
+     "vacuity_trace": "ab4_e_lat0_trace81.txt",
+     "planted": {
+      "both": 13
+     },
+     "bound_adequacy": true,
+     "outcome": "HOLDS",
+     "reason": ""
+    },
+    "N110_PD_DATA": {
+     "e": null,
+     "v": 13,
+     "vacuity_step": 13,
+     "vacuity_replay": "REJECT",
+     "vacuity_trace": "ab4_e_lat0_trace97.txt",
+     "planted": {
+      "both": 13
+     },
+     "bound_adequacy": true,
+     "outcome": "HOLDS",
+     "reason": ""
+    },
+    "N110_PD_LEN_lt": {
+     "e": null,
+     "v": 13,
+     "vacuity_step": 13,
+     "vacuity_replay": "REJECT",
+     "vacuity_trace": "ab4_e_lat0_trace94.txt",
+     "planted": {
+      "both": 13
+     },
+     "bound_adequacy": true,
+     "outcome": "HOLDS",
+     "reason": ""
+    },
+    "N110_PD_REPS_lt": {
+     "e": null,
+     "v": 13,
+     "vacuity_step": 13,
+     "vacuity_replay": "REJECT",
+     "vacuity_trace": "ab4_e_lat0_trace77.txt",
+     "planted": {
+      "both": 13
+     },
+     "bound_adequacy": true,
+     "outcome": "HOLDS",
+     "reason": ""
+    },
+    "N110_PQ_DATA": {
+     "e": null,
+     "v": 12,
+     "vacuity_step": 12,
+     "vacuity_replay": "REJECT",
+     "vacuity_trace": "ab4_e_lat0_trace69.txt",
+     "planted": {
+      "both": 12
+     },
+     "bound_adequacy": true,
+     "outcome": "HOLDS",
+     "reason": ""
+    },
+    "N110_P_DATA": {
+     "e": null,
+     "v": 12,
+     "vacuity_step": 12,
+     "vacuity_replay": "REJECT",
+     "vacuity_trace": "ab4_e_lat0_trace68.txt",
+     "planted": {
+      "both": 12
+     },
+     "bound_adequacy": true,
+     "outcome": "HOLDS",
+     "reason": ""
+    },
+    "N111_PD_DATA": {
+     "e": null,
+     "v": 13,
+     "vacuity_step": 13,
+     "vacuity_replay": "REJECT",
+     "vacuity_trace": "ab4_e_lat0_trace98.txt",
+     "planted": {
+      "both": 13
+     },
+     "bound_adequacy": true,
+     "outcome": "HOLDS",
+     "reason": ""
+    },
+    "N111_PD_LEN_lt": {
+     "e": null,
+     "v": 13,
+     "vacuity_step": 13,
+     "vacuity_replay": "REJECT",
+     "vacuity_trace": "ab4_e_lat0_trace95.txt",
+     "planted": {
+      "both": 13
+     },
+     "bound_adequacy": true,
+     "outcome": "HOLDS",
+     "reason": ""
+    },
+    "N111_PD_REPS_lt": {
+     "e": null,
+     "v": 13,
+     "vacuity_step": 13,
+     "vacuity_replay": "REJECT",
+     "vacuity_trace": "ab4_e_lat0_trace78.txt",
+     "planted": {
+      "both": 13
+     },
+     "bound_adequacy": true,
+     "outcome": "HOLDS",
+     "reason": ""
+    },
+    "N111_PQ_DATA": {
+     "e": null,
+     "v": 12,
+     "vacuity_step": 12,
+     "vacuity_replay": "REJECT",
+     "vacuity_trace": "ab4_e_lat0_trace72.txt",
+     "planted": {
+      "both": 12
+     },
+     "bound_adequacy": true,
+     "outcome": "HOLDS",
+     "reason": ""
+    },
+    "N111_P_DATA": {
+     "e": null,
+     "v": 12,
+     "vacuity_step": 12,
+     "vacuity_replay": "REJECT",
+     "vacuity_trace": "ab4_e_lat0_trace67.txt",
+     "planted": {
+      "both": 12
+     },
+     "bound_adequacy": true,
+     "outcome": "HOLDS",
+     "reason": ""
+    }
+   },
+   "info": {
+    "N010_PD_REPS_gt": {
+     "e": 19,
+     "v": 19
+    },
+    "N010_PQ_REPS_gt": {
+     "e": 14,
+     "v": 14
+    },
+    "N101_PD_LEN": {
+     "e": 19,
+     "v": 13
+    },
+    "N101_PD_LEN_gt": {
+     "e": 19,
+     "v": 19
+    },
+    "N101_PD_REPS": {
+     "e": 19,
+     "v": 13
+    }
+   },
+   "counts": {
+    "HOLDS": 24
+   },
+   "witness_kinds": {
+    "DETECTED": 70,
+    "CONFIRMED ESCAPE": 80,
+    "OTHER": 8
+   }
+  }
+ }
+}

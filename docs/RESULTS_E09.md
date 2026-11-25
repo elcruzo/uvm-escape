@@ -1,7 +1,9 @@
 # Session report: E09, a soundness matrix for UVM checkers partitioned by the specification
 
-Date: 2026-11-24; revision 3 of the same date. Author: agent (experiment E09). Commit range:
-revision 1 `c27c5f2`, revision 2 `da6a9a1` (committed by the lead); revision 3 uncommitted.
+Date: 2026-11-24; revision 4 of 2026-11-25 (00:15 local time; the session was closed by the owner
+while the registered stages were running: Section 3.13). Earlier header, revision 3 of 2026-11-24. Author: agent (experiment E09). Commit range:
+revision 1 `c27c5f2`, revision 2 `da6a9a1`, revision 3 `1e5e43a` (committed by the lead);
+revision 4 uncommitted.
 
 Revision 3 follows the second adversarial audit `docs/AUDIT_E09_02.md` (24 SOUND node cells per
 version confirmed with qualification on the ports; the cells G6 and G7 refuted as soundness
@@ -10,7 +12,10 @@ bookkeeping: **no solver or container job was run for it** (the machine had abou
 disk); every item that needs a run is marked NOT RUN. Status of the corrections of the first
 audit (`docs/AUDIT_E09.md`, Section 12): items 1, 2, 3, 4, 6, 8, 9, 10 applied; item 5 applied in
 part (class sizes for two nodes only); items 7 and 11 applied in part: **the `LAT0`, `LEN` <= 2
-and wider-schedule ablations of the grid are NOT RUN**; item 12 falls to the lead. Status of the
+and wider-schedule ablations of the grid were NOT RUN in revision 3**; item 12 falls to the lead.
+Revision 4 (Section 3.13, unaudited): the `LAT0` ablation and the earlgrey re-run are DONE and
+all 24 SOUND node cells hold in each; the `LEN` <= 2 ablation was INTERRUPTED for master and NOT
+RUN for earlgrey; the wider-schedule ablation is NOT RUN. Status of the
 corrections of the second audit: Section 4.2.
 
 Status. **Tier P states what the checker does with a design that behaves as if it were
@@ -526,6 +531,74 @@ item 1.
 | 7 | Machine-specific path in stored records (audit 2, Section 7, item 4) | The absolute repository path was removed, as a prefix only, from 17 JSON records under `results/e09/` (the control stage records of the grid, of revision 1 and of PWM; parsed content otherwise unchanged); the drivers now store the control directory relative to the repository root. Done by a one-off script, not by `tools/scrub_paths.py`. No machine path remains in the files of this experiment (a recursive search of `results/e09`, `harness/formal_matrix` and `experiments/e09_*` for the home-directory prefix returns no file). |
 | 8 | Stale statements of revision 2 (audit 2, Section 9, row 7) | "Commit range: uncommitted" and "the file is not committed" were stale after `da6a9a1`; corrected in the header and in Section 2. |
 
+### 3.13 Revision 4: registered ablations, earlgrey re-run, oracle's share, baseline (unaudited)
+
+Registration: `results/e09/PREREG_ABLATIONS.md`, SHA-256
+`1821556b9a886ed32db0d95a9a7777dfea916b5d548430dc6866fc522e2f1f07` (recorded with the hash of
+`pg_grid.sv` at 2026-11-25T04:45:58Z in `results/e09/PREREG_ABLATIONS.sha256` and in every stage
+record). **The registration was uncommitted at run time** (`AGENTS.md`, L17, is not met by this
+file alone): its precedence rests on the two committed audits that specify these runs
+(`docs/AUDIT_E09.md`, Section 12, items 7 and 11; `docs/AUDIT_E09_02.md`, Section 10, items 3, 6,
+7, and Section 12, item 1), and its timing evidence is local file time. `PREREG_GRID.md` is
+unchanged. Command: `.venv/bin/python experiments/e09_ablations.py run` (then `share`,
+`baseline`, `report`); tables `results/e09/tables_ablations.md`, `ablations.json`; stage records
+`results/e09/ablation_stages/`; witnesses `results/e09/ablation_witnesses/`. Machine: the
+registered `pg_grid.sv`, unchanged; `msel` 3..5; one solver container at a time. Solver wall time
+used: 1416 s of the registered 7200 s. **The owner closed the session during the fourth main
+stage**; the running stage was stopped by its process and container identifiers, no record of
+it was written, and no stored file was overwritten.
+
+| Stage | Version | Status | Outcome over the 24 SOUND node cells | Vacuity witnesses on the real classes | Planted defect | Bound adequacy |
+|---|---|---|---|---|---|---|
+| Re-run of the grid bounds (`ab4_e_rerun`, depth 36) | earlgrey | DONE, 397 s | **HOLDS 24 of 24**: every escape cover unreached, every vacuity cover reached | REJECT, 24 of 24 | the grid's completed controls `g_e_nocmp`, `g_e_noeot` open every cell | `c_long` unreached, `c_max` reached in the six nodes |
+| `LAT0`: real oracle with `LAT_OPEN` = 0 (`ab4_m_lat0`, depth 36) | master | DONE, 409 s | **HOLDS 24 of 24** | REJECT, 24 of 24 | `ab4_m_lat0_both` (DONE, 152 s, depth 26) opens 24 of 24 | as above |
+| `LAT0` (`ab4_e_lat0`, depth 36) | earlgrey | DONE, 325 s | **HOLDS 24 of 24** | REJECT, 24 of 24 | `ab4_e_lat0_both` (DONE, 133 s, depth 26) opens 24 of 24 | as above |
+| `LEN` <= 2 (`ab4_m_len2`, depth 44, `DMAX` 30) | master | **INTERRUPTED** in step 12 after 31 s of solving; no record kept, scratch removed | NOT DECIDED | - | NOT RUN | - |
+| `LEN` <= 2 | earlgrey | **NOT RUN** | NOT DECIDED | - | NOT RUN | - |
+| Wider schedule (depth 46, `DMAX` 24) | master, earlgrey | **NOT RUN** | NOT DECIDED | - | NOT RUN | - |
+
+1. No cell changed. In the three completed stages no escape cover of a SOUND node cell is
+   reached; no witness is to be reported for a changed cell.
+2. No run contains an undriven or implicitly declared wire. All witnesses of the three main
+   stages were validated on the real classes with the validator of revision 4 (twin at the level
+   of the cover, baseline also at the enable line, the stage's `LAT_OPEN` for the oracle): 230
+   confirmed escapes of other cells, 201 vacuity witnesses REJECTED, 24 bound-adequacy witnesses,
+   0 not confirmed (`results/e09/ablations.json`, `witness_kinds`).
+3. Standing of the earlgrey re-run: it repeats the registered grid bounds with `msel` 3..5 (the
+   parameters of the SOUND cells), not the full main stage with `msel` 1..10. It closes item 1 of
+   `docs/AUDIT_E09_02.md`, Section 12, for the SOUND cells only, and by the author, not by an
+   auditor.
+4. For information, cells that are not soundness statements (Section 3.5.2; no verdict). Under
+   `LAT0` the escape covers of the `N010` cells of `REPS_gt` are reached in both versions (steps
+   14 and 19), and those of the earlgrey `N101` cells `PD_LEN`, `PD_LEN_gt`, `PD_REPS` at step
+   19: with the bounded-latency oracle the doubled or longer pattern is a violation and the port
+   accepts it. This agrees with the audit's replays (its Sections 5.5, 5.6) and with the
+   requested oracle correction of Section 9. The witnesses of these covers are among the
+   confirmed escapes of item 2.
+5. Oracle's share per `PD` cell (registration Section 6; no solver; `results/e09/oracle_share.json`).
+   Per node and cell, both enable lines together: 112 default waveforms of a changed data word,
+   32 of `LEN` 0 for 1, 24 of `REPS` 0 for 1; every RTL trace of a twin is clean for the twin.
+
+   | Cell | Nodes | Waveforms the oracle judges a violation, `LAT_OPEN` = 1 | With `LAT_OPEN` = 0 | Of the `LAT_OPEN` = 1 violations, attributed to REQ-13 alone |
+   |---|---|---|---|---|
+   | `PD_DATA` | `N000`, `N001`, `N110`, `N111`, both versions | 112 of 112 | 112 | 0 |
+   | `PD_DATA` | `N100`, both versions; `N101`, master | 106 of 112 | 112 | 26 |
+   | `PD_DATA` | `N101`, earlgrey | **88 of 112** | 112 | **88** |
+   | `PD_LEN_lt` | all six nodes, both versions | 32 of 32 | 32 | 16 (earlgrey `N101`: 32) |
+   | `PD_REPS_lt` | all six nodes, both versions | 24 of 24 | 24 | 16 (`N100`, `N101`: 8; earlgrey `N101`: 24) |
+
+   The violation is judged on the whole RTL-derived trace (clear lag 3, disable lag 5), not up to
+   an end-of-test line. Reading: with `POLARITY` = 1 and inactive levels 0 the default oracle is
+   silent on 6 of 112 wrong data words; in earlgrey `N101` it is silent on 24 of 112, and every
+   violation it reports there is the done time (REQ-13), not the pins. The SOUND verdict of these
+   cells covers the judged waveforms only. The cells `PQ_DATA` and `P_DATA` have no finite list;
+   their share is not computed.
+6. Baseline at the enable line (registration Section 7; no solver;
+   `results/e09/baseline_enable_line.json`): for all 441 stored escape witnesses of the grid main
+   stages (228 master, 213 earlgrey) the baseline RTL trace trimmed to the witness's enable line
+   is oracle-clean under `LAT_OPEN` = 1 and 0. No ESCAPE node cell changes. The check is part of
+   `harness/formal_matrix/validate_mx.py` and was applied to every escape witness of item 2.
+
 ### 3.12 Result list
 
 | # | Result | Label | Evidence |
@@ -539,6 +612,8 @@ item 1.
 | R7 | PWM master, plain mode, unregistered prototype: on the port the twin cells of `PHASE_DELAY`, the duty cycle and a smaller `DC_RESN` are unreached within 7 pulse cycles of the core-domain enable (a test of at least about 6 pulse cycles); a larger `DC_RESN` is ESCAPE; `INVERT` flipped is ESCAPE for a constant pin at a duty cycle of 0 % only; tier A NOT DECIDED. | verified for the port from stored records, formal stage not re-run by an audit; escapes confirmed on the real classes with extension | Section 3.10; `results/e09/matrix_pwm_rev3.json`; audit 2, Section 8 |
 
 ## 4. Corrections to earlier claims
+
+Revision 4 adds Section 4.4.
 
 ### 4.1 Corrections made in revision 2 (after `docs/AUDIT_E09.md`)
 
@@ -587,7 +662,29 @@ item 1.
 | 12 | Remove the machine-specific path | Applied: Section 3.11, row 7 |
 | 13 | Rows for `README.md`, `MEMORY.md`, `AGENTS.md` | Listed for the lead: Section 5, item 10 |
 
+### 4.4 Corrections made in revision 4
+
+| # | Earlier claim (where it was made) | Correction | Evidence |
+|---|---|---|---|
+| 1 | Revision 3, header and Section 3.7: the `LAT0` ablation of the grid NOT RUN. | DONE for both versions: all 24 SOUND node cells hold with the real oracle at `LAT_OPEN` = 0 (port; unaudited). | Section 3.13 |
+| 2 | Revision 3, Section 5, item 2: the earlgrey SOUND cells not re-run. | Re-run by the author at the registered bounds, `msel` 3..5: 24 of 24 hold. Not a re-run by an auditor. | Section 3.13, item 3 |
+| 3 | Revision 3, Section 3.5.1, item 9, and Section 5, item 3: the oracle's share NOT RUN. | Computed for the `PD` cells; the oracle is silent on 6 of 112 wrong data words in `N100` (both versions) and master `N101`, and on 24 of 112 in earlgrey `N101`. | Section 3.13, item 5 |
+| 4 | Revision 3, Section 5, item 4: the baseline at the witness's enable line NOT RUN. | Implemented and applied: 441 of 441 clean. | Section 3.13, item 6 |
+| 5 | Revision 3, header: the `LEN` <= 2 and wider-schedule ablations NOT RUN. | Still without a result: `LEN` <= 2 INTERRUPTED (master) and NOT RUN (earlgrey); wider schedule NOT RUN. The audit's master results for inactive levels 0 remain the only evidence. | Section 3.13 |
+
 ## 5. Open items
+
+0. Revision 4: NOT DECIDED for lack of a completed run: the `LEN` <= 2 ablation (both versions)
+   and the wider-schedule ablation (both versions), registered in
+   `results/e09/PREREG_ABLATIONS.md`, Sections 4 and 5; 5784 s of the registered solver time are
+   unused. Required: `experiments/e09_ablations.py run` (it keeps the completed records and
+   continues with `ab4_m_len2`); the registration is to be committed and pushed before that run.
+   Items 1 (for `LAT0`), 2 (for the SOUND cells), 3 (for the `PD` cells) and 4 below are closed
+   by Section 3.13. Files of revision 4 for the lead to commit: `docs/RESULTS_E09.md`,
+   `experiments/e09_ablations.py`, `harness/formal_matrix/validate_mx.py`,
+   `results/e09/PREREG_ABLATIONS.md`, `PREREG_ABLATIONS.sha256`, `ablation_stages/`,
+   `ablation_witnesses/`, `ablations.json`, `tables_ablations.md`, `oracle_share.json`,
+   `baseline_enable_line.json`. Revision 4 is not audited.
 
 1. NOT RUN: the ablations of the grid required by the first audit (`LAT0`; `LEN` <= 2; the wider
    schedule with the explicit order constraint). Required: a registration committed and pushed
@@ -663,7 +760,11 @@ item 1.
 
 ## 8. Claims a paper may make
 
-The ceiling is `docs/AUDIT_E09_02.md`, Section 11, whose wording follows. Sentences 1 to 6 of
+The ceiling is `docs/AUDIT_E09_02.md`, Section 11, whose wording follows. The runs of revision 4
+(Section 3.13) are **unaudited** and add no claim: they may be cited only as "unaudited: with the
+real oracle at the bounded-latency reading the 24 node cells per version stay unreached on the
+ports, and an author's re-run of the earlgrey cells agrees", with the registration's standing
+(uncommitted at run time). Sentences 1 to 6 of
 `docs/AUDIT_E09.md`, Section 11.4, stay valid for the revision 1 spaces and are not repeated.
 
 PATTGEN:
@@ -710,3 +811,20 @@ Effect on E09 if items 1 and 2 are applied: the cells `PD_LEN_gt`, `PD_REPS_gt` 
 cells gain the traces the oracle now omits; by the audit's replays they would be ESCAPE in
 `N101` for earlgrey, as they are for master. Label: hypothesis; test: the corrected oracle and a
 rerun of the grid under a new registration.
+
+## 10. Stage log of revision 4
+
+Registration: `results/e09/PREREG_ABLATIONS.md`. One row is appended by
+`experiments/e09_ablations.py` when a stage ends; the verdict per cell is in Section 3.13 and in
+`results/e09/tables_ablations.md`.
+
+| Stage record | Version | Stage | Status | Wall (s) | The 24 SOUND node cells | Bound adequacy | Witness kinds on the real classes |
+|---|---|---|---|---|---|---|---|
+<!-- e09_ablations stage log: rows are appended below by experiments/e09_ablations.py -->
+| `ab4_e_rerun` | eg | rerun, depth 36, DMAX 22 | DONE | 397.3 | escape cover unreached in 24 of 24 SOUND cells; reached: none; vacuity reached in 24 | c_long None | {'DETECTED': 65, 'CONFIRMED ESCAPE': 72, 'OTHER': 8} |
+| `ab4_m_lat0` | master | lat0, depth 36, DMAX 22 | DONE | 408.7 | escape cover unreached in 24 of 24 SOUND cells; reached: none; vacuity reached in 24 | c_long None | {'DETECTED': 66, 'CONFIRMED ESCAPE': 78, 'OTHER': 8} |
+| `ab4_m_lat0_both` | master | lat0, planted defect `both`, depth 26 | DONE | 151.7 | opens 24 of 24 SOUND cells | - | - |
+| `ab4_e_lat0` | eg | lat0, depth 36, DMAX 22 | DONE | 325.4 | escape cover unreached in 24 of 24 SOUND cells; reached: none; vacuity reached in 24 | c_long None | {'DETECTED': 70, 'CONFIRMED ESCAPE': 80, 'OTHER': 8} |
+| `ab4_e_lat0_both` | eg | lat0, planted defect `both`, depth 26 | DONE | 132.7 | opens 24 of 24 SOUND cells | - | - |
+| `ab4_m_len2` | master | len2, depth 44, DMAX 30 | INTERRUPTED by the closing of the session in step 12 (31 s of solving); no record written; scratch removed | - | NOT DECIDED | - | - |
+| `ab4_e_len2`, `ab4_m_wide`, `ab4_e_wide` and their controls | both | len2, wide | NOT RUN | - | NOT DECIDED | - | - |

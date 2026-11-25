@@ -1,0 +1,16 @@
+{
+ "prereg_sha256": "1821556b9a886ed32db0d95a9a7777dfea916b5d548430dc6866fc522e2f1f07",
+ "pg_grid_sha256": "1e1067ee849778114c2a3c6711bb026753d983510a17ce2d9c238596e78b8cb5",
+ "result": {
+  "m": {
+   "escape_witnesses": 228,
+   "trimmed_baseline_clean": 228,
+   "not_clean": []
+  },
+  "e": {
+   "escape_witnesses": 213,
+   "trimmed_baseline_clean": 213,
+   "not_clean": []
+  }
+ }
+}
