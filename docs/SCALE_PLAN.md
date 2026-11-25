@@ -5,9 +5,12 @@ Date: 2026-11-24. Author: scale agent (subagent of the lead). Revision 3, after 
 1 and 2 are kept as `results/scale_pilot/SCALE_PLAN_revision1.md.txt` and `_revision2.md.txt`; the
 changes are listed in Sections 13 and 14. **Revision 3 is unaudited.** Status: design with a pilot
 re-labelled at label revision 3 (`docs/RESULTS_SCALE_PILOT.md`, data `pilot_v2_r3`). The
-10^5-record stage is **not started and not pre-registered**; the batch driver written for it
-(`tools/scale/campaign.py`, revision 3) and the runner `tools/scale/run_stage_1e5.sh` have never
-been executed. Sections 5.4, 5.5, 8 and 9 are superseded where Section 14 says so; Sections 2, 7
+10^5-record stage is **not started**. It is registered in
+`results/scale_pilot/PREREG_STAGE_1E5.md` (sha256 `c390181345ec3417395fdfd6cac03fa817ce5daf9f20e4c3b37e58bae040e8f6`; to be committed and pushed by the lead
+before the first run, L17). The batch driver (`tools/scale/campaign.py`, revision 3) passed a smoke
+test and an interruption test on small batches (`docs/RESULTS_SCALE_PILOT.md`, Section 3.9); the
+runner `tools/scale/run_stage_1e5.sh` has not been run. Correction of 2026-11-24 (late): this
+paragraph stated that the stage was not pre-registered and the driver never executed. Sections 5.4, 5.5, 8 and 9 are superseded where Section 14 says so; Sections 2, 7
 and 11 report measurements of `pilot_v2` and are unchanged, except the behaviour count below.
 
 Evidence labels follow `AGENTS.md`, Section 3.1. Every number is measured in the pilot `pilot_v2`
@@ -386,12 +389,13 @@ escape, accepted or detected label. Outcomes: `docs/RESULTS_SCALE_PILOT.md`, Sec
 | Item | State on 2026-11-24 |
 |---|---|
 | Design | G-SRC, every candidate, four campaigns (345, 346, 269, 270 mutants), 96 configurations per mutant (PWM master: 3 strata x 32; PWM earlgrey: 6 strata x 16, three of them with `PHASE_DELAY` = 0; PATTGEN: 4 strata x 24), about 118 000 mutant runs; one simulator process per run; a single simulation pass and the initial-value control; batches of 40 mutants, campaigns interleaved |
-| Pre-registration `results/scale_pilot/PREREG_STAGE_1E5.md` | NOT WRITTEN. It must fix, before the start: generators and mutant counts, the configuration draw, every denominator, the statistics, the stop rules (free disk, load, truncation), and the hash of the labelling code |
-| Driver `tools/scale/campaign.py` revision 3 (batch directories written under a temporary name and renamed; plan file that a restart must match; evaluation cache per campaign; back-off on load and disk) | WRITTEN, NEVER EXECUTED |
-| Interrupted-and-resumed test | NOT RUN |
-| Runner `tools/scale/run_stage_1e5.sh` | NEVER RUN; exits with status 5 while the pre-registration and its hash are missing |
+| Pre-registration `results/scale_pilot/PREREG_STAGE_1E5.md` | Written; sha256 `c390181345ec3417395fdfd6cac03fa817ce5daf9f20e4c3b37e58bae040e8f6`; not yet committed and pushed. It fixes the campaigns and mutant counts, the configuration draw with the earlgrey `PHASE_DELAY` = 0 strata, the labels and exclusions, every denominator and statistic, the controls, 2 workers, a hard limit of 5 hours with truncated reporting, and the hash of the labelling code. (Correction: "NOT WRITTEN" before) |
+| Driver `tools/scale/campaign.py` revision 3 (batch directories written under a temporary name and renamed; plan file that a restart must match; evaluation cache per campaign; back-off on load and disk) | Smoke-tested and interruption-tested on small batches; not executed at stage size. (Correction: "WRITTEN, NEVER EXECUTED" before) |
+| Interrupted-and-resumed test | Run, passed: records byte-identical to an uninterrupted run. (Correction: "NOT RUN" before) |
+| Runner `tools/scale/run_stage_1e5.sh` | Not run; exits with status 5 unless the registration matches its recorded hash; 2 workers; hard limit 18 000 s of accumulated time; finalises a truncated stage |
 | Data directory `stage_1e5` | does not exist |
 | Throughput basis | Section 7 (measured with two simulation passes; the stage uses one pass plus the control, so the projection of Section 11 is an upper bound in simulation time; not re-measured) |
 
-Order of work before the stage starts: smoke run of `campaign.py`; resume test; audit of revision
-3; pre-registration written and hashed; start by the coordinator when the disk has room.
+Order of work before the stage starts: commit and push of the registration by the lead (L17);
+then `tools/scale/run_stage_1e5.sh`. Revision 3 of the labelling is unaudited when the stage
+starts; by L14 that risk and the labelling code hash are recorded in the registration.

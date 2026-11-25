@@ -1,0 +1,614 @@
+{
+ "summary": {
+  "name": "pilot_v2_r3",
+  "ip": "pwm",
+  "version": "eg",
+  "seed": "7",
+  "sampled": 30,
+  "rederived": 27,
+  "label_match": 27,
+  "trace_match": 27,
+  "integrity_ok": 27,
+  "not_rederivable": 3,
+  "failed": 0,
+  "stored_labels": {
+   "accepted_no_item": 2,
+   "accepted_uncompared": 2,
+   "agreed_legal": 2,
+   "detected": 2,
+   "escape_matched": 2,
+   "escape_unmatched": 2,
+   "excluded:baseline_rejected": 2,
+   "excluded:invalid": 3,
+   "m_subbeat": 2,
+   "not_activated": 9,
+   "rejected_unflagged": 2
+  }
+ },
+ "rows": [
+  {
+   "campaign": "pwm_eg_src",
+   "run_id": "pwm-eg-scbdca4ed38-plain-005",
+   "stored_label": "accepted_no_item",
+   "integrity_sha256": true,
+   "mutant_source_sha256_match": true,
+   "trace_match": true,
+   "rederived_label": "accepted_no_item",
+   "label_match": true,
+   "status": "ok",
+   "oracle_req_ids": [
+    "REQ-01",
+    "REQ-03",
+    "REQ-06",
+    "REQ-09"
+   ],
+   "real_verdict": "ACCEPT",
+   "n_compared": 0,
+   "stored_req_ids": [
+    "REQ-01",
+    "REQ-03",
+    "REQ-06",
+    "REQ-09"
+   ],
+   "stored_verdict": "ACCEPT"
+  },
+  {
+   "campaign": "pwm_eg_src",
+   "run_id": "pwm-eg-sf666e4bd7b-htbt-006",
+   "stored_label": "accepted_no_item",
+   "integrity_sha256": true,
+   "mutant_source_sha256_match": true,
+   "trace_match": true,
+   "rederived_label": "accepted_no_item",
+   "label_match": true,
+   "status": "ok",
+   "oracle_req_ids": [
+    "REQ-01",
+    "REQ-06",
+    "REQ-08",
+    "REQ-09"
+   ],
+   "real_verdict": "ACCEPT",
+   "n_compared": 0,
+   "stored_req_ids": [
+    "REQ-01",
+    "REQ-06",
+    "REQ-08",
+    "REQ-09"
+   ],
+   "stored_verdict": "ACCEPT"
+  },
+  {
+   "campaign": "pwm_eg_src",
+   "run_id": "pwm-eg-saf201aedef-htbt-002",
+   "stored_label": "accepted_uncompared",
+   "integrity_sha256": true,
+   "mutant_source_sha256_match": true,
+   "trace_match": true,
+   "rederived_label": "accepted_uncompared",
+   "label_match": true,
+   "status": "ok",
+   "oracle_req_ids": [
+    "REQ-03",
+    "REQ-06",
+    "REQ-07",
+    "REQ-09",
+    "REQ-13"
+   ],
+   "real_verdict": "ACCEPT",
+   "n_compared": 0,
+   "stored_req_ids": [
+    "REQ-03",
+    "REQ-06",
+    "REQ-07",
+    "REQ-09",
+    "REQ-13"
+   ],
+   "stored_verdict": "ACCEPT"
+  },
+  {
+   "campaign": "pwm_eg_src",
+   "run_id": "pwm-eg-sd1320859e7-plain-007",
+   "stored_label": "accepted_uncompared",
+   "integrity_sha256": true,
+   "mutant_source_sha256_match": true,
+   "trace_match": true,
+   "rederived_label": "accepted_uncompared",
+   "label_match": true,
+   "status": "ok",
+   "oracle_req_ids": [
+    "REQ-01",
+    "REQ-07",
+    "REQ-09",
+    "REQ-13"
+   ],
+   "real_verdict": "ACCEPT",
+   "n_compared": 0,
+   "stored_req_ids": [
+    "REQ-01",
+    "REQ-07",
+    "REQ-09",
+    "REQ-13"
+   ],
+   "stored_verdict": "ACCEPT"
+  },
+  {
+   "campaign": "pwm_eg_yosys",
+   "run_id": "pwm-eg-y51f1ed28b8-blink-007",
+   "stored_label": "agreed_legal",
+   "integrity_sha256": true,
+   "mutant_source_sha256_match": true,
+   "trace_match": true,
+   "rederived_label": "agreed_legal",
+   "label_match": true,
+   "status": "ok",
+   "oracle_req_ids": [],
+   "real_verdict": "ACCEPT",
+   "n_compared": 0,
+   "stored_req_ids": [],
+   "stored_verdict": "ACCEPT"
+  },
+  {
+   "campaign": "pwm_eg_src",
+   "run_id": "pwm-eg-sccd0984dc2-plain-000",
+   "stored_label": "agreed_legal",
+   "integrity_sha256": true,
+   "mutant_source_sha256_match": true,
+   "trace_match": true,
+   "rederived_label": "agreed_legal",
+   "label_match": true,
+   "status": "ok",
+   "oracle_req_ids": [],
+   "real_verdict": "ACCEPT",
+   "n_compared": 22,
+   "stored_req_ids": [],
+   "stored_verdict": "ACCEPT"
+  },
+  {
+   "campaign": "pwm_eg_yosys",
+   "run_id": "pwm-eg-y0e2731585c-htbt-000",
+   "stored_label": "detected",
+   "integrity_sha256": true,
+   "mutant_source_sha256_match": true,
+   "trace_match": true,
+   "rederived_label": "detected",
+   "label_match": true,
+   "status": "ok",
+   "oracle_req_ids": [
+    "REQ-01",
+    "REQ-09",
+    "REQ-18",
+    "REQ-21"
+   ],
+   "real_verdict": "REJECT",
+   "n_compared": 28,
+   "stored_req_ids": [
+    "REQ-01",
+    "REQ-09",
+    "REQ-18",
+    "REQ-21"
+   ],
+   "stored_verdict": "REJECT"
+  },
+  {
+   "campaign": "pwm_eg_yosys",
+   "run_id": "pwm-eg-yedcd2201fa-htbt-005",
+   "stored_label": "detected",
+   "integrity_sha256": true,
+   "mutant_source_sha256_match": true,
+   "trace_match": true,
+   "rederived_label": "detected",
+   "label_match": true,
+   "status": "ok",
+   "oracle_req_ids": [
+    "REQ-01",
+    "REQ-06",
+    "REQ-08",
+    "REQ-09",
+    "REQ-18",
+    "REQ-21"
+   ],
+   "real_verdict": "REJECT",
+   "n_compared": 14,
+   "stored_req_ids": [
+    "REQ-01",
+    "REQ-06",
+    "REQ-08",
+    "REQ-09",
+    "REQ-18",
+    "REQ-21"
+   ],
+   "stored_verdict": "REJECT"
+  },
+  {
+   "campaign": "pwm_eg_src",
+   "run_id": "pwm-eg-sbf89fd51bf-plain-003",
+   "stored_label": "escape_matched",
+   "integrity_sha256": true,
+   "mutant_source_sha256_match": true,
+   "trace_match": true,
+   "rederived_label": "escape_matched",
+   "label_match": true,
+   "status": "ok",
+   "oracle_req_ids": [
+    "REQ-01",
+    "REQ-03",
+    "REQ-06",
+    "REQ-08",
+    "REQ-09"
+   ],
+   "real_verdict": "ACCEPT",
+   "n_compared": 15,
+   "stored_req_ids": [
+    "REQ-01",
+    "REQ-03",
+    "REQ-06",
+    "REQ-08",
+    "REQ-09"
+   ],
+   "stored_verdict": "ACCEPT"
+  },
+  {
+   "campaign": "pwm_eg_src",
+   "run_id": "pwm-eg-s0343e54c98-htbt-005",
+   "stored_label": "escape_matched",
+   "integrity_sha256": true,
+   "mutant_source_sha256_match": true,
+   "trace_match": true,
+   "rederived_label": "escape_matched",
+   "label_match": true,
+   "status": "ok",
+   "oracle_req_ids": [
+    "REQ-01",
+    "REQ-06",
+    "REQ-07",
+    "REQ-09",
+    "REQ-18",
+    "REQ-21"
+   ],
+   "real_verdict": "ACCEPT",
+   "n_compared": 27,
+   "stored_req_ids": [
+    "REQ-01",
+    "REQ-06",
+    "REQ-07",
+    "REQ-09",
+    "REQ-18",
+    "REQ-21"
+   ],
+   "stored_verdict": "ACCEPT"
+  },
+  {
+   "campaign": "pwm_eg_src",
+   "run_id": "pwm-eg-sec296c6798-htbt-002",
+   "stored_label": "escape_unmatched",
+   "integrity_sha256": true,
+   "mutant_source_sha256_match": true,
+   "trace_match": true,
+   "rederived_label": "escape_unmatched",
+   "label_match": true,
+   "status": "ok",
+   "oracle_req_ids": [
+    "REQ-12",
+    "REQ-13",
+    "REQ-14"
+   ],
+   "real_verdict": "ACCEPT",
+   "n_compared": 40,
+   "stored_req_ids": [
+    "REQ-12",
+    "REQ-13",
+    "REQ-14"
+   ],
+   "stored_verdict": "ACCEPT"
+  },
+  {
+   "campaign": "pwm_eg_yosys",
+   "run_id": "pwm-eg-yf19827c9e6-blink-006",
+   "stored_label": "escape_unmatched",
+   "integrity_sha256": true,
+   "mutant_source_sha256_match": true,
+   "trace_match": true,
+   "rederived_label": "escape_unmatched",
+   "label_match": true,
+   "status": "ok",
+   "oracle_req_ids": [
+    "REQ-12",
+    "REQ-14"
+   ],
+   "real_verdict": "ACCEPT",
+   "n_compared": 5,
+   "stored_req_ids": [
+    "REQ-12",
+    "REQ-14"
+   ],
+   "stored_verdict": "ACCEPT"
+  },
+  {
+   "campaign": "pwm_eg_src",
+   "run_id": "pwm-eg-s65032c1f18-blink-004",
+   "stored_label": "excluded:baseline_rejected",
+   "integrity_sha256": true,
+   "mutant_source_sha256_match": true,
+   "trace_match": true,
+   "rederived_label": "excluded:baseline_rejected",
+   "label_match": true,
+   "status": "ok",
+   "oracle_req_ids": [
+    "REQ-03",
+    "REQ-07",
+    "REQ-08",
+    "REQ-09",
+    "REQ-16"
+   ],
+   "real_verdict": "ACCEPT",
+   "n_compared": 0,
+   "stored_req_ids": [
+    "REQ-03",
+    "REQ-07",
+    "REQ-08",
+    "REQ-09",
+    "REQ-16"
+   ],
+   "stored_verdict": "ACCEPT"
+  },
+  {
+   "campaign": "pwm_eg_planted",
+   "run_id": "pwm-eg-eg_duty_half-blink-004",
+   "stored_label": "excluded:baseline_rejected",
+   "integrity_sha256": true,
+   "mutant_source_sha256_match": true,
+   "trace_match": true,
+   "rederived_label": "excluded:baseline_rejected",
+   "label_match": true,
+   "status": "ok",
+   "oracle_req_ids": [
+    "REQ-08",
+    "REQ-11"
+   ],
+   "real_verdict": "REJECT",
+   "n_compared": 44,
+   "stored_req_ids": [
+    "REQ-08",
+    "REQ-11"
+   ],
+   "stored_verdict": "REJECT"
+  },
+  {
+   "campaign": "pwm_eg_src",
+   "run_id": "pwm-eg-sc2e631253d-htbt-000",
+   "stored_label": "excluded:invalid",
+   "status": "not re-derivable",
+   "note": "record invalid: x_on_observed_signal"
+  },
+  {
+   "campaign": "pwm_eg_src",
+   "run_id": "pwm-eg-sdd1d1e303a-htbt-002",
+   "stored_label": "excluded:invalid",
+   "status": "not re-derivable",
+   "note": "record invalid: x_on_observed_signal"
+  },
+  {
+   "campaign": "pwm_eg_src",
+   "run_id": "pwm-eg-s33b64bc309-htbt-001",
+   "stored_label": "m_subbeat",
+   "integrity_sha256": true,
+   "mutant_source_sha256_match": true,
+   "trace_match": true,
+   "rederived_label": "m_subbeat",
+   "label_match": true,
+   "status": "ok",
+   "oracle_req_ids": [
+    "REQ-13"
+   ],
+   "real_verdict": "ACCEPT",
+   "n_compared": 0,
+   "stored_req_ids": [
+    "REQ-13"
+   ],
+   "stored_verdict": "ACCEPT"
+  },
+  {
+   "campaign": "pwm_eg_src",
+   "run_id": "pwm-eg-s33b64bc309-plain-006",
+   "stored_label": "m_subbeat",
+   "integrity_sha256": true,
+   "mutant_source_sha256_match": true,
+   "trace_match": true,
+   "rederived_label": "m_subbeat",
+   "label_match": true,
+   "status": "ok",
+   "oracle_req_ids": [
+    "REQ-12"
+   ],
+   "real_verdict": "ACCEPT",
+   "n_compared": 18,
+   "stored_req_ids": [
+    "REQ-12"
+   ],
+   "stored_verdict": "ACCEPT"
+  },
+  {
+   "campaign": "pwm_eg_src",
+   "run_id": "pwm-eg-s325a6fc81f-blink-003",
+   "stored_label": "not_activated",
+   "integrity_sha256": true,
+   "mutant_source_sha256_match": true,
+   "trace_match": true,
+   "rederived_label": "not_activated",
+   "label_match": true,
+   "status": "ok",
+   "oracle_req_ids": [],
+   "real_verdict": "ACCEPT",
+   "n_compared": 31,
+   "stored_req_ids": [],
+   "stored_verdict": "ACCEPT"
+  },
+  {
+   "campaign": "pwm_eg_yosys",
+   "run_id": "pwm-eg-y7b6fb901b2-plain-004",
+   "stored_label": "not_activated",
+   "integrity_sha256": true,
+   "mutant_source_sha256_match": true,
+   "trace_match": true,
+   "rederived_label": "not_activated",
+   "label_match": true,
+   "status": "ok",
+   "oracle_req_ids": [],
+   "real_verdict": "ACCEPT",
+   "n_compared": 15,
+   "stored_req_ids": [],
+   "stored_verdict": "ACCEPT"
+  },
+  {
+   "campaign": "pwm_eg_yosys",
+   "run_id": "pwm-eg-base-blink-004",
+   "stored_label": "rejected_unflagged",
+   "integrity_sha256": true,
+   "trace_match": true,
+   "rederived_label": "rejected_unflagged",
+   "label_match": true,
+   "status": "ok",
+   "oracle_req_ids": [],
+   "real_verdict": "REJECT",
+   "n_compared": 44,
+   "stored_req_ids": [],
+   "stored_verdict": "REJECT"
+  },
+  {
+   "campaign": "pwm_eg_src",
+   "run_id": "pwm-eg-sd05e2807ff-htbt-003",
+   "stored_label": "rejected_unflagged",
+   "integrity_sha256": true,
+   "mutant_source_sha256_match": true,
+   "trace_match": true,
+   "rederived_label": "rejected_unflagged",
+   "label_match": true,
+   "status": "ok",
+   "oracle_req_ids": [],
+   "real_verdict": "REJECT",
+   "n_compared": 9,
+   "stored_req_ids": [],
+   "stored_verdict": "REJECT"
+  },
+  {
+   "campaign": "pwm_eg_yosys",
+   "run_id": "pwm-eg-yf786e35e6b-htbt-001",
+   "stored_label": "not_activated",
+   "integrity_sha256": true,
+   "mutant_source_sha256_match": true,
+   "trace_match": true,
+   "rederived_label": "not_activated",
+   "label_match": true,
+   "status": "ok",
+   "oracle_req_ids": [],
+   "real_verdict": "ACCEPT",
+   "n_compared": 0,
+   "stored_req_ids": [],
+   "stored_verdict": "ACCEPT"
+  },
+  {
+   "campaign": "pwm_eg_yosys",
+   "run_id": "pwm-eg-y16ccfa3555-htbt-001",
+   "stored_label": "not_activated",
+   "integrity_sha256": true,
+   "mutant_source_sha256_match": true,
+   "trace_match": true,
+   "rederived_label": "not_activated",
+   "label_match": true,
+   "status": "ok",
+   "oracle_req_ids": [],
+   "real_verdict": "ACCEPT",
+   "n_compared": 0,
+   "stored_req_ids": [],
+   "stored_verdict": "ACCEPT"
+  },
+  {
+   "campaign": "pwm_eg_src",
+   "run_id": "pwm-eg-sd1891f1ffd-blink-000",
+   "stored_label": "not_activated",
+   "integrity_sha256": true,
+   "mutant_source_sha256_match": true,
+   "trace_match": true,
+   "rederived_label": "not_activated",
+   "label_match": true,
+   "status": "ok",
+   "oracle_req_ids": [],
+   "real_verdict": "ACCEPT",
+   "n_compared": 0,
+   "stored_req_ids": [],
+   "stored_verdict": "ACCEPT"
+  },
+  {
+   "campaign": "pwm_eg_src",
+   "run_id": "pwm-eg-sc4a7633a6e-blink-007",
+   "stored_label": "not_activated",
+   "integrity_sha256": true,
+   "mutant_source_sha256_match": true,
+   "trace_match": true,
+   "rederived_label": "not_activated",
+   "label_match": true,
+   "status": "ok",
+   "oracle_req_ids": [],
+   "real_verdict": "ACCEPT",
+   "n_compared": 0,
+   "stored_req_ids": [],
+   "stored_verdict": "ACCEPT"
+  },
+  {
+   "campaign": "pwm_eg_yosys",
+   "run_id": "pwm-eg-y3de06fa375-htbt-002",
+   "stored_label": "not_activated",
+   "integrity_sha256": true,
+   "mutant_source_sha256_match": true,
+   "trace_match": true,
+   "rederived_label": "not_activated",
+   "label_match": true,
+   "status": "ok",
+   "oracle_req_ids": [],
+   "real_verdict": "ACCEPT",
+   "n_compared": 40,
+   "stored_req_ids": [],
+   "stored_verdict": "ACCEPT"
+  },
+  {
+   "campaign": "pwm_eg_src",
+   "run_id": "pwm-eg-sb5a6c35aed-blink-000",
+   "stored_label": "not_activated",
+   "integrity_sha256": true,
+   "mutant_source_sha256_match": true,
+   "trace_match": true,
+   "rederived_label": "not_activated",
+   "label_match": true,
+   "status": "ok",
+   "oracle_req_ids": [],
+   "real_verdict": "ACCEPT",
+   "n_compared": 0,
+   "stored_req_ids": [],
+   "stored_verdict": "ACCEPT"
+  },
+  {
+   "campaign": "pwm_eg_src",
+   "run_id": "pwm-eg-s76a553d6c8-htbt-005",
+   "stored_label": "not_activated",
+   "integrity_sha256": true,
+   "mutant_source_sha256_match": true,
+   "trace_match": true,
+   "rederived_label": "not_activated",
+   "label_match": true,
+   "status": "ok",
+   "oracle_req_ids": [],
+   "real_verdict": "ACCEPT",
+   "n_compared": 27,
+   "stored_req_ids": [],
+   "stored_verdict": "ACCEPT"
+  },
+  {
+   "campaign": "pwm_eg_src",
+   "run_id": "pwm-eg-sdd1d1e303a-htbt-000",
+   "stored_label": "excluded:invalid",
+   "status": "not re-derivable",
+   "note": "record invalid: x_on_observed_signal"
+  }
+ ]
+}

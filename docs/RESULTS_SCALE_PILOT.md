@@ -98,11 +98,11 @@ Not run or not written, stated plainly:
 
 | Item | Status |
 |---|---|
-| Re-derivation sample on the earlgrey campaigns at revision 3 | NOT RUN (session closed) |
+| Re-derivation sample on the earlgrey campaigns at revision 3 | RUN on 2026-11-24 (late), passed (Section 3.6). Correction: this row stated "NOT RUN" |
 | Baseline-hash control by simulation on `pilot_v2_r3` | NOT RUN at revision 3; the 288 baseline trace hashes of `pilot_v2_r3` equal those of `pilot_v2` (compared without simulation), for which the control passed (192 of 192, revision 2) |
-| `campaign.py` revision 3 (batches, checkpoint, resume, back-off, inline initial-value control) | WRITTEN, NEVER EXECUTED. Not even a smoke run. Unfit for use until tested |
-| Interrupted-and-resumed batch test | NOT RUN |
-| Pre-registration `results/scale_pilot/PREREG_STAGE_1E5.md` | NOT WRITTEN; no hash exists |
+| `campaign.py` revision 3 (batches, checkpoint, resume, back-off, inline initial-value control) | Correction of 2026-11-24 (late): this row stated "WRITTEN, NEVER EXECUTED". Smoke-tested and interruption-tested on small batches (Section 3.9). Not executed at stage size; the back-off branches (load, disk) were not exercised |
+| Interrupted-and-resumed batch test | RUN, passed (Section 3.9). Correction: this row stated "NOT RUN" |
+| Pre-registration `results/scale_pilot/PREREG_STAGE_1E5.md` | WRITTEN; sha256 `c390181345ec3417395fdfd6cac03fa817ce5daf9f20e4c3b37e58bae040e8f6` in `PREREG_STAGE_1E5.sha256`. Not yet committed and pushed (L17: the lead does so before the first run). Correction: this row stated "NOT WRITTEN" |
 | 10^5-record stage | NOT STARTED; no directory `stage_1e5` exists |
 | SPI Host and CSRNG | NOT RUN (unchanged from revision 2, Section 3.9 of that file) |
 
@@ -226,7 +226,7 @@ replaced by this control.
 |---|---|
 | Planted mutants (stored labels re-labelled) | PWM master: `m_en_ignored` 20 of 20 escapes `escape_unmatched`; `m_fullcycle` 13 of 13 `escape_matched` (the cycle is compared and matches, `docs/AUDIT_E05.md`, Section 6.1); the sentence of revision 2 that the planted PWM master escapes are violations in ignored items was false for `m_fullcycle` and is withdrawn. Detected controls and the PATTGEN controls unchanged (62 and 66 `escape_matched`; 24 of 24 race-excluded per version) |
 | M-SUBBEAT excluded from every escape count | Pass: 0 violations; 57 tagged runs |
-| Re-derivation, 30 runs per IP version, label-stratified, seed 7 (`rederive.py` at label revision 3; same author) | PWM master: 27 of 27 re-derivable runs, trace and label equal (3 each of `escape_matched`, `escape_unmatched`, `m_subbeat`, `accepted_no_item`); PATTGEN master: 28 of 28. Earlgrey: NOT RUN |
+| Re-derivation, 30 runs per IP version, label-stratified, seed 7 (`rederive.py` at label revision 3; same author) | PWM master: 27 of 27 re-derivable runs, trace and label equal (3 each of `escape_matched`, `escape_unmatched`, `m_subbeat`, `accepted_no_item`); PATTGEN master: 28 of 28. Earlgrey, run on 2026-11-24 (late; correction: "NOT RUN" before): PWM earlgrey 27 of 27 (2 each of `escape_matched`, `escape_unmatched`, `m_subbeat`), PATTGEN earlgrey 27 of 27; in each, 3 sampled runs are `excluded:invalid` and not re-derivable. Records: `results/scale_pilot/rederive_pilot_v2_r3_*.json` |
 | Independent re-derivation | The re-audit's: 163 of 163 at revision 2; its counts for C1 and C4 equal the counts of this revision |
 | Baseline hashes | Section 2 |
 | Port against real classes | unchanged: 8911 of 8911 distinct traces, 6395 informative |
@@ -282,6 +282,27 @@ class list; a comparison of any rate with 41 of 68; records or bytes as a measur
 statement for dvsim, SPI Host, CSRNG, regression escape rates, mutant realism or novelty
 (`AGENTS.md`, Section 3.1, rules 7 and 8; L10).
 
+### 3.9 Tests of the batch driver (added 2026-11-24, late)
+
+Private scratch `build/scale_smoke3/` (removed); `UVM_ESCAPE_DATA` pointed into it; one worker.
+All *verified* by the commands shown, with `C = tools/scale/campaign.py --jobs 1`.
+
+| Test | Command | Outcome |
+|---|---|---|
+| Smoke, PWM master | `C --ip pwm --version master --gen src --name smokeA --n 9 --configs 6 --batch-size 3` | 3 of 3 batches; 60 records (6 baseline, 54 mutant) |
+| Smoke, PATTGEN earlgrey | `C --ip pattgen --version eg --gen src --name smokeA --n 6 --configs 8 --batch-size 3` | 2 of 2 batches; 56 records |
+| Smoke, PWM earlgrey with the six strata | `C --ip pwm --version eg ... --configs 12 --cfg-strata plain blink htbt plain_ph0 blink_ph0 htbt_ph0` | 84 records; `PHASE_DELAY` = 0 in the six `_ph0` configurations and non-zero in the six others |
+| Reference | `C --ip pwm --version master --gen src --n 24 --configs 8 --batch-size 4 --name refA` | 6 batches, 200 records |
+| Interruption | the same with `--name intB`, started in the background; killed by its process id (`kill <pid>`, exit status 143) one second after batch `b0001` was complete; then the same command again | after the kill: `base`, `b0000`, `b0001` on disk, no partial batch; the second invocation ran 4 batches; `runs.jsonl.gz` and `traces.jsonl.gz` byte-identical to `refA`, `mutants.jsonl` identical, 200 of 200 distinct record ids |
+| Truncation | `--name truncC --max-batches 2`, then `--finalize`, then the command without either | finalised with `complete` = false, 2 of 6 batches, 72 records; completed later; `runs.jsonl.gz` byte-identical to `refA` |
+| Statistics on driver output | `tools/scale/stats.py refA`, `stats.py smokeA` | ran; 0 M-SUBBEAT control violations |
+
+No defect was found and no file was changed after these tests except `run_stage_1e5.sh` (worker
+count 2, hard time limit, finalisation, registration check). Not tested: the runner script itself
+(it would start the stage), the back-off branches, a kill during the write of a batch (the batch
+directory is written under a temporary name and renamed; a leftover temporary directory is
+removed at the next start), and a machine restart.
+
 ## 4. Corrections to earlier claims
 
 | # | Earlier claim (revision 2) | Correction | Evidence |
@@ -314,8 +335,10 @@ statement for dvsim, SPI Host, CSRNG, regression escape rates, mutant realism or
    the per-line violation loop beyond the first violation, where the set of admissible readings
    is no longer reduced; the deposit control (it does not cover a register that is defined at
    reset release and never clocked); `campaign.py` revision 3, which has never been executed.
-3. Not run: the resume test, the pre-registration, the 10^5-record stage, the earlgrey
-   re-derivation at revision 3, the baseline-hash control by simulation at revision 3.
+3. Not run: the 10^5-record stage (registered, not started); the baseline-hash control by
+   simulation at revision 3. Correction of 2026-11-24 (late): the resume test and the
+   pre-registration, listed here before, are done (Sections 2, 3.9); the earlgrey re-derivation:
+   Section 3.6.
 4. Not yet established: mechanism attribution by source reading (the auditor leaves 174 PWM and
    263 PATTGEN escapes unattributed); equivalence of the never-activated mutants; any result for
    SPI Host, CSRNG or the dvsim bench.
@@ -327,9 +350,8 @@ statement for dvsim, SPI Host, CSRNG, regression escape rates, mutant realism or
 
 ## 6. Next steps
 
-1. Scale agent: smoke run and interrupted-and-resumed test of `campaign.py` in a scratch data
-   directory; then write and hash `results/scale_pilot/PREREG_STAGE_1E5.md`. Completion: the test
-   record and the hash.
+1. Done on 2026-11-24 (late): smoke and interruption tests (Section 3.9); registration written,
+   sha256 `c390181345ec3417395fdfd6cac03fa817ce5daf9f20e4c3b37e58bae040e8f6`. Lead: commit and push the registration before the first run (L17).
 2. Lead: audit of revision 3; decision on open item 1. Completion: an audit file.
 3. Coordinator: start of the stage when the disk has room, after items 1 and 2. Completion:
    `tools/scale/run_stage_1e5.sh` exits 0.
