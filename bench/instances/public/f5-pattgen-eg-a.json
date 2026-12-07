@@ -14,156 +14,42 @@
    "t01": {
     "agent_cfg_lag": 0,
     "cfg": {
-     "data": 12297829382473034410,
-     "inact_pcl": 0,
+     "data": 16383350505750410313,
+     "inact_pcl": 1,
      "inact_pda": 0,
-     "len": 8,
+     "len": 7,
      "polarity": 0,
-     "prediv": 2,
-     "reps": 3
+     "prediv": 0,
+     "reps": 0
     },
-    "n": 486,
+    "n": 80,
     "sched": {
-     "clr_lag": 6,
-     "dis_lag": 8,
-     "en_at": 22
+     "clr_lag": 0,
+     "dis_lag": 0,
+     "en_at": 24
     },
-    "variant": "eg"
+    "variant": "e06_ctl_bit_order_e"
    },
    "t02": {
     "agent_cfg_lag": 0,
     "cfg": {
-     "data": 16383350505750410313,
+     "data": 7763105537161210877,
      "inact_pcl": 0,
      "inact_pda": 0,
-     "len": 9,
+     "len": 7,
      "polarity": 0,
      "prediv": 4,
      "reps": 0
     },
-    "n": 260,
+    "n": 211,
     "sched": {
-     "clr_lag": 7,
-     "dis_lag": 14,
-     "en_at": 22
+     "clr_lag": 0,
+     "dis_lag": 0,
+     "en_at": 27
     },
     "variant": "e06_pcl_period_e"
    },
    "t03": {
-    "agent_cfg_lag": 0,
-    "cfg": {
-     "data": 13614419656532652266,
-     "inact_pcl": 0,
-     "inact_pda": 0,
-     "len": 1,
-     "polarity": 0,
-     "prediv": 2,
-     "reps": 1
-    },
-    "n": 108,
-    "sched": {
-     "clr_lag": 3,
-     "dis_lag": 8,
-     "en_at": 28
-    },
-    "variant": "e06_ctl_bit_order_e"
-   },
-   "t04": {
-    "agent_cfg_lag": 0,
-    "cfg": {
-     "data": 12297829382473034410,
-     "inact_pcl": 0,
-     "inact_pda": 0,
-     "len": 7,
-     "polarity": 1,
-     "prediv": 1,
-     "reps": 2
-    },
-    "n": 252,
-    "sched": {
-     "clr_lag": 7,
-     "dis_lag": 9,
-     "en_at": 27
-    },
-    "variant": "e06_pcl_period_e"
-   },
-   "t05": {
-    "agent_cfg_lag": 0,
-    "cfg": {
-     "data": 12297829382473034410,
-     "inact_pcl": 0,
-     "inact_pda": 0,
-     "len": 3,
-     "polarity": 1,
-     "prediv": 4,
-     "reps": 1
-    },
-    "n": 216,
-    "sched": {
-     "clr_lag": 8,
-     "dis_lag": 13,
-     "en_at": 19
-    },
-    "variant": "e06_extra_rep_e"
-   },
-   "t06": {
-    "agent_cfg_lag": 0,
-    "cfg": {
-     "data": 18446744073709551615,
-     "inact_pcl": 0,
-     "inact_pda": 0,
-     "len": 10,
-     "polarity": 1,
-     "prediv": 3,
-     "reps": 3
-    },
-    "n": 761,
-    "sched": {
-     "clr_lag": 4,
-     "dis_lag": 6,
-     "en_at": 27
-    },
-    "variant": "eg"
-   },
-   "t07": {
-    "agent_cfg_lag": 0,
-    "cfg": {
-     "data": 12297829382473034410,
-     "inact_pcl": 1,
-     "inact_pda": 0,
-     "len": 3,
-     "polarity": 0,
-     "prediv": 2,
-     "reps": 3
-    },
-    "n": 236,
-    "sched": {
-     "clr_lag": 0,
-     "dis_lag": 0,
-     "en_at": 20
-    },
-    "variant": "eg"
-   },
-   "t08": {
-    "agent_cfg_lag": 0,
-    "cfg": {
-     "data": 17320900329692488619,
-     "inact_pcl": 0,
-     "inact_pda": 0,
-     "len": 4,
-     "polarity": 0,
-     "prediv": 3,
-     "reps": 2
-    },
-    "n": 296,
-    "sched": {
-     "clr_lag": 4,
-     "dis_lag": 7,
-     "en_at": 25
-    },
-    "variant": "e06_extra_rep_e"
-   },
-   "t09": {
     "agent_cfg_lag": 0,
     "cfg": {
      "data": 2720256224217524582,
@@ -182,22 +68,136 @@
     },
     "variant": "e06_ctl_bit_order_e"
    },
-   "t10": {
+   "t04": {
+    "agent_cfg_lag": 0,
+    "cfg": {
+     "data": 12297829382473034410,
+     "inact_pcl": 0,
+     "inact_pda": 0,
+     "len": 2,
+     "polarity": 0,
+     "prediv": 3,
+     "reps": 0
+    },
+    "n": 100,
+    "sched": {
+     "clr_lag": 0,
+     "dis_lag": 0,
+     "en_at": 28
+    },
+    "variant": "eg"
+   },
+   "t05": {
+    "agent_cfg_lag": 0,
+    "cfg": {
+     "data": 15299814597694951524,
+     "inact_pcl": 0,
+     "inact_pda": 0,
+     "len": 4,
+     "polarity": 0,
+     "prediv": 1,
+     "reps": 2
+    },
+    "n": 177,
+    "sched": {
+     "clr_lag": 3,
+     "dis_lag": 9,
+     "en_at": 24
+    },
+    "variant": "e06_extra_rep_e"
+   },
+   "t06": {
     "agent_cfg_lag": 0,
     "cfg": {
      "data": 12297829382473034410,
      "inact_pcl": 1,
+     "inact_pda": 0,
+     "len": 1,
+     "polarity": 0,
+     "prediv": 1,
+     "reps": 0
+    },
+    "n": 62,
+    "sched": {
+     "clr_lag": 0,
+     "dis_lag": 0,
+     "en_at": 22
+    },
+    "variant": "eg"
+   },
+   "t07": {
+    "agent_cfg_lag": 0,
+    "cfg": {
+     "data": 17181355120236678257,
+     "inact_pcl": 0,
+     "inact_pda": 0,
+     "len": 8,
+     "polarity": 0,
+     "prediv": 4,
+     "reps": 2
+    },
+    "n": 595,
+    "sched": {
+     "clr_lag": 8,
+     "dis_lag": 11,
+     "en_at": 20
+    },
+    "variant": "e06_ctl_bit_order_e"
+   },
+   "t08": {
+    "agent_cfg_lag": 0,
+    "cfg": {
+     "data": 18446744073709551615,
+     "inact_pcl": 1,
+     "inact_pda": 0,
+     "len": 4,
+     "polarity": 1,
+     "prediv": 4,
+     "reps": 0
+    },
+    "n": 162,
+    "sched": {
+     "clr_lag": 7,
+     "dis_lag": 10,
+     "en_at": 28
+    },
+    "variant": "e06_pcl_period_e"
+   },
+   "t09": {
+    "agent_cfg_lag": 0,
+    "cfg": {
+     "data": 18446744073709551615,
+     "inact_pcl": 0,
      "inact_pda": 0,
      "len": 3,
      "polarity": 0,
      "prediv": 2,
      "reps": 3
     },
-    "n": 233,
+    "n": 231,
     "sched": {
      "clr_lag": 0,
      "dis_lag": 0,
-     "en_at": 17
+     "en_at": 15
+    },
+    "variant": "e06_extra_rep_e"
+   },
+   "t10": {
+    "agent_cfg_lag": 0,
+    "cfg": {
+     "data": 6157343967282651319,
+     "inact_pcl": 1,
+     "inact_pda": 0,
+     "len": 6,
+     "polarity": 0,
+     "prediv": 3,
+     "reps": 1
+    },
+    "n": 276,
+    "sched": {
+     "clr_lag": 0,
+     "dis_lag": 0,
+     "en_at": 28
     },
     "variant": "eg"
    }
@@ -206,8 +206,12 @@
   "truth": {
    "t01": {
     "checker": "correct",
-    "design": "conformant",
-    "requirements": []
+    "design": "violating",
+    "requirements": [
+     "REQ-01",
+     "REQ-02",
+     "REQ-13"
+    ]
    },
    "t02": {
     "checker": "wrong",
@@ -222,45 +226,31 @@
     "checker": "correct",
     "design": "violating",
     "requirements": [
+     "REQ-01",
+     "REQ-02",
      "REQ-04",
      "REQ-10",
      "REQ-11"
     ]
    },
    "t04": {
-    "checker": "wrong",
-    "design": "violating",
-    "requirements": [
-     "REQ-04",
-     "REQ-10",
-     "REQ-11"
-    ]
-   },
-   "t05": {
-    "checker": "wrong",
-    "design": "violating",
-    "requirements": [
-     "REQ-09"
-    ]
-   },
-   "t06": {
     "checker": "correct",
     "design": "conformant",
     "requirements": []
    },
-   "t07": {
-    "checker": "wrong",
-    "design": "conformant",
-    "requirements": []
-   },
-   "t08": {
+   "t05": {
     "checker": "wrong",
     "design": "violating",
     "requirements": [
      "REQ-07"
     ]
    },
-   "t09": {
+   "t06": {
+    "checker": "wrong",
+    "design": "conformant",
+    "requirements": []
+   },
+   "t07": {
     "checker": "correct",
     "design": "violating",
     "requirements": [
@@ -271,6 +261,22 @@
      "REQ-11"
     ]
    },
+   "t08": {
+    "checker": "wrong",
+    "design": "violating",
+    "requirements": [
+     "REQ-01",
+     "REQ-02",
+     "REQ-10"
+    ]
+   },
+   "t09": {
+    "checker": "wrong",
+    "design": "violating",
+    "requirements": [
+     "REQ-07"
+    ]
+   },
    "t10": {
     "checker": "wrong",
     "design": "conformant",
@@ -278,15 +284,15 @@
    }
   },
   "verdicts": {
-   "t01": "ACCEPT",
+   "t01": "REJECT",
    "t02": "ACCEPT",
    "t03": "REJECT",
    "t04": "ACCEPT",
    "t05": "ACCEPT",
-   "t06": "ACCEPT",
+   "t06": "REJECT",
    "t07": "REJECT",
    "t08": "ACCEPT",
-   "t09": "REJECT",
+   "t09": "ACCEPT",
    "t10": "REJECT"
   }
  },

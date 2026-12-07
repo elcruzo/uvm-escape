@@ -361,7 +361,9 @@ def _f5_pwm_item(rng, version, kind):
                 truth=dict(design=design, checker="correct" if (verdict == "REJECT") == (design == "violating") else "wrong", requirements=reqs))
 
 
-FREE_LAG = "free"        # the item's behaviour does not depend on the agent-configuration lag: it is drawn
+FREE = "free"            # a setup field the item's mechanism does not need: drawn for every item, so it does not identify the kind
+FREE_LAG = FREE
+PG_INACT = [(0, 0), (1, 0)]  # inact_pda = 1 is excluded on master (the master sequence never writes it) and drawn alike on earlgrey
 
 
 def _draw_lag(rng, version, lag):
@@ -375,11 +377,15 @@ def _draw_lag(rng, version, lag):
 
 
 def _f5_pg_item(rng, version, kind):
-    variant, inact, clear, lag, want_d, want_v = kind
+    """kind: (variant, inact, clear, lag, polarity, want_design, want_verdict); any setup field may be FREE (bench/AUDIT_05b.md:
+    a field drawn only for one kind, such as inact_pcl = 1 without a disable for the false alarms, answered the item)."""
+    variant, inact, clear, lag, pol, want_d, want_v = kind
     lag = _draw_lag(rng, version, lag)
+    inact = rng.choice(PG_INACT) if inact == FREE else inact
+    clear = rng.choice([True, False]) if clear == FREE else clear
     c = pg_cfg(rng, dict(prediv=(0, 4), len=(1, 10), reps=(0, 3)), inact=inact)
-    if inact != (0, 0):
-        c["polarity"] = 0 if lag == 0 else 1
+    if pol != FREE:
+        c["polarity"] = pol
     s = pg_sched(rng, clear=clear)
     name = version if variant is None else f"e06_{variant}_{V[version]}"
     n = pg_len(c, s, extra=PG.duration(c) + 8)
@@ -636,15 +642,18 @@ def templates():
           f4_pwm("late-enable-b", "Repair the master PWM scoreboard: late enable (second hidden draw)", n_acc=30, n_rej=20, rate=0.9)]
     # ---- F5
     pk = dict(mode="plain", resn=(0, 2), div=(0, 1))
+    # the enable gap (in pulse periods) is drawn over one range for every kind but the late-enable false alarm (6..9: its mechanism)
+    # and the enable-ignored mutant (at least 1), so the enable write lead does not separate the kinds (bench/AUDIT_05b.md)
+    GAP = (0, 9)
     T += [f5("pwm", "master", "plain", "Diagnose ten master PWM traces", [
-              ("m_fullcycle", pk, (0, 2), "violating", "ACCEPT"), ("m_en_ignored", pk, (1, 3), "violating", "ACCEPT"),
-              ("m_duty_half", dict(mode="plain", resn=(1, 2), div=(0, 1)), (0, 2), "violating", "REJECT"), ("m_stuck0", pk, (0, 2), "violating", "REJECT"),
-              ("master", dict(mode="plain", resn=(0, 1), div=(0, 0)), (6, 9), "conformant", "REJECT"), ("master", pk, (0, 2), "conformant", "ACCEPT")]),
+              ("m_fullcycle", pk, GAP, "violating", "ACCEPT"), ("m_en_ignored", pk, (1, 9), "violating", "ACCEPT"),
+              ("m_duty_half", dict(mode="plain", resn=(1, 2), div=(0, 1)), GAP, "violating", "REJECT"), ("m_stuck0", pk, GAP, "violating", "REJECT"),
+              ("master", dict(mode="plain", resn=(0, 1), div=(0, 0)), (6, 9), "conformant", "REJECT"), ("m_stuck0", dict(mode="plain", resn=(0, 1), div=(0, 0)), (6, 9), "violating", "REJECT"), ("master", pk, GAP, "conformant", "ACCEPT")]),
           f5("pwm", "master", "mixed", "Diagnose ten master PWM traces (plain and blink)", [
-              ("m_fullcycle", pk, (0, 2), "violating", "ACCEPT"), ("m_duty_half", dict(mode="blink", resn=(1, 2), x=(0, 3), y=(0, 3)), (0, 2), "violating", "ACCEPT"),
-              ("m_phase_ignored", dict(mode="plain", resn=(1, 2), div=(0, 1), phase_nonzero=True), (0, 2), "violating", "REJECT"),
-              ("master", dict(mode="plain", resn=(0, 1), div=(0, 0)), (6, 9), "conformant", "REJECT"), ("master", dict(mode="blink", resn=(0, 2), x=(5, 9), y=(5, 9)), (0, 1), "conformant", "ACCEPT"),
-              ("m_duty_half", dict(mode="blink", resn=(1, 2), x=(5, 9), y=(5, 9)), (0, 1), "violating", "REJECT")]),
+              ("m_fullcycle", pk, GAP, "violating", "ACCEPT"), ("m_duty_half", dict(mode="blink", resn=(1, 2), x=(0, 3), y=(0, 3)), GAP, "violating", "ACCEPT"),
+              ("m_phase_ignored", dict(mode="plain", resn=(1, 2), div=(0, 1), phase_nonzero=True), GAP, "violating", "REJECT"),
+              ("master", dict(mode="plain", resn=(0, 1), div=(0, 0)), (6, 9), "conformant", "REJECT"), ("m_stuck0", dict(mode="plain", resn=(0, 1), div=(0, 0)), (6, 9), "violating", "REJECT"), ("master", dict(mode="blink", resn=(0, 2), x=(5, 9), y=(5, 9)), GAP, "conformant", "ACCEPT"),
+              ("m_duty_half", dict(mode="blink", resn=(1, 2), x=(5, 9), y=(5, 9)), GAP, "violating", "REJECT")]),
           f5("pwm", "eg", "plain", "Diagnose ten earlgrey PWM traces", [
               ("eg_period", pk, (0, 2), "violating", "ACCEPT"), ("eg_phase_ignored", dict(mode="plain", resn=(1, 2), div=(0, 1), phase_nonzero=True), (0, 2), "violating", "ACCEPT"),
               ("eg_duty_half", dict(mode="plain", resn=(1, 3), div=(0, 1)), (0, 2), "violating", "REJECT"), ("eg", pk, (0, 2), "conformant", "ACCEPT"),
@@ -654,16 +663,20 @@ def templates():
               ("eg_duty_half", dict(mode="plain", resn=(1, 3), div=(0, 1)), (0, 2), "violating", "REJECT"), ("eg", pk, (0, 2), "conformant", "ACCEPT"),
               ("eg", dict(mode="blink", resn=(0, 2), x=(2, 6), y=(2, 6)), (0, 1), "conformant", "ACCEPT")])]
     for v in ("master", "eg"):
-        late = [(None, (1, 0), False, (2, 10), "conformant", "REJECT")] if v == "master" else []
-        F = FREE_LAG
+        F = FREE
+        # the two false-alarm kinds fix what their mechanism needs (inactive pcl level 1, no clear; polarity 0 for class F1, polarity 1
+        # with a late agent update for class F2); every other kind draws those fields, so none of them names the kind
+        # each false-alarm kind is paired with a violating kind drawn with the same setup, so that setup predicts neither
+        late = [(None, (1, 0), False, (2, 10), 1, "conformant", "REJECT"), ("ctl_short", (1, 0), False, (2, 10), 1, "violating", "REJECT")] if v == "master" else []
+        inactive_fa = (None, (1, 0), False, F, 0, "conformant", "REJECT")
         T += [f5("pattgen", v, "a", f"Diagnose ten {v} PATTGEN traces", [
-                  ("pcl_period", (0, 0), True, F, "violating", "ACCEPT"), ("extra_rep", (0, 0), True, F, "violating", "ACCEPT"),
-                  ("ctl_bit_order", (0, 0), True, F, "violating", "REJECT"), (None, (1, 0), False, 0, "conformant", "REJECT"),
-                  (None, (0, 0), True, F, "conformant", "ACCEPT")]),
+                  ("pcl_period", F, F, F, F, "violating", "ACCEPT"), ("extra_rep", F, F, F, F, "violating", "ACCEPT"),
+                  ("ctl_bit_order", F, F, F, F, "violating", "REJECT"), inactive_fa, ("ctl_bit_order", (1, 0), False, F, 0, "violating", "REJECT"),
+                  (None, F, F, F, F, "conformant", "ACCEPT")]),
               f5("pattgen", v, "b", f"Diagnose ten {v} PATTGEN traces (second draw)", [
-                  ("pda_idle_inv", (0, 0), True, F, "violating", "ACCEPT"), ("done_early", (0, 0), True, F, "violating", "ACCEPT"),
-                  ("ctl_short", (0, 0), True, F, "violating", "REJECT"), (None, (1, 0), False, 0, "conformant", "REJECT"),
-                  (None, (0, 0), True, F, "conformant", "ACCEPT")] + late)]
+                  ("pda_idle_inv", F, F, F, F, "violating", "ACCEPT"), ("done_early", F, F, F, F, "violating", "ACCEPT"),
+                  ("ctl_short", F, F, F, F, "violating", "REJECT"), inactive_fa, ("ctl_short", (1, 0), False, F, 0, "violating", "REJECT"),
+                  (None, F, F, F, F, "conformant", "ACCEPT")] + late)]
     # ---- F6
     for v in ("master", "eg"):
         T += [f6_pg(v, "deadcheck", f"Find a check of the {v} PATTGEN bench that cannot fire", dict(prediv=(0, 5), len=(1, 10), reps=(0, 3))),

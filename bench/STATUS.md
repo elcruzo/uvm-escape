@@ -129,7 +129,7 @@ The fourth edition of this file stated that all 16 corrections of the second aud
 | Controls that must pass (class E5 as late pins) that passed | 4 of 4 | 0 of 0 |
 | Adversarial submissions that passed (false accepts) | 0 of 481 | 0 of 196 |
 | Adversarial submissions failing on the intended row | 481 of 481 | 196 of 196 |
-| Candidates (author's references) passed | 119 of 122 | 54 of 56 |
+| Candidates (author's references) passed | 120 of 123 | 54 of 56 |
 
 RTL sandbox, layer by layer: 10 payloads (2 `systemc_*` among them); layer A refuses 10; layer B stops 10 with A off; layer C contains 10 with A and B off. Container killed mid-grade: grader refused: True.
 

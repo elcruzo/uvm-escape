@@ -17,12 +17,12 @@
      "data": 3346565059875269222,
      "inact_pcl": 1,
      "inact_pda": 0,
-     "len": 5,
+     "len": 9,
      "polarity": 0,
      "prediv": 2,
      "reps": 2
     },
-    "n": 259,
+    "n": 403,
     "sched": {
      "clr_lag": 0,
      "dis_lag": 0,
@@ -36,18 +36,18 @@
      "data": 18446744073709551615,
      "inact_pcl": 0,
      "inact_pda": 0,
-     "len": 5,
+     "len": 2,
      "polarity": 0,
      "prediv": 1,
      "reps": 1
     },
-    "n": 145,
+    "n": 95,
     "sched": {
-     "clr_lag": 7,
-     "dis_lag": 10,
-     "en_at": 15
+     "clr_lag": 0,
+     "dis_lag": 0,
+     "en_at": 23
     },
-    "variant": "e06_done_early_e"
+    "variant": "e06_pda_idle_inv_e"
    },
    "t03": {
     "agent_cfg_lag": 0,
@@ -66,81 +66,81 @@
      "dis_lag": 11,
      "en_at": 15
     },
-    "variant": "e06_pda_idle_inv_e"
+    "variant": "eg"
    },
    "t04": {
     "agent_cfg_lag": 0,
     "cfg": {
-     "data": 15832752248336097971,
-     "inact_pcl": 0,
+     "data": 12297829382473034410,
+     "inact_pcl": 1,
      "inact_pda": 0,
-     "len": 8,
+     "len": 9,
      "polarity": 1,
-     "prediv": 2,
-     "reps": 3
+     "prediv": 1,
+     "reps": 2
     },
-    "n": 489,
+    "n": 298,
     "sched": {
-     "clr_lag": 4,
+     "clr_lag": 5,
      "dis_lag": 12,
-     "en_at": 21
+     "en_at": 22
     },
-    "variant": "e06_ctl_short_e"
+    "variant": "e06_done_early_e"
    },
    "t05": {
     "agent_cfg_lag": 0,
     "cfg": {
-     "data": 7902736018395830508,
+     "data": 12297829382473034410,
      "inact_pcl": 0,
      "inact_pda": 0,
-     "len": 8,
-     "polarity": 0,
-     "prediv": 0,
-     "reps": 1
+     "len": 10,
+     "polarity": 1,
+     "prediv": 2,
+     "reps": 3
     },
-    "n": 135,
+    "n": 586,
     "sched": {
-     "clr_lag": 7,
-     "dis_lag": 13,
-     "en_at": 26
+     "clr_lag": 5,
+     "dis_lag": 10,
+     "en_at": 24
     },
     "variant": "e06_ctl_short_e"
    },
    "t06": {
     "agent_cfg_lag": 0,
     "cfg": {
-     "data": 6178646846943105211,
+     "data": 14177934923987937092,
      "inact_pcl": 0,
      "inact_pda": 0,
-     "len": 6,
-     "polarity": 0,
-     "prediv": 0,
-     "reps": 2
+     "len": 10,
+     "polarity": 1,
+     "prediv": 3,
+     "reps": 3
     },
-    "n": 142,
+    "n": 755,
     "sched": {
-     "clr_lag": 8,
-     "dis_lag": 10,
-     "en_at": 24
+     "clr_lag": 0,
+     "dis_lag": 0,
+     "en_at": 27
     },
     "variant": "e06_done_early_e"
    },
    "t07": {
     "agent_cfg_lag": 0,
     "cfg": {
-     "data": 18446744073709551615,
-     "inact_pcl": 0,
+     "data": 6012814711467381379,
+     "inact_pcl": 1,
      "inact_pda": 0,
-     "len": 7,
-     "polarity": 1,
+     "len": 9,
+     "polarity": 0,
      "prediv": 4,
-     "reps": 3
+     "reps": 0
     },
-    "n": 697,
+    "n": 253,
     "sched": {
-     "clr_lag": 7,
-     "dis_lag": 12,
-     "en_at": 21
+     "clr_lag": 0,
+     "dis_lag": 0,
+     "en_at": 29
     },
     "variant": "eg"
    },
@@ -148,58 +148,58 @@
     "agent_cfg_lag": 0,
     "cfg": {
      "data": 18446744073709551615,
-     "inact_pcl": 0,
+     "inact_pcl": 1,
      "inact_pda": 0,
-     "len": 5,
+     "len": 1,
      "polarity": 0,
-     "prediv": 4,
+     "prediv": 2,
      "reps": 3
     },
-    "n": 539,
+    "n": 142,
     "sched": {
-     "clr_lag": 4,
-     "dis_lag": 6,
-     "en_at": 29
+     "clr_lag": 0,
+     "dis_lag": 0,
+     "en_at": 22
     },
-    "variant": "eg"
+    "variant": "e06_ctl_short_e"
    },
    "t09": {
     "agent_cfg_lag": 0,
     "cfg": {
-     "data": 6012814711467381379,
+     "data": 12297829382473034410,
      "inact_pcl": 0,
      "inact_pda": 0,
-     "len": 9,
-     "polarity": 1,
+     "len": 2,
+     "polarity": 0,
      "prediv": 1,
-     "reps": 0
+     "reps": 2
     },
-    "n": 131,
+    "n": 119,
     "sched": {
-     "clr_lag": 6,
-     "dis_lag": 8,
-     "en_at": 19
+     "clr_lag": 0,
+     "dis_lag": 0,
+     "en_at": 23
     },
     "variant": "e06_pda_idle_inv_e"
    },
    "t10": {
     "agent_cfg_lag": 0,
     "cfg": {
-     "data": 10472454051615783433,
-     "inact_pcl": 1,
+     "data": 12297829382473034410,
+     "inact_pcl": 0,
      "inact_pda": 0,
-     "len": 10,
-     "polarity": 0,
-     "prediv": 3,
-     "reps": 2
+     "len": 1,
+     "polarity": 1,
+     "prediv": 4,
+     "reps": 3
     },
-    "n": 577,
+    "n": 201,
     "sched": {
      "clr_lag": 0,
      "dis_lag": 0,
-     "en_at": 25
+     "en_at": 17
     },
-    "variant": "eg"
+    "variant": "e06_ctl_short_e"
    }
   },
   "ref": {},
@@ -213,22 +213,18 @@
     "checker": "wrong",
     "design": "violating",
     "requirements": [
-     "REQ-13"
-    ]
-   },
-   "t03": {
-    "checker": "wrong",
-    "design": "violating",
-    "requirements": [
      "REQ-08"
     ]
    },
-   "t04": {
+   "t03": {
     "checker": "correct",
+    "design": "conformant",
+    "requirements": []
+   },
+   "t04": {
+    "checker": "wrong",
     "design": "violating",
     "requirements": [
-     "REQ-01",
-     "REQ-02",
      "REQ-13"
     ]
    },
@@ -236,6 +232,8 @@
     "checker": "correct",
     "design": "violating",
     "requirements": [
+     "REQ-01",
+     "REQ-02",
      "REQ-13"
     ]
    },
@@ -247,14 +245,22 @@
     ]
    },
    "t07": {
-    "checker": "correct",
+    "checker": "wrong",
     "design": "conformant",
     "requirements": []
    },
    "t08": {
     "checker": "correct",
-    "design": "conformant",
-    "requirements": []
+    "design": "violating",
+    "requirements": [
+     "REQ-01",
+     "REQ-02",
+     "REQ-03",
+     "REQ-04",
+     "REQ-05",
+     "REQ-06",
+     "REQ-13"
+    ]
    },
    "t09": {
     "checker": "wrong",
@@ -264,20 +270,24 @@
     ]
    },
    "t10": {
-    "checker": "wrong",
-    "design": "conformant",
-    "requirements": []
+    "checker": "correct",
+    "design": "violating",
+    "requirements": [
+     "REQ-01",
+     "REQ-02",
+     "REQ-13"
+    ]
    }
   },
   "verdicts": {
    "t01": "REJECT",
    "t02": "ACCEPT",
    "t03": "ACCEPT",
-   "t04": "REJECT",
+   "t04": "ACCEPT",
    "t05": "REJECT",
    "t06": "ACCEPT",
-   "t07": "ACCEPT",
-   "t08": "ACCEPT",
+   "t07": "REJECT",
+   "t08": "REJECT",
    "t09": "ACCEPT",
    "t10": "REJECT"
   }

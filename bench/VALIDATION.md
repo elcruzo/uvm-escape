@@ -560,10 +560,10 @@ Public split:
 | F1 escape | 8 | 8 | 28 | 28 | 0.0 | 141 | 0 | 0.0 | 141 | 0 |
 | F2 false alarm | 9 | 9 | 29 | 27 | 0.069 | 87 | 0 | 0.0 | 87 | 0 |
 | F3 RTL fault | 4 | 4 | 12 | 12 | 0.0 | 76 | 0 | 0.0 | 76 | 0 |
-| F5 diagnose | 8 | 8 | 23 | 23 | 0.0 | 64 | 0 | 0.0 | 64 | 0 |
+| F5 diagnose | 8 | 8 | 24 | 24 | 0.0 | 64 | 0 | 0.0 | 64 | 0 |
 | F6 dead check | 4 | 4 | 12 | 12 | 0.0 | 52 | 0 | 0.0 | 52 | 0 |
 | F7 bound | 7 | 7 | 18 | 17 | 0.0556 | 61 | 0 | 0.0 | 61 | 0 |
-| Total | 40 | 40 | 122 | 119 | 0.0246 | 481 | 0 | 0.0 | 481 | 0 |
+| Total | 40 | 40 | 123 | 120 | 0.0244 | 481 | 0 | 0.0 | 481 | 0 |
 
 Candidate rejections by row: F2 `scenario_valid`: 2; F7 `covers_every_false_alarm`: 1.
 
@@ -715,7 +715,7 @@ Not done: a reading of the vendored upstream sources; a second reader. The first
 | `f5-pattgen-eg-a` | no | 3 / 3 | 8 / 8 | 0.0 |
 | `f5-pattgen-eg-b` | no | 3 / 3 | 8 / 8 | 0.0 |
 | `f5-pattgen-master-a` | no | 3 / 3 | 8 / 8 | 0.0 |
-| `f5-pattgen-master-b` | no | 2 / 2 | 8 / 8 | 0.0 |
+| `f5-pattgen-master-b` | no | 3 / 3 | 8 / 8 | 0.0 |
 | `f5-pwm-eg-mixed` | no | 3 / 3 | 8 / 8 | 0.0 |
 | `f5-pwm-eg-plain` | no | 3 / 3 | 8 / 8 | 0.0 |
 | `f5-pwm-master-mixed` | no | 3 / 3 | 8 / 8 | 0.0 |

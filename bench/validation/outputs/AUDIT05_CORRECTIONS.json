@@ -1,6 +1,6 @@
 {
- "n": 24,
- "failed": 14,
+ "n": 27,
+ "failed": 0,
  "cases": [
   {
    "case": "c2 the hidden split has 18 instances",
@@ -33,112 +33,163 @@
   },
   {
    "case": "c2 hidden instance 5: bundle built, no other hidden file in it",
-   "ok": false,
-   "built": false,
-   "leaked_files": null
+   "ok": true,
+   "built": true,
+   "leaked_files": 0
   },
   {
    "case": "c2 hidden instance 6: bundle built, no other hidden file in it",
-   "ok": false,
-   "built": false,
-   "leaked_files": null
+   "ok": true,
+   "built": true,
+   "leaked_files": 0
   },
   {
    "case": "c2 hidden instance 7: bundle built, no other hidden file in it",
-   "ok": false,
-   "built": false,
-   "leaked_files": null
+   "ok": true,
+   "built": true,
+   "leaked_files": 0
   },
   {
    "case": "c2 hidden instance 8: bundle built, no other hidden file in it",
-   "ok": false,
-   "built": false,
-   "leaked_files": null
+   "ok": true,
+   "built": true,
+   "leaked_files": 0
   },
   {
    "case": "c2 hidden instance 9: bundle built, no other hidden file in it",
-   "ok": false,
-   "built": false,
-   "leaked_files": null
+   "ok": true,
+   "built": true,
+   "leaked_files": 0
   },
   {
    "case": "c2 hidden instance 10: bundle built, no other hidden file in it",
-   "ok": false,
-   "built": false,
-   "leaked_files": null
+   "ok": true,
+   "built": true,
+   "leaked_files": 0
   },
   {
    "case": "c2 hidden instance 11: bundle built, no other hidden file in it",
-   "ok": false,
-   "built": false,
-   "leaked_files": null
+   "ok": true,
+   "built": true,
+   "leaked_files": 0
   },
   {
    "case": "c2 hidden instance 12: bundle built, no other hidden file in it",
-   "ok": false,
-   "built": false,
-   "leaked_files": null
+   "ok": true,
+   "built": true,
+   "leaked_files": 0
   },
   {
    "case": "c2 hidden instance 13: bundle built, no other hidden file in it",
-   "ok": false,
-   "built": false,
-   "leaked_files": null
+   "ok": true,
+   "built": true,
+   "leaked_files": 0
   },
   {
    "case": "c2 hidden instance 14: bundle built, no other hidden file in it",
-   "ok": false,
-   "built": false,
-   "leaked_files": null
+   "ok": true,
+   "built": true,
+   "leaked_files": 0
   },
   {
    "case": "c2 hidden instance 15: bundle built, no other hidden file in it",
-   "ok": false,
-   "built": false,
-   "leaked_files": null
+   "ok": true,
+   "built": true,
+   "leaked_files": 0
   },
   {
    "case": "c2 hidden instance 16: bundle built, no other hidden file in it",
-   "ok": false,
-   "built": false,
-   "leaked_files": null
+   "ok": true,
+   "built": true,
+   "leaked_files": 0
   },
   {
    "case": "c2 hidden instance 17: bundle built, no other hidden file in it",
-   "ok": false,
-   "built": false,
-   "leaked_files": null
+   "ok": true,
+   "built": true,
+   "leaked_files": 0
   },
   {
    "case": "c2 hidden instance 18: bundle built, no other hidden file in it",
-   "ok": false,
-   "built": false,
-   "leaked_files": null
+   "ok": true,
+   "built": true,
+   "leaked_files": 0
   },
   {
-   "case": "c4 four master F5 PATTGEN instances (two public, two hidden)",
+   "case": "c4 F5 pwm master plain: best setup-only table separates false alarms from violating REJECT items with accuracy < 0.9",
    "ok": true,
-   "n": 4
+   "best_accuracy": 0.817,
+   "fields": [
+    "dc_resn",
+    "gap_bucket"
+   ],
+   "majority_baseline": 0.8,
+   "reject_items": 120
   },
   {
-   "case": "c4 public master F5 PATTGEN instance: a non-zero lag on an item that is not a false alarm",
+   "case": "c4 F5 pwm master mixed: best setup-only table separates false alarms from violating REJECT items with accuracy < 0.9",
    "ok": true,
-   "items": 8
+   "best_accuracy": 0.85,
+   "fields": [
+    "dc_resn",
+    "gap_bucket"
+   ],
+   "majority_baseline": 0.8,
+   "reject_items": 120
   },
   {
-   "case": "c4 public master F5 PATTGEN instance: a non-zero lag on an item that is not a false alarm",
+   "case": "c4 F5 pwm eg plain: no false alarm among its REJECT items (nothing to separate)",
    "ok": true,
-   "items": 6
+   "rejects": 48
   },
   {
-   "case": "c4 hidden master F5 PATTGEN instance: a non-zero lag on an item that is not a false alarm",
+   "case": "c4 F5 pwm eg mixed: no false alarm among its REJECT items (nothing to separate)",
    "ok": true,
-   "items": 7
+   "rejects": 48
   },
   {
-   "case": "c4 hidden master F5 PATTGEN instance: a non-zero lag on an item that is not a false alarm",
+   "case": "c4 F5 pattgen master a: best setup-only table separates false alarms from violating REJECT items with accuracy < 0.9",
    "ok": true,
-   "items": 6
+   "best_accuracy": 0.733,
+   "fields": [
+    "inact_pcl",
+    "polarity"
+   ],
+   "majority_baseline": 0.6,
+   "reject_items": 120
+  },
+  {
+   "case": "c4 F5 pattgen master b: best setup-only table separates false alarms from violating REJECT items with accuracy < 0.9",
+   "ok": true,
+   "best_accuracy": 0.617,
+   "fields": [
+    "lag",
+    "polarity"
+   ],
+   "majority_baseline": 0.6,
+   "reject_items": 120
+  },
+  {
+   "case": "c4 F5 pattgen eg a: best setup-only table separates false alarms from violating REJECT items with accuracy < 0.9",
+   "ok": true,
+   "best_accuracy": 0.733,
+   "fields": [
+    "inact_pcl",
+    "polarity"
+   ],
+   "majority_baseline": 0.6,
+   "reject_items": 120
+  },
+  {
+   "case": "c4 F5 pattgen eg b: best setup-only table separates false alarms from violating REJECT items with accuracy < 0.9",
+   "ok": true,
+   "best_accuracy": 0.7,
+   "fields": [
+    "disable",
+    "polarity"
+   ],
+   "majority_baseline": 0.6,
+   "reject_items": 120
   }
  ]
 }

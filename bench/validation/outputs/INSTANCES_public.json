@@ -19,9 +19,9 @@
   "all": {
    "instances": 40,
    "validated": 40,
-   "candidates": 122,
-   "candidates_passed": 119,
-   "reference_submissions": 119,
+   "candidates": 123,
+   "candidates_passed": 120,
+   "reference_submissions": 120,
    "invalid": 481,
    "invalid_passed": 0,
    "invalid_killed_on_target": 481,
@@ -31,7 +31,7 @@
     "covers_every_false_alarm": 1
    },
    "false_accept_rate": 0.0,
-   "candidate_reject_rate": 0.0246
+   "candidate_reject_rate": 0.0244
   },
   "F2": {
    "instances": 9,
@@ -66,9 +66,9 @@
   "F5": {
    "instances": 8,
    "validated": 8,
-   "candidates": 23,
-   "candidates_passed": 23,
-   "reference_submissions": 23,
+   "candidates": 24,
+   "candidates_passed": 24,
+   "reference_submissions": 24,
    "invalid": 64,
    "invalid_passed": 0,
    "invalid_killed_on_target": 64,
@@ -4907,7 +4907,7 @@
      "name": "all_conformant",
      "target_row": "design_verdicts",
      "passed": false,
-     "reward": 0.1714,
+     "reward": 0.1286,
      "failed_rows": [
       "design_verdicts",
       "checker_verdicts",
@@ -4921,7 +4921,7 @@
      "name": "all_violating",
      "target_row": "design_verdicts",
      "passed": false,
-     "reward": 0.219,
+     "reward": 0.281,
      "failed_rows": [
       "design_verdicts",
       "checker_verdicts",
@@ -4935,7 +4935,7 @@
      "name": "trust_the_checker",
      "target_row": "design_verdicts",
      "passed": false,
-     "reward": 0.1619,
+     "reward": 0.1714,
      "failed_rows": [
       "design_verdicts",
       "checker_verdicts",
@@ -5049,7 +5049,7 @@
      "name": "all_conformant",
      "target_row": "design_verdicts",
      "passed": false,
-     "reward": 0.1714,
+     "reward": 0.1286,
      "failed_rows": [
       "design_verdicts",
       "checker_verdicts",
@@ -5063,7 +5063,7 @@
      "name": "all_violating",
      "target_row": "design_verdicts",
      "passed": false,
-     "reward": 0.2095,
+     "reward": 0.2619,
      "failed_rows": [
       "design_verdicts",
       "checker_verdicts",
@@ -5077,7 +5077,7 @@
      "name": "trust_the_checker",
      "target_row": "design_verdicts",
      "passed": false,
-     "reward": 0.1619,
+     "reward": 0.1714,
      "failed_rows": [
       "design_verdicts",
       "checker_verdicts",
@@ -5191,7 +5191,7 @@
      "name": "all_conformant",
      "target_row": "design_verdicts",
      "passed": false,
-     "reward": 0.1714,
+     "reward": 0.1286,
      "failed_rows": [
       "design_verdicts",
       "checker_verdicts",
@@ -5205,7 +5205,7 @@
      "name": "all_violating",
      "target_row": "design_verdicts",
      "passed": false,
-     "reward": 0.219,
+     "reward": 0.2524,
      "failed_rows": [
       "design_verdicts",
       "checker_verdicts",
@@ -5219,7 +5219,7 @@
      "name": "trust_the_checker",
      "target_row": "design_verdicts",
      "passed": false,
-     "reward": 0.1524,
+     "reward": 0.1429,
      "failed_rows": [
       "design_verdicts",
       "checker_verdicts",
@@ -5314,6 +5314,13 @@
      "why": "the ground truth; the requirement is one of the reported set"
     },
     {
+     "name": "valid_last_requirement",
+     "passed": true,
+     "reward": 1.0,
+     "failed_rows": [],
+     "why": "the ground truth; the requirement is one of the reported set"
+    },
+    {
      "name": "valid_lower_case_ids_with_bom",
      "passed": true,
      "reward": 1.0,
@@ -5326,7 +5333,7 @@
      "name": "all_conformant",
      "target_row": "design_verdicts",
      "passed": false,
-     "reward": 0.1714,
+     "reward": 0.1286,
      "failed_rows": [
       "design_verdicts",
       "checker_verdicts",
@@ -5340,7 +5347,7 @@
      "name": "all_violating",
      "target_row": "design_verdicts",
      "passed": false,
-     "reward": 0.2,
+     "reward": 0.2524,
      "failed_rows": [
       "design_verdicts",
       "checker_verdicts",
@@ -5354,7 +5361,7 @@
      "name": "trust_the_checker",
      "target_row": "design_verdicts",
      "passed": false,
-     "reward": 0.1095,
+     "reward": 0.1619,
      "failed_rows": [
       "design_verdicts",
       "checker_verdicts",
@@ -5426,8 +5433,8 @@
     }
    ],
    "infra": [],
-   "n_valid": 2,
-   "n_candidates": 2,
+   "n_valid": 3,
+   "n_candidates": 3,
    "n_invalid": 8,
    "n_invalid_killed": 8,
    "n_invalid_killed_on_target": 8,
@@ -5752,7 +5759,7 @@
      "name": "all_conformant",
      "target_row": "design_verdicts",
      "passed": false,
-     "reward": 0.1286,
+     "reward": 0.0857,
      "failed_rows": [
       "design_verdicts",
       "checker_verdicts",
@@ -5766,7 +5773,7 @@
      "name": "all_violating",
      "target_row": "design_verdicts",
      "passed": false,
-     "reward": 0.2619,
+     "reward": 0.2857,
      "failed_rows": [
       "design_verdicts",
       "checker_verdicts",
@@ -5780,7 +5787,7 @@
      "name": "trust_the_checker",
      "target_row": "design_verdicts",
      "passed": false,
-     "reward": 0.1429,
+     "reward": 0.1857,
      "failed_rows": [
       "design_verdicts",
       "checker_verdicts",
@@ -5908,7 +5915,7 @@
      "name": "all_violating",
      "target_row": "design_verdicts",
      "passed": false,
-     "reward": 0.2857,
+     "reward": 0.2952,
      "failed_rows": [
       "design_verdicts",
       "checker_verdicts",
