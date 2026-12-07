@@ -319,7 +319,7 @@ L = [f"# ScoreboardBench: status", "", CANARY, "",
      "| Model trials | `bench/runner/trial.py`: the agent loop runs on the organiser's machine and holds the key; every command runs in a sandbox container (`--network none`, no credential) on this machine or on a remote podman host. Cost from provider-reported tokens. A failed route falls through to the next and is never graded; a session without output tokens is an infrastructure fault. Tests: `bench/runner/trial_tests.py`. `run.py` runs dummy agents only and refuses any setup that needs a key. |",
      "| `bench/report/report.py` | Corrected per AUDIT_03 (labels, audit statement, unclassified records, attempts floor, open-book-only marking). Run on the dummy records (`bench/report/dummy_example/`, watermarked). |", "",
      "## 9. Known defects and limits", "",
-     "1. Three audits found the grader not fit; the fourth found it fit with nine corrections, all applied (Section 4a). A fifth audit of the corrected state is recorded in `bench/AUDIT_05.md` when it exists.",
+     "1. Three audits found the grader not fit; the fourth found it fit with nine corrections, all applied (Section 4a). The fifth found the corrected state not fit three times (`bench/AUDIT_05.md`, `AUDIT_05b.md`, `AUDIT_05c.md`: correction 4's rule, the hidden bundles, a symlinked submission, a lag leak, the grader's environment, then F5 classes given away by setup fields and by whole-instance composition). Each finding has a regression case (`bench/validation/audit05_corrections.py`, `bench/runner/trial_tests.py`, the F5 setup-leak oracle `bench/validation/f5_leak/`); its re-audit of the F5 generator is pending.",
      "2. No PWM escape or RTL-fault task and no repair task exists in the benchmark until Section 2's conditions are met.",
      f"3. {n_ob} of {nt} public instances are open-book in every split. The closed-book hidden split has {H['all']['instances']} instances in families F1 (PATTGEN, two windows), F2 and F5.",
      "4. The PATTGEN delayed-copy rule now requires all three outputs delayed; a partial delay is judged by the oracle. The PATTGEN oracle reports a late `pcl` and not a late `pda` (Section 4).",
@@ -329,7 +329,8 @@ L = [f"# ScoreboardBench: status", "", CANARY, "",
      "8. With the sandbox's first two layers off, a run can read the plusargs of later hidden configurations from the shell's input.",
      "9. The graders call simulators cached by other components and refuse to rebuild them.",
      "10. PATTGEN instances hold one pattern on channel 0; the replay environments are reduced; earlgrey PWM is replayed at clock ratio 1.",
-     "11. Every component, grader and audit was produced by AI agents under one lead.", "",
+     "11. Every component, grader and audit was produced by AI agents under one lead.",
+     "12. Earlgrey PWM has no audited false-alarm class, so every REJECT item of the two earlgrey PWM F5 templates is violating and its stored verdict answers its class; on those templates only the ACCEPT items test diagnosis.", "",
      "## 10. Requirements for a release", "", "`bench/ROADMAP.md`, Section 1. Next: a fifth independent audit of the corrected state; the PWM oracle owner's decisions of Section 4 for the suspended families.", ""]
 (BENCH / "STATUS.md").write_text("\n".join(L))
 print(f"written: public {nv}/{nt} validated ({n_ob} open-book only); hidden {H['all']['validated']}/{H['all']['instances']}; suspended {len(susp)}; must-fail controls passed {tot['n'] - tot['zero']}/{tot['n']}; required passed {sum(c['passed'] for c in preq)}/{len(preq)}")

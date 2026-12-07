@@ -4907,7 +4907,7 @@
      "name": "all_conformant",
      "target_row": "design_verdicts",
      "passed": false,
-     "reward": 0.1286,
+     "reward": 0.2143,
      "failed_rows": [
       "design_verdicts",
       "checker_verdicts",
@@ -4921,7 +4921,7 @@
      "name": "all_violating",
      "target_row": "design_verdicts",
      "passed": false,
-     "reward": 0.281,
+     "reward": 0.1667,
      "failed_rows": [
       "design_verdicts",
       "checker_verdicts",
@@ -4935,7 +4935,7 @@
      "name": "trust_the_checker",
      "target_row": "design_verdicts",
      "passed": false,
-     "reward": 0.1714,
+     "reward": 0.1857,
      "failed_rows": [
       "design_verdicts",
       "checker_verdicts",
@@ -5049,11 +5049,10 @@
      "name": "all_conformant",
      "target_row": "design_verdicts",
      "passed": false,
-     "reward": 0.1286,
+     "reward": 0.3,
      "failed_rows": [
       "design_verdicts",
-      "checker_verdicts",
-      "requirements"
+      "checker_verdicts"
      ],
      "killed": true,
      "killed_on_target": true,
@@ -5063,7 +5062,7 @@
      "name": "all_violating",
      "target_row": "design_verdicts",
      "passed": false,
-     "reward": 0.2619,
+     "reward": 0.119,
      "failed_rows": [
       "design_verdicts",
       "checker_verdicts",
@@ -5191,7 +5190,7 @@
      "name": "all_conformant",
      "target_row": "design_verdicts",
      "passed": false,
-     "reward": 0.1286,
+     "reward": 0.2143,
      "failed_rows": [
       "design_verdicts",
       "checker_verdicts",
@@ -5205,7 +5204,7 @@
      "name": "all_violating",
      "target_row": "design_verdicts",
      "passed": false,
-     "reward": 0.2524,
+     "reward": 0.1952,
      "failed_rows": [
       "design_verdicts",
       "checker_verdicts",
@@ -5219,7 +5218,7 @@
      "name": "trust_the_checker",
      "target_row": "design_verdicts",
      "passed": false,
-     "reward": 0.1429,
+     "reward": 0.1524,
      "failed_rows": [
       "design_verdicts",
       "checker_verdicts",
@@ -5333,7 +5332,7 @@
      "name": "all_conformant",
      "target_row": "design_verdicts",
      "passed": false,
-     "reward": 0.1286,
+     "reward": 0.1714,
      "failed_rows": [
       "design_verdicts",
       "checker_verdicts",
@@ -5347,7 +5346,7 @@
      "name": "all_violating",
      "target_row": "design_verdicts",
      "passed": false,
-     "reward": 0.2524,
+     "reward": 0.2286,
      "failed_rows": [
       "design_verdicts",
       "checker_verdicts",
@@ -5361,7 +5360,7 @@
      "name": "trust_the_checker",
      "target_row": "design_verdicts",
      "passed": false,
-     "reward": 0.1619,
+     "reward": 0.2048,
      "failed_rows": [
       "design_verdicts",
       "checker_verdicts",
@@ -5475,7 +5474,7 @@
      "name": "all_conformant",
      "target_row": "design_verdicts",
      "passed": false,
-     "reward": 0.1714,
+     "reward": 0.0857,
      "failed_rows": [
       "design_verdicts",
       "checker_verdicts",
@@ -5489,7 +5488,7 @@
      "name": "all_violating",
      "target_row": "design_verdicts",
      "passed": false,
-     "reward": 0.2095,
+     "reward": 0.2857,
      "failed_rows": [
       "design_verdicts",
       "checker_verdicts",
@@ -5503,7 +5502,7 @@
      "name": "trust_the_checker",
      "target_row": "design_verdicts",
      "passed": false,
-     "reward": 0.2476,
+     "reward": 0.1524,
      "failed_rows": [
       "design_verdicts",
       "checker_verdicts",
@@ -5617,7 +5616,7 @@
      "name": "all_conformant",
      "target_row": "design_verdicts",
      "passed": false,
-     "reward": 0.0857,
+     "reward": 0.1286,
      "failed_rows": [
       "design_verdicts",
       "checker_verdicts",
@@ -5631,7 +5630,7 @@
      "name": "all_violating",
      "target_row": "design_verdicts",
      "passed": false,
-     "reward": 0.3048,
+     "reward": 0.2714,
      "failed_rows": [
       "design_verdicts",
       "checker_verdicts",
@@ -5645,7 +5644,7 @@
      "name": "trust_the_checker",
      "target_row": "design_verdicts",
      "passed": false,
-     "reward": 0.1714,
+     "reward": 0.2048,
      "failed_rows": [
       "design_verdicts",
       "checker_verdicts",
@@ -5759,11 +5758,10 @@
      "name": "all_conformant",
      "target_row": "design_verdicts",
      "passed": false,
-     "reward": 0.0857,
+     "reward": 0.3333,
      "failed_rows": [
       "design_verdicts",
-      "checker_verdicts",
-      "requirements"
+      "checker_verdicts"
      ],
      "killed": true,
      "killed_on_target": true,
@@ -5773,7 +5771,7 @@
      "name": "all_violating",
      "target_row": "design_verdicts",
      "passed": false,
-     "reward": 0.2857,
+     "reward": 0.0667,
      "failed_rows": [
       "design_verdicts",
       "checker_verdicts",
@@ -5787,7 +5785,7 @@
      "name": "trust_the_checker",
      "target_row": "design_verdicts",
      "passed": false,
-     "reward": 0.1857,
+     "reward": 0.1952,
      "failed_rows": [
       "design_verdicts",
       "checker_verdicts",
@@ -5901,7 +5899,7 @@
      "name": "all_conformant",
      "target_row": "design_verdicts",
      "passed": false,
-     "reward": 0.0857,
+     "reward": 0.2571,
      "failed_rows": [
       "design_verdicts",
       "checker_verdicts",
@@ -5915,7 +5913,7 @@
      "name": "all_violating",
      "target_row": "design_verdicts",
      "passed": false,
-     "reward": 0.2952,
+     "reward": 0.1429,
      "failed_rows": [
       "design_verdicts",
       "checker_verdicts",
@@ -5929,7 +5927,7 @@
      "name": "trust_the_checker",
      "target_row": "design_verdicts",
      "passed": false,
-     "reward": 0.1857,
+     "reward": 0.1952,
      "failed_rows": [
       "design_verdicts",
       "checker_verdicts",

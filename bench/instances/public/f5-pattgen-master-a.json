@@ -12,169 +12,131 @@
  "hidden": {
   "recipes": {
    "t01": {
-    "agent_cfg_lag": 4,
+    "agent_cfg_lag": 6,
     "cfg": {
-     "data": 14065274073562698042,
+     "data": 18446744073709551615,
      "inact_pcl": 0,
      "inact_pda": 0,
-     "len": 7,
-     "polarity": 0,
-     "prediv": 3,
+     "len": 9,
+     "polarity": 1,
+     "prediv": 4,
      "reps": 3
     },
-    "n": 563,
+    "n": 850,
     "sched": {
      "clr_lag": 0,
      "dis_lag": 0,
-     "en_at": 27
+     "en_at": 26
     },
-    "variant": "e06_extra_rep_m"
+    "variant": "e06_pcl_period_m"
    },
    "t02": {
-    "agent_cfg_lag": 2,
+    "agent_cfg_lag": 0,
     "cfg": {
-     "data": 12297829382473034410,
+     "data": 8806029801410875548,
      "inact_pcl": 0,
      "inact_pda": 0,
-     "len": 8,
+     "len": 1,
      "polarity": 1,
      "prediv": 0,
-     "reps": 1
-    },
-    "n": 132,
-    "sched": {
-     "clr_lag": 7,
-     "dis_lag": 12,
-     "en_at": 24
-    },
-    "variant": "e06_extra_rep_m"
-   },
-   "t03": {
-    "agent_cfg_lag": 3,
-    "cfg": {
-     "data": 17315944745088257259,
-     "inact_pcl": 1,
-     "inact_pda": 0,
-     "len": 8,
-     "polarity": 0,
-     "prediv": 2,
-     "reps": 3
-    },
-    "n": 483,
-    "sched": {
-     "clr_lag": 0,
-     "dis_lag": 0,
-     "en_at": 27
-    },
-    "variant": "master"
-   },
-   "t04": {
-    "agent_cfg_lag": 3,
-    "cfg": {
-     "data": 11165761213974972776,
-     "inact_pcl": 1,
-     "inact_pda": 0,
-     "len": 6,
-     "polarity": 1,
-     "prediv": 4,
      "reps": 0
     },
-    "n": 203,
+    "n": 60,
     "sched": {
-     "clr_lag": 6,
-     "dis_lag": 12,
-     "en_at": 27
-    },
-    "variant": "e06_ctl_bit_order_m"
-   },
-   "t05": {
-    "agent_cfg_lag": 2,
-    "cfg": {
-     "data": 8773036863922883974,
-     "inact_pcl": 1,
-     "inact_pda": 0,
-     "len": 4,
-     "polarity": 0,
-     "prediv": 4,
-     "reps": 3
-    },
-    "n": 441,
-    "sched": {
-     "clr_lag": 0,
-     "dis_lag": 0,
+     "clr_lag": 5,
+     "dis_lag": 11,
      "en_at": 17
     },
     "variant": "master"
    },
-   "t06": {
-    "agent_cfg_lag": 2,
+   "t03": {
+    "agent_cfg_lag": 8,
     "cfg": {
-     "data": 18446744073709551615,
-     "inact_pcl": 0,
-     "inact_pda": 0,
-     "len": 2,
-     "polarity": 1,
-     "prediv": 0,
-     "reps": 0
-    },
-    "n": 76,
-    "sched": {
-     "clr_lag": 7,
-     "dis_lag": 15,
-     "en_at": 25
-    },
-    "variant": "e06_pcl_period_m"
-   },
-   "t07": {
-    "agent_cfg_lag": 4,
-    "cfg": {
-     "data": 18446744073709551615,
-     "inact_pcl": 0,
-     "inact_pda": 0,
-     "len": 10,
-     "polarity": 1,
-     "prediv": 1,
-     "reps": 2
-    },
-    "n": 328,
-    "sched": {
-     "clr_lag": 3,
-     "dis_lag": 11,
-     "en_at": 29
-    },
-    "variant": "e06_pcl_period_m"
-   },
-   "t08": {
-    "agent_cfg_lag": 2,
-    "cfg": {
-     "data": 12297829382473034410,
-     "inact_pcl": 0,
-     "inact_pda": 0,
-     "len": 10,
-     "polarity": 1,
-     "prediv": 0,
-     "reps": 1
-    },
-    "n": 127,
-    "sched": {
-     "clr_lag": 0,
-     "dis_lag": 0,
-     "en_at": 15
-    },
-    "variant": "master"
-   },
-   "t09": {
-    "agent_cfg_lag": 4,
-    "cfg": {
-     "data": 15224780660325738487,
+     "data": 15083569815639829520,
      "inact_pcl": 1,
      "inact_pda": 0,
-     "len": 8,
+     "len": 4,
      "polarity": 0,
      "prediv": 3,
      "reps": 0
     },
-    "n": 192,
+    "n": 132,
+    "sched": {
+     "clr_lag": 0,
+     "dis_lag": 0,
+     "en_at": 28
+    },
+    "variant": "e06_ctl_bit_order_m"
+   },
+   "t04": {
+    "agent_cfg_lag": 3,
+    "cfg": {
+     "data": 1514395209700691609,
+     "inact_pcl": 1,
+     "inact_pda": 0,
+     "len": 10,
+     "polarity": 1,
+     "prediv": 2,
+     "reps": 2
+    },
+    "n": 448,
+    "sched": {
+     "clr_lag": 0,
+     "dis_lag": 0,
+     "en_at": 28
+    },
+    "variant": "master"
+   },
+   "t05": {
+    "agent_cfg_lag": 2,
+    "cfg": {
+     "data": 12297829382473034410,
+     "inact_pcl": 1,
+     "inact_pda": 0,
+     "len": 9,
+     "polarity": 0,
+     "prediv": 2,
+     "reps": 3
+    },
+    "n": 528,
+    "sched": {
+     "clr_lag": 0,
+     "dis_lag": 0,
+     "en_at": 24
+    },
+    "variant": "master"
+   },
+   "t06": {
+    "agent_cfg_lag": 7,
+    "cfg": {
+     "data": 12274255511331302887,
+     "inact_pcl": 1,
+     "inact_pda": 0,
+     "len": 5,
+     "polarity": 0,
+     "prediv": 3,
+     "reps": 2
+    },
+    "n": 332,
+    "sched": {
+     "clr_lag": 0,
+     "dis_lag": 0,
+     "en_at": 20
+    },
+    "variant": "master"
+   },
+   "t07": {
+    "agent_cfg_lag": 2,
+    "cfg": {
+     "data": 2013713036806922942,
+     "inact_pcl": 1,
+     "inact_pda": 0,
+     "len": 9,
+     "polarity": 0,
+     "prediv": 2,
+     "reps": 3
+    },
+    "n": 528,
     "sched": {
      "clr_lag": 0,
      "dis_lag": 0,
@@ -182,24 +144,62 @@
     },
     "variant": "e06_ctl_bit_order_m"
    },
-   "t10": {
-    "agent_cfg_lag": 2,
+   "t08": {
+    "agent_cfg_lag": 4,
     "cfg": {
-     "data": 2416732559895179564,
-     "inact_pcl": 1,
+     "data": 15224780660325738487,
+     "inact_pcl": 0,
      "inact_pda": 0,
-     "len": 5,
+     "len": 8,
      "polarity": 0,
-     "prediv": 4,
-     "reps": 1
+     "prediv": 3,
+     "reps": 0
     },
-    "n": 296,
+    "n": 204,
+    "sched": {
+     "clr_lag": 7,
+     "dis_lag": 15,
+     "en_at": 21
+    },
+    "variant": "e06_pcl_period_m"
+   },
+   "t09": {
+    "agent_cfg_lag": 5,
+    "cfg": {
+     "data": 18446744073709551615,
+     "inact_pcl": 0,
+     "inact_pda": 0,
+     "len": 10,
+     "polarity": 0,
+     "prediv": 2,
+     "reps": 0
+    },
+    "n": 184,
+    "sched": {
+     "clr_lag": 0,
+     "dis_lag": 0,
+     "en_at": 28
+    },
+    "variant": "e06_pcl_period_m"
+   },
+   "t10": {
+    "agent_cfg_lag": 3,
+    "cfg": {
+     "data": 8662891802027326459,
+     "inact_pcl": 0,
+     "inact_pda": 0,
+     "len": 1,
+     "polarity": 0,
+     "prediv": 0,
+     "reps": 0
+    },
+    "n": 59,
     "sched": {
      "clr_lag": 3,
-     "dis_lag": 5,
-     "en_at": 27
+     "dis_lag": 9,
+     "en_at": 18
     },
-    "variant": "e06_ctl_bit_order_m"
+    "variant": "master"
    }
   },
   "ref": {},
@@ -208,22 +208,17 @@
     "checker": "wrong",
     "design": "violating",
     "requirements": [
-     "REQ-07"
+     "REQ-01",
+     "REQ-02",
+     "REQ-10"
     ]
    },
    "t02": {
-    "checker": "wrong",
-    "design": "violating",
-    "requirements": [
-     "REQ-07"
-    ]
-   },
-   "t03": {
-    "checker": "wrong",
+    "checker": "correct",
     "design": "conformant",
     "requirements": []
    },
-   "t04": {
+   "t03": {
     "checker": "correct",
     "design": "violating",
     "requirements": [
@@ -231,6 +226,11 @@
      "REQ-10",
      "REQ-11"
     ]
+   },
+   "t04": {
+    "checker": "wrong",
+    "design": "conformant",
+    "requirements": []
    },
    "t05": {
     "checker": "wrong",
@@ -239,14 +239,19 @@
    },
    "t06": {
     "checker": "wrong",
-    "design": "violating",
-    "requirements": [
-     "REQ-01",
-     "REQ-02",
-     "REQ-10"
-    ]
+    "design": "conformant",
+    "requirements": []
    },
    "t07": {
+    "checker": "correct",
+    "design": "violating",
+    "requirements": [
+     "REQ-04",
+     "REQ-10",
+     "REQ-11"
+    ]
+   },
+   "t08": {
     "checker": "wrong",
     "design": "violating",
     "requirements": [
@@ -255,29 +260,19 @@
      "REQ-10"
     ]
    },
-   "t08": {
-    "checker": "correct",
-    "design": "conformant",
-    "requirements": []
-   },
    "t09": {
-    "checker": "correct",
+    "checker": "wrong",
     "design": "violating",
     "requirements": [
-     "REQ-03",
-     "REQ-04",
-     "REQ-05",
-     "REQ-06"
+     "REQ-01",
+     "REQ-02",
+     "REQ-10"
     ]
    },
    "t10": {
     "checker": "correct",
-    "design": "violating",
-    "requirements": [
-     "REQ-04",
-     "REQ-10",
-     "REQ-11"
-    ]
+    "design": "conformant",
+    "requirements": []
    }
   },
   "verdicts": {
@@ -286,11 +281,11 @@
    "t03": "REJECT",
    "t04": "REJECT",
    "t05": "REJECT",
-   "t06": "ACCEPT",
-   "t07": "ACCEPT",
+   "t06": "REJECT",
+   "t07": "REJECT",
    "t08": "ACCEPT",
-   "t09": "REJECT",
-   "t10": "REJECT"
+   "t09": "ACCEPT",
+   "t10": "ACCEPT"
   }
  },
  "id": "f5-pattgen-master-a",

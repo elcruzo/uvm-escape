@@ -23,9 +23,9 @@
    "candidates": 56,
    "candidates_passed": 54,
    "reference_submissions": 54,
-   "invalid": 196,
+   "invalid": 195,
    "invalid_passed": 0,
-   "invalid_killed_on_target": 196,
+   "invalid_killed_on_target": 195,
    "infra_errors": 0,
    "candidate_rejections_by_row": {
     "scenario_valid": 2
@@ -55,9 +55,9 @@
    "candidates": 24,
    "candidates_passed": 24,
    "reference_submissions": 24,
-   "invalid": 64,
+   "invalid": 63,
    "invalid_passed": 0,
-   "invalid_killed_on_target": 64,
+   "invalid_killed_on_target": 63,
    "infra_errors": 0,
    "candidate_rejections_by_row": {},
    "false_accept_rate": 0.0,

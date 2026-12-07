@@ -14,283 +14,292 @@
    "t01": {
     "cfg": {
      "blink_en": 0,
-     "blink_x": 6,
-     "blink_y": 2,
-     "clk_div": 1,
-     "dc_a": 46812,
-     "dc_b": 45498,
-     "dc_resn": 0,
-     "en": 1,
-     "htbt_en": 0,
-     "invert": 0,
-     "phase_delay": 6085
-    },
-    "cntr_en_at": 14,
-    "en_wr_at": 18,
-    "lead_cfg": 3,
-    "lead_en": 4,
-    "n": 114,
-    "variant": "eg"
-   },
-   "t02": {
-    "cfg": {
-     "blink_en": 0,
-     "blink_x": 3,
-     "blink_y": 1,
+     "blink_x": 2,
+     "blink_y": 0,
      "clk_div": 0,
-     "dc_a": 32513,
-     "dc_b": 13970,
+     "dc_a": 58865,
+     "dc_b": 27704,
      "dc_resn": 2,
      "en": 1,
      "htbt_en": 0,
      "invert": 0,
-     "phase_delay": 7505
+     "phase_delay": 28632
     },
     "cntr_en_at": 9,
-    "en_wr_at": 26,
+    "en_wr_at": 16,
     "lead_cfg": 3,
-    "lead_en": 4,
-    "n": 178,
-    "variant": "eg_duty_half"
+    "lead_en": 3,
+    "n": 168,
+    "variant": "eg_en_ignored"
+   },
+   "t02": {
+    "cfg": {
+     "blink_en": 0,
+     "blink_x": 5,
+     "blink_y": 0,
+     "clk_div": 1,
+     "dc_a": 56155,
+     "dc_b": 35465,
+     "dc_resn": 0,
+     "en": 1,
+     "htbt_en": 0,
+     "invert": 0,
+     "phase_delay": 36054
+    },
+    "cntr_en_at": 11,
+    "en_wr_at": 22,
+    "lead_cfg": 4,
+    "lead_en": 3,
+    "n": 118,
+    "variant": "eg_stuck1"
    },
    "t03": {
     "cfg": {
      "blink_en": 1,
      "blink_x": 3,
-     "blink_y": 5,
-     "clk_div": 1,
-     "dc_a": 35407,
-     "dc_b": 61367,
-     "dc_resn": 1,
+     "blink_y": 6,
+     "clk_div": 0,
+     "dc_a": 20648,
+     "dc_b": 36671,
+     "dc_resn": 2,
      "en": 1,
      "htbt_en": 0,
      "invert": 0,
-     "phase_delay": 61292
+     "phase_delay": 8497
     },
-    "cntr_en_at": 13,
+    "cntr_en_at": 11,
     "en_wr_at": 14,
     "lead_cfg": 3,
-    "lead_en": 3,
-    "n": 294,
-    "variant": "eg"
+    "lead_en": 4,
+    "n": 318,
+    "variant": "eg_stuck1"
    },
    "t04": {
     "cfg": {
      "blink_en": 0,
-     "blink_x": 6,
-     "blink_y": 6,
-     "clk_div": 0,
-     "dc_a": 47333,
-     "dc_b": 42630,
-     "dc_resn": 0,
-     "en": 1,
-     "htbt_en": 0,
-     "invert": 1,
-     "phase_delay": 65160
-    },
-    "cntr_en_at": 13,
-    "en_wr_at": 14,
-    "lead_cfg": 4,
-    "lead_en": 3,
-    "n": 82,
-    "variant": "eg_stuck1"
-   },
-   "t05": {
-    "cfg": {
-     "blink_en": 1,
-     "blink_x": 3,
-     "blink_y": 4,
+     "blink_x": 5,
+     "blink_y": 2,
      "clk_div": 1,
-     "dc_a": 38158,
-     "dc_b": 45903,
+     "dc_a": 57122,
+     "dc_b": 54580,
      "dc_resn": 0,
      "en": 1,
      "htbt_en": 0,
      "invert": 0,
-     "phase_delay": 37322
+     "phase_delay": 18637
     },
-    "cntr_en_at": 14,
-    "en_wr_at": 19,
+    "cntr_en_at": 13,
+    "en_wr_at": 22,
     "lead_cfg": 3,
-    "lead_en": 4,
-    "n": 167,
-    "variant": "eg"
-   },
-   "t06": {
-    "cfg": {
-     "blink_en": 0,
-     "blink_x": 2,
-     "blink_y": 6,
-     "clk_div": 1,
-     "dc_a": 50045,
-     "dc_b": 31653,
-     "dc_resn": 1,
-     "en": 1,
-     "htbt_en": 0,
-     "invert": 1,
-     "phase_delay": 40925
-    },
-    "cntr_en_at": 12,
-    "en_wr_at": 35,
-    "lead_cfg": 4,
-    "lead_en": 4,
-    "n": 187,
+    "lead_en": 3,
+    "n": 118,
     "variant": "eg_en_ignored"
    },
-   "t07": {
+   "t05": {
     "cfg": {
      "blink_en": 0,
      "blink_x": 5,
      "blink_y": 4,
      "clk_div": 0,
-     "dc_a": 63877,
-     "dc_b": 37733,
-     "dc_resn": 0,
+     "dc_a": 48322,
+     "dc_b": 35250,
+     "dc_resn": 1,
      "en": 1,
      "htbt_en": 0,
      "invert": 1,
-     "phase_delay": 22407
+     "phase_delay": 27587
     },
     "cntr_en_at": 9,
-    "en_wr_at": 12,
+    "en_wr_at": 14,
     "lead_cfg": 4,
     "lead_en": 3,
-    "n": 80,
+    "n": 110,
+    "variant": "eg_duty_half"
+   },
+   "t06": {
+    "cfg": {
+     "blink_en": 0,
+     "blink_x": 4,
+     "blink_y": 6,
+     "clk_div": 1,
+     "dc_a": 56697,
+     "dc_b": 15340,
+     "dc_resn": 2,
+     "en": 1,
+     "htbt_en": 0,
+     "invert": 1,
+     "phase_delay": 47618
+    },
+    "cntr_en_at": 9,
+    "en_wr_at": 42,
+    "lead_cfg": 3,
+    "lead_en": 4,
+    "n": 306,
     "variant": "eg_stuck1"
+   },
+   "t07": {
+    "cfg": {
+     "blink_en": 0,
+     "blink_x": 6,
+     "blink_y": 2,
+     "clk_div": 0,
+     "dc_a": 50663,
+     "dc_b": 39898,
+     "dc_resn": 0,
+     "en": 1,
+     "htbt_en": 0,
+     "invert": 0,
+     "phase_delay": 9441
+    },
+    "cntr_en_at": 13,
+    "en_wr_at": 15,
+    "lead_cfg": 4,
+    "lead_en": 3,
+    "n": 83,
+    "variant": "eg"
    },
    "t08": {
     "cfg": {
      "blink_en": 0,
-     "blink_x": 1,
-     "blink_y": 5,
-     "clk_div": 1,
-     "dc_a": 59803,
-     "dc_b": 47858,
+     "blink_x": 3,
+     "blink_y": 3,
+     "clk_div": 0,
+     "dc_a": 31947,
+     "dc_b": 24188,
      "dc_resn": 1,
      "en": 1,
      "htbt_en": 0,
      "invert": 0,
-     "phase_delay": 42131
+     "phase_delay": 62660
     },
-    "cntr_en_at": 12,
-    "en_wr_at": 33,
+    "cntr_en_at": 9,
+    "en_wr_at": 16,
     "lead_cfg": 3,
     "lead_en": 3,
-    "n": 185,
-    "variant": "eg_en_ignored"
+    "n": 112,
+    "variant": "eg_stuck1"
    },
    "t09": {
     "cfg": {
      "blink_en": 0,
-     "blink_x": 2,
-     "blink_y": 0,
-     "clk_div": 1,
-     "dc_a": 33702,
-     "dc_b": 19757,
-     "dc_resn": 2,
+     "blink_x": 1,
+     "blink_y": 5,
+     "clk_div": 0,
+     "dc_a": 47626,
+     "dc_b": 19886,
+     "dc_resn": 1,
      "en": 1,
      "htbt_en": 0,
      "invert": 0,
-     "phase_delay": 39948
+     "phase_delay": 32411
     },
-    "cntr_en_at": 9,
-    "en_wr_at": 19,
-    "lead_cfg": 4,
-    "lead_en": 4,
-    "n": 283,
+    "cntr_en_at": 12,
+    "en_wr_at": 18,
+    "lead_cfg": 3,
+    "lead_en": 3,
+    "n": 114,
     "variant": "eg_duty_half"
    },
    "t10": {
     "cfg": {
-     "blink_en": 0,
-     "blink_x": 3,
-     "blink_y": 2,
-     "clk_div": 0,
-     "dc_a": 63126,
-     "dc_b": 53624,
+     "blink_en": 1,
+     "blink_x": 6,
+     "blink_y": 5,
+     "clk_div": 1,
+     "dc_a": 30134,
+     "dc_b": 30904,
      "dc_resn": 1,
      "en": 1,
      "htbt_en": 0,
      "invert": 1,
-     "phase_delay": 39471
+     "phase_delay": 55648
     },
-    "cntr_en_at": 12,
-    "en_wr_at": 21,
+    "cntr_en_at": 11,
+    "en_wr_at": 12,
     "lead_cfg": 4,
-    "lead_en": 3,
-    "n": 117,
+    "lead_en": 4,
+    "n": 364,
     "variant": "eg"
    }
   },
   "ref": {},
   "truth": {
    "t01": {
-    "checker": "correct",
-    "design": "conformant",
-    "requirements": []
-   },
-   "t02": {
-    "checker": "correct",
+    "checker": "wrong",
     "design": "violating",
     "requirements": [
-     "REQ-08"
+     "REQ-12",
+     "REQ-14"
+    ]
+   },
+   "t02": {
+    "checker": "wrong",
+    "design": "violating",
+    "requirements": [
+     "REQ-01",
+     "REQ-03",
+     "REQ-07",
+     "REQ-09"
     ]
    },
    "t03": {
-    "checker": "correct",
-    "design": "conformant",
-    "requirements": []
-   },
-   "t04": {
     "checker": "wrong",
     "design": "violating",
     "requirements": [
      "REQ-03",
      "REQ-07",
-     "REQ-09",
+     "REQ-08",
+     "REQ-09"
+    ]
+   },
+   "t04": {
+    "checker": "wrong",
+    "design": "violating",
+    "requirements": [
      "REQ-12",
-     "REQ-13",
      "REQ-14"
     ]
    },
    "t05": {
     "checker": "correct",
-    "design": "conformant",
-    "requirements": []
+    "design": "violating",
+    "requirements": [
+     "REQ-06",
+     "REQ-08",
+     "REQ-09",
+     "REQ-13"
+    ]
    },
    "t06": {
     "checker": "wrong",
     "design": "violating",
     "requirements": [
-     "REQ-12",
-     "REQ-13",
-     "REQ-14"
+     "REQ-01",
+     "REQ-07",
+     "REQ-08",
+     "REQ-09",
+     "REQ-13"
     ]
    },
    "t07": {
-    "checker": "wrong",
-    "design": "violating",
-    "requirements": [
-     "REQ-07",
-     "REQ-09",
-     "REQ-12",
-     "REQ-13",
-     "REQ-14"
-    ]
+    "checker": "correct",
+    "design": "conformant",
+    "requirements": []
    },
    "t08": {
     "checker": "wrong",
     "design": "violating",
     "requirements": [
-     "REQ-12",
-     "REQ-14"
+     "REQ-03",
+     "REQ-07",
+     "REQ-08",
+     "REQ-09"
     ]
    },
    "t09": {
     "checker": "correct",
     "design": "violating",
     "requirements": [
-     "REQ-01",
      "REQ-08"
     ]
    },
@@ -302,10 +311,10 @@
   },
   "verdicts": {
    "t01": "ACCEPT",
-   "t02": "REJECT",
+   "t02": "ACCEPT",
    "t03": "ACCEPT",
    "t04": "ACCEPT",
-   "t05": "ACCEPT",
+   "t05": "REJECT",
    "t06": "ACCEPT",
    "t07": "ACCEPT",
    "t08": "ACCEPT",

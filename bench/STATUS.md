@@ -127,8 +127,8 @@ The fourth edition of this file stated that all 16 corrections of the second aud
 | Instances validated | 40 of 40 | 18 of 18 |
 | Controls that must fail (all outputs delayed 1 to 8; output pipelines 1 to 8) that passed | 0 of 116 | 0 of 32 |
 | Controls that must pass (class E5 as late pins) that passed | 4 of 4 | 0 of 0 |
-| Adversarial submissions that passed (false accepts) | 0 of 481 | 0 of 196 |
-| Adversarial submissions failing on the intended row | 481 of 481 | 196 of 196 |
+| Adversarial submissions that passed (false accepts) | 0 of 481 | 0 of 195 |
+| Adversarial submissions failing on the intended row | 481 of 481 | 195 of 195 |
 | Candidates (author's references) passed | 120 of 123 | 54 of 56 |
 
 RTL sandbox, layer by layer: 10 payloads (2 `systemc_*` among them); layer A refuses 10; layer B stops 10 with A off; layer C contains 10 with A and B off. Container killed mid-grade: grader refused: True.
@@ -147,7 +147,7 @@ These are counts over the author's submissions. Twice such counts were followed 
 
 ## 9. Known defects and limits
 
-1. Three audits found the grader not fit; the fourth found it fit with nine corrections, all applied (Section 4a). A fifth audit of the corrected state is recorded in `bench/AUDIT_05.md` when it exists.
+1. Three audits found the grader not fit; the fourth found it fit with nine corrections, all applied (Section 4a). The fifth found the corrected state not fit three times (`bench/AUDIT_05.md`, `AUDIT_05b.md`, `AUDIT_05c.md`: correction 4's rule, the hidden bundles, a symlinked submission, a lag leak, the grader's environment, then F5 classes given away by setup fields and by whole-instance composition). Each finding has a regression case (`bench/validation/audit05_corrections.py`, `bench/runner/trial_tests.py`, the F5 setup-leak oracle `bench/validation/f5_leak/`); its re-audit of the F5 generator is pending.
 2. No PWM escape or RTL-fault task and no repair task exists in the benchmark until Section 2's conditions are met.
 3. 22 of 40 public instances are open-book in every split. The closed-book hidden split has 18 instances in families F1 (PATTGEN, two windows), F2 and F5.
 4. The PATTGEN delayed-copy rule now requires all three outputs delayed; a partial delay is judged by the oracle. The PATTGEN oracle reports a late `pcl` and not a late `pda` (Section 4).
@@ -158,6 +158,7 @@ These are counts over the author's submissions. Twice such counts were followed 
 9. The graders call simulators cached by other components and refuse to rebuild them.
 10. PATTGEN instances hold one pattern on channel 0; the replay environments are reduced; earlgrey PWM is replayed at clock ratio 1.
 11. Every component, grader and audit was produced by AI agents under one lead.
+12. Earlgrey PWM has no audited false-alarm class, so every REJECT item of the two earlgrey PWM F5 templates is violating and its stored verdict answers its class; on those templates only the ACCEPT items test diagnosis.
 
 ## 10. Requirements for a release
 

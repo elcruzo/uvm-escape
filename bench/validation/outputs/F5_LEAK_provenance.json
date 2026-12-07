@@ -1,0 +1,1 @@
+{"templates_sha256": "7a9e60adc81a270a4e93eaa9ea439e4382af575a167757abceffb49707bd3c46", "draws": 301, "mutants": {"m2e90318": "2e90318", "m8fc7a57": "8fc7a57"}, "image": "localhost/scoreboardbench-sandbox:20261123-amd64"}

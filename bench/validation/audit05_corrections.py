@@ -6,9 +6,10 @@ audit04_corrections.py; 3 and 5 are cases symlinked_submission and grader_enviro
 
 c2  Every hidden instance builds into a bundle (the bundler used to refuse all 18: their TASK.md equals the stored hidden
     brief), and no bundle holds a hidden file other than that brief.
-c4  No setup field, alone or paired, identifies the false alarms among an F5 instance's REJECT items, measured on fresh draws of
-    every F5 template (bench/AUDIT_05.md correction 4 and bench/AUDIT_05b.md: the lag, then inact_pcl with no disable on PATTGEN
-    and the enable lead on PWM master, each determined the class).
+c4  No setup-only learner beats the prior-only policy on any F5 template, by the F5 setup-leak oracle on fresh draws of this
+    tree's generator, and the oracle finds the leaks of the two earlier generators (bench/AUDIT_05.md correction 4,
+    bench/AUDIT_05b.md, bench/AUDIT_05c.md: the lag, then inact_pcl with no disable on PATTGEN and the enable lead on PWM master,
+    then the pass rate of whole instances). The earlier case here, a lookup table on REJECT items only, missed the last of these.
 """
 from __future__ import annotations
 import hashlib, json, pathlib, shutil, sys
@@ -44,48 +45,27 @@ def c2():
         shutil.rmtree(out, ignore_errors=True)
 
 
-def _features(ip, rc):
-    """The setup fields an F5 item shows the agent (its replay setup and the trace's header and schedule)."""
-    if ip == "pattgen":
-        c, s = rc["cfg"], rc["sched"]
-        return dict(inact_pcl=c["inact_pcl"], inact_pda=c["inact_pda"], polarity=c["polarity"], clear=s["clr_lag"] > 0, disable=s["dis_lag"] > 0,
-                    lag=rc.get("agent_cfg_lag", 0), lag_nonzero=rc.get("agent_cfg_lag", 0) > 0)
-    c = rc["cfg"]
-    return dict(mode="blink" if c["blink_en"] else "heartbeat" if c["htbt_en"] else "plain", dc_resn=c["dc_resn"], clk_div=c["clk_div"],
-                gap_bucket=min((rc["en_wr_at"] - rc["cntr_en_at"]) // 5, 6), lead_cfg=rc["lead_cfg"], lead_en=rc["lead_en"])
-
-
-def c4(draws=24):
-    """No setup field, alone or paired with another, tells the agent which REJECT item is a false alarm. Fresh draws of every F5
-    template with test seeds (never the hidden seed): the best one- or two-field lookup table is fitted on half the draws and its
-    accuracy on the other half's REJECT items must stay below 0.9 (a determining field gives 1.0, as the audit found: inact_pcl and
-    no disable on PATTGEN; the enable lead on PWM master)."""
-    import random, hashlib, itertools, templates as TP
-    for fam, ip, v, slug, make in [t for t in TP.templates() if t[0] == "F5"]:
-        rows = []
-        for d in range(draws):
-            inst = make(random.Random(int(hashlib.sha256(f"leaktest|{ip}|{v}|{slug}|{d}".encode()).hexdigest(), 16)), d + 1)
-            H = inst["hidden"]
-            for iid, rc in H["recipes"].items():
-                if H["verdicts"][iid] == "REJECT":
-                    tr = H["truth"][iid]
-                    rows.append((_features(ip, rc), tr["design"] == "conformant"))
-        if not any(y for _, y in rows):
-            check(f"c4 F5 {ip} {v} {slug}: no false alarm among its REJECT items (nothing to separate)", True, rejects=len(rows)); continue
-        half = len(rows) // 2
-        fit, test = rows[:half], rows[half:]
-        names = sorted(rows[0][0])
-        best = (0.0, None)
-        for combo in [(n,) for n in names] + list(itertools.combinations(names, 2)):
-            table = {}
-            for f, y in fit:
-                table.setdefault(tuple(f[n] for n in combo), []).append(y)
-            major = sum(y for _, y in fit) * 2 >= len(fit)
-            acc = sum((sum(table[k]) * 2 >= len(table[k]) if (k := tuple(f[n] for n in combo)) in table else major) == y for f, y in test) / len(test)
-            best = max(best, (acc, combo))
-        base = max(sum(y for _, y in test), len(test) - sum(y for _, y in test)) / len(test)
-        check(f"c4 F5 {ip} {v} {slug}: best setup-only table separates false alarms from violating REJECT items with accuracy < 0.9",
-              best[0] < 0.9, best_accuracy=round(best[0], 3), fields=best[1], majority_baseline=round(base, 3), reject_items=len(rows))
+def c4():
+    """The F5 setup-leak oracle (bench/validation/f5_leak, bench/AUDIT_05c.md) on the generator in this tree: its reports must be
+    of these templates.py bytes and every F5 template, the repository's generator must show no setup-only learner beating the
+    prior-only policy, and both mutant generators (the leaking ones of 2e90318 and 8fc7a57) must show a leak. The reports are
+    produced by f5_leak/run_tanuki.sh (simulations of fresh draws; too heavy to run here)."""
+    sys.path.insert(0, str(HERE / "f5_leak"))
+    import check as LK, templates as TP
+    out = HERE / "outputs"
+    prov = json.loads((out / "F5_LEAK_provenance.json").read_text())
+    sha = hashlib.sha256((BENCH / "gen/templates.py").read_bytes()).hexdigest()
+    check("c4 the leak reports are of this tree's bench/gen/templates.py", prov["templates_sha256"] == sha, report=prov["templates_sha256"][:12], tree=sha[:12])
+    want = {f"{ip}-{v}-{slug}" for fam, ip, v, slug, _ in TP.templates() if fam == "F5"}
+    for g, leak_expected in (("repo", False), ("m2e90318", True), ("m8fc7a57", True)):
+        rep = json.loads((out / f"F5_LEAK_{g}.json").read_text())
+        check(f"c4 {g}: the report covers every F5 template", set(rep) == want, missing=sorted(want - set(rep)), extra=sorted(set(rep) - want))
+        found = LK.leaks(rep)
+        check(f"c4 {g}: " + ("a setup-only learner beats chance (the mutant leaks, so the oracle can fail)" if leak_expected
+                             else "no setup-only learner beats chance on any F5 template"), bool(found) == leak_expected, leaks=[x[:3] for x in found[:6]])
+        if not leak_expected:
+            skew = LK.unbalanced(rep)
+            check(f"c4 {g}: each verdict's two classes are equally likely, as the generator states", not skew, unbalanced=[x[:3] for x in skew])
 
 
 def main():

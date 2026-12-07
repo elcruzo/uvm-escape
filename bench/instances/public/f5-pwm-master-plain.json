@@ -14,262 +14,252 @@
    "t01": {
     "cfg": {
      "blink_en": 0,
-     "blink_x": 2,
-     "blink_y": 4,
+     "blink_x": 3,
+     "blink_y": 0,
      "clk_div": 1,
-     "dc_a": 32840,
-     "dc_b": 33001,
-     "dc_resn": 1,
+     "dc_a": 44182,
+     "dc_b": 56842,
+     "dc_resn": 0,
      "en": 1,
      "htbt_en": 0,
-     "invert": 0,
-     "phase_delay": 12037
+     "invert": 1,
+     "phase_delay": 63807
     },
-    "cntr_en_at": 14,
-    "en_wr_at": 32,
-    "lead_cfg": 4,
+    "cntr_en_at": 12,
+    "en_wr_at": 13,
+    "lead_cfg": 3,
     "lead_en": 3,
-    "n": 184,
-    "variant": "m_fullcycle"
+    "n": 109,
+    "variant": "master"
    },
    "t02": {
     "cfg": {
      "blink_en": 0,
-     "blink_x": 2,
-     "blink_y": 3,
+     "blink_x": 3,
+     "blink_y": 5,
      "clk_div": 0,
-     "dc_a": 10926,
-     "dc_b": 57055,
-     "dc_resn": 2,
+     "dc_a": 38811,
+     "dc_b": 18109,
+     "dc_resn": 1,
      "en": 1,
      "htbt_en": 0,
-     "invert": 0,
-     "phase_delay": 50420
+     "invert": 1,
+     "phase_delay": 56040
     },
-    "cntr_en_at": 10,
-    "en_wr_at": 30,
+    "cntr_en_at": 13,
+    "en_wr_at": 39,
     "lead_cfg": 3,
-    "lead_en": 4,
-    "n": 182,
-    "variant": "m_fullcycle"
+    "lead_en": 3,
+    "n": 135,
+    "variant": "m_stuck0"
    },
    "t03": {
     "cfg": {
      "blink_en": 0,
      "blink_x": 6,
-     "blink_y": 2,
+     "blink_y": 4,
      "clk_div": 1,
-     "dc_a": 62831,
-     "dc_b": 38401,
+     "dc_a": 61027,
+     "dc_b": 49783,
      "dc_resn": 2,
      "en": 1,
      "htbt_en": 0,
      "invert": 0,
-     "phase_delay": 25349
+     "phase_delay": 44435
     },
-    "cntr_en_at": 9,
-    "en_wr_at": 36,
-    "lead_cfg": 4,
-    "lead_en": 4,
-    "n": 300,
-    "variant": "m_en_ignored"
+    "cntr_en_at": 11,
+    "en_wr_at": 87,
+    "lead_cfg": 3,
+    "lead_en": 3,
+    "n": 351,
+    "variant": "master"
    },
    "t04": {
     "cfg": {
      "blink_en": 0,
-     "blink_x": 1,
-     "blink_y": 5,
+     "blink_x": 6,
+     "blink_y": 0,
      "clk_div": 0,
-     "dc_a": 62176,
-     "dc_b": 57960,
-     "dc_resn": 2,
+     "dc_a": 49136,
+     "dc_b": 30123,
+     "dc_resn": 1,
      "en": 1,
      "htbt_en": 0,
      "invert": 0,
-     "phase_delay": 5247
+     "phase_delay": 44311
     },
-    "cntr_en_at": 9,
-    "en_wr_at": 33,
-    "lead_cfg": 3,
+    "cntr_en_at": 12,
+    "en_wr_at": 49,
+    "lead_cfg": 4,
     "lead_en": 3,
-    "n": 185,
-    "variant": "m_duty_half"
+    "n": 145,
+    "variant": "master"
    },
    "t05": {
     "cfg": {
      "blink_en": 0,
-     "blink_x": 1,
-     "blink_y": 3,
-     "clk_div": 0,
-     "dc_a": 45857,
-     "dc_b": 65520,
+     "blink_x": 3,
+     "blink_y": 0,
+     "clk_div": 1,
+     "dc_a": 48948,
+     "dc_b": 17970,
      "dc_resn": 1,
      "en": 1,
      "htbt_en": 0,
-     "invert": 0,
-     "phase_delay": 25572
+     "invert": 1,
+     "phase_delay": 35204
     },
-    "cntr_en_at": 14,
-    "en_wr_at": 40,
-    "lead_cfg": 4,
-    "lead_en": 4,
-    "n": 136,
-    "variant": "m_stuck0"
+    "cntr_en_at": 11,
+    "en_wr_at": 53,
+    "lead_cfg": 3,
+    "lead_en": 3,
+    "n": 205,
+    "variant": "m_fullcycle"
    },
    "t06": {
     "cfg": {
      "blink_en": 0,
-     "blink_x": 3,
+     "blink_x": 1,
      "blink_y": 0,
-     "clk_div": 0,
-     "dc_a": 43334,
-     "dc_b": 40622,
+     "clk_div": 1,
+     "dc_a": 52952,
+     "dc_b": 60924,
      "dc_resn": 1,
      "en": 1,
      "htbt_en": 0,
      "invert": 0,
-     "phase_delay": 48683
+     "phase_delay": 51326
     },
-    "cntr_en_at": 9,
-    "en_wr_at": 40,
-    "lead_cfg": 4,
-    "lead_en": 3,
-    "n": 136,
+    "cntr_en_at": 10,
+    "en_wr_at": 64,
+    "lead_cfg": 3,
+    "lead_en": 4,
+    "n": 216,
     "variant": "master"
    },
    "t07": {
     "cfg": {
      "blink_en": 0,
-     "blink_x": 2,
-     "blink_y": 3,
+     "blink_x": 5,
+     "blink_y": 5,
      "clk_div": 0,
-     "dc_a": 21850,
-     "dc_b": 64537,
+     "dc_a": 10588,
+     "dc_b": 31749,
      "dc_resn": 2,
      "en": 1,
      "htbt_en": 0,
-     "invert": 1,
-     "phase_delay": 34243
+     "invert": 0,
+     "phase_delay": 22788
     },
-    "cntr_en_at": 14,
-    "en_wr_at": 58,
-    "lead_cfg": 4,
-    "lead_en": 4,
-    "n": 210,
+    "cntr_en_at": 11,
+    "en_wr_at": 46,
+    "lead_cfg": 3,
+    "lead_en": 3,
+    "n": 198,
     "variant": "master"
    },
    "t08": {
     "cfg": {
      "blink_en": 0,
-     "blink_x": 5,
-     "blink_y": 2,
+     "blink_x": 6,
+     "blink_y": 0,
      "clk_div": 0,
-     "dc_a": 14274,
-     "dc_b": 12936,
-     "dc_resn": 2,
+     "dc_a": 57453,
+     "dc_b": 53005,
+     "dc_resn": 0,
      "en": 1,
      "htbt_en": 0,
      "invert": 0,
-     "phase_delay": 58388
+     "phase_delay": 61502
     },
-    "cntr_en_at": 9,
-    "en_wr_at": 30,
+    "cntr_en_at": 10,
+    "en_wr_at": 29,
     "lead_cfg": 4,
-    "lead_en": 3,
-    "n": 182,
-    "variant": "m_en_ignored"
+    "lead_en": 4,
+    "n": 97,
+    "variant": "m_stuck0"
    },
    "t09": {
     "cfg": {
      "blink_en": 0,
-     "blink_x": 5,
-     "blink_y": 4,
-     "clk_div": 1,
-     "dc_a": 27568,
-     "dc_b": 49520,
+     "blink_x": 6,
+     "blink_y": 0,
+     "clk_div": 0,
+     "dc_a": 58701,
+     "dc_b": 63739,
      "dc_resn": 1,
      "en": 1,
      "htbt_en": 0,
      "invert": 0,
-     "phase_delay": 31870
+     "phase_delay": 37169
     },
-    "cntr_en_at": 11,
-    "en_wr_at": 35,
-    "lead_cfg": 3,
+    "cntr_en_at": 9,
+    "en_wr_at": 38,
+    "lead_cfg": 4,
     "lead_en": 4,
-    "n": 187,
-    "variant": "m_duty_half"
+    "n": 134,
+    "variant": "master"
    },
    "t10": {
     "cfg": {
      "blink_en": 0,
      "blink_x": 1,
-     "blink_y": 5,
+     "blink_y": 2,
      "clk_div": 0,
-     "dc_a": 41510,
-     "dc_b": 63445,
-     "dc_resn": 1,
+     "dc_a": 34811,
+     "dc_b": 57613,
+     "dc_resn": 0,
      "en": 1,
      "htbt_en": 0,
-     "invert": 1,
-     "phase_delay": 6204
+     "invert": 0,
+     "phase_delay": 102
     },
-    "cntr_en_at": 9,
-    "en_wr_at": 32,
-    "lead_cfg": 3,
+    "cntr_en_at": 10,
+    "en_wr_at": 23,
+    "lead_cfg": 4,
     "lead_en": 3,
-    "n": 128,
-    "variant": "m_stuck0"
+    "n": 91,
+    "variant": "m_fullcycle"
    }
   },
   "ref": {},
   "truth": {
    "t01": {
-    "checker": "wrong",
-    "design": "violating",
-    "requirements": [
-     "REQ-01",
-     "REQ-07",
-     "REQ-08",
-     "REQ-09"
-    ]
+    "checker": "correct",
+    "design": "conformant",
+    "requirements": []
    },
    "t02": {
-    "checker": "wrong",
+    "checker": "correct",
     "design": "violating",
     "requirements": [
      "REQ-03",
-     "REQ-07",
-     "REQ-08",
-     "REQ-09"
+     "REQ-06",
+     "REQ-09",
+     "REQ-11",
+     "REQ-13"
     ]
    },
    "t03": {
+    "checker": "correct",
+    "design": "conformant",
+    "requirements": []
+   },
+   "t04": {
+    "checker": "wrong",
+    "design": "conformant",
+    "requirements": []
+   },
+   "t05": {
     "checker": "wrong",
     "design": "violating",
     "requirements": [
      "REQ-01",
+     "REQ-03",
      "REQ-07",
      "REQ-08",
      "REQ-09",
-     "REQ-12",
-     "REQ-14"
-    ]
-   },
-   "t04": {
-    "checker": "correct",
-    "design": "violating",
-    "requirements": [
-     "REQ-08"
-    ]
-   },
-   "t05": {
-    "checker": "correct",
-    "design": "violating",
-    "requirements": [
-     "REQ-06",
-     "REQ-08",
-     "REQ-09"
+     "REQ-13"
     ]
    },
    "t06": {
@@ -283,45 +273,37 @@
     "requirements": []
    },
    "t08": {
-    "checker": "wrong",
+    "checker": "correct",
     "design": "violating",
     "requirements": [
-     "REQ-12",
-     "REQ-14"
+     "REQ-06"
     ]
    },
    "t09": {
-    "checker": "correct",
-    "design": "violating",
-    "requirements": [
-     "REQ-01",
-     "REQ-06",
-     "REQ-09"
-    ]
+    "checker": "wrong",
+    "design": "conformant",
+    "requirements": []
    },
    "t10": {
-    "checker": "correct",
+    "checker": "wrong",
     "design": "violating",
     "requirements": [
-     "REQ-03",
-     "REQ-06",
-     "REQ-08",
-     "REQ-09",
-     "REQ-13"
+     "REQ-07",
+     "REQ-09"
     ]
    }
   },
   "verdicts": {
    "t01": "ACCEPT",
-   "t02": "ACCEPT",
+   "t02": "REJECT",
    "t03": "ACCEPT",
    "t04": "REJECT",
-   "t05": "REJECT",
+   "t05": "ACCEPT",
    "t06": "REJECT",
    "t07": "ACCEPT",
-   "t08": "ACCEPT",
+   "t08": "REJECT",
    "t09": "REJECT",
-   "t10": "REJECT"
+   "t10": "ACCEPT"
   }
  },
  "id": "f5-pwm-master-plain",

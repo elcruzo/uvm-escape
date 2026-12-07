@@ -116,80 +116,110 @@
    "leaked_files": 0
   },
   {
-   "case": "c4 F5 pwm master plain: best setup-only table separates false alarms from violating REJECT items with accuracy < 0.9",
+   "case": "c4 the leak reports are of this tree's bench/gen/templates.py",
    "ok": true,
-   "best_accuracy": 0.817,
-   "fields": [
-    "dc_resn",
-    "gap_bucket"
-   ],
-   "majority_baseline": 0.8,
-   "reject_items": 120
+   "report": "7a9e60adc81a",
+   "tree": "7a9e60adc81a"
   },
   {
-   "case": "c4 F5 pwm master mixed: best setup-only table separates false alarms from violating REJECT items with accuracy < 0.9",
+   "case": "c4 repo: the report covers every F5 template",
    "ok": true,
-   "best_accuracy": 0.85,
-   "fields": [
-    "dc_resn",
-    "gap_bucket"
-   ],
-   "majority_baseline": 0.8,
-   "reject_items": 120
+   "missing": [],
+   "extra": []
   },
   {
-   "case": "c4 F5 pwm eg plain: no false alarm among its REJECT items (nothing to separate)",
+   "case": "c4 repo: no setup-only learner beats chance on any F5 template",
    "ok": true,
-   "rejects": 48
+   "leaks": []
   },
   {
-   "case": "c4 F5 pwm eg mixed: no false alarm among its REJECT items (nothing to separate)",
+   "case": "c4 repo: each verdict's two classes are equally likely, as the generator states",
    "ok": true,
-   "rejects": 48
+   "unbalanced": []
   },
   {
-   "case": "c4 F5 pattgen master a: best setup-only table separates false alarms from violating REJECT items with accuracy < 0.9",
+   "case": "c4 m2e90318: the report covers every F5 template",
    "ok": true,
-   "best_accuracy": 0.733,
-   "fields": [
-    "inact_pcl",
-    "polarity"
-   ],
-   "majority_baseline": 0.6,
-   "reject_items": 120
+   "missing": [],
+   "extra": []
   },
   {
-   "case": "c4 F5 pattgen master b: best setup-only table separates false alarms from violating REJECT items with accuracy < 0.9",
+   "case": "c4 m2e90318: a setup-only learner beats chance (the mutant leaks, so the oracle can fail)",
    "ok": true,
-   "best_accuracy": 0.617,
-   "fields": [
-    "lag",
-    "polarity"
-   ],
-   "majority_baseline": 0.6,
-   "reject_items": 120
+   "leaks": [
+    [
+     "pwm-master-mixed",
+     "hgb: instances all right",
+     2.5353012004565086e-172
+    ],
+    [
+     "pwm-master-mixed",
+     "rf: instances all right",
+     2.5353012004565086e-172
+    ],
+    [
+     "pwm-master-mixed",
+     "table: instances all right",
+     2.5353012004565086e-172
+    ],
+    [
+     "pattgen-master-b",
+     "hgb: REJECT items",
+     1.0000000000000061e-101
+    ],
+    [
+     "pattgen-master-b",
+     "rf: REJECT items",
+     1.0000000000000061e-101
+    ],
+    [
+     "pattgen-master-b",
+     "table: REJECT items",
+     1.0000000000000061e-101
+    ]
+   ]
   },
   {
-   "case": "c4 F5 pattgen eg a: best setup-only table separates false alarms from violating REJECT items with accuracy < 0.9",
+   "case": "c4 m8fc7a57: the report covers every F5 template",
    "ok": true,
-   "best_accuracy": 0.733,
-   "fields": [
-    "inact_pcl",
-    "polarity"
-   ],
-   "majority_baseline": 0.6,
-   "reject_items": 120
+   "missing": [],
+   "extra": []
   },
   {
-   "case": "c4 F5 pattgen eg b: best setup-only table separates false alarms from violating REJECT items with accuracy < 0.9",
+   "case": "c4 m8fc7a57: a setup-only learner beats chance (the mutant leaks, so the oracle can fail)",
    "ok": true,
-   "best_accuracy": 0.7,
-   "fields": [
-    "disable",
-    "polarity"
-   ],
-   "majority_baseline": 0.6,
-   "reject_items": 120
+   "leaks": [
+    [
+     "pwm-master-mixed",
+     "rf: instances all right",
+     4.7192850989925287e-82
+    ],
+    [
+     "pwm-master-mixed",
+     "hgb: instances all right",
+     3.8324164131079406e-73
+    ],
+    [
+     "pwm-master-mixed",
+     "hgb: ACCEPT items",
+     2.5353012004564742e-71
+    ],
+    [
+     "pwm-master-mixed",
+     "rf: ACCEPT items",
+     2.5353012004564742e-71
+    ],
+    [
+     "pwm-master-mixed",
+     "table: ACCEPT items",
+     2.5353012004564742e-71
+    ],
+    [
+     "pwm-master-mixed",
+     "table: instances all right",
+     3.1136305263846924e-52
+    ]
+   ]
   }
  ]
 }

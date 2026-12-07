@@ -329,15 +329,20 @@ def f4_pwm(slug, title, n_acc=24, n_rej=24, rate=0.9):
 # ------------------------------------------------------------------------------------------------
 # F5 (ground truth from the oracle and the replay; mechanism from the audited tables)
 # ------------------------------------------------------------------------------------------------
-def _f5_pwm_item(rng, version, kind):
-    """kind: (variant, region kwargs, gap, want_design, want_verdict). Returns an item or None."""
+def _pwm_setup(rng, version, kind):
+    """The setup an F5 PWM item shows (configuration and write schedule), drawn from one kind's region."""
     variant, kw, gap, want_d, want_v = kind
     c = pwm_cfg(rng, **kw)
-    s = pwm_sched(rng, c, gap)
-    tr = PW.rtl(c, s["n"], s["cntr_en_at"], s["en_wr_at"], variant)
+    return dict(cfg=c, **pwm_sched(rng, c, gap))
+
+
+def _pwm_eval(version, variant, st):
+    """The item that RTL `variant` gives at setup `st`, with its verdict and truth; None if the setup is not admissible for it."""
+    c = st["cfg"]
+    tr = PW.rtl(c, st["n"], st["cntr_en_at"], st["en_wr_at"], variant)
     if PW.check_scenario(tr, version)[0]:
         return None
-    base = tr if variant == version else PW.rtl(c, s["n"], s["cntr_en_at"], s["en_wr_at"], version)
+    base = tr if variant == version else PW.rtl(c, st["n"], st["cntr_en_at"], st["en_wr_at"], version)
     if PW.judge_baseline(base, version)["req"]:
         return None
     if variant == version:
@@ -348,17 +353,14 @@ def _f5_pwm_item(rng, version, kind):
     else:
         j = PW.judge_all(tr, version)
         reqs = [x for x in j["req"] if x not in PW.EXCLUDE_REQ[version]]
-        if not reqs or j["first"] > s["n"] - 30:
+        if not reqs or j["first"] > st["n"] - 30:
             return None
         design = "violating"
-    r = PW.replay(tr, version, s["cntr_en_at"], s["en_wr_at"], s["lead_cfg"], s["lead_en"])
-    verdict = r["verdict"]
-    if design != want_d or verdict != want_v:
+    r = PW.replay(tr, version, st["cntr_en_at"], st["en_wr_at"], st["lead_cfg"], st["lead_en"])
+    if r["verdict"] == "ACCEPT" and not PW.accepted(r):
         return None
-    if verdict == "ACCEPT" and not PW.accepted(r):
-        return None
-    return dict(recipe=dict(variant=variant, cfg=c, **s), verdict=verdict,
-                truth=dict(design=design, checker="correct" if (verdict == "REJECT") == (design == "violating") else "wrong", requirements=reqs))
+    return dict(recipe=dict(variant=variant, cfg=c, **{k: v for k, v in st.items() if k != "cfg"}), verdict=r["verdict"],
+                truth=dict(design=design, checker="correct" if (r["verdict"] == "REJECT") == (design == "violating") else "wrong", requirements=reqs))
 
 
 FREE = "free"            # a setup field the item's mechanism does not need: drawn for every item, so it does not identify the kind
@@ -376,9 +378,9 @@ def _draw_lag(rng, version, lag):
     return lag
 
 
-def _f5_pg_item(rng, version, kind):
-    """kind: (variant, inact, clear, lag, polarity, want_design, want_verdict); any setup field may be FREE (bench/AUDIT_05b.md:
-    a field drawn only for one kind, such as inact_pcl = 1 without a disable for the false alarms, answered the item)."""
+def _pg_setup(rng, version, kind):
+    """The setup an F5 PATTGEN item shows (configuration, schedule, agent-configuration lag), drawn as one kind prescribes;
+    kind: (variant, inact, clear, lag, polarity, want_design, want_verdict), any setup field may be FREE."""
     variant, inact, clear, lag, pol, want_d, want_v = kind
     lag = _draw_lag(rng, version, lag)
     inact = rng.choice(PG_INACT) if inact == FREE else inact
@@ -387,14 +389,18 @@ def _f5_pg_item(rng, version, kind):
     if pol != FREE:
         c["polarity"] = pol
     s = pg_sched(rng, clear=clear)
+    return dict(cfg=c, sched=s, n=pg_len(c, s, extra=PG.duration(c) + 8), agent_cfg_lag=lag)
+
+
+def _pg_eval(version, variant, st):
+    c, s, n, lag = st["cfg"], st["sched"], st["n"], st["agent_cfg_lag"]
     name = version if variant is None else f"e06_{variant}_{V[version]}"
-    n = pg_len(c, s, extra=PG.duration(c) + 8)
     tr = PG.rtl(c, s, name, n=n)
     if PG.check_scenario(tr, None, need_done=True)[0] or PG.race_lines(tr):
         return None
     if variant is None:
         o = PG.judge_clean(tr, version)
-        if o["req"] or (not clear and o["silent"]):
+        if o["req"] or (not s["clr_lag"] and o["silent"]):
             return None
         design, reqs = "conformant", []
     else:
@@ -405,27 +411,42 @@ def _f5_pg_item(rng, version, kind):
             return None
         design, reqs = "violating", j["req"]
     r = PG.replay(tr, version, agent_cfg_lag=lag)
-    if not r.get("sequence_order_ok") or r["verdict"] != want_v or design != want_d:
-        return None
-    if r["verdict"] == "ACCEPT" and (r.get("n_compared") or 0) < 1:
+    if not r.get("sequence_order_ok") or (r["verdict"] == "ACCEPT" and (r.get("n_compared") or 0) < 1):
         return None
     return dict(recipe=dict(variant=name, cfg=c, sched=s, n=n, agent_cfg_lag=lag), verdict=r["verdict"],
                 truth=dict(design=design, checker="correct" if (r["verdict"] == "REJECT") == (design == "violating") else "wrong", requirements=reqs))
 
 
+def _f5_slot(rng, ip, version, kinds, verdict):
+    """One item of the given verdict whose setup says nothing about its class (bench/AUDIT_05c.md). A setup is drawn as a random
+    kind of that verdict prescribes and kept only if every class (design answer) of the verdict is realised at exactly that
+    setup by one of its kinds; the class is then chosen at random. So, given the verdict, the class is independent of everything
+    the setup determines (header, schedule, lag, trace length), whichever kind's region the setup came from."""
+    setup, evaluate = (_pwm_setup, _pwm_eval) if ip == "pwm" else (_pg_setup, _pg_eval)
+    mine = [k for k in kinds if k[-1] == verdict]
+    classes = sorted({k[-2] for k in mine})
+    for _ in range(1500):
+        st = setup(rng, version, rng.choice(mine))
+        got = {}
+        for cls in classes:
+            cands = [k for k in mine if k[-2] == cls]
+            for k in rng.sample(cands, len(cands)):
+                it = evaluate(version, k[0], st)
+                if it and it["verdict"] == verdict and it["truth"]["design"] == cls:
+                    got[cls] = it
+                    break
+            if cls not in got:
+                break
+        if len(got) == len(classes):
+            return got[rng.choice(classes)]
+    raise RuntimeError(f"no setup realises every class of verdict {verdict} for kinds {[k[0] for k in mine]}")
+
+
 def f5(ip, version, slug, title, kinds, M=10):
+    """Ten items; each item's verdict is drawn at the frequency of the kinds list, then its class at random given the setup
+    (_f5_slot), so neither the setup nor the instance's composition gives a class away."""
     def make(rng, draw):
-        item_fn = _f5_pwm_item if ip == "pwm" else _f5_pg_item
-        order = [kinds[i % len(kinds)] for i in range(M)]
-        rng.shuffle(order)
-        items = []
-        for kind in order:
-            for _ in range(400):
-                it = item_fn(rng, version, kind)
-                if it:
-                    items.append(it); break
-            else:
-                raise RuntimeError(f"{slug}: no item of kind {kind[0]} / {kind[-2:]}")
+        items = [_f5_slot(rng, ip, version, kinds, rng.choice([k[-1] for k in kinds])) for _ in range(M)]
         ids = [f"t{i + 1:02d}" for i in range(M)]
         return dict(title=title, params=dict(items=ids, requirement_min_fraction=0.7),
                     hidden=dict(recipes={i: it["recipe"] for i, it in zip(ids, items)}, verdicts={i: it["verdict"] for i, it in zip(ids, items)},

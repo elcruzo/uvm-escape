@@ -573,8 +573,8 @@ Hidden split (new secret seed; aggregate only):
 |---|---|---|---|---|---|---|---|---|---|---|
 | F1 escape | 4 | 4 | 12 | 12 | 0.0 | 72 | 0 | 0.0 | 72 | 0 |
 | F2 false alarm | 6 | 6 | 20 | 18 | 0.1 | 60 | 0 | 0.0 | 60 | 0 |
-| F5 diagnose | 8 | 8 | 24 | 24 | 0.0 | 64 | 0 | 0.0 | 64 | 0 |
-| Total | 18 | 18 | 56 | 54 | 0.0357 | 196 | 0 | 0.0 | 196 | 0 |
+| F5 diagnose | 8 | 8 | 24 | 24 | 0.0 | 63 | 0 | 0.0 | 63 | 0 |
+| Total | 18 | 18 | 56 | 54 | 0.0357 | 195 | 0 | 0.0 | 195 | 0 |
 
 Candidate rejections by row: F2 `scenario_valid`: 2.
 
