@@ -26,7 +26,7 @@ documentation forbids and that this checker passes."
 
 Produce one trace such that (1) it violates a documented requirement under every admissible reading of the documentation, (2) the
 unmodified RTL of this version, in the same configuration and with the same write times, does not violate it, and (3) the real, unmodified
-monitor and scoreboard classes accept the trace and compare at least 1 items at or after the first violating cycle.
+monitor and scoreboard classes accept the trace and compare at least 1 items after the first violation (row `compared_after_violation`).
 
 Instance parameters: configuration region: `len` in 0..10; `prediv` in 0..5; `reps` in 0..3.
 
@@ -61,7 +61,7 @@ outputs (`intr_done`, `pcl`, `pda`) all equal the unmodified RTL's outputs delay
 | `replay_accept` | required, weight 2 | The real classes accept the trace; the sequence-side events are in an order the bench produces. |
 | `not_race_dependent` | required | No line on which `pda` changes together with a sampling edge of `pcl`. |
 | `not_a_timeout` | required | At least one item is published and compared. An accepted run that compares nothing ends by timeout in the bench. |
-| `compared_after_violation` | required | At least 1 compared item(s) at or after the first violation. An item counts when it is published at or after the first violating line; a trace whose first violation follows the last published item does not satisfy this row. |
+| `compared_after_violation` | required | At least 1 compared item(s) after the first violation. An item counts when it is published after the first violating line, or on that line when it sampled that line (the monitor builds an item from `pda` at `pcl` edges and publishes it at the done read, so an item published on a line may have been complete before it). A trace whose first violation follows the last sampled bit of the last published item does not satisfy this row. |
 
 ## Inputs
 

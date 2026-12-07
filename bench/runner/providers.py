@@ -1,0 +1,263 @@
+"""Model providers for the ScoreboardBench trial loop. They run on the organiser's machine; the key never leaves it.
+
+One interface: `Provider.turn(system, history, tools) -> Turn`, where `history` is this module's own message list
+(user text, assistant turns as returned, tool results) and each adapter converts it to its API. Assistant turns keep the
+provider's raw content (thinking blocks, reasoning items, thought signatures), because every API here requires it back
+verbatim on the next request.
+
+Errors are classified once, here: `ProviderError.kind` is one of auth, credit, rate_limit, overloaded, server,
+transport, context (the conversation exceeds the model's window), bad_request. The loop retries the transient kinds and
+never treats any of them as an answer (Carry v0.1 graded a revoked key and an exhausted quota as answers).
+
+Standard library only (urllib); TLS roots from /etc/ssl/cert.pem because this interpreter ships without a CA bundle.
+"""
+from __future__ import annotations
+
+import json
+import re
+import ssl
+import time
+import urllib.error
+import urllib.request
+from dataclasses import dataclass, field
+
+TLS = ssl.create_default_context(cafile="/etc/ssl/cert.pem")
+KEY_ECHO = re.compile(r"\b(?:sk-|nvapi-|gsk_|fw_)[-\w*]{6,}|\b(?:AIza|AKIA|ABSK)[-\w*]{6,}")
+TRANSIENT = ("rate_limit", "overloaded", "server", "transport")
+
+
+class ProviderError(Exception):
+    def __init__(self, kind: str, status: int | None, message: str):
+        super().__init__(f"{kind} (HTTP {status}): {message}")
+        self.kind, self.status, self.message = kind, status, redact(message)
+
+
+def redact(text: str | None) -> str:
+    return KEY_ECHO.sub("<key redacted>", text or "")[:600]
+
+
+@dataclass
+class ToolCall:
+    id: str
+    name: str
+    args: dict
+
+
+@dataclass
+class Turn:
+    text: str
+    calls: list[ToolCall]
+    usage: dict            # input, cached_input, cache_write, output, reasoning (tokens; None when not reported)
+    stop: str
+    raw: object = None     # provider-native assistant content, sent back verbatim
+    model: str | None = None
+
+
+@dataclass
+class Tool:
+    name: str
+    description: str
+    schema: dict
+
+
+@dataclass
+class Provider:
+    name: str
+    model: str
+    key: str = field(repr=False, default="")
+    base_url: str = ""
+    reasoning: str | None = None
+    max_output: int = 32000
+    timeout_s: int = 600
+
+    def turn(self, system: str, history: list, tools: list[Tool]) -> Turn:
+        raise NotImplementedError
+
+
+def _post(url: str, headers: dict, body: dict, timeout: int):
+    req = urllib.request.Request(url, data=json.dumps(body).encode(), method="POST",
+                                 headers={"content-type": "application/json", **headers})
+    try:
+        with urllib.request.urlopen(req, timeout=timeout, context=TLS) as r:
+            return r.status, json.loads(r.read() or b"{}")
+    except urllib.error.HTTPError as e:
+        raw = e.read()
+        try:
+            payload = json.loads(raw)
+        except ValueError:
+            payload = {"raw": raw[:800].decode(errors="replace")}
+        raise classify(e.code, payload) from None
+    except (urllib.error.URLError, TimeoutError, ConnectionError, OSError) as e:
+        raise ProviderError("transport", None, str(e)) from None
+
+
+def _message(payload) -> str:
+    err = payload.get("error") if isinstance(payload, dict) else None
+    if isinstance(err, dict):
+        return str(err.get("message") or err.get("type") or err)
+    return str(err or payload.get("detail") or payload.get("message") or payload.get("raw") or payload)
+
+
+CONTEXT = re.compile(r"context (length|window)|too many tokens|prompt is too long|maximum context|input exceeds|exceeds the (model's )?(context|maximum)", re.I)
+CREDIT = re.compile(r"credit|quota|billing|balance|insufficient_funds|payment", re.I)
+
+
+def classify(status: int, payload) -> ProviderError:
+    msg = _message(payload)
+    if status in (401, 403):
+        return ProviderError("credit" if CREDIT.search(msg) else "auth", status, msg)
+    if status == 402 or (status in (400, 429) and CREDIT.search(msg) and not CONTEXT.search(msg)):
+        return ProviderError("credit", status, msg)
+    if status == 429:
+        return ProviderError("rate_limit", status, msg)
+    if status in (529, 503) or "overloaded" in msg.lower():
+        return ProviderError("overloaded", status, msg)
+    if status >= 500:
+        return ProviderError("server", status, msg)
+    if status in (400, 413) and CONTEXT.search(msg):
+        return ProviderError("context", status, msg)
+    return ProviderError("bad_request", status, msg)
+
+
+# ---- Anthropic Messages ------------------------------------------------------------------------------------------
+class Anthropic(Provider):
+    def turn(self, system, history, tools):
+        msgs = []
+        for h in history:
+            if h["role"] == "user":
+                msgs.append({"role": "user", "content": [{"type": "text", "text": h["text"]}]})
+            elif h["role"] == "assistant":
+                msgs.append({"role": "assistant", "content": h["raw"]})
+            else:
+                msgs.append({"role": "user", "content": [{"type": "tool_result", "tool_use_id": r["id"], "content": r["output"],
+                                                          "is_error": bool(r.get("error"))} for r in h["results"]]})
+        # prompt caching: the system prompt and the newest message carry a breakpoint, so each turn reads the prefix
+        if msgs:
+            msgs[-1]["content"][-1]["cache_control"] = {"type": "ephemeral"}
+        body = {"model": self.model, "max_tokens": self.max_output, "system": [{"type": "text", "text": system, "cache_control": {"type": "ephemeral"}}],
+                "messages": msgs, "tools": [{"name": t.name, "description": t.description, "input_schema": t.schema} for t in tools]}
+        if self.reasoning:
+            body["thinking"] = {"type": "enabled", "budget_tokens": int(self.reasoning)}
+        _, p = _post((self.base_url or "https://api.anthropic.com") + "/v1/messages",
+                     {"x-api-key": self.key, "anthropic-version": "2023-06-01"}, body, self.timeout_s)
+        content = p.get("content") or []
+        u = p.get("usage") or {}
+        return Turn(text="".join(b.get("text", "") for b in content if b.get("type") == "text"),
+                    calls=[ToolCall(b["id"], b["name"], b.get("input") or {}) for b in content if b.get("type") == "tool_use"],
+                    usage=dict(input=u.get("input_tokens"), cached_input=u.get("cache_read_input_tokens"), cache_write=u.get("cache_creation_input_tokens"),
+                               output=u.get("output_tokens"), reasoning=(u.get("output_tokens_details") or {}).get("thinking_tokens")),
+                    stop=str(p.get("stop_reason")), raw=content, model=p.get("model"))
+
+
+# ---- OpenAI Responses (stateless: store=false, encrypted reasoning passed back) -------------------------------------
+class OpenAIResponses(Provider):
+    def turn(self, system, history, tools):
+        items = []
+        for h in history:
+            if h["role"] == "user":
+                items.append({"role": "user", "content": [{"type": "input_text", "text": h["text"]}]})
+            elif h["role"] == "assistant":
+                items.extend(h["raw"])
+            else:
+                items.extend({"type": "function_call_output", "call_id": r["id"], "output": r["output"]} for r in h["results"])
+        body = {"model": self.model, "instructions": system, "input": items, "store": False, "include": ["reasoning.encrypted_content"],
+                "max_output_tokens": self.max_output, "tools": [{"type": "function", "name": t.name, "description": t.description,
+                                                                  "parameters": t.schema, "strict": False} for t in tools]}
+        if self.reasoning:
+            body["reasoning"] = {"effort": self.reasoning}
+        _, p = _post((self.base_url or "https://api.openai.com") + "/v1/responses", {"authorization": f"Bearer {self.key}"}, body, self.timeout_s)
+        out = p.get("output") or []
+        u = p.get("usage") or {}
+        calls = []
+        for o in out:
+            if o.get("type") == "function_call":
+                try:
+                    args = json.loads(o.get("arguments") or "{}")
+                except ValueError:
+                    args = {"_unparsed_arguments": o.get("arguments")}
+                calls.append(ToolCall(o["call_id"], o["name"], args))
+        keep = [o for o in out if o.get("type") in ("reasoning", "message", "function_call")]
+        return Turn(text="".join(c.get("text", "") for o in out if o.get("type") == "message" for c in o.get("content", []) if c.get("type") == "output_text"),
+                    calls=calls, usage=dict(input=u.get("input_tokens"), cached_input=(u.get("input_tokens_details") or {}).get("cached_tokens"), cache_write=None,
+                                            output=u.get("output_tokens"), reasoning=(u.get("output_tokens_details") or {}).get("reasoning_tokens")),
+                    stop=str(p.get("status")) + ("/" + str((p.get("incomplete_details") or {}).get("reason")) if p.get("incomplete_details") else ""),
+                    raw=keep, model=p.get("model"))
+
+
+# ---- Google Gemini generateContent ---------------------------------------------------------------------------------
+class Gemini(Provider):
+    def turn(self, system, history, tools):
+        contents = []
+        for h in history:
+            if h["role"] == "user":
+                contents.append({"role": "user", "parts": [{"text": h["text"]}]})
+            elif h["role"] == "assistant":
+                contents.append({"role": "model", "parts": h["raw"]})
+            else:
+                contents.append({"role": "user", "parts": [{"functionResponse": {"name": r["name"], "id": r["id"], "response": {"output": r["output"]}}}
+                                                           for r in h["results"]]})
+        body = {"systemInstruction": {"parts": [{"text": system}]}, "contents": contents,
+                "tools": [{"functionDeclarations": [{"name": t.name, "description": t.description, "parameters": t.schema} for t in tools]}],
+                "generationConfig": {"maxOutputTokens": self.max_output}}
+        if self.reasoning:
+            body["generationConfig"]["thinkingConfig"] = {"thinkingLevel": self.reasoning}
+        _, p = _post((self.base_url or "https://generativelanguage.googleapis.com") + f"/v1beta/models/{self.model}:generateContent",
+                     {"x-goog-api-key": self.key}, body, self.timeout_s)
+        cand = (p.get("candidates") or [{}])[0]
+        parts = (cand.get("content") or {}).get("parts") or []
+        u = p.get("usageMetadata") or {}
+        calls = [ToolCall(pt["functionCall"].get("id") or f"g{i}", pt["functionCall"]["name"], pt["functionCall"].get("args") or {})
+                 for i, pt in enumerate(parts) if "functionCall" in pt]
+        return Turn(text="".join(pt.get("text", "") for pt in parts if not pt.get("thought") and "text" in pt), calls=calls,
+                    usage=dict(input=u.get("promptTokenCount"), cached_input=u.get("cachedContentTokenCount"), cache_write=None,
+                               output=(u.get("candidatesTokenCount") or 0) + (u.get("thoughtsTokenCount") or 0) if u else None,
+                               reasoning=u.get("thoughtsTokenCount")),
+                    stop=str(cand.get("finishReason")), raw=parts, model=p.get("modelVersion"))
+
+
+# ---- OpenAI-compatible Chat Completions (NVIDIA API, local llama.cpp / vLLM) -----------------------------------------
+class ChatCompat(Provider):
+    def turn(self, system, history, tools):
+        msgs = [{"role": "system", "content": system}]
+        for h in history:
+            if h["role"] == "user":
+                msgs.append({"role": "user", "content": h["text"]})
+            elif h["role"] == "assistant":
+                msgs.append(h["raw"])
+            else:
+                msgs.extend({"role": "tool", "tool_call_id": r["id"], "content": r["output"]} for r in h["results"])
+        body = {"model": self.model, "messages": msgs, "max_tokens": self.max_output,
+                "tools": [{"type": "function", "function": {"name": t.name, "description": t.description, "parameters": t.schema}} for t in tools]}
+        if self.reasoning:
+            body["reasoning_effort"] = self.reasoning
+        _, p = _post(self.base_url.rstrip("/") + "/chat/completions", {"authorization": f"Bearer {self.key}"} if self.key else {}, body, self.timeout_s)
+        ch = (p.get("choices") or [{}])[0]
+        m = ch.get("message") or {}
+        calls = []
+        for tc in m.get("tool_calls") or []:
+            try:
+                args = json.loads((tc.get("function") or {}).get("arguments") or "{}")
+            except ValueError:
+                args = {"_unparsed_arguments": (tc.get("function") or {}).get("arguments")}
+            calls.append(ToolCall(tc.get("id") or "c", (tc.get("function") or {}).get("name", ""), args))
+        u = p.get("usage") or {}
+        raw = {"role": "assistant", "content": m.get("content") or "", **({"tool_calls": m["tool_calls"]} if m.get("tool_calls") else {})}
+        return Turn(text=m.get("content") or "", calls=calls,
+                    usage=dict(input=u.get("prompt_tokens"), cached_input=(u.get("prompt_tokens_details") or {}).get("cached_tokens"), cache_write=None,
+                               output=u.get("completion_tokens"), reasoning=(u.get("completion_tokens_details") or {}).get("reasoning_tokens")),
+                    stop=str(ch.get("finish_reason")), raw=raw, model=p.get("model"))
+
+
+KINDS = {"anthropic": Anthropic, "openai": OpenAIResponses, "gemini": Gemini, "chat": ChatCompat}
+
+
+def with_retries(fn, log, attempts=6, base=4.0):
+    """Retry the transient kinds with exponential backoff; raise anything else at once, and the last error at the end."""
+    for i in range(attempts):
+        try:
+            return fn()
+        except ProviderError as e:
+            log(dict(event="provider_error", kind=e.kind, status=e.status, message=e.message, try_=i + 1))
+            if e.kind not in TRANSIENT or i == attempts - 1:
+                raise
+            time.sleep(min(120.0, base * 2 ** i))

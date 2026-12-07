@@ -111,6 +111,8 @@ def main():
     if inst.get("status") == "provisional" and not a.force_provisional:
         sys.exit(f"instance {a.instance} is PROVISIONAL and is not run")
     ad = adapters.get(setup["scaffold"])
+    if ad.api_key_env:   # a key in the agent's container is not allowed; model setups run through trial.py
+        sys.exit(f"scaffold {ad.name} needs a model key; model setups run through bench/runner/trial.py, which keeps the key on this machine")
     network = a.network or setup.get("network") or ("proxy" if ad.allow_hosts else "none")
     if network == "none" and ad.api_key_env:
         sys.exit(f"scaffold {ad.name} needs the model API; use --network proxy")

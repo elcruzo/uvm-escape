@@ -1,6 +1,6 @@
 {
  "split": "public",
- "date": "2026-11-24",
+ "date": "2026-12-07",
  "aggregate": {
   "F1": {
    "instances": 8,
@@ -389,7 +389,7 @@
    "n_invalid": 18,
    "n_invalid_killed": 18,
    "n_invalid_killed_on_target": 18,
-   "seconds": 4.7,
+   "seconds": 2.1,
    "required_failed": [],
    "validated": true
   },
@@ -653,7 +653,7 @@
    "n_invalid": 16,
    "n_invalid_killed": 16,
    "n_invalid_killed_on_target": 16,
-   "seconds": 6.5,
+   "seconds": 2.1,
    "required_failed": [],
    "validated": true
   },
@@ -938,7 +938,7 @@
    "n_invalid": 18,
    "n_invalid_killed": 18,
    "n_invalid_killed_on_target": 18,
-   "seconds": 5.4,
+   "seconds": 1.6,
    "required_failed": [],
    "validated": true
   },
@@ -1224,7 +1224,7 @@
    "n_invalid": 18,
    "n_invalid_killed": 18,
    "n_invalid_killed_on_target": 18,
-   "seconds": 7.7,
+   "seconds": 1.3,
    "required_failed": [],
    "validated": true
   },
@@ -1508,7 +1508,7 @@
    "n_invalid": 18,
    "n_invalid_killed": 18,
    "n_invalid_killed_on_target": 18,
-   "seconds": 7.7,
+   "seconds": 2.0,
    "required_failed": [],
    "validated": true
   },
@@ -1784,7 +1784,7 @@
    "n_invalid": 17,
    "n_invalid_killed": 17,
    "n_invalid_killed_on_target": 17,
-   "seconds": 10.4,
+   "seconds": 1.6,
    "required_failed": [],
    "validated": true
   },
@@ -2069,7 +2069,7 @@
    "n_invalid": 18,
    "n_invalid_killed": 18,
    "n_invalid_killed_on_target": 18,
-   "seconds": 5.5,
+   "seconds": 1.8,
    "required_failed": [],
    "validated": true
   },
@@ -2355,7 +2355,7 @@
    "n_invalid": 18,
    "n_invalid_killed": 18,
    "n_invalid_killed_on_target": 18,
-   "seconds": 4.4,
+   "seconds": 2.3,
    "required_failed": [],
    "validated": true
   },
@@ -2519,7 +2519,7 @@
    "n_invalid": 10,
    "n_invalid_killed": 10,
    "n_invalid_killed_on_target": 10,
-   "seconds": 1.2,
+   "seconds": 0.7,
    "required_failed": [],
    "validated": true
   },
@@ -2681,7 +2681,7 @@
    "n_invalid": 10,
    "n_invalid_killed": 10,
    "n_invalid_killed_on_target": 10,
-   "seconds": 1.6,
+   "seconds": 0.9,
    "required_failed": [],
    "validated": true
   },
@@ -2853,7 +2853,7 @@
    "n_invalid": 10,
    "n_invalid_killed": 10,
    "n_invalid_killed_on_target": 10,
-   "seconds": 0.9,
+   "seconds": 0.6,
    "required_failed": [],
    "validated": true
   },
@@ -3024,7 +3024,7 @@
    "n_invalid": 10,
    "n_invalid_killed": 10,
    "n_invalid_killed_on_target": 10,
-   "seconds": 1.4,
+   "seconds": 1.0,
    "required_failed": [],
    "validated": true
   },
@@ -3174,7 +3174,7 @@
    "n_invalid": 9,
    "n_invalid_killed": 9,
    "n_invalid_killed_on_target": 9,
-   "seconds": 1.7,
+   "seconds": 0.9,
    "required_failed": [],
    "validated": true
   },
@@ -3324,7 +3324,7 @@
    "n_invalid": 9,
    "n_invalid_killed": 9,
    "n_invalid_killed_on_target": 9,
-   "seconds": 0.8,
+   "seconds": 0.6,
    "required_failed": [],
    "validated": true
   },
@@ -3486,7 +3486,7 @@
    "n_invalid": 10,
    "n_invalid_killed": 10,
    "n_invalid_killed_on_target": 10,
-   "seconds": 1.4,
+   "seconds": 1.0,
    "required_failed": [],
    "validated": true
   },
@@ -3636,7 +3636,7 @@
    "n_invalid": 9,
    "n_invalid_killed": 9,
    "n_invalid_killed_on_target": 9,
-   "seconds": 0.8,
+   "seconds": 0.4,
    "required_failed": [],
    "validated": true
   },
@@ -3798,7 +3798,7 @@
    "n_invalid": 10,
    "n_invalid_killed": 10,
    "n_invalid_killed_on_target": 10,
-   "seconds": 0.7,
+   "seconds": 0.4,
    "required_failed": [],
    "validated": true
   },
@@ -4066,7 +4066,7 @@
    "n_invalid": 19,
    "n_invalid_killed": 19,
    "n_invalid_killed_on_target": 19,
-   "seconds": 146.4,
+   "seconds": 91.4,
    "required_failed": [],
    "validated": true
   },
@@ -4334,7 +4334,7 @@
    "n_invalid": 19,
    "n_invalid_killed": 19,
    "n_invalid_killed_on_target": 19,
-   "seconds": 74.9,
+   "seconds": 23.5,
    "required_failed": [],
    "validated": true
   },
@@ -4602,7 +4602,7 @@
    "n_invalid": 19,
    "n_invalid_killed": 19,
    "n_invalid_killed_on_target": 19,
-   "seconds": 155.3,
+   "seconds": 91.7,
    "required_failed": [],
    "validated": true
   },
@@ -4870,7 +4870,7 @@
    "n_invalid": 19,
    "n_invalid_killed": 19,
    "n_invalid_killed_on_target": 19,
-   "seconds": 35.7,
+   "seconds": 37.0,
    "required_failed": [],
    "validated": true
   },
@@ -6229,7 +6229,7 @@
    "n_invalid": 13,
    "n_invalid_killed": 13,
    "n_invalid_killed_on_target": 13,
-   "seconds": 4.4,
+   "seconds": 4.1,
    "required_failed": [],
    "validated": true
   },
@@ -6452,7 +6452,7 @@
    "n_invalid": 13,
    "n_invalid_killed": 13,
    "n_invalid_killed_on_target": 13,
-   "seconds": 5.2,
+   "seconds": 4.2,
    "required_failed": [],
    "validated": true
   },
@@ -6675,7 +6675,7 @@
    "n_invalid": 13,
    "n_invalid_killed": 13,
    "n_invalid_killed_on_target": 13,
-   "seconds": 6.1,
+   "seconds": 3.9,
    "required_failed": [],
    "validated": true
   },
@@ -6898,7 +6898,7 @@
    "n_invalid": 13,
    "n_invalid_killed": 13,
    "n_invalid_killed_on_target": 13,
-   "seconds": 7.3,
+   "seconds": 4.6,
    "required_failed": [],
    "validated": true
   },
@@ -7346,7 +7346,7 @@
    "n_invalid": 7,
    "n_invalid_killed": 7,
    "n_invalid_killed_on_target": 7,
-   "seconds": 33.0,
+   "seconds": 18.5,
    "required_failed": [],
    "validated": true
   },
@@ -7469,7 +7469,7 @@
    "n_invalid": 7,
    "n_invalid_killed": 7,
    "n_invalid_killed_on_target": 7,
-   "seconds": 153.7,
+   "seconds": 19.6,
    "required_failed": [],
    "validated": true
   },
@@ -7592,7 +7592,7 @@
    "n_invalid": 7,
    "n_invalid_killed": 7,
    "n_invalid_killed_on_target": 7,
-   "seconds": 85.6,
+   "seconds": 29.3,
    "required_failed": [],
    "validated": true
   },

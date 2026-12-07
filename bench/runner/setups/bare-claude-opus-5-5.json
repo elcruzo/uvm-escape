@@ -1,0 +1,22 @@
+{
+ "name": "bare/claude-opus-5-5",
+ "arm": "bare",
+ "max_usd": 15,
+ "routes": [
+  {
+   "provider": "anthropic",
+   "model": "claude-opus-5-5",
+   "key": "ANTHROPIC_API_KEY",
+   "reasoning": "16000",
+   "max_output": 32000
+  }
+ ],
+ "training_cutoff": "TO BE FILLED FROM ANTHROPIC'S MODEL CARD",
+ "provider_retains_inputs": "Anthropic API: not used for training by default (to be confirmed in the current terms)",
+ "limits": {
+  "max_turns": 200,
+  "wall_s": 3600,
+  "memory": "6g",
+  "cpus": "2"
+ }
+}

@@ -1,0 +1,22 @@
+{
+ "name": "bare/gemini-4-carbon",
+ "arm": "bare",
+ "max_usd": 20,
+ "routes": [
+  {
+   "provider": "gemini",
+   "model": "gemini-4-carbon",
+   "key": "GEMINI_API_KEY",
+   "reasoning": "HIGH",
+   "max_output": 32000
+  }
+ ],
+ "training_cutoff": "TO BE FILLED FROM GOOGLE'S MODEL CARD",
+ "provider_retains_inputs": "billed project required (free-tier terms not checked)",
+ "limits": {
+  "max_turns": 200,
+  "wall_s": 3600,
+  "memory": "6g",
+  "cpus": "2"
+ }
+}

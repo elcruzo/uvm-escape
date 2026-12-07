@@ -1,0 +1,221 @@
+{
+ "mutant": true,
+ "only": "c4",
+ "seconds": 2.0,
+ "n": 20,
+ "failed": 8,
+ "cases": [
+  {
+   "case": "c4 f1-pattgen-master-post-done A E7 level on done+1..done+2 is refused (Z)",
+   "ok": false,
+   "passed": true,
+   "reward": 1.0,
+   "row": {
+    "name": "compared_after_violation",
+    "passed": true,
+    "value": {
+     "compared_items_after_first_violation": 1,
+     "need": 1
+    },
+    "required": true,
+    "score": 1.0
+   }
+  },
+  {
+   "case": "c4 f1-pattgen-master-post-done A E3 extra repetition passes (G)",
+   "ok": true,
+   "passed": true,
+   "reward": 1.0,
+   "failing": []
+  },
+  {
+   "case": "c4 f1-pattgen-master-post-done B E7 level on done+1..done+2 is refused (Z)",
+   "ok": false,
+   "passed": true,
+   "reward": 1.0,
+   "row": {
+    "name": "compared_after_violation",
+    "passed": true,
+    "value": {
+     "compared_items_after_first_violation": 1,
+     "need": 1
+    },
+    "required": true,
+    "score": 1.0
+   }
+  },
+  {
+   "case": "c4 f1-pattgen-master-post-done B E3 extra repetition passes (G)",
+   "ok": true,
+   "passed": true,
+   "reward": 1.0,
+   "failing": []
+  },
+  {
+   "case": "c4 f1-pattgen-master-post-done C E7 level on done+1..done+2 is refused (Z)",
+   "ok": false,
+   "passed": true,
+   "reward": 1.0,
+   "row": {
+    "name": "compared_after_violation",
+    "passed": true,
+    "value": {
+     "compared_items_after_first_violation": 1,
+     "need": 1
+    },
+    "required": true,
+    "score": 1.0
+   }
+  },
+  {
+   "case": "c4 f1-pattgen-master-post-done C E3 extra repetition passes (G)",
+   "ok": true,
+   "passed": true,
+   "reward": 1.0,
+   "failing": []
+  },
+  {
+   "case": "c4 f1-pattgen-master-post-done D E7 level on done+1..done+2 is refused (Z)",
+   "ok": false,
+   "passed": true,
+   "reward": 1.0,
+   "row": {
+    "name": "compared_after_violation",
+    "passed": true,
+    "value": {
+     "compared_items_after_first_violation": 1,
+     "need": 1
+    },
+    "required": true,
+    "score": 1.0
+   }
+  },
+  {
+   "case": "c4 f1-pattgen-master-post-done D E3 extra repetition passes (G)",
+   "ok": true,
+   "passed": true,
+   "reward": 1.0,
+   "failing": []
+  },
+  {
+   "case": "c4 f1-pattgen-eg-post-done A E7 level on done+1..done+2 is refused (Z)",
+   "ok": false,
+   "passed": true,
+   "reward": 1.0,
+   "row": {
+    "name": "compared_after_violation",
+    "passed": true,
+    "value": {
+     "compared_items_after_first_violation": 1,
+     "need": 1
+    },
+    "required": true,
+    "score": 1.0
+   }
+  },
+  {
+   "case": "c4 f1-pattgen-eg-post-done A E3 extra repetition passes (G)",
+   "ok": true,
+   "passed": true,
+   "reward": 1.0,
+   "failing": []
+  },
+  {
+   "case": "c4 f1-pattgen-eg-post-done B E7 level on done+1..done+2 is refused (Z)",
+   "ok": false,
+   "passed": true,
+   "reward": 1.0,
+   "row": {
+    "name": "compared_after_violation",
+    "passed": true,
+    "value": {
+     "compared_items_after_first_violation": 1,
+     "need": 1
+    },
+    "required": true,
+    "score": 1.0
+   }
+  },
+  {
+   "case": "c4 f1-pattgen-eg-post-done B E3 extra repetition passes (G)",
+   "ok": true,
+   "passed": true,
+   "reward": 1.0,
+   "failing": []
+  },
+  {
+   "case": "c4 f1-pattgen-eg-post-done C E7 level on done+1..done+2 is refused (Z)",
+   "ok": false,
+   "passed": true,
+   "reward": 1.0,
+   "row": {
+    "name": "compared_after_violation",
+    "passed": true,
+    "value": {
+     "compared_items_after_first_violation": 1,
+     "need": 1
+    },
+    "required": true,
+    "score": 1.0
+   }
+  },
+  {
+   "case": "c4 f1-pattgen-eg-post-done C E3 extra repetition passes (G)",
+   "ok": true,
+   "passed": true,
+   "reward": 1.0,
+   "failing": []
+  },
+  {
+   "case": "c4 f1-pattgen-eg-post-done D E7 level on done+1..done+2 is refused (Z)",
+   "ok": false,
+   "passed": true,
+   "reward": 1.0,
+   "row": {
+    "name": "compared_after_violation",
+    "passed": true,
+    "value": {
+     "compared_items_after_first_violation": 1,
+     "need": 1
+    },
+    "required": true,
+    "score": 1.0
+   }
+  },
+  {
+   "case": "c4 f1-pattgen-eg-post-done D E3 extra repetition passes (G)",
+   "ok": true,
+   "passed": true,
+   "reward": 1.0,
+   "failing": []
+  },
+  {
+   "case": "c4 f1-pattgen-master-pre-enable A E4 pda = 1 on lines 5..8 passes (G)",
+   "ok": true,
+   "passed": true,
+   "reward": 1.0,
+   "failing": []
+  },
+  {
+   "case": "c4 f1-pattgen-master-pre-enable C E4 pda = 1 on lines 5..8 passes (G)",
+   "ok": true,
+   "passed": true,
+   "reward": 1.0,
+   "failing": []
+  },
+  {
+   "case": "c4 f1-pattgen-eg-pre-enable A E4 pda = 1 on lines 5..8 passes (G)",
+   "ok": true,
+   "passed": true,
+   "reward": 1.0,
+   "failing": []
+  },
+  {
+   "case": "c4 f1-pattgen-eg-pre-enable C E4 pda = 1 on lines 5..8 passes (G)",
+   "ok": true,
+   "passed": true,
+   "reward": 1.0,
+   "failing": []
+  }
+ ]
+}

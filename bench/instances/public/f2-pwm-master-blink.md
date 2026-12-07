@@ -41,7 +41,7 @@ Instance parameters: configuration region: `mode` in ['blink']; `period` in 2..2
 2. `cntr_en` is 0 at cycle 0, rises once at a cycle >= 6 and stays 1. `start_cntr` is 1 in exactly the first cycle with `cntr_en = 1`.
 3. `en` (column 4) rises once, after `cntr_en`, and stays 1 (the write order of every regression sequence). Header `en=1`.
 4. `clk_div` in 0..3. `DUTY_CYCLE.A = B = 0x7fff` is excluded. Heartbeat with `A = B` is excluded.
-6. The scoreboard observes each register write 3 or 4 core cycles before the core-domain update. The grader fixes these leads; where a submission chooses one, the brief says so.
+5. The scoreboard observes each register write 3 or 4 core cycles before the core-domain update. The grader fixes these leads; where a submission chooses one, the brief says so.
 
 ## 4. Acceptance rows
 

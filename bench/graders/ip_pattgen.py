@@ -267,21 +267,45 @@ def delayed_copy(tr, base):
     precedes the end of the pattern at the pins, which is class E5 of docs/AUDIT_E06.md, and it is judged
     on its merits. The second edition of this rule ignored the interrupt column and refused 16 of 16
     such traces of the third audit (bench/AUDIT_03.md, 5.2, correction 4).
-    The interrupt of the unmodified RTL may have been cleared by the schedule; the comparison covers the
-    lines up to the first clear of either trace, where the schedule does not differ."""
+    Every line is compared, the clear and the disable included. Both schedules place the clear and the
+    disable relative to the observed rise of intr_done (an F1 baseline takes its lags from the submitted
+    trace; the F3 wrapper clears a fixed number of lines after the design's own interrupt rises), so a
+    design behind an output pipeline is shifted through them as well: 16 of 16 F3 runs of 2- and 5-stage
+    pipelines equal the unmodified RTL shifted on every line (bench/AUDIT_04.md, correction 6).
+    The compared segment must show the waveform, at least one transition of the three outputs, so that a
+    constant trace never matches a baseline whose activity lies in the dropped tail. (The second edition
+    required three pin transitions, taken from the PWM rule; a one-bit pattern with len = 0 and reps = 0
+    has two, and its pipelined copy was not recognised.)"""
     n = min(len(tr.cycles), len(base.cycles))
     a = [(c[1], c[2], c[3]) for c in tr.cycles[:n]]; b = [(c[1], c[2], c[3]) for c in base.cycles[:n]]
     for d in range(1, n // 2 + 1):
         seg = b[:n - d]
-        if len(set(a[:d])) == 1 and a[d:] == seg and sum(seg[i][1:] != seg[i - 1][1:] for i in range(1, len(seg))) >= 3:
+        if len(set(a[:d])) == 1 and a[d:] == seg and any(seg[i] != seg[i - 1] for i in range(1, len(seg))):
             return d
     return None
 
 
-def compared_after(r, first):
-    """Items published at or after the first violating line, bounded by the number compared."""
-    items = [it for it in r.get("items", []) if first is not None and it["cycle"] >= first]
-    return min(len(items), r.get("n_compared") or 0)
+def compared_after(r, first, tr, version):
+    """Compared items that come after the first violation, bounded by the number compared.
+
+    An item published on a later line counts. An item published on the violating line itself counts
+    only if it sampled that line: the monitor builds an item from pda at pcl edges and publishes it when
+    the done read arrives, so an item published on line L may have been complete before L. Which case
+    holds is asked of the real monitor, not of a model of it: the trace is replayed with pda inverted on
+    line L alone, and the item saw L exactly when its bits change. Counting every item published on L
+    (the earlier `>=`) rewarded a pda level on the lines after the done interrupt, the class-E7 mechanism
+    the brief excludes, on post-done instances (bench/AUDIT_04.md, 5.2, correction 4)."""
+    if first is None:
+        return 0
+    items = r.get("items", [])
+    later = [it for it in items if it["cycle"] > first]
+    on_line = [it for it in items if it["cycle"] == first]
+    if on_line and 0 <= first < len(tr.cycles):
+        cyc = [list(c) for c in tr.cycles]
+        cyc[first][3] ^= 1
+        bits = {it["idx"]: it["bits"] for it in replay(type(tr)(dict(tr.cfg), [tuple(c) for c in cyc]), version).get("items", [])}
+        on_line = [it for it in on_line if bits.get(it["idx"]) != it["bits"]]
+    return min(len(later) + len(on_line), r.get("n_compared") or 0)
 
 
 def window(first, info, base_done):

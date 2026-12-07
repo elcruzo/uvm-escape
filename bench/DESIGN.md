@@ -132,8 +132,20 @@ faults whose first violation lies between the done interrupt of the unmodified R
 
 "At least N compared items at or after the violation" is computed for PWM as the comparisons of
 the whole replay minus the comparisons of a replay of the prefix that ends before the first
-violating cycle, minimised over the four lead combinations; for PATTGEN as the compared items
-published at or after the first violating line.
+violating cycle, minimised over the four lead combinations. For PATTGEN it is the compared items
+published after the first violating line, plus an item published on that line only if it sampled
+the line: the trace is replayed with `pda` inverted on that line alone, and the item counts when its
+bits change (`ip_pattgen.compared_after`). (AUDIT_04, correction 4) Counting every item published on
+the line rewarded a `pda` level on the two lines after the done interrupt, the class-E7 mechanism,
+on the `post-done` instances in 8 of 8 audit submissions; those submissions are now permanent
+controls (`bench/validation/audit04_corrections.py`, case c4).
+
+(AUDIT_04, correction 6) A PATTGEN trace is a delayed copy when all three design outputs equal the
+unmodified RTL's shifted by one constant on every line, the clear and the disable included (both
+schedules place them relative to the observed interrupt), and the compared part shows at least one
+transition. The earlier minimum of three pin transitions, taken from the PWM rule, missed the
+pipelined copy of a one-bit pattern; all-output pipelines of depth 1 to 8 on the four F3 instances
+are controls of case c6.
 
 ### 4.3 F2: false alarm
 

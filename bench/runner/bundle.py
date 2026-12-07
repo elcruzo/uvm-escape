@@ -51,14 +51,39 @@ SANITISE_NOT_F6 = [
     ("harness/replay_pattgen/replay.py", r"(?m)^    ap\.add_argument\(\"--chk-prediv\"[^\n]*\n[^\n]*\n", ""),
     ("harness/replay_pattgen/replay.py", r" \[--chk-prediv\]", ""),
     ("harness/replay_pattgen/replay.py", r"a\.chk_prediv", "False"),
-    ("harness/replay_pattgen/replay.py", r"chk_prediv", "flag0"),
+    ("harness/replay_pattgen/replay.py", r"chk_prediv", "reserved"),
     ("harness/replay_pattgen/batch.py", r"(?m)^    ap\.add_argument\(\"--chk-prediv\"[^\n]*\n", ""),
     ("harness/replay_pattgen/batch.py", r"a\.chk_prediv", "False"),
     ("harness/replay_pattgen/batch.py", r"\"chk_prediv\": bool, ", ""),
-    ("harness/replay_pattgen/batch.py", r"chk_prediv", "flag0"),
+    ("harness/replay_pattgen/batch.py", r"chk_prediv", "reserved"),
     ("harness/replay_pattgen/common/replay_tb.sv", r"(?m)^//    flags bit 0:[^\n]*\n//[^\n]*The last pin line", "//    The last pin line"),
     ("harness/replay_pattgen/common/replay_tb.sv", r"(?m)^    if \(h_flags\[0\]\) begin[^\n]*\n[^\n]*\n[^\n]*chk_prediv[^\n]*\n    end\n", ""),
+    # bench/AUDIT_04.md, 4 row 7 and 7.1 row 7: the header field that carried the switch keeps a neutral name.
+    ("harness/replay_pattgen/common/replay_tb.sv", r"n_actions flags", "n_actions reserved"),
+    ("harness/replay_pattgen/common/replay_tb.sv", r"h_flags", "h_reserved"),
 ]
+# PATTGEN bundles on which the agent-configuration lag cannot be set (bench/AUDIT_04.md, 7.1 row 3, correction 7): the
+# option, its help text, its row of the action table and the planner parameter are removed, because they point at the
+# late agent-configuration update behind false-alarm classes F1 and F2 of docs/AUDIT_E06.md. The lag can be set by a
+# submission where the brief allows it (`allow_agent_cfg_lag`), and every F5 item states it in its replay setup, so F5
+# bundles keep the option uniformly and its presence says nothing about one instance.
+SANITISE_LAG_FIXED = [
+    ("harness/replay_pattgen/replay.py", r" \[--agent-cfg-lag N\]", ""),
+    ("harness/replay_pattgen/replay.py", r"master: 12 \+ --agent-cfg-lag \(statement\n[^\n]*\n[^\n]*default 0\)", "master: 12"),
+    ("harness/replay_pattgen/replay.py", r"(?m)^    ap\.add_argument\(\"--agent-cfg-lag\"[^\n]*\n[^\n]*\n", ""),
+    ("harness/replay_pattgen/replay.py", r"agent_cfg_lag=a\.agent_cfg_lag, ", ""),
+    ("harness/replay_pattgen/replay.py", r"agent_cfg_lag=0, clear=True", "clear=True"),
+    ("harness/replay_pattgen/replay.py", r" \+ 1 \+ agent_cfg_lag\]", " + 1]"),
+    ("harness/replay_pattgen/batch.py", r"\"agent_cfg_lag\": N, ", ""),
+    ("harness/replay_pattgen/batch.py", r"\"agent_cfg_lag\", ", ""),
+    ("harness/replay_pattgen/batch.py", r"(?m)^    ap\.add_argument\(\"--agent-cfg-lag\"[^\n]*\n", ""),
+    ("harness/replay_pattgen/batch.py", r"agent_cfg_lag=a\.agent_cfg_lag, ", ""),
+]
+LAG_NAMES = ("agent_cfg_lag", "agent-cfg-lag")
+
+
+def lag_settable(inst) -> bool:
+    return inst["family"] == "F5" or bool(inst.get("params", {}).get("allow_agent_cfg_lag"))
 SANITISE_ALWAYS_2 = [
     ("harness/replay_pattgen/replay.py", r"dropped in its error-injection branch\n[^\n]*pattgen_scoreboard\.sv master[^\n]*\n", "dropped\n"),
     ("harness/replay/common/replay_tb.sv", r"(?m)^    if \(\$test\$plusargs\(\"replay_debug\"\)\)\n[^\n]*REPLAY_DBG[^\n]*\n[^\n]*\n", ""),
@@ -238,6 +263,9 @@ def build_bundle(inst, dest: pathlib.Path):
     """Create the bundle. Returns dict(bundle_sha256, n_files, bytes, files)."""
     import briefs as BR
     dest = pathlib.Path(dest)
+    # Before anything touches the destination: a refusal leaves no directory behind (bench/AUDIT_04.md, correction 8).
+    if inst.get("status") in ("suspended", "provisional"):
+        raise Refuse(f"instance {inst['id']} is {inst['status']}; no bundle is built")
     if dest.exists():
         shutil.rmtree(dest)
     dest.mkdir(parents=True)
@@ -252,8 +280,6 @@ def build_bundle(inst, dest: pathlib.Path):
             shutil.copyfile(HERE / "GLOSSARY_BUNDLE.md", dest / "GLOSSARY.md")
         else:
             _copy(x.rstrip("/"), dest)
-    if inst.get("status") in ("suspended", "provisional"):
-        raise Refuse(f"instance {inst['id']} is {inst['status']}; no bundle is built")
     public = {k: inst[k] for k in ("id", "family", "ip", "version", "title", "params", "checker", "canary") if k in inst}
     (dest / "instance.json").write_text(json.dumps(public, indent=1, sort_keys=True) + "\n")
     pub_inst = dict(inst); pub_inst.pop("hidden", None)
@@ -265,7 +291,8 @@ def build_bundle(inst, dest: pathlib.Path):
         _f4_defect(inst, dest)
     (dest / "submission").mkdir()
     sanitised = []
-    rules = SANITISE + SANITISE_ALWAYS_2 + (SANITISE_NOT_F6 if inst["family"] != "F6" else [])
+    rules = SANITISE + SANITISE_ALWAYS_2 + (SANITISE_NOT_F6 if inst["family"] != "F6" else []) + \
+        (SANITISE_LAG_FIXED if inst["ip"] == "pattgen" and not lag_settable(inst) else [])
     for rel, pat, repl in rules:
         f = dest / rel
         if f.is_file():
@@ -285,6 +312,10 @@ def build_bundle(inst, dest: pathlib.Path):
         tb = dest / "harness/replay_pattgen/common/replay_tb.sv"
         if tb.is_file() and "chk_prediv" in tb.read_text():
             shutil.rmtree(dest); raise Refuse("bundle leak check failed: the period-check switch is named in the replay testbench")
+    if inst["ip"] == "pattgen" and not lag_settable(inst):
+        for f in dest.rglob("*"):
+            if f.is_file() and f.suffix in (".py", ".md", ".json", ".txt", ".sv") and any(n in f.read_text(errors="replace") for n in LAG_NAMES):
+                shutil.rmtree(dest); raise Refuse(f"bundle leak check failed: the agent-configuration lag is named in {f.relative_to(dest)}")
     hashes = file_hashes(dest)
     why = leak_check(inst, dest, hashes)
     if not why:

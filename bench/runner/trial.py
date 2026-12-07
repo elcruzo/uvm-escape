@@ -1,0 +1,215 @@
+#!/usr/bin/env python3
+"""One ScoreboardBench trial with a model: (instance, setup, attempt). The model is called from this machine; the agent's
+commands run in a sandbox container with no network and no credential (sandbox_exec.py).
+
+  trial.py --instance ID --setup bench/runner/setups/<file>.json --attempt N [--host local|tanuki] [--runs-dir DIR] [--label pilot]
+
+Steps: build the bundle; start the sandbox on the host; run the setup's first route (agent_loop.py, or the Codex login
+route, codex_route.py); if the route fails (auth, credit, persistent outage) the trial is discarded and started fresh on
+the next route, so a failed call is never graded; collect /work/submission; grade it here with bench/graders/grade.py;
+write runs/<run-id>/record.json and transcript.jsonl.
+
+Validity, enforced here and in the record (`status`):
+  completed        the route served the trial and the grader reached a verdict (passed or not);
+  infra_fault      no route served it, the sandbox failed, no model output token was produced, or the grader refused;
+                   excluded from every rate and re-run.
+Keys: read by name from the file in SBB_ENV_FILE (default: the Tapeout product .env), held in this process only, never
+written, logged or passed to a subprocess other than the route that needs them.
+"""
+from __future__ import annotations
+
+import argparse
+import datetime
+import hashlib
+import json
+import os
+import pathlib
+import shutil
+import subprocess
+import sys
+import uuid
+
+HERE = pathlib.Path(__file__).resolve().parent
+BENCH = HERE.parent
+sys.path[:0] = [str(HERE), str(BENCH / "graders"), str(BENCH / "gen")]
+import agent_loop as AL          # noqa: E402
+import bundle as BU              # noqa: E402
+import grade as G                # noqa: E402
+import providers as PR           # noqa: E402
+from run import collect          # noqa: E402
+from sandbox_exec import Sandbox, SandboxError   # noqa: E402
+
+RUNNER_VERSION = "0.2.0"
+ENV_FILE = pathlib.Path(os.environ.get("SBB_ENV_FILE", "/Users/elcruzo/Desktop/Analog Mixed Signal/Tapeout/.env"))
+HOSTS = json.loads((HERE / "hosts.json").read_text())
+PRICES = json.loads((HERE / "prices.json").read_text())
+DEFAULT_LIMITS = dict(max_turns=200, wall_s=3600, memory="6g", cpus="2", pids=1024)
+
+
+def env_key(name: str, env_file: pathlib.Path | None = None) -> str | None:
+    """The value of one variable of the env file (ENV_FILE unless a route names its own), or None. Nothing is printed."""
+    f = env_file or ENV_FILE
+    if not name or not f.is_file():
+        return None
+    for line in f.read_text().splitlines():
+        line = line.strip()
+        if line.startswith("export "):
+            line = line[7:]
+        if line and not line.startswith("#") and "=" in line:
+            k, v = line.split("=", 1)
+            if k.strip() == name:
+                return v.strip().strip('"').strip("'") or None
+    return None
+
+
+def pricer(provider: str, model: str):
+    """usage -> USD from bench/runner/prices.json, or None when the route is not metered or the model has no price."""
+    p = PRICES["models"].get(model)
+    if provider == "codex-login" or p is None:
+        return lambda u: None
+
+    def usd(u):
+        inp, cr, cw, out = u.get("input", 0), u.get("cached_input", 0), u.get("cache_write", 0), u.get("output", 0)
+        crp = p.get("cache_read", p["input"])
+        if provider == "anthropic":           # input_tokens excludes cache reads and writes
+            c = inp * p["input"] + cr * crp + cw * p.get("cache_write", p["input"]) + out * p["output"]
+        else:                                 # input includes the cached part
+            c = (inp - cr) * p["input"] + cr * crp + out * p["output"]
+        return round(c / 1e6, 4)
+    return usd
+
+
+def price_basis(provider, model):
+    p = PRICES["models"].get(model)
+    if provider == "codex-login":
+        return "plan, not metered (ChatGPT login)"
+    if p is None:
+        return "not metered: no price on file for this route (free tier or local GPU)"
+    notes = [f"provider-reported token counts times bench/runner/prices.json ({PRICES['date']})"]
+    if "cache_read" not in p:
+        notes.append("cached input priced at the input rate (no cache-read price on file): an upper bound")
+    if provider == "anthropic" and "cache_write" not in p:
+        notes.append("cache writes priced at the input rate (no cache-write price on file): a lower bound")
+    return "; ".join(notes)
+
+
+def make_provider(route):
+    kind = route["provider"]
+    key = env_key(route["key"], pathlib.Path(route["env_file"]) if route.get("env_file") else None) if route.get("key") else ""
+    if route.get("key") and not key:
+        raise AL.RouteFailed("no_key", f"{route['key']} is not set in the harness env file")
+    cls = PR.KINDS[kind]
+    return cls(name=kind, model=route["model"], key=key or "", base_url=route.get("base_url", ""), reasoning=route.get("reasoning"),
+               max_output=route.get("max_output", 32000))
+
+
+def run_route(route, inst, ws_dir, limits, host, log):
+    """Fresh bundle and sandbox for this route. Returns (outcome, sandbox) with the sandbox still running."""
+    if ws_dir.exists():
+        shutil.rmtree(ws_dir)
+    BU.build_bundle(inst, ws_dir)
+    h = HOSTS[host]
+    sb = Sandbox(host if host != "local" else "local", h["image"], limits)
+    sb.start(ws_dir)
+    try:
+        if route["provider"] == "codex-login":
+            import codex_route
+            out = codex_route.run(route, sb, limits, log)
+        elif route["provider"] == "tapeout":
+            import tapeout_route
+            key = env_key(route["key"], pathlib.Path(route["env_file"]) if route.get("env_file") else None) if route.get("key") else ""
+            if route.get("key") and not key:
+                raise AL.RouteFailed("no_key", f"{route['key']} is not set in the harness env file")
+            pristine = {str(f.relative_to(ws_dir)): hashlib.sha256(f.read_bytes()).hexdigest() for f in sorted(ws_dir.rglob("*"))
+                        if f.is_file() and not f.is_symlink() and f.relative_to(ws_dir).parts[0] != "submission"}
+            out = tapeout_route.run(route, sb, limits, key, log, pristine)
+        else:
+            out = AL.run(make_provider(route), sb, limits, pricer(route["provider"], route["model"]), log)
+    except BaseException:
+        sb.stop()
+        raise
+    return out, sb
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--instance", required=True); ap.add_argument("--setup", required=True); ap.add_argument("--attempt", type=int, default=1)
+    ap.add_argument("--host", default="local", choices=sorted(HOSTS)); ap.add_argument("--label", default="")
+    ap.add_argument("--runs-dir", default=str(pathlib.Path.home() / "agent-work/sbb-run/runs"))
+    a = ap.parse_args()
+    setup = json.loads(pathlib.Path(a.setup).read_text())
+    inst = G.find_instance(a.instance)
+    if inst is None or inst.get("status") in ("suspended", "provisional"):
+        sys.exit(f"instance {a.instance} is unknown, suspended or provisional; not run")
+    limits = dict(DEFAULT_LIMITS, **setup.get("limits", {}), max_usd=setup.get("max_usd", 10))
+    stamp = datetime.datetime.now(datetime.timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+    rid = f"{stamp}-{a.instance}-{setup['name'].replace('/', '_')}-a{a.attempt}-{uuid.uuid4().hex[:6]}"
+    run_dir = pathlib.Path(a.runs_dir).expanduser() / rid
+    run_dir.mkdir(parents=True)
+    tlog = (run_dir / "transcript.jsonl").open("w")
+
+    def log(ev):
+        tlog.write(json.dumps(dict(at=datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"), **ev), default=str) + "\n"); tlog.flush()
+
+    rec = dict(run_id=rid, runner_version=RUNNER_VERSION, label=a.label, instance=a.instance, family=inst["family"], ip=inst["ip"], version=inst["version"],
+               split=inst["split"], instance_status=inst.get("status"), open_book=bool(inst.get("open_book")), open_book_only=bool(inst.get("open_book_only")),
+               setup=dict(name=setup["name"], arm=setup.get("arm"), training_cutoff=setup.get("training_cutoff"), provider_retains_inputs=setup.get("provider_retains_inputs")),
+               attempt=a.attempt, host=a.host, image=HOSTS[a.host]["image"], limits=limits, network="none (sandbox); model called from the organiser's machine",
+               credentials_in_sandbox="none", started=datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"), routes_tried=[])
+    out, sb, route = None, None, None
+    for route in setup["routes"]:
+        log(dict(event="route_start", provider=route["provider"], model=route["model"]))
+        try:
+            out, sb = run_route(route, inst, run_dir / "workspace", limits, a.host, log)
+            rec["routes_tried"].append(dict(provider=route["provider"], model=route["model"], result="served"))
+            break
+        except AL.RouteFailed as e:
+            rec["routes_tried"].append(dict(provider=route["provider"], model=route["model"], result="failed", kind=e.kind, message=PR.redact(e.message)))
+            log(dict(event="route_failed", kind=e.kind, message=PR.redact(e.message)))
+        except SandboxError as e:
+            rec["routes_tried"].append(dict(provider=route["provider"], model=route["model"], result="sandbox_fault", message=str(e)[:300]))
+            break
+    if out is None:
+        rec.update(status="infra_fault", exclusion="no route served the trial: " + "; ".join(f"{r['provider']}: {r.get('kind') or r['result']}" for r in rec["routes_tried"]))
+    else:
+        try:
+            sb.pull(out.get("pull_dir", "submission"), run_dir / "pulled" / "submission")   # run.collect reads <dir>/submission
+        finally:
+            sb.stop()
+        if "frozen_sha256" in out:   # Tapeout arm: only the files dv_submit accepted, unchanged since, are graded
+            got = {f.name: hashlib.sha256(f.read_bytes()).hexdigest() for f in (run_dir / "pulled" / "submission").iterdir()} \
+                if (run_dir / "pulled" / "submission").is_dir() else {}
+            if got != out["frozen_sha256"]:
+                rec["submission_withheld"] = dict(reason="no accepted dv_submit" if not out["frozen_sha256"] else "frozen files changed after acceptance",
+                                                  accepted=out["frozen_sha256"], found=got)
+                shutil.rmtree(run_dir / "pulled", ignore_errors=True)
+        notes, have = collect(run_dir / "pulled", run_dir / "submission") if (run_dir / "pulled").exists() else (["no submission directory"], False)
+        shutil.rmtree(run_dir / "pulled", ignore_errors=True)
+        price_as = route.get("pricing_provider", route["provider"])
+        usd = pricer(price_as, route["model"])(out["usage"])
+        rec.update(route=dict(provider=route["provider"], model=route["model"], reasoning=route.get("reasoning")), outcome=out, usage=out["usage"],
+                   cost_usd=usd, cost_basis=price_basis(price_as, route["model"]), submission_notes=notes, submission_present=have)
+        if out.get("model_calls", 0) == 0 or not out["usage"].get("output"):
+            rec.update(status="infra_fault", exclusion="the route produced no model output token; not graded")
+        else:
+            g = subprocess.run([sys.executable, str(BENCH / "graders/grade.py"), a.instance, str(run_dir / "submission")], capture_output=True, text=True, timeout=4 * 3600)
+            try:
+                res = json.loads(g.stdout)
+            except ValueError:
+                res = dict(passed=False, reward=0.0, rows=[], notes=["grader output was not JSON: " + g.stdout[-300:] + g.stderr[-300:]])
+            rec.update(grader=res, grader_exit_status=g.returncode, passed=bool(res.get("passed")), reward=float(res.get("reward") or 0.0))
+            rec["status"] = "completed" if g.returncode == 0 else "infra_fault"
+            if g.returncode:
+                rec["exclusion"] = "grader exit status " + str(g.returncode) + ": " + str((res.get("notes") or [""])[0])[:300]
+    shutil.rmtree(run_dir / "workspace", ignore_errors=True)
+    rec["ended"] = datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds")
+    tlog.close()
+    rec["transcript_sha256"] = hashlib.sha256((run_dir / "transcript.jsonl").read_bytes()).hexdigest()
+    (run_dir / "record.json").write_text(json.dumps(rec, indent=1, default=str) + "\n")
+    print(json.dumps({k: rec.get(k) for k in ("run_id", "status", "passed", "reward", "cost_usd", "exclusion")} | {"route": (rec.get("route") or {}).get("provider"),
+                      "end": (rec.get("outcome") or {}).get("end")}, indent=1))
+    return 0 if rec["status"] == "completed" else 2
+
+
+if __name__ == "__main__":
+    sys.exit(main())

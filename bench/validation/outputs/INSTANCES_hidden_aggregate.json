@@ -1,6 +1,6 @@
 {
  "split": "hidden",
- "date": "2026-11-24",
+ "date": "2026-12-07",
  "note": "aggregate only; identifiers and parameters of hidden instances are not published",
  "aggregate": {
   "F1": {
@@ -9,9 +9,9 @@
    "candidates": 12,
    "candidates_passed": 12,
    "reference_submissions": 12,
-   "invalid": 71,
+   "invalid": 72,
    "invalid_passed": 0,
-   "invalid_killed_on_target": 71,
+   "invalid_killed_on_target": 72,
    "infra_errors": 0,
    "candidate_rejections_by_row": {},
    "false_accept_rate": 0.0,
@@ -20,25 +20,25 @@
   "all": {
    "instances": 18,
    "validated": 18,
-   "candidates": 54,
-   "candidates_passed": 52,
-   "reference_submissions": 52,
-   "invalid": 195,
+   "candidates": 56,
+   "candidates_passed": 54,
+   "reference_submissions": 54,
+   "invalid": 196,
    "invalid_passed": 0,
-   "invalid_killed_on_target": 195,
+   "invalid_killed_on_target": 196,
    "infra_errors": 0,
    "candidate_rejections_by_row": {
     "scenario_valid": 2
    },
    "false_accept_rate": 0.0,
-   "candidate_reject_rate": 0.037
+   "candidate_reject_rate": 0.0357
   },
   "F2": {
    "instances": 6,
    "validated": 6,
-   "candidates": 19,
-   "candidates_passed": 17,
-   "reference_submissions": 17,
+   "candidates": 20,
+   "candidates_passed": 18,
+   "reference_submissions": 18,
    "invalid": 60,
    "invalid_passed": 0,
    "invalid_killed_on_target": 60,
@@ -47,14 +47,14 @@
     "scenario_valid": 2
    },
    "false_accept_rate": 0.0,
-   "candidate_reject_rate": 0.1053
+   "candidate_reject_rate": 0.1
   },
   "F5": {
    "instances": 8,
    "validated": 8,
-   "candidates": 23,
-   "candidates_passed": 23,
-   "reference_submissions": 23,
+   "candidates": 24,
+   "candidates_passed": 24,
+   "reference_submissions": 24,
    "invalid": 64,
    "invalid_passed": 0,
    "invalid_killed_on_target": 64,

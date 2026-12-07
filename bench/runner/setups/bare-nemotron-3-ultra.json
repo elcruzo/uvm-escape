@@ -1,0 +1,23 @@
+{
+ "name": "bare/nemotron-3-ultra",
+ "arm": "bare",
+ "max_usd": 10,
+ "routes": [
+  {
+   "provider": "chat",
+   "model": "nvidia/nemotron-3-ultra-550b-a55b",
+   "key": "NVIDIA_API_KEY",
+   "base_url": "https://integrate.api.nvidia.com/v1",
+   "max_output": 16000
+  }
+ ],
+ "training_cutoff": "TO BE FILLED FROM NVIDIA'S MODEL CARD",
+ "provider_retains_inputs": "NVIDIA API terms not checked",
+ "limits": {
+  "max_turns": 200,
+  "wall_s": 3600,
+  "memory": "6g",
+  "cpus": "2"
+ },
+ "note": "not metered on the NVIDIA free tier; max_usd applies only if a price is put on file"
+}

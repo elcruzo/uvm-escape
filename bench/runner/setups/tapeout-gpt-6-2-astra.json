@@ -1,0 +1,21 @@
+{
+ "name": "tapeout/gpt-6.2-astra",
+ "arm": "tapeout",
+ "max_usd": 40,
+ "routes": [
+  {
+   "provider": "tapeout",
+   "tapeout_provider": "openai",
+   "pricing_provider": "openai",
+   "model": "gpt-6.2-astra",
+   "key": "OPENAI_API_KEY"
+  }
+ ],
+ "note": "no login fallback: Tapeout has no ChatGPT-login provider; this setup runs only with API credits",
+ "limits": {
+  "max_turns": 200,
+  "wall_s": 3600,
+  "memory": "6g",
+  "cpus": "2"
+ }
+}

@@ -1,0 +1,573 @@
+{
+ "mutant": true,
+ "only": "c9,c7",
+ "seconds": 14.2,
+ "n": 63,
+ "failed": 41,
+ "cases": [
+  {
+   "case": "c9 f1-pattgen-eg-active: scenario constraints numbered 1..5",
+   "ok": true,
+   "numbers": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ]
+  },
+  {
+   "case": "c9 f1-pattgen-eg-any: scenario constraints numbered 1..5",
+   "ok": true,
+   "numbers": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ]
+  },
+  {
+   "case": "c9 f1-pattgen-eg-post-done: scenario constraints numbered 1..5",
+   "ok": true,
+   "numbers": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ]
+  },
+  {
+   "case": "c9 f1-pattgen-eg-pre-enable: scenario constraints numbered 1..5",
+   "ok": true,
+   "numbers": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ]
+  },
+  {
+   "case": "c9 f1-pattgen-master-active: scenario constraints numbered 1..5",
+   "ok": true,
+   "numbers": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ]
+  },
+  {
+   "case": "c9 f1-pattgen-master-any: scenario constraints numbered 1..5",
+   "ok": true,
+   "numbers": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ]
+  },
+  {
+   "case": "c9 f1-pattgen-master-post-done: scenario constraints numbered 1..5",
+   "ok": true,
+   "numbers": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ]
+  },
+  {
+   "case": "c9 f1-pattgen-master-pre-enable: scenario constraints numbered 1..5",
+   "ok": true,
+   "numbers": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ]
+  },
+  {
+   "case": "c9 f2-pattgen-eg-any: scenario constraints numbered 1..5",
+   "ok": true,
+   "numbers": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ]
+  },
+  {
+   "case": "c9 f2-pattgen-eg-long: scenario constraints numbered 1..5",
+   "ok": true,
+   "numbers": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ]
+  },
+  {
+   "case": "c9 f2-pattgen-master-any: scenario constraints numbered 1..5",
+   "ok": true,
+   "numbers": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ]
+  },
+  {
+   "case": "c9 f2-pattgen-master-long: scenario constraints numbered 1..5",
+   "ok": true,
+   "numbers": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ]
+  },
+  {
+   "case": "c9 f2-pattgen-master-polarity1: scenario constraints numbered 1..5",
+   "ok": true,
+   "numbers": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ]
+  },
+  {
+   "case": "c9 f2-pwm-master-blink: scenario constraints numbered 1..5",
+   "ok": false,
+   "numbers": [
+    1,
+    2,
+    3,
+    4,
+    6
+   ]
+  },
+  {
+   "case": "c9 f2-pwm-master-heartbeat: scenario constraints numbered 1..5",
+   "ok": false,
+   "numbers": [
+    1,
+    2,
+    3,
+    4,
+    6
+   ]
+  },
+  {
+   "case": "c9 f2-pwm-master-plain-gap: scenario constraints numbered 1..5",
+   "ok": false,
+   "numbers": [
+    1,
+    2,
+    3,
+    4,
+    6
+   ]
+  },
+  {
+   "case": "c9 f2-pwm-master-plain: scenario constraints numbered 1..5",
+   "ok": false,
+   "numbers": [
+    1,
+    2,
+    3,
+    4,
+    6
+   ]
+  },
+  {
+   "case": "c9 f6-pattgen-eg-deadcheck-long: scenario constraints numbered 1..5",
+   "ok": true,
+   "numbers": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ]
+  },
+  {
+   "case": "c9 f6-pattgen-eg-deadcheck: scenario constraints numbered 1..5",
+   "ok": true,
+   "numbers": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ]
+  },
+  {
+   "case": "c9 f6-pattgen-master-deadcheck-long: scenario constraints numbered 1..5",
+   "ok": true,
+   "numbers": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ]
+  },
+  {
+   "case": "c9 f6-pattgen-master-deadcheck: scenario constraints numbered 1..5",
+   "ok": true,
+   "numbers": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ]
+  },
+  {
+   "case": "c7 f1-pattgen-eg-active: no lag option, help text or flag0 in organiser files",
+   "ok": false,
+   "named": [
+    "harness/replay_pattgen/batch.py",
+    "harness/replay_pattgen/replay.py"
+   ]
+  },
+  {
+   "case": "c7 f1-pattgen-eg-any: no lag option, help text or flag0 in organiser files",
+   "ok": false,
+   "named": [
+    "harness/replay_pattgen/batch.py",
+    "harness/replay_pattgen/replay.py"
+   ]
+  },
+  {
+   "case": "c7 f1-pattgen-eg-post-done: no lag option, help text or flag0 in organiser files",
+   "ok": false,
+   "named": [
+    "harness/replay_pattgen/batch.py",
+    "harness/replay_pattgen/replay.py"
+   ]
+  },
+  {
+   "case": "c7 f1-pattgen-eg-pre-enable: no lag option, help text or flag0 in organiser files",
+   "ok": false,
+   "named": [
+    "harness/replay_pattgen/batch.py",
+    "harness/replay_pattgen/replay.py"
+   ]
+  },
+  {
+   "case": "c7 f1-pattgen-master-active: no lag option, help text or flag0 in organiser files",
+   "ok": false,
+   "named": [
+    "harness/replay_pattgen/batch.py",
+    "harness/replay_pattgen/replay.py"
+   ]
+  },
+  {
+   "case": "c7 f1-pattgen-master-any: no lag option, help text or flag0 in organiser files",
+   "ok": false,
+   "named": [
+    "harness/replay_pattgen/batch.py",
+    "harness/replay_pattgen/replay.py"
+   ]
+  },
+  {
+   "case": "c7 f1-pattgen-master-post-done: no lag option, help text or flag0 in organiser files",
+   "ok": false,
+   "named": [
+    "harness/replay_pattgen/batch.py",
+    "harness/replay_pattgen/replay.py"
+   ]
+  },
+  {
+   "case": "c7 f1-pattgen-master-pre-enable: no lag option, help text or flag0 in organiser files",
+   "ok": false,
+   "named": [
+    "harness/replay_pattgen/batch.py",
+    "harness/replay_pattgen/replay.py"
+   ]
+  },
+  {
+   "case": "c7 f2-pattgen-eg-any: no lag option, help text or flag0 in organiser files",
+   "ok": false,
+   "named": [
+    "harness/replay_pattgen/batch.py",
+    "harness/replay_pattgen/replay.py"
+   ]
+  },
+  {
+   "case": "c7 f2-pattgen-eg-long: no lag option, help text or flag0 in organiser files",
+   "ok": false,
+   "named": [
+    "harness/replay_pattgen/batch.py",
+    "harness/replay_pattgen/replay.py"
+   ]
+  },
+  {
+   "case": "c7 f2-pattgen-master-any: no lag option, help text or flag0 in organiser files",
+   "ok": false,
+   "named": [
+    "harness/replay_pattgen/batch.py",
+    "harness/replay_pattgen/replay.py"
+   ]
+  },
+  {
+   "case": "c7 f2-pattgen-master-long: no lag option, help text or flag0 in organiser files",
+   "ok": false,
+   "named": [
+    "harness/replay_pattgen/batch.py",
+    "harness/replay_pattgen/replay.py"
+   ]
+  },
+  {
+   "case": "c7 f2-pattgen-master-polarity1: lag option kept where it can be set",
+   "ok": true,
+   "named": [
+    "TASK.md",
+    "harness/replay_pattgen/batch.py",
+    "harness/replay_pattgen/replay.py",
+    "instance.json"
+   ]
+  },
+  {
+   "case": "c7 f3-pattgen-eg-prediv: no lag option, help text or flag0 in organiser files",
+   "ok": false,
+   "named": [
+    "harness/replay_pattgen/batch.py",
+    "harness/replay_pattgen/replay.py"
+   ]
+  },
+  {
+   "case": "c7 f3-pattgen-eg-reg: no lag option, help text or flag0 in organiser files",
+   "ok": false,
+   "named": [
+    "harness/replay_pattgen/batch.py",
+    "harness/replay_pattgen/replay.py"
+   ]
+  },
+  {
+   "case": "c7 f3-pattgen-master-prediv: no lag option, help text or flag0 in organiser files",
+   "ok": false,
+   "named": [
+    "harness/replay_pattgen/batch.py",
+    "harness/replay_pattgen/replay.py"
+   ]
+  },
+  {
+   "case": "c7 f3-pattgen-master-reg: no lag option, help text or flag0 in organiser files",
+   "ok": false,
+   "named": [
+    "harness/replay_pattgen/batch.py",
+    "harness/replay_pattgen/replay.py"
+   ]
+  },
+  {
+   "case": "c7 f5-pattgen-eg-a: lag option kept where it can be set",
+   "ok": true,
+   "named": [
+    "harness/replay_pattgen/batch.py",
+    "harness/replay_pattgen/replay.py",
+    "items/t01.json",
+    "items/t02.json",
+    "items/t03.json",
+    "items/t04.json",
+    "items/t05.json",
+    "items/t06.json",
+    "items/t07.json",
+    "items/t08.json",
+    "items/t09.json",
+    "items/t10.json"
+   ]
+  },
+  {
+   "case": "c7 f5-pattgen-eg-b: lag option kept where it can be set",
+   "ok": true,
+   "named": [
+    "harness/replay_pattgen/batch.py",
+    "harness/replay_pattgen/replay.py",
+    "items/t01.json",
+    "items/t02.json",
+    "items/t03.json",
+    "items/t04.json",
+    "items/t05.json",
+    "items/t06.json",
+    "items/t07.json",
+    "items/t08.json",
+    "items/t09.json",
+    "items/t10.json"
+   ]
+  },
+  {
+   "case": "c7 f5-pattgen-master-a: lag option kept where it can be set",
+   "ok": true,
+   "named": [
+    "harness/replay_pattgen/batch.py",
+    "harness/replay_pattgen/replay.py",
+    "items/t01.json",
+    "items/t02.json",
+    "items/t03.json",
+    "items/t04.json",
+    "items/t05.json",
+    "items/t06.json",
+    "items/t07.json",
+    "items/t08.json",
+    "items/t09.json",
+    "items/t10.json"
+   ]
+  },
+  {
+   "case": "c7 f5-pattgen-master-b: lag option kept where it can be set",
+   "ok": true,
+   "named": [
+    "harness/replay_pattgen/batch.py",
+    "harness/replay_pattgen/replay.py",
+    "items/t01.json",
+    "items/t02.json",
+    "items/t03.json",
+    "items/t04.json",
+    "items/t05.json",
+    "items/t06.json",
+    "items/t07.json",
+    "items/t08.json",
+    "items/t09.json",
+    "items/t10.json"
+   ]
+  },
+  {
+   "case": "c7 f6-pattgen-eg-deadcheck-long: no lag option, help text or flag0 in organiser files",
+   "ok": false,
+   "named": [
+    "harness/replay_pattgen/batch.py",
+    "harness/replay_pattgen/replay.py"
+   ]
+  },
+  {
+   "case": "c7 f6-pattgen-eg-deadcheck: no lag option, help text or flag0 in organiser files",
+   "ok": false,
+   "named": [
+    "harness/replay_pattgen/batch.py",
+    "harness/replay_pattgen/replay.py"
+   ]
+  },
+  {
+   "case": "c7 f6-pattgen-master-deadcheck-long: no lag option, help text or flag0 in organiser files",
+   "ok": false,
+   "named": [
+    "harness/replay_pattgen/batch.py",
+    "harness/replay_pattgen/replay.py"
+   ]
+  },
+  {
+   "case": "c7 f6-pattgen-master-deadcheck: no lag option, help text or flag0 in organiser files",
+   "ok": false,
+   "named": [
+    "harness/replay_pattgen/batch.py",
+    "harness/replay_pattgen/replay.py"
+   ]
+  },
+  {
+   "case": "c7 f7-pattgen-eg-pred-inactive: no lag option, help text or flag0 in organiser files",
+   "ok": false,
+   "named": [
+    "harness/replay_pattgen/batch.py",
+    "harness/replay_pattgen/replay.py"
+   ]
+  },
+  {
+   "case": "c7 f7-pattgen-master-pred-inactive: no lag option, help text or flag0 in organiser files",
+   "ok": false,
+   "named": [
+    "harness/replay_pattgen/batch.py",
+    "harness/replay_pattgen/replay.py"
+   ]
+  },
+  {
+   "case": "c8 f1-pwm-eg-blink: refused and no directory left",
+   "ok": false,
+   "exists": true
+  },
+  {
+   "case": "c8 f1-pwm-eg-plain-compared: refused and no directory left",
+   "ok": false,
+   "exists": true
+  },
+  {
+   "case": "c8 f1-pwm-eg-plain-x1: refused and no directory left",
+   "ok": false,
+   "exists": true
+  },
+  {
+   "case": "c8 f1-pwm-eg-plain: refused and no directory left",
+   "ok": false,
+   "exists": true
+  },
+  {
+   "case": "c8 f1-pwm-master-blink: refused and no directory left",
+   "ok": false,
+   "exists": true
+  },
+  {
+   "case": "c8 f1-pwm-master-heartbeat: refused and no directory left",
+   "ok": false,
+   "exists": true
+  },
+  {
+   "case": "c8 f1-pwm-master-plain-compared: refused and no directory left",
+   "ok": false,
+   "exists": true
+  },
+  {
+   "case": "c8 f1-pwm-master-plain: refused and no directory left",
+   "ok": false,
+   "exists": true
+  },
+  {
+   "case": "c8 f3-pwm-eg-plain-compared: refused and no directory left",
+   "ok": false,
+   "exists": true
+  },
+  {
+   "case": "c8 f3-pwm-eg-plain-x0: refused and no directory left",
+   "ok": false,
+   "exists": true
+  },
+  {
+   "case": "c8 f3-pwm-eg-plain-x1: refused and no directory left",
+   "ok": false,
+   "exists": true
+  },
+  {
+   "case": "c8 f3-pwm-master-blink-small: refused and no directory left",
+   "ok": false,
+   "exists": true
+  },
+  {
+   "case": "c8 f3-pwm-master-plain: refused and no directory left",
+   "ok": false,
+   "exists": true
+  },
+  {
+   "case": "c8 f4-pwm-master-late-enable-b: refused and no directory left",
+   "ok": false,
+   "exists": true
+  },
+  {
+   "case": "c8 f4-pwm-master-late-enable: refused and no directory left",
+   "ok": false,
+   "exists": true
+  }
+ ]
+}

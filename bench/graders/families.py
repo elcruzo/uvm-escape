@@ -119,8 +119,8 @@ def f1_pattgen(inst, sub, rows, opts):
     rows.add("not_a_timeout", (r.get("n_items") or 0) >= 1 and (r.get("n_compared") or 0) >= 1,
              dict(n_items=r.get("n_items"), n_compared=r.get("n_compared"), note="an accepted run that compares nothing ends by timeout in the bench"))
     N = P.get("min_compared_after", 1)
-    c = PG.compared_after(r, j["first"]) if viol else 0
-    rows.add("compared_after_violation", viol and c >= N, dict(compared_items_published_at_or_after_first_violation=c, need=N) if viol else NE,
+    c = PG.compared_after(r, j["first"], tr, v) if viol else 0
+    rows.add("compared_after_violation", viol and c >= N, dict(compared_items_after_first_violation=c, need=N) if viol else NE,
              score=min(1.0, c / N) if N else 1.0)
     if P.get("window", "any") != "any":
         _, binfo = PG.check_scenario(base, None, need_done=False)
@@ -270,8 +270,8 @@ def f3_judge_pattgen(text, rc, v, N):
     r = PG.replay(tr, v)
     if not PG.accepted(r) or (r.get("n_compared") or 0) < 1:
         return False, "rejected by the real classes or nothing compared"
-    if N and PG.compared_after(r, j["first"]) < N:
-        return False, "no compared item at or after the violation"
+    if N and PG.compared_after(r, j["first"], tr, v) < N:
+        return False, "no compared item after the violation"
     return True, "escape"
 
 
