@@ -200,6 +200,10 @@ class OpenAIResponses(Provider):
 # ---- Google Gemini generateContent ---------------------------------------------------------------------------------
 class Gemini(Provider):
     def turn(self, system, history, tools):
+        return self._generate((self.base_url or "https://generativelanguage.googleapis.com") + f"/v1beta/models/{self.model}:generateContent",
+                              {"x-goog-api-key": self.key}, system, history, tools)
+
+    def _generate(self, url, headers, system, history, tools):
         contents = []
         for h in history:
             if h["role"] == "user":
@@ -214,8 +218,7 @@ class Gemini(Provider):
                 "generationConfig": {"maxOutputTokens": self.max_output}}
         if self.reasoning:
             body["generationConfig"]["thinkingConfig"] = {"thinkingLevel": self.reasoning}
-        _, p = _post((self.base_url or "https://generativelanguage.googleapis.com") + f"/v1beta/models/{self.model}:generateContent",
-                     {"x-goog-api-key": self.key}, body, self.timeout_s)
+        _, p = _post(url, headers, body, self.timeout_s)
         cand = (p.get("candidates") or [{}])[0]
         parts = (cand.get("content") or {}).get("parts") or []
         u = p.get("usageMetadata") or {}
@@ -226,6 +229,22 @@ class Gemini(Provider):
                                output=(u.get("candidatesTokenCount") or 0) + (u.get("thoughtsTokenCount") or 0) if u else None,
                                reasoning=u.get("thoughtsTokenCount")),
                     stop=str(cand.get("finishReason")), raw=parts, model=p.get("modelVersion"))
+
+
+class GeminiVertex(Gemini):
+    """The same request on Vertex AI (Google's fallback route for the same model id): the project and location the route names,
+    an OAuth token from the organiser's application-default credentials (`token_fn`), fetched again before it expires."""
+    project: str = ""
+    location: str = "global"
+    token_fn: object = None
+    _token: tuple = (0.0, "")
+
+    def turn(self, system, history, tools):
+        if time.time() - self._token[0] > 2400:          # ADC access tokens last an hour
+            self._token = (time.time(), self.token_fn())
+        host = "aiplatform.googleapis.com" if self.location == "global" else f"{self.location}-aiplatform.googleapis.com"
+        return self._generate(f"https://{host}/v1/projects/{self.project}/locations/{self.location}/publishers/google/models/{self.model}:generateContent",
+                              {"authorization": f"Bearer {self._token[1]}"}, system, history, tools)
 
 
 # ---- OpenAI-compatible Chat Completions (NVIDIA API, local llama.cpp / vLLM) -----------------------------------------
@@ -261,7 +280,7 @@ class ChatCompat(Provider):
                     stop=str(ch.get("finish_reason")), raw=raw, model=p.get("model"))
 
 
-KINDS = {"anthropic": Anthropic, "openai": OpenAIResponses, "gemini": Gemini, "chat": ChatCompat}
+KINDS = {"anthropic": Anthropic, "openai": OpenAIResponses, "gemini": Gemini, "gemini-vertex": GeminiVertex, "chat": ChatCompat}
 
 
 def with_retries(fn, log, attempts=6, base=4.0):

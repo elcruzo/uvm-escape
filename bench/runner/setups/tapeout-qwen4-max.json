@@ -1,0 +1,22 @@
+{
+ "name": "tapeout/qwen4-max",
+ "arm": "tapeout",
+ "max_usd": 20,
+ "routes": [
+  {
+   "provider": "tapeout",
+   "tapeout_provider": "deepinfra",
+   "pricing_provider": "chat",
+   "model": "Qwen/Qwen4-Max",
+   "key": "DEEPINFRA_API_KEY",
+   "max_tokens": 16000
+  }
+ ],
+ "training_cutoff": "not checked",
+ "limits": {
+  "max_turns": 200,
+  "wall_s": 3600,
+  "memory": "6g",
+  "cpus": "2"
+ }
+}

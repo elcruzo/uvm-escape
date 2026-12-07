@@ -24,7 +24,7 @@ TAPEOUT_DIR = pathlib.Path(os.environ.get("SBB_TAPEOUT_DIR", "/Users/elcruzo/Des
 BIN = TAPEOUT_DIR / ".venv/bin"
 FROZEN = ".tapeout_submitted"
 KEY_ENV = {"anthropic": "ANTHROPIC_API_KEY", "openai": "OPENAI_API_KEY", "gemini": "GEMINI_API_KEY",
-           "openai-compat": "TAPEOUT_OPENAI_COMPAT_API_KEY", "llamacpp": "LLAMA_SERVER_API_KEY"}   # Tapeout's registry names (llm/registry.py)
+           "deepinfra": "DEEPINFRA_API_KEY", "llamacpp": "LLAMA_SERVER_API_KEY"}   # Tapeout's registry names (llm/registry.py PROVIDER_CATALOG)
 GOAL = ("Read /work/TASK.md and /work/WORKSPACE.md and carry out the task. Write your submission into /work/submission exactly as "
         "TASK.md specifies, then submit it with dv_submit.")
 LEDGER_DUMP = r"""
@@ -60,6 +60,8 @@ def run(route, sb, limits, key: str, log, task: dict) -> dict:
             argv += ["--base-url", route["base_url"]]
         if route.get("reasoning_effort"):
             argv += ["--reasoning-effort", route["reasoning_effort"]]
+        if route.get("max_tokens"):
+            argv += ["--max-tokens", str(route["max_tokens"])]
         t0 = time.time()
         try:
             p = subprocess.run([*argv, GOAL], env=env, capture_output=True, text=True, timeout=limits["wall_s"])

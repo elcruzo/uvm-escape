@@ -5,19 +5,19 @@
  "routes": [
   {
    "provider": "chat",
-   "model": "nvidia/nemotron-3-ultra-550b-a55b",
-   "key": "NVIDIA_API_KEY",
-   "base_url": "https://integrate.api.nvidia.com/v1",
+   "model": "nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B",
+   "key": "DEEPINFRA_API_KEY",
+   "base_url": "https://api.deepinfra.com/v1/openai",
    "max_output": 16000
   }
  ],
- "training_cutoff": "TO BE FILLED FROM NVIDIA'S MODEL CARD",
- "provider_retains_inputs": "NVIDIA API terms not checked",
+ "training_cutoff": "not checked",
+ "provider_retains_inputs": "DeepInfra terms not checked",
+ "note": "DeepInfra caps output at 16384 tokens for most models (DeepInfra /v1/openai/models docs); id confirmed in DeepInfra /v1/openai/models, read 2026-12-07",
  "limits": {
   "max_turns": 200,
   "wall_s": 3600,
   "memory": "6g",
   "cpus": "2"
- },
- "note": "not metered on the NVIDIA free tier; max_usd applies only if a price is put on file"
+ }
 }

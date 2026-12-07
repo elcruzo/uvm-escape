@@ -78,7 +78,7 @@ def pricer(provider: str, model: str):
         return lambda u: None
 
     def usd(u):
-        inp, cr, cw, out = u.get("input", 0), u.get("cached_input", 0), u.get("cache_write", 0), u.get("output", 0)
+        inp, cr, cw, out = (u.get(k) or 0 for k in ("input", "cached_input", "cache_write", "output"))   # a provider may report None
         crp = p.get("cache_read", p["input"])
         if provider == "anthropic":           # input_tokens excludes cache reads and writes
             c = inp * p["input"] + cr * crp + cw * p.get("cache_write", p["input"]) + out * p["output"]
@@ -108,8 +108,33 @@ def make_provider(route):
     if route.get("key") and not key:
         raise AL.RouteFailed("no_key", f"{route['key']} is not set in the harness env file")
     cls = PR.KINDS[kind]
-    return cls(name=kind, model=route["model"], key=key or "", base_url=route.get("base_url", ""), reasoning=route.get("reasoning"),
-               max_output=route.get("max_output", 32000))
+    p = cls(name=kind, model=route["model"], key=key or "", base_url=route.get("base_url", ""), reasoning=route.get("reasoning"),
+            max_output=route.get("max_output", 32000))
+    if kind == "gemini-vertex":
+        p.project, p.location = _vertex_target(route)
+        p.token_fn = adc_token
+        p.token_fn()   # fails loudly now, before a sandbox starts, when application-default credentials are missing
+    return p
+
+
+def _vertex_target(route):
+    """(project, location) for a Vertex route, from the variables the route names in the env file."""
+    got = {v: env_key(route[v]) for v in ("project_env", "location_env")}
+    missing = [route[v] for v, val in got.items() if not val]
+    if missing:
+        raise AL.RouteFailed("no_key", f"{', '.join(missing)} not set in the harness env file")
+    return got["project_env"], got["location_env"]
+
+
+def adc_token() -> str:
+    """An OAuth access token from this machine's gcloud application-default credentials. Never printed or logged."""
+    try:
+        r = subprocess.run(["gcloud", "auth", "application-default", "print-access-token"], capture_output=True, text=True, timeout=60)
+    except (OSError, subprocess.TimeoutExpired) as e:
+        raise AL.RouteFailed("auth", f"gcloud application-default credentials unavailable: {type(e).__name__}") from None
+    if r.returncode != 0 or not r.stdout.strip():
+        raise AL.RouteFailed("auth", f"gcloud auth application-default print-access-token exited {r.returncode}")
+    return r.stdout.strip()
 
 
 def run_route(route, inst, ws_dir, limits, host, log):
@@ -172,8 +197,13 @@ def main():
             rec["routes_tried"].append(dict(provider=route["provider"], model=route["model"], result="served"))
             break
         except AL.RouteFailed as e:
-            rec["routes_tried"].append(dict(provider=route["provider"], model=route["model"], result="failed", kind=e.kind, message=PR.redact(e.message)))
+            spent = getattr(e, "usage", None) or {}
+            price_as = route.get("pricing_provider", route["provider"])
+            rec["routes_tried"].append(dict(provider=route["provider"], model=route["model"], result="failed", kind=e.kind, message=PR.redact(e.message),
+                                            usage=spent, cost_usd=pricer(price_as, route["model"])(spent) if spent else 0.0))
             log(dict(event="route_failed", kind=e.kind, message=PR.redact(e.message)))
+            if "fallback_on" in route and e.kind not in route["fallback_on"]:
+                break   # this route's fallback is for the listed failures only (Gemini: availability, not auth or a bad request)
         except SandboxError as e:
             rec["routes_tried"].append(dict(provider=route["provider"], model=route["model"], result="sandbox_fault", message=str(e)[:300]))
             break
@@ -197,6 +227,8 @@ def main():
         usd = pricer(price_as, route["model"])(out["usage"])
         rec.update(route=dict(provider=route["provider"], model=route["model"], reasoning=route.get("reasoning")), outcome=out, usage=out["usage"],
                    cost_usd=usd, cost_basis=price_basis(price_as, route["model"]), submission_notes=notes, submission_present=have)
+        failed = [r.get("cost_usd") for r in rec["routes_tried"] if r["result"] == "failed"]
+        rec["cost_usd_with_failed_routes"] = None if usd is None or None in failed else round(usd + sum(failed), 4)
         if out.get("model_calls", 0) == 0 or not out["usage"].get("output"):
             rec.update(status="infra_fault", exclusion="the route produced no model output token; not graded")
         else:

@@ -11,7 +11,7 @@ deadkeys     Real dead credentials, one call each: the revoked Anthropic key of 
              `infra_fault` with no grade (Carry v0.1 graded such trials as answers).
 fallthrough  A trial whose first route is the revoked key and whose second route works must be served by the second,
              record the first as failed, and grade only the second (one cheap real model call; F5 instance).
-emptyoutput  A provider that answers HTTP 200 with no output token (a local stub endpoint) gives infra_fault, no grade.\ncollects     A scripted provider writes and submits a file; the record shows it collected and graded.
+emptyoutput  A provider that answers HTTP 200 with no output token (a local stub endpoint) gives infra_fault, no grade.\ncollects     A scripted provider writes and submits a file; the record shows it collected and graded.\nfallback_policy  `fallback_on` limits fallthrough to the listed failures; a failed attempt's billed tokens stay in the record.
 
 Each case states its expected outcome as a literal. Exit status 0 only if all hold. Record:
 ~/agent-work/sbb-run/tests/TRIAL_TESTS_<host>.json (no key value is ever written).
@@ -128,6 +128,53 @@ def emptyoutput(host):
           status=rec.get("status"), exclusion=rec.get("exclusion"))
 
 
+def fallback_policy(host):
+    """A route's `fallback_on` limits fallthrough to the failures it lists (Gemini: availability, never auth), and a failed attempt's
+    billed tokens are kept in the record. Local stub endpoints (Chat Completions format): /auth answers 401; /turn-then-quota answers one
+    text turn and then 429 'quota exceeded'; /empty answers with no output token."""
+    import http.server, threading
+    seen = {}
+    class H(http.server.BaseHTTPRequestHandler):
+        def do_POST(self):
+            self.rfile.read(int(self.headers.get("content-length") or 0))
+            path = self.path.split("/")[1]
+            seen[path] = seen.get(path, 0) + 1
+            if path == "auth" or (path == "turn-then-quota" and seen[path] > 1):
+                code, body = (401, {"error": {"message": "invalid api key"}}) if path == "auth" else (429, {"error": {"message": "You exceeded your current quota"}})
+            else:
+                text = "" if path == "empty" else "thinking about it"
+                code, body = 200, {"model": "stub", "choices": [{"message": {"role": "assistant", "content": text}, "finish_reason": "stop"}],
+                                   "usage": {"prompt_tokens": 1000, "completion_tokens": 0 if path == "empty" else 200}}
+            raw = json.dumps(body).encode()
+            self.send_response(code); self.send_header("content-type", "application/json"); self.send_header("content-length", str(len(raw))); self.end_headers()
+            self.wfile.write(raw)
+        def log_message(self, *a):
+            pass
+    srv = http.server.ThreadingHTTPServer(("127.0.0.1", 0), H)
+    threading.Thread(target=srv.serve_forever, daemon=True).start()
+    url = lambda p: f"http://127.0.0.1:{srv.server_address[1]}/{p}"
+    priced = "openai/gpt-oss-120b"   # any model with a price on file, so the failed attempt's cost is computed
+    try:
+        a = run_trial(host, "f5-pattgen-master-a", dict(name="test/fallback-auth", arm="test", max_usd=1, routes=[
+            dict(provider="chat", model=priced, base_url=url("auth"), fallback_on=["credit"]), dict(provider="chat", model=priced, base_url=url("empty"))]))
+        b = run_trial(host, "f5-pattgen-master-a", dict(name="test/fallback-quota", arm="test", max_usd=1, routes=[
+            dict(provider="chat", model=priced, base_url=url("turn-then-quota"), fallback_on=["credit"]), dict(provider="chat", model=priced, base_url=url("empty"))]))
+        c = run_trial(host, "f5-pattgen-master-a", dict(name="test/fallback-any", arm="test", max_usd=1, routes=[
+            dict(provider="chat", model=priced, base_url=url("auth")), dict(provider="chat", model=priced, base_url=url("empty"))]))
+    finally:
+        srv.shutdown()
+    ta, tb, tc = (r.get("routes_tried") or [] for r in (a, b, c))
+    check("fallback_policy: an auth failure not listed in fallback_on ends the trial; the second route is never tried",
+          [(r["result"], r.get("kind")) for r in ta] == [("failed", "auth")] and a.get("status") == "infra_fault", routes=ta)
+    check("fallback_policy: a quota failure listed in fallback_on falls through to the second route",
+          [r["result"] for r in tb] == ["failed", "served"] and tb[0].get("kind") == "credit", routes=tb)
+    # one served turn: 1000 input and 200 output tokens at gpt-oss-120b's 0.037 / 0.17 per 1M = 0.000071 USD, rounded to 4 places
+    check("fallback_policy: the failed attempt's billed tokens and cost are recorded",
+          (tb[0].get("usage") or {}).get("output") == 200 and (tb[0].get("usage") or {}).get("input") == 1000 and tb[0].get("cost_usd") == 0.0001, first=tb[:1])
+    check("fallback_policy: without fallback_on a route falls through on any failure, as before",
+          [r["result"] for r in tc] == ["failed", "served"], routes=tc)
+
+
 def collects(host):
     """A scripted provider (local stub endpoint, Chat Completions format) writes a well-formed F5 answers.json and submits through
     the real trial path; the record must show the file collected and graded past its well-formedness gate."""
@@ -206,7 +253,7 @@ def run_trial(host, iid, setup):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--host", default="local"); ap.add_argument("--only", default="isolation,deadkeys,fallthrough,emptyoutput,collects,symlinked_submission,grader_environment")
+    ap.add_argument("--host", default="local"); ap.add_argument("--only", default="isolation,deadkeys,fallthrough,emptyoutput,collects,symlinked_submission,grader_environment,fallback_policy")
     ap.add_argument("--plant", action="store_true", help="mutant: plant a synthetic key-shaped string; the isolation scan must fail")
     a = ap.parse_args()
     global PLANT

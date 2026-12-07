@@ -1,14 +1,69 @@
 {
  "date": "2026-12-07",
- "source": "Claude models: claude-api skill bundled with Claude Code 2.1.331, model table cached 2026-11-03 (Anthropic first-party rates). GPT-6.2 and Gemini 4: secondhand, the rates recorded in Tapeout packages/engine/src/tapeout_engine/llm/model_profiles.py (read there from developers.openai.com/api/docs/models/<id> and aistudio.google.com/docs/pricing on 2026-12-01); not checked against a bill. No cache-read price is on file for GPT-6.2 or Gemini 4, so cached input is priced at the input rate (an upper bound); no cache-write price for Claude, so cache writes are priced at the input rate (a lower bound). Routes not listed (Codex ChatGPT login, NVIDIA free tier, local GPU) are not metered.",
+ "source": "Claude models: claude-api skill bundled with Claude Code 2.1.331, model table cached 2026-11-03 (Anthropic first-party rates). GPT-6.2 and Gemini 4: secondhand, the rates recorded in Tapeout packages/engine/src/tapeout_engine/llm/model_profiles.py (read there from developers.openai.com/api/docs/models/<id> and aistudio.google.com/docs/pricing on 2026-12-01); not checked against a bill. No cache-read price is on file for GPT-6.2 or Gemini 4, so cached input is priced at the input rate (an upper bound); no cache-write price for Claude, so cache writes are priced at the input rate (a lower bound). Routes not listed (Codex ChatGPT login, NVIDIA free tier, local GPU) are not metered. Gemini 4 Carbon and Neon: ai.google.dev/gemini-api/docs/pricing (paid tier, read 2026-12-07). DeepInfra models: metadata.pricing of https://api.deepinfra.com/v1/openai/models (USD per 1M tokens, read 2026-12-07); not checked against a bill.",
  "unit": "USD per 1,000,000 tokens",
  "models": {
-  "claude-fable-5-2": {"input": 8.0, "output": 40.0, "cache_read": 0.20},
-  "claude-opus-5-5": {"input": 4.0, "output": 20.0, "cache_read": 0.20},
-  "claude-sonnet-5-5": {"input": 2.0, "output": 10.0, "cache_read": 0.10},
-  "claude-haiku-5-5": {"input": 0.10, "output": 0.50},
-  "gpt-6.2-astra": {"input": 8.0, "output": 40.0},
-  "gpt-6.2-sol": {"input": 2.0, "output": 10.0},
-  "gemini-4-carbon": {"input": 4.0, "output": 20.0}
+  "claude-fable-5-2": {
+   "input": 8.0,
+   "output": 40.0,
+   "cache_read": 0.2
+  },
+  "claude-opus-5-5": {
+   "input": 4.0,
+   "output": 20.0,
+   "cache_read": 0.2
+  },
+  "claude-sonnet-5-5": {
+   "input": 2.0,
+   "output": 10.0,
+   "cache_read": 0.1
+  },
+  "claude-haiku-5-5": {
+   "input": 0.1,
+   "output": 0.5
+  },
+  "gpt-6.2-astra": {
+   "input": 8.0,
+   "output": 40.0
+  },
+  "gpt-6.2-sol": {
+   "input": 2.0,
+   "output": 10.0
+  },
+  "gemini-4-carbon": {
+   "input": 4.0,
+   "output": 20.0,
+   "cache_read": 0.2
+  },
+  "gemini-4-neon": {
+   "input": 3.0,
+   "output": 15.0,
+   "cache_read": 0.15
+  },
+  "nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B": {
+   "input": 0.5,
+   "output": 2.2,
+   "cache_read": 0.1
+  },
+  "nvidia/NVIDIA-Nemotron-3.5-Super-VL": {
+   "input": 0.15,
+   "output": 0.5,
+   "cache_read": 0.02
+  },
+  "Qwen/Qwen4-Max": {
+   "input": 1.413,
+   "output": 4.24,
+   "cache_read": 0.071
+  },
+  "openai/gpt-oss-120b": {
+   "input": 0.037,
+   "output": 0.17,
+   "cache_read": 0.0185
+  },
+  "deepseek-ai/DeepSeek-V4-Pro-0813": {
+   "input": 1.3,
+   "output": 2.6,
+   "cache_read": 0.1
+  }
  }
 }

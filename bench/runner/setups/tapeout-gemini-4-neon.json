@@ -1,0 +1,20 @@
+{
+ "name": "tapeout/gemini-4-neon",
+ "arm": "tapeout",
+ "max_usd": 20,
+ "routes": [
+  {
+   "provider": "tapeout",
+   "tapeout_provider": "gemini",
+   "pricing_provider": "gemini",
+   "model": "gemini-4-neon",
+   "key": "GEMINI_API_KEY"
+  }
+ ],
+ "limits": {
+  "max_turns": 200,
+  "wall_s": 3600,
+  "memory": "6g",
+  "cpus": "2"
+ }
+}

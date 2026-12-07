@@ -1,0 +1,24 @@
+{
+ "name": "bare/gpt-oss-120b",
+ "arm": "bare",
+ "max_usd": 5,
+ "routes": [
+  {
+   "provider": "chat",
+   "model": "openai/gpt-oss-120b",
+   "key": "DEEPINFRA_API_KEY",
+   "base_url": "https://api.deepinfra.com/v1/openai",
+   "max_output": 16000,
+   "reasoning": "high"
+  }
+ ],
+ "training_cutoff": "not checked",
+ "provider_retains_inputs": "DeepInfra terms not checked",
+ "note": "DeepInfra caps output at 16384 tokens for most models (DeepInfra /v1/openai/models docs); id confirmed in DeepInfra /v1/openai/models, read 2026-12-07",
+ "limits": {
+  "max_turns": 200,
+  "wall_s": 3600,
+  "memory": "6g",
+  "cpus": "2"
+ }
+}
