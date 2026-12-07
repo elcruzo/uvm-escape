@@ -70,6 +70,9 @@ class Provider:
     max_output: int = 32000
     timeout_s: int = 600
 
+    def __post_init__(self):
+        """Adapters check their settings here (the dataclass __init__ calls it only because the base defines it)."""
+
     def turn(self, system: str, history: list, tools: list[Tool]) -> Turn:
         raise NotImplementedError
 
@@ -120,7 +123,17 @@ def classify(status: int, payload) -> ProviderError:
 
 
 # ---- Anthropic Messages ------------------------------------------------------------------------------------------
+ANTHROPIC_EFFORT = ("low", "medium", "high", "xhigh", "max")
+
+
 class Anthropic(Provider):
+    """Claude 5.x thinks adaptively, steered by `output_config.effort`; a thinking token budget is not accepted on these models
+    (https://docs.anthropic.com/en/docs/build-with-claude/effort). `reasoning` is the effort level; None leaves the model's default."""
+
+    def __post_init__(self):
+        if self.reasoning is not None and self.reasoning not in ANTHROPIC_EFFORT:
+            raise ValueError(f"Anthropic reasoning must be an effort level {ANTHROPIC_EFFORT}, not {self.reasoning!r}")
+
     def turn(self, system, history, tools):
         msgs = []
         for h in history:
@@ -137,7 +150,7 @@ class Anthropic(Provider):
         body = {"model": self.model, "max_tokens": self.max_output, "system": [{"type": "text", "text": system, "cache_control": {"type": "ephemeral"}}],
                 "messages": msgs, "tools": [{"name": t.name, "description": t.description, "input_schema": t.schema} for t in tools]}
         if self.reasoning:
-            body["thinking"] = {"type": "enabled", "budget_tokens": int(self.reasoning)}
+            body["output_config"] = {"effort": self.reasoning}
         _, p = _post((self.base_url or "https://api.anthropic.com") + "/v1/messages",
                      {"x-api-key": self.key, "anthropic-version": "2023-06-01"}, body, self.timeout_s)
         content = p.get("content") or []

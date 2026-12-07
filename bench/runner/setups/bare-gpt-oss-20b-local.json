@@ -17,6 +17,6 @@
   "memory": "6g",
   "cpus": "2"
  },
- "training_cutoff": "TO BE FILLED FROM THE MODEL CARD",
+ "training_cutoff": "2024-06 (gpt-oss model card, arXiv 2508.10925 section 2: \"a knowledge cutoff of June 2024\")",
  "provider_retains_inputs": "no: served locally"
 }
