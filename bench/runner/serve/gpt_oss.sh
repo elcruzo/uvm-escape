@@ -24,5 +24,8 @@ case "${2:-status}" in
                  setsid nohup llama.cpp/build/bin/llama-server $(printf '%q ' "${ARGS[@]}") > server.log 2>&1 < /dev/null &
                  echo started \$!" ;;
   stop)  ssh $H "pkill -f '$PAT' && echo stopped || echo not running" ;;
-  status) ssh $H "pgrep -af '$PAT' | cut -c1-100 || echo not running; curl -s 127.0.0.1:18080/health; echo; nvidia-smi --query-gpu=memory.used,memory.total,utilization.gpu --format=csv,noheader" ;;
+  # status: the server's pid, whether it holds the GPU (open /dev/nvidia* files, libcuda mapped), its health, and GPU memory in use
+  status) ssh $H "p=\$(pgrep -f '$PAT'); if [ -z \"\$p\" ]; then echo not running; else echo pid \$p; \
+                  echo gpu files open: \$(ls -l /proc/\$p/fd 2>/dev/null | grep -c '/dev/nvidia'); echo libcuda mapped: \$(grep -c libcuda /proc/\$p/maps); fi; \
+                  curl -s 127.0.0.1:18080/health; echo; nvidia-smi --query-gpu=memory.used,memory.total,utilization.gpu --format=csv,noheader" ;;
 esac
