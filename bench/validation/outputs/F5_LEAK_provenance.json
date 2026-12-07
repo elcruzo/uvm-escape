@@ -1,1 +1,19 @@
-{"templates_sha256": "7a9e60adc81a270a4e93eaa9ea439e4382af575a167757abceffb49707bd3c46", "draws": 301, "mutants": {"m2e90318": "2e90318", "m8fc7a57": "8fc7a57"}, "image": "localhost/scoreboardbench-sandbox:20261123-amd64"}
+{
+ "draws": 1001,
+ "image": "cf3ad06b0268147c4ad2d56e2c0b36bba312d937e4f0bd13b1af9e7708d2004a",
+ "image_tag": "localhost/scoreboardbench-sandbox:20261123-amd64",
+ "mutants": {
+  "m2e90318": "2e90318",
+  "m8fc7a57": "8fc7a57"
+ },
+ "sha256": {
+  "bench/gen/templates.py": "7a9e60adc81a270a4e93eaa9ea439e4382af575a167757abceffb49707bd3c46",
+  "bench/validation/f5_leak/feats.py": "38d11a297a4ab2c3d7a8eb274e987abc4cee6ef59e847884b36a2e5f326cb377",
+  "bench/validation/f5_leak/gen.py": "57e890e75198cef17284842dce8189f7a4d084f952467cbb49acb951fcd2d511",
+  "bench/validation/f5_leak/leak.py": "14f4283c9a120b48a5e0b547bc027a07dc4fec42dfa129a28b12a43c6aaebead",
+  "bench/validation/f5_leak/check.py": "f825bf6551ae18d040a807155fb2a9346026d1d967c4d0ef822f3014a453438b",
+  "bench/validation/f5_leak/build_sims.py": "a85e6e610d3cf375051551daa4d7c3b306743d2e33c09800d5d0f123ea5f449e",
+  "mutant_templates_2e90318.py": "0ffa398fb88120148904306acd7cfda00c31e46e97b5c5709d0906583854e85e",
+  "mutant_templates_8fc7a57.py": "10cecd8abb87a972956369bf93ebdff54c515b512748311b143fda619227ee4f"
+ }
+}

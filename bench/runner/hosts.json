@@ -7,6 +7,7 @@
  "tanuki": {
   "image": "localhost/scoreboardbench-sandbox:20261123-amd64",
   "max_jobs": 6,
-  "note": "podman over ssh; capped at 6 (host oversubscribed on CPU)"
+  "note": "podman over ssh; capped at 6 (host oversubscribed on CPU)",
+  "image_id": "cf3ad06b0268147c4ad2d56e2c0b36bba312d937e4f0bd13b1af9e7708d2004a"
  }
 }

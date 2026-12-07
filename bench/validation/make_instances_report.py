@@ -186,6 +186,9 @@ S = [B, "", "# Part II. Instances of the families F1 to F7", "", CANARY, "",
      f"Pins delayed by 2 and by 5 lines with the interrupt unchanged, on the `-any` F1 instances. Public: {sum(c['passed'] for c in preq)} of {len(preq)} passed. Hidden: {REQ.get('passed', 0)} of {REQ.get('n', 0)} "
      "(the `-any` templates are open-book in every split and have no hidden draw).", "",
      "### 14.3 Aggregates", "", "Public split:", ""] + agg_table(A) + ["Hidden split (new secret seed; aggregate only):", ""] + agg_table(H) + [
+     "Adversarial submissions are deduplicated by content (`validate_instances.py`), so an instance can have fewer than its template's number. "
+     "Each F5 item draws its verdict independently, so an F5 instance can hold one verdict only; on an all-REJECT instance `trust_the_checker` "
+     "equals `all_violating` and one of the two is dropped (bench/AUDIT_05d.md, correction 6). This is why the hidden F5 count can fall short of eight per instance.", "",
      "### 14.4 Open-book in every split", "",
      f"{len(ob_only)} of the {nt} public instances: " + ", ".join(f"`{x}`" for x in ob_only) + ".", "",
      "Reasons (`bench/gen/templates.py: OPEN_BOOK_ONLY`): the PWM late-enable condition is public and stood in every bundle (7); one answer for every F6 instance, readable in every PATTGEN bundle (4);",

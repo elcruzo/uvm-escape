@@ -6,10 +6,12 @@ audit04_corrections.py; 3 and 5 are cases symlinked_submission and grader_enviro
 
 c2  Every hidden instance builds into a bundle (the bundler used to refuse all 18: their TASK.md equals the stored hidden
     brief), and no bundle holds a hidden file other than that brief.
-c4  No setup-only learner beats the prior-only policy on any F5 template, by the F5 setup-leak oracle on fresh draws of this
-    tree's generator, and the oracle finds the leaks of the two earlier generators (bench/AUDIT_05.md correction 4,
-    bench/AUDIT_05b.md, bench/AUDIT_05c.md: the lag, then inact_pcl with no disable on PATTGEN and the enable lead on PWM master,
-    then the pass rate of whole instances). The earlier case here, a lookup table on REJECT items only, missed the last of these.
+c4  No setup-only learner beats chance (check.py's exact laws) on any F5 template, and the generator's classes are fair coins
+    given the verdict (balance, composition, independence), by the F5 setup-leak oracle on fresh draws of this tree's generator;
+    the oracle finds the leaks of the two earlier generators (bench/AUDIT_05.md correction 4, bench/AUDIT_05b.md,
+    bench/AUDIT_05c.md: the lag, then inact_pcl with no disable on PATTGEN and the enable lead on PWM master, then the pass rate
+    of whole instances). The reports must be of this tree's generator and oracle code, of the mutants' commits, of the image
+    recorded for tanuki, with every template drawn as often as the provenance says (bench/AUDIT_05d.md corrections 2 and 5).
 """
 from __future__ import annotations
 import hashlib, json, pathlib, shutil, sys
@@ -46,27 +48,41 @@ def c2():
 
 
 def c4():
-    """The F5 setup-leak oracle (bench/validation/f5_leak, bench/AUDIT_05c.md) on the generator in this tree: its reports must be
-    of these templates.py bytes and every F5 template, the repository's generator must show no setup-only learner beating the
-    prior-only policy, and both mutant generators (the leaking ones of 2e90318 and 8fc7a57) must show a leak. The reports are
-    produced by f5_leak/run_tanuki.sh (simulations of fresh draws; too heavy to run here)."""
+    """The F5 setup-leak oracle's receipts (bench/validation/f5_leak, produced by its run_tanuki.sh: simulations of fresh draws,
+    too heavy to run here), judged by its check.py and bound to what they were made from."""
+    import subprocess
     sys.path.insert(0, str(HERE / "f5_leak"))
     import check as LK, templates as TP
     out = HERE / "outputs"
     prov = json.loads((out / "F5_LEAK_provenance.json").read_text())
-    sha = hashlib.sha256((BENCH / "gen/templates.py").read_bytes()).hexdigest()
-    check("c4 the leak reports are of this tree's bench/gen/templates.py", prov["templates_sha256"] == sha, report=prov["templates_sha256"][:12], tree=sha[:12])
+    _c4_provenance(prov, subprocess)
     want = {f"{ip}-{v}-{slug}" for fam, ip, v, slug, _ in TP.templates() if fam == "F5"}
     for g, leak_expected in (("repo", False), ("m2e90318", True), ("m8fc7a57", True)):
         rep = json.loads((out / f"F5_LEAK_{g}.json").read_text())
         check(f"c4 {g}: the report covers every F5 template", set(rep) == want, missing=sorted(want - set(rep)), extra=sorted(set(rep) - want))
-        found = LK.leaks(rep)
+        counts = {t: (r["n_draws"], r["test_draws"]) for t, r in rep.items()}
+        check(f"c4 {g}: every template has {prov['draws']} draws, {prov['draws'] - 200} of them tested",
+              all(c == (prov["draws"], prov["draws"] - 200) for c in counts.values()), counts=counts)
+        found, skew = LK.judgement(rep)
         check(f"c4 {g}: " + ("a setup-only learner beats chance (the mutant leaks, so the oracle can fail)" if leak_expected
                              else "no setup-only learner beats chance on any F5 template"), bool(found) == leak_expected, leaks=[x[:3] for x in found[:6]])
         if not leak_expected:
-            skew = LK.unbalanced(rep)
-            check(f"c4 {g}: each verdict's two classes are equally likely, as the generator states", not skew, unbalanced=[x[:3] for x in skew])
+            check(f"c4 {g}: the classes are fair coins given the verdict (balance, composition, independence)", not skew, rejected=[x[:3] for x in skew])
 
+
+def _c4_provenance(prov, subprocess):
+    """The receipts' code is this tree's, the mutants' templates are their commits', the image is the one recorded for tanuki."""
+    files = {"bench/gen/templates.py": BENCH / "gen/templates.py",
+             **{f"bench/validation/f5_leak/{n}.py": HERE / "f5_leak" / f"{n}.py" for n in ("feats", "gen", "leak", "check", "build_sims")}}
+    for key, path in files.items():
+        tree = hashlib.sha256(path.read_bytes()).hexdigest()
+        check(f"c4 the receipts ran this tree's {key}", prov["sha256"].get(key) == tree, receipt=str(prov["sha256"].get(key))[:12], tree=tree[:12])
+    for g, commit in prov["mutants"].items():
+        src = subprocess.run(["git", "-C", str(BENCH.parent), "show", f"{commit}:bench/gen/templates.py"], capture_output=True, check=True).stdout
+        key = f"mutant_templates_{commit}.py"
+        check(f"c4 mutant {g} ran templates.py of {commit}", prov["sha256"].get(key) == hashlib.sha256(src).hexdigest(), receipt=str(prov["sha256"].get(key))[:12])
+    image = json.loads((BENCH / "runner/hosts.json").read_text())["tanuki"]["image_id"]
+    check("c4 the receipts ran tanuki's recorded sandbox image", prov["image"].removeprefix("sha256:") == image, receipt=prov["image"][:19], recorded=image[:12])
 
 def main():
     c2(); c4()

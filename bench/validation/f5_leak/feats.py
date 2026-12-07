@@ -1,7 +1,9 @@
-"""The fields (written by the fifth auditor for bench/AUDIT_05c.md): an agent sees in an F5 item without reading the pin columns, computed exactly as the bundler renders
-them (bench/runner/bundle.py _f5_items): the trace header, the trace length, the stimulus columns (PATTGEN enable; PWM cntr_en,
-start_cntr, en), the replay setup, the stored checker verdict and the item position. Pin columns (PATTGEN pcl, pda and the
-intr_done output; PWM pwm) are excluded from the setup-only feature set; intr_done is reported separately as 'outputs'."""
+"""The fields an agent sees in an F5 item without reading what the DUT produced (written by the fifth auditor for
+bench/AUDIT_05c.md, corrected after bench/AUDIT_05d.md), computed exactly as the bundler renders them (bench/runner/bundle.py
+_f5_items): the trace header, the trace length, the stimulus the scenario fixes before the run (PATTGEN enable rise and whether
+the schedule disables; PWM cntr_en, start_cntr, en), the replay setup, the stored checker verdict and the item position.
+What follows the DUT goes to 'outputs': the pin columns (PATTGEN pcl, pda, intr_done; PWM pwm) and the PATTGEN enable fall and
+the tail after it, which the scenario places after intr_done (done + clear lag + disable lag), so they copy a DUT output."""
 import os, pathlib, sys
 BENCH = pathlib.Path(os.environ.get("SB_REPO", pathlib.Path(__file__).resolve().parents[3])) / "bench"
 sys.path[:0] = [str(BENCH / "graders"), str(BENCH / "gen"), str(BENCH / "runner")]
@@ -22,12 +24,11 @@ def pattgen(rc, verdict, pos):
     rise, fall = _edges(en)
     n = len(en)
     dur = PG.duration(cfg)
-    f = dict(verdict=verdict, pos=pos, n=n, en_at=rise, en_fall=fall, disable=fall >= 0, tail=(n - fall) if fall >= 0 else -1,
-             slack=n - rise - dur, dur=dur, lag=rc.get("agent_cfg_lag", 0), **{f"h_{k}": (v if k != "data" else v & 0xFFFF) for k, v in cfg.items()})
+    f = dict(verdict=verdict, pos=pos, n=n, en_at=rise, disable=rc["sched"]["dis_lag"] > 0, slack=n - rise - dur, dur=dur, lag=rc.get("agent_cfg_lag", 0), **{f"h_{k}": (v if k != "data" else v & 0xFFFF) for k, v in cfg.items()})
     f["h_data_full"] = cfg["data"]
     d_rise, d_fall = _edges(done)
     out = dict(done_at=d_rise, done_rel=(d_rise - rise) if d_rise >= 0 else -1, done_minus_dur=(d_rise - rise - dur) if d_rise >= 0 else -999,
-               done_fall=d_fall)
+               done_fall=d_fall, en_fall=fall, tail=(n - fall) if fall >= 0 else -1)
     return f, out
 
 

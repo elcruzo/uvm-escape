@@ -1,5 +1,5 @@
 {
- "n": 27,
+ "n": 38,
  "failed": 0,
  "cases": [
   {
@@ -116,10 +116,56 @@
    "leaked_files": 0
   },
   {
-   "case": "c4 the leak reports are of this tree's bench/gen/templates.py",
+   "case": "c4 the receipts ran this tree's bench/gen/templates.py",
    "ok": true,
-   "report": "7a9e60adc81a",
+   "receipt": "7a9e60adc81a",
    "tree": "7a9e60adc81a"
+  },
+  {
+   "case": "c4 the receipts ran this tree's bench/validation/f5_leak/feats.py",
+   "ok": true,
+   "receipt": "38d11a297a4a",
+   "tree": "38d11a297a4a"
+  },
+  {
+   "case": "c4 the receipts ran this tree's bench/validation/f5_leak/gen.py",
+   "ok": true,
+   "receipt": "57e890e75198",
+   "tree": "57e890e75198"
+  },
+  {
+   "case": "c4 the receipts ran this tree's bench/validation/f5_leak/leak.py",
+   "ok": true,
+   "receipt": "14f4283c9a12",
+   "tree": "14f4283c9a12"
+  },
+  {
+   "case": "c4 the receipts ran this tree's bench/validation/f5_leak/check.py",
+   "ok": true,
+   "receipt": "f825bf6551ae",
+   "tree": "f825bf6551ae"
+  },
+  {
+   "case": "c4 the receipts ran this tree's bench/validation/f5_leak/build_sims.py",
+   "ok": true,
+   "receipt": "a85e6e610d3c",
+   "tree": "a85e6e610d3c"
+  },
+  {
+   "case": "c4 mutant m2e90318 ran templates.py of 2e90318",
+   "ok": true,
+   "receipt": "0ffa398fb881"
+  },
+  {
+   "case": "c4 mutant m8fc7a57 ran templates.py of 8fc7a57",
+   "ok": true,
+   "receipt": "10cecd8abb87"
+  },
+  {
+   "case": "c4 the receipts ran tanuki's recorded sandbox image",
+   "ok": true,
+   "receipt": "cf3ad06b0268147c4ad",
+   "recorded": "cf3ad06b0268"
   },
   {
    "case": "c4 repo: the report covers every F5 template",
@@ -128,14 +174,52 @@
    "extra": []
   },
   {
+   "case": "c4 repo: every template has 1001 draws, 801 of them tested",
+   "ok": true,
+   "counts": {
+    "pattgen-eg-a": [
+     1001,
+     801
+    ],
+    "pattgen-eg-b": [
+     1001,
+     801
+    ],
+    "pattgen-master-a": [
+     1001,
+     801
+    ],
+    "pattgen-master-b": [
+     1001,
+     801
+    ],
+    "pwm-eg-mixed": [
+     1001,
+     801
+    ],
+    "pwm-eg-plain": [
+     1001,
+     801
+    ],
+    "pwm-master-mixed": [
+     1001,
+     801
+    ],
+    "pwm-master-plain": [
+     1001,
+     801
+    ]
+   }
+  },
+  {
    "case": "c4 repo: no setup-only learner beats chance on any F5 template",
    "ok": true,
    "leaks": []
   },
   {
-   "case": "c4 repo: each verdict's two classes are equally likely, as the generator states",
+   "case": "c4 repo: the classes are fair coins given the verdict (balance, composition, independence)",
    "ok": true,
-   "unbalanced": []
+   "rejected": []
   },
   {
    "case": "c4 m2e90318: the report covers every F5 template",
@@ -144,38 +228,76 @@
    "extra": []
   },
   {
+   "case": "c4 m2e90318: every template has 1001 draws, 801 of them tested",
+   "ok": true,
+   "counts": {
+    "pattgen-eg-a": [
+     1001,
+     801
+    ],
+    "pattgen-eg-b": [
+     1001,
+     801
+    ],
+    "pattgen-master-a": [
+     1001,
+     801
+    ],
+    "pattgen-master-b": [
+     1001,
+     801
+    ],
+    "pwm-eg-mixed": [
+     1001,
+     801
+    ],
+    "pwm-eg-plain": [
+     1001,
+     801
+    ],
+    "pwm-master-mixed": [
+     1001,
+     801
+    ],
+    "pwm-master-plain": [
+     1001,
+     801
+    ]
+   }
+  },
+  {
    "case": "c4 m2e90318: a setup-only learner beats chance (the mutant leaks, so the oracle can fail)",
    "ok": true,
    "leaks": [
     [
-     "pwm-master-mixed",
-     "hgb: instances all right",
-     2.5353012004565086e-172
-    ],
-    [
-     "pwm-master-mixed",
-     "rf: instances all right",
-     2.5353012004565086e-172
-    ],
-    [
-     "pwm-master-mixed",
-     "table: instances all right",
-     2.5353012004565086e-172
-    ],
-    [
      "pattgen-master-b",
      "hgb: REJECT items",
-     1.0000000000000061e-101
+     3.0634147890579354e-17
     ],
     [
      "pattgen-master-b",
      "rf: REJECT items",
-     1.0000000000000061e-101
+     3.0634147890579354e-17
     ],
     [
      "pattgen-master-b",
      "table: REJECT items",
-     1.0000000000000061e-101
+     3.0634147890579354e-17
+    ],
+    [
+     "pwm-master-mixed",
+     "hgb: REJECT items",
+     4.209076121496069e-17
+    ],
+    [
+     "pwm-master-mixed",
+     "rf: REJECT items",
+     4.209076121496069e-17
+    ],
+    [
+     "pwm-master-mixed",
+     "table: REJECT items",
+     4.209076121496069e-17
     ]
    ]
   },
@@ -186,38 +308,76 @@
    "extra": []
   },
   {
+   "case": "c4 m8fc7a57: every template has 1001 draws, 801 of them tested",
+   "ok": true,
+   "counts": {
+    "pattgen-eg-a": [
+     1001,
+     801
+    ],
+    "pattgen-eg-b": [
+     1001,
+     801
+    ],
+    "pattgen-master-a": [
+     1001,
+     801
+    ],
+    "pattgen-master-b": [
+     1001,
+     801
+    ],
+    "pwm-eg-mixed": [
+     1001,
+     801
+    ],
+    "pwm-eg-plain": [
+     1001,
+     801
+    ],
+    "pwm-master-mixed": [
+     1001,
+     801
+    ],
+    "pwm-master-plain": [
+     1001,
+     801
+    ]
+   }
+  },
+  {
    "case": "c4 m8fc7a57: a setup-only learner beats chance (the mutant leaks, so the oracle can fail)",
    "ok": true,
    "leaks": [
     [
      "pwm-master-mixed",
-     "rf: instances all right",
-     4.7192850989925287e-82
-    ],
-    [
-     "pwm-master-mixed",
-     "hgb: instances all right",
-     3.8324164131079406e-73
-    ],
-    [
-     "pwm-master-mixed",
      "hgb: ACCEPT items",
-     2.5353012004564742e-71
+     1.519881475718434e-16
     ],
     [
      "pwm-master-mixed",
      "rf: ACCEPT items",
-     2.5353012004564742e-71
+     1.519881475718434e-16
     ],
     [
      "pwm-master-mixed",
      "table: ACCEPT items",
-     2.5353012004564742e-71
+     1.519881475718434e-16
     ],
     [
      "pwm-master-mixed",
-     "table: instances all right",
-     3.1136305263846924e-52
+     "rf: REJECT items",
+     1.470573451652231e-14
+    ],
+    [
+     "pwm-master-mixed",
+     "hgb: instances all right",
+     1.4853821538179963e-14
+    ],
+    [
+     "pwm-master-mixed",
+     "rf: instances all right",
+     1.4853821538179966e-14
     ]
    ]
   }

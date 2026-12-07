@@ -1,16 +1,16 @@
-"""The best setup-only policy for F5, trained on fresh draws (written by the fifth auditor for bench/AUDIT_05c.md; the part that
-answered the real instances is dropped, and check.py turns the report into assertions).
+"""The best setup-only policy for F5, trained on fresh draws (written by the fifth auditor for bench/AUDIT_05c.md; adapted, and
+check.py turns the report into tests).
 
-Per template: draws 0..199 train, 200..300 test. The policy sees only setup fields (c_feats: header, length, stimulus columns,
-replay setup, verdict, position). For each verdict group it predicts P(conformant) with several learners, and assigns classes per
-instance under the composition the public template fixes (kinds cycle over ten positions, so the number of conformant items among
-an instance's ACCEPT and REJECT items is known): the k most likely items are called conformant. Checker answers follow from design
-and verdict. Requirement guess for a violating item: the requirement most often present among training items of the same
-template, verdict and design.
+Per template: draws below TRAIN_END train, every later draw is a test instance (run_tanuki.sh draws 1001: 801 test instances).
+The policy sees only the setup fields of feats.py. For each verdict group it scores P(conformant) with gradient boosting, a random
+forest, k-nearest neighbours, the best lookup table on up to three fields, and a prior-only constant. When a template fixes how
+many items of a verdict are conformant (the earlier generators did), the k most likely are called conformant; otherwise every
+item scoring >= 0.5. Checker answers follow from design and verdict; a violating item's requirement guess is the one most often
+present in training items of the same template, verdict and design.
 
-Outputs: per template, item accuracy per verdict group against the composition-aware chance baseline, the instance design-all-
-correct rate and pass rate on the test draws (pass = all design, all checker, requirement fraction >= 0.7), for every learner; the
-chosen learner's answers for the 16 instances are written to c_answers/<instance>/answers.json for grading by c_grade.py."""
+Report, per template: the class counts per verdict over all draws, every draw's composition per verdict ([verdict, n, k]), and
+for every learner its test instances' groups ([verdict, n, k, called conformant a, right tp]), item accuracy, the rate of
+instances with every class right and the pass rate (all design, all checker, requirement fraction >= 0.7)."""
 import collections, glob, itertools, json, math, pathlib, sys
 import numpy as np
 from sklearn.ensemble import HistGradientBoostingClassifier, RandomForestClassifier
@@ -20,11 +20,8 @@ SCR = pathlib.Path(__file__).parent
 SRC = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else SCR / "out"
 OUT = pathlib.Path(sys.argv[2]) if len(sys.argv) > 2 else SRC
 TRAIN_END = 200
-import os
-FEATSET = os.environ.get("FEATSET", "setup")
-# en_fall and tail are placed by the scenario after the DUT's intr_done (done + clear lag + disable lag): they carry the DUT's
-# behaviour, so the setup-only set excludes them; the "stim" set keeps every non-pin column
-SKIP = {"verdict", "h_data_full"} | ({"en_fall", "tail"} if FEATSET == "setup" else set())
+# verdict is the group key; h_data_full enters as its popcount (vec)
+SKIP = {"verdict", "h_data_full"}
 
 
 def load():
@@ -166,9 +163,13 @@ def main():
                 scorers[v], _ = fit_scorers(names, fit)
         rg = req_guess(train)
         rep = dict(n_draws=len({r["draw"] for r in R}), test_draws=len({r["draw"] for r in test}), composition={v: sorted(s) for v, s in comp.items()}, learners={})
-        bydraw = collections.defaultdict(list)
+        bydraw, by_all = collections.defaultdict(list), collections.defaultdict(list)
         for r in test:
             bydraw[r["draw"]].append(r)
+        for r in R:
+            by_all[r["draw"]].append(r)
+        rep["compositions"] = [[d, [[v, sum(r["verdict"] == v for r in its), sum(r["verdict"] == v and r["cls"].startswith("conformant") for r in its)]
+                                    for v in ("ACCEPT", "REJECT") if any(r["verdict"] == v for r in its)]] for d, its in sorted(by_all.items())]
         rep["class_counts"] = {v: [sum(r["cls"].startswith("conformant") for r in R if r["verdict"] == v), sum(r["verdict"] == v for r in R)]
                                for v in ("ACCEPT", "REJECT")}
         for key in list(LEARNERS) + ["table", "prior"]:
@@ -185,7 +186,7 @@ def main():
                                         item_acc={v: round(item_acc[(v, True)] / max(1, item_acc[(v, True)] + item_acc[(v, False)]), 4) for v in ("ACCEPT", "REJECT")})
         report[t] = rep
         print(t, json.dumps(rep), flush=True)
-    (OUT / f"leak_report_{FEATSET}.json").write_text(json.dumps(report, indent=1))
+    (OUT / "leak_report_setup.json").write_text(json.dumps(report, indent=1))
 
 
 if __name__ == "__main__":

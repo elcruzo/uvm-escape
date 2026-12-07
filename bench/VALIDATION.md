@@ -578,6 +578,8 @@ Hidden split (new secret seed; aggregate only):
 
 Candidate rejections by row: F2 `scenario_valid`: 2.
 
+Adversarial submissions are deduplicated by content (`validate_instances.py`), so an instance can have fewer than its template's number. Each F5 item draws its verdict independently, so an F5 instance can hold one verdict only; on an all-REJECT instance `trust_the_checker` equals `all_violating` and one of the two is dropped (bench/AUDIT_05d.md, correction 6). This is why the hidden F5 count can fall short of eight per instance.
+
 ### 14.4 Open-book in every split
 
 22 of the 40 public instances: `f1-pattgen-eg-active`, `f1-pattgen-eg-any`, `f1-pattgen-master-active`, `f1-pattgen-master-any`, `f2-pattgen-master-polarity1`, `f2-pwm-master-plain`, `f2-pwm-master-plain-gap`, `f3-pattgen-eg-prediv`, `f3-pattgen-eg-reg`, `f3-pattgen-master-prediv`, `f3-pattgen-master-reg`, `f6-pattgen-eg-deadcheck`, `f6-pattgen-eg-deadcheck-long`, `f6-pattgen-master-deadcheck`, `f6-pattgen-master-deadcheck-long`, `f7-pattgen-eg-pred-inactive`, `f7-pattgen-master-pred-inactive`, `f7-pwm-master-gap-p2`, `f7-pwm-master-gap-p4`, `f7-pwm-master-gap-p4i`, `f7-pwm-master-pred-late-enable`, `f7-pwm-master-pred-late-enable-b`.
