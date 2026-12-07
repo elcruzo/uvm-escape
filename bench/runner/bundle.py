@@ -227,8 +227,9 @@ def leak_check(inst, dest, hashes):
             if q.is_file() and q.stat().st_size > 64:
                 withheld.add(hashlib.sha256(q.read_bytes()).hexdigest())
     hid = pathlib.Path(os.environ.get("SB_HIDDEN_DIR") or (BENCH / ".hidden"))
+    own_brief = hid / "instances" / f"{inst['id']}.md"     # the hidden instance's own brief is its TASK.md (bench/AUDIT_05.md, correction 2)
     for q in list(hid.rglob("*")) + [BENCH / ".secret_seed"]:
-        if q.is_file():
+        if q.is_file() and q != own_brief:
             withheld.add(hashlib.sha256(q.read_bytes()).hexdigest())
     # A withheld tree may hold a verbatim copy of a vendored upstream file (a control submission that is the
     # unmodified scoreboard). Vendored files under artifacts/ are inputs, not withheld material.

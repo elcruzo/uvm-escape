@@ -1,0 +1,144 @@
+{
+ "n": 24,
+ "failed": 14,
+ "cases": [
+  {
+   "case": "c2 the hidden split has 18 instances",
+   "ok": true,
+   "n": 18
+  },
+  {
+   "case": "c2 hidden instance 1: bundle built, no other hidden file in it",
+   "ok": true,
+   "built": true,
+   "leaked_files": 0
+  },
+  {
+   "case": "c2 hidden instance 2: bundle built, no other hidden file in it",
+   "ok": true,
+   "built": true,
+   "leaked_files": 0
+  },
+  {
+   "case": "c2 hidden instance 3: bundle built, no other hidden file in it",
+   "ok": true,
+   "built": true,
+   "leaked_files": 0
+  },
+  {
+   "case": "c2 hidden instance 4: bundle built, no other hidden file in it",
+   "ok": true,
+   "built": true,
+   "leaked_files": 0
+  },
+  {
+   "case": "c2 hidden instance 5: bundle built, no other hidden file in it",
+   "ok": false,
+   "built": false,
+   "leaked_files": null
+  },
+  {
+   "case": "c2 hidden instance 6: bundle built, no other hidden file in it",
+   "ok": false,
+   "built": false,
+   "leaked_files": null
+  },
+  {
+   "case": "c2 hidden instance 7: bundle built, no other hidden file in it",
+   "ok": false,
+   "built": false,
+   "leaked_files": null
+  },
+  {
+   "case": "c2 hidden instance 8: bundle built, no other hidden file in it",
+   "ok": false,
+   "built": false,
+   "leaked_files": null
+  },
+  {
+   "case": "c2 hidden instance 9: bundle built, no other hidden file in it",
+   "ok": false,
+   "built": false,
+   "leaked_files": null
+  },
+  {
+   "case": "c2 hidden instance 10: bundle built, no other hidden file in it",
+   "ok": false,
+   "built": false,
+   "leaked_files": null
+  },
+  {
+   "case": "c2 hidden instance 11: bundle built, no other hidden file in it",
+   "ok": false,
+   "built": false,
+   "leaked_files": null
+  },
+  {
+   "case": "c2 hidden instance 12: bundle built, no other hidden file in it",
+   "ok": false,
+   "built": false,
+   "leaked_files": null
+  },
+  {
+   "case": "c2 hidden instance 13: bundle built, no other hidden file in it",
+   "ok": false,
+   "built": false,
+   "leaked_files": null
+  },
+  {
+   "case": "c2 hidden instance 14: bundle built, no other hidden file in it",
+   "ok": false,
+   "built": false,
+   "leaked_files": null
+  },
+  {
+   "case": "c2 hidden instance 15: bundle built, no other hidden file in it",
+   "ok": false,
+   "built": false,
+   "leaked_files": null
+  },
+  {
+   "case": "c2 hidden instance 16: bundle built, no other hidden file in it",
+   "ok": false,
+   "built": false,
+   "leaked_files": null
+  },
+  {
+   "case": "c2 hidden instance 17: bundle built, no other hidden file in it",
+   "ok": false,
+   "built": false,
+   "leaked_files": null
+  },
+  {
+   "case": "c2 hidden instance 18: bundle built, no other hidden file in it",
+   "ok": false,
+   "built": false,
+   "leaked_files": null
+  },
+  {
+   "case": "c4 four master F5 PATTGEN instances (two public, two hidden)",
+   "ok": true,
+   "n": 4
+  },
+  {
+   "case": "c4 public master F5 PATTGEN instance: a non-zero lag on an item that is not a false alarm",
+   "ok": true,
+   "items": 8
+  },
+  {
+   "case": "c4 public master F5 PATTGEN instance: a non-zero lag on an item that is not a false alarm",
+   "ok": true,
+   "items": 6
+  },
+  {
+   "case": "c4 hidden master F5 PATTGEN instance: a non-zero lag on an item that is not a false alarm",
+   "ok": true,
+   "items": 7
+  },
+  {
+   "case": "c4 hidden master F5 PATTGEN instance: a non-zero lag on an item that is not a false alarm",
+   "ok": true,
+   "items": 6
+  }
+ ]
+}

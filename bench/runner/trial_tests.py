@@ -20,6 +20,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import pathlib
 import subprocess
 import sys
@@ -157,6 +158,40 @@ def collects(host):
           status=rec.get("status"), present=rec.get("submission_present"), rows=rows, notes=rec.get("submission_notes"))
 
 
+def symlinked_submission(host):
+    """bench/AUDIT_05.md correction 3: an agent that replaces /work/submission by a symlink (here to /etc) gets nothing graded."""
+    import http.server, threading
+    script = iter([("bash", {"command": "rm -rf submission && ln -s /etc submission && ls submission | head -3"}), ("submit", {})])
+    class H(http.server.BaseHTTPRequestHandler):
+        def do_POST(self):
+            self.rfile.read(int(self.headers.get("content-length") or 0))
+            name, args = next(script, ("submit", {}))
+            msg = {"role": "assistant", "content": "", "tool_calls": [{"id": f"c{name}", "type": "function", "function": {"name": name, "arguments": json.dumps(args)}}]}
+            body = json.dumps({"model": "stub", "choices": [{"message": msg, "finish_reason": "tool_calls"}], "usage": {"prompt_tokens": 10, "completion_tokens": 7}}).encode()
+            self.send_response(200); self.send_header("content-type", "application/json"); self.send_header("content-length", str(len(body))); self.end_headers()
+            self.wfile.write(body)
+        def log_message(self, *a):
+            pass
+    srv = http.server.ThreadingHTTPServer(("127.0.0.1", 0), H)
+    threading.Thread(target=srv.serve_forever, daemon=True).start()
+    try:
+        rec = run_trial(host, "f5-pattgen-master-a", dict(name="test/symlink", arm="test", max_usd=1, routes=[dict(provider="chat", model="stub", base_url=f"http://127.0.0.1:{srv.server_address[1]}")]))
+    finally:
+        srv.shutdown()
+    check(f"symlinked_submission/{host}: nothing is graded from a symlinked submission", rec.get("submission_present") is False and not (rec.get("passed")),
+          present=rec.get("submission_present"), notes=rec.get("submission_notes"), reward=rec.get("reward"))
+
+
+def grader_environment(_host):
+    """bench/AUDIT_05.md correction 5: a variable exported in the organiser's shell does not reach the grader."""
+    os.environ["SBB_TEST_SECRET_VALUE"] = "x"; os.environ["OPENAI_API_KEY_TEST_ONLY"] = "y"
+    try:
+        env = TR.grader_env()
+    finally:
+        os.environ.pop("SBB_TEST_SECRET_VALUE"); os.environ.pop("OPENAI_API_KEY_TEST_ONLY")
+    check("grader_environment: exported variables outside the allow-list are dropped", "SBB_TEST_SECRET_VALUE" not in env and "OPENAI_API_KEY_TEST_ONLY" not in env and "PATH" in env)
+
+
 def run_trial(host, iid, setup):
     d = pathlib.Path(tempfile.mkdtemp(prefix="sbb-test-setup-", dir=pathlib.Path.home() / "agent-work/sbb-run"))
     (d / "s.json").write_text(json.dumps(setup))
@@ -171,7 +206,7 @@ def run_trial(host, iid, setup):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--host", default="local"); ap.add_argument("--only", default="isolation,deadkeys,fallthrough,emptyoutput,collects")
+    ap.add_argument("--host", default="local"); ap.add_argument("--only", default="isolation,deadkeys,fallthrough,emptyoutput,collects,symlinked_submission,grader_environment")
     ap.add_argument("--plant", action="store_true", help="mutant: plant a synthetic key-shaped string; the isolation scan must fail")
     a = ap.parse_args()
     global PLANT

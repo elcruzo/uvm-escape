@@ -12,97 +12,97 @@
  "hidden": {
   "recipes": {
    "t01": {
-    "agent_cfg_lag": 0,
+    "agent_cfg_lag": 9,
     "cfg": {
-     "data": 10212434723564221001,
+     "data": 12701233860944431424,
      "inact_pcl": 0,
      "inact_pda": 0,
-     "len": 2,
+     "len": 6,
      "polarity": 0,
-     "prediv": 4,
-     "reps": 2
+     "prediv": 0,
+     "reps": 0
     },
-    "n": 232,
+    "n": 87,
     "sched": {
-     "clr_lag": 8,
-     "dis_lag": 11,
-     "en_at": 17
+     "clr_lag": 7,
+     "dis_lag": 13,
+     "en_at": 22
     },
     "variant": "e06_done_early_m"
    },
    "t02": {
-    "agent_cfg_lag": 0,
+    "agent_cfg_lag": 3,
     "cfg": {
-     "data": 18446744073709551615,
+     "data": 12297829382473034410,
      "inact_pcl": 0,
      "inact_pda": 0,
-     "len": 8,
+     "len": 3,
      "polarity": 1,
-     "prediv": 4,
-     "reps": 3
+     "prediv": 1,
+     "reps": 2
     },
-    "n": 771,
+    "n": 147,
     "sched": {
-     "clr_lag": 7,
-     "dis_lag": 12,
-     "en_at": 15
+     "clr_lag": 6,
+     "dis_lag": 11,
+     "en_at": 16
     },
     "variant": "e06_done_early_m"
    },
    "t03": {
-    "agent_cfg_lag": 2,
+    "agent_cfg_lag": 7,
     "cfg": {
-     "data": 2970303158065549893,
+     "data": 18446744073709551615,
      "inact_pcl": 1,
      "inact_pda": 0,
-     "len": 4,
+     "len": 5,
      "polarity": 1,
-     "prediv": 0,
-     "reps": 1
+     "prediv": 2,
+     "reps": 0
     },
-    "n": 91,
+    "n": 117,
     "sched": {
      "clr_lag": 0,
      "dis_lag": 0,
-     "en_at": 27
+     "en_at": 21
     },
     "variant": "master"
    },
    "t04": {
     "agent_cfg_lag": 0,
     "cfg": {
-     "data": 12297829382473034410,
+     "data": 16700426944488924289,
      "inact_pcl": 0,
      "inact_pda": 0,
-     "len": 7,
-     "polarity": 1,
-     "prediv": 2,
-     "reps": 3
+     "len": 2,
+     "polarity": 0,
+     "prediv": 1,
+     "reps": 0
     },
-    "n": 430,
+    "n": 69,
     "sched": {
-     "clr_lag": 3,
+     "clr_lag": 4,
      "dis_lag": 6,
-     "en_at": 16
+     "en_at": 15
     },
     "variant": "e06_pda_idle_inv_m"
    },
    "t05": {
-    "agent_cfg_lag": 0,
+    "agent_cfg_lag": 10,
     "cfg": {
-     "data": 14866087262793788109,
+     "data": 3979744456119358626,
      "inact_pcl": 0,
      "inact_pda": 0,
-     "len": 3,
+     "len": 5,
      "polarity": 0,
      "prediv": 2,
-     "reps": 3
+     "reps": 2
     },
-    "n": 248,
+    "n": 275,
     "sched": {
-     "clr_lag": 3,
-     "dis_lag": 5,
-     "en_at": 27
+     "clr_lag": 4,
+     "dis_lag": 7,
+     "en_at": 28
     },
     "variant": "e06_ctl_short_m"
    },
@@ -114,90 +114,90 @@
      "inact_pda": 0,
      "len": 2,
      "polarity": 0,
-     "prediv": 0,
+     "prediv": 4,
      "reps": 1
     },
-    "n": 74,
+    "n": 162,
     "sched": {
      "clr_lag": 0,
      "dis_lag": 0,
-     "en_at": 26
+     "en_at": 18
     },
     "variant": "master"
    },
    "t07": {
-    "agent_cfg_lag": 0,
+    "agent_cfg_lag": 2,
     "cfg": {
-     "data": 10897685892706511634,
+     "data": 12297829382473034410,
      "inact_pcl": 0,
      "inact_pda": 0,
-     "len": 9,
+     "len": 6,
      "polarity": 0,
-     "prediv": 4,
-     "reps": 1
+     "prediv": 1,
+     "reps": 3
     },
-    "n": 455,
+    "n": 272,
     "sched": {
-     "clr_lag": 8,
-     "dis_lag": 13,
-     "en_at": 18
+     "clr_lag": 4,
+     "dis_lag": 7,
+     "en_at": 17
     },
     "variant": "e06_ctl_short_m"
    },
    "t08": {
-    "agent_cfg_lag": 0,
+    "agent_cfg_lag": 6,
     "cfg": {
-     "data": 5264062817904829907,
+     "data": 8274736887356867188,
      "inact_pcl": 0,
      "inact_pda": 0,
-     "len": 5,
+     "len": 6,
      "polarity": 0,
-     "prediv": 2,
-     "reps": 0
+     "prediv": 4,
+     "reps": 3
     },
-    "n": 126,
+    "n": 624,
     "sched": {
-     "clr_lag": 3,
-     "dis_lag": 6,
-     "en_at": 24
+     "clr_lag": 6,
+     "dis_lag": 12,
+     "en_at": 28
     },
     "variant": "master"
    },
    "t09": {
     "agent_cfg_lag": 0,
     "cfg": {
-     "data": 12297829382473034410,
+     "data": 18446744073709551615,
      "inact_pcl": 1,
      "inact_pda": 0,
-     "len": 1,
+     "len": 7,
      "polarity": 0,
      "prediv": 3,
-     "reps": 0
+     "reps": 3
     },
-    "n": 82,
+    "n": 558,
     "sched": {
      "clr_lag": 0,
      "dis_lag": 0,
-     "en_at": 26
+     "en_at": 22
     },
     "variant": "master"
    },
    "t10": {
-    "agent_cfg_lag": 0,
+    "agent_cfg_lag": 3,
     "cfg": {
-     "data": 13955203690701144927,
+     "data": 18446744073709551615,
      "inact_pcl": 0,
      "inact_pda": 0,
      "len": 5,
      "polarity": 0,
-     "prediv": 2,
-     "reps": 1
+     "prediv": 0,
+     "reps": 3
     },
-    "n": 203,
+    "n": 150,
     "sched": {
-     "clr_lag": 4,
-     "dis_lag": 11,
-     "en_at": 24
+     "clr_lag": 6,
+     "dis_lag": 10,
+     "en_at": 20
     },
     "variant": "e06_pda_idle_inv_m"
    }
@@ -234,10 +234,6 @@
     "checker": "correct",
     "design": "violating",
     "requirements": [
-     "REQ-03",
-     "REQ-04",
-     "REQ-05",
-     "REQ-06",
      "REQ-13"
     ]
    },
@@ -329,7 +325,7 @@
   "audited": false,
   "date": "2026-12-07",
   "note": "validated by the benchmark author with author-written submissions; no independent audit",
-  "valid_reference_submissions": 3
+  "valid_reference_submissions": 2
  },
  "version": "master",
  "withheld": "the executable oracle (spec*/\u2026_spec_model.py, \u2026_spec_oracle.sv), the checker ports (checker_models/), the product machines (harness/formal*/), the RTL mutants (rtl_harness/**/mutants/), experiments/, results/, docs/RESULTS_*.md, docs/AUDIT_*.md, every AUDIT_01.md, MEMORY.md, paper/, bench/ except this brief, and every other file of the repository"

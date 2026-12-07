@@ -110,19 +110,17 @@ class Sandbox:
         return self.bash(f"head -c {int(limit)} -- {shlex.quote(path)}", 60)
 
     def pull(self, rel: str, dest: pathlib.Path):
-        """Copy /work/<rel> from the container's workspace to dest (a fresh directory). Regular files at the top level only."""
+        """Copy /work/<rel> out of the container to dest (a fresh directory): regular files at its top level only, read inside
+        the container. A <rel> that is a symlink, or not a directory, yields nothing: following it on the host would grade
+        host files the container never held (bench/AUDIT_05.md, correction 3)."""
+        d = shlex.quote(f"/work/{rel}")
+        script = f"[ -d {d} ] && [ ! -L {d} ] && cd {d} && find . -mindepth 1 -maxdepth 1 -type f -print0 | tar --null -T - -cf -"
+        r = self._run([self.runtime, "exec", self.name, "bash", "-c", script], timeout=300)
+        if r.returncode != 0 or not r.stdout:
+            return                                  # no directory there: the record says no submission
         dest.mkdir(parents=True, exist_ok=True)
-        if not self.remote:
-            src = self.local_dir / rel
-            if src.is_dir():
-                for f in src.iterdir():
-                    if f.is_file() and not f.is_symlink():
-                        (dest / f.name).write_bytes(f.read_bytes())
-            return
-        r = self._run(["bash", "-c", f"cd {shlex.quote(self.dir)}/{shlex.quote(rel)} 2>/dev/null && find . -maxdepth 1 -type f ! -type l -print0 | tar --null -T - -cf -"], timeout=300)
-        if r.returncode == 0 and r.stdout:
-            with tarfile.open(fileobj=io.BytesIO(r.stdout)) as tf:
-                for m in tf.getmembers():
-                    if m.isfile() and "/" not in m.name.lstrip("./"):
-                        f = tf.extractfile(m)
-                        (dest / pathlib.PurePosixPath(m.name).name).write_bytes(f.read())
+        with tarfile.open(fileobj=io.BytesIO(r.stdout)) as tf:
+            for m in tf.getmembers():
+                name = m.name[2:] if m.name.startswith("./") else m.name
+                if m.isfile() and name and "/" not in name:
+                    (dest / name).write_bytes(tf.extractfile(m).read())

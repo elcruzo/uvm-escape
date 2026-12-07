@@ -361,8 +361,22 @@ def _f5_pwm_item(rng, version, kind):
                 truth=dict(design=design, checker="correct" if (verdict == "REJECT") == (design == "violating") else "wrong", requirements=reqs))
 
 
+FREE_LAG = "free"        # the item's behaviour does not depend on the agent-configuration lag: it is drawn
+
+
+def _draw_lag(rng, version, lag):
+    """A kind's lag: fixed, a range, or FREE_LAG. On master every free item draws one of the admissible lags, so a non-zero lag
+    does not single out the late-update false alarm (bench/AUDIT_05.md, correction 4); earlgrey admits lag 0 only."""
+    if lag == FREE_LAG:
+        return rng.choice(PG.AGENT_LAGS[version])
+    if isinstance(lag, tuple):
+        return rng.randint(*lag)
+    return lag
+
+
 def _f5_pg_item(rng, version, kind):
     variant, inact, clear, lag, want_d, want_v = kind
+    lag = _draw_lag(rng, version, lag)
     c = pg_cfg(rng, dict(prediv=(0, 4), len=(1, 10), reps=(0, 3)), inact=inact)
     if inact != (0, 0):
         c["polarity"] = 0 if lag == 0 else 1
@@ -640,15 +654,16 @@ def templates():
               ("eg_duty_half", dict(mode="plain", resn=(1, 3), div=(0, 1)), (0, 2), "violating", "REJECT"), ("eg", pk, (0, 2), "conformant", "ACCEPT"),
               ("eg", dict(mode="blink", resn=(0, 2), x=(2, 6), y=(2, 6)), (0, 1), "conformant", "ACCEPT")])]
     for v in ("master", "eg"):
-        late = [(None, (1, 0), False, 2, "conformant", "REJECT")] if v == "master" else []
+        late = [(None, (1, 0), False, (2, 10), "conformant", "REJECT")] if v == "master" else []
+        F = FREE_LAG
         T += [f5("pattgen", v, "a", f"Diagnose ten {v} PATTGEN traces", [
-                  ("pcl_period", (0, 0), True, 0, "violating", "ACCEPT"), ("extra_rep", (0, 0), True, 0, "violating", "ACCEPT"),
-                  ("ctl_bit_order", (0, 0), True, 0, "violating", "REJECT"), (None, (1, 0), False, 0, "conformant", "REJECT"),
-                  (None, (0, 0), True, 0, "conformant", "ACCEPT")]),
+                  ("pcl_period", (0, 0), True, F, "violating", "ACCEPT"), ("extra_rep", (0, 0), True, F, "violating", "ACCEPT"),
+                  ("ctl_bit_order", (0, 0), True, F, "violating", "REJECT"), (None, (1, 0), False, 0, "conformant", "REJECT"),
+                  (None, (0, 0), True, F, "conformant", "ACCEPT")]),
               f5("pattgen", v, "b", f"Diagnose ten {v} PATTGEN traces (second draw)", [
-                  ("pda_idle_inv", (0, 0), True, 0, "violating", "ACCEPT"), ("done_early", (0, 0), True, 0, "violating", "ACCEPT"),
-                  ("ctl_short", (0, 0), True, 0, "violating", "REJECT"), (None, (1, 0), False, 0, "conformant", "REJECT"),
-                  (None, (0, 0), True, 0, "conformant", "ACCEPT")] + late)]
+                  ("pda_idle_inv", (0, 0), True, F, "violating", "ACCEPT"), ("done_early", (0, 0), True, F, "violating", "ACCEPT"),
+                  ("ctl_short", (0, 0), True, F, "violating", "REJECT"), (None, (1, 0), False, 0, "conformant", "REJECT"),
+                  (None, (0, 0), True, F, "conformant", "ACCEPT")] + late)]
     # ---- F6
     for v in ("master", "eg"):
         T += [f6_pg(v, "deadcheck", f"Find a check of the {v} PATTGEN bench that cannot fire", dict(prediv=(0, 5), len=(1, 10), reps=(0, 3))),

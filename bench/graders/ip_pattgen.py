@@ -285,27 +285,17 @@ def delayed_copy(tr, base):
     return None
 
 
-def compared_after(r, first, tr, version):
-    """Compared items that come after the first violation, bounded by the number compared.
+def compared_after(r, first):
+    """Compared items published at or after the first violating line, bounded by the number compared.
 
-    An item published on a later line counts. An item published on the violating line itself counts
-    only if it sampled that line: the monitor builds an item from pda at pcl edges and publishes it when
-    the done read arrives, so an item published on line L may have been complete before L. Which case
-    holds is asked of the real monitor, not of a model of it: the trace is replayed with pda inverted on
-    line L alone, and the item saw L exactly when its bits change. Counting every item published on L
-    (the earlier `>=`) rewarded a pda level on the lines after the done interrupt, the class-E7 mechanism
-    the brief excludes, on post-done instances (bench/AUDIT_04.md, 5.2, correction 4)."""
-    if first is None:
-        return 0
-    items = r.get("items", [])
-    later = [it for it in items if it["cycle"] > first]
-    on_line = [it for it in items if it["cycle"] == first]
-    if on_line and 0 <= first < len(tr.cycles):
-        cyc = [list(c) for c in tr.cycles]
-        cyc[first][3] ^= 1
-        bits = {it["idx"]: it["bits"] for it in replay(type(tr)(dict(tr.cfg), [tuple(c) for c in cyc]), version).get("items", [])}
-        on_line = [it for it in on_line if bits.get(it["idx"]) != it["bits"]]
-    return min(len(later) + len(on_line), r.get("n_compared") or 0)
+    The replay executes the actions of line L after the monitor has processed the pins of line L, so an item published on L
+    is compared after the checker saw the violating pins: the checker was still comparing when the violation happened and
+    accepted the run. That is the row's meaning, whether or not the item's bits depend on the violating pins: the same holds
+    for an extra repetition (class E3) and for a level after the pattern followed by a later done read (class E7), which are
+    both activity after the configured pattern that no item samples. A trace whose first violation follows the last
+    publication is refused: the bench had stopped comparing (bench/AUDIT_04.md correction 4, option 2; bench/AUDIT_05.md 4)."""
+    items = [it for it in r.get("items", []) if first is not None and it["cycle"] >= first]
+    return min(len(items), r.get("n_compared") or 0)
 
 
 def window(first, info, base_done):

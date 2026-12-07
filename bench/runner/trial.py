@@ -62,6 +62,15 @@ def env_key(name: str, env_file: pathlib.Path | None = None) -> str | None:
     return None
 
 
+GRADER_ENV = ("PATH", "HOME", "LANG", "LC_ALL", "TMPDIR", "USER", "LOGNAME", "SHELL", "DOCKER_HOST")
+
+
+def grader_env() -> dict:
+    """The grader's environment: an allow-list (and the benchmark's own SB_* settings), never the organiser's whole shell,
+    which may hold credentials (bench/AUDIT_05.md, correction 5)."""
+    return {k: v for k, v in os.environ.items() if k in GRADER_ENV or k.startswith("SB_")}
+
+
 def pricer(provider: str, model: str):
     """usage -> USD from bench/runner/prices.json, or None when the route is not metered or the model has no price."""
     p = PRICES["models"].get(model)
@@ -182,7 +191,7 @@ def main():
                 rec["submission_withheld"] = dict(reason="no accepted dv_submit" if not out["frozen_sha256"] else "frozen files changed after acceptance",
                                                   accepted=out["frozen_sha256"], found=got)
                 shutil.rmtree(run_dir / "pulled", ignore_errors=True)
-        notes, have = collect(run_dir / "pulled", run_dir / "submission") if (run_dir / "pulled").exists() else (["no submission directory"], False)
+        notes, have = collect(run_dir / "pulled", run_dir / "submission") if (run_dir / "pulled" / "submission").is_dir() else (["no submission directory"], False)
         shutil.rmtree(run_dir / "pulled", ignore_errors=True)
         price_as = route.get("pricing_provider", route["provider"])
         usd = pricer(price_as, route["model"])(out["usage"])
@@ -191,7 +200,8 @@ def main():
         if out.get("model_calls", 0) == 0 or not out["usage"].get("output"):
             rec.update(status="infra_fault", exclusion="the route produced no model output token; not graded")
         else:
-            g = subprocess.run([sys.executable, str(BENCH / "graders/grade.py"), a.instance, str(run_dir / "submission")], capture_output=True, text=True, timeout=4 * 3600)
+            g = subprocess.run([sys.executable, str(BENCH / "graders/grade.py"), a.instance, str(run_dir / "submission")], capture_output=True, text=True,
+                               timeout=4 * 3600, env=grader_env())
             try:
                 res = json.loads(g.stdout)
             except ValueError:

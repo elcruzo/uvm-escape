@@ -33,75 +33,75 @@
    "t02": {
     "agent_cfg_lag": 0,
     "cfg": {
-     "data": 15112273634109937202,
+     "data": 18446744073709551615,
      "inact_pcl": 0,
      "inact_pda": 0,
-     "len": 4,
+     "len": 5,
      "polarity": 0,
-     "prediv": 4,
+     "prediv": 1,
      "reps": 1
     },
-    "n": 262,
+    "n": 145,
     "sched": {
      "clr_lag": 7,
-     "dis_lag": 13,
-     "en_at": 25
+     "dis_lag": 10,
+     "en_at": 15
     },
     "variant": "e06_done_early_e"
    },
    "t03": {
     "agent_cfg_lag": 0,
     "cfg": {
-     "data": 12297829382473034410,
+     "data": 18446744073709551615,
      "inact_pcl": 0,
      "inact_pda": 0,
-     "len": 3,
+     "len": 2,
      "polarity": 1,
-     "prediv": 3,
-     "reps": 0
+     "prediv": 4,
+     "reps": 2
     },
-    "n": 122,
+    "n": 230,
     "sched": {
-     "clr_lag": 5,
-     "dis_lag": 10,
-     "en_at": 24
+     "clr_lag": 4,
+     "dis_lag": 11,
+     "en_at": 15
     },
     "variant": "e06_pda_idle_inv_e"
    },
    "t04": {
     "agent_cfg_lag": 0,
     "cfg": {
-     "data": 14694020558222926011,
+     "data": 15832752248336097971,
      "inact_pcl": 0,
      "inact_pda": 0,
-     "len": 5,
+     "len": 8,
      "polarity": 1,
-     "prediv": 1,
-     "reps": 1
+     "prediv": 2,
+     "reps": 3
     },
-    "n": 156,
+    "n": 489,
     "sched": {
      "clr_lag": 4,
-     "dis_lag": 9,
-     "en_at": 27
+     "dis_lag": 12,
+     "en_at": 21
     },
     "variant": "e06_ctl_short_e"
    },
    "t05": {
     "agent_cfg_lag": 0,
     "cfg": {
-     "data": 12297829382473034410,
+     "data": 7902736018395830508,
      "inact_pcl": 0,
      "inact_pda": 0,
-     "len": 1,
+     "len": 8,
      "polarity": 0,
-     "prediv": 4,
+     "prediv": 0,
      "reps": 1
     },
-    "n": 141,
+    "n": 135,
     "sched": {
-     "clr_lag": 5,
-     "dis_lag": 11,
+     "clr_lag": 7,
+     "dis_lag": 13,
      "en_at": 26
     },
     "variant": "e06_ctl_short_e"
@@ -109,15 +109,15 @@
    "t06": {
     "agent_cfg_lag": 0,
     "cfg": {
-     "data": 12050757689878245389,
+     "data": 6178646846943105211,
      "inact_pcl": 0,
      "inact_pda": 0,
-     "len": 5,
+     "len": 6,
      "polarity": 0,
-     "prediv": 2,
+     "prediv": 0,
      "reps": 2
     },
-    "n": 274,
+    "n": 142,
     "sched": {
      "clr_lag": 8,
      "dis_lag": 10,
@@ -128,19 +128,19 @@
    "t07": {
     "agent_cfg_lag": 0,
     "cfg": {
-     "data": 12297829382473034410,
+     "data": 18446744073709551615,
      "inact_pcl": 0,
      "inact_pda": 0,
-     "len": 10,
+     "len": 7,
      "polarity": 1,
-     "prediv": 2,
+     "prediv": 4,
      "reps": 3
     },
-    "n": 586,
+    "n": 697,
     "sched": {
-     "clr_lag": 5,
-     "dis_lag": 10,
-     "en_at": 24
+     "clr_lag": 7,
+     "dis_lag": 12,
+     "en_at": 21
     },
     "variant": "eg"
    },
@@ -150,12 +150,12 @@
      "data": 18446744073709551615,
      "inact_pcl": 0,
      "inact_pda": 0,
-     "len": 3,
+     "len": 5,
      "polarity": 0,
-     "prediv": 3,
-     "reps": 2
+     "prediv": 4,
+     "reps": 3
     },
-    "n": 251,
+    "n": 539,
     "sched": {
      "clr_lag": 4,
      "dis_lag": 6,
@@ -169,12 +169,12 @@
      "data": 6012814711467381379,
      "inact_pcl": 0,
      "inact_pda": 0,
-     "len": 3,
+     "len": 9,
      "polarity": 1,
-     "prediv": 3,
+     "prediv": 1,
      "reps": 0
     },
-    "n": 115,
+    "n": 131,
     "sched": {
      "clr_lag": 6,
      "dis_lag": 8,
@@ -229,10 +229,6 @@
     "requirements": [
      "REQ-01",
      "REQ-02",
-     "REQ-03",
-     "REQ-04",
-     "REQ-05",
-     "REQ-06",
      "REQ-13"
     ]
    },

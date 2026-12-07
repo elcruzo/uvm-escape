@@ -560,10 +560,10 @@ Public split:
 | F1 escape | 8 | 8 | 28 | 28 | 0.0 | 141 | 0 | 0.0 | 141 | 0 |
 | F2 false alarm | 9 | 9 | 29 | 27 | 0.069 | 87 | 0 | 0.0 | 87 | 0 |
 | F3 RTL fault | 4 | 4 | 12 | 12 | 0.0 | 76 | 0 | 0.0 | 76 | 0 |
-| F5 diagnose | 8 | 8 | 24 | 24 | 0.0 | 64 | 0 | 0.0 | 64 | 0 |
+| F5 diagnose | 8 | 8 | 23 | 23 | 0.0 | 64 | 0 | 0.0 | 64 | 0 |
 | F6 dead check | 4 | 4 | 12 | 12 | 0.0 | 52 | 0 | 0.0 | 52 | 0 |
 | F7 bound | 7 | 7 | 18 | 17 | 0.0556 | 61 | 0 | 0.0 | 61 | 0 |
-| Total | 40 | 40 | 123 | 120 | 0.0244 | 481 | 0 | 0.0 | 481 | 0 |
+| Total | 40 | 40 | 122 | 119 | 0.0246 | 481 | 0 | 0.0 | 481 | 0 |
 
 Candidate rejections by row: F2 `scenario_valid`: 2; F7 `covers_every_false_alarm`: 1.
 
@@ -691,14 +691,14 @@ Not done: a reading of the vendored upstream sources; a second reader. The first
 
 | Instance | Open-book in every split | Valid / candidates | Adversarial failed on target / total | Seconds |
 |---|---|---|---|---|
-| `f1-pattgen-eg-active` | yes | 3 / 3 | 18 / 18 | 2.1 |
-| `f1-pattgen-eg-any` | yes | 5 / 5 | 16 / 16 | 2.1 |
-| `f1-pattgen-eg-post-done` | no | 3 / 3 | 18 / 18 | 1.6 |
-| `f1-pattgen-eg-pre-enable` | no | 3 / 3 | 18 / 18 | 1.3 |
-| `f1-pattgen-master-active` | yes | 3 / 3 | 18 / 18 | 2.0 |
-| `f1-pattgen-master-any` | yes | 5 / 5 | 17 / 17 | 1.6 |
-| `f1-pattgen-master-post-done` | no | 3 / 3 | 18 / 18 | 1.8 |
-| `f1-pattgen-master-pre-enable` | no | 3 / 3 | 18 / 18 | 2.3 |
+| `f1-pattgen-eg-active` | yes | 3 / 3 | 18 / 18 | 1.8 |
+| `f1-pattgen-eg-any` | yes | 5 / 5 | 16 / 16 | 1.7 |
+| `f1-pattgen-eg-post-done` | no | 3 / 3 | 18 / 18 | 1.4 |
+| `f1-pattgen-eg-pre-enable` | no | 3 / 3 | 18 / 18 | 1.8 |
+| `f1-pattgen-master-active` | yes | 3 / 3 | 18 / 18 | 1.8 |
+| `f1-pattgen-master-any` | yes | 5 / 5 | 17 / 17 | 2.0 |
+| `f1-pattgen-master-post-done` | no | 3 / 3 | 18 / 18 | 3.1 |
+| `f1-pattgen-master-pre-enable` | no | 3 / 3 | 18 / 18 | 2.9 |
 | `f2-pattgen-eg-any` | no | 3 / 3 | 10 / 10 | 0.7 |
 | `f2-pattgen-eg-long` | no | 3 / 3 | 10 / 10 | 0.9 |
 | `f2-pattgen-master-any` | no | 3 / 4 | 10 / 10 | 0.6 |
@@ -708,14 +708,14 @@ Not done: a reading of the vendored upstream sources; a second reader. The first
 | `f2-pwm-master-heartbeat` | no | 3 / 3 | 10 / 10 | 1.0 |
 | `f2-pwm-master-plain` | yes | 3 / 3 | 9 / 9 | 0.4 |
 | `f2-pwm-master-plain-gap` | yes | 3 / 3 | 10 / 10 | 0.4 |
-| `f3-pattgen-eg-prediv` | yes | 3 / 3 | 19 / 19 | 91.4 |
-| `f3-pattgen-eg-reg` | yes | 3 / 3 | 19 / 19 | 23.5 |
-| `f3-pattgen-master-prediv` | yes | 3 / 3 | 19 / 19 | 91.7 |
-| `f3-pattgen-master-reg` | yes | 3 / 3 | 19 / 19 | 37.0 |
+| `f3-pattgen-eg-prediv` | yes | 3 / 3 | 19 / 19 | 33.8 |
+| `f3-pattgen-eg-reg` | yes | 3 / 3 | 19 / 19 | 27.9 |
+| `f3-pattgen-master-prediv` | yes | 3 / 3 | 19 / 19 | 26.0 |
+| `f3-pattgen-master-reg` | yes | 3 / 3 | 19 / 19 | 24.3 |
 | `f5-pattgen-eg-a` | no | 3 / 3 | 8 / 8 | 0.0 |
 | `f5-pattgen-eg-b` | no | 3 / 3 | 8 / 8 | 0.0 |
 | `f5-pattgen-master-a` | no | 3 / 3 | 8 / 8 | 0.0 |
-| `f5-pattgen-master-b` | no | 3 / 3 | 8 / 8 | 0.0 |
+| `f5-pattgen-master-b` | no | 2 / 2 | 8 / 8 | 0.0 |
 | `f5-pwm-eg-mixed` | no | 3 / 3 | 8 / 8 | 0.0 |
 | `f5-pwm-eg-plain` | no | 3 / 3 | 8 / 8 | 0.0 |
 | `f5-pwm-master-mixed` | no | 3 / 3 | 8 / 8 | 0.0 |

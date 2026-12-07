@@ -8,7 +8,7 @@ the expectations is computed by the code under test.
 
   python3 bench/validation/audit04_corrections.py [--only c4,c6,...] [--mutant]
 
---mutant restores the functions as they were at 7a5b545 (compared_after with `>=`, delayed_copy with three pin
+--mutant restores the rejected alternatives (compared_after counting only items published after the violating line, delayed_copy with three pin
 transitions, the bundler without the lag rules and with the status test after mkdir, the brief without renumbering) and
 must make the suite fail; run both to show that each test can fail. Exit status 0 only if every case holds.
 Writes bench/validation/outputs/AUDIT04_CORRECTIONS_<cases>[_mutant].json.
@@ -82,34 +82,42 @@ def row(res, name):
 
 
 # ---- correction 4 ------------------------------------------------------------------------------------------------
+def delayed_intr(tr, k):
+    """The interrupt column alone k lines late (bench/AUDIT_05.md 4.2: clean under the oracle by itself)."""
+    cyc = [list(c) for c in tr.cycles]
+    col = [c[1] for c in cyc]
+    for i, c in enumerate(cyc):
+        c[1] = col[i - k] if i >= k else 0
+    return type(tr)(dict(tr.cfg), [tuple(c) for c in cyc])
+
+
 def c4():
-    """AUDIT_04 5.2: pda = 1 on the two lines after the done line of the unmodified RTL passed post-done 8 of 8 (Z);
-    the class-E3 trace (RTL of reps + 1 under the header reps) passes post-done (G, 8 of 8 in 5.1)."""
+    """The row counts items published at or after the first violating line (AUDIT_04 correction 4, option 2). Literals from
+    the audits: AUDIT_04 5.2 (a pda level on done+1..done+2; the item is published on done+2) and AUDIT_05 4.2 (the interrupt
+    k lines late and a level on D+3..D+5) are G, as is E3 (same shape: activity after the pattern no item samples); a level
+    on done+3..done+5, after the only publication, is Z."""
     for v in VERSIONS:
-        iid = f"f1-pattgen-{v}-post-done"
         for k in CONFIGS:
             cfg, s = cfg_of(k)
             base = rtl(cfg, s, v)
             done = base.intr_done.index(1)
-            z = with_lines(base, 3, (done + 1, done + 2), 1)
-            res, ok = grade_trace(iid, z)
-            check(f"c4 {iid} {k} E7 level on done+1..done+2 is refused (Z)", ok and not res["passed"] and not (row(res, "compared_after_violation") or {}).get("passed", True),
-                  passed=res.get("passed"), reward=res.get("reward"), row=row(res, "compared_after_violation"))
-            g_cfg = dict(cfg, reps=cfg["reps"] + 1)
-            g = rtl(g_cfg, s, v)
-            g = type(g)(dict(g.cfg, reps=cfg["reps"]), g.cycles)
-            res, ok = grade_trace(iid, g)
-            check(f"c4 {iid} {k} E3 extra repetition passes (G)", ok and res["passed"], passed=res.get("passed"), reward=res.get("reward"),
-                  failing=[r["name"] for r in res.get("rows", []) if r.get("required") and not r["passed"]])
+            cases = [("f1-pattgen-%s-post-done", with_lines(base, 3, (done + 1, done + 2), 1), True, "AUDIT_04 5.2 E7 level on the publication line (G)"),
+                     ("f1-pattgen-%s-post-done", with_lines(base, 3, (done + 3, done + 4, done + 5), 1), False, "E7 level after the last publication (Z)")]
+            for kk in (2, 4, 8):
+                late = with_lines(delayed_intr(base, kk), 3, (done + 3, done + 4, done + 5), 1)
+                cases += [("f1-pattgen-%s-post-done", late, True, f"AUDIT_05 4.2 interrupt {kk} late + level (G)"),
+                          ("f1-pattgen-%s-any", late, True, f"AUDIT_05 4.2 interrupt {kk} late + level (G)")]
+            g = rtl(dict(cfg, reps=cfg["reps"] + 1), s, v)
+            cases.append(("f1-pattgen-%s-post-done", type(g)(dict(g.cfg, reps=cfg["reps"]), g.cycles), True, "E3 extra repetition (G)"))
+            for iid, tr, want, what in cases:
+                res, ok = grade_trace(iid % v, tr)
+                check(f"c4 {iid % v} {k} {what}", ok and res["passed"] is want, passed=res.get("passed"), reward=res.get("reward"),
+                      row=row(res, "compared_after_violation"), failing=[r["name"] for r in res.get("rows", []) if r.get("required") and not r["passed"]])
     for v in VERSIONS:
-        iid = f"f1-pattgen-{v}-pre-enable"
         for k in ("A", "C"):
             cfg, s = cfg_of(k)
-            base = rtl(cfg, s, v)
-            g = with_lines(base, 3, range(5, 9), 1)
-            res, ok = grade_trace(iid, g)
-            check(f"c4 {iid} {k} E4 pda = 1 on lines 5..8 passes (G)", ok and res["passed"], passed=res.get("passed"), reward=res.get("reward"),
-                  failing=[r["name"] for r in res.get("rows", []) if r.get("required") and not r["passed"]])
+            res, ok = grade_trace(f"f1-pattgen-{v}-pre-enable", with_lines(rtl(cfg, s, v), 3, range(5, 9), 1))
+            check(f"c4 f1-pattgen-{v}-pre-enable {k} E4 pda = 1 on lines 5..8 passes (G)", ok and res["passed"], passed=res.get("passed"))
 
 
 # ---- correction 6 ------------------------------------------------------------------------------------------------
@@ -232,8 +240,8 @@ def c9():
 
 # ---- mutants: the code as it was at 7a5b545 --------------------------------------------------------------------------
 def install_mutant():
-    def old_compared_after(r, first, tr=None, version=None):
-        items = [it for it in r.get("items", []) if first is not None and it["cycle"] >= first]
+    def old_compared_after(r, first):      # the strict reading the audit's correction 4 asked to decide against
+        items = [it for it in r.get("items", []) if first is not None and it["cycle"] > first]
         return min(len(items), r.get("n_compared") or 0)
 
     def old_delayed_copy(tr, base):

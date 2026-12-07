@@ -126,19 +126,21 @@ Reward, every family: Section 6.5.
 | Public instances | 16: `f1-pwm-{eg,master}-*`, `f1-pattgen-{master,eg}-*` |
 
 (AUDIT_02) Class E7 of `docs/AUDIT_E06.md` (a level after the disable; confirmed with qualification)
-cannot satisfy `compared_after_violation` on PATTGEN: the only item is published before the
-violation. No PATTGEN F1 instance accepts it; the briefs say so. The `post_done` instances admit
+satisfies `compared_after_violation` on PATTGEN only when an item is published at or after the
+level (a done read that follows it); a level after the only publication does not. The `post_done` instances admit
 faults whose first violation lies between the done interrupt of the unmodified RTL and the done read.
 
 "At least N compared items at or after the violation" is computed for PWM as the comparisons of
 the whole replay minus the comparisons of a replay of the prefix that ends before the first
 violating cycle, minimised over the four lead combinations. For PATTGEN it is the compared items
-published after the first violating line, plus an item published on that line only if it sampled
-the line: the trace is replayed with `pda` inverted on that line alone, and the item counts when its
-bits change (`ip_pattgen.compared_after`). (AUDIT_04, correction 4) Counting every item published on
-the line rewarded a `pda` level on the two lines after the done interrupt, the class-E7 mechanism,
-on the `post-done` instances in 8 of 8 audit submissions; those submissions are now permanent
-controls (`bench/validation/audit04_corrections.py`, case c4).
+published at or after the first violating line: the replay executes the actions of a line after the
+monitor has processed its pins, so such an item is compared after the checker saw the violation.
+Whether the item's bits depend on the violating pins does not matter: an extra repetition (E3) and
+a level after the pattern followed by a later done read (E7) are both activity after the configured
+pattern that no item samples, and both are escapes when the checker was still comparing. A level
+after the last publication is refused. (AUDIT_04, correction 4, its second option; AUDIT_05,
+Section 4, showed that a rule counting only items that sampled the violation refuses E3 too.) The
+constructions of both audits are permanent cases of `bench/validation/audit04_corrections.py` (c4).
 
 (AUDIT_04, correction 6) A PATTGEN trace is a delayed copy when all three design outputs equal the
 unmodified RTL's shifted by one constant on every line, the clear and the disable included (both
