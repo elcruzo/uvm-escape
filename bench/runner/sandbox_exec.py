@@ -22,6 +22,14 @@ SSH_OPTS = ["-o", "BatchMode=yes", "-o", "ServerAliveInterval=30", "-o", "Contro
 OUT_CAP = 200_000          # bytes of stdout/stderr kept per command before the loop's own truncation
 
 
+def _docker_is_podman() -> bool:
+    """`docker` on the GPU hosts is podman (its --version says so)."""
+    try:
+        return "podman" in subprocess.run(["docker", "--version"], capture_output=True, text=True, timeout=30).stdout.lower()
+    except (OSError, subprocess.TimeoutExpired):
+        return False
+
+
 class SandboxError(Exception):
     """The sandbox itself failed (host unreachable, runtime error): an infrastructure fault, never an agent outcome."""
 
@@ -32,6 +40,7 @@ class Sandbox:
         self.name = "sbb-" + uuid.uuid4().hex[:12]
         self.remote = host != "local"
         self.runtime = "podman" if self.remote else "docker"
+        self.podman = self.remote or _docker_is_podman()   # rootless podman needs keep-id for a writable /work
         self.dir = f"{scratch}/{self.name}" if self.remote else None
         self.local_dir: pathlib.Path | None = None
         self.tools: dict | None = None        # set by start(): the tool containers' pristine task and build cache
@@ -64,7 +73,7 @@ class Sandbox:
             self.tools = dict(image=self.image, pristine=f"{mount}-pristine", cache=f"{mount}-cache", run_args=user)
         else:
             self.local_dir = workspace
-            mount, user = str(workspace), ["--user", f"{os.getuid()}:{os.getgid()}"]
+            mount, user = str(workspace), [*(["--userns=keep-id"] if self.podman else []), "--user", f"{os.getuid()}:{os.getgid()}"]
             pristine, cache = workspace.parent / (workspace.name + "-pristine"), workspace.parent / (workspace.name + "-cache")
             shutil.rmtree(pristine, ignore_errors=True); shutil.copytree(workspace, pristine, symlinks=True); cache.mkdir(exist_ok=True)
             self.tools = dict(image=self.image, pristine=str(pristine), cache=str(cache), run_args=user)

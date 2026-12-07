@@ -52,7 +52,7 @@ def isolation(host):
     (ws / "TASK.md").write_text("probe\n"); (ws / "submission").mkdir()
     if PLANT:   # mutant: a synthetic key-shaped string (not a real key) must make the scan fail
         (ws / "planted.txt").write_text("sk-ant-" + "SYNTHETIC0" * 4 + "\n")
-    sb = Sandbox(host, TR.HOSTS[host]["image"], dict(TR.DEFAULT_LIMITS))
+    sb = TR.sandbox_for(host, dict(TR.DEFAULT_LIMITS))
     sb.start(ws)
     try:
         net = sb.bash("python3 - <<'EOF'\nimport socket\nres=[]\nfor h,p in [('1.1.1.1',443),('api.anthropic.com',443),('api.openai.com',443),('generativelanguage.googleapis.com',443)]:\n"
@@ -243,8 +243,11 @@ def run_trial(host, iid, setup):
     d = pathlib.Path(tempfile.mkdtemp(prefix="sbb-test-setup-", dir=pathlib.Path.home() / "agent-work/sbb-run"))
     (d / "s.json").write_text(json.dumps(setup))
     runs = OUT / "runs"
+    # on a GPU host the organiser's prebuilt bundles are used (SBB_TEST_BUNDLES/<instance>), as gpu_host_trials.sh does
+    pre = os.environ.get("SBB_TEST_BUNDLES")
     p = subprocess.run([sys.executable, str(HERE / "trial.py"), "--instance", iid, "--setup", str(d / "s.json"), "--attempt", "1",
-                        "--host", host, "--label", "harness-test", "--runs-dir", str(runs)], capture_output=True, text=True, timeout=3600)
+                        "--host", host, "--label", "harness-test", "--runs-dir", str(runs), *(["--bundle", f"{pre}/{iid}"] if pre else [])],
+                       capture_output=True, text=True, timeout=3600)
     rid = json.loads(p.stdout).get("run_id") if p.stdout.strip().startswith("{") else None
     if not rid:
         return dict(status="harness_error", stderr=p.stderr[-800:])

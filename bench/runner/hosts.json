@@ -9,5 +9,12 @@
   "max_jobs": 6,
   "note": "podman over ssh; capped at 6 (host oversubscribed on CPU)",
   "image_id": "cf3ad06b0268147c4ad2d56e2c0b36bba312d937e4f0bd13b1af9e7708d2004a"
+ },
+ "gpu-host": {
+  "image": "localhost/scoreboardbench-sandbox:20261123-amd64",
+  "image_id": "cf3ad06b0268147c4ad2d56e2c0b36bba312d937e4f0bd13b1af9e7708d2004a",
+  "here": true,
+  "max_jobs": 2,
+  "note": "this machine is a GPU host (raijin) running trial.py itself for the local-model setups: sandbox containers and the model server are local, no credential is involved; serve/gpu_host_trials.sh drives it and grade_run.py grades the pulled runs on the organiser's machine"
  }
 }

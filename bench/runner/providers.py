@@ -14,6 +14,7 @@ Standard library only (urllib); TLS roots from /etc/ssl/cert.pem because this in
 from __future__ import annotations
 
 import json
+import os
 import re
 import ssl
 import time
@@ -21,7 +22,8 @@ import urllib.error
 import urllib.request
 from dataclasses import dataclass, field
 
-TLS = ssl.create_default_context(cafile="/etc/ssl/cert.pem")
+# macOS's python.org build has no default trust store; it reads the system bundle at /etc/ssl/cert.pem. Linux uses its default store.
+TLS = ssl.create_default_context(cafile="/etc/ssl/cert.pem" if os.path.exists("/etc/ssl/cert.pem") else None)
 KEY_ECHO = re.compile(r"\b(?:sk-|nvapi-|gsk_|fw_)[-\w*]{6,}|\b(?:AIza|AKIA|ABSK)[-\w*]{6,}")
 TRANSIENT = ("rate_limit", "overloaded", "server", "transport")
 

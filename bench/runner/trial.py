@@ -137,13 +137,30 @@ def adc_token() -> str:
     return r.stdout.strip()
 
 
-def run_route(route, inst, ws_dir, limits, host, log):
-    """Fresh bundle and sandbox for this route. Returns (outcome, sandbox) with the sandbox still running."""
+def bundle_sha(d: pathlib.Path) -> str:
+    """sha256 over a bundle's files: sorted relative paths and contents."""
+    h = hashlib.sha256()
+    for f in sorted(p for p in pathlib.Path(d).rglob("*") if p.is_file()):
+        h.update(str(f.relative_to(d)).encode() + b"\0" + f.read_bytes() + b"\0")
+    return h.hexdigest()
+
+
+def sandbox_for(host: str, limits: dict) -> Sandbox:
+    """A sandbox on `host` (hosts.json): on this machine for `local` and for an entry marked `here`, else over ssh."""
+    h = HOSTS[host]
+    return Sandbox("local" if host == "local" or h.get("here") else host, h["image"], limits)
+
+
+def run_route(route, inst, ws_dir, limits, host, log, bundle=None):
+    """Fresh bundle and sandbox for this route (a copy of `bundle` when the organiser built it elsewhere). Returns (outcome,
+    sandbox) with the sandbox still running."""
     if ws_dir.exists():
         shutil.rmtree(ws_dir)
-    BU.build_bundle(inst, ws_dir)
-    h = HOSTS[host]
-    sb = Sandbox(host if host != "local" else "local", h["image"], limits)
+    if bundle:
+        shutil.copytree(bundle, ws_dir, symlinks=True)
+    else:
+        BU.build_bundle(inst, ws_dir)
+    sb = sandbox_for(host, limits)
     sb.start(ws_dir)
     try:
         if route["provider"] == "codex-login":
@@ -164,11 +181,28 @@ def run_route(route, inst, ws_dir, limits, host, log):
     return out, sb
 
 
+def grade_into(rec: dict, run_dir: pathlib.Path) -> dict:
+    """Grade the collected submission of a run (run_dir/submission) with the benchmark's grader, and record the result."""
+    g = subprocess.run([sys.executable, str(BENCH / "graders/grade.py"), rec["instance"], str(run_dir / "submission")], capture_output=True, text=True,
+                       timeout=4 * 3600, env=grader_env())
+    try:
+        res = json.loads(g.stdout)
+    except ValueError:
+        res = dict(passed=False, reward=0.0, rows=[], notes=["grader output was not JSON: " + g.stdout[-300:] + g.stderr[-300:]])
+    rec.update(grader=res, grader_exit_status=g.returncode, passed=bool(res.get("passed")), reward=float(res.get("reward") or 0.0))
+    rec["status"] = "completed" if g.returncode == 0 else "infra_fault"
+    if g.returncode:
+        rec["exclusion"] = "grader exit status " + str(g.returncode) + ": " + str((res.get("notes") or [""])[0])[:300]
+    return rec
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--instance", required=True); ap.add_argument("--setup", required=True); ap.add_argument("--attempt", type=int, default=1)
     ap.add_argument("--host", default="local", choices=sorted(HOSTS)); ap.add_argument("--label", default="")
     ap.add_argument("--runs-dir", default=str(pathlib.Path.home() / "agent-work/sbb-run/runs"))
+    ap.add_argument("--no-grade", action="store_true", help="collect only; grade_run.py grades the run directory later (trials run on a GPU host)")
+    ap.add_argument("--bundle", help="the instance's bundle, built by the organiser (bundle_for.py); the GPU host cannot render one")
     a = ap.parse_args()
     setup = json.loads(pathlib.Path(a.setup).read_text())
     inst = G.find_instance(a.instance)
@@ -187,13 +221,14 @@ def main():
     rec = dict(run_id=rid, runner_version=RUNNER_VERSION, label=a.label, instance=a.instance, family=inst["family"], ip=inst["ip"], version=inst["version"],
                split=inst["split"], instance_status=inst.get("status"), open_book=bool(inst.get("open_book")), open_book_only=bool(inst.get("open_book_only")),
                setup=dict(name=setup["name"], arm=setup.get("arm"), training_cutoff=setup.get("training_cutoff"), provider_retains_inputs=setup.get("provider_retains_inputs")),
-               attempt=a.attempt, host=a.host, image=HOSTS[a.host]["image"], limits=limits, network="none (sandbox); model called from the organiser's machine",
-               credentials_in_sandbox="none", started=datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"), routes_tried=[])
+               attempt=a.attempt, host=a.host, image=HOSTS[a.host]["image"], limits=limits,
+               network="none (sandbox); model called from " + ("the GPU host itself (local model)" if HOSTS[a.host].get("here") else "the organiser's machine"),
+               credentials_in_sandbox="none", bundle_sha256=bundle_sha(a.bundle) if a.bundle else None, started=datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"), routes_tried=[])
     out, sb, route = None, None, None
     for route in setup["routes"]:
         log(dict(event="route_start", provider=route["provider"], model=route["model"]))
         try:
-            out, sb = run_route(route, inst, run_dir / "workspace", limits, a.host, log)
+            out, sb = run_route(route, inst, run_dir / "workspace", limits, a.host, log, a.bundle)
             rec["routes_tried"].append(dict(provider=route["provider"], model=route["model"], result="served"))
             break
         except AL.RouteFailed as e:
@@ -231,17 +266,10 @@ def main():
         rec["cost_usd_with_failed_routes"] = None if usd is None or None in failed else round(usd + sum(failed), 4)
         if out.get("model_calls", 0) == 0 or not out["usage"].get("output"):
             rec.update(status="infra_fault", exclusion="the route produced no model output token; not graded")
+        elif a.no_grade:
+            rec["status"] = "ungraded"   # graded later on the organiser's machine by grade_run.py, from this run directory
         else:
-            g = subprocess.run([sys.executable, str(BENCH / "graders/grade.py"), a.instance, str(run_dir / "submission")], capture_output=True, text=True,
-                               timeout=4 * 3600, env=grader_env())
-            try:
-                res = json.loads(g.stdout)
-            except ValueError:
-                res = dict(passed=False, reward=0.0, rows=[], notes=["grader output was not JSON: " + g.stdout[-300:] + g.stderr[-300:]])
-            rec.update(grader=res, grader_exit_status=g.returncode, passed=bool(res.get("passed")), reward=float(res.get("reward") or 0.0))
-            rec["status"] = "completed" if g.returncode == 0 else "infra_fault"
-            if g.returncode:
-                rec["exclusion"] = "grader exit status " + str(g.returncode) + ": " + str((res.get("notes") or [""])[0])[:300]
+            grade_into(rec, run_dir)
     shutil.rmtree(run_dir / "workspace", ignore_errors=True)
     rec["ended"] = datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds")
     tlog.close()
@@ -249,7 +277,7 @@ def main():
     (run_dir / "record.json").write_text(json.dumps(rec, indent=1, default=str) + "\n")
     print(json.dumps({k: rec.get(k) for k in ("run_id", "status", "passed", "reward", "cost_usd", "exclusion")} | {"route": (rec.get("route") or {}).get("provider"),
                       "end": (rec.get("outcome") or {}).get("end")}, indent=1))
-    return 0 if rec["status"] == "completed" else 2
+    return 0 if rec["status"] in ("completed", "ungraded") else 2
 
 
 if __name__ == "__main__":
