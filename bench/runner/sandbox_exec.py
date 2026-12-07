@@ -11,6 +11,7 @@ import io
 import os
 import pathlib
 import shlex
+import shutil
 import subprocess
 import tarfile
 import time
@@ -33,6 +34,7 @@ class Sandbox:
         self.runtime = "podman" if self.remote else "docker"
         self.dir = f"{scratch}/{self.name}" if self.remote else None
         self.local_dir: pathlib.Path | None = None
+        self.tools: dict | None = None        # set by start(): the tool containers' pristine task and build cache
 
     # -- plumbing -------------------------------------------------------------------------------------------------
     def _cmd(self, argv: list[str]) -> list[str]:
@@ -54,9 +56,18 @@ class Sandbox:
             home, uid, gid = self._run(["bash", "-c", "echo $HOME $(id -u) $(id -g)"], timeout=60).stdout.decode().split()
             # keep-id maps the remote user into the container; the image's own user (uid 1000) could not write the mount
             mount, user = f"{home}/{self.dir}", ["--userns=keep-id", "--user", f"{uid}:{gid}"]
+            # the task as given and a build cache for per-call tool containers; the agent's container mounts neither
+            q = shlex.quote(self.dir)
+            r = self._run(["bash", "-c", f"cp -a {q} {q}-pristine && mkdir -p {q}-cache"], timeout=600)
+            if r.returncode:
+                raise SandboxError("pristine copy failed: " + r.stderr.decode(errors="replace")[-300:])
+            self.tools = dict(image=self.image, pristine=f"{mount}-pristine", cache=f"{mount}-cache", run_args=user)
         else:
             self.local_dir = workspace
             mount, user = str(workspace), ["--user", f"{os.getuid()}:{os.getgid()}"]
+            pristine, cache = workspace.parent / (workspace.name + "-pristine"), workspace.parent / (workspace.name + "-cache")
+            shutil.rmtree(pristine, ignore_errors=True); shutil.copytree(workspace, pristine, symlinks=True); cache.mkdir(exist_ok=True)
+            self.tools = dict(image=self.image, pristine=str(pristine), cache=str(cache), run_args=user)
         argv = [self.runtime, "run", "-d", "--name", self.name, "--network", "none", "--read-only", "--cap-drop", "ALL",
                 "--security-opt", "no-new-privileges", "--memory", L["memory"], "--memory-swap", L["memory"], "--cpus", str(L["cpus"]),
                 "--pids-limit", str(L.get("pids", 1024)), *user, "--tmpfs", "/tmp:rw,exec,size=2g,mode=1777",
@@ -68,7 +79,11 @@ class Sandbox:
     def stop(self):
         self._run([self.runtime, "rm", "-f", self.name], timeout=120)
         if self.remote and self.dir:
-            self._run(["rm", "-rf", self.dir], timeout=300)
+            q = shlex.quote(self.dir)
+            self._run(["bash", "-c", f"rm -rf {q} {q}-pristine {q}-cache"], timeout=600)
+        elif self.tools:
+            for k in ("pristine", "cache"):
+                shutil.rmtree(self.tools[k], ignore_errors=True)
 
     # -- the agent's tools ---------------------------------------------------------------------------------------
     def bash(self, script: str, timeout_s: int) -> dict:

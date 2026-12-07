@@ -1,0 +1,23 @@
+{
+ "name": "tapeout/gpt-oss-20b-local",
+ "arm": "tapeout",
+ "max_usd": 10,
+ "routes": [
+  {
+   "provider": "tapeout",
+   "tapeout_provider": "llamacpp",
+   "pricing_provider": "chat",
+   "model": "gpt-oss-20b",
+   "base_url": "http://127.0.0.1:18080/v1"
+  }
+ ],
+ "note": "gpt-oss-20b MXFP4 GGUF (ggml-org/gpt-oss-20b-GGUF) served by llama.cpp llama-server on tanuki's RTX 5080 with reasoning effort high (server-side chat-template kwarg), context 131072 split over 2 slots (65536 per trial), q8_0 KV cache; reached from the organiser's machine through an SSH tunnel to port 18080. Not metered (local GPU).",
+ "limits": {
+  "max_turns": 200,
+  "wall_s": 3600,
+  "memory": "6g",
+  "cpus": "2"
+ },
+ "training_cutoff": "TO BE FILLED FROM THE MODEL CARD",
+ "provider_retains_inputs": "no: served locally"
+}

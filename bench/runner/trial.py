@@ -120,9 +120,8 @@ def run_route(route, inst, ws_dir, limits, host, log):
             key = env_key(route["key"], pathlib.Path(route["env_file"]) if route.get("env_file") else None) if route.get("key") else ""
             if route.get("key") and not key:
                 raise AL.RouteFailed("no_key", f"{route['key']} is not set in the harness env file")
-            pristine = {str(f.relative_to(ws_dir)): hashlib.sha256(f.read_bytes()).hexdigest() for f in sorted(ws_dir.rglob("*"))
-                        if f.is_file() and not f.is_symlink() and f.relative_to(ws_dir).parts[0] != "submission"}
-            out = tapeout_route.run(route, sb, limits, key, log, pristine)
+            task = dict(family=inst["family"], ip=inst["ip"], version=inst["version"], allow_agent_cfg_lag=bool(inst["params"].get("allow_agent_cfg_lag")))
+            out = tapeout_route.run(route, sb, limits, key, log, task)
         else:
             out = AL.run(make_provider(route), sb, limits, pricer(route["provider"], route["model"]), log)
     except BaseException:

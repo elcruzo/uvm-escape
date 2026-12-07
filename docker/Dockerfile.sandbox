@@ -1,0 +1,73 @@
+# syntax=docker/dockerfile:1.7
+#
+# Agent sandbox image (the container an agent works in, and the per-call tool containers of the Tapeout arm), for arm64 and
+# x86-64 hosts. The toolchain of docker/Dockerfile plus `patch`, which the PATTGEN replay engine needs to build. Grading never
+# runs in this image: the graders use docker/Dockerfile's image and the caches validated on the reference workstation.
+#
+# Pins, equal to docker/Dockerfile except the suite archive's architecture:
+#   Base image    ubuntu:24.04 by the same manifest-list digest
+#   apt archive   snapshot.ubuntu.com at the same APT_SNAPSHOT
+#   OSS CAD Suite release 2026-11-23 (the release's published asset digests):
+#     linux-arm64  f600855a01988dcba5add714e3afa8b3c4813dfa492b4e2e687739b1626c6f53
+#     linux-x64    c01d93f2f9091ba7eeb18540334fa0aaefa843b343cbdd627fd7669391de47ba
+# Build: `bash fetch-suite.sh <arm64|x64>` beside this file, then
+#   docker build -f Dockerfile.sandbox --build-arg SUITE_ARCH=arm64 -t scoreboardbench-sandbox:20261123-arm64 .
+#   podman build -f Dockerfile.sandbox --build-arg SUITE_ARCH=x64 -t localhost/scoreboardbench-sandbox:20261123-amd64 .
+# (podman's builder has no ADD --checksum, so the archive is fetched beside the file and its digest is checked in the build.)
+
+ARG UBUNTU_DIGEST=sha256:562111b88caa79c71391c0c4d3c2114a7d5c35915c20561fd893cb1e07929e6b
+
+FROM ubuntu@${UBUNTU_DIGEST} AS suite
+ARG SUITE_DATE=2026-11-23
+ARG SUITE_STAMP=20261123
+ARG SUITE_ARCH
+COPY oss-cad-suite-linux-${SUITE_ARCH}-${SUITE_STAMP}.tgz /tmp/suite.tgz
+RUN case "${SUITE_ARCH}" in \
+      arm64) sha=f600855a01988dcba5add714e3afa8b3c4813dfa492b4e2e687739b1626c6f53 ;; \
+      x64)   sha=c01d93f2f9091ba7eeb18540334fa0aaefa843b343cbdd627fd7669391de47ba ;; \
+      *)     echo "SUITE_ARCH must be arm64 or x64" >&2; exit 1 ;; \
+    esac && echo "$sha  /tmp/suite.tgz" | sha256sum -c -
+COPY prune-suite.sh /tmp/prune-suite.sh
+RUN mkdir -p /opt \
+ && tar -xzf /tmp/suite.tgz -C /opt \
+ && test "$(cat /opt/oss-cad-suite/VERSION)" = "${SUITE_STAMP}" \
+ && bash /tmp/prune-suite.sh /opt/oss-cad-suite
+
+FROM ubuntu@${UBUNTU_DIGEST}
+ARG SUITE_ARCH
+ARG APT_SNAPSHOT=20261120T000000Z
+ARG DEBIAN_FRONTEND=noninteractive
+RUN sed -i -e "s|http://ports.ubuntu.com/ubuntu-ports/|https://snapshot.ubuntu.com/ubuntu/${APT_SNAPSHOT}/|" \
+           -e "s|http://archive.ubuntu.com/ubuntu/|https://snapshot.ubuntu.com/ubuntu/${APT_SNAPSHOT}/|" \
+           -e "s|http://security.ubuntu.com/ubuntu/|https://snapshot.ubuntu.com/ubuntu/${APT_SNAPSHOT}/|" \
+        /etc/apt/sources.list.d/ubuntu.sources \
+ && apt-get -o Acquire::https::Verify-Peer=false update \
+ && apt-get -o Acquire::https::Verify-Peer=false install -y --no-install-recommends ca-certificates \
+ && apt-get update \
+ && apt-get install -y --no-install-recommends \
+        g++ make git patch python3 python3-venv \
+ && apt-get clean \
+ && rm -rf /var/lib/apt/lists/* /var/log/apt /var/log/dpkg.log /var/cache/debconf/*-old
+
+COPY --from=suite /opt/oss-cad-suite /opt/oss-cad-suite
+
+ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/oss-cad-suite/bin \
+    VERILATOR_ROOT=/opt/oss-cad-suite/share/verilator \
+    LANG=C.UTF-8 \
+    PYTHONDONTWRITEBYTECODE=1
+
+RUN userdel -r ubuntu 2>/dev/null || true \
+ && groupadd --gid 1000 tool \
+ && useradd --uid 1000 --gid 1000 --create-home --shell /bin/bash tool \
+ && mkdir -p /work \
+ && chown tool:tool /work
+
+LABEL org.opencontainers.image.title="scoreboardbench-sandbox" \
+      org.opencontainers.image.description="Agent sandbox: Yosys, SymbiYosys, SMT solvers, Verilator, Icarus Verilog, Python, patch" \
+      oss-cad-suite.release="2026-11-23" \
+      oss-cad-suite.arch="${SUITE_ARCH}" \
+      ubuntu.apt-snapshot="20261120T000000Z"
+
+USER tool
+WORKDIR /work
+CMD ["bash"]

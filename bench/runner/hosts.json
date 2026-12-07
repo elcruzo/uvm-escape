@@ -1,4 +1,12 @@
 {
- "local": {"image": "tapeout-toolchain:20261123", "max_jobs": 2, "note": "this Mac (docker, arm64); pilot only"},
- "tanuki": {"image": "localhost/scoreboardbench-sandbox:20261123-amd64", "max_jobs": 6, "note": "podman over ssh; capped at 6 (host oversubscribed on CPU)"}
+ "local": {
+  "image": "tapeout-toolchain:20261123",
+  "max_jobs": 2,
+  "note": "this Mac (docker, arm64): harness tests only. Its image is the grading image, which has no `patch`, so a PATTGEN replay cannot be built in it; trials run on hosts with the sandbox image (docker/Dockerfile.sandbox)"
+ },
+ "tanuki": {
+  "image": "localhost/scoreboardbench-sandbox:20261123-amd64",
+  "max_jobs": 6,
+  "note": "podman over ssh; capped at 6 (host oversubscribed on CPU)"
+ }
 }

@@ -29,7 +29,14 @@ rm -rf $P/test $P/idlelib $P/tkinter $P/turtledemo $P/ensurepip
 find . -name __pycache__ -type d -prune -exec rm -rf {} +
 
 # 3. Shared-library closure: keep only libraries required by a remaining ELF object.
-LD="$S/lib/ld-linux-aarch64.so.1"
+# The suite's own loader for this architecture. Without it the closure below is empty and every library would be deleted,
+# so a missing loader stops the build (the x64 sandbox image lost all of lib/ to a hardcoded arm64 path).
+case "$(uname -m)" in
+  aarch64|arm64) LD="$S/lib/ld-linux-aarch64.so.1" ;;
+  x86_64)        LD="$S/lib/ld-linux-x86-64.so.2" ;;
+  *)             echo "prune-suite.sh: unsupported architecture $(uname -m)" >&2; exit 1 ;;
+esac
+[ -x "$LD" ] || { echo "prune-suite.sh: loader $LD missing" >&2; exit 1; }
 is_elf() { [ "$(head -c 4 "$1" 2>/dev/null | od -An -c | tr -d ' ')" = '177ELF' ]; }
 needed=$(mktemp)
 find libexec lib/python3.11 lib/ivl lib/yosys-abc share -type f | while read -r f; do
@@ -37,6 +44,7 @@ find libexec lib/python3.11 lib/ivl lib/yosys-abc share -type f | while read -r 
   "$LD" --inhibit-cache --library-path "$S/lib" --list "$f" 2>/dev/null \
     | awk '$2 == "=>" && $3 ~ /^\// { print $3 }' || true
 done | sort -u > "$needed"
+[ -s "$needed" ] || { echo "prune-suite.sh: no library is needed by any ELF object; refusing to delete them all" >&2; exit 1; }
 # Resolve symlinks so that both the link name and its target are retained.
 keep=$(mktemp)
 while read -r p; do echo "$p"; readlink -f "$p"; done < "$needed" | sort -u > "$keep"

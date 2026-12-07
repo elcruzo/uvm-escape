@@ -41,7 +41,7 @@ print(json.dumps({"frozen_sha256": (subs[0].get("metrics") or {}).get("files") i
 """
 
 
-def run(route, sb, limits, key: str, log, pristine: dict) -> dict:
+def run(route, sb, limits, key: str, log, task: dict) -> dict:
     if not (BIN / "tapeout").exists():
         raise AL.RouteFailed("config", f"no tapeout CLI at {BIN}")
     tmp = pathlib.Path(tempfile.mkdtemp(prefix="sbb-tapeout-", dir=pathlib.Path.home() / "agent-work/sbb-run"))
@@ -49,7 +49,7 @@ def run(route, sb, limits, key: str, log, pristine: dict) -> dict:
     ws.mkdir(); home.mkdir()
     try:
         (ws / "dv_sandbox.json").write_text(json.dumps({"runtime": sb.runtime, "host": sb.host, "container": sb.name, "workdir": "/work",
-                                                        "pristine": pristine}))
+                                                        "task": task, "tools": sb.tools}))
         env = {k: v for k, v in os.environ.items() if not k.endswith(("_API_KEY", "_TOKEN")) and not k.startswith(("AWS_", "TAPEOUT_"))}
         env.update(TAPEOUT_HOME=str(home), TAPEOUT_DOTENV="0", TAPEOUT_SECRET_BACKEND="file", NO_COLOR="1")
         if key:
