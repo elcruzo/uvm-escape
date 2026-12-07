@@ -8,7 +8,8 @@
    "tapeout_provider": "gemini",
    "pricing_provider": "gemini",
    "model": "gemini-4-neon",
-   "key": "GEMINI_API_KEY"
+   "key": "GEMINI_API_KEY",
+   "reasoning_effort": "high"
   }
  ],
  "limits": {
