@@ -425,7 +425,7 @@ def test_setups_parity_caps_and_notes() -> None:
           "No cache-read price is on file for GPT-6.2 or Gemini 4" not in prices["source"], prices["source"][:200])
 
     sdir = HERE / "setups"
-    di_families = ["deepseek-v4-pro", "gpt-oss-120b", "nemotron-3-5-super-vl", "nemotron-3-ultra", "qwen4-max"]
+    di_families = ["deepseek-v4-1-flash-1017", "deepseek-v4-pro", "gpt-oss-120b", "nemotron-3-5-super-vl", "nemotron-3-ultra", "qwen4-max"]
     for fam in di_families:
         b = json.loads((sdir / f"bare-{fam}.json").read_text())
         t = json.loads((sdir / f"tapeout-{fam}.json").read_text())
@@ -443,6 +443,21 @@ def test_setups_parity_caps_and_notes() -> None:
             and br["model"] in prices["models"]
         )
         check(f"setup parity: DeepInfra {fam}", ok, f"bare={b.get('note')!r} tapeout={t.get('note')!r}")
+
+    for fam in ("claude-fable-5-2", "claude-opus-5-5"):
+        b = json.loads((sdir / f"bare-{fam}.json").read_text())
+        t = json.loads((sdir / f"tapeout-{fam}.json").read_text())
+        br, tr = b["routes"][0], t["routes"][0]
+        ok = (
+            br["model"] == tr["model"] == fam
+            and br["provider"] == tr["tapeout_provider"] == tr["pricing_provider"] == "anthropic"
+            and br["reasoning"] == tr["reasoning_effort"] == "high"
+            and b["max_usd"] == t["max_usd"] and b["limits"] == t["limits"]
+            and b.get("training_cutoff") == t.get("training_cutoff")
+            and b.get("provider_retains_inputs") == t.get("provider_retains_inputs")
+            and br["model"] in prices["models"]
+        )
+        check(f"setup parity: anthropic {fam}", ok, f"bare={br} tapeout={tr}")
 
     for fam in ("gemini-4-carbon", "gemini-4-neon"):
         b = json.loads((sdir / f"bare-{fam}.json").read_text())
