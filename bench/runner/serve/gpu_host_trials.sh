@@ -3,7 +3,9 @@
 # server; trial.py runs on the host (setups with no credential only), the sandbox and the server are local there, and the runs
 # come back here to be graded by grade_run.py with the same grader as every other trial.
 #   bench/runner/serve/gpu_host_trials.sh <instances file> <setup> [<setup> ...]     (setup names under bench/runner/setups, without .json)
-# Logs: ~/agent-work/sbb-run/logs/gpu-host-<stamp>.log here; runs: ~/agent-work/sbb-run/runs-gpu/ here.
+# Runs come back to ~/agent-work/sbb-run/runs-gpu/ here. The tapeout arm runs the Tapeout CLI installed on the host at
+# ~/agent-work/sbb-toolpack (the same path as on tanuki, whose environment it reuses: the lock's private git dependency cannot
+# be fetched there, since no credential goes to a GPU host).
 set -euo pipefail
 H=raijin
 REPO=$(cd "$(dirname "$0")/../../.." && pwd)
@@ -38,11 +40,12 @@ for i in $(seq 1 60); do ssh $H "curl -sf 127.0.0.1:18080/health" > /dev/null &&
 ssh $H "curl -sf 127.0.0.1:18080/health" > /dev/null || { echo "model server not healthy"; exit 1; }
 "$RUNNER/serve/gpt_oss.sh" $H status
 # two trials at a time: the server has two slots of 65536 tokens
-ssh $H "cd $W/repo/bench/runner && export SBB_TAPEOUT_DIR=\$HOME/$W/tapeout && for i in $INSTANCES; do for s in $SETUPS; do echo \$i \$s; done; done \
+ssh $H "cd $W/repo/bench/runner && export SBB_TAPEOUT_DIR=\$HOME/agent-work/sbb-toolpack && for i in $INSTANCES; do for s in $SETUPS; do echo \$i \$s; done; done \
   | xargs -P 2 -L 1 sh -c 'python3 trial.py --instance \$0 --setup setups/\$1.json --host gpu-host --no-grade --bundle \$HOME/$W/bundles/\$0 --label gpu-host --runs-dir \$HOME/$W/runs \
       > \$HOME/$W/trial-\$0-\$1.log 2>&1; echo \$0 \$1 exit \$?'"
 mkdir -p ~/agent-work/sbb-run/runs-gpu
-rsync -a "$H:$W/runs/" ~/agent-work/sbb-run/runs-gpu/
+# runs already here were graded here: never pull (and grade) one twice
+rsync -a --ignore-existing "$H:$W/runs/" ~/agent-work/sbb-run/runs-gpu/
 cd "$RUNNER"
 # each run's bundle must be the one built here
 for d in ~/agent-work/sbb-run/runs-gpu/*/; do

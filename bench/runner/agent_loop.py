@@ -100,6 +100,8 @@ def run(provider, sb, limits: dict, price, log) -> dict:
         except ProviderError as e:
             if e.kind == "context":
                 end = "context_window"; break
+            if e.kind == "model_output":       # the model's output broke the chat format: its failure, graded as such
+                end = "model_output_invalid"; log(dict(event="model_output_invalid", message=e.message)); break
             raise RouteFailed(e.kind, e.message, usage, model_calls=n_model, tool_calls=n_tools)
         n_model += 1
         add_usage(usage, {k: v for k, v in t.usage.items() if v is not None})

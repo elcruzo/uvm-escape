@@ -118,8 +118,15 @@ def _classify_429(msg: str) -> str:
     return "credit" if CREDIT.search(msg) and not CONTEXT.search(msg) else "rate_limit"
 
 
+# llama.cpp's server answers 500 with this when the model's own output breaks the chat format (for gpt-oss, a Harmony header
+# such as `<|channel|>functions.x to=assistant<|channel|>commentary`): the model failed to emit a tool call, not the server.
+MODEL_OUTPUT_INVALID = re.compile(r"model produced output that does not match the expected", re.I)
+
+
 def classify(status: int, payload) -> ProviderError:
     msg = _message(payload)
+    if status == 500 and MODEL_OUTPUT_INVALID.search(msg):
+        return ProviderError("model_output", status, msg)
     if status == 401 or (status == 400 and API_KEY_INVALID.search(msg)):
         return ProviderError("auth", status, msg)
     if status == 403:

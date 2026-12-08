@@ -497,7 +497,27 @@ def test_gemini_function_response_ids() -> None:
     check("gemini: no id on the response to a call the server sent without one", "id" not in sent[1], str(sent[1]))
 
 
+def test_model_output_invalid_is_the_models_failure() -> None:
+    """llama.cpp's 500 'model produced output that does not match the expected ... format' is the model failing to emit a
+    valid tool call: the bare arm ends the trial as model_output_invalid (graded), never a retried server error or a route
+    failure (which would drop the trial from scoring). Other 500s stay server errors."""
+    import agent_loop as AL
+    peg = {"error": {"code": 500, "message": "The model produced output that does not match the expected peg-native format", "type": "server_error"}}
+    check("classify: llama.cpp format 500 is model_output", PR.classify(500, peg).kind == "model_output")
+    check("classify: another 500 stays server", PR.classify(500, {"error": {"message": "internal error"}}).kind == "server")
+    first = {"model": "stub", "choices": [{"message": {"role": "assistant", "content": "thinking"}, "finish_reason": "stop"}],
+             "usage": {"prompt_tokens": 1000, "completion_tokens": 200}}
+    with StubServer(lambda req, n: (200, first) if n == 1 else (500, peg)) as srv:
+        p = PR.ChatCompat(name="chat", model="gpt-oss-20b", key="", base_url=srv.url)
+        out = AL.run(p, None, dict(max_turns=10, wall_s=600, max_usd=10), lambda u: None, lambda ev: None)
+        calls = len(srv.requests)
+    check("bare arm: the trial ends as model_output_invalid", out["end"] == "model_output_invalid", str(out))
+    check("bare arm: no retry of the format error (2 requests)", calls == 2, str(calls))
+    check("bare arm: the first call's usage is kept", out["usage"].get("output") == 200 and out["model_calls"] == 1, str(out))
+
+
 def main() -> int:
+    test_model_output_invalid_is_the_models_failure()
     test_gemini_function_response_ids()
     test_vertex_urls_auth_refresh_and_redaction()
     test_classify_kinds()
