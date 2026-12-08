@@ -18,5 +18,6 @@
   "memory": "6g",
   "cpus": "2"
  },
- "training_cutoff": "2026-06 (Anthropic models overview, docs.anthropic.com/en/docs/about-claude/models/overview, read 2026-12-07: training data cutoff Jun 2026)"
+ "training_cutoff": "2026-06 (Anthropic models overview, docs.anthropic.com/en/docs/about-claude/models/overview, read 2026-12-07: training data cutoff Jun 2026)",
+ "provider_retains_inputs": "Anthropic API: not used for training by default (to be confirmed in the current terms)"
 }

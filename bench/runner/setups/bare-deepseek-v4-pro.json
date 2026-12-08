@@ -13,7 +13,7 @@
  ],
  "training_cutoff": "not checked",
  "provider_retains_inputs": "DeepInfra terms not checked",
- "note": "DeepInfra caps output at 16384 tokens for most models (DeepInfra /v1/openai/models docs); id confirmed in DeepInfra /v1/openai/models, read 2026-12-07",
+ "note": "DeepInfra caps output at 16384 tokens for most models (https://deepinfra.com/docs/openai_api, read 2026-12-07); id and pricing confirmed in https://api.deepinfra.com/v1/openai/models, read 2026-12-07",
  "limits": {
   "max_turns": 200,
   "wall_s": 3600,

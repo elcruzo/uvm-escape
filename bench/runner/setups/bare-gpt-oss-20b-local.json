@@ -10,7 +10,7 @@
    "max_output": 16000
   }
  ],
- "note": "gpt-oss-20b MXFP4 GGUF (ggml-org/gpt-oss-20b-GGUF, sha256 27cd6c43...) served by llama.cpp llama-server (bench/runner/serve/gpt_oss.sh, commit 9ffa84fc8) with reasoning effort high (server-side chat-template kwarg), context 131072 over 2 slots (65536 per trial), q8_0 KV cache; tanuki RTX 5080: every layer on the GPU; raijin RTX 3090: the experts of 8 layers on the CPU to stay under the owner's 0.45 cap (measured 10.0 GB). Not reachable from the organiser's machine: both GPU hosts' sshd sets AllowTcpForwarding no, so no tunnel to port 18080; the setup cannot run until the trial loop runs on the GPU host or the owner allows the forward. Not metered (local GPU).",
+ "note": "gpt-oss-20b MXFP4 GGUF (ggml-org/gpt-oss-20b-GGUF, sha256 27cd6c43...) served by llama.cpp llama-server (bench/runner/serve/gpt_oss.sh, commit 9ffa84fc8) with reasoning effort high (server-side chat-template kwarg), context 131072 over 2 slots (65536 per trial), q8_0 KV cache; tanuki RTX 5080: every layer on the GPU; raijin RTX 3090: the experts of 8 layers on the CPU to stay under the owner's 0.45 cap (measured 10.0 GB). Both GPU hosts' sshd sets AllowTcpForwarding no, so bench/runner/serve/gpu_host_trials.sh runs trial.py on the GPU host itself (--host gpu-host --no-grade) and pulls runs back to grade on the organiser's machine with grade_run.py. Not metered (local GPU).",
  "limits": {
   "max_turns": 200,
   "wall_s": 3600,

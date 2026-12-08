@@ -50,7 +50,8 @@ def run(route, sb, limits, key: str, log, task: dict) -> dict:
     try:
         (ws / "dv_sandbox.json").write_text(json.dumps({"runtime": sb.runtime, "host": sb.host, "container": sb.name, "workdir": "/work",
                                                         "task": task, "tools": sb.tools}))
-        env = {k: v for k, v in os.environ.items() if not k.endswith(("_API_KEY", "_TOKEN")) and not k.startswith(("AWS_", "TAPEOUT_"))}
+        env = {k: v for k, v in os.environ.items()
+               if not k.endswith(("_API_KEY", "_TOKEN", "_BASE_URL")) and not k.startswith(("AWS_", "TAPEOUT_", "GOOGLE_"))}
         env.update(TAPEOUT_HOME=str(home), TAPEOUT_DOTENV="0", TAPEOUT_SECRET_BACKEND="file", NO_COLOR="1")
         if key:
             env[KEY_ENV[route["tapeout_provider"]]] = key
@@ -75,11 +76,11 @@ def run(route, sb, limits, key: str, log, task: dict) -> dict:
         assistant = [t for t in led["turns"] if t.get("role") == "assistant"]
         usage = dict(input=sum(t.get("input_tokens") or 0 for t in assistant), output=sum(t.get("output_tokens") or 0 for t in assistant),
                      reasoning=sum(t.get("reasoning_tokens") or 0 for t in assistant), cached_input=0)
-        if rc in (1, 2) and not usage["output"]:
+        if rc in (1, 2):
             text = (out + err).lower()
             kind = "auth" if any(s in text for s in ("401", "invalid x-api-key", "authentication", "api key")) else \
                    "credit" if any(s in text for s in ("credit", "quota", "billing")) else "provider" if rc == 1 else "config"
-            raise AL.RouteFailed(kind, (err or out)[-400:])
+            raise AL.RouteFailed(kind, (err or out)[-400:], usage=usage, model_calls=len(assistant), tool_calls=led["dv_runs"])
         frozen = {pathlib.PurePosixPath(k).name: v for k, v in (led.get("frozen_sha256") or {}).items()}
         accepted = bool(frozen)
         end = "submitted" if accepted else ("wall_time" if timed_out else {0: "stopped_without_submit", 3: "incomplete"}.get(rc, f"exit_{rc}"))

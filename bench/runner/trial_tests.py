@@ -129,18 +129,33 @@ def emptyoutput(host):
 
 
 def fallback_policy(host):
-    """A route's `fallback_on` limits fallthrough to the failures it lists (Gemini: availability, never auth), and a failed attempt's
-    billed tokens are kept in the record. Local stub endpoints (Chat Completions format): /auth answers 401; /turn-then-quota answers one
-    text turn and then 429 'quota exceeded'; /empty answers with no output token."""
+    """A route's `fallback_on` limits fallthrough to the failures it lists (Gemini: availability, never auth), a mid-trial restart
+    wipes the first route's workspace and records itself honestly without double-counting cost, and an all-failed trial still keeps
+    any billed cost from failed attempts. Local stub endpoints (Chat Completions format): /auth answers 401; /turn-then-quota answers
+    one text turn and then 429 'quota exceeded'; /write-then-quota writes a stale file to /work/submission and then 429 'quota exceeded';
+    /serve-submit writes answers.json and submits; /empty answers with no output token."""
     import http.server, threading
+    iid = "f5-pattgen-master-a"
+    answers = {"task": iid, "answers": {f"t{i:02d}": {"design": "conformant", "checker": "correct", "requirement": None} for i in range(1, 11)}}
     seen = {}
     class H(http.server.BaseHTTPRequestHandler):
         def do_POST(self):
             self.rfile.read(int(self.headers.get("content-length") or 0))
             path = self.path.split("/")[1]
             seen[path] = seen.get(path, 0) + 1
-            if path == "auth" or (path == "turn-then-quota" and seen[path] > 1):
+            if path == "auth" or (path in ("turn-then-quota", "write-then-quota") and seen[path] > 1):
                 code, body = (401, {"error": {"message": "invalid api key"}}) if path == "auth" else (429, {"error": {"message": "You exceeded your current quota"}})
+            elif path == "write-then-quota":
+                tc = [{"id": "c0", "type": "function", "function": {"name": "write_file", "arguments": json.dumps({"path": "submission/stale_route1.txt", "content": "from route 1"})}}]
+                code, body = 200, {"model": "stub", "choices": [{"message": {"role": "assistant", "content": "", "tool_calls": tc}, "finish_reason": "tool_calls"}],
+                                   "usage": {"prompt_tokens": 1000, "completion_tokens": 200}}
+            elif path == "serve-submit":
+                if seen[path] == 1:
+                    tc = [{"id": "c1", "type": "function", "function": {"name": "write_file", "arguments": json.dumps({"path": "submission/answers.json", "content": json.dumps(answers)})}}]
+                else:
+                    tc = [{"id": "c2", "type": "function", "function": {"name": "submit", "arguments": json.dumps({"summary": "route 2"})}}]
+                code, body = 200, {"model": "stub", "choices": [{"message": {"role": "assistant", "content": "", "tool_calls": tc}, "finish_reason": "tool_calls"}],
+                                   "usage": {"prompt_tokens": 2000, "completion_tokens": 1000}}
             else:
                 text = "" if path == "empty" else "thinking about it"
                 code, body = 200, {"model": "stub", "choices": [{"message": {"role": "assistant", "content": text}, "finish_reason": "stop"}],
@@ -155,24 +170,33 @@ def fallback_policy(host):
     url = lambda p: f"http://127.0.0.1:{srv.server_address[1]}/{p}"
     priced = "openai/gpt-oss-120b"   # any model with a price on file, so the failed attempt's cost is computed
     try:
-        a = run_trial(host, "f5-pattgen-master-a", dict(name="test/fallback-auth", arm="test", max_usd=1, routes=[
+        a = run_trial(host, iid, dict(name="test/fallback-auth", arm="test", max_usd=1, routes=[
             dict(provider="chat", model=priced, base_url=url("auth"), fallback_on=["credit"]), dict(provider="chat", model=priced, base_url=url("empty"))]))
-        b = run_trial(host, "f5-pattgen-master-a", dict(name="test/fallback-quota", arm="test", max_usd=1, routes=[
+        b = run_trial(host, iid, dict(name="test/fallback-quota", arm="test", max_usd=1, routes=[
             dict(provider="chat", model=priced, base_url=url("turn-then-quota"), fallback_on=["credit"]), dict(provider="chat", model=priced, base_url=url("empty"))]))
-        c = run_trial(host, "f5-pattgen-master-a", dict(name="test/fallback-any", arm="test", max_usd=1, routes=[
+        c = run_trial(host, iid, dict(name="test/fallback-any", arm="test", max_usd=1, routes=[
             dict(provider="chat", model=priced, base_url=url("auth")), dict(provider="chat", model=priced, base_url=url("empty"))]))
+        d = run_trial(host, iid, dict(name="test/fallback-midrestart", arm="test", max_usd=1, routes=[
+            dict(provider="chat", model=priced, base_url=url("write-then-quota"), fallback_on=["credit"]), dict(provider="chat", model=priced, base_url=url("serve-submit"))]))
     finally:
         srv.shutdown()
-    ta, tb, tc = (r.get("routes_tried") or [] for r in (a, b, c))
+    ta, tb, tc, td = (r.get("routes_tried") or [] for r in (a, b, c, d))
     check("fallback_policy: an auth failure not listed in fallback_on ends the trial; the second route is never tried",
           [(r["result"], r.get("kind")) for r in ta] == [("failed", "auth")] and a.get("status") == "infra_fault", routes=ta)
     check("fallback_policy: a quota failure listed in fallback_on falls through to the second route",
           [r["result"] for r in tb] == ["failed", "served"] and tb[0].get("kind") == "credit", routes=tb)
     # one served turn: 1000 input and 200 output tokens at gpt-oss-120b's 0.037 / 0.17 per 1M = 0.000071 USD, rounded to 4 places
     check("fallback_policy: the failed attempt's billed tokens and cost are recorded",
-          (tb[0].get("usage") or {}).get("output") == 200 and (tb[0].get("usage") or {}).get("input") == 1000 and tb[0].get("cost_usd") == 0.0001, first=tb[:1])
+          bool(tb) and (tb[0].get("usage") or {}).get("output") == 200 and (tb[0].get("usage") or {}).get("input") == 1000
+          and tb[0].get("cost_usd") == 0.0001 and tb[0].get("model_calls") == 1 and b.get("mid_trial_restart") is True, first=tb[:1], status=b.get("status"), err=b.get("stderr"))
     check("fallback_policy: without fallback_on a route falls through on any failure, as before",
           [r["result"] for r in tc] == ["failed", "served"], routes=tc)
+    d_sub = OUT / "runs" / d.get("run_id", "") / "submission"
+    check("fallback_policy: mid-trial restart wipes first route's workspace, grades once, does not double-count cost",
+          bool(td) and d.get("status") == "completed" and d.get("mid_trial_restart") is True and td[0].get("model_calls") == 1
+          and d.get("cost_usd") == 0.0005 and d.get("cost_usd_with_failed_routes") == 0.0006
+          and (d_sub / "answers.json").is_file() and not (d_sub / "stale_route1.txt").exists(),
+          status=d.get("status"), cost=d.get("cost_usd"), with_failed=d.get("cost_usd_with_failed_routes"), files=sorted(p.name for p in d_sub.iterdir()) if d_sub.is_dir() else [])
 
 
 def collects(host):

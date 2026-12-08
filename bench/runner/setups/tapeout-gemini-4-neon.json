@@ -12,10 +12,13 @@
    "reasoning_effort": "high"
   }
  ],
+ "training_cutoff": "TO BE FILLED FROM GOOGLE'S MODEL CARD",
+ "provider_retains_inputs": "billed project required (free-tier terms not checked)",
  "limits": {
   "max_turns": 200,
   "wall_s": 3600,
   "memory": "6g",
   "cpus": "2"
- }
+ },
+ "note": "no Vertex AI fallback: Tapeout's Gemini provider supports AI Studio (GEMINI_API_KEY) only; this setup runs only with a billed AI Studio project"
 }
