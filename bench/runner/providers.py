@@ -24,14 +24,15 @@ from dataclasses import dataclass, field
 
 # macOS's python.org build has no default trust store; it reads the system bundle at /etc/ssl/cert.pem. Linux uses its default store.
 TLS = ssl.create_default_context(cafile="/etc/ssl/cert.pem" if os.path.exists("/etc/ssl/cert.pem") else None)
-KEY_ECHO = re.compile(r"\b(?:sk-|nvapi-|gsk_|fw_)[-\w*]{6,}|\b(?:AIza|AKIA|ABSK)[-\w*]{6,}")
+KEY_ECHO = re.compile(r"\b(?:sk-|nvapi-|gsk_|fw_)[-\w*]{6,}|\b(?:AIza|AKIA|ABSK)[-\w*]{6,}|\bya29\.[A-Za-z0-9._-]{10,}|(?<=Bearer )[A-Za-z0-9._~+/=-]{16,}")
 TRANSIENT = ("rate_limit", "overloaded", "server", "transport")
 
 
 class ProviderError(Exception):
     def __init__(self, kind: str, status: int | None, message: str):
-        super().__init__(f"{kind} (HTTP {status}): {message}")
-        self.kind, self.status, self.message = kind, status, redact(message)
+        clean = redact(message)
+        super().__init__(f"{kind} (HTTP {status}): {clean}")
+        self.kind, self.status, self.message = kind, status, clean
 
 
 def redact(text: str | None) -> str:
@@ -105,16 +106,28 @@ def _message(payload) -> str:
 
 CONTEXT = re.compile(r"context (length|window)|too many tokens|prompt is too long|maximum context|input exceeds|exceeds the (model's )?(context|maximum)", re.I)
 CREDIT = re.compile(r"credit|quota|billing|balance|insufficient_funds|payment", re.I)
+QUOTA_PROJECT = re.compile(r"quota project", re.I)
+RATE_LIMIT = re.compile(r"per (min(ute)?|sec(ond)?)|rate limit|too many requests", re.I)
+HARD_CREDIT = re.compile(r"billing|balance|insufficient_funds|insufficient_quota|payment|limit:\s*0|exceeded your current quota", re.I)
+API_KEY_INVALID = re.compile(r"api[ _]key[ _]not[ _]valid|api_key_invalid", re.I)
+
+
+def _classify_429(msg: str) -> str:
+    if RATE_LIMIT.search(msg) and not HARD_CREDIT.search(msg):
+        return "rate_limit"
+    return "credit" if CREDIT.search(msg) and not CONTEXT.search(msg) else "rate_limit"
 
 
 def classify(status: int, payload) -> ProviderError:
     msg = _message(payload)
-    if status in (401, 403):
-        return ProviderError("credit" if CREDIT.search(msg) else "auth", status, msg)
-    if status == 402 or (status in (400, 429) and CREDIT.search(msg) and not CONTEXT.search(msg)):
-        return ProviderError("credit", status, msg)
+    if status == 401 or (status == 400 and API_KEY_INVALID.search(msg)):
+        return ProviderError("auth", status, msg)
+    if status == 403:
+        return ProviderError("credit" if CREDIT.search(msg) and not QUOTA_PROJECT.search(msg) else "auth", status, msg)
     if status == 429:
-        return ProviderError("rate_limit", status, msg)
+        return ProviderError(_classify_429(msg), status, msg)
+    if status == 402 or (status == 400 and CREDIT.search(msg) and not CONTEXT.search(msg)):
+        return ProviderError("credit", status, msg)
     if status in (529, 503) or "overloaded" in msg.lower():
         return ProviderError("overloaded", status, msg)
     if status >= 500:
@@ -154,7 +167,7 @@ class Anthropic(Provider):
         if self.reasoning:
             body["output_config"] = {"effort": self.reasoning}
         _, p = _post((self.base_url or "https://api.anthropic.com") + "/v1/messages",
-                     {"x-api-key": self.key, "anthropic-version": "2023-06-01"}, body, self.timeout_s)
+                     {"x-api-key": self.key, "anthropic-version": "2026-10-21"}, body, self.timeout_s)
         content = p.get("content") or []
         u = p.get("usage") or {}
         return Turn(text="".join(b.get("text", "") for b in content if b.get("type") == "text"),
@@ -200,7 +213,22 @@ class OpenAIResponses(Provider):
 
 
 # ---- Google Gemini generateContent ---------------------------------------------------------------------------------
+GEMINI_EFFORT = ("MINIMAL", "LOW", "MEDIUM", "HIGH", "XHIGH")
+
+
+def _vertex_host(location: str) -> str:
+    if location == "global":
+        return "aiplatform.googleapis.com"
+    if location in ("us", "eu"):
+        return f"aiplatform.{location}.rep.googleapis.com"
+    return f"{location}-aiplatform.googleapis.com"
+
+
 class Gemini(Provider):
+    def __post_init__(self):
+        if self.reasoning is not None and self.reasoning not in GEMINI_EFFORT:
+            raise ValueError(f"Gemini reasoning must be a thinkingLevel {GEMINI_EFFORT}, not {self.reasoning!r}")
+
     def turn(self, system, history, tools):
         return self._generate((self.base_url or "https://generativelanguage.googleapis.com") + f"/v1beta/models/{self.model}:generateContent",
                               {"x-goog-api-key": self.key}, system, history, tools)
@@ -241,12 +269,26 @@ class GeminiVertex(Gemini):
     token_fn: object = None
     _token: tuple = (0.0, "")
 
+    def refresh_token(self) -> None:
+        tok = (self.token_fn() or "").strip()
+        if not tok:
+            raise ProviderError("auth", None, "Vertex AI token_fn returned an empty access token")
+        self._token = (time.time(), tok)
+
     def turn(self, system, history, tools):
-        if time.time() - self._token[0] > 2400:          # ADC access tokens last an hour
-            self._token = (time.time(), self.token_fn())
-        host = "aiplatform.googleapis.com" if self.location == "global" else f"{self.location}-aiplatform.googleapis.com"
-        return self._generate(f"https://{host}/v1/projects/{self.project}/locations/{self.location}/publishers/google/models/{self.model}:generateContent",
-                              {"authorization": f"Bearer {self._token[1]}"}, system, history, tools)
+        refreshed = False
+        if not self._token[1] or time.time() - self._token[0] > 2400:   # ADC access tokens last up to an hour
+            self.refresh_token()
+            refreshed = True
+        base = self.base_url.rstrip("/") if self.base_url else f"https://{_vertex_host(self.location)}"
+        url = f"{base}/v1/projects/{self.project}/locations/{self.location}/publishers/google/models/{self.model}:generateContent"
+        try:
+            return self._generate(url, {"authorization": f"Bearer {self._token[1]}"}, system, history, tools)
+        except ProviderError as e:
+            if e.status == 401 and not refreshed:   # cached ADC token may have had <40 min left when fetched
+                self.refresh_token()
+                return self._generate(url, {"authorization": f"Bearer {self._token[1]}"}, system, history, tools)
+            raise
 
 
 # ---- OpenAI-compatible Chat Completions (NVIDIA API, local llama.cpp / vLLM) -----------------------------------------

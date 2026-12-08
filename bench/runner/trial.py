@@ -24,6 +24,7 @@ import hashlib
 import json
 import os
 import pathlib
+import re
 import shutil
 import subprocess
 import sys
@@ -83,7 +84,7 @@ def pricer(provider: str, model: str):
         if provider == "anthropic":           # input_tokens excludes cache reads and writes
             c = inp * p["input"] + cr * crp + cw * p.get("cache_write", p["input"]) + out * p["output"]
         else:                                 # input includes the cached part
-            c = (inp - cr) * p["input"] + cr * crp + out * p["output"]
+            c = max(0, inp - cr) * p["input"] + cr * crp + out * p["output"]
         return round(c / 1e6, 4)
     return usd
 
@@ -102,6 +103,9 @@ def price_basis(provider, model):
     return "; ".join(notes)
 
 
+_VERTEX_ID = re.compile(r"^[A-Za-z0-9._:-]+$")
+
+
 def make_provider(route):
     kind = route["provider"]
     key = env_key(route["key"], pathlib.Path(route["env_file"]) if route.get("env_file") else None) if route.get("key") else ""
@@ -113,27 +117,37 @@ def make_provider(route):
     if kind == "gemini-vertex":
         p.project, p.location = _vertex_target(route)
         p.token_fn = adc_token
-        p.token_fn()   # fails loudly now, before a sandbox starts, when application-default credentials are missing
+        try:
+            p.refresh_token()   # fails loudly now, before a sandbox starts, and caches the token for turn 1
+        except PR.ProviderError as e:
+            raise AL.RouteFailed(e.kind, e.message) from None
     return p
 
 
 def _vertex_target(route):
     """(project, location) for a Vertex route, from the variables the route names in the env file."""
-    got = {v: env_key(route[v]) for v in ("project_env", "location_env")}
+    env_file = pathlib.Path(route["env_file"]) if route.get("env_file") else None
+    got = {v: env_key(route[v], env_file) for v in ("project_env", "location_env")}
     missing = [route[v] for v, val in got.items() if not val]
     if missing:
         raise AL.RouteFailed("no_key", f"{', '.join(missing)} not set in the harness env file")
+    for v, val in got.items():
+        if not _VERTEX_ID.fullmatch(val):
+            raise AL.RouteFailed("config", f"{route[v]} has invalid Vertex identifier characters")
     return got["project_env"], got["location_env"]
 
 
 def adc_token() -> str:
-    """An OAuth access token from this machine's gcloud application-default credentials. Never printed or logged."""
+    """An OAuth access token from this machine's gcloud application-default credentials. Never printed or logged.
+    Raises ProviderError so a mid-trial refresh timeout is retried and a refresh failure preserves prior billed usage."""
     try:
         r = subprocess.run(["gcloud", "auth", "application-default", "print-access-token"], capture_output=True, text=True, timeout=60)
-    except (OSError, subprocess.TimeoutExpired) as e:
-        raise AL.RouteFailed("auth", f"gcloud application-default credentials unavailable: {type(e).__name__}") from None
+    except subprocess.TimeoutExpired:
+        raise PR.ProviderError("transport", None, "gcloud auth application-default print-access-token timed out") from None
+    except OSError as e:
+        raise PR.ProviderError("auth", None, f"gcloud application-default credentials unavailable: {type(e).__name__}") from None
     if r.returncode != 0 or not r.stdout.strip():
-        raise AL.RouteFailed("auth", f"gcloud auth application-default print-access-token exited {r.returncode}")
+        raise PR.ProviderError("auth", None, f"gcloud auth application-default print-access-token exited {r.returncode}")
     return r.stdout.strip()
 
 
@@ -154,6 +168,13 @@ def sandbox_for(host: str, limits: dict) -> Sandbox:
 def run_route(route, inst, ws_dir, limits, host, log, bundle=None):
     """Fresh bundle and sandbox for this route (a copy of `bundle` when the organiser built it elsewhere). Returns (outcome,
     sandbox) with the sandbox still running."""
+    prov, key = None, ""
+    if route["provider"] == "tapeout":
+        key = env_key(route["key"], pathlib.Path(route["env_file"]) if route.get("env_file") else None) if route.get("key") else ""
+        if route.get("key") and not key:
+            raise AL.RouteFailed("no_key", f"{route['key']} is not set in the harness env file")
+    elif route["provider"] != "codex-login":
+        prov = make_provider(route)   # validate credentials/ADC before building the bundle or starting a sandbox
     if ws_dir.exists():
         shutil.rmtree(ws_dir)
     if bundle:
@@ -168,13 +189,10 @@ def run_route(route, inst, ws_dir, limits, host, log, bundle=None):
             out = codex_route.run(route, sb, limits, log)
         elif route["provider"] == "tapeout":
             import tapeout_route
-            key = env_key(route["key"], pathlib.Path(route["env_file"]) if route.get("env_file") else None) if route.get("key") else ""
-            if route.get("key") and not key:
-                raise AL.RouteFailed("no_key", f"{route['key']} is not set in the harness env file")
             task = dict(family=inst["family"], ip=inst["ip"], version=inst["version"], allow_agent_cfg_lag=bool(inst["params"].get("allow_agent_cfg_lag")))
             out = tapeout_route.run(route, sb, limits, key, log, task)
         else:
-            out = AL.run(make_provider(route), sb, limits, pricer(route["provider"], route["model"]), log)
+            out = AL.run(prov, sb, limits, pricer(route["provider"], route["model"]), log)
     except BaseException:
         sb.stop()
         raise
@@ -225,25 +243,32 @@ def main():
                network="none (sandbox); model called from " + ("the GPU host itself (local model)" if HOSTS[a.host].get("here") else "the organiser's machine"),
                credentials_in_sandbox="none", bundle_sha256=bundle_sha(a.bundle) if a.bundle else None, started=datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"), routes_tried=[])
     out, sb, route = None, None, None
-    for route in setup["routes"]:
-        log(dict(event="route_start", provider=route["provider"], model=route["model"]))
+    for idx, route in enumerate(setup["routes"]):
+        log(dict(event="route_start", route_index=idx, provider=route["provider"], model=route["model"], restarted_fresh_sandbox=idx > 0))
         try:
             out, sb = run_route(route, inst, run_dir / "workspace", limits, a.host, log, a.bundle)
             rec["routes_tried"].append(dict(provider=route["provider"], model=route["model"], result="served"))
             break
         except AL.RouteFailed as e:
             spent = getattr(e, "usage", None) or {}
+            calls = getattr(e, "model_calls", 0) or 0
+            tools_n = getattr(e, "tool_calls", 0) or 0
             price_as = route.get("pricing_provider", route["provider"])
+            failed_cost = pricer(price_as, route["model"])(spent) if spent else 0.0
             rec["routes_tried"].append(dict(provider=route["provider"], model=route["model"], result="failed", kind=e.kind, message=PR.redact(e.message),
-                                            usage=spent, cost_usd=pricer(price_as, route["model"])(spent) if spent else 0.0))
-            log(dict(event="route_failed", kind=e.kind, message=PR.redact(e.message)))
+                                            model_calls=calls, tool_calls=tools_n, usage=spent, cost_usd=failed_cost))
+            log(dict(event="route_failed", route_index=idx, kind=e.kind, message=PR.redact(e.message), model_calls=calls, tool_calls=tools_n, usage=spent))
             if "fallback_on" in route and e.kind not in route["fallback_on"]:
                 break   # this route's fallback is for the listed failures only (Gemini: availability, not auth or a bad request)
         except SandboxError as e:
             rec["routes_tried"].append(dict(provider=route["provider"], model=route["model"], result="sandbox_fault", message=str(e)[:300]))
             break
+    failed = [r.get("cost_usd") for r in rec["routes_tried"] if r["result"] == "failed"]
+    rec["mid_trial_restart"] = len(rec["routes_tried"]) > 1 and any(r.get("model_calls", 0) > 0 for r in rec["routes_tried"][:-1] if r["result"] == "failed")
     if out is None:
-        rec.update(status="infra_fault", exclusion="no route served the trial: " + "; ".join(f"{r['provider']}: {r.get('kind') or r['result']}" for r in rec["routes_tried"]))
+        rec.update(status="infra_fault",
+                   cost_usd_with_failed_routes=None if None in failed else round(sum(failed), 4),
+                   exclusion="no route served the trial: " + "; ".join(f"{r['provider']}: {r.get('kind') or r['result']}" for r in rec["routes_tried"]))
     else:
         try:
             sb.pull(out.get("pull_dir", "submission"), run_dir / "pulled" / "submission")   # run.collect reads <dir>/submission
@@ -260,10 +285,12 @@ def main():
         shutil.rmtree(run_dir / "pulled", ignore_errors=True)
         price_as = route.get("pricing_provider", route["provider"])
         usd = pricer(price_as, route["model"])(out["usage"])
-        rec.update(route=dict(provider=route["provider"], model=route["model"], reasoning=route.get("reasoning")), outcome=out, usage=out["usage"],
-                   cost_usd=usd, cost_basis=price_basis(price_as, route["model"]), submission_notes=notes, submission_present=have)
-        failed = [r.get("cost_usd") for r in rec["routes_tried"] if r["result"] == "failed"]
-        rec["cost_usd_with_failed_routes"] = None if usd is None or None in failed else round(usd + sum(failed), 4)
+        route_info = dict(provider=route["provider"], model=route["model"], reasoning=route.get("reasoning") or route.get("reasoning_effort"))
+        if route.get("tapeout_provider"):
+            route_info["tapeout_provider"] = route["tapeout_provider"]
+        rec.update(route=route_info, outcome=out, usage=out["usage"],
+                   cost_usd=usd, cost_basis=price_basis(price_as, route["model"]), submission_notes=notes, submission_present=have,
+                   cost_usd_with_failed_routes=None if usd is None or None in failed else round(usd + sum(failed), 4))
         if out.get("model_calls", 0) == 0 or not out["usage"].get("output"):
             rec.update(status="infra_fault", exclusion="the route produced no model output token; not graded")
         elif a.no_grade:

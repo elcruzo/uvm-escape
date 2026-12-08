@@ -36,9 +36,10 @@ MODEL_OUTPUT_CAP = 30_000
 
 class RouteFailed(Exception):
     """The provider route cannot serve this trial (auth, credit, persistent outage, malformed protocol). Never graded."""
-    def __init__(self, kind, message, usage=None):
+    def __init__(self, kind, message, usage=None, model_calls=0, tool_calls=0):
         super().__init__(f"{kind}: {message}")
         self.kind, self.message, self.usage = kind, message, usage or {}   # usage: what the failed attempt was billed for
+        self.model_calls, self.tool_calls = model_calls, tool_calls
 
 
 def clip(s: str, cap: int = MODEL_OUTPUT_CAP) -> str:
@@ -99,7 +100,7 @@ def run(provider, sb, limits: dict, price, log) -> dict:
         except ProviderError as e:
             if e.kind == "context":
                 end = "context_window"; break
-            raise RouteFailed(e.kind, e.message, usage)
+            raise RouteFailed(e.kind, e.message, usage, model_calls=n_model, tool_calls=n_tools)
         n_model += 1
         add_usage(usage, {k: v for k, v in t.usage.items() if v is not None})
         log(dict(event="model", n=n_model, model=t.model, stop=t.stop, usage=t.usage, text=t.text, calls=[dict(id=c.id, name=c.name, args=c.args) for c in t.calls]))
