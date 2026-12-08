@@ -40,8 +40,8 @@ def main():
     for ver, cfg in configs():
         r = judge(cfg, 1, ver)
         n_ok += 1
-        if r.req_ids:
-            false_rej.append((ver, cfg, r.req_ids))
+        if r.req_ids or r.late:
+            false_rej.append((ver, cfg, r.req_ids, r.late))
         for k in (2, 3):
             r = judge(cfg, k, ver)
             n_slow += 1

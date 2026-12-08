@@ -56,7 +56,7 @@ module tb;
   reg clk = 0, rst_n = 0;
   reg [31:0] prediv; reg [5:0] len; reg [9:0] reps; reg [63:0] data;
   reg polarity, inact_pcl, inact_pda, enable, intr_done, pcl, pda;
-  wire spec_viol, silent_viol, exp_pcl, exp_pda, exp_valid, cfg_oob;
+  wire spec_viol, silent_viol, exp_pcl, exp_pda, exp_valid, cfg_oob, hyp_oob;
   wire [14:0] req_viol; wire [11:0] silent_id;
   pattgen_spec_oracle #(.DOC_VERSION(DOC_VERSION), .LAT_MIN(LAT_MIN), .LAT_MAX(LAT_MAX),
     .LAT_DEF(LAT_DEF), .LAT_OPEN(LAT_OPEN), .DIS_DEF(DIS_DEF), .DIS_MAX(DIS_MAX),
@@ -78,8 +78,44 @@ module tb;
         enable = a[0]; intr_done = b[0]; pcl = c[0]; pda = d[0];
         #7; e0 = exp_valid; e1 = exp_pcl; e2 = exp_pda;
         @(posedge clk); #1;
-        $fdisplay(fo, "%0d %0d %0d %0d %0d %0d %0d %0d", e0, e1, e2, spec_viol, req_viol,
-                  silent_viol, silent_id, cfg_oob);
+        $fdisplay(fo, "%0d %0d %0d %0d %0d %0d %0d %0d %0d", e0, e1, e2, spec_viol, req_viol,
+                  silent_viol, silent_id, cfg_oob, hyp_oob);
+      end
+    end
+    $fclose(fo); $finish;
+  end
+endmodule
+`default_nettype wire
+"""
+
+TB_RESET = r"""
+`timescale 1ns/1ps
+`default_nettype none
+module tb;
+  parameter int DOC_VERSION = 0;
+  reg clk = 0, rst_n = 0;
+  reg [31:0] prediv; reg [5:0] len; reg [9:0] reps; reg [63:0] data;
+  reg polarity, inact_pcl, inact_pda, enable, intr_done, pcl, pda;
+  wire spec_viol, silent_viol, exp_pcl, exp_pda, exp_valid, cfg_oob, hyp_oob;
+  wire [14:0] req_viol; wire [11:0] silent_id;
+  pattgen_spec_oracle #(.DOC_VERSION(DOC_VERSION)) dut (.*);
+  always #5 clk = ~clk;
+  integer fd, fo, rc, ntest, i, t, n, r, a, b, c, d, e0, e1, e2;
+  initial begin
+    fd = $fopen(`STIM, "r"); fo = $fopen(`OUT, "w");
+    rc = $fscanf(fd, "%d", ntest);
+    for (i = 0; i < ntest; i = i + 1) begin
+      rc = $fscanf(fd, "%d %h %d %d %h %d %d %d", n, prediv, a, b, data, c, d, e0);
+      len = a[5:0]; reps = b[9:0]; polarity = c[0]; inact_pcl = d[0]; inact_pda = e0[0];
+      rst_n = 0; enable = 0; intr_done = 0; pcl = 0; pda = 0;
+      @(posedge clk); #1;
+      for (t = 0; t < n; t = t + 1) begin
+        rc = $fscanf(fd, "%d %d %d %d %d", r, a, b, c, d);
+        rst_n = r[0]; enable = a[0]; intr_done = b[0]; pcl = c[0]; pda = d[0];
+        #7; e0 = exp_valid; e1 = exp_pcl; e2 = exp_pda;
+        @(posedge clk); #1;
+        $fdisplay(fo, "%0d %0d %0d %0d %0d %0d %0d %0d %0d", e0, e1, e2, spec_viol, req_viol,
+                  silent_viol, silent_id, cfg_oob, hyp_oob);
       end
     end
     $fclose(fo); $finish;
@@ -254,7 +290,7 @@ def run_sim(tmp: str, exe: str, tests: list) -> list:
 def compare(r, rows):
     """First disagreement between the Python result and the SV rows, or None."""
     for t, row in enumerate(rows):
-        py = (*r.exp[t], r.spec[t], r.req[t], int(r.sid[t] != 0), r.sid[t], int(r.cfg_oob))
+        py = (*r.exp[t], r.spec[t], r.req[t], int(r.sid[t] != 0), r.sid[t], int(r.cfg_oob), r.hyp_oob[t])
         if row != py:
             return f"cycle {t}: SV {row} != PY {py}"
     return None
@@ -262,12 +298,172 @@ def compare(r, rows):
 
 def outcome_ok(r, want) -> bool:
     if want == "clean":
-        return r.first_viol is None and not r.cfg_oob
+        return r.first_viol is None and not r.cfg_oob and not r.late
     if want == "viol":
-        return r.first_viol is not None
+        return r.first_viol is not None and not r.late
     if want == "oob":
-        return r.cfg_oob and r.first_viol is None and not r.sid[-1] and not any(e[0] for e in r.exp)
+        return r.cfg_oob and r.first_viol is None and not r.late and not r.sid[-1] and not any(e[0] for e in r.exp)
+    if want == "hyp_oob":
+        return r.late and r.first_viol is None and not r.cfg_oob and not r.exp[-1][0]
     return r.first_viol is not None and want[1] in r.req_ids
+
+
+def build_reset_tb(tmp: str, ver: str) -> str:
+    dv = M.VERSIONS[ver]
+    exe = os.path.join(tmp, f"sim_reset_{dv}.vvp")
+    stim, out = os.path.join(tmp, "stim_rst.txt"), os.path.join(tmp, "out_rst.txt")
+    tb = os.path.join(tmp, "tb_rst.sv")
+    with open(tb, "w") as f:
+        f.write(TB_RESET)
+    cmd = ["iverilog", "-g2012", "-o", exe, f"-DSTIM=\"{stim}\"", f"-DOUT=\"{out}\"", f"-Ptb.DOC_VERSION={dv}"]
+    cp = subprocess.run(cmd + [tb, SV], capture_output=True, text=True)
+    if cp.returncode or cp.stderr.strip():
+        print(cp.stdout, cp.stderr)
+        raise SystemExit("iverilog failed (reset tb)")
+    return exe
+
+
+def run_reset_sim(tmp: str, exe: str, tests: list) -> list:
+    stim, out = os.path.join(tmp, "stim_rst.txt"), os.path.join(tmp, "out_rst.txt")
+    with open(stim, "w") as f:
+        f.write(f"{len(tests)}\n")
+        for cfg, rst, en, dn, pc, pd in tests:
+            f.write(f"{len(en)} {cfg['prediv']:x} {cfg['len']} {cfg['reps']} {cfg['data']:x} "
+                    f"{cfg['polarity']} {cfg['inact_pcl']} {cfg['inact_pda']}\n")
+            f.writelines(f"{rst[t]} {en[t]} {dn[t]} {pc[t]} {pd[t]}\n" for t in range(len(en)))
+    subprocess.run(["vvp", "-n", exe], check=True, stdout=subprocess.DEVNULL)
+    res, it = [], iter(open(out).read().split("\n"))
+    for cfg, rst, en, *_ in tests:
+        res.append([tuple(int(x) for x in next(it).split()) for _ in en])
+    return res
+
+
+def run_edge_cases(tmp: str) -> int:
+    """Deterministic edge cases: period 1 (prediv=0), max period (prediv=7), back-to-back starts/slot reuse,
+    hypothesis overflow (>12 live starts must flag hyp_oob and refuse loudly, never silently accept), and mid-pattern reset."""
+    bad = 0
+    print("== 2b. deterministic edge cases (period 1, max period, back-to-back, >12 hyp_oob, mid-pattern reset) ==")
+    for ver in ("master", "earlgrey"):
+        cases = []
+
+        def add(name, cfg, en, dn, pc, pd, want):
+            cases.append((name, cfg, list(en), list(dn), list(pc), list(pd), want))
+
+        # 1. Period 1 (half-period N=1, prediv=0): min pattern (len=0, reps=0, T=2) + slow-clock (k=2) on len=3
+        c_p1 = dict(prediv=0, len=0, reps=0, data=0, polarity=0, inact_pcl=0, inact_pda=0)
+        en_p1 = [0] * 3 + [1] * 16
+        pc, pd, dn = M.reading(c_p1, en_p1, ver, lat=1)
+        add("period1_min_legal", c_p1, en_p1, dn, pc, pd, "clean")
+        c_p1_slow = dict(prediv=0, len=3, reps=0, data=0x5, polarity=1, inact_pcl=0, inact_pda=0)
+        en_s = [0] * 4 + [1] * 40
+        pc, pd, dn = M.reading(dict(c_p1_slow, prediv=1), en_s, ver, lat=1)
+        add("period1_slow_clock", c_p1_slow, en_s, dn, pc, pd, "viol")
+
+        # 2. Max period (prediv=7, half-period N=8, full period 16) + cfg_oob at prediv=8
+        c_max = dict(prediv=7, len=3, reps=0, data=0xA, polarity=1, inact_pcl=0, inact_pda=0)
+        en_m = [0] * 4 + [1] * (M.total_cycles(c_max) + 20)
+        pc, pd, dn = M.reading(c_max, en_m, ver, lat=1)
+        add("max_period_legal", c_max, en_m, dn, pc, pd, "clean")
+        c_max_slow = dict(c_max, prediv=15)
+        en_ms = [0] * 4 + [1] * (M.total_cycles(c_max_slow) + 20)
+        pc, pd, dn = M.reading(c_max_slow, en_ms, ver, lat=1)
+        add("max_period_slow_clock", c_max, en_ms, dn, pc, pd, "viol")
+        c_oob = dict(c_max, prediv=8)
+        add("max_period_plus1_cfg_oob", c_oob, en_m, [0] * len(en_m), [0] * len(en_m), [0] * len(en_m), "oob")
+
+        # 3. Back-to-back starts: (a) enable falls for 1 cycle then rises again (X-02); (b) late start reusing freed slots (lat=18)
+        c_b2b = dict(prediv=0, len=3, reps=0, data=0xA, polarity=1, inact_pcl=0, inact_pda=0)
+        en_b2b = [0, 0, 0, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 1]
+        pc, pd, dn = M.reading(c_b2b, [0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0], ver, lat=1)
+        for t in range(8, len(en_b2b)):
+            pc[t] ^= 1; pd[t] ^= 1
+        add("back_to_back_reenable_x02", c_b2b, en_b2b, dn, pc, pd, "clean")
+        en_l18 = [0] * 4 + [1] * 45
+        pc, pd, dn = M.reading(c_b2b, en_l18, ver, lat=18)
+        add("back_to_back_slot_reuse_lat18", c_b2b, en_l18, dn, pc, pd, "clean")
+
+        # 4. >12 live hypotheses overflow & boundary regressions
+        c_ov = dict(prediv=0, len=15, reps=0, data=0, polarity=1, inact_pcl=0, inact_pda=0)
+        en_ov = [0] * 4 + [1] * 30
+        dn_ov = [0] * len(en_ov)
+        # 4a. Exactly 12 live starts (L=0,2,...,22) + dead-at-birth E+23 (pcl=0) + violation at E+24 -> MUST report viol, not hyp_oob
+        pc_12 = [0] * 4 + [1, 0] * 12 + [1, 0] * 3
+        pd_12 = [0] * 4 + [0] * 24 + [1] * 6
+        add("hyp_12_no_premature_drop", c_ov, en_ov, dn_ov, pc_12, pd_12, "viol")
+        # 4b. 13 live starts (L=0,2,...,24, L=24 dropped) + violation at E+26 -> MUST flag hyp_oob=1 (never silent accept!)
+        pc_13 = [0] * 4 + [1, 0] * 13 + [1, 0] * 2
+        pd_13 = [0] * 4 + [0] * 26 + [1] * 4
+        add("hyp_13_overflow_flags_hyp_oob", c_ov, en_ov, dn_ov, pc_13, pd_13, "hyp_oob")
+        # 4c. Legal default-latency RTL trace on data=0, len=15, pol=1, inact_pcl=0 -> stays accepted (L=1 survives)
+        en_leg = [0] * 4 + [1] * 48
+        pc_l, pd_l, dn_l = M.reading(c_ov, en_leg, ver, lat=1)
+        add("hyp_13_legal_lat1_accepted", c_ov, en_leg, dn_l, pc_l, pd_l, "clean")
+        # 4d. Legal lat=24 earlgrey trace with alternating wait + pda_lag=1 -> hyp_oob=1, never false REQ-13
+        if ver == "earlgrey":
+            c_e24 = dict(prediv=0, len=31, reps=0, data=(1 << 16), polarity=1, inact_pcl=0, inact_pda=1)
+            en_e24 = [0] * 4 + [1] * 110
+            pc_e, pd_e, dn_e = M.reading(c_e24, en_e24, ver, lat=24, pda_lag=1)
+            for i in range(24):
+                pc_e[4 + i], pd_e[4 + i] = 1 - (i % 2), 0
+            add("hyp_overflow_no_false_req13", c_e24, en_e24, dn_e, pc_e, pd_e, "hyp_oob")
+
+        exe = build(tmp, dict(DOC_VERSION=M.VERSIONS[ver]))
+        sv = run_sim(tmp, exe, [x[1:6] for x in cases])
+        for (name, cfg, en, dn, pc, pd, want), rows in zip(cases, sv):
+            r = M.judge(cfg, en, dn, pc, pd, ver)
+            err = compare(r, rows)
+            ok = err is None and outcome_ok(r, want)
+            if ok and want in ("oob", "hyp_oob"):
+                # judge_trace must refuse loudly on cfg_oob / hyp_oob, never silently return ([], ...)
+                try:
+                    M.judge_trace(type("Tr", (), dict(cfg=cfg, enable=en, intr_done=dn, pcl=pc, pda=pd))(), ver)
+                    ok, err = False, "judge_trace silently accepted " + want
+                except M.OracleOutOfBoundsError:
+                    pass
+            bad += not ok
+            print(f"{'PASS' if ok else 'FAIL'} [{ver:8s}] edge {name}: spec={r.spec[-1]} req={r.req_ids} oob={r.cfg_oob} hyp_oob={r.late}"
+                  + ("" if ok else f"  ({err})"))
+
+        # 5. Mid-pattern reset (X-08): dirty active/late-slot, dirty viol_q, and dirty hyp_oob -> rst_n=0 -> fresh trace
+        exe_r = build_reset_tb(tmp, ver)
+        rst_cases = []
+        # 5a. Dirty late slot (lat=16 active), reset mid-pattern, then fresh legal trace
+        c_r1 = dict(prediv=1, len=3, reps=0, data=0xA, polarity=1, inact_pcl=0, inact_pda=0)
+        en_pre = [0] * 3 + [1] * 24
+        pc_pre, pd_pre, dn_pre = M.reading(c_r1, en_pre, ver, lat=16)
+        en_post = [0] * 4 + [1] * (M.total_cycles(c_r1) + 12)
+        pc_post, pd_post, dn_post = M.reading(c_r1, en_post, ver, lat=1)
+        rst_cases.append(("reset_mid_late_slot_to_legal", c_r1,
+                          [1] * len(en_pre) + [0, 0] + [1] * len(en_post),
+                          en_pre + [0, 0] + en_post, dn_pre + [0, 0] + dn_post,
+                          pc_pre + [0, 0] + pc_post, pd_pre + [0, 0] + pd_post,
+                          len(en_pre) + 2, (en_post, dn_post, pc_post, pd_post), "clean"))
+        # 5b. Dirty viol_q=1, reset mid-trace, then fresh legal trace
+        pc_v = list(pc_post); pd_v = list(pd_post)
+        pc_v[6] ^= 1; pd_v[6] ^= 1
+        rst_cases.append(("reset_after_viol_to_legal", c_r1,
+                          [1] * len(en_post) + [0] + [1] * len(en_post),
+                          en_post + [0] + en_post, dn_post + [0] + dn_post,
+                          pc_v + [0] + pc_post, pd_v + [0] + pd_post,
+                          len(en_post) + 1, (en_post, dn_post, pc_post, pd_post), "clean"))
+        # 5c. Dirty hyp_oob=1, reset mid-trace, then fresh violation (pda=1 at cycle 10) -> must report viol, not hyp_oob
+        en_post_v = [0] * 4 + [1] * 16
+        pc_pv, pd_pv, dn_pv = M.reading(c_ov, en_post_v, ver, lat=1)
+        pd_pv[10] = 1
+        rst_cases.append(("reset_after_hyp_oob_to_viol", c_ov,
+                          [1] * len(en_ov) + [0] + [1] * len(en_post_v),
+                          en_ov + [0] + en_post_v, dn_ov + [0] + dn_pv,
+                          pc_13 + [0] + pc_pv, pd_13 + [0] + pd_pv,
+                          len(en_ov) + 1, (en_post_v, dn_pv, pc_pv, pd_pv), "viol"))
+        sv_r = run_reset_sim(tmp, exe_r, [x[1:7] for x in rst_cases])
+        for (name, cfg, _rst, _en, _dn, _pc, _pd, off, post, want), rows in zip(rst_cases, sv_r):
+            r = M.judge(cfg, *post, ver)
+            err = compare(r, rows[off:])
+            ok = err is None and outcome_ok(r, want)
+            bad += not ok
+            print(f"{'PASS' if ok else 'FAIL'} [{ver:8s}] edge {name}: post spec={r.spec[-1]} req={r.req_ids} hyp_oob={r.late}"
+                  + ("" if ok else f"  ({err})"))
+    return bad
 
 
 def run_probes(tmp: str) -> int:
@@ -310,6 +506,7 @@ def main() -> int:
     rng = random.Random(args.seed)
     tmp = tempfile.mkdtemp(prefix="pattgen_equiv_")
     bad = run_probes(tmp)
+    bad += run_edge_cases(tmp)
     cov_req, cov_sid = set(), set()
     total = 0
     print("== 3/4. SV vs Python ==")
@@ -390,8 +587,8 @@ def main() -> int:
                 err = compare(r, rows)
                 if err is None and want is not None:
                     fv = r.first_viol
-                    if want[0] == "clean" and fv is not None:
-                        err = f"legal reading {want[1]} rejected at {fv}: {r.req_ids}"
+                    if want[0] == "clean" and (fv is not None or r.late):
+                        err = f"legal reading {want[1]} rejected/oob at {fv}: req={r.req_ids} hyp_oob={r.late}"
                     elif want[0] == "viol_at" and fv != want[1]:
                         err = f"flip at {want[1]} gave first violation {fv}"
                     elif want[0] == "req_at" and not (fv == want[2] and want[1] in r.req_ids):

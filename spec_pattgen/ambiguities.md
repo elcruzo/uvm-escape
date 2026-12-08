@@ -65,9 +65,12 @@ register: `L = 2`. This is a structural conjecture, not a documented fact.
 
 2.1.5 Treatment. The specification layer has no upper bound (`LAT_OPEN = 1`): `NH` slots start
 as `L = LAT_MIN .. DEPTH` with `DEPTH = LAT_MAX + 2^PREDIV_W`, and a later start takes a freed slot
-while the pins have stayed in the REQ-08 sets (`requirements.md` REQ-10 and 10.1). S-01 reports `L != LAT_DEF = 1`. S-09 reports that no
-hypothesis with `L <= max(LAT_MAX, N)` (default `max(3, N)`) is left. `LAT_OPEN = 0` turns the
-S-09 bound into a specification bound.
+while the pins have stayed in the REQ-08 sets (`requirements.md` REQ-10 and 10.1). `NH` (12 by
+default) is a model state bound, not a protocol bound: if a genuinely live start finds no free slot
+and every tracked slot later dies (or `intr_done` rises with no tracked slot allowing it), `hyp_oob`
+latches 1 and the oracle freezes rather than silently accepting (`requirements.md` 10.2, X-10). S-01
+reports `L != LAT_DEF = 1`. S-09 reports that no hypothesis with `L <= max(LAT_MAX, N)` (default
+`max(3, N)`) is left. `LAT_OPEN = 0` turns the S-09 bound into a specification bound.
 
 2.1.6 Cost of the open bound: `requirements.md` 10.1 and 10.2.
 

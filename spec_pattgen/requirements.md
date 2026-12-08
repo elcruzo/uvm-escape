@@ -22,6 +22,10 @@ independent verdicts and one status.
 * `cfg_oob`: `prediv >= 2^PREDIV_W` (default `PREDIV_W = 3`, `prediv <= 7`). The configuration is
   outside the modelled range and **no verdict of either layer is produced** (X-06). A harness
   must constrain `prediv < 2^PREDIV_W` or observe `cfg_oob`.
+* `hyp_oob`: sticky; more than `NH` start-latency hypotheses were simultaneously alive (a genuinely
+  live start in a cycle after `E + DEPTH` found no free slot) and every tracked slot subsequently
+  died or `intr_done` rose with no tracked slot allowing it (X-10). The oracle freezes with
+  `exp_valid = 0` and refuses to silently accept (`judge_trace` raises `OracleOutOfBoundsError`).
 * `STRICT = 1` makes the default reading the only reading: every silent deviation except S-07
   sets `spec_viol`.
 
@@ -183,14 +187,17 @@ start the pattern set the `CTRL.ENABLE_CH0`."* (PG-E: *"Finally to start the pat
 | `L <= max(LAT_MAX, N)`, default `max(3, N)`: every latency a figure or the register argument supports (0, 1, 2, one half period). | silent default S-09 | silent (specification if `LAT_OPEN = 0`) |
 
 Specification layer: `NH = DEPTH - LAT_MIN + 1` slots, `DEPTH = LAT_MAX + 2^PREDIV_W` (11 by
-default), each holding one start-latency hypothesis checked against REQ-01..REQ-09; they start as
-`L = LAT_MIN .. DEPTH`. With `LAT_OPEN = 1` the reading "not started yet" stays alive while both
-pins are in the REQ-08 sets in every cycle since `E`; while it is alive, the start in each cycle
-after `E + DEPTH` takes the lowest dead slot and is judged from that cycle on like every other
-hypothesis. A start that finds no slot free is dropped; the pins are then undetermined, and they
-are not judged further only if every slot dies while a start has been dropped. `req_viol` bit
-REQ-10 is set when the pins leave the REQ-08 sets while every surviving reading is still waiting,
-or deviate in the first bit slot.
+default, so `NH = 12`), each holding one start-latency hypothesis checked against REQ-01..REQ-09;
+they start as `L = LAT_MIN .. DEPTH`. `NH` is the finite slot budget of the model, not a protocol
+bound (a repeating or constant pattern with `IP = {0, 1}` can admit up to `B * P` live starts).
+With `LAT_OPEN = 1` the reading "not started yet" stays alive while both pins are in the REQ-08 sets
+in every cycle since `E`; while it is alive, the start in each cycle after `E + DEPTH` takes the
+lowest dead slot and is judged from that cycle on like every other hypothesis. A genuinely live
+start (matching cycle `t`'s pins) that finds no slot free is dropped; from then on pin expectations
+are undetermined (`exp_valid = 0`), and if every tracked slot dies or `intr_done` rises while no
+tracked slot allows it, `hyp_oob` latches `1` and the oracle freezes (never silently accepts).
+`req_viol` bit REQ-10 is set when the pins leave the REQ-08 sets while every surviving reading is
+still waiting, or deviate in the first bit slot.
 
 **REQ-11 Start from the beginning.** Class F. Versions: both.
 ToO: *"Enabling the pattern generator channel starts the pattern from the beginning."*
@@ -287,6 +294,7 @@ example shows:"*
 | X-07 | A write of `CTRL.INACTIVE_LEVEL_*` inside the trace (REQ-19). | Configuration is static. | One settling change per pin is admitted before `E` (REQ-08). |
 | X-08 | Reset asserted inside a trace. | INTERFACE.md 1.1. | The oracle state is reset. |
 | X-09 | Clearing of `INTR_STATE.done_ch0` by software (REQ-15). | The scenario does not state whether the bit is cleared. | `CHECK_STICKY = 0`: S-07 only. |
+| X-10 | More than `NH` start-latency hypotheses simultaneously alive (`LAT_OPEN = 1`). | Fixed slot count of the hardware oracle (`NH = DEPTH - LAT_MIN + 1`, 12 by default; not a protocol bound). | Dropped live starts make expectations undetermined; if every tracked slot dies or `intr_done` rises without a tracked witness, `hyp_oob = 1`, oracle freezes, `exp_valid = 0` (`judge_trace` raises `OracleOutOfBoundsError`). |
 
 ## 8. Differences between the two documentation versions
 
@@ -347,10 +355,14 @@ dropped. `LAT_OPEN = 0` restores the bound `L <= max(LAT_MAX, N)` in the specifi
 setting `AUDIT_01.md` 4.1 names as sufficient).
 
 10.2 A start that is not observable (inactive levels equal to the start levels) leaves several
-latency hypotheses alive; a first half period lengthened by up to `DEPTH` cycles is accepted. If
-more than `NH` starts are alive at once (a pattern that never leaves the inactive levels, such as
-`data = 0` with `inact_pda = 0`), the excess starts are dropped: the pins are reported as
-undetermined from then on, and a trace whose every tracked start has died is not judged further.
+latency hypotheses alive; a first half period lengthened by up to `DEPTH` cycles is accepted. `NH`
+(12 by default) is a model state bound, not a protocol bound: a repeating pattern or constant data
+with `IP = {0, 1}` (such as `data = 0, inact_pda = 0, inact_pcl != polarity`, or `reps >= 12` in
+earlgrey with `inact_pda = 1, inact_pcl != polarity`) can keep more than `NH` starts alive at once.
+When a genuinely live start finds no free slot, the excess is dropped and `exp_valid = 0`; if every
+tracked start subsequently dies or `intr_done` rises before any tracked start can complete, `hyp_oob`
+latches `1` and the oracle freezes loudly (never silently accepting; `judge_trace` raises
+`OracleOutOfBoundsError` and graders refuse `hyp_oob`).
 
 10.3 After a disable, a design whose two pins return in different cycles and whose pattern value
 coincided with the inactive levels before either returned satisfies neither rule A nor rule B.

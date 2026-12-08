@@ -13,9 +13,10 @@
 //          hypothesis each, starting as L = LAT_MIN..DEPTH (DEPTH = LAT_MAX + 2^PREDIV_W). With
 //          LAT_OPEN, while the reading "not started yet" is alive (the pins in the REQ-08 sets in
 //          every cycle since E), the start in a cycle after E+DEPTH takes the lowest dead slot, which
-//          then follows its own reference generator (pattgen_spec_slot). A start that finds no
-//          free slot is dropped; only if every slot is dead and a start was dropped are the pins
-//          not judged further.
+//          then follows its own reference generator (pattgen_spec_slot). A genuinely live start
+//          (matching cycle t's pins) that finds no free slot is dropped; if every tracked slot then
+//          dies (or intr_done rises while no tracked slot allows it), hyp_oob latches 1 and the
+//          oracle stops judging (never silently accepts).
 //        * Before enable: a pin may change once (configuration settling), must then be at an
 //          admissible inactive level and stay there.
 //        * Completion: END_MAX cycles after the last bit slot are don't-care; pda may lag the
@@ -30,6 +31,8 @@
 //    1.4 exp_pcl / exp_pda / exp_valid: combinational for the current cycle; exp_valid = both
 //        pins are determined under all readings still alive.
 //    1.5 cfg_oob: prediv >= 2^PREDIV_W; no verdict is produced for this configuration.
+//    1.6 hyp_oob: sticky; every tracked slot died (or intr_done rose early) after a genuinely live
+//        start could not fit in NH slots; oracle freezes with exp_valid = 0 (never silently accepts).
 // 2. Sampling (INTERFACE.md section 3): inputs hold trace line t during cycle t; the verdict for
 //    cycle t is registered at the rising edge that ends cycle t. Verdicts are sticky.
 // 3. intr_done is never used as a time reference; it does not influence any hypothesis.
@@ -76,7 +79,8 @@ module pattgen_spec_oracle #(
   output logic        exp_pcl,
   output logic        exp_pda,
   output logic        exp_valid,
-  output logic        cfg_oob
+  output logic        cfg_oob,
+  output logic        hyp_oob
 );
 
   localparam int NR    = 15;
@@ -310,7 +314,7 @@ module pattgen_spec_oracle #(
   logic [NH*NR-1:0] h_cause;
 
   logic [NH-1:0] sp_q, sp_now, spawn_vec, free;   // slot holds a start later than E+DEPTH; started in this cycle
-  logic          spawn_ok, wt_q, wt_n, dropped_q, dropped_now;
+  logic          spawn_ok, no_slot, data0, start_okp, start_okd, start_ok, wt_q, wt_n, dropped_q, dropped_now;
 
   for (genvar j = 0; j < NH; j++) begin : g_hyp
     localparam int ST = LAT_MIN + j;
@@ -362,15 +366,20 @@ module pattgen_spec_oracle #(
   logic [NR-1:0]  req_q, cause;
   logic [NSI-1:0] sid_q, sid_now;
   logic           active, pin_viol, up0, up1, ud0, ud1, any_q, any_n, w_win, w_open;
-  logic           allow_now, early, late_d, sticky, viol_spec, viol_now;
+  logic           allow_now, early_raw, early, late_final, late_d, sticky, viol_spec, viol_now;
 
-  assign active  = ~viol_q & ~excl_now & ~cfg_oob;
+  assign active  = ~viol_q & ~excl_now & ~cfg_oob & ~late_q;
   assign w_win   = (last_q[1:0] == PH_IDLE);         // t <= E + DEPTH
   // a start after E + DEPTH takes the lowest dead slot (with LAT_OPEN every slot's mask is set, so dead = ~alive_q)
-  assign spawn_ok    = active & LAT_OPEN & ~late_q & wt_q & en_seen_now & ~fell_now & ~w_win;
+  assign spawn_ok    = active & ~STRICT & LAT_OPEN & wt_q & en_seen_now & ~fell_now & ~w_win;
   assign free        = ~alive_q;
   assign spawn_vec   = spawn_ok ? (free & (~free + 1'b1)) : '0;
-  assign dropped_now = dropped_q | (spawn_ok & ~(|free));
+  assign no_slot     = spawn_ok & ~(|free);
+  assign data0       = data[0];
+  assign start_okp   = (pcl == polarity);
+  assign start_okd   = (pda == data0) | (PDA_LAG & idle_d);
+  assign start_ok    = start_okp & start_okd;
+  assign dropped_now = dropped_q | (no_slot & start_ok);
   assign sp_now      = sp_q | spawn_vec;
   assign alive_m = (alive_q | spawn_vec) & h_mask;
   assign any_q   = |alive_m;
@@ -388,9 +397,7 @@ module pattgen_spec_oracle #(
     cause    = '0;
     any_n    = 1'b0;
     up0 = 1'b1; up1 = 1'b1; ud0 = 1'b1; ud1 = 1'b1;
-    if (late_q) begin
-      // only the untracked reading is left: pins are not judged
-    end else if (!en_seen_now) begin
+    if (!en_seen_now) begin
       // before enable (REQ-08, REQ-09, A-09): one settling change per pin
       if (!t0_q) begin
         up0 = chgp_q ? ~pcl_prev_q : (~pcl_prev_q | ip0);
@@ -407,14 +414,18 @@ module pattgen_spec_oracle #(
       for (int j = 0; j < NH; j++) begin
         if (alive_m[j]) cause = cause | h_cause[NR*j +: NR];
       end
+      if (no_slot) begin
+        if (!start_okp) cause = cause | R01 | R02 | R10;
+        if (!start_okd) cause = cause | R04 | R10 | R11;
+      end
       if (!any_n && !(LAT_OPEN && wt_n)) begin       // no start reading left, and the pattern did start
-        late_n   = dropped_now;                      // a dropped start might explain the pins
+        late_n   = dropped_now;                      // a dropped start might explain the pins: hyp_oob
         pin_viol = ~dropped_now;
       end
-      up0 = |(alive_m & h_p0) | (w_open & ip0) | dropped_now;   // an untracked start: its pins are not known
-      up1 = |(alive_m & h_p1) | (w_open & ip1) | dropped_now;
-      ud0 = |(alive_m & h_d0) | (w_open & id0) | dropped_now;
-      ud1 = |(alive_m & h_d1) | (w_open & id1) | dropped_now;
+      up0 = |(alive_m & h_p0) | (w_open & ip0) | (no_slot & ~polarity) | dropped_q;
+      up1 = |(alive_m & h_p1) | (w_open & ip1) | (no_slot &  polarity) | dropped_q;
+      ud0 = |(alive_m & h_d0) | (w_open & id0) | (no_slot & (~data0 | (PDA_LAG & id0))) | dropped_q;
+      ud1 = |(alive_m & h_d1) | (w_open & id1) | (no_slot & ( data0 | (PDA_LAG & id1))) | dropped_q;
     end else begin
       // after a disable (REQ-12, A-08)
       alive_n = alive_m & h_ok;
@@ -440,9 +451,11 @@ module pattgen_spec_oracle #(
   end
 
   // intr_done (REQ-13, REQ-14, REQ-15)
-  assign allow_now = allow_q | (|(alive_n & h_okd));
-  assign early     = intr_done & ~allow_now & ~fell_now & ~late_n;
-  assign sticky    = CHECK_STICKY & seen_q & ~intr_done;
+  assign allow_now  = allow_q | (|(alive_n & h_okd));
+  assign early_raw  = intr_done & ~allow_now & ~fell_now & ~late_n;
+  assign early      = early_raw & ~dropped_now;
+  assign late_final = ~STRICT & (late_n | (early_raw & dropped_now));
+  assign sticky     = CHECK_STICKY & seen_q & ~intr_done;
   if (DONE_MAX > 0) begin : g_late
     localparam int DW = $clog2(DONE_MAX + 1);
     logic [DW-1:0] dl_q;
@@ -567,7 +580,7 @@ module pattgen_spec_oracle #(
         wt_q    <= wt_n;
         sp_q    <= sp_now;
         dropped_q <= dropped_now;
-        late_q  <= late_n;
+        late_q  <= late_final & ~viol_now;
         asp_q   <= asp_n;
         asd_q   <= asd_n;
         adead_q <= adead_n;
@@ -602,6 +615,7 @@ module pattgen_spec_oracle #(
   assign exp_valid   = active & (STRICT ? s_det : ((up0 ^ up1) & (ud0 ^ ud1)));
   assign exp_pcl     = active & (STRICT ? (s_det & d_pcl) : (up1 & ~up0));
   assign exp_pda     = active & (STRICT ? (s_det & d_pda) : (ud1 & ~ud0));
+  assign hyp_oob     = late_q;
 
 endmodule
 
@@ -609,6 +623,7 @@ endmodule
 // Reference pattern of one start-latency slot that took a start later than E + DEPTH (section 5): active cycle 0 in the cycle
 // `start` is high, then the same counters as section 2 of pattgen_spec_oracle, running on regardless of enable. `pp` is the
 // slot's {lag, ph} of the previous cycle (idle in the start cycle).
+/* verilator lint_off DECLFILENAME */
 module pattgen_spec_slot #(
   parameter int PREDIV_W = 3, parameter int END_MAX = 1, parameter bit PDA_LAG = 1'b1, parameter bit DONE_EARLY = 1'b1
 ) (
@@ -676,5 +691,6 @@ module pattgen_spec_slot #(
     end
   end
 endmodule
+/* verilator lint_on DECLFILENAME */
 
 `default_nettype wire

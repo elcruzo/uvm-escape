@@ -77,7 +77,8 @@ def run(route, sb, limits, key: str, log, task: dict) -> dict:
         assistant = [t for t in led["turns"] if t.get("role") == "assistant"]
         usage = dict(input=sum(t.get("input_tokens") or 0 for t in assistant), output=sum(t.get("output_tokens") or 0 for t in assistant),
                      reasoning=sum(t.get("reasoning_tokens") or 0 for t in assistant), cached_input=0)
-        if rc == 1 and PR.MODEL_OUTPUT_INVALID.search(out + err):
+        run_summaries = "\n".join(str(r.get("summary") or "") for r in led.get("agent_runs", []))
+        if rc == 1 and PR.MODEL_OUTPUT_INVALID.search(out + "\n" + err + "\n" + run_summaries):
             # the model's output broke the chat format (llama.cpp's 500): an agent outcome, graded like the bare arm's
             return dict(end="model_output_invalid", model_calls=len(assistant), tool_calls=led["dv_runs"], usage=usage, wall_s=round(time.time() - t0, 1),
                         scaffold=f"tapeout agent (DV mode) from {TAPEOUT_DIR.name}", tapeout_exit=rc, pull_dir=FROZEN, frozen_sha256={},

@@ -32,6 +32,7 @@ TOOLS = [
 ]
 NUDGE = "No tool was called. Continue the task with the tools, and call submit when /work/submission holds your submission."
 MODEL_OUTPUT_CAP = 30_000
+MAX_MODEL_OUTPUT_RETRIES = 2   # matches Tapeout's MAX_TOOL_PARSE_RETRIES so both arms treat format 500s identically
 
 
 class RouteFailed(Exception):
@@ -84,6 +85,24 @@ def add_usage(tot: dict, u: dict):
             tot[k] = tot.get(k, 0) + v
 
 
+def _model_turn(provider, history: list, log):
+    """Run one model turn with bounded format-error feedback retries (exact parity with Tapeout's MAX_TOOL_PARSE_RETRIES).
+    Returns (Turn, None) on success or (None, end_reason) on context_window / model_output_invalid."""
+    feedback: list[dict] = []
+    while True:
+        try:
+            return with_retries(lambda: provider.turn(SYSTEM, history + feedback, TOOLS), log), None
+        except ProviderError as e:
+            if e.kind == "context":
+                return None, "context_window"
+            if e.kind != "model_output":
+                raise
+            log(dict(event="model_output_invalid", attempt=len(feedback) + 1, message=e.message))
+            if len(feedback) >= MAX_MODEL_OUTPUT_RETRIES:
+                return None, "model_output_invalid"
+            feedback.append({"role": "user", "text": f"Format error: your previous output did not match the expected tool-call/chat format ({e.message[:500]}). Emit a valid tool call or final answer."})
+
+
 def run(provider, sb, limits: dict, price, log) -> dict:
     """Run one trial. `price(usage) -> usd or None`; `log(dict)` appends to the transcript. Returns the outcome dict."""
     history = [{"role": "user", "text": PROMPT}]
@@ -96,13 +115,11 @@ def run(provider, sb, limits: dict, price, log) -> dict:
         if usd is not None and usd >= limits["max_usd"]:
             end = "budget"; break
         try:
-            t = with_retries(lambda: provider.turn(SYSTEM, history, TOOLS), log)
+            t, end_reason = _model_turn(provider, history, log)
         except ProviderError as e:
-            if e.kind == "context":
-                end = "context_window"; break
-            if e.kind == "model_output":       # the model's output broke the chat format: its failure, graded as such
-                end = "model_output_invalid"; log(dict(event="model_output_invalid", message=e.message)); break
             raise RouteFailed(e.kind, e.message, usage, model_calls=n_model, tool_calls=n_tools)
+        if t is None:
+            end = end_reason; break
         n_model += 1
         add_usage(usage, {k: v for k, v in t.usage.items() if v is not None})
         log(dict(event="model", n=n_model, model=t.model, stop=t.stop, usage=t.usage, text=t.text, calls=[dict(id=c.id, name=c.name, args=c.args) for c in t.calls]))

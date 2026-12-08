@@ -120,7 +120,8 @@ def _classify_429(msg: str) -> str:
 
 # llama.cpp's server answers 500 with this when the model's own output breaks the chat format (for gpt-oss, a Harmony header
 # such as `<|channel|>functions.x to=assistant<|channel|>commentary`): the model failed to emit a tool call, not the server.
-MODEL_OUTPUT_INVALID = re.compile(r"model produced output that does not match the expected", re.I)
+# \s+ tolerates Rich console line wrapping in tapeout CLI output.
+MODEL_OUTPUT_INVALID = re.compile(r"model\s+produced\s+output\s+that\s+does\s+not\s+match\s+the\s+expected", re.I)
 
 
 def classify(status: int, payload) -> ProviderError:
@@ -328,7 +329,9 @@ class ChatCompat(Provider):
                 args = {"_unparsed_arguments": (tc.get("function") or {}).get("arguments")}
             calls.append(ToolCall(tc.get("id") or "c", (tc.get("function") or {}).get("name", ""), args))
         u = p.get("usage") or {}
-        raw = {"role": "assistant", "content": m.get("content") or "", **({"tool_calls": m["tool_calls"]} if m.get("tool_calls") else {})}
+        raw = {"role": "assistant", "content": m.get("content") or "",
+               **({"reasoning_content": m["reasoning_content"]} if m.get("reasoning_content") else {}),
+               **({"tool_calls": m["tool_calls"]} if m.get("tool_calls") else {})}
         return Turn(text=m.get("content") or "", calls=calls,
                     usage=dict(input=u.get("prompt_tokens"), cached_input=(u.get("prompt_tokens_details") or {}).get("cached_tokens"), cache_write=None,
                                output=u.get("completion_tokens"), reasoning=(u.get("completion_tokens_details") or {}).get("reasoning_tokens")),

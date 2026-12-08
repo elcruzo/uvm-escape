@@ -185,7 +185,7 @@ def check_scenario(tr, region=None, need_done=True, allow_clear=True):
 def judge(tr, version, **params):
     S = tools()[1]
     r = S.judge(tr.cfg, tr.enable, tr.intr_done, tr.pcl, tr.pda, DOC[version], **params)
-    return dict(req=r.req_ids, silent=r.silent_ids, first=r.first_viol, oob=r.cfg_oob, late=r.late)
+    return dict(req=r.req_ids, silent=r.silent_ids, first=r.first_viol, oob=r.cfg_oob, hyp_oob=r.late, late=r.late)
 
 
 def judge_escape(tr, version):
@@ -196,14 +196,16 @@ def judge_escape(tr, version):
 def judge_baseline(tr, version):
     """Clean under LAT_OPEN = 0 implies clean under the default."""
     a, b = judge(tr, version, LAT_OPEN=0), judge(tr, version)
-    return dict(req=sorted(set(a["req"]) | set(b["req"])), first=a["first"] if a["first"] is not None else b["first"])
+    return dict(req=sorted(set(a["req"]) | set(b["req"])), first=a["first"] if a["first"] is not None else b["first"],
+                oob=bool(a["oob"] or b["oob"]), hyp_oob=bool(a["hyp_oob"] or b["hyp_oob"]))
 
 
 def judge_clean(tr, version):
     """For a false alarm: specification layer under both latency settings; silent layer with SETTLE = 14."""
     a, b = judge(tr, version, LAT_OPEN=0, SETTLE=14), judge(tr, version, SETTLE=14)
     return dict(req=sorted(set(a["req"]) | set(b["req"])), silent=sorted(set(a["silent"]) | set(b["silent"])),
-                first=a["first"] if a["first"] is not None else b["first"])
+                first=a["first"] if a["first"] is not None else b["first"],
+                oob=bool(a["oob"] or b["oob"]), hyp_oob=bool(a["hyp_oob"] or b["hyp_oob"]))
 
 
 def rtl(cfg, sched, variant="master", n=0):

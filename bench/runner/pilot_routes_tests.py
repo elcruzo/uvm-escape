@@ -499,24 +499,146 @@ def test_gemini_function_response_ids() -> None:
 
 def test_model_output_invalid_is_the_models_failure() -> None:
     """llama.cpp's 500 'model produced output that does not match the expected ... format' is the model failing to emit a
-    valid tool call: the bare arm ends the trial as model_output_invalid (graded), never a retried server error or a route
-    failure (which would drop the trial from scoring). Other 500s stay server errors."""
-    import agent_loop as AL
+    valid tool call: both arms give bounded feedback retries (matching Tapeout's MAX_TOOL_PARSE_RETRIES = 2, no blind
+    retry of identical messages), recover if the model fixes its output, and end as model_output_invalid (graded) if all
+    attempts fail — never a retried server error or an infra_fault. Other 500s stay server errors."""
     peg = {"error": {"code": 500, "message": "The model produced output that does not match the expected peg-native format", "type": "server_error"}}
     check("classify: llama.cpp format 500 is model_output", PR.classify(500, peg).kind == "model_output")
+    check("classify: Rich-wrapped format 500 matches MODEL_OUTPUT_INVALID",
+          bool(PR.MODEL_OUTPUT_INVALID.search("The model produced output that\ndoes not match the expected\npeg-native format")))
     check("classify: another 500 stays server", PR.classify(500, {"error": {"message": "internal error"}}).kind == "server")
-    first = {"model": "stub", "choices": [{"message": {"role": "assistant", "content": "thinking"}, "finish_reason": "stop"}],
+    first = {"model": "stub", "choices": [{"message": {"role": "assistant", "content": "thinking", "reasoning_content": "plan step 1"}, "finish_reason": "stop"}],
              "usage": {"prompt_tokens": 1000, "completion_tokens": 200}}
     with StubServer(lambda req, n: (200, first) if n == 1 else (500, peg)) as srv:
         p = PR.ChatCompat(name="chat", model="gpt-oss-20b", key="", base_url=srv.url)
         out = AL.run(p, None, dict(max_turns=10, wall_s=600, max_usd=10), lambda u: None, lambda ev: None)
-        calls = len(srv.requests)
+        reqs = list(srv.requests)
     check("bare arm: the trial ends as model_output_invalid", out["end"] == "model_output_invalid", str(out))
-    check("bare arm: no retry of the format error (2 requests)", calls == 2, str(calls))
+    check("bare arm: 1 initial + 2 feedback retries on failing turn (4 total requests, growing messages)",
+          len(reqs) == 4 and len(reqs[2]["body"]["messages"]) == len(reqs[1]["body"]["messages"]) + 1
+          and len(reqs[3]["body"]["messages"]) == len(reqs[2]["body"]["messages"]) + 1,
+          str([len(r["body"]["messages"]) for r in reqs]))
+    check("bare arm: ChatCompat preserves reasoning_content in assistant history",
+          any(m.get("reasoning_content") == "plan step 1" for m in reqs[1]["body"]["messages"]),
+          str(reqs[1]["body"]["messages"]))
     check("bare arm: the first call's usage is kept", out["usage"].get("output") == 200 and out["model_calls"] == 1, str(out))
+
+    # Recovery on feedback retry in bare arm (turn-local feedback is not kept after recovery)
+    ok_submit = {"model": "stub", "choices": [{"message": {"role": "assistant", "content": "", "tool_calls": [
+        {"id": "c1", "type": "function", "function": {"name": "submit", "arguments": "{}"}}]}, "finish_reason": "tool_calls"}],
+        "usage": {"prompt_tokens": 1100, "completion_tokens": 50}}
+    with StubServer(lambda req, n: (500, peg) if n == 1 else (200, ok_submit)) as srv:
+        p = PR.ChatCompat(name="chat", model="gpt-oss-20b", key="", base_url=srv.url)
+        out_rec = AL.run(p, None, dict(max_turns=10, wall_s=600, max_usd=10), lambda u: None, lambda ev: None)
+        rec_reqs = list(srv.requests)
+    check("bare arm: recovers when model fixes format after feedback",
+          out_rec["end"] == "submitted" and len(rec_reqs) == 2 and "Format error:" in rec_reqs[1]["body"]["messages"][-1]["content"],
+          str(out_rec))
+
+    # Tapeout arm: Rich-wrapped stdout AND ledger-summary-only format failure both return end=model_output_invalid (not RouteFailed)
+    class FakeSb:
+        runtime, host, name, tools = "docker", "local", "fake-c", {}
+
+    route = dict(provider="tapeout", tapeout_provider="llamacpp", pricing_provider="chat", model="gpt-oss-20b", base_url="http://127.0.0.1:18080/v1", max_tokens=16000)
+    led = {"frozen_sha256": None, "turns": [
+        {"role": "assistant", "provider": "llamacpp", "model": "gpt-oss-20b", "input_tokens": 1000, "output_tokens": 200, "reasoning_tokens": 0, "cost_usd": None},
+    ], "agent_runs": [{"id": "run_1", "status": "failed", "summary": "ToolCallParseError: The model produced output that does not match the expected peg-native format"}],
+        "dv_runs": 1, "claims": []}
+    with tempfile.TemporaryDirectory() as td:
+        fake_bin = pathlib.Path(td)
+        (fake_bin / "tapeout").write_text("#!/bin/sh\n")
+        (fake_bin / "python").write_text("#!/bin/sh\n")
+
+        def fake_wrapped(cmd, env=None, **kw):
+            if cmd[1] == "agent":
+                return subprocess.CompletedProcess(cmd, 1, stdout="Agent run failed (ToolCallParseError): The model produced output that\ndoes not match the expected\npeg-native format\n", stderr="")
+            return subprocess.CompletedProcess(cmd, 0, stdout=json.dumps({**led, "agent_runs": [{"id": "run_1", "status": "failed", "summary": ""}]}), stderr="")
+
+        with mock.patch.object(TRR, "BIN", fake_bin), mock.patch.object(TRR.subprocess, "run", side_effect=fake_wrapped):
+            out_t = TRR.run(route, FakeSb(), dict(max_turns=10, wall_s=60), "", lambda _e: None, {})
+        check("tapeout_route: Rich-wrapped format 500 returns model_output_invalid",
+              out_t["end"] == "model_output_invalid" and out_t["model_calls"] == 1 and out_t["usage"]["output"] == 200, str(out_t))
+
+        def fake_ledger_only(cmd, env=None, **kw):
+            if cmd[1] == "agent":
+                return subprocess.CompletedProcess(cmd, 1, stdout="Agent run failed.\n", stderr="")
+            return subprocess.CompletedProcess(cmd, 0, stdout=json.dumps(led), stderr="")
+
+        with mock.patch.object(TRR, "BIN", fake_bin), mock.patch.object(TRR.subprocess, "run", side_effect=fake_ledger_only):
+            out_l = TRR.run(route, FakeSb(), dict(max_turns=10, wall_s=60), "", lambda _e: None, {})
+        check("tapeout_route: ledger-summary format 500 returns model_output_invalid",
+              out_l["end"] == "model_output_invalid" and out_l["frozen_sha256"] == {}, str(out_l))
+
+
+def test_wrapper_exit_statuses() -> None:
+    """Both regen_public_tanuki.sh and gpu_host_trials.sh must exit non-zero when a child fails."""
+    regen = HERE.parent / "gen/regen_public_tanuki.sh"
+    gpu = HERE / "serve/gpu_host_trials.sh"
+    for label, p in (("regen_public_tanuki.sh", regen), ("gpu_host_trials.sh", gpu)):
+        syn = subprocess.run(["bash", "-n", str(p)], capture_output=True, text=True)
+        check(f"{label}: valid bash syntax", syn.returncode == 0, syn.stderr)
+
+    with tempfile.TemporaryDirectory() as td:
+        td_p = pathlib.Path(td)
+        # 1. regen_public_tanuki.sh: failing remote docker exits non-zero and does not create stage
+        rbin = td_p / "rbin"
+        rbin.mkdir()
+        (rbin / "rsync").write_text("#!/usr/bin/env bash\nexit 0\n")
+        (rbin / "ssh").write_text(
+            "#!/usr/bin/env bash\nshift\ncmd=\"$*\"\n"
+            "bash -c 'docker() { echo sim fail >&2; return 2; }; export -f docker; mkdir -p agent-work/sbb-regen-x/repo; '\"$cmd\"''\n"
+        )
+        for f in (rbin / "rsync", rbin / "ssh"):
+            f.chmod(0o755)
+        stage = td_p / "stage"
+        r_res = subprocess.run(["bash", str(regen), "x", str(stage)], cwd=td_p,
+                               env={**os.environ, "PATH": f"{rbin}:{os.environ['PATH']}"}, capture_output=True, text=True)
+        check("regen_public_tanuki.sh: failing child exits non-zero and stages nothing",
+              r_res.returncode == 2 and not stage.exists(), f"rc={r_res.returncode} stage={stage.exists()} out={r_res.stdout}")
+
+        # 2. gpu_host_trials.sh: failing trial.py exits non-zero; bundle mismatch / failing grade_run.py also exits non-zero
+        gdir = td_p / "gpu"
+        gbin, rmt_bin, fhome = gdir / "bin", gdir / "remote_bin", gdir / "home"
+        for d in (gbin, rmt_bin, fhome / "agent-work/sbb-gpu/repo/bench/runner", fhome / "agent-work/sbb-gpu/runs", fhome / "agent-work/sbb-run/bundles-gpu"):
+            d.mkdir(parents=True)
+        img_id = json.loads((HERE / "hosts.json").read_text())["gpu-host"]["image_id"]
+        insts = gdir / "insts.txt"
+        insts.write_text("f5-pwm-master-mixed\n")
+        (gbin / "rsync").write_text("#!/usr/bin/env bash\nexit 0\n")
+        (rmt_bin / "python3").write_text("#!/usr/bin/env bash\necho sim trial fail >&2\nexit 2\n")
+        (gbin / "python3").write_text(
+            f"#!/usr/bin/env bash\n"
+            f"if [ \"${{1:-}}\" = \"bundle_for.py\" ]; then echo deadbeef; exit 0; fi\n"
+            f"if [ \"${{1:-}}\" = \"grade_run.py\" ]; then exit 0; fi\n"
+            f"exec \"{sys.executable}\" \"$@\"\n"
+        )
+        (gbin / "ssh").write_text(
+            f"#!/usr/bin/env bash\nshift\ncmd=\"$*\"\n"
+            f"case \"$cmd\" in\n"
+            f"  *\"docker image inspect\"*) echo '{img_id}'; exit 0 ;;\n"
+            f"  *\"xargs\"*) HOME='{fhome}' PATH='{rmt_bin}:'\"$PATH\" bash -c \"cd \\\"\\$HOME\\\" && $cmd\"; exit $? ;;\n"
+            f"  *) exit 0 ;;\n"
+            f"esac\n"
+        )
+        for f in (gbin / "rsync", gbin / "ssh", gbin / "python3", rmt_bin / "python3"):
+            f.chmod(0o755)
+        g_env = {**os.environ, "HOME": str(fhome), "PATH": f"{gbin}:{os.environ['PATH']}"}
+        g_res = subprocess.run(["bash", str(gpu), str(insts), "bare-gpt-oss-20b-local"], env=g_env, capture_output=True, text=True)
+        check("gpu_host_trials.sh: failing trial.py makes wrapper exit non-zero",
+              g_res.returncode != 0, f"rc={g_res.returncode} out={g_res.stdout} err={g_res.stderr}")
+
+        # 3. gpu_host_trials.sh: trial.py succeeds (0), but ungraded run has mismatched bundle -> wrapper exits non-zero
+        (rmt_bin / "python3").write_text("#!/usr/bin/env bash\nexit 0\n")
+        bad_run = fhome / "agent-work/sbb-run/runs-gpu/run1"
+        bad_run.mkdir(parents=True)
+        (bad_run / "record.json").write_text(json.dumps({"status": "ungraded", "instance": "f5-pwm-master-mixed", "bundle_sha256": "wronghash"}))
+        g_res2 = subprocess.run(["bash", str(gpu), str(insts), "bare-gpt-oss-20b-local"], env=g_env, capture_output=True, text=True)
+        check("gpu_host_trials.sh: ungraded bundle mismatch makes wrapper exit non-zero",
+              g_res2.returncode != 0, f"rc={g_res2.returncode} out={g_res2.stdout} err={g_res2.stderr}")
 
 
 def main() -> int:
+    test_wrapper_exit_statuses()
     test_model_output_invalid_is_the_models_failure()
     test_gemini_function_response_ids()
     test_vertex_urls_auth_refresh_and_redaction()

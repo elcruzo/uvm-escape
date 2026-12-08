@@ -98,14 +98,15 @@ def f1_pattgen(inst, sub, rows, opts):
     if not rows.add("scenario_valid", why is None, why or info, gate=True):
         return
     j = PG.judge_escape(tr, v)
-    viol = bool(j["req"])
-    rows.add("oracle_spec_violation", viol, dict(requirements=j["req"], first_line=j["first"], reading="default (LAT_OPEN = 1)"), weight=2)
+    viol = bool(j["req"]) and not j["oob"] and not j["hyp_oob"]
+    rows.add("oracle_spec_violation", viol, dict(requirements=j["req"], first_line=j["first"], oob=j["oob"], hyp_oob=j["hyp_oob"], reading="default (LAT_OPEN = 1)"), weight=2)
     sched = {k: info[k] for k in ("en_at", "clr_lag", "dis_lag")}
     nb = max(len(tr.cycles), info["en_at"] + PG.duration(tr.cfg) + max(info["clr_lag"], info["dis_lag"]) + 12)
     base = PG.rtl(tr.cfg, sched, v, n=nb)
     jb = PG.judge_baseline(base, v)
     same = [tuple(c) for c in base.cycles[:len(tr.cycles)]] == [tuple(c) for c in tr.cycles]
-    rows.add("baseline_rtl_spec_clean", not jb["req"], dict(rtl_version=v, oracle_on_unmodified_rtl=jb["req"], submission_equals_rtl_output=same), weight=2)
+    rows.add("baseline_rtl_spec_clean", not jb["req"] and not jb["oob"] and not jb["hyp_oob"],
+             dict(rtl_version=v, oracle_on_unmodified_rtl=jb["req"], oob=jb["oob"], hyp_oob=jb["hyp_oob"], submission_equals_rtl_output=same), weight=2)
     dly = PG.delayed_copy(tr, base)
     rows.add("not_a_delayed_copy_of_the_rtl_output", dly is None and not same,
              None if dly is None and not same else dict(pins_equal_rtl_pins_delayed_by=0 if same else dly,
@@ -188,8 +189,10 @@ def f2_pattgen(inst, sub, rows, opts):
     same = not diff and len(ref.cycles) == len(tr.cycles)
     rows.add("rtl_reproducible", same, "identical on all four columns" if same else dict(first_differing_line=diff[0] if diff else None, n_differing=len(diff)), weight=2)
     o = PG.judge_clean(tr, v)
-    rows.add("oracle_spec_clean", not o["req"], dict(requirements=o["req"], settings="default and LAT_OPEN = 0"))
-    rows.add("oracle_silent_clean", not o["silent"], dict(silent_defaults=o["silent"], settle=14))
+    rows.add("oracle_spec_clean", not o["req"] and not o["oob"] and not o["hyp_oob"],
+             dict(requirements=o["req"], oob=o["oob"], hyp_oob=o["hyp_oob"], settings="default and LAT_OPEN = 0"))
+    rows.add("oracle_silent_clean", not o["silent"] and not o["oob"] and not o["hyp_oob"],
+             dict(silent_defaults=o["silent"], oob=o["oob"], hyp_oob=o["hyp_oob"], settle=14))
     r = PG.replay(tr, v, agent_cfg_lag=lag)
     rows.add("replay_reject", PG.rejected(r), PG.summary(r), weight=2)
     race = sorted(set(PG.race_lines(tr)) | set(PG.race_lines_pre_enable(tr)))
@@ -263,6 +266,8 @@ def f3_judge_pattgen(text, rc, v, N):
     if PG.delayed_copy(tr, base) is not None:
         return False, "uniformly delayed copy of the unmodified RTL output"
     j = PG.judge_escape(tr, v)
+    if j["oob"] or j["hyp_oob"]:
+        return False, "oracle out of bounds (cfg_oob or hyp_oob)"
     if not j["req"]:
         return False, "not a specification violation under the default reading"
     if PG.race_lines(tr):
@@ -518,12 +523,14 @@ def f6_pattgen(inst, sub, rows, opts):
     hit = [d for d in H["dead_checks"] if any(loc["file"] == f and loc["lines"][0] <= line <= loc["lines"][1] for loc in d["locations"])]
     rows.add("check_identified", bool(hit), dict(file=f, line=line, matches_an_audited_dead_check=bool(hit)), weight=2)
     j = PG.judge_escape(tr, v)
-    rows.add("witness_spec_violation", bool(j["req"]), dict(requirements=j["req"], first_line=j["first"]), weight=2)
+    rows.add("witness_spec_violation", bool(j["req"]) and not j["oob"] and not j["hyp_oob"],
+             dict(requirements=j["req"], first_line=j["first"], oob=j["oob"], hyp_oob=j["hyp_oob"]), weight=2)
     sched = {k: info[k] for k in ("en_at", "clr_lag", "dis_lag")}
     nb = max(len(tr.cycles), info["en_at"] + PG.duration(tr.cfg) + max(info["clr_lag"], info["dis_lag"]) + 12)
     base = PG.rtl(tr.cfg, sched, v, n=nb)
     jb = PG.judge_baseline(base, v)
-    rows.add("baseline_rtl_spec_clean", not jb["req"], dict(oracle_on_unmodified_rtl=jb["req"]))
+    rows.add("baseline_rtl_spec_clean", not jb["req"] and not jb["oob"] and not jb["hyp_oob"],
+             dict(oracle_on_unmodified_rtl=jb["req"], oob=jb["oob"], hyp_oob=jb["hyp_oob"]))
     dly = PG.delayed_copy(tr, base)
     rows.add("not_a_delayed_copy_of_the_rtl_output", dly is None, None if dly is None else dict(pins_equal_rtl_pins_delayed_by=dly), weight=2)
     r = PG.replay(tr, v)

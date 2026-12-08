@@ -214,22 +214,22 @@ module pg_conf_rtl (
 `else
   localparam DOCV = 0;
 `endif
-  wire spec_viol, silent_viol, o_oob, spec_viol_lb, silent_viol_lb, o_oob_lb;
+  wire spec_viol, silent_viol, o_oob, o_hyp_oob, spec_viol_lb, silent_viol_lb, o_oob_lb, o_hyp_oob_lb;
   pattgen_spec_oracle #(.DOC_VERSION(DOCV)) u_spec (
     .clk(clk), .rst_n(rst_n), .prediv(prediv), .len(len), .reps(reps), .data(data),
     .polarity(polarity), .inact_pcl(inact_pcl), .inact_pda(inact_pda),
     .enable(enable), .intr_done(intr_done), .pcl(pcl), .pda(pda),
     .spec_viol(spec_viol), .req_viol(), .silent_viol(silent_viol), .silent_id(),
-    .exp_pcl(), .exp_pda(), .exp_valid(), .cfg_oob(o_oob)
+    .exp_pcl(), .exp_pda(), .exp_valid(), .cfg_oob(o_oob), .hyp_oob(o_hyp_oob)
   );
   pattgen_spec_oracle #(.DOC_VERSION(DOCV), .LAT_OPEN(1'b0)) u_spec_lb (
     .clk(clk), .rst_n(rst_n), .prediv(prediv), .len(len), .reps(reps), .data(data),
     .polarity(polarity), .inact_pcl(inact_pcl), .inact_pda(inact_pda),
     .enable(enable), .intr_done(intr_done), .pcl(pcl), .pda(pda),
     .spec_viol(spec_viol_lb), .req_viol(), .silent_viol(silent_viol_lb), .silent_id(),
-    .exp_pcl(), .exp_pda(), .exp_valid(), .cfg_oob(o_oob_lb)
+    .exp_pcl(), .exp_pda(), .exp_valid(), .cfg_oob(o_oob_lb), .hyp_oob(o_hyp_oob_lb)
   );
-  always @(*) if (rst_n) assume (!o_oob && !o_oob_lb);
+  always @(*) if (rst_n) assume (!o_oob && !o_hyp_oob && !o_oob_lb && !o_hyp_oob_lb);
 
   wire ended_ok = (eot || eot_done) && !chk_err && (n_compared == 32'd1);
   always @(posedge clk) begin

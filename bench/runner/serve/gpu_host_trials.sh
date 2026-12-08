@@ -39,17 +39,28 @@ trap '"$RUNNER/serve/gpt_oss.sh" $H stop' EXIT
 for i in $(seq 1 60); do ssh $H "curl -sf 127.0.0.1:18080/health" > /dev/null && break; sleep 5; done
 ssh $H "curl -sf 127.0.0.1:18080/health" > /dev/null || { echo "model server not healthy"; exit 1; }
 "$RUNNER/serve/gpt_oss.sh" $H status
-# two trials at a time: the server has two slots of 65536 tokens
+# two trials at a time: the server has two slots of 65536 tokens. Propagate each trial's exit status through xargs,
+# while still pulling and grading any completed runs before exiting non-zero on failure.
+trial_rc=0
 ssh $H "cd $W/repo/bench/runner && export SBB_TAPEOUT_DIR=\$HOME/agent-work/sbb-toolpack && for i in $INSTANCES; do for s in $SETUPS; do echo \$i \$s; done; done \
   | xargs -P 2 -L 1 sh -c 'python3 trial.py --instance \$0 --setup setups/\$1.json --host gpu-host --no-grade --bundle \$HOME/$W/bundles/\$0 --label gpu-host --runs-dir \$HOME/$W/runs \
-      > \$HOME/$W/trial-\$0-\$1.log 2>&1; echo \$0 \$1 exit \$?'"
+      > \$HOME/$W/trial-\$0-\$1.log 2>&1; rc=\$?; echo \"\$0 \$1 exit \$rc\"; exit \$rc'" || trial_rc=$?
 mkdir -p ~/agent-work/sbb-run/runs-gpu
 # runs already here were graded here: never pull (and grade) one twice
 rsync -a --ignore-existing "$H:$W/runs/" ~/agent-work/sbb-run/runs-gpu/
 cd "$RUNNER"
-# each run's bundle must be the one built here
+# each ungraded run's bundle must match the one built here
+shopt -s nullglob
+grade_rc=0
 for d in ~/agent-work/sbb-run/runs-gpu/*/; do
-  python3 -c "import json,sys; r=json.load(open('$d/record.json')); sys.exit(r.get('bundle_sha256') != open('$B/'+r['instance']+'.sha256').read().strip())" \
-    || { echo "$d: bundle differs from the one built here; not graded"; continue; }
-  python3 grade_run.py "$d"
+  status=$(python3 -c "import json,sys; print(json.load(open(sys.argv[1])).get('status',''))" "$d/record.json" 2>/dev/null) || { echo "$d: missing or unreadable record.json"; grade_rc=1; continue; }
+  [ "$status" = "ungraded" ] || continue
+  python3 -c "import json,sys; r=json.load(open(sys.argv[1])); sys.exit(r.get('bundle_sha256') != open(sys.argv[2]+'/'+r['instance']+'.sha256').read().strip())" "$d/record.json" "$B" \
+    || { echo "$d: bundle differs from the one built here; not graded"; grade_rc=1; continue; }
+  python3 grade_run.py "$d" || grade_rc=$?
 done
+if [ "$trial_rc" -ne 0 ] || [ "$grade_rc" -ne 0 ]; then
+  echo "gpu_host_trials failed (trial_rc=$trial_rc grade_rc=$grade_rc)" >&2
+  [ "$trial_rc" -ne 0 ] && exit "$trial_rc"
+  exit "$grade_rc"
+fi
