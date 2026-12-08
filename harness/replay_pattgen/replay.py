@@ -358,6 +358,8 @@ def simulate(exe, text, meta, verbose=False, drv_pda_first=False, timeout=600):
     try:
         r = subprocess.run(args, capture_output=True, text=True, timeout=timeout, cwd=exe.parent)
         out = r.stdout + r.stderr
+        if r.returncode:   # a run without a verdict must say why: -9 is a kill (an out-of-memory kill gives no output)
+            out += f"\nREPLAY_EXIT {r.returncode}" + (f" (signal {-r.returncode})" if r.returncode < 0 else "")
     except subprocess.TimeoutExpired:
         out = "REPLAY_ERROR timeout"
     os.unlink(tpath)

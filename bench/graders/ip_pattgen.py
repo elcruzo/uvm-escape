@@ -222,7 +222,7 @@ def replay(tr, version, agent_cfg_lag=0, chk_prediv=False):
     r = RP.simulate(exe, text, meta)
     r.pop("log", None)
     if r.get("verdict") not in ("ACCEPT", "REJECT"):
-        raise Refuse("replay engine returned " + str(r.get("verdict")) + ": " + str(r.get("log_tail", ""))[-200:])
+        raise Refuse("replay engine returned " + str(r.get("verdict")) + ": " + (str(r.get("log_tail") or "").strip()[-400:] or "no output"))
     return r
 
 

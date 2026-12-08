@@ -39,7 +39,7 @@ ssh $H "cd $W && export UV_CACHE_DIR=\$HOME/agent-work/carry/uv-cache && for g i
   uv run --no-project --with numpy --with scikit-learn python repo/bench/validation/f5_leak/leak.py out_\$g out_\$g > out_\$g/leak.log 2>&1; done"
 for g in $GENS; do scp -q "$H:$W/out_$g/leak_report_setup.json" "$REPO/bench/validation/outputs/F5_LEAK_$g.json"; done
 # what the run ran on: the bytes on tanuki, and the image by its ID (a tag can be moved)
-ssh $H "cd $W && sha256sum repo/bench/gen/templates.py repo/bench/validation/f5_leak/{feats,gen,leak,check,build_sims}.py gen/templates_2e90318.py gen/templates_8fc7a57.py && docker image inspect --format '{{.Id}}' $IMG" \
+ssh $H "cd $W && sha256sum repo/bench/gen/templates.py repo/bench/validation/f5_leak/{feats,gen,leak,check,build_sims}.py repo/spec_pattgen/pattgen_spec_model.py repo/spec/pwm_spec_model.py gen/templates_2e90318.py gen/templates_8fc7a57.py && docker image inspect --format '{{.Id}}' $IMG" \
   | DRAWS=$DRAWS IMG=$IMG OUT="$REPO/bench/validation/outputs/F5_LEAK_provenance.json" python3 -c '
 import json, os, sys
 lines = sys.stdin.read().split()

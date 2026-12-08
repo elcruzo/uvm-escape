@@ -72,7 +72,9 @@ def c4():
 
 def _c4_provenance(prov, subprocess):
     """The receipts' code is this tree's, the mutants' templates are their commits', the image is the one recorded for tanuki."""
-    files = {"bench/gen/templates.py": BENCH / "gen/templates.py",
+    # the oracles decide every item's class, so a receipt made with another oracle is stale
+    files = {"bench/gen/templates.py": BENCH / "gen/templates.py", "spec_pattgen/pattgen_spec_model.py": BENCH.parent / "spec_pattgen/pattgen_spec_model.py",
+             "spec/pwm_spec_model.py": BENCH.parent / "spec/pwm_spec_model.py",
              **{f"bench/validation/f5_leak/{n}.py": HERE / "f5_leak" / f"{n}.py" for n in ("feats", "gen", "leak", "check", "build_sims")}}
     for key, path in files.items():
         tree = hashlib.sha256(path.read_bytes()).hexdigest()
