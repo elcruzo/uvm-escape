@@ -187,13 +187,13 @@ def fallback_policy(host):
           [r["result"] for r in tb] == ["failed", "served"] and tb[0].get("kind") == "credit", routes=tb)
     # one served turn: 1000 input and 200 output tokens at gpt-oss-120b's 0.037 / 0.17 per 1M = 0.000071 USD, rounded to 4 places
     check("fallback_policy: the failed attempt's billed tokens and cost are recorded",
-          (tb[0].get("usage") or {}).get("output") == 200 and (tb[0].get("usage") or {}).get("input") == 1000
-          and tb[0].get("cost_usd") == 0.0001 and tb[0].get("model_calls") == 1 and b.get("mid_trial_restart") is True, first=tb[:1])
+          bool(tb) and (tb[0].get("usage") or {}).get("output") == 200 and (tb[0].get("usage") or {}).get("input") == 1000
+          and tb[0].get("cost_usd") == 0.0001 and tb[0].get("model_calls") == 1 and b.get("mid_trial_restart") is True, first=tb[:1], status=b.get("status"), err=b.get("stderr"))
     check("fallback_policy: without fallback_on a route falls through on any failure, as before",
           [r["result"] for r in tc] == ["failed", "served"], routes=tc)
     d_sub = OUT / "runs" / d.get("run_id", "") / "submission"
     check("fallback_policy: mid-trial restart wipes first route's workspace, grades once, does not double-count cost",
-          d.get("status") == "completed" and d.get("mid_trial_restart") is True and td[0].get("model_calls") == 1
+          bool(td) and d.get("status") == "completed" and d.get("mid_trial_restart") is True and td[0].get("model_calls") == 1
           and d.get("cost_usd") == 0.0005 and d.get("cost_usd_with_failed_routes") == 0.0006
           and (d_sub / "answers.json").is_file() and not (d_sub / "stale_route1.txt").exists(),
           status=d.get("status"), cost=d.get("cost_usd"), with_failed=d.get("cost_usd_with_failed_routes"), files=sorted(p.name for p in d_sub.iterdir()) if d_sub.is_dir() else [])
