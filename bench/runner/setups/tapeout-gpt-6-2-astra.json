@@ -8,9 +8,12 @@
    "tapeout_provider": "openai",
    "pricing_provider": "openai",
    "model": "gpt-6.2-astra",
-   "key": "OPENAI_API_KEY"
+   "key": "OPENAI_API_KEY",
+   "reasoning_effort": "high"
   }
  ],
+ "training_cutoff": "2026-05-18 (OpenAI GPT-6.2 Astra model page, developers.openai.com/api/docs/models/gpt-6.2-astra, read 2026-12-08: May 18, 2026)",
+ "provider_retains_inputs": "OpenAI API: not used for training by default (to be confirmed in the current terms)",
  "note": "no login fallback: Tapeout has no ChatGPT-login provider; this setup runs only with API credits",
  "limits": {
   "max_turns": 200,

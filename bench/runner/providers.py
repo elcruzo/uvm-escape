@@ -214,7 +214,8 @@ class OpenAIResponses(Provider):
                 calls.append(ToolCall(o["call_id"], o["name"], args))
         keep = [o for o in out if o.get("type") in ("reasoning", "message", "function_call")]
         return Turn(text="".join(c.get("text", "") for o in out if o.get("type") == "message" for c in o.get("content", []) if c.get("type") == "output_text"),
-                    calls=calls, usage=dict(input=u.get("input_tokens"), cached_input=(u.get("input_tokens_details") or {}).get("cached_tokens"), cache_write=None,
+                    calls=calls, usage=dict(input=u.get("input_tokens"), cached_input=(u.get("input_tokens_details") or {}).get("cached_tokens"),
+                                            cache_write=(u.get("input_tokens_details") or {}).get("cache_write_tokens"),
                                             output=u.get("output_tokens"), reasoning=(u.get("output_tokens_details") or {}).get("reasoning_tokens")),
                     stop=str(p.get("status")) + ("/" + str((p.get("incomplete_details") or {}).get("reason")) if p.get("incomplete_details") else ""),
                     raw=keep, model=p.get("model"))

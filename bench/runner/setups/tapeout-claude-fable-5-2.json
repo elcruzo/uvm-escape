@@ -1,0 +1,23 @@
+{
+ "name": "tapeout/claude-fable-5-2",
+ "arm": "tapeout",
+ "max_usd": 30,
+ "routes": [
+  {
+   "provider": "tapeout",
+   "tapeout_provider": "anthropic",
+   "pricing_provider": "anthropic",
+   "model": "claude-fable-5-2",
+   "key": "ANTHROPIC_API_KEY",
+   "reasoning_effort": "high"
+  }
+ ],
+ "limits": {
+  "max_turns": 200,
+  "wall_s": 3600,
+  "memory": "6g",
+  "cpus": "2"
+ },
+ "training_cutoff": "2026-06 (Anthropic models overview, platform.claude.com/docs/en/about-claude/models/overview, read 2026-12-08: training data cutoff Jun 2026)",
+ "provider_retains_inputs": "Anthropic API: 30-day data retention required (no ZDR without Anthropic authorization, platform.claude.com/docs/en/release-notes/overview, read 2026-12-08); not used for training by default"
+}
