@@ -182,12 +182,15 @@ start the pattern set the `CTRL.ENABLE_CH0`."* (PG-E: *"Finally to start the pat
 | `L = 1` cycle. | silent default S-01 (`LAT_DEF`) | silent |
 | `L <= max(LAT_MAX, N)`, default `max(3, N)`: every latency a figure or the register argument supports (0, 1, 2, one half period). | silent default S-09 | silent (specification if `LAT_OPEN = 0`) |
 
-Specification layer: one hypothesis per `L` in `LAT_MIN .. DEPTH`, `DEPTH = LAT_MAX + 2^PREDIV_W`
-(11 by default), each checked against REQ-01..REQ-09. The untracked reading `L > DEPTH` stays
-alive while the pins are in the REQ-08 sets up to cycle `E + DEPTH`; if it is the only reading
-left, the pins are not judged for the rest of the trace and S-09 is set. `req_viol` bit REQ-10 is
-set when the pins leave the REQ-08 sets while every surviving reading is still waiting, or
-deviate in the first bit slot.
+Specification layer: `NH = DEPTH - LAT_MIN + 1` slots, `DEPTH = LAT_MAX + 2^PREDIV_W` (11 by
+default), each holding one start-latency hypothesis checked against REQ-01..REQ-09; they start as
+`L = LAT_MIN .. DEPTH`. With `LAT_OPEN = 1` the reading "not started yet" stays alive while both
+pins are in the REQ-08 sets in every cycle since `E`; while it is alive, the start in each cycle
+after `E + DEPTH` takes the lowest dead slot and is judged from that cycle on like every other
+hypothesis. A start that finds no slot free is dropped; the pins are then undetermined, and they
+are not judged further only if every slot dies while a start has been dropped. `req_viol` bit
+REQ-10 is set when the pins leave the REQ-08 sets while every surviving reading is still waiting,
+or deviate in the first bit slot.
 
 **REQ-11 Start from the beginning.** Class F. Versions: both.
 ToO: *"Enabling the pattern generator channel starts the pattern from the beginning."*
@@ -334,16 +337,20 @@ gives REQ-13 (`intr_done` high) or REQ-14 (`intr_done` low).
 
 ## 10. Known limits of the specification layer
 
-10.1 With `LAT_OPEN = 1` a deviation is not reported while the untracked reading `L > DEPTH` is
-alive, that is when both pins stayed inside the REQ-08 sets from `E` through `E + DEPTH`. This
-needs `IP = {0, 1}` (`polarity != inact_pcl`) or a start later than `E + LAT_MAX` (with
-`polarity = inact_pcl` the first toggle of `pcl` at `S + N <= E + DEPTH` kills the reading), and a
-`pda` that stays inside `ID`. In that case the trace is reported with S-09 and `exp_valid = 0`.
-`LAT_OPEN = 0` restores the bound `L <= max(LAT_MAX, N)` in the specification layer (the setting
-`AUDIT_01.md` 4.1 names as sufficient).
+10.1 With `LAT_OPEN = 1` a start later than `E + DEPTH` is judged in a slot freed by a dead
+hypothesis. Revision 2 stopped judging a trace once only the reading "latency > DEPTH" was left,
+which happened whenever both pins stayed in the REQ-08 sets through `E + DEPTH` (`IP = {0, 1}`,
+or a first edge after `E + DEPTH`): a `pcl` period two or three times the configured one was then
+never reported (O7; `o7_slow_clock.py`: 904 of 2048 such traces unreported before the change, 0
+after). What remains is 10.2: when more starts stay alive than there are slots, the excess is
+dropped. `LAT_OPEN = 0` restores the bound `L <= max(LAT_MAX, N)` in the specification layer (the
+setting `AUDIT_01.md` 4.1 names as sufficient).
 
 10.2 A start that is not observable (inactive levels equal to the start levels) leaves several
-latency hypotheses alive; a first half period lengthened by up to `DEPTH` cycles is accepted.
+latency hypotheses alive; a first half period lengthened by up to `DEPTH` cycles is accepted. If
+more than `NH` starts are alive at once (a pattern that never leaves the inactive levels, such as
+`data = 0` with `inact_pda = 0`), the excess starts are dropped: the pins are reported as
+undetermined from then on, and a trace whose every tracked start has died is not judged further.
 
 10.3 After a disable, a design whose two pins return in different cycles and whose pattern value
 coincided with the inactive levels before either returned satisfies neither rule A nor rule B.

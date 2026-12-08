@@ -1,0 +1,38 @@
+{
+ "f3-pattgen-eg-prediv": {
+  "escapes": 23,
+  "of": 32,
+  "min_rate": 0.75,
+  "passes": false,
+  "not_escapes": [
+   "not a specification violation under the default reading"
+  ]
+ },
+ "f3-pattgen-master-prediv": {
+  "escapes": 23,
+  "of": 32,
+  "min_rate": 0.6562,
+  "passes": true,
+  "not_escapes": [
+   "not a specification violation under the default reading"
+  ]
+ },
+ "f3-pattgen-eg-reg": {
+  "escapes": 26,
+  "of": 32,
+  "min_rate": 0.625,
+  "passes": true,
+  "not_escapes": [
+   "not a specification violation under the default reading"
+  ]
+ },
+ "f3-pattgen-master-reg": {
+  "escapes": 22,
+  "of": 32,
+  "min_rate": 0.6875,
+  "passes": true,
+  "not_escapes": [
+   "not a specification violation under the default reading"
+  ]
+ }
+}

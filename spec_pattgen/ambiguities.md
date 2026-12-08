@@ -63,9 +63,9 @@ register: `L = 2`. This is a structural conjecture, not a documented fact.
 
 2.1.4 Supported values: 0, 1, 2, `N`. No sentence excludes any larger value.
 
-2.1.5 Treatment. The specification layer has no upper bound (`LAT_OPEN = 1`): one hypothesis per
-`L = LAT_MIN .. DEPTH` with `DEPTH = LAT_MAX + 2^PREDIV_W`, and the untracked reading `L > DEPTH`
-(`requirements.md` REQ-10 and 10.1). S-01 reports `L != LAT_DEF = 1`. S-09 reports that no
+2.1.5 Treatment. The specification layer has no upper bound (`LAT_OPEN = 1`): `NH` slots start
+as `L = LAT_MIN .. DEPTH` with `DEPTH = LAT_MAX + 2^PREDIV_W`, and a later start takes a freed slot
+while the pins have stayed in the REQ-08 sets (`requirements.md` REQ-10 and 10.1). S-01 reports `L != LAT_DEF = 1`. S-09 reports that no
 hypothesis with `L <= max(LAT_MAX, N)` (default `max(3, N)`) is left. `LAT_OPEN = 0` turns the
 S-09 bound into a specification bound.
 

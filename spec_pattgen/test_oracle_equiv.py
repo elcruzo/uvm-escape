@@ -18,6 +18,10 @@
    3.5 RANDOM / NOISE / MIX: agreement only.
    3.6 EXCL: enable rises a second time (no verdict change afterwards), or prediv exceeds
        PREDIV_W (cfg_oob = 1, no verdict).
+   3.7 SLOW: the documented pattern with a half period two or three times the configured one
+       (O7). Agreement only: a short pattern played slowly can equal a later start followed by the
+       END window (len = 0: pol, pol, !pol, !pol is latency + 1, then END), so it is not always a
+       violation; o7_slow_clock.py requires detection on multi-bit patterns.
 4. For every trace SV and Python must agree cycle by cycle on (exp_valid, exp_pcl, exp_pda),
    spec_viol, req_viol, silent_viol, silent_id and cfg_oob.
 
@@ -362,6 +366,12 @@ def main() -> int:
                     add("EXCL_REEN", cfg, en2, (dn + [dn[-1]] * m)[:x] + [rng.getrandbits(1) for _ in range(m - x)],
                         (pc + [pc[-1]] * m)[:x] + [rng.getrandbits(1) for _ in range(m - x)],
                         (pd + [pd[-1]] * m)[:x] + [rng.getrandbits(1) for _ in range(m - x)], ("excl", x))
+                k = rng.choice((2, 3))
+                slow = dict(cfg, prediv=k * (cfg["prediv"] + 1) - 1)
+                n_s = E + 2 * (slow["prediv"] + 1) * (cfg["len"] + 1) * (cfg["reps"] + 1) + p["DEPTH"] + 24
+                en_s = [0] * E + [1] * (n_s - E)
+                pcs, pds, dns = M.reading(slow, en_s, ver, lat=p["LAT_DEF"])
+                add("SLOW", cfg, en_s, dns, pcs, pds)
                 if p["PREDIV_W"] < 32 and rng.random() < 0.3:
                     cfg2 = dict(cfg, prediv=cfg["prediv"] | (1 << rng.randrange(p["PREDIV_W"], 32)))
                     add("EXCL_PREDIV", cfg2, en, [rng.getrandbits(1) for _ in en],
