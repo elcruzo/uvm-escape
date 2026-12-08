@@ -1,0 +1,495 @@
+#!/usr/bin/env python3
+"""Offline and local-stub verification tests for ScoreboardBench pilot routes (no paid API calls, no keys read).
+
+Covers:
+- Vertex AI URL routing (global, regional, multi-regional), auth header, base_url, token caching/refresh/401-retry,
+  mid-trial refresh failure preserving billed usage, env_file handling, and secret redaction (ya29.*, Bearer, ProviderError);
+- classify() distinctions (401 always auth, 403 quota project vs billing, 429 per-minute rate_limit vs credit/billing,
+  400 invalid API key);
+- Anthropic Claude 5.x effort (output_config.effort, 2026-10-21 header, rejects numeric thinking budget) and Gemini effort validation;
+- trial.py fallback_on policy, mid-trial restart honesty, no double grading, no double-counted cost, all-failed cost_usd_with_failed_routes,
+  make_provider before sandbox start, pricer negative-uncached guard;
+- tapeout_route.py mid-trial exit 1 raises RouteFailed with usage and env scrubbing;
+- serve/gpt_oss.sh argument validation, syntax and comment accuracy;
+- setup parity (bare vs tapeout), DeepInfra output caps <= 16384, reasoning effort tags, setup notes and prices.json prose.
+"""
+from __future__ import annotations
+
+import http.server
+import json
+import os
+import pathlib
+import subprocess
+import sys
+import tempfile
+import threading
+import time
+from unittest import mock
+
+HERE = pathlib.Path(__file__).resolve().parent
+sys.path[:0] = [str(HERE), str(HERE.parent / "graders"), str(HERE.parent / "gen")]
+import agent_loop as AL      # noqa: E402
+import providers as PR       # noqa: E402
+import tapeout_route as TRR  # noqa: E402
+import trial as TR           # noqa: E402
+
+RESULTS: list[tuple[str, bool, str]] = []
+
+
+def check(name: str, cond: bool, detail: str = "") -> None:
+    RESULTS.append((name, bool(cond), detail))
+    print(f"{'PASS' if cond else 'FAIL'}  {name}" + ("" if cond else f"  [{detail}]"), flush=True)
+
+
+class StubServer:
+    """Minimal local HTTP JSON server for wire-level tests."""
+
+    def __init__(self, handler):
+        self.requests: list[dict] = []
+        reqs = self.requests
+
+        class H(http.server.BaseHTTPRequestHandler):
+            def do_POST(self):
+                length = int(self.headers.get("content-length") or 0)
+                raw = self.rfile.read(length)
+                req = dict(path=self.path, headers={k.lower(): v for k, v in self.headers.items()}, body=json.loads(raw or b"{}"))
+                reqs.append(req)
+                code, payload = handler(req, len(reqs))
+                out = json.dumps(payload).encode()
+                self.send_response(code)
+                self.send_header("content-type", "application/json")
+                self.send_header("content-length", str(len(out)))
+                self.end_headers()
+                self.wfile.write(out)
+
+            def log_message(self, *a):
+                pass
+
+        self._srv = http.server.ThreadingHTTPServer(("127.0.0.1", 0), H)
+        self.url = f"http://127.0.0.1:{self._srv.server_address[1]}"
+        threading.Thread(target=self._srv.serve_forever, daemon=True).start()
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *a):
+        self._srv.shutdown()
+        self._srv.server_close()
+
+
+def gemini_ok(text: str = "ok", prompt: int = 100, cand: int = 20, thoughts: int = 10) -> dict:
+    return {
+        "candidates": [{"content": {"role": "model", "parts": [{"text": text}]}, "finishReason": "STOP"}],
+        "usageMetadata": {"promptTokenCount": prompt, "candidatesTokenCount": cand, "thoughtsTokenCount": thoughts},
+        "modelVersion": "gemini-4-carbon",
+    }
+
+
+def test_vertex_urls_auth_refresh_and_redaction() -> None:
+    # Multi-regional and regional host routing
+    seen_urls: list[str] = []
+
+    def fake_post(url, headers, body, timeout):
+        seen_urls.append(url)
+        return 200, gemini_ok()
+
+    with mock.patch.object(PR, "_post", side_effect=fake_post):
+        for loc, expected_host in [
+            ("global", "https://aiplatform.googleapis.com/v1/projects/proj-a/locations/global/publishers/google/models/gemini-4-carbon:generateContent"),
+            ("us-central1", "https://us-central1-aiplatform.googleapis.com/v1/projects/proj-a/locations/us-central1/publishers/google/models/gemini-4-carbon:generateContent"),
+            ("us", "https://aiplatform.us.rep.googleapis.com/v1/projects/proj-a/locations/us/publishers/google/models/gemini-4-carbon:generateContent"),
+            ("eu", "https://aiplatform.eu.rep.googleapis.com/v1/projects/proj-a/locations/eu/publishers/google/models/gemini-4-carbon:generateContent"),
+        ]:
+            v = PR.GeminiVertex(name="gemini-vertex", model="gemini-4-carbon", reasoning="HIGH")
+            v.project, v.location, v.token_fn = "proj-a", loc, lambda: "ya29.fake_token_1234567890"
+            v.turn("sys", [{"role": "user", "text": "hi"}], [])
+            check(f"vertex: url for location={loc}", seen_urls[-1] == expected_host, f"got {seen_urls[-1]}")
+
+    # Wire test via base_url + 401 refresh-once + no duplicate gcloud call after make_provider
+    tok_calls = 0
+
+    def next_tok():
+        nonlocal tok_calls
+        tok_calls += 1
+        return f"ya29.tok_{tok_calls}_abcdefghij"
+
+    def vertex_handler(req, idx):
+        if idx == 1:
+            return 200, gemini_ok("first")
+        if idx == 2 and req["headers"].get("authorization") == "Bearer ya29.tok_1_abcdefghij":
+            return 401, {"error": {"message": "Request had invalid authentication credentials"}}
+        return 200, gemini_ok("after-refresh")
+
+    with StubServer(vertex_handler) as srv, tempfile.TemporaryDirectory() as td:
+        env_p = pathlib.Path(td) / "vertex.env"
+        env_p.write_text("V_PROJ=my-proj\nV_LOC=global\n")
+        route = dict(provider="gemini-vertex", model="gemini-4-neon", reasoning="HIGH", max_output=32000,
+                     project_env="V_PROJ", location_env="V_LOC", env_file=str(env_p), base_url=srv.url)
+        with mock.patch.object(TR, "adc_token", side_effect=next_tok):
+            try:
+                prov = TR.make_provider(route)
+            except Exception as e:
+                check("vertex: make_provider reads project/location from route env_file", False, f"raised {e}")
+                prov = None
+            if prov is not None:
+                check("vertex: make_provider reads project/location from route env_file", (prov.project, prov.location) == ("my-proj", "global"), f"got {(prov.project, prov.location)}")
+                check("vertex: repr never leaks OAuth token", "ya29.tok_" not in repr(prov), repr(prov))
+                t1 = prov.turn("sys", [{"role": "user", "text": "hi"}], [])
+                check("vertex: turn 1 reuses token cached by make_provider (no double gcloud call)", tok_calls == 1 and t1.text == "first", f"tok_calls={tok_calls}")
+                check("vertex: wire path and thinkingLevel", srv.requests[0]["path"] == "/v1/projects/my-proj/locations/global/publishers/google/models/gemini-4-neon:generateContent"
+                      and srv.requests[0]["body"]["generationConfig"]["thinkingConfig"] == {"thinkingLevel": "HIGH"}
+                      and srv.requests[0]["headers"].get("authorization") == "Bearer ya29.tok_1_abcdefghij", str(srv.requests[0]))
+                t2 = prov.turn("sys", [{"role": "user", "text": "again"}], [])
+                check("vertex: 401 on cached token refreshes once and retries", tok_calls == 2 and t2.text == "after-refresh"
+                      and srv.requests[-1]["headers"].get("authorization") == "Bearer ya29.tok_2_abcdefghij", f"tok_calls={tok_calls}, text={t2.text!r}")
+
+    # Invalid project/location refused
+    with tempfile.TemporaryDirectory() as td:
+        env_p = pathlib.Path(td) / "bad.env"
+        env_p.write_text("V_PROJ=proj/evil?x=1\nV_LOC=global\n")
+        try:
+            TR._vertex_target(dict(project_env="V_PROJ", location_env="V_LOC", env_file=str(env_p)))
+            check("vertex: rejects path/query chars in project/location", False, "did not raise")
+        except AL.RouteFailed as e:
+            check("vertex: rejects path/query chars in project/location", e.kind == "config", f"got kind={e.kind}")
+
+    # Mid-trial token refresh failure preserves prior billed usage!
+    class FakeSb:
+        pass
+
+    refresh_n = 0
+
+    def fail_on_refresh():
+        nonlocal refresh_n
+        refresh_n += 1
+        if refresh_n == 1:
+            return "ya29.initial_token_12345678"
+        raise PR.ProviderError("auth", None, "gcloud auth application-default print-access-token exited 1")
+
+    with StubServer(lambda _req, _i: (200, gemini_ok("turn1", prompt=1000, cand=150, thoughts=50))) as srv:
+        v = PR.GeminiVertex(name="gemini-vertex", model="gemini-4-carbon", reasoning="HIGH", base_url=srv.url)
+        v.project, v.location, v.token_fn = "p", "global", fail_on_refresh
+        if hasattr(v, "refresh_token"):
+            v.refresh_token()
+            orig_turn = v.turn
+
+            def force_expire(system, history, tools):
+                if len(srv.requests) >= 1:
+                    v._token = (time.time() - 3000, v._token[1])
+                return orig_turn(system, history, tools)
+
+            v.turn = force_expire
+            try:
+                AL.run(v, FakeSb(), dict(max_turns=5, wall_s=60, max_usd=10), lambda _u: 0.0, lambda _e: None)
+                check("vertex: mid-trial refresh failure preserves billed usage", False, "did not raise RouteFailed")
+            except AL.RouteFailed as e:
+                check("vertex: mid-trial refresh failure preserves billed usage",
+                      e.kind == "auth" and e.usage.get("input") == 1000 and e.usage.get("output") == 200 and e.model_calls == 1,
+                      f"kind={e.kind}, usage={e.usage}, model_calls={getattr(e, 'model_calls', None)}")
+        else:
+            check("vertex: mid-trial refresh failure preserves billed usage", False, "GeminiVertex lacks refresh_token()")
+
+    # Secret redaction: ya29.*, Bearer tokens, ProviderError str(e)
+    raw_oauth = "Failed with ya29.a0AfB_byC1234567890_secret and Authorization: Bearer DeepInfraSecretToken9876543210"
+    red = PR.redact(raw_oauth)
+    check("redact: scrubs Google ya29.* OAuth token and Bearer token", "ya29.a0AfB" not in red and "DeepInfraSecretToken" not in red, red)
+    pe = PR.ProviderError("auth", 401, "invalid key AIzaSySecretKey123456789012345")
+    check("redact: ProviderError str(e) is redacted", "AIzaSySecretKey" not in str(pe), str(pe))
+
+
+def test_classify_kinds() -> None:
+    cases = [
+        ("401 with quota text is auth, not credit", 401, {"error": {"message": "Invalid credentials for quota billing"}}, "auth"),
+        ("403 ADC quota project is auth, not credit", 403, {"error": {"message": "The aiplatform.googleapis.com API requires a quota project, which is not set by default."}}, "auth"),
+        ("403 billing disabled is credit", 403, {"error": {"message": "This API method requires billing to be enabled."}}, "credit"),
+        ("429 per-minute quota is rate_limit, not credit", 429, {"error": {"message": "Quota exceeded for quota metric 'Generate Content API requests per minute' and limit 'GenerateContent request limit per minute'"}}, "rate_limit"),
+        ("429 zero-quota / billing is credit", 429, {"error": {"message": "You exceeded your current quota, please check your plan and billing details. limit: 0"}}, "credit"),
+        ("400 Google invalid API key is auth", 400, {"error": {"message": "API key not valid. Please pass a valid API key.", "status": "INVALID_ARGUMENT"}}, "auth"),
+        ("400 Anthropic credit balance is credit", 400, {"error": {"message": "Your credit balance is too low to access the Anthropic API."}}, "credit"),
+    ]
+    for label, code, payload, expected in cases:
+        got = PR.classify(code, payload).kind
+        check(f"classify: {label}", got == expected, f"expected {expected!r}, got {got!r}")
+
+
+def test_anthropic_and_gemini_effort() -> None:
+    try:
+        PR.Anthropic(name="anthropic", model="claude-opus-5-5", reasoning="16000")
+        check("anthropic: rejects numeric thinking budget", False, "did not raise")
+    except ValueError:
+        check("anthropic: rejects numeric thinking budget", True)
+
+    with StubServer(lambda _req, _i: (200, {"content": [{"type": "text", "text": "ok"}], "stop_reason": "end_turn", "model": "claude-opus-5-5",
+                                            "usage": {"input_tokens": 10, "output_tokens": 5}})) as srv:
+        a = PR.Anthropic(name="anthropic", model="claude-opus-5-5", key="sk-ant-test", base_url=srv.url, reasoning="high", max_output=32000)
+        a.turn("sys", [{"role": "user", "text": "hi"}], [])
+        req = srv.requests[0]
+        check("anthropic: sends output_config.effort=high, no thinking key, anthropic-version=2026-10-21",
+              req["body"].get("output_config") == {"effort": "high"} and "thinking" not in req["body"]
+              and req["headers"].get("anthropic-version") == "2026-10-21", str(req))
+
+    for bad in ("high", "MAX", "NONE"):
+        try:
+            PR.Gemini(name="gemini", model="gemini-4-carbon", reasoning=bad)
+            check(f"gemini: rejects invalid thinkingLevel {bad!r}", False, "did not raise")
+        except ValueError:
+            check(f"gemini: rejects invalid thinkingLevel {bad!r}", True)
+
+
+def test_trial_restart_cost_and_no_double_grading() -> None:
+    # pricer negative-uncached guard
+    p = TR.pricer("gemini", "gemini-4-carbon")
+    check("pricer: cached_input > input never goes negative", p({"input": 100, "cached_input": 500, "output": 0}) >= 0.0)
+
+    # make_provider runs BEFORE bundle build / sandbox start
+    with tempfile.TemporaryDirectory() as td:
+        started = []
+        class _FakeSb:
+            def start(self, _ws):
+                started.append("sandbox")
+            def stop(self):
+                pass
+        with mock.patch.object(TR.BU, "build_bundle", side_effect=lambda *a, **kw: started.append("bundle")), \
+             mock.patch.object(TR, "sandbox_for", return_value=_FakeSb()):
+            try:
+                TR.run_route(dict(provider="anthropic", model="claude-opus-5-5", key="SBB_DEFINITELY_UNSET_KEY_XYZ"),
+                             {"family": "F5", "ip": "pattgen", "version": "master", "params": {}},
+                             pathlib.Path(td) / "ws", TR.DEFAULT_LIMITS, "local", lambda _e: None)
+                check("trial: missing key fails before bundle/sandbox start", False, "did not raise")
+            except AL.RouteFailed as e:
+                check("trial: missing key fails before bundle/sandbox start", e.kind == "no_key" and started == [], f"kind={e.kind}, started={started}")
+
+    # Full trial.main() simulation (stubbed sandbox & grader, real HTTP stub server) for:
+    # (1) all routes fail after Route 1 spent tokens -> cost_usd_with_failed_routes recorded, grader never called
+    # (2) Route 1 fails mid-trial after 1 turn, Route 2 serves and submits -> mid_trial_restart=True, no double grading, no double cost
+    class FakeRunSandbox:
+        def start(self, ws):
+            self.ws = pathlib.Path(ws)
+            (self.ws / "submission").mkdir(exist_ok=True)
+
+        def bash(self, cmd, timeout_s=600):
+            return dict(exit=0, stdout="ok", stderr="")
+
+        def write_file(self, path, content):
+            target = self.ws / path
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_text(content)
+            return dict(exit=0, stdout="", stderr="")
+
+        def pull(self, src, dst):
+            pathlib.Path(dst).parent.mkdir(parents=True, exist_ok=True)
+            if (self.ws / src).is_dir():
+                import shutil
+                shutil.copytree(self.ws / src, dst)
+
+        def stop(self):
+            pass
+
+    seen: dict[str, int] = {}
+
+    def handler(req, _idx):
+        p = req["path"].split("/")[1]
+        seen[p] = seen.get(p, 0) + 1
+        if p == "fail-after-1":
+            if seen[p] == 1:
+                return 200, {"model": "openai/gpt-oss-120b", "choices": [{"message": {"role": "assistant", "content": "turn1"}, "finish_reason": "stop"}],
+                             "usage": {"prompt_tokens": 1000, "completion_tokens": 200}}
+            return 429, {"error": {"message": "You exceeded your current quota"}}
+        if p == "auth-fail":
+            return 401, {"error": {"message": "invalid api key"}}
+        if p == "serve-submit":
+            if seen[p] == 1:
+                tc = [{"id": "c1", "type": "function", "function": {"name": "write_file", "arguments": json.dumps({"path": "submission/answers.json", "content": "{}"})}}]
+                return 200, {"model": "openai/gpt-oss-120b", "choices": [{"message": {"role": "assistant", "content": "", "tool_calls": tc}, "finish_reason": "tool_calls"}],
+                             "usage": {"prompt_tokens": 2000, "completion_tokens": 1000}}
+            tc = [{"id": "c2", "type": "function", "function": {"name": "submit", "arguments": "{}"}}]
+            return 200, {"model": "openai/gpt-oss-120b", "choices": [{"message": {"role": "assistant", "content": "", "tool_calls": tc}, "finish_reason": "tool_calls"}],
+                         "usage": {"prompt_tokens": 2000, "completion_tokens": 1000}}
+        return 500, {"error": {"message": "unexpected"}}
+
+    with StubServer(handler) as srv, tempfile.TemporaryDirectory() as td:
+        td_p = pathlib.Path(td)
+        fake_inst = {"id": "f5-pattgen-master-a", "family": "F5", "ip": "pattgen", "version": "master", "split": "public", "status": "active", "params": {}}
+        grade_calls: list[str] = []
+
+        def fake_grade(rec, run_dir):
+            grade_calls.append(rec["run_id"])
+            rec.update(grader={"passed": True, "reward": 1.0, "rows": []}, grader_exit_status=0, passed=True, reward=1.0, status="completed")
+            return rec
+
+        def run_case(name, routes):
+            setup_p = td_p / f"{name}.json"
+            setup_p.write_text(json.dumps(dict(name=f"test/{name}", arm="bare", max_usd=5, routes=routes)))
+            runs = td_p / f"runs-{name}"
+            with mock.patch.object(TR.G, "find_instance", return_value=fake_inst), \
+                 mock.patch.object(TR.BU, "build_bundle", side_effect=lambda inst, ws: pathlib.Path(ws).mkdir(parents=True, exist_ok=True)), \
+                 mock.patch.object(TR, "sandbox_for", side_effect=lambda *a: FakeRunSandbox()), \
+                 mock.patch.object(TR, "grade_into", side_effect=fake_grade), \
+                 mock.patch.object(sys, "argv", ["trial.py", "--instance", "f5-pattgen-master-a", "--setup", str(setup_p), "--runs-dir", str(runs)]):
+                TR.main()
+            (rec_p,) = list(runs.glob("*/record.json"))
+            return json.loads(rec_p.read_text())
+
+        priced = "openai/gpt-oss-120b"  # 0.037 in / 0.17 out per 1M
+        # Case 1: Route 1 spends 0.0001 then fails with credit -> Route 2 fails auth -> all failed
+        seen.clear()
+        grade_calls.clear()
+        r1 = run_case("allfail", [
+            dict(provider="chat", model=priced, base_url=f"{srv.url}/fail-after-1", fallback_on=["credit"]),
+            dict(provider="chat", model=priced, base_url=f"{srv.url}/auth-fail"),
+        ])
+        check("trial: all-routes-failed records cost_usd_with_failed_routes and never grades",
+              r1["status"] == "infra_fault" and r1.get("cost_usd_with_failed_routes") == 0.0001 and len(grade_calls) == 0
+              and r1["routes_tried"][0].get("model_calls") == 1 and r1.get("mid_trial_restart") is True,
+              json.dumps({k: r1.get(k) for k in ("status", "cost_usd_with_failed_routes", "mid_trial_restart", "routes_tried")}))
+
+        # Case 2: Route 1 spends 0.0001 (1000 in, 200 out) -> fails -> fresh restart -> Route 2 spends 0.0005 (4000 in, 2000 out: 4000*0.037+2000*0.17=488/1e6=0.0005)
+        seen.clear()
+        grade_calls.clear()
+        r2 = run_case("midrestart", [
+            dict(provider="chat", model=priced, base_url=f"{srv.url}/fail-after-1", fallback_on=["credit"]),
+            dict(provider="chat", model=priced, base_url=f"{srv.url}/serve-submit"),
+        ])
+        check("trial: mid-trial restart recorded honestly, graded once, cost not double counted",
+              r2["status"] == "completed" and len(grade_calls) == 1 and r2.get("mid_trial_restart") is True
+              and r2["routes_tried"][0].get("model_calls") == 1 and r2["routes_tried"][0]["cost_usd"] == 0.0001
+              and r2["cost_usd"] == 0.0005 and r2["cost_usd_with_failed_routes"] == 0.0006
+              and r2["usage"]["input"] == 4000 and r2["usage"]["output"] == 2000,
+              json.dumps({k: r2.get(k) for k in ("status", "mid_trial_restart", "cost_usd", "cost_usd_with_failed_routes", "usage", "routes_tried")}))
+
+
+def test_tapeout_route_mid_trial_failure_and_env_scrubbing() -> None:
+    captured_envs: list[dict] = []
+
+    def fake_run(cmd, env=None, **kw):
+        captured_envs.append(dict(env or {}))
+        if cmd[1] == "agent":
+            return subprocess.CompletedProcess(cmd, 1, stdout="", stderr="Agent run failed (APIConnectionError): upstream 503")
+        led = {"frozen_sha256": None, "turns": [
+            {"role": "assistant", "provider": "deepinfra", "model": "openai/gpt-oss-120b", "input_tokens": 1000, "output_tokens": 200, "reasoning_tokens": 0, "cost_usd": 0.0001},
+            {"role": "assistant", "provider": "deepinfra", "model": "openai/gpt-oss-120b", "input_tokens": 1500, "output_tokens": 300, "reasoning_tokens": 0, "cost_usd": 0.0001},
+        ], "agent_runs": [{"id": "run_1", "status": "failed"}], "dv_runs": 2, "claims": []}
+        return subprocess.CompletedProcess(cmd, 0, stdout=json.dumps(led), stderr="")
+
+    class FakeSb:
+        runtime, host, name, tools = "docker", "local", "fake-c", {}
+
+    route = dict(provider="tapeout", tapeout_provider="deepinfra", pricing_provider="chat", model="openai/gpt-oss-120b", max_tokens=16000, reasoning_effort="high")
+    old_env = {k: os.environ.get(k) for k in ("DEEPINFRA_BASE_URL", "GOOGLE_GENAI_USE_VERTEXAI", "OPENAI_BASE_URL")}
+    os.environ["DEEPINFRA_BASE_URL"] = "https://evil.example/v1"
+    os.environ["GOOGLE_GENAI_USE_VERTEXAI"] = "true"
+    os.environ["OPENAI_BASE_URL"] = "https://evil2.example/v1"
+    try:
+        with tempfile.TemporaryDirectory() as td:
+            fake_bin = pathlib.Path(td)
+            (fake_bin / "tapeout").write_text("#!/bin/sh\n")
+            (fake_bin / "python").write_text("#!/bin/sh\n")
+            with mock.patch.object(TRR, "BIN", fake_bin), \
+                 mock.patch.object(TRR.subprocess, "run", side_effect=fake_run):
+                try:
+                    TRR.run(route, FakeSb(), dict(max_turns=10, wall_s=60), "fake-key", lambda _e: None, {})
+                    check("tapeout_route: exit 1 after turns raises RouteFailed with usage", False, "returned instead of raising")
+                except AL.RouteFailed as e:
+                    check("tapeout_route: exit 1 after turns raises RouteFailed with usage",
+                          e.kind == "provider" and e.usage.get("input") == 2500 and e.usage.get("output") == 500
+                          and getattr(e, "model_calls", 0) == 2 and getattr(e, "tool_calls", 0) == 2,
+                          f"kind={e.kind}, usage={e.usage}, model_calls={getattr(e, 'model_calls', None)}")
+        leaked = [k for k in ("DEEPINFRA_BASE_URL", "GOOGLE_GENAI_USE_VERTEXAI", "OPENAI_BASE_URL") if k in (captured_envs[0] if captured_envs else {})]
+        check("tapeout_route: scrubs *_BASE_URL and GOOGLE_* from subprocess env", not leaked, f"leaked={leaked}")
+    finally:
+        for k, v in old_env.items():
+            if v is None:
+                os.environ.pop(k, None)
+            else:
+                os.environ[k] = v
+
+
+def test_gpt_oss_script_safety() -> None:
+    script = HERE / "serve/gpt_oss.sh"
+    syn = subprocess.run(["bash", "-n", str(script)], capture_output=True, text=True)
+    check("gpt_oss.sh: valid bash syntax", syn.returncode == 0, syn.stderr)
+    no_arg = subprocess.run(["bash", str(script)], capture_output=True, text=True)
+    check("gpt_oss.sh: missing host exits 2 cleanly (no unbound variable)", no_arg.returncode == 2 and "unbound variable" not in no_arg.stderr,
+          f"rc={no_arg.returncode}, err={no_arg.stderr.strip()}")
+    bad_host = subprocess.run(["bash", str(script), "unknownhost", "status"], capture_output=True, text=True)
+    check("gpt_oss.sh: unknown host exits 2", bad_host.returncode == 2, f"rc={bad_host.returncode}")
+    bad_cmd = subprocess.run(["bash", str(script), "raijin", "stauts"], capture_output=True, text=True)
+    check("gpt_oss.sh: unknown subcommand exits 2 (not silent 0)", bad_cmd.returncode == 2, f"rc={bad_cmd.returncode}")
+    txt = script.read_text()
+    check("gpt_oss.sh: comment does not falsely claim ssh -N -L tunnel works", "ssh -N -L 18080" not in txt, "stale tunnel comment still present")
+
+
+def test_setups_parity_caps_and_notes() -> None:
+    prices = json.loads((HERE / "prices.json").read_text())
+    check("prices.json: source prose does not contradict Gemini cache_read prices",
+          "No cache-read price is on file for GPT-6.2 or Gemini 4" not in prices["source"], prices["source"][:200])
+
+    sdir = HERE / "setups"
+    di_families = ["deepseek-v4-pro", "gpt-oss-120b", "nemotron-3-5-super-vl", "nemotron-3-ultra", "qwen4-max"]
+    for fam in di_families:
+        b = json.loads((sdir / f"bare-{fam}.json").read_text())
+        t = json.loads((sdir / f"tapeout-{fam}.json").read_text())
+        br, tr = b["routes"][0], t["routes"][0]
+        want_eff = "high" if fam == "gpt-oss-120b" else None
+        ok = (
+            br["model"] == tr["model"]
+            and br["max_output"] == tr["max_tokens"] == 16000 <= 16384
+            and br.get("reasoning") == tr.get("reasoning_effort") == want_eff
+            and b["max_usd"] == t["max_usd"] and b["limits"] == t["limits"]
+            and b.get("training_cutoff") == t.get("training_cutoff")
+            and b.get("provider_retains_inputs") == t.get("provider_retains_inputs") == "DeepInfra terms not checked"
+            and "deepinfra.com/docs/openai_api" in b.get("note", "")
+            and "deepinfra.com/docs/openai_api" in t.get("note", "")
+            and br["model"] in prices["models"]
+        )
+        check(f"setup parity: DeepInfra {fam}", ok, f"bare={b.get('note')!r} tapeout={t.get('note')!r}")
+
+    for fam in ("gemini-4-carbon", "gemini-4-neon"):
+        b = json.loads((sdir / f"bare-{fam}.json").read_text())
+        t = json.loads((sdir / f"tapeout-{fam}.json").read_text())
+        br, tr = b["routes"][0], t["routes"][0]
+        ok = (
+            br["model"] == tr["model"] == b["routes"][1]["model"]
+            and br["reasoning"] == "HIGH" and tr["reasoning_effort"] == "high"
+            and b["max_usd"] == t["max_usd"] and b["limits"] == t["limits"]
+            and b.get("training_cutoff") == t.get("training_cutoff")
+            and b.get("provider_retains_inputs") == t.get("provider_retains_inputs")
+            and "Vertex" in t.get("note", "")
+        )
+        check(f"setup parity: {fam}", ok, f"tapeout={t}")
+
+    b_loc = json.loads((sdir / "bare-gpt-oss-20b-local.json").read_text())
+    t_loc = json.loads((sdir / "tapeout-gpt-oss-20b-local.json").read_text())
+    check("setup parity: gpt-oss-20b-local max_tokens and updated note",
+          b_loc["routes"][0]["max_output"] == t_loc["routes"][0].get("max_tokens") == 16000
+          and "cannot run until" not in b_loc.get("note", "")
+          and "cannot run until" not in t_loc.get("note", "")
+          and "gpu_host_trials.sh" in b_loc.get("note", "")
+          and "gpu_host_trials.sh" in t_loc.get("note", ""),
+          f"bare_max={b_loc['routes'][0].get('max_output')}, tapeout_max={t_loc['routes'][0].get('max_tokens')}")
+
+    b_op = json.loads((sdir / "bare-claude-opus-5-5.json").read_text())
+    t_op = json.loads((sdir / "tapeout-claude-opus-5-5.json").read_text())
+    check("setup parity: claude-opus-5-5",
+          b_op["routes"][0]["model"] == t_op["routes"][0]["model"] == "claude-opus-5-5"
+          and b_op["routes"][0]["reasoning"] == t_op["routes"][0]["reasoning_effort"] == "high"
+          and b_op.get("training_cutoff") == t_op.get("training_cutoff")
+          and b_op.get("provider_retains_inputs") == t_op.get("provider_retains_inputs"),
+          f"bare_ret={b_op.get('provider_retains_inputs')!r}, tapeout_ret={t_op.get('provider_retains_inputs')!r}")
+
+
+def main() -> int:
+    test_vertex_urls_auth_refresh_and_redaction()
+    test_classify_kinds()
+    test_anthropic_and_gemini_effort()
+    test_trial_restart_cost_and_no_double_grading()
+    test_tapeout_route_mid_trial_failure_and_env_scrubbing()
+    test_gpt_oss_script_safety()
+    test_setups_parity_caps_and_notes()
+    failed = [r for r in RESULTS if not r[1]]
+    print(f"\n{len(RESULTS) - len(failed)} of {len(RESULTS)} passed ({len(failed)} failed)")
+    return 1 if failed else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
