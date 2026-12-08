@@ -224,6 +224,9 @@ def _vertex_host(location: str) -> str:
     return f"{location}-aiplatform.googleapis.com"
 
 
+GEMINI_LOCAL_ID = "local-gemini-call-"   # an id made here for a call the server sent without one; never sent back
+
+
 class Gemini(Provider):
     def __post_init__(self):
         if self.reasoning is not None and self.reasoning not in GEMINI_EFFORT:
@@ -241,7 +244,8 @@ class Gemini(Provider):
             elif h["role"] == "assistant":
                 contents.append({"role": "model", "parts": h["raw"]})
             else:
-                contents.append({"role": "user", "parts": [{"functionResponse": {"name": r["name"], "id": r["id"], "response": {"output": r["output"]}}}
+                contents.append({"role": "user", "parts": [{"functionResponse": {"name": r["name"], **({"id": r["id"]} if not r["id"].startswith(GEMINI_LOCAL_ID) else {}),
+                                                                                  "response": {"output": r["output"]}}}
                                                            for r in h["results"]]})
         body = {"systemInstruction": {"parts": [{"text": system}]}, "contents": contents,
                 "tools": [{"functionDeclarations": [{"name": t.name, "description": t.description, "parameters": t.schema} for t in tools]}],
@@ -252,7 +256,7 @@ class Gemini(Provider):
         cand = (p.get("candidates") or [{}])[0]
         parts = (cand.get("content") or {}).get("parts") or []
         u = p.get("usageMetadata") or {}
-        calls = [ToolCall(pt["functionCall"].get("id") or f"g{i}", pt["functionCall"]["name"], pt["functionCall"].get("args") or {})
+        calls = [ToolCall(pt["functionCall"].get("id") or f"{GEMINI_LOCAL_ID}{i}", pt["functionCall"]["name"], pt["functionCall"].get("args") or {})
                  for i, pt in enumerate(parts) if "functionCall" in pt]
         return Turn(text="".join(pt.get("text", "") for pt in parts if not pt.get("thought") and "text" in pt), calls=calls,
                     usage=dict(input=u.get("promptTokenCount"), cached_input=u.get("cachedContentTokenCount"), cache_write=None,

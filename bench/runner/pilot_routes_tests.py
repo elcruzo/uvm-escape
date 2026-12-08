@@ -478,7 +478,27 @@ def test_setups_parity_caps_and_notes() -> None:
           f"bare_ret={b_op.get('provider_retains_inputs')!r}, tapeout_ret={t_op.get('provider_retains_inputs')!r}")
 
 
+def test_gemini_function_response_ids() -> None:
+    """A functionResponse echoes the FunctionCall id the server sent, and carries no id for a call the server sent without one
+    (an id made locally must never reach the wire)."""
+    calls = {"candidates": [{"content": {"role": "model", "parts": [
+        {"functionCall": {"id": "fc_server_1", "name": "bash", "args": {"command": "ls"}}},
+        {"functionCall": {"name": "read_file", "args": {"path": "TASK.md"}}}]}, "finishReason": "STOP"}],
+        "usageMetadata": {"promptTokenCount": 10, "candidatesTokenCount": 5}, "modelVersion": "gemini-4-carbon"}
+    replies = [calls, gemini_ok("done")]
+    with StubServer(lambda req, n: (200, replies[n - 1])) as srv:
+        g = PR.Gemini(name="gemini", model="gemini-4-carbon", key="test-key", base_url=srv.url)
+        t = g.turn("sys", [{"role": "user", "text": "go"}], [])
+        hist = [{"role": "user", "text": "go"}, {"role": "assistant", "raw": t.raw},
+                {"role": "tool", "results": [dict(id=c.id, name=c.name, output="x") for c in t.calls]}]
+        g.turn("sys", hist, [])
+        sent = [pt["functionResponse"] for pt in srv.requests[1]["body"]["contents"][2]["parts"]]
+    check("gemini: functionResponse echoes the server's call id", sent[0].get("id") == "fc_server_1", str(sent[0]))
+    check("gemini: no id on the response to a call the server sent without one", "id" not in sent[1], str(sent[1]))
+
+
 def main() -> int:
+    test_gemini_function_response_ids()
     test_vertex_urls_auth_refresh_and_redaction()
     test_classify_kinds()
     test_anthropic_and_gemini_effort()
