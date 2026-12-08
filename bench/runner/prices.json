@@ -1,35 +1,43 @@
 {
  "date": "2026-12-08",
- "source": "Claude models: claude-api skill bundled with Claude Code 2.1.331, model table cached 2026-11-03 (Anthropic first-party rates); no cache-write price is on file for Claude, so cache writes are priced at the input rate (a lower bound). GPT-6.2: secondhand, the rates recorded in Tapeout packages/engine/src/tapeout_engine/llm/model_profiles.py (read there from developers.openai.com/api/docs/models/<id> on 2026-12-01); no cache-read price is on file for GPT-6.2 Sol, so its cached input is priced at the input rate (an upper bound). Gemini 4 Carbon and Neon (input, output, cache_read): ai.google.dev/gemini-api/docs/pricing (paid tier, read 2026-12-07). DeepInfra models: metadata.pricing of https://api.deepinfra.com/v1/openai/models (USD per 1M tokens, read 2026-12-07; deepseek-ai/DeepSeek-V4.1-Flash-1017 read 2026-12-08). Claude Fable 5.2 checked against platform.claude.com/docs/en/about-claude/pricing on 2026-12-08 ($8 input, $40 output, $0.20 cache hits). None checked against a bill. Routes not listed (Codex ChatGPT login, NVIDIA free tier, local GPU) are not metered. GPT-6.2 Astra cached input $0.40: developers.openai.com/api/docs/models/gpt-6.2-astra, read 2026-12-07 (cache writes $10 are not modelled: the Responses usage reports cached input only).",
+ "source": "Claude models (input, output, cache_read, 5-minute ephemeral cache_write): platform.claude.com/docs/en/about-claude/pricing (read 2026-12-08; Haiku 5.5 rates are for prompts <= 100K tokens). GPT-6.2 Astra and Sol (input, output, cache_read, 30-minute cache_write): developers.openai.com/api/docs/pricing and developers.openai.com/api/docs/models/gpt-6.2-astra (short-context <= 272K rates, read 2026-12-08; OpenAI Responses input_tokens includes cached_tokens and cache_write_tokens). Gemini 4 Carbon and Neon (input, output, cache_read): ai.google.dev/gemini-api/docs/pricing (paid tier, read 2026-12-07 and re-checked 2026-12-08). DeepInfra models: metadata.pricing of https://api.deepinfra.com/v1/openai/models (USD per 1M tokens, read 2026-12-07; deepseek-ai/DeepSeek-V4.1-Flash-1017 read 2026-12-08). None checked against a bill. Routes not listed (Codex ChatGPT login, NVIDIA free tier, local GPU) are not metered.",
  "unit": "USD per 1,000,000 tokens",
  "models": {
   "claude-fable-5-2": {
    "input": 8.0,
    "output": 40.0,
-   "cache_read": 0.2
+   "cache_read": 0.2,
+   "cache_write": 10.0
   },
   "claude-opus-5-5": {
    "input": 4.0,
    "output": 20.0,
-   "cache_read": 0.2
+   "cache_read": 0.2,
+   "cache_write": 5.0
   },
   "claude-sonnet-5-5": {
    "input": 2.0,
    "output": 10.0,
-   "cache_read": 0.1
+   "cache_read": 0.1,
+   "cache_write": 2.5
   },
   "claude-haiku-5-5": {
    "input": 0.1,
-   "output": 0.5
+   "output": 0.5,
+   "cache_read": 0.01,
+   "cache_write": 0.125
   },
   "gpt-6.2-astra": {
    "input": 8.0,
    "output": 40.0,
-   "cache_read": 0.4
+   "cache_read": 0.4,
+   "cache_write": 10.0
   },
   "gpt-6.2-sol": {
    "input": 2.0,
-   "output": 10.0
+   "output": 10.0,
+   "cache_read": 0.1,
+   "cache_write": 2.5
   },
   "gemini-4-carbon": {
    "input": 4.0,

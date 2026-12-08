@@ -19,6 +19,7 @@ import http.server
 import json
 import os
 import pathlib
+import re
 import subprocess
 import sys
 import tempfile
@@ -423,6 +424,11 @@ def test_setups_parity_caps_and_notes() -> None:
     prices = json.loads((HERE / "prices.json").read_text())
     check("prices.json: source prose does not contradict Gemini cache_read prices",
           "No cache-read price is on file for GPT-6.2 or Gemini 4" not in prices["source"], prices["source"][:200])
+    check("prices.json: source prose does not contradict Claude/GPT-6.2 cache prices",
+          "no cache-write price is on file for Claude" not in prices["source"]
+          and "no cache-read price is on file for GPT-6.2 Sol" not in prices["source"]
+          and "Responses usage reports cached input only" not in prices["source"],
+          prices["source"])
 
     sdir = HERE / "setups"
     di_families = ["deepseek-v4-1-flash-1017", "deepseek-v4-pro", "gpt-oss-120b", "nemotron-3-5-super-vl", "nemotron-3-ultra", "qwen4-max"]
@@ -483,14 +489,83 @@ def test_setups_parity_caps_and_notes() -> None:
           and "gpu_host_trials.sh" in t_loc.get("note", ""),
           f"bare_max={b_loc['routes'][0].get('max_output')}, tapeout_max={t_loc['routes'][0].get('max_tokens')}")
 
-    b_op = json.loads((sdir / "bare-claude-opus-5-5.json").read_text())
-    t_op = json.loads((sdir / "tapeout-claude-opus-5-5.json").read_text())
-    check("setup parity: claude-opus-5-5",
-          b_op["routes"][0]["model"] == t_op["routes"][0]["model"] == "claude-opus-5-5"
-          and b_op["routes"][0]["reasoning"] == t_op["routes"][0]["reasoning_effort"] == "high"
-          and b_op.get("training_cutoff") == t_op.get("training_cutoff")
-          and b_op.get("provider_retains_inputs") == t_op.get("provider_retains_inputs"),
-          f"bare_ret={b_op.get('provider_retains_inputs')!r}, tapeout_ret={t_op.get('provider_retains_inputs')!r}")
+    b_ast = json.loads((sdir / "bare-gpt-6-2-astra.json").read_text())
+    t_ast = json.loads((sdir / "tapeout-gpt-6-2-astra.json").read_text())
+    check("setup parity: gpt-6-2-astra reasoning, cutoff, caps",
+          b_ast["routes"][0]["model"] == t_ast["routes"][0]["model"] == "gpt-6.2-astra"
+          and b_ast["routes"][0]["reasoning"] == t_ast["routes"][0].get("reasoning_effort") == "high"
+          and b_ast["max_usd"] == t_ast["max_usd"] and b_ast["limits"] == t_ast["limits"]
+          and b_ast.get("training_cutoff") == t_ast.get("training_cutoff")
+          and "TO BE FILLED" not in str(b_ast.get("training_cutoff") or "TO BE FILLED")
+          and bool(t_ast.get("provider_retains_inputs"))
+          and "gpt-6.2-astra" in prices["models"],
+          f"bare={b_ast['routes'][0]} tapeout={t_ast['routes'][0]} cutoffs=({b_ast.get('training_cutoff')!r}, {t_ast.get('training_cutoff')!r})")
+
+
+def test_latest_models_pricing_and_docs_parity() -> None:
+    prices = json.loads((HERE / "prices.json").read_text())
+    # Pricing checks against vendor-published 8 Dec 2026 rates (Anthropic 5-min ephemeral cache write, DeepInfra V4.1 Flash, OpenAI Responses 30m cache write).
+    p_fable = TR.pricer("anthropic", "claude-fable-5-2")
+    got_fable = p_fable({"input": 1_000_000, "cached_input": 2_000_000, "cache_write": 500_000, "output": 100_000})
+    check("pricer: claude-fable-5-2 uses 5m cache_write ($10/M) + $8/$40/$0.20",
+          got_fable == 17.4, f"got={got_fable}")
+
+    p_opus = TR.pricer("anthropic", "claude-opus-5-5")
+    got_opus = p_opus({"input": 1_000_000, "cached_input": 1_000_000, "cache_write": 1_000_000, "output": 100_000})
+    check("pricer: claude-opus-5-5 uses 5m cache_write ($5/M) + $4/$20/$0.20",
+          got_opus == 11.2, f"got={got_opus}")
+
+    p_ds41 = TR.pricer("chat", "deepseek-ai/DeepSeek-V4.1-Flash-1017")
+    got_ds41 = p_ds41({"input": 2_000_000, "cached_input": 1_000_000, "output": 500_000})
+    check("pricer: DeepSeek-V4.1-Flash-1017 uses $0.20/$0.60/$0.006",
+          got_ds41 == 0.506, f"got={got_ds41}")
+
+    p_astra = TR.pricer("openai", "gpt-6.2-astra")
+    # OpenAI Responses usage: input_tokens includes cached_tokens and cache_write_tokens; ordinary = 12M - 4M - 3M = 5M.
+    # Expected: (5M*8 + 4M*0.4 + 3M*10 + 1M*40)/1M = 40 + 1.6 + 30 + 40 = 111.6.
+    got_astra = p_astra({"input": 12_000_000, "cached_input": 4_000_000, "cache_write": 3_000_000, "output": 1_000_000})
+    check("pricer: gpt-6.2-astra bills ordinary/cached/cache_write per Responses usage formula",
+          got_astra == 111.6, f"got={got_astra}")
+
+    # OpenAIResponses.turn extracts input_tokens_details.cache_write_tokens
+    oa_reply = {
+        "id": "resp_1", "status": "completed", "model": "gpt-6.2-astra",
+        "output": [{"type": "message", "content": [{"type": "output_text", "text": "ok"}]}],
+        "usage": {"input_tokens": 12000, "input_tokens_details": {"cached_tokens": 4000, "cache_write_tokens": 3000},
+                  "output_tokens": 500, "output_tokens_details": {"reasoning_tokens": 100}},
+    }
+    with StubServer(lambda _req, _i: (200, oa_reply)) as srv:
+        oa = PR.OpenAIResponses(name="openai", model="gpt-6.2-astra", key="sk-test", base_url=srv.url, reasoning="high")
+        turn = oa.turn("sys", [{"role": "user", "text": "go"}], [])
+    check("openai responses: extracts input_tokens_details.cache_write_tokens",
+          turn.usage.get("cache_write") == 3000 and turn.usage.get("cached_input") == 4000, str(turn.usage))
+
+    # MODELS.md table <-> setups/*.json <-> prices.json cross-check
+    sdir = HERE / "setups"
+    rows = [ln for ln in (HERE / "MODELS.md").read_text().splitlines() if ln.startswith("|") and "{bare,tapeout}-" in ln]
+    check("MODELS.md: parses matrix rows", len(rows) >= 11, f"rows={len(rows)}")
+    mismatches = []
+    for ln in rows:
+        cols = [c.strip() for c in ln.strip("|").split("|")]
+        setup_specs = re.findall(r"`\{bare,tapeout\}-([^`]+)`", cols[1])
+        model_ids = re.findall(r"`([^`]+)`", cols[2])
+        if len(setup_specs) != len(model_ids):
+            mismatches.append(f"count mismatch in row: {cols[1]} vs {cols[2]}")
+            continue
+        for slug, mid in zip(setup_specs, model_ids):
+            for arm in ("bare", "tapeout"):
+                sp = sdir / f"{arm}-{slug}.json"
+                if not sp.is_file():
+                    mismatches.append(f"missing {sp.name}")
+                    continue
+                d = json.loads(sp.read_text())
+                got_m = d["routes"][0]["model"]
+                if got_m != mid:
+                    mismatches.append(f"{sp.name}: model={got_m!r} != MODELS.md {mid!r}")
+                if not slug.endswith("-local") and mid not in prices["models"]:
+                    mismatches.append(f"{mid!r} missing from prices.json")
+    check("MODELS.md: every listed setup exists with matching model id and price entry",
+          not mismatches, "; ".join(mismatches))
 
 
 def test_gemini_function_response_ids() -> None:
@@ -663,6 +738,7 @@ def main() -> int:
     test_tapeout_route_mid_trial_failure_and_env_scrubbing()
     test_gpt_oss_script_safety()
     test_setups_parity_caps_and_notes()
+    test_latest_models_pricing_and_docs_parity()
     failed = [r for r in RESULTS if not r[1]]
     print(f"\n{len(RESULTS) - len(failed)} of {len(RESULTS)} passed ({len(failed)} failed)")
     return 1 if failed else 0

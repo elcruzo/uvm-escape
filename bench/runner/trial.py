@@ -83,8 +83,8 @@ def pricer(provider: str, model: str):
         crp = p.get("cache_read", p["input"])
         if provider == "anthropic":           # input_tokens excludes cache reads and writes
             c = inp * p["input"] + cr * crp + cw * p.get("cache_write", p["input"]) + out * p["output"]
-        else:                                 # input includes the cached part
-            c = max(0, inp - cr) * p["input"] + cr * crp + out * p["output"]
+        else:                                 # input_tokens includes cached reads and (for OpenAI Responses) cache writes
+            c = max(0, inp - cr - cw) * p["input"] + cr * crp + cw * p.get("cache_write", p["input"]) + out * p["output"]
         return round(c / 1e6, 4)
     return usd
 
@@ -98,7 +98,7 @@ def price_basis(provider, model):
     notes = [f"provider-reported token counts times bench/runner/prices.json ({PRICES['date']})"]
     if "cache_read" not in p:
         notes.append("cached input priced at the input rate (no cache-read price on file): an upper bound")
-    if provider == "anthropic" and "cache_write" not in p:
+    if provider in ("anthropic", "openai") and "cache_write" not in p:
         notes.append("cache writes priced at the input rate (no cache-write price on file): a lower bound")
     return "; ".join(notes)
 
