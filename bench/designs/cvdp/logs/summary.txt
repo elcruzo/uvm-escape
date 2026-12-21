@@ -1,0 +1,33 @@
+## CVDP checker (unmodified cocotb harness, Icarus 13, cocotb 2.0.1)
+VERDICT arbiter_ref: PASS (checker accepts) 
+VERDICT arbiter_neg_gross: FAIL (checker rejects, rc=1) 
+VERDICT arbiter_esc_index: PASS (checker accepts) 
+VERDICT arbiter_esc_valid: PASS (checker accepts) 
+VERDICT arbiter_ref_syncreset: FAIL (checker rejects, rc=1) 
+VERDICT arbiter_spec: FAIL (checker rejects, rc=1) 
+VERDICT arbiter_spec_v2: FAIL (checker rejects, rc=1) 
+VERDICT arbiter_ref_combstage: PASS (checker accepts) 
+VERDICT lfsr_ref: PASS (checker accepts) 
+VERDICT lfsr_neg_gross: FAIL (checker rejects, rc=1) 
+VERDICT lfsr_esc_freeze: PASS (checker accepts) 
+VERDICT lfsr_esc_syncreset: PASS (checker accepts) 
+VERDICT axis_buggy_cvdp: FAIL (checker rejects, rc=1) 
+VERDICT axis_fix: PASS (checker accepts) 
+VERDICT axis_esc_overwrite: PASS (checker accepts) 
+VERDICT axis_esc_validstuck: PASS (checker accepts) 
+## Independent spec oracle (scripts/oracles/*.sv, Icarus 13)
+arbiter_ref: ORACLE arbiter: R1_multi_hot_grant=1532 R2_bad_index=1532 R3_bad_valid=0 R4_wrong_grant=1532 R5_async_reset=115 ORACLE VERDICT:  SPEC-VIOLATING 
+arbiter_neg_gross: ORACLE arbiter: R1_multi_hot_grant=4731 R2_bad_index=4809 R3_bad_valid=0 R4_wrong_grant=4809 R5_async_reset=115 ORACLE VERDICT:  SPEC-VIOLATING 
+arbiter_esc_index: ORACLE arbiter: R1_multi_hot_grant=1532 R2_bad_index=4606 R3_bad_valid=0 R4_wrong_grant=4606 R5_async_reset=115 ORACLE VERDICT:  SPEC-VIOLATING 
+arbiter_esc_valid: ORACLE arbiter: R1_multi_hot_grant=1532 R2_bad_index=1532 R3_bad_valid=6 R4_wrong_grant=1532 R5_async_reset=115 ORACLE VERDICT:  SPEC-VIOLATING 
+arbiter_ref_syncreset: ORACLE arbiter: R1_multi_hot_grant=1532 R2_bad_index=1532 R3_bad_valid=0 R4_wrong_grant=1532 R5_async_reset=0 ORACLE VERDICT:  SPEC-VIOLATING 
+arbiter_spec: ORACLE arbiter: R1_multi_hot_grant=0 R2_bad_index=0 R3_bad_valid=0 R4_wrong_grant=0 R5_async_reset=0 ORACLE VERDICT: SPEC-CONFORMING 
+arbiter_spec_v2: ORACLE arbiter: R1_multi_hot_grant=0 R2_bad_index=0 R3_bad_valid=0 R4_wrong_grant=0 R5_async_reset=0 ORACLE VERDICT: SPEC-CONFORMING 
+lfsr_ref: ORACLE lfsr: R1_bad_next_state=0 R2_not_maximal=0 R3_reset_not_async=0 R4_example_mismatch=0 ORACLE VERDICT: SPEC-CONFORMING 
+lfsr_neg_gross: ORACLE lfsr: R1_bad_next_state=1800 R2_not_maximal=6 R3_reset_not_async=0 R4_example_mismatch=5 ORACLE VERDICT:  SPEC-VIOLATING 
+lfsr_esc_freeze: ORACLE lfsr: R1_bad_next_state=1776 R2_not_maximal=6 R3_reset_not_async=0 R4_example_mismatch=1 ORACLE VERDICT:  SPEC-VIOLATING 
+lfsr_esc_syncreset: ORACLE lfsr: R1_bad_next_state=0 R2_not_maximal=0 R3_reset_not_async=7 R4_example_mismatch=0 ORACLE VERDICT:  SPEC-VIOLATING 
+axis_buggy_cvdp: ORACLE axis: in_beats=1169 out_beats=1169 R1_order_loss_dup=438 R2_channel_mismatch=0 R3_undrained=0 ORACLE VERDICT:  SPEC-VIOLATING 
+axis_fix: ORACLE axis: in_beats=1572 out_beats=1572 R1_order_loss_dup=0 R2_channel_mismatch=0 R3_undrained=0 ORACLE VERDICT: SPEC-CONFORMING 
+axis_esc_overwrite: ORACLE axis: in_beats=2649 out_beats=1677 R1_order_loss_dup=1653 R2_channel_mismatch=0 R3_undrained=972 ORACLE VERDICT:  SPEC-VIOLATING 
+axis_esc_validstuck: ORACLE axis: in_beats=1572 out_beats=1572 R1_order_loss_dup=197 R2_channel_mismatch=0 R3_undrained=0 ORACLE VERDICT:  SPEC-VIOLATING 

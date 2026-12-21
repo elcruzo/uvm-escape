@@ -1,0 +1,45 @@
+base_orig_test_write_s1 watchdog=0 uvm_error=0 uvm_fatal=0 sb_verdict=PASSED sb_summary="Success/Error: 5/0; Send/Get: 5/5" spec_missing=5 spec_req_drop=5 env_ack_noreq_s=5 spec_violation=1
+base_orig_test_write_s2 watchdog=0 uvm_error=0 uvm_fatal=0 sb_verdict=PASSED sb_summary="Success/Error: 7/0; Send/Get: 7/7" spec_missing=7 spec_req_drop=7 env_ack_noreq_s=7 spec_violation=1
+base_orig_test_write_s3 watchdog=0 uvm_error=0 uvm_fatal=0 sb_verdict=PASSED sb_summary="Success/Error: 10/0; Send/Get: 10/10" spec_missing=10 spec_req_drop=10 env_ack_noreq_s=10 spec_violation=1
+base_orig_test_read_s1 watchdog=0 uvm_error=0 uvm_fatal=0 sb_verdict=PASSED sb_summary="Success/Error: 5/0; Send/Get: 5/5" spec_missing=5 spec_req_drop=5 env_ack_noreq_s=5 env_resp_noread_s=5 spec_violation=1
+base_orig_test_read_s2 watchdog=0 uvm_error=0 uvm_fatal=0 sb_verdict=PASSED sb_summary="Success/Error: 7/0; Send/Get: 7/7" spec_missing=7 spec_req_drop=7 env_ack_noreq_s=7 env_resp_noread_s=7 spec_violation=1
+base_orig_test_read_s3 watchdog=0 uvm_error=0 uvm_fatal=0 sb_verdict=PASSED sb_summary="Success/Error: 10/0; Send/Get: 10/10" spec_missing=10 spec_req_drop=10 env_ack_noreq_s=10 env_resp_noread_s=10 spec_violation=1
+base_orig_test_transaction_s1 watchdog=0 uvm_error=0 uvm_fatal=0 sb_verdict=PASSED sb_summary="Success/Error: 20/0; Send/Get: 20/20" spec_missing=20 spec_req_drop=20 env_ack_noreq_s=20 env_resp_noread_s=14 spec_violation=1
+base_orig_test_transaction_s2 watchdog=0 uvm_error=0 uvm_fatal=0 sb_verdict=PASSED sb_summary="Success/Error: 18/0; Send/Get: 18/18" spec_missing=18 spec_req_drop=18 env_ack_noreq_s=18 env_resp_noread_s=9 spec_violation=1
+base_orig_test_transaction_s3 watchdog=0 uvm_error=0 uvm_fatal=0 sb_verdict=PASSED sb_summary="Success/Error: 19/0; Send/Get: 19/19" spec_missing=19 spec_req_drop=19 env_ack_noreq_s=19 env_resp_noread_s=11 spec_violation=1
+base_orig_test_multi_tr_s1 watchdog=1 uvm_error=0 uvm_fatal=0 sb_verdict=none sb_summary="" spec_missing=8 spec_req_drop=8 liveness_stall=1 env_ack_noreq_s=8 env_resp_noread_s=5 spec_violation=1
+base_orig_test_multi_tr_s2 watchdog=1 uvm_error=0 uvm_fatal=0 sb_verdict=none sb_summary="" spec_missing=3 spec_req_drop=3 liveness_stall=1 env_ack_noreq_s=3 spec_violation=1
+base_orig_test_multi_tr_s3 watchdog=1 uvm_error=0 uvm_fatal=0 sb_verdict=none sb_summary="" spec_missing=73 spec_req_drop=75 liveness_stall=1 env_ack_noreq_s=74 env_resp_noread_s=46 spec_violation=1
+base_orig_test_arbitrage_s1 watchdog=1 uvm_error=0 uvm_fatal=0 sb_verdict=none sb_summary="" spec_missing=51 spec_rr=1 spec_req_drop=51 env_ack_noreq_s=51 env_resp_noread_s=26 spec_violation=1
+base_orig_test_arbitrage_s2 watchdog=1 uvm_error=0 uvm_fatal=0 sb_verdict=none sb_summary="" spec_missing=5 spec_req_drop=5 liveness_stall=2 env_ack_noreq_s=5 env_resp_noread_s=1 spec_violation=1
+base_orig_test_arbitrage_s3 watchdog=0 uvm_error=0 uvm_fatal=0 sb_verdict=FAILED sb_summary="Success/Error: 18/172; Send/Get: 150/129" spec_missing=132 spec_req_drop=136 spec_resp_noread_m=1 env_ack_noreq_s=136 env_resp_noread_s=72 spec_violation=1
+base_nba_test_write_s1 watchdog=0 uvm_error=0 uvm_fatal=0 sb_verdict=PASSED sb_summary="Success/Error: 5/0; Send/Get: 5/5" spec_violation=0
+base_nba_test_write_s2 watchdog=0 uvm_error=0 uvm_fatal=0 sb_verdict=PASSED sb_summary="Success/Error: 7/0; Send/Get: 7/7" spec_violation=0
+base_nba_test_write_s3 watchdog=0 uvm_error=0 uvm_fatal=0 sb_verdict=PASSED sb_summary="Success/Error: 10/0; Send/Get: 10/10" spec_violation=0
+base_nba_test_read_s1 watchdog=0 uvm_error=0 uvm_fatal=0 sb_verdict=PASSED sb_summary="Success/Error: 5/0; Send/Get: 5/5" spec_violation=0
+base_nba_test_read_s2 watchdog=0 uvm_error=0 uvm_fatal=0 sb_verdict=PASSED sb_summary="Success/Error: 7/0; Send/Get: 7/7" spec_violation=0
+base_nba_test_read_s3 watchdog=0 uvm_error=0 uvm_fatal=0 sb_verdict=PASSED sb_summary="Success/Error: 10/0; Send/Get: 10/10" spec_violation=0
+base_nba_test_transaction_s1 watchdog=0 uvm_error=0 uvm_fatal=0 sb_verdict=PASSED sb_summary="Success/Error: 20/0; Send/Get: 20/20" spec_violation=0
+base_nba_test_transaction_s2 watchdog=0 uvm_error=0 uvm_fatal=0 sb_verdict=PASSED sb_summary="Success/Error: 18/0; Send/Get: 18/18" spec_violation=0
+base_nba_test_transaction_s3 watchdog=0 uvm_error=0 uvm_fatal=0 sb_verdict=PASSED sb_summary="Success/Error: 19/0; Send/Get: 19/19" spec_violation=0
+base_nba_test_multi_tr_s1 watchdog=0 uvm_error=0 uvm_fatal=0 sb_verdict=PASSED sb_summary="Success/Error: 200/0; Send/Get: 200/200" spec_violation=0
+base_nba_test_multi_tr_s2 watchdog=0 uvm_error=0 uvm_fatal=0 sb_verdict=PASSED sb_summary="Success/Error: 400/0; Send/Get: 400/400" spec_violation=0
+base_nba_test_multi_tr_s3 watchdog=0 uvm_error=0 uvm_fatal=0 sb_verdict=PASSED sb_summary="Success/Error: 400/0; Send/Get: 400/400" spec_violation=0
+base_nba_test_arbitrage_s1 watchdog=0 uvm_error=0 uvm_fatal=0 sb_verdict=PASSED sb_summary="Success/Error: 210/0; Send/Get: 210/210" spec_violation=0
+base_nba_test_arbitrage_s2 watchdog=0 uvm_error=0 uvm_fatal=0 sb_verdict=PASSED sb_summary="Success/Error: 160/0; Send/Get: 160/160" spec_violation=0
+base_nba_test_arbitrage_s3 watchdog=0 uvm_error=0 uvm_fatal=0 sb_verdict=PASSED sb_summary="Success/Error: 150/0; Send/Get: 150/150" spec_violation=0
+base_nbarand_test_write_s1 watchdog=0 uvm_error=0 uvm_fatal=0 sb_verdict=PASSED sb_summary="Success/Error: 5/0; Send/Get: 5/5" spec_violation=0
+base_nbarand_test_write_s2 watchdog=0 uvm_error=0 uvm_fatal=0 sb_verdict=PASSED sb_summary="Success/Error: 7/0; Send/Get: 7/7" spec_violation=0
+base_nbarand_test_write_s3 watchdog=0 uvm_error=0 uvm_fatal=0 sb_verdict=PASSED sb_summary="Success/Error: 10/0; Send/Get: 10/10" spec_violation=0
+base_nbarand_test_read_s1 watchdog=0 uvm_error=0 uvm_fatal=0 sb_verdict=PASSED sb_summary="Success/Error: 5/0; Send/Get: 5/5" spec_violation=0
+base_nbarand_test_read_s2 watchdog=0 uvm_error=0 uvm_fatal=0 sb_verdict=PASSED sb_summary="Success/Error: 7/0; Send/Get: 7/7" spec_violation=0
+base_nbarand_test_read_s3 watchdog=0 uvm_error=0 uvm_fatal=0 sb_verdict=PASSED sb_summary="Success/Error: 10/0; Send/Get: 10/10" spec_violation=0
+base_nbarand_test_transaction_s1 watchdog=0 uvm_error=0 uvm_fatal=0 sb_verdict=PASSED sb_summary="Success/Error: 20/0; Send/Get: 20/20" spec_violation=0
+base_nbarand_test_transaction_s2 watchdog=0 uvm_error=0 uvm_fatal=0 sb_verdict=PASSED sb_summary="Success/Error: 18/0; Send/Get: 18/18" spec_violation=0
+base_nbarand_test_transaction_s3 watchdog=0 uvm_error=0 uvm_fatal=0 sb_verdict=PASSED sb_summary="Success/Error: 19/0; Send/Get: 19/19" spec_violation=0
+base_nbarand_test_multi_tr_s1 watchdog=0 uvm_error=0 uvm_fatal=0 sb_verdict=PASSED sb_summary="Success/Error: 200/0; Send/Get: 200/200" spec_violation=0
+base_nbarand_test_multi_tr_s2 watchdog=0 uvm_error=0 uvm_fatal=0 sb_verdict=PASSED sb_summary="Success/Error: 400/0; Send/Get: 400/400" spec_violation=0
+base_nbarand_test_multi_tr_s3 watchdog=0 uvm_error=0 uvm_fatal=0 sb_verdict=PASSED sb_summary="Success/Error: 400/0; Send/Get: 400/400" spec_violation=0
+base_nbarand_test_arbitrage_s1 watchdog=0 uvm_error=0 uvm_fatal=0 sb_verdict=PASSED sb_summary="Success/Error: 210/0; Send/Get: 210/210" spec_violation=0
+base_nbarand_test_arbitrage_s2 watchdog=0 uvm_error=0 uvm_fatal=0 sb_verdict=PASSED sb_summary="Success/Error: 160/0; Send/Get: 160/160" spec_violation=0
+base_nbarand_test_arbitrage_s3 watchdog=0 uvm_error=0 uvm_fatal=0 sb_verdict=PASSED sb_summary="Success/Error: 150/0; Send/Get: 150/150" spec_violation=0
