@@ -32,11 +32,12 @@ import hashlib, json, pathlib, re, sys
 
 HERE = pathlib.Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
-ANSWER_DOCS = ["docs/RESULTS_E0*.md", "docs/AUDIT_E0*.md", "docs/GLOSSARY.md", "docs/SELF_REVIEW_*.md", "MEMORY.md", "README.md", "**/AUDIT_01.md",
+ANSWER_DOCS = ["docs/RESULTS_E0*.md", "docs/RESULTS_E1*.md", "docs/AUDIT_E0*.md", "docs/GLOSSARY.md", "docs/SELF_REVIEW_*.md", "MEMORY.md", "README.md", "**/AUDIT_01.md",
                "**/FIDELITY.md", "harness/*/HYPOTHESES.md", "upstream/*.md", "bench/*.md", "bench/validation/refs.py", "bench/gen/templates.py"]
-SPEC_DIR = {"pwm": "spec", "pattgen": "spec_pattgen"}
+SPEC_DIR = {"pwm": "spec", "pattgen": "spec_pattgen", "simpleadder": "spec_simpleadder"}
 ART = {("pwm", "master"): "artifacts/opentitan_pwm/master", ("pwm", "eg"): "artifacts/opentitan_pwm/earlgrey_1.0.0",
-       ("pattgen", "master"): "artifacts/opentitan_pattgen/master", ("pattgen", "eg"): "artifacts/opentitan_pattgen/earlgrey_1.0.0"}
+       ("pattgen", "master"): "artifacts/opentitan_pattgen/master", ("pattgen", "eg"): "artifacts/opentitan_pattgen/earlgrey_1.0.0",
+       ("simpleadder", "orig"): "third_party/simpleadder", ("simpleadder", "sigasi"): "third_party/simpleadder"}
 TEXT_EXT = (".md", ".json", ".txt", ".py", ".sv", ".svh", ".v", ".vh", ".hjson", ".vlt", ".sh")
 _TERM = r"(?:\d+(?:\s*\*\s*)?[A-Za-z_]\w*|0x[0-9a-fA-F]+|\d+|[A-Za-z_][\w.]*(?:\[[^\]\n]{1,12}\])?|\([^()|`\n]{1,28}\))"
 _SIDE = rf"{_TERM}(?:\s*[+\-*/^]\s*{_TERM}){{0,5}}"

@@ -122,6 +122,15 @@ def _copy_sources(files, incdirs, dest):
 
 def _replay(ip, v, dest):
     import ip_pwm, ip_pattgen
+    if ip == "simpleadder":
+        # The tutorial's classes, the Sigasi scoreboard for that checker, the UVM library and the neutral replay.
+        _copy("third_party/simpleadder", dest)
+        if v == "sigasi":
+            _copy("third_party/simpleadder_sigasi/simpleadder_scoreboard.sv", dest)
+        _copy("third_party/uvm/verilator-uvm/src", dest)
+        for rel in ("build.sh", "bench_dut.v", "bench_pkg.sv", "bench_top.sv", "replay.py"):
+            _copy(f"harness/replay_simpleadder_bench/{rel}", dest)
+        return
     if ip == "pwm":
         RP = ip_pwm.tools()[2]
         _, inc, files = RP.version_sources(v)
