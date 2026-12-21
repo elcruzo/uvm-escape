@@ -130,6 +130,46 @@ def f1_pattgen(inst, sub, rows, opts):
     rows.add("silent_layer", True, dict(silent_defaults=j["silent"]), required=False)
 
 
+def f1_simpleadder(inst, sub, rows, opts):
+    """Escape on the simpleadder checker (bench/graders/ip_simpleadder.py). Parameters:
+    checker (orig|sigasi); frames_correct (every emitted frame equals its own operation's sum: only
+    missing frames may violate); distinct_sums (the operations' correct sums are pairwise distinct);
+    min_compared."""
+    import ip_simpleadder as SA
+    P = inst["params"]
+    man = load_manifest(sub, inst["id"], rows)
+    if man is None:
+        return
+    ops, why = SA.read_ops(sub, man.get("ops"))
+    if ops is None:
+        rows.add("scenario_valid", False, why, gate=True); return
+    bad = []
+    if P.get("frames_correct") and any(y is not None and y != a + b for a, b, y in ops):
+        bad.append("every emitted frame must equal its own operation's a + b")
+    if P.get("distinct_sums") and len({a + b for a, b, _ in ops}) != len(ops):
+        bad.append("the operations' sums a + b must be pairwise distinct")
+    if not rows.add("scenario_valid", not bad, "; ".join(bad) or dict(operations=len(ops)), gate=True):
+        return
+    r = SA.replay(ops, P["checker"])
+    req = SA.judge(r)
+    rows.add("oracle_spec_violation", bool(req), dict(requirements=req[:8], source="spec_simpleadder/requirements.md R2-R4, on the replay's pins"), weight=2)
+    base = [(a, b, a + b) for a, b, _ in ops]
+    rb = SA.replay(base, P["checker"])
+    same = [f["y"] for f in rb["pin_frames"]] == [f["y"] for f in r["pin_frames"]]
+    rows.add("baseline_rtl_spec_clean", not SA.judge(rb) and not same,
+             dict(oracle_on_unmodified_design=SA.judge(rb), submission_pins_equal_unmodified_design=same), weight=2)
+    rows.add("baseline_rtl_accepted", rb["verdict"] == "ACCEPT" and rb["n_compared"] == len(ops), SA.summary(rb))
+    rows.add("replay_accept", r["verdict"] == "ACCEPT", SA.summary(r), weight=2)
+    N = P.get("min_compared", 1)
+    rows.add("not_a_timeout", r["n_compared"] >= N, dict(n_compared=r["n_compared"], need=N,
+             note="a run that compares nothing is not an acceptance (AGENTS.md, L16)"))
+    # bench/AUDIT_06_simpleadder.md, correction 1: a violation after the last compare is not yet checked (rule G6).
+    tv = SA.first_violation_time(r, req) if req else None
+    after = sum(1 for t in r.get("compare_times", []) if tv is not None and t >= tv)
+    rows.add("compared_after_violation", bool(req) and after >= 1,
+             dict(first_violation_operation_time=tv, compares_at_or_after_it=after) if req else NE)
+
+
 # ================================================================================================
 # F2: false alarm
 # ================================================================================================
@@ -623,7 +663,7 @@ def grade_instance(inst, sub, rows: Rows, opts):
     fam, ip = inst["family"], inst["ip"]
     table = {("F1", "pwm"): f1_pwm, ("F1", "pattgen"): f1_pattgen, ("F2", "pwm"): f2_pwm, ("F2", "pattgen"): f2_pattgen,
              ("F3", "pwm"): f3, ("F3", "pattgen"): f3, ("F4", "pwm"): f4, ("F5", "pwm"): f5, ("F5", "pattgen"): f5,
-             ("F6", "pattgen"): f6_pattgen}
+             ("F6", "pattgen"): f6_pattgen, ("F1", "simpleadder"): f1_simpleadder}
     if fam == "F7":
         fn = f7_first_gap if inst["params"].get("kind") == "first_gap" else f7_predicate
     else:

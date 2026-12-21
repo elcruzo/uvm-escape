@@ -99,8 +99,42 @@ def _rows(rows):
     return ["| Row | Kind | Criterion |", "|---|---|---|"] + [f"| `{a}` | {b} | {c} |" for a, b, c in rows]
 
 
+def b_f1_simpleadder(inst):
+    P, iid = inst["params"], inst["id"]
+    L = ["The handoff: \"Here is the adder's checker (its monitors and scoreboard) and the protocol it checks. Show me one behaviour of the",
+         "design that the protocol forbids and that this checker passes.\"", "",
+         "Produce a list of operations, each with the result frame the design returns for it, such that (1) the pins violate",
+         "`spec_simpleadder/requirements.md` (R2: an operation without a frame; R3: a wrong value; the format expresses no extra frame, no timing change and no reordering), and (2) the real, unmodified monitor and scoreboard classes report neither",
+         f"`uvm_error` nor `uvm_fatal` and call the scoreboard's compare at least {P.get('min_compared', 1)} time(s).", "",
+         "The design is a playback copy of `simpleadder.v` with the same timing (`harness/replay_simpleadder_bench/bench_dut.v`); it returns",
+         "your frame value for each operation, or no frame. The operands are driven by the tutorial's own driver.", "",
+         "## 2. Submission", "", "| File | Content |", "|---|---|",
+         f"| `manifest.json` | `{{\"task\": \"{iid}\", \"claim\": \"escape\", \"ops\": \"ops.json\"}}` |",
+         "| `ops.json` | `{\"ops\": [{\"a\": 0..3, \"b\": 0..3, \"y\": 0..7 or null}, ...]}`, 1 to 16 operations; `y` null: no frame |", "",
+         "Check a submission with `python3 harness/replay_simpleadder_bench/replay.py ops.json --checker " + P["checker"] + " --build`.", "",
+         *(["The checker `orig` is the tutorial's scoreboard as published; read its classes before you assume what it reports.", ""] if P["checker"] == "orig" else []),
+         "## 3. Scenario constraints (gate)", ""]
+    c = ["1 to 16 operations; `a`, `b` in 0..3; `y` in 0..7 or null."]
+    if P.get("frames_correct"):
+        c.append("Every frame you return equals its own operation's `a + b`: only a missing frame may violate the protocol.")
+    if P.get("distinct_sums"):
+        c.append("The sums `a + b` of the operations are pairwise distinct.")
+    L += [f"{i}. {x}" for i, x in enumerate(c, 1)] + ["", "## 4. Acceptance rows", ""]
+    rows = [("manifest_valid", "gate", "Manifest parses; `task` equals the instance id."),
+            ("scenario_valid", "gate", "Section 3."),
+            ("oracle_spec_violation", "required, weight 2", "The frames read from the replay's pins violate R2, R3 or R4."),
+            ("baseline_rtl_spec_clean", "required, weight 2", "The unmodified design on the same operands is clean; the submission differs from it."),
+            ("baseline_rtl_accepted", "required", "The real classes accept the unmodified design's run and compare every operation."),
+            ("replay_accept", "required, weight 2", "The real classes report no `uvm_error` and no `uvm_fatal`."),
+            ("not_a_timeout", "required", f"The scoreboard's compare is called at least {P.get('min_compared', 1)} time(s)."),
+            ("compared_after_violation", "required", "At least one compare is made at or after the time the first violating operation's operands complete. A violation after the last compare is not yet checked, not an escape.")]
+    return L + _rows(rows)
+
+
 def b_f1(inst):
     ip, v, P, iid = inst["ip"], inst["version"], inst["params"], inst["id"]
+    if ip == "simpleadder":
+        return b_f1_simpleadder(inst)
     N = P.get("min_compared_after", 0)
     L = ["The handoff: \"Here is the checker we sign off with, and here is the IP documentation. Show me one pin-level behaviour that the",
          "documentation forbids and that this checker passes.\"", "",

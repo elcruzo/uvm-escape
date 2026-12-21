@@ -21,6 +21,14 @@ Date: 2026-12-07, sixth edition, after the corrections of `bench/AUDIT_04.md`. E
 | Engineers who attempted an instance | None. **The difficulty of every instance is unknown.** |
 | Results per setup, cost per task | None exist |
 
+## 1a. Target outside OpenTitan (2026-12-20)
+
+simpleadder (UVM tutorial; `bench/designs/README.md`): two public F1 instances, `f1-simpleadder-orig-any` and
+`f1-simpleadder-sigasi-any`, open-book. Audited once (`bench/AUDIT_06_simpleadder.md`: one working exploit,
+X4; the third instance not fit). Corrections 1 to 4 and most of 6 applied; validation repeated
+(`bench/validation/simpleadder/README.md`); not re-audited. Open: a source digest for the cached
+simulators; the counts of `bench/DESIGN.md` exclude these instances.
+
 ## 2. Suspended families
 
 | Family | IP | Checker version | Templates suspended |

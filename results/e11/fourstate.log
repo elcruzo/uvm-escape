@@ -1,0 +1,4 @@
+FOURSTATE pins=x1z captured_bit=010 captured_logic=x1z expected=010
+FOURSTATE bit_compare_equal=1 (original ==) logic_compare_==:x logic_compare_===:0
+DUT_X cycles_with_x_or_z_on_outputs=0
+dut_x.sv:15: $finish called at 1040 (1s)

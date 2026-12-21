@@ -1,0 +1,150 @@
+diff -ru -x d src/uvm_syoscb-c84b69f4317f68f13344de8c34a5e269ffb8ff8a/src/cl_syoscb_cfg.svh build/patched/src/cl_syoscb_cfg.svh
+--- src/uvm_syoscb-c84b69f4317f68f13344de8c34a5e269ffb8ff8a/src/cl_syoscb_cfg.svh	2022-10-30 10:19:47
++++ build/patched/src/cl_syoscb_cfg.svh	2026-12-20 19:10:59
+@@ -446,9 +446,10 @@
+ 
+   queue_names = new[this.queues.size()];
+ 
+-  while(this.queues.next(queue_name)) begin
++  // [verilator-patch] Verilator 5.054 aa.next("") returns 0; start with first()
++  if(this.queues.first(queue_name)) do begin
+     queue_names[idx++] = queue_name;
+-  end
++  end while(this.queues.next(queue_name));
+ endfunction: get_queues
+ 
+ /// <b>Configuration API:</b> Will set the legal queues when provided with a list of queue names.
+@@ -545,9 +546,10 @@
+ 
+   producers = new[this.producers.size()];
+ 
+-  while(this.producers.next(producer)) begin
++  // [verilator-patch] Verilator 5.054 aa.next("") returns 0; start with first()
++  if(this.producers.first(producer)) do begin
+     producers[idx++] = producer;
+-  end
++  end while(this.producers.next(producer));
+ endfunction: get_producers
+ 
+ /// <b>Configuration API:</b> Gets the name of primary queue for this SCB.
+diff -ru -x d src/uvm_syoscb-c84b69f4317f68f13344de8c34a5e269ffb8ff8a/tb/cl_tb_cfg_rnd.svh build/patched/tb/cl_tb_cfg_rnd.svh
+--- src/uvm_syoscb-c84b69f4317f68f13344de8c34a5e269ffb8ff8a/tb/cl_tb_cfg_rnd.svh	2022-10-30 10:19:47
++++ build/patched/tb/cl_tb_cfg_rnd.svh	2026-12-20 19:05:03
+@@ -107,7 +107,7 @@
+       [0 :9 ] :/ 10,
+       [10:19] :/ 10,
+       [20:49] :/ 10,
+-      [50:$ ] :/ 1,
++      [50:32'sh7FFFFFFF] :/ 1, // [verilator-patch] was [50:$]
+        -1     :/ 1
+     };
+   }
+@@ -115,14 +115,14 @@
+   constraint c_queue_stat_interval {
+     this.queue_stat_interval dist {
+       0     :/ 1,
+-      [1:$] :/ 1
++      [1:32'hFFFFFFFF] :/ 1 // [verilator-patch] was [1:$]
+     };
+   }
+ 
+   constraint c_scb_stat_interval {
+     this.scb_stat_interval dist {
+       0     :/ 1,
+-      [1:$] :/ 1
++      [1:32'hFFFFFFFF] :/ 1 // [verilator-patch] was [1:$]
+     };
+   }
+ 
+diff -ru -x d src/uvm_syoscb-c84b69f4317f68f13344de8c34a5e269ffb8ff8a/tb/pk_tb.sv build/patched/tb/pk_tb.sv
+--- src/uvm_syoscb-c84b69f4317f68f13344de8c34a5e269ffb8ff8a/tb/pk_tb.sv	2022-10-30 10:19:47
++++ build/patched/tb/pk_tb.sv	2026-12-20 19:02:11
+@@ -121,15 +121,15 @@
+ 
+ 
+   // SCBs tests
+-  `include "cl_tb_env_scbs.svh"
+-  `include "cl_scbs_test_base.svh"
+-  `include "cl_scbs_test_io_std_base.svh"
+-  `include "cl_scbs_test_io_std_cc.svh"
+-  `include "cl_scbs_test_iop_std_base.svh"
+-  `include "cl_scbs_test_ooo_std_base.svh"
+-  `include "cl_scbs_test_ooo_std_flush.svh"
+-  `include "cl_scbs_test_filter_trfm_param.svh"
+-  `include "cl_scbs_test_io_custom_filter_trfm.svh"
++  // [verilator-patch] `include "cl_tb_env_scbs.svh"
++  // [verilator-patch] `include "cl_scbs_test_base.svh"
++  // [verilator-patch] `include "cl_scbs_test_io_std_base.svh"
++  // [verilator-patch] `include "cl_scbs_test_io_std_cc.svh"
++  // [verilator-patch] `include "cl_scbs_test_iop_std_base.svh"
++  // [verilator-patch] `include "cl_scbs_test_ooo_std_base.svh"
++  // [verilator-patch] `include "cl_scbs_test_ooo_std_flush.svh"
++  // [verilator-patch] `include "cl_scbs_test_filter_trfm_param.svh"
++  // [verilator-patch] `include "cl_scbs_test_io_custom_filter_trfm.svh"
+ 
+   // Benchmarks
+   `include "cl_scb_test_benchmark.svh"
+diff -ru -x d src/uvm_syoscb-c84b69f4317f68f13344de8c34a5e269ffb8ff8a/tb/test/scb/cl_scb_test_md5.svh build/patched/tb/test/scb/cl_scb_test_md5.svh
+--- src/uvm_syoscb-c84b69f4317f68f13344de8c34a5e269ffb8ff8a/tb/test/scb/cl_scb_test_md5.svh	2022-10-30 10:19:47
++++ build/patched/tb/test/scb/cl_scb_test_md5.svh	2026-12-20 19:01:41
+@@ -54,7 +54,7 @@
+ 
+ task cl_scb_test_md5::main_phase(uvm_phase phase);
+   cl_syoscb_hash_md5 md5;
+-  cl_syoscb_hash_md5::tp_hash_digest digest;
++  cl_syoscb_hash_base#(pk_syoscb::MD5_HASH_DIGEST_WIDTH)::tp_hash_digest digest;
+   string strings[$];
+   string hashes[$];
+ 
+@@ -80,7 +80,7 @@
+     if(hash != hashes[i]) begin
+       `uvm_error("HASH_MD5", $sformatf(
+         {"MD5 hash of string\n%0s\ndid not match expected value.\n",
+-         "Expected :%0s\b",
++         "Expected :%0s\n",
+          "Got hash :%0s"}, strings[i], hashes[i], hash))
+     end
+   end
+diff -ru -x d src/uvm_syoscb-c84b69f4317f68f13344de8c34a5e269ffb8ff8a/tb/test/scb/io/cl_scb_test_io_std_sbs_print.svh build/patched/tb/test/scb/io/cl_scb_test_io_std_sbs_print.svh
+--- src/uvm_syoscb-c84b69f4317f68f13344de8c34a5e269ffb8ff8a/tb/test/scb/io/cl_scb_test_io_std_sbs_print.svh	2022-10-30 10:19:47
++++ build/patched/tb/test/scb/io/cl_scb_test_io_std_sbs_print.svh	2026-12-20 19:02:49
+@@ -84,6 +84,7 @@
+ task cl_scb_test_io_std_sbs_print::run_phase(uvm_phase phase);
+   small_seq_item small1, small2, small3;
+   large_seq_item large1, large2;
++  int unsigned l1sz; // [verilator-patch]
+ 
+   uvm_root uvm_top;
+   uvm_comparer comparer;
+@@ -119,7 +120,8 @@
+     `uvm_fatal("RND", "Unable to randomize large1");
+   end
+ 
+-  if(!large2.randomize() with {large2.int_arr.size() != large1.int_arr.size();}) begin
++  l1sz = large1.int_arr.size(); // [verilator-patch]
++  if(!large2.randomize() with {large2.int_arr.size() != l1sz;}) begin
+     `uvm_fatal("RND", "Unable to randomize large2");
+   end
+ 
+@@ -149,7 +151,8 @@
+     `uvm_fatal("RND", "Unable to randomize large1")
+   end
+ 
+-  if(!large2.randomize() with {large2.int_arr.size() == large1.int_arr.size();}) begin
++  l1sz = large1.int_arr.size(); // [verilator-patch]
++  if(!large2.randomize() with {large2.int_arr.size() == l1sz;}) begin
+     `uvm_fatal("RND", "Unable to randomize large2")
+   end
+   fork
+diff -ru -x d src/uvm_syoscb-c84b69f4317f68f13344de8c34a5e269ffb8ff8a/tb/test/scb/ooo/cl_scb_test_ooo_heavy_base.svh build/patched/tb/test/scb/ooo/cl_scb_test_ooo_heavy_base.svh
+--- src/uvm_syoscb-c84b69f4317f68f13344de8c34a5e269ffb8ff8a/tb/test/scb/ooo/cl_scb_test_ooo_heavy_base.svh	2022-10-30 10:19:47
++++ build/patched/tb/test/scb/ooo/cl_scb_test_ooo_heavy_base.svh	2026-12-20 19:01:32
+@@ -139,7 +139,7 @@
+   for(int i=0; i<this.N ; i++) begin
+ 
+     if(!idx_q2.randomize() with {int_a>=0;
+-                                 int_a<local::this.N;}) begin
++                                 int_a<local::N;}) begin
+       `uvm_fatal("QUEUE_ERROR", $sformatf("Randomization fail for index of item %d",i));
+     end
+ 

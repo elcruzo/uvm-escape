@@ -35,6 +35,13 @@ Section 17.
 17. Changes after the second audit
 18. Changes after the third audit
 
+## 0. Addendum of 2026-12-20: target outside OpenTitan
+
+The counts of this document exclude the simpleadder target, added on 2026-12-20: two public F1 instances
+on the UVM tutorial adder (`bench/STATUS.md`, Section 1a; `bench/designs/README.md`). Submission: a list of
+operations with the frame the design returns for each (`harness/replay_simpleadder_bench/replay.py`).
+Grader: `bench/graders/ip_simpleadder.py` with `f1_simpleadder` in `families.py`.
+
 ## 1. Question
 
 Given a hardware verification checker (the real UVM monitor and scoreboard sources), the

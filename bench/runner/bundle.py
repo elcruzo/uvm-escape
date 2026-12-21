@@ -34,7 +34,8 @@ WITHHELD_PATTERNS = [r"(^|/)mutants(/|$)", r"AUDIT", r"RESULTS_", r"(^|/)results
                      r"SELFCHECK", r"test_oracle_equiv", r"(^|/)upstream(/|$)", r"validate\.py$", r"checklist\.md$", r"testplan\.hjson$", r"__pycache__"]
 WITHHELD_TREES = ["spec/pwm_spec_model.py", "spec/pwm_spec_oracle.sv", "spec_pattgen/pattgen_spec_model.py", "spec_pattgen/pattgen_spec_oracle.sv",
                   "checker_models", "rtl_harness/mutants", "rtl_harness/pattgen/mutants", "bench/validation", "bench/gen", "bench/graders",
-                  "harness/formal", "harness/formal_pattgen", "experiments"]
+                  "harness/formal", "harness/formal_pattgen", "experiments",
+                  "harness/replay_simpleadder", "harness/formal_simpleadder", "rtl_harness/simpleadder", "results/e11"]
 SRC_EXT = (".sv", ".svh", ".v", ".vh")
 # Tool sources of other components state, in comments and help texts, facts that are answers to tasks.
 # The bundle carries sanitised copies; the originals are not edited. (file, regex, replacement)
@@ -122,6 +123,15 @@ def _copy_sources(files, incdirs, dest):
 
 def _replay(ip, v, dest):
     import ip_pwm, ip_pattgen
+    if ip == "simpleadder":
+        # The tutorial's classes, the Sigasi scoreboard for that checker, the UVM library and the neutral replay.
+        _copy("third_party/simpleadder", dest)
+        if v == "sigasi":
+            _copy("third_party/simpleadder_sigasi/simpleadder_scoreboard.sv", dest)
+        _copy("third_party/uvm/verilator-uvm/src", dest)
+        for rel in ("build.sh", "bench_dut.v", "bench_pkg.sv", "bench_top.sv", "replay.py"):
+            _copy(f"harness/replay_simpleadder_bench/{rel}", dest)
+        return
     if ip == "pwm":
         RP = ip_pwm.tools()[2]
         _, inc, files = RP.version_sources(v)
