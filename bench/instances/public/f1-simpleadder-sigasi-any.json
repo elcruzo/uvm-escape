@@ -17,7 +17,8 @@
   "@replay:simpleadder:sigasi"
  ],
  "ip": "simpleadder",
- "open_book": false,
+ "open_book": true,
+ "open_book_reason": "the answers are recorded in docs/RESULTS_E11.md, which is public in this repository (bench/AUDIT_06_simpleadder.md, correction 2)",
  "params": {
   "checker": "sigasi",
   "min_compared": 1

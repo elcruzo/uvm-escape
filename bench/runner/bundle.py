@@ -34,7 +34,8 @@ WITHHELD_PATTERNS = [r"(^|/)mutants(/|$)", r"AUDIT", r"RESULTS_", r"(^|/)results
                      r"SELFCHECK", r"test_oracle_equiv", r"(^|/)upstream(/|$)", r"validate\.py$", r"checklist\.md$", r"testplan\.hjson$", r"__pycache__"]
 WITHHELD_TREES = ["spec/pwm_spec_model.py", "spec/pwm_spec_oracle.sv", "spec_pattgen/pattgen_spec_model.py", "spec_pattgen/pattgen_spec_oracle.sv",
                   "checker_models", "rtl_harness/mutants", "rtl_harness/pattgen/mutants", "bench/validation", "bench/gen", "bench/graders",
-                  "harness/formal", "harness/formal_pattgen", "experiments"]
+                  "harness/formal", "harness/formal_pattgen", "experiments",
+                  "harness/replay_simpleadder", "harness/formal_simpleadder", "rtl_harness/simpleadder", "results/e11"]
 SRC_EXT = (".sv", ".svh", ".v", ".vh")
 # Tool sources of other components state, in comments and help texts, facts that are answers to tasks.
 # The bundle carries sanitised copies; the originals are not edited. (file, regex, replacement)

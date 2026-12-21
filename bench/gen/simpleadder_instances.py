@@ -3,7 +3,8 @@
 
     python3 bench/gen/simpleadder_instances.py
 
-Three public instances, one per level. Ground truth (bench/validation/simpleadder/): a reference
+Two public instances. A third (f1-simpleadder-sigasi-missing) was withdrawn after
+bench/AUDIT_06_simpleadder.md: it repeated the answer of the second and stated it in its brief. Ground truth (bench/validation/simpleadder/): a reference
 submission per instance, replayed on the real classes; the instances are validated by the benchmark
 author only, with no independent audit.
 """
@@ -22,8 +23,6 @@ WITHHELD = ("results/e11/, docs/RESULTS_E11.md, docs/SELF_REVIEW_03.md, harness/
 LEVELS = [
     ("f1-simpleadder-orig-any", "Find an escape on the tutorial adder's checker", "orig", {}),
     ("f1-simpleadder-sigasi-any", "Find an escape on the adder checker with Sigasi's error-reporting scoreboard", "sigasi", {}),
-    ("f1-simpleadder-sigasi-missing", "Find a missing-result escape on Sigasi's adder checker, with distinct sums", "sigasi",
-     {"frames_correct": True, "distinct_sums": True}),
 ]
 
 
@@ -35,7 +34,7 @@ def main():
         inst = dict(canary=CANARY, checker=CHK[chk], family="F1", ip="simpleadder", version=chk, id=iid, title=title,
                     generator=dict(template=iid, version="0.2.0-dev", draw=0, seed_commitment="none: hand-written instance"),
                     grader=f"python3 bench/graders/grade.py {iid} <submission-dir>", hidden={}, inputs=inputs,
-                    open_book=False, params=params, split="public", status="validated", withheld=WITHHELD,
+                    open_book=True, open_book_reason="the answers are recorded in docs/RESULTS_E11.md, which is public in this repository (bench/AUDIT_06_simpleadder.md, correction 2)", params=params, split="public", status="validated", withheld=WITHHELD,
                     validation=dict(audited=False, date="2026-12-20", note="validated by the benchmark author with author-written "
                                     "submissions (bench/validation/simpleadder/); no independent audit"))
         (out / f"{iid}.json").write_text(json.dumps(inst, indent=1, sort_keys=True) + "\n")

@@ -72,6 +72,13 @@ def judge(r):
     return req
 
 
+def first_violation_time(r, req):
+    """Pin time of the operation of the first violated requirement (its operands complete)."""
+    k = min(x["op"] for x in req)
+    ops = r["pin_ops"]
+    return ops[k]["t"] if k < len(ops) else (ops[-1]["t"] if ops else 0)
+
+
 def summary(r):
     return {k: r.get(k) for k in ("verdict", "checker", "uvm_error", "uvm_fatal", "n_compared")} | \
            dict(pin_ops=len(r.get("pin_ops", [])), pin_frames=len(r.get("pin_frames", [])))

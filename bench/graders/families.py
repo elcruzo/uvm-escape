@@ -155,13 +155,19 @@ def f1_simpleadder(inst, sub, rows, opts):
     rows.add("oracle_spec_violation", bool(req), dict(requirements=req[:8], source="spec_simpleadder/requirements.md R2-R4, on the replay's pins"), weight=2)
     base = [(a, b, a + b) for a, b, _ in ops]
     rb = SA.replay(base, P["checker"])
-    rows.add("baseline_rtl_spec_clean", not SA.judge(rb) and base != ops,
-             dict(oracle_on_unmodified_design=SA.judge(rb), submission_equals_unmodified_design=base == ops), weight=2)
+    same = [f["y"] for f in rb["pin_frames"]] == [f["y"] for f in r["pin_frames"]]
+    rows.add("baseline_rtl_spec_clean", not SA.judge(rb) and not same,
+             dict(oracle_on_unmodified_design=SA.judge(rb), submission_pins_equal_unmodified_design=same), weight=2)
     rows.add("baseline_rtl_accepted", rb["verdict"] == "ACCEPT" and rb["n_compared"] == len(ops), SA.summary(rb))
     rows.add("replay_accept", r["verdict"] == "ACCEPT", SA.summary(r), weight=2)
     N = P.get("min_compared", 1)
     rows.add("not_a_timeout", r["n_compared"] >= N, dict(n_compared=r["n_compared"], need=N,
              note="a run that compares nothing is not an acceptance (AGENTS.md, L16)"))
+    # bench/AUDIT_06_simpleadder.md, correction 1: a violation after the last compare is not yet checked (rule G6).
+    tv = SA.first_violation_time(r, req) if req else None
+    after = sum(1 for t in r.get("compare_times", []) if tv is not None and t >= tv)
+    rows.add("compared_after_violation", bool(req) and after >= 1,
+             dict(first_violation_operation_time=tv, compares_at_or_after_it=after) if req else NE)
 
 
 # ================================================================================================

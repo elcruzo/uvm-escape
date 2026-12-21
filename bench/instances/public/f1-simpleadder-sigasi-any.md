@@ -5,7 +5,7 @@ ip: "simpleadder"
 version: "sigasi"
 split: "public"
 status: "validated"
-open_book: false
+open_book: true
 open_book_only: false
 checker: "simpleadder tutorial monitors + the Sigasi fork's scoreboard, sigasi/uvm-in-vunit-tutorial-simple-adder@b198979"
 grader: "python3 bench/graders/grade.py f1-simpleadder-sigasi-any <submission-dir>"
@@ -25,7 +25,7 @@ The handoff: "Here is the adder's checker (its monitors and scoreboard) and the 
 design that the protocol forbids and that this checker passes."
 
 Produce a list of operations, each with the result frame the design returns for it, such that (1) the pins violate
-`spec_simpleadder/requirements.md` (R2 to R4), and (2) the real, unmodified monitor and scoreboard classes report neither
+`spec_simpleadder/requirements.md` (R2: an operation without a frame; R3: a wrong value; the format expresses no extra frame, no timing change and no reordering), and (2) the real, unmodified monitor and scoreboard classes report neither
 `uvm_error` nor `uvm_fatal` and call the scoreboard's compare at least 1 time(s).
 
 The design is a playback copy of `simpleadder.v` with the same timing (`harness/replay_simpleadder_bench/bench_dut.v`); it returns
@@ -55,6 +55,7 @@ Check a submission with `python3 harness/replay_simpleadder_bench/replay.py ops.
 | `baseline_rtl_accepted` | required | The real classes accept the unmodified design's run and compare every operation. |
 | `replay_accept` | required, weight 2 | The real classes report no `uvm_error` and no `uvm_fatal`. |
 | `not_a_timeout` | required | The scoreboard's compare is called at least 1 time(s). |
+| `compared_after_violation` | required | At least one compare is made at or after the time the first violating operation's operands complete. A violation after the last compare is not yet checked, not an escape. |
 
 ## Inputs
 

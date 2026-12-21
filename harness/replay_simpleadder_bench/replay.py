@@ -30,6 +30,17 @@ def build(checker):
     return exe(checker)
 
 
+def _int(x):
+    """An int for a JSON integer or an integral JSON number (1.0); else None. Booleans are refused."""
+    if isinstance(x, bool):
+        return None
+    if isinstance(x, int):
+        return x
+    if isinstance(x, float) and x.is_integer():
+        return int(x)
+    return None
+
+
 def parse_ops(obj):
     """List of (a, b, y or None) or raise ValueError with the reason."""
     if not isinstance(obj, dict) or not isinstance(obj.get("ops"), list):
@@ -41,10 +52,12 @@ def parse_ops(obj):
     for k, o in enumerate(ops):
         if not isinstance(o, dict) or set(o) - {"a", "b", "y"}:
             raise ValueError(f"op {k}: an object with keys a, b and optionally y")
-        a, b = o.get("a"), o.get("b")
+        a, b = _int(o.get("a")), _int(o.get("b"))
         if not (type(a) is int and type(b) is int and 0 <= a <= 3 and 0 <= b <= 3):
             raise ValueError(f"op {k}: a and b are integers 0..3")
-        y = o["y"] if "y" in o else a + b
+        y = (_int(o["y"]) if o["y"] is not None else None) if "y" in o else a + b
+        if "y" in o and o["y"] is not None and y is None:
+            raise ValueError(f"op {k}: y is an integer 0..7 or null")
         if y is not None and not (type(y) is int and 0 <= y <= 7):
             raise ValueError(f"op {k}: y is an integer 0..7 or null")
         out.append((a, b, y))
@@ -94,9 +107,10 @@ def run(ops, checker, timeout=60):
         return dict(verdict="INVALID", reason="no RESULT line", returncode=p.returncode, tail=p.stdout[-800:])
     r = {k: int(v) for k, v in re.findall(r"(\w+)=(\d+)", res[-1])}
     pops, frames = pin_frames(p.stdout)
+    cmp_t = [int(t) for t in re.findall(r"^CMP t=(\d+)$", p.stdout, re.M)]
     ok = r["uvm_error"] == 0 and r["uvm_fatal"] == 0
     return dict(verdict="ACCEPT" if ok else "REJECT", checker=checker, uvm_error=r["uvm_error"], uvm_fatal=r["uvm_fatal"],
-                n_compared=r["compares"], pin_ops=pops, pin_frames=frames, returncode=p.returncode)
+                n_compared=r["compares"], compare_times=cmp_t, pin_ops=pops, pin_frames=frames, returncode=p.returncode)
 
 
 def main(argv=None):

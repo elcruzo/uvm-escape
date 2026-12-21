@@ -10,7 +10,7 @@ package bench_pkg;
   class counting_sb extends simpleadder_scoreboard;
     `uvm_component_utils(counting_sb)
     function new(string name, uvm_component parent); super.new(name, parent); endfunction
-    virtual function void compare(); n_cmp++; super.compare(); endfunction
+    virtual function void compare(); n_cmp++; $display("CMP t=%0t", $time); super.compare(); endfunction
   endclass
 
   // +NOPS=n +A<k>=.. +B<k>=..
