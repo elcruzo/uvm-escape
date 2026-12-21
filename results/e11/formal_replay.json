@@ -1,0 +1,325 @@
+[
+ {
+  "model": "fresh_eot_escape",
+  "solver": "unsat"
+ },
+ {
+  "model": "fresh_eot_falsealarm",
+  "solver": "unsat"
+ },
+ {
+  "model": "fresh_info_escape",
+  "solver": "sat",
+  "ops": [
+   [
+    0,
+    0
+   ],
+   [
+    0,
+    0
+   ],
+   [
+    0,
+    0
+   ],
+   [
+    0,
+    0
+   ]
+  ],
+  "emit": [
+   true,
+   true,
+   true,
+   true
+  ],
+  "y": [
+   0,
+   0,
+   0,
+   1
+  ],
+  "sb": "instr",
+  "mon": "fixed",
+  "uvm_error": 0,
+  "compares": 4,
+  "spec_violation": 1,
+  "test_passes": 1,
+  "replay": "CONFIRMED"
+ },
+ {
+  "model": "fresh_info_falsealarm",
+  "solver": "unsat"
+ },
+ {
+  "model": "fresh_sev_escape",
+  "solver": "sat",
+  "ops": [
+   [
+    0,
+    0
+   ],
+   [
+    0,
+    0
+   ],
+   [
+    0,
+    0
+   ],
+   [
+    0,
+    0
+   ]
+  ],
+  "emit": [
+   false,
+   false,
+   true,
+   false
+  ],
+  "y": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "sb": "sev",
+  "mon": "fixed",
+  "uvm_error": 0,
+  "compares": 1,
+  "spec_violation": 1,
+  "test_passes": 1,
+  "replay": "CONFIRMED"
+ },
+ {
+  "model": "fresh_sev_escape_dropmid",
+  "solver": "sat",
+  "ops": [
+   [
+    0,
+    0
+   ],
+   [
+    0,
+    0
+   ],
+   [
+    0,
+    0
+   ],
+   [
+    0,
+    0
+   ]
+  ],
+  "emit": [
+   false,
+   false,
+   false,
+   true
+  ],
+  "y": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "sb": "sev",
+  "mon": "fixed",
+  "uvm_error": 0,
+  "compares": 1,
+  "spec_violation": 1,
+  "test_passes": 1,
+  "replay": "CONFIRMED"
+ },
+ {
+  "model": "fresh_sev_escape_dropmid_distinct",
+  "solver": "unsat"
+ },
+ {
+  "model": "fresh_sev_falsealarm",
+  "solver": "unsat"
+ },
+ {
+  "model": "reuse_eot_escape",
+  "solver": "unsat"
+ },
+ {
+  "model": "reuse_eot_falsealarm",
+  "solver": "unsat"
+ },
+ {
+  "model": "reuse_info_escape",
+  "solver": "sat",
+  "ops": [
+   [
+    0,
+    0
+   ],
+   [
+    0,
+    0
+   ],
+   [
+    0,
+    0
+   ],
+   [
+    0,
+    0
+   ]
+  ],
+  "emit": [
+   true,
+   true,
+   true,
+   true
+  ],
+  "y": [
+   0,
+   0,
+   0,
+   1
+  ],
+  "sb": "instr",
+  "mon": "orig",
+  "uvm_error": 0,
+  "compares": 4,
+  "spec_violation": 1,
+  "test_passes": 1,
+  "replay": "CONFIRMED"
+ },
+ {
+  "model": "reuse_info_falsealarm",
+  "solver": "unsat"
+ },
+ {
+  "model": "reuse_sev_escape",
+  "solver": "sat",
+  "ops": [
+   [
+    0,
+    0
+   ],
+   [
+    0,
+    0
+   ],
+   [
+    0,
+    0
+   ],
+   [
+    0,
+    0
+   ]
+  ],
+  "emit": [
+   false,
+   false,
+   false,
+   false
+  ],
+  "y": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "sb": "sev",
+  "mon": "orig",
+  "uvm_error": 0,
+  "compares": 0,
+  "spec_violation": 1,
+  "test_passes": 1,
+  "replay": "CONFIRMED"
+ },
+ {
+  "model": "reuse_sev_escape_dropmid",
+  "solver": "sat",
+  "ops": [
+   [
+    0,
+    0
+   ],
+   [
+    0,
+    0
+   ],
+   [
+    0,
+    0
+   ],
+   [
+    0,
+    0
+   ]
+  ],
+  "emit": [
+   false,
+   false,
+   false,
+   true
+  ],
+  "y": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "sb": "sev",
+  "mon": "orig",
+  "uvm_error": 0,
+  "compares": 1,
+  "spec_violation": 1,
+  "test_passes": 1,
+  "replay": "CONFIRMED"
+ },
+ {
+  "model": "reuse_sev_escape_dropmid_distinct",
+  "solver": "sat",
+  "ops": [
+   [
+    0,
+    0
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    0,
+    2
+   ],
+   [
+    0,
+    3
+   ]
+  ],
+  "emit": [
+   false,
+   false,
+   false,
+   true
+  ],
+  "y": [
+   0,
+   0,
+   0,
+   3
+  ],
+  "sb": "sev",
+  "mon": "orig",
+  "uvm_error": 0,
+  "compares": 1,
+  "spec_violation": 1,
+  "test_passes": 1,
+  "replay": "CONFIRMED"
+ },
+ {
+  "model": "reuse_sev_falsealarm",
+  "solver": "unsat"
+ }
+]

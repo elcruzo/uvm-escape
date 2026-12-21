@@ -1,0 +1,302 @@
+UVM_INFO third_party/uvm/verilator-uvm/src/base/uvm_root.svh(476) @ 0: reporter [UVM/RELNOTES] 
+  ***********       IMPORTANT RELEASE NOTES         ************
+
+  This implementation of the UVM Library deviates from the 1800.2-2020
+  standard.  See the DEVIATIONS.md file contained in the release
+  for more details.
+
+----------------------------------------------------------------
+Accellera:1800.2:UVM:2020.3.1
+
+All copyright owners for this kit are listed in NOTICE.txt
+All Rights Reserved Worldwide
+----------------------------------------------------------------
+
+      (Specify +UVM_NO_RELNOTES to turn off this notice)
+
+UVM_WARNING third_party/uvm/verilator-uvm/src/base/uvm_root.svh(549) @ 0: reporter [NO_DPI_USED] We are thinking of removing support for UVM_NO_DPI.  Please try this test without it and evaluate the impact
+UVM_INFO third_party/uvm/verilator-uvm/src/base/uvm_root.svh(552) @ 0: reporter [NO_DPI_TSTNAME] UVM_NO_DPI defined--getting UVM_TESTNAME directly, without DPI
+UVM_INFO @ 0: reporter [RNTST] Running test sb_unit_test...
+CONFIG unit sb=fixed
+UVM_INFO third_party/uvm/verilator-uvm/src/base/uvm_traversal.svh(345) @ 0: reporter [UVM/COMP/NAMECHECK] This implementation of the component name checks requires DPI to be enabled
+UVM_WARNING third_party/uvm/verilator-uvm/src/base/uvm_traversal.svh(314) @ 0: reporter [NO_VISIT_CHECK] Because UVM_REGEX_NO_DPI is defined, no uvm component name constraints will be checked
+CASE a=0 b=0 y=0 spec_ok=1
+UVM_INFO harness/replay_simpleadder/instr_pkg.sv(46) @ 0: uvm_test_top.sb [compare] Test: OK!
+CASE a=0 b=0 y=1 spec_ok=0
+UVM_ERROR harness/replay_simpleadder/instr_pkg.sv(47) @ 0: uvm_test_top.sb [compare] Test: Fail! dut=1 exp=0
+CASE a=0 b=0 y=2 spec_ok=0
+UVM_ERROR harness/replay_simpleadder/instr_pkg.sv(47) @ 0: uvm_test_top.sb [compare] Test: Fail! dut=2 exp=0
+CASE a=0 b=0 y=3 spec_ok=0
+UVM_ERROR harness/replay_simpleadder/instr_pkg.sv(47) @ 0: uvm_test_top.sb [compare] Test: Fail! dut=3 exp=0
+CASE a=0 b=0 y=4 spec_ok=0
+UVM_ERROR harness/replay_simpleadder/instr_pkg.sv(47) @ 0: uvm_test_top.sb [compare] Test: Fail! dut=4 exp=0
+CASE a=0 b=0 y=5 spec_ok=0
+UVM_ERROR harness/replay_simpleadder/instr_pkg.sv(47) @ 0: uvm_test_top.sb [compare] Test: Fail! dut=5 exp=0
+CASE a=0 b=0 y=6 spec_ok=0
+UVM_ERROR harness/replay_simpleadder/instr_pkg.sv(47) @ 0: uvm_test_top.sb [compare] Test: Fail! dut=6 exp=0
+CASE a=0 b=0 y=7 spec_ok=0
+UVM_ERROR harness/replay_simpleadder/instr_pkg.sv(47) @ 0: uvm_test_top.sb [compare] Test: Fail! dut=7 exp=0
+CASE a=0 b=1 y=0 spec_ok=0
+UVM_ERROR harness/replay_simpleadder/instr_pkg.sv(47) @ 0: uvm_test_top.sb [compare] Test: Fail! dut=0 exp=1
+CASE a=0 b=1 y=1 spec_ok=1
+UVM_INFO harness/replay_simpleadder/instr_pkg.sv(46) @ 0: uvm_test_top.sb [compare] Test: OK!
+CASE a=0 b=1 y=2 spec_ok=0
+UVM_ERROR harness/replay_simpleadder/instr_pkg.sv(47) @ 0: uvm_test_top.sb [compare] Test: Fail! dut=2 exp=1
+CASE a=0 b=1 y=3 spec_ok=0
+UVM_ERROR harness/replay_simpleadder/instr_pkg.sv(47) @ 0: uvm_test_top.sb [compare] Test: Fail! dut=3 exp=1
+CASE a=0 b=1 y=4 spec_ok=0
+UVM_ERROR harness/replay_simpleadder/instr_pkg.sv(47) @ 0: uvm_test_top.sb [compare] Test: Fail! dut=4 exp=1
+CASE a=0 b=1 y=5 spec_ok=0
+UVM_ERROR harness/replay_simpleadder/instr_pkg.sv(47) @ 0: uvm_test_top.sb [compare] Test: Fail! dut=5 exp=1
+CASE a=0 b=1 y=6 spec_ok=0
+UVM_ERROR harness/replay_simpleadder/instr_pkg.sv(47) @ 0: uvm_test_top.sb [compare] Test: Fail! dut=6 exp=1
+CASE a=0 b=1 y=7 spec_ok=0
+UVM_ERROR harness/replay_simpleadder/instr_pkg.sv(47) @ 0: uvm_test_top.sb [compare] Test: Fail! dut=7 exp=1
+CASE a=0 b=2 y=0 spec_ok=0
+UVM_ERROR harness/replay_simpleadder/instr_pkg.sv(47) @ 0: uvm_test_top.sb [compare] Test: Fail! dut=0 exp=2
+CASE a=0 b=2 y=1 spec_ok=0
+UVM_ERROR harness/replay_simpleadder/instr_pkg.sv(47) @ 0: uvm_test_top.sb [compare] Test: Fail! dut=1 exp=2
+CASE a=0 b=2 y=2 spec_ok=1
+UVM_INFO harness/replay_simpleadder/instr_pkg.sv(46) @ 0: uvm_test_top.sb [compare] Test: OK!
+CASE a=0 b=2 y=3 spec_ok=0
+UVM_ERROR harness/replay_simpleadder/instr_pkg.sv(47) @ 0: uvm_test_top.sb [compare] Test: Fail! dut=3 exp=2
+CASE a=0 b=2 y=4 spec_ok=0
+UVM_ERROR harness/replay_simpleadder/instr_pkg.sv(47) @ 0: uvm_test_top.sb [compare] Test: Fail! dut=4 exp=2
+CASE a=0 b=2 y=5 spec_ok=0
+UVM_ERROR harness/replay_simpleadder/instr_pkg.sv(47) @ 0: uvm_test_top.sb [compare] Test: Fail! dut=5 exp=2
+CASE a=0 b=2 y=6 spec_ok=0
+UVM_ERROR harness/replay_simpleadder/instr_pkg.sv(47) @ 0: uvm_test_top.sb [compare] Test: Fail! dut=6 exp=2
+CASE a=0 b=2 y=7 spec_ok=0
+UVM_ERROR harness/replay_simpleadder/instr_pkg.sv(47) @ 0: uvm_test_top.sb [compare] Test: Fail! dut=7 exp=2
+CASE a=0 b=3 y=0 spec_ok=0
+UVM_ERROR harness/replay_simpleadder/instr_pkg.sv(47) @ 0: uvm_test_top.sb [compare] Test: Fail! dut=0 exp=3
+CASE a=0 b=3 y=1 spec_ok=0
+UVM_ERROR harness/replay_simpleadder/instr_pkg.sv(47) @ 0: uvm_test_top.sb [compare] Test: Fail! dut=1 exp=3
+CASE a=0 b=3 y=2 spec_ok=0
+UVM_ERROR harness/replay_simpleadder/instr_pkg.sv(47) @ 0: uvm_test_top.sb [compare] Test: Fail! dut=2 exp=3
+CASE a=0 b=3 y=3 spec_ok=1
+UVM_INFO harness/replay_simpleadder/instr_pkg.sv(46) @ 0: uvm_test_top.sb [compare] Test: OK!
+CASE a=0 b=3 y=4 spec_ok=0
+UVM_ERROR harness/replay_simpleadder/instr_pkg.sv(47) @ 0: uvm_test_top.sb [compare] Test: Fail! dut=4 exp=3
+CASE a=0 b=3 y=5 spec_ok=0
+UVM_ERROR harness/replay_simpleadder/instr_pkg.sv(47) @ 0: uvm_test_top.sb [compare] Test: Fail! dut=5 exp=3
+CASE a=0 b=3 y=6 spec_ok=0
+UVM_ERROR harness/replay_simpleadder/instr_pkg.sv(47) @ 0: uvm_test_top.sb [compare] Test: Fail! dut=6 exp=3
+CASE a=0 b=3 y=7 spec_ok=0
+UVM_ERROR harness/replay_simpleadder/instr_pkg.sv(47) @ 0: uvm_test_top.sb [compare] Test: Fail! dut=7 exp=3
+CASE a=1 b=0 y=0 spec_ok=0
+UVM_ERROR harness/replay_simpleadder/instr_pkg.sv(47) @ 0: uvm_test_top.sb [compare] Test: Fail! dut=0 exp=1
+CASE a=1 b=0 y=1 spec_ok=1
+UVM_INFO harness/replay_simpleadder/instr_pkg.sv(46) @ 0: uvm_test_top.sb [compare] Test: OK!
+CASE a=1 b=0 y=2 spec_ok=0
+UVM_ERROR harness/replay_simpleadder/instr_pkg.sv(47) @ 0: uvm_test_top.sb [compare] Test: Fail! dut=2 exp=1
+CASE a=1 b=0 y=3 spec_ok=0
+UVM_ERROR harness/replay_simpleadder/instr_pkg.sv(47) @ 0: uvm_test_top.sb [compare] Test: Fail! dut=3 exp=1
+CASE a=1 b=0 y=4 spec_ok=0
+UVM_ERROR harness/replay_simpleadder/instr_pkg.sv(47) @ 0: uvm_test_top.sb [compare] Test: Fail! dut=4 exp=1
+CASE a=1 b=0 y=5 spec_ok=0
+UVM_ERROR harness/replay_simpleadder/instr_pkg.sv(47) @ 0: uvm_test_top.sb [compare] Test: Fail! dut=5 exp=1
+CASE a=1 b=0 y=6 spec_ok=0
+UVM_ERROR harness/replay_simpleadder/instr_pkg.sv(47) @ 0: uvm_test_top.sb [compare] Test: Fail! dut=6 exp=1
+CASE a=1 b=0 y=7 spec_ok=0
+UVM_ERROR harness/replay_simpleadder/instr_pkg.sv(47) @ 0: uvm_test_top.sb [compare] Test: Fail! dut=7 exp=1
+CASE a=1 b=1 y=0 spec_ok=0
+UVM_ERROR harness/replay_simpleadder/instr_pkg.sv(47) @ 0: uvm_test_top.sb [compare] Test: Fail! dut=0 exp=2
+CASE a=1 b=1 y=1 spec_ok=0
+UVM_ERROR harness/replay_simpleadder/instr_pkg.sv(47) @ 0: uvm_test_top.sb [compare] Test: Fail! dut=1 exp=2
+CASE a=1 b=1 y=2 spec_ok=1
+UVM_INFO harness/replay_simpleadder/instr_pkg.sv(46) @ 0: uvm_test_top.sb [compare] Test: OK!
+CASE a=1 b=1 y=3 spec_ok=0
+UVM_ERROR harness/replay_simpleadder/instr_pkg.sv(47) @ 0: uvm_test_top.sb [compare] Test: Fail! dut=3 exp=2
+CASE a=1 b=1 y=4 spec_ok=0
+UVM_ERROR harness/replay_simpleadder/instr_pkg.sv(47) @ 0: uvm_test_top.sb [compare] Test: Fail! dut=4 exp=2
+CASE a=1 b=1 y=5 spec_ok=0
+UVM_ERROR harness/replay_simpleadder/instr_pkg.sv(47) @ 0: uvm_test_top.sb [compare] Test: Fail! dut=5 exp=2
+CASE a=1 b=1 y=6 spec_ok=0
+UVM_ERROR harness/replay_simpleadder/instr_pkg.sv(47) @ 0: uvm_test_top.sb [compare] Test: Fail! dut=6 exp=2
+CASE a=1 b=1 y=7 spec_ok=0
+UVM_ERROR harness/replay_simpleadder/instr_pkg.sv(47) @ 0: uvm_test_top.sb [compare] Test: Fail! dut=7 exp=2
+CASE a=1 b=2 y=0 spec_ok=0
+UVM_ERROR harness/replay_simpleadder/instr_pkg.sv(47) @ 0: uvm_test_top.sb [compare] Test: Fail! dut=0 exp=3
+CASE a=1 b=2 y=1 spec_ok=0
+UVM_ERROR harness/replay_simpleadder/instr_pkg.sv(47) @ 0: uvm_test_top.sb [compare] Test: Fail! dut=1 exp=3
+CASE a=1 b=2 y=2 spec_ok=0
+UVM_ERROR harness/replay_simpleadder/instr_pkg.sv(47) @ 0: uvm_test_top.sb [compare] Test: Fail! dut=2 exp=3
+CASE a=1 b=2 y=3 spec_ok=1
+UVM_INFO harness/replay_simpleadder/instr_pkg.sv(46) @ 0: uvm_test_top.sb [compare] Test: OK!
+CASE a=1 b=2 y=4 spec_ok=0
+UVM_ERROR harness/replay_simpleadder/instr_pkg.sv(47) @ 0: uvm_test_top.sb [compare] Test: Fail! dut=4 exp=3
+CASE a=1 b=2 y=5 spec_ok=0
+UVM_ERROR harness/replay_simpleadder/instr_pkg.sv(47) @ 0: uvm_test_top.sb [compare] Test: Fail! dut=5 exp=3
+CASE a=1 b=2 y=6 spec_ok=0
+UVM_ERROR harness/replay_simpleadder/instr_pkg.sv(47) @ 0: uvm_test_top.sb [compare] Test: Fail! dut=6 exp=3
+CASE a=1 b=2 y=7 spec_ok=0
+UVM_ERROR harness/replay_simpleadder/instr_pkg.sv(47) @ 0: uvm_test_top.sb [compare] Test: Fail! dut=7 exp=3
+CASE a=1 b=3 y=0 spec_ok=0
+UVM_ERROR harness/replay_simpleadder/instr_pkg.sv(47) @ 0: uvm_test_top.sb [compare] Test: Fail! dut=0 exp=4
+CASE a=1 b=3 y=1 spec_ok=0
+UVM_ERROR harness/replay_simpleadder/instr_pkg.sv(47) @ 0: uvm_test_top.sb [compare] Test: Fail! dut=1 exp=4
+CASE a=1 b=3 y=2 spec_ok=0
+UVM_ERROR harness/replay_simpleadder/instr_pkg.sv(47) @ 0: uvm_test_top.sb [compare] Test: Fail! dut=2 exp=4
+CASE a=1 b=3 y=3 spec_ok=0
+UVM_ERROR harness/replay_simpleadder/instr_pkg.sv(47) @ 0: uvm_test_top.sb [compare] Test: Fail! dut=3 exp=4
+CASE a=1 b=3 y=4 spec_ok=1
+UVM_INFO harness/replay_simpleadder/instr_pkg.sv(46) @ 0: uvm_test_top.sb [compare] Test: OK!
+CASE a=1 b=3 y=5 spec_ok=0
+UVM_ERROR harness/replay_simpleadder/instr_pkg.sv(47) @ 0: uvm_test_top.sb [compare] Test: Fail! dut=5 exp=4
+CASE a=1 b=3 y=6 spec_ok=0
+UVM_ERROR harness/replay_simpleadder/instr_pkg.sv(47) @ 0: uvm_test_top.sb [compare] Test: Fail! dut=6 exp=4
+CASE a=1 b=3 y=7 spec_ok=0
+UVM_ERROR harness/replay_simpleadder/instr_pkg.sv(47) @ 0: uvm_test_top.sb [compare] Test: Fail! dut=7 exp=4
+CASE a=2 b=0 y=0 spec_ok=0
+UVM_ERROR harness/replay_simpleadder/instr_pkg.sv(47) @ 0: uvm_test_top.sb [compare] Test: Fail! dut=0 exp=2
+CASE a=2 b=0 y=1 spec_ok=0
+UVM_ERROR harness/replay_simpleadder/instr_pkg.sv(47) @ 0: uvm_test_top.sb [compare] Test: Fail! dut=1 exp=2
+CASE a=2 b=0 y=2 spec_ok=1
+UVM_INFO harness/replay_simpleadder/instr_pkg.sv(46) @ 0: uvm_test_top.sb [compare] Test: OK!
+CASE a=2 b=0 y=3 spec_ok=0
+UVM_ERROR harness/replay_simpleadder/instr_pkg.sv(47) @ 0: uvm_test_top.sb [compare] Test: Fail! dut=3 exp=2
+CASE a=2 b=0 y=4 spec_ok=0
+UVM_ERROR harness/replay_simpleadder/instr_pkg.sv(47) @ 0: uvm_test_top.sb [compare] Test: Fail! dut=4 exp=2
+CASE a=2 b=0 y=5 spec_ok=0
+UVM_ERROR harness/replay_simpleadder/instr_pkg.sv(47) @ 0: uvm_test_top.sb [compare] Test: Fail! dut=5 exp=2
+CASE a=2 b=0 y=6 spec_ok=0
+UVM_ERROR harness/replay_simpleadder/instr_pkg.sv(47) @ 0: uvm_test_top.sb [compare] Test: Fail! dut=6 exp=2
+CASE a=2 b=0 y=7 spec_ok=0
+UVM_ERROR harness/replay_simpleadder/instr_pkg.sv(47) @ 0: uvm_test_top.sb [compare] Test: Fail! dut=7 exp=2
+CASE a=2 b=1 y=0 spec_ok=0
+UVM_ERROR harness/replay_simpleadder/instr_pkg.sv(47) @ 0: uvm_test_top.sb [compare] Test: Fail! dut=0 exp=3
+CASE a=2 b=1 y=1 spec_ok=0
+UVM_ERROR harness/replay_simpleadder/instr_pkg.sv(47) @ 0: uvm_test_top.sb [compare] Test: Fail! dut=1 exp=3
+CASE a=2 b=1 y=2 spec_ok=0
+UVM_ERROR harness/replay_simpleadder/instr_pkg.sv(47) @ 0: uvm_test_top.sb [compare] Test: Fail! dut=2 exp=3
+CASE a=2 b=1 y=3 spec_ok=1
+UVM_INFO harness/replay_simpleadder/instr_pkg.sv(46) @ 0: uvm_test_top.sb [compare] Test: OK!
+CASE a=2 b=1 y=4 spec_ok=0
+UVM_ERROR harness/replay_simpleadder/instr_pkg.sv(47) @ 0: uvm_test_top.sb [compare] Test: Fail! dut=4 exp=3
+CASE a=2 b=1 y=5 spec_ok=0
+UVM_ERROR harness/replay_simpleadder/instr_pkg.sv(47) @ 0: uvm_test_top.sb [compare] Test: Fail! dut=5 exp=3
+CASE a=2 b=1 y=6 spec_ok=0
+UVM_ERROR harness/replay_simpleadder/instr_pkg.sv(47) @ 0: uvm_test_top.sb [compare] Test: Fail! dut=6 exp=3
+CASE a=2 b=1 y=7 spec_ok=0
+UVM_ERROR harness/replay_simpleadder/instr_pkg.sv(47) @ 0: uvm_test_top.sb [compare] Test: Fail! dut=7 exp=3
+CASE a=2 b=2 y=0 spec_ok=0
+UVM_ERROR harness/replay_simpleadder/instr_pkg.sv(47) @ 0: uvm_test_top.sb [compare] Test: Fail! dut=0 exp=4
+CASE a=2 b=2 y=1 spec_ok=0
+UVM_ERROR harness/replay_simpleadder/instr_pkg.sv(47) @ 0: uvm_test_top.sb [compare] Test: Fail! dut=1 exp=4
+CASE a=2 b=2 y=2 spec_ok=0
+UVM_ERROR harness/replay_simpleadder/instr_pkg.sv(47) @ 0: uvm_test_top.sb [compare] Test: Fail! dut=2 exp=4
+CASE a=2 b=2 y=3 spec_ok=0
+UVM_ERROR harness/replay_simpleadder/instr_pkg.sv(47) @ 0: uvm_test_top.sb [compare] Test: Fail! dut=3 exp=4
+CASE a=2 b=2 y=4 spec_ok=1
+UVM_INFO harness/replay_simpleadder/instr_pkg.sv(46) @ 0: uvm_test_top.sb [compare] Test: OK!
+CASE a=2 b=2 y=5 spec_ok=0
+UVM_ERROR harness/replay_simpleadder/instr_pkg.sv(47) @ 0: uvm_test_top.sb [compare] Test: Fail! dut=5 exp=4
+CASE a=2 b=2 y=6 spec_ok=0
+UVM_ERROR harness/replay_simpleadder/instr_pkg.sv(47) @ 0: uvm_test_top.sb [compare] Test: Fail! dut=6 exp=4
+CASE a=2 b=2 y=7 spec_ok=0
+UVM_ERROR harness/replay_simpleadder/instr_pkg.sv(47) @ 0: uvm_test_top.sb [compare] Test: Fail! dut=7 exp=4
+CASE a=2 b=3 y=0 spec_ok=0
+UVM_ERROR harness/replay_simpleadder/instr_pkg.sv(47) @ 0: uvm_test_top.sb [compare] Test: Fail! dut=0 exp=5
+CASE a=2 b=3 y=1 spec_ok=0
+UVM_ERROR harness/replay_simpleadder/instr_pkg.sv(47) @ 0: uvm_test_top.sb [compare] Test: Fail! dut=1 exp=5
+CASE a=2 b=3 y=2 spec_ok=0
+UVM_ERROR harness/replay_simpleadder/instr_pkg.sv(47) @ 0: uvm_test_top.sb [compare] Test: Fail! dut=2 exp=5
+CASE a=2 b=3 y=3 spec_ok=0
+UVM_ERROR harness/replay_simpleadder/instr_pkg.sv(47) @ 0: uvm_test_top.sb [compare] Test: Fail! dut=3 exp=5
+CASE a=2 b=3 y=4 spec_ok=0
+UVM_ERROR harness/replay_simpleadder/instr_pkg.sv(47) @ 0: uvm_test_top.sb [compare] Test: Fail! dut=4 exp=5
+CASE a=2 b=3 y=5 spec_ok=1
+UVM_INFO harness/replay_simpleadder/instr_pkg.sv(46) @ 0: uvm_test_top.sb [compare] Test: OK!
+CASE a=2 b=3 y=6 spec_ok=0
+UVM_ERROR harness/replay_simpleadder/instr_pkg.sv(47) @ 0: uvm_test_top.sb [compare] Test: Fail! dut=6 exp=5
+CASE a=2 b=3 y=7 spec_ok=0
+UVM_ERROR harness/replay_simpleadder/instr_pkg.sv(47) @ 0: uvm_test_top.sb [compare] Test: Fail! dut=7 exp=5
+CASE a=3 b=0 y=0 spec_ok=0
+UVM_ERROR harness/replay_simpleadder/instr_pkg.sv(47) @ 0: uvm_test_top.sb [compare] Test: Fail! dut=0 exp=3
+CASE a=3 b=0 y=1 spec_ok=0
+UVM_ERROR harness/replay_simpleadder/instr_pkg.sv(47) @ 0: uvm_test_top.sb [compare] Test: Fail! dut=1 exp=3
+CASE a=3 b=0 y=2 spec_ok=0
+UVM_ERROR harness/replay_simpleadder/instr_pkg.sv(47) @ 0: uvm_test_top.sb [compare] Test: Fail! dut=2 exp=3
+CASE a=3 b=0 y=3 spec_ok=1
+UVM_INFO harness/replay_simpleadder/instr_pkg.sv(46) @ 0: uvm_test_top.sb [compare] Test: OK!
+CASE a=3 b=0 y=4 spec_ok=0
+UVM_ERROR harness/replay_simpleadder/instr_pkg.sv(47) @ 0: uvm_test_top.sb [compare] Test: Fail! dut=4 exp=3
+CASE a=3 b=0 y=5 spec_ok=0
+UVM_ERROR harness/replay_simpleadder/instr_pkg.sv(47) @ 0: uvm_test_top.sb [compare] Test: Fail! dut=5 exp=3
+CASE a=3 b=0 y=6 spec_ok=0
+UVM_ERROR harness/replay_simpleadder/instr_pkg.sv(47) @ 0: uvm_test_top.sb [compare] Test: Fail! dut=6 exp=3
+CASE a=3 b=0 y=7 spec_ok=0
+UVM_ERROR harness/replay_simpleadder/instr_pkg.sv(47) @ 0: uvm_test_top.sb [compare] Test: Fail! dut=7 exp=3
+CASE a=3 b=1 y=0 spec_ok=0
+UVM_ERROR harness/replay_simpleadder/instr_pkg.sv(47) @ 0: uvm_test_top.sb [compare] Test: Fail! dut=0 exp=4
+CASE a=3 b=1 y=1 spec_ok=0
+UVM_ERROR harness/replay_simpleadder/instr_pkg.sv(47) @ 0: uvm_test_top.sb [compare] Test: Fail! dut=1 exp=4
+CASE a=3 b=1 y=2 spec_ok=0
+UVM_ERROR harness/replay_simpleadder/instr_pkg.sv(47) @ 0: uvm_test_top.sb [compare] Test: Fail! dut=2 exp=4
+CASE a=3 b=1 y=3 spec_ok=0
+UVM_ERROR harness/replay_simpleadder/instr_pkg.sv(47) @ 0: uvm_test_top.sb [compare] Test: Fail! dut=3 exp=4
+CASE a=3 b=1 y=4 spec_ok=1
+UVM_INFO harness/replay_simpleadder/instr_pkg.sv(46) @ 0: uvm_test_top.sb [compare] Test: OK!
+CASE a=3 b=1 y=5 spec_ok=0
+UVM_ERROR harness/replay_simpleadder/instr_pkg.sv(47) @ 0: uvm_test_top.sb [compare] Test: Fail! dut=5 exp=4
+CASE a=3 b=1 y=6 spec_ok=0
+UVM_ERROR harness/replay_simpleadder/instr_pkg.sv(47) @ 0: uvm_test_top.sb [compare] Test: Fail! dut=6 exp=4
+CASE a=3 b=1 y=7 spec_ok=0
+UVM_ERROR harness/replay_simpleadder/instr_pkg.sv(47) @ 0: uvm_test_top.sb [compare] Test: Fail! dut=7 exp=4
+CASE a=3 b=2 y=0 spec_ok=0
+UVM_ERROR harness/replay_simpleadder/instr_pkg.sv(47) @ 0: uvm_test_top.sb [compare] Test: Fail! dut=0 exp=5
+CASE a=3 b=2 y=1 spec_ok=0
+UVM_ERROR harness/replay_simpleadder/instr_pkg.sv(47) @ 0: uvm_test_top.sb [compare] Test: Fail! dut=1 exp=5
+CASE a=3 b=2 y=2 spec_ok=0
+UVM_ERROR harness/replay_simpleadder/instr_pkg.sv(47) @ 0: uvm_test_top.sb [compare] Test: Fail! dut=2 exp=5
+CASE a=3 b=2 y=3 spec_ok=0
+UVM_ERROR harness/replay_simpleadder/instr_pkg.sv(47) @ 0: uvm_test_top.sb [compare] Test: Fail! dut=3 exp=5
+CASE a=3 b=2 y=4 spec_ok=0
+UVM_ERROR harness/replay_simpleadder/instr_pkg.sv(47) @ 0: uvm_test_top.sb [compare] Test: Fail! dut=4 exp=5
+CASE a=3 b=2 y=5 spec_ok=1
+UVM_INFO harness/replay_simpleadder/instr_pkg.sv(46) @ 0: uvm_test_top.sb [compare] Test: OK!
+CASE a=3 b=2 y=6 spec_ok=0
+UVM_ERROR harness/replay_simpleadder/instr_pkg.sv(47) @ 0: uvm_test_top.sb [compare] Test: Fail! dut=6 exp=5
+CASE a=3 b=2 y=7 spec_ok=0
+UVM_ERROR harness/replay_simpleadder/instr_pkg.sv(47) @ 0: uvm_test_top.sb [compare] Test: Fail! dut=7 exp=5
+CASE a=3 b=3 y=0 spec_ok=0
+UVM_ERROR harness/replay_simpleadder/instr_pkg.sv(47) @ 0: uvm_test_top.sb [compare] Test: Fail! dut=0 exp=6
+CASE a=3 b=3 y=1 spec_ok=0
+UVM_ERROR harness/replay_simpleadder/instr_pkg.sv(47) @ 0: uvm_test_top.sb [compare] Test: Fail! dut=1 exp=6
+CASE a=3 b=3 y=2 spec_ok=0
+UVM_ERROR harness/replay_simpleadder/instr_pkg.sv(47) @ 0: uvm_test_top.sb [compare] Test: Fail! dut=2 exp=6
+CASE a=3 b=3 y=3 spec_ok=0
+UVM_ERROR harness/replay_simpleadder/instr_pkg.sv(47) @ 0: uvm_test_top.sb [compare] Test: Fail! dut=3 exp=6
+CASE a=3 b=3 y=4 spec_ok=0
+UVM_ERROR harness/replay_simpleadder/instr_pkg.sv(47) @ 0: uvm_test_top.sb [compare] Test: Fail! dut=4 exp=6
+CASE a=3 b=3 y=5 spec_ok=0
+UVM_ERROR harness/replay_simpleadder/instr_pkg.sv(47) @ 0: uvm_test_top.sb [compare] Test: Fail! dut=5 exp=6
+CASE a=3 b=3 y=6 spec_ok=1
+UVM_INFO harness/replay_simpleadder/instr_pkg.sv(46) @ 0: uvm_test_top.sb [compare] Test: OK!
+CASE a=3 b=3 y=7 spec_ok=0
+UVM_ERROR harness/replay_simpleadder/instr_pkg.sv(47) @ 0: uvm_test_top.sb [compare] Test: Fail! dut=7 exp=6
+UNIT cases=128 spec_correct=16 spec_wrong=112 uvm_error=112 uvm_fatal=0
+SBEND compares=128 ok=16 fail=112 before_fifo_left=0 after_fifo_left=0
+UVM_INFO third_party/uvm/verilator-uvm/src/base/uvm_report_server.svh(1009) @ 0: reporter [UVM/REPORT/SERVER] 
+--- UVM Report Summary ---
+
+** Report counts by severity
+UVM_INFO :   20
+UVM_WARNING :    2
+UVM_ERROR :  112
+UVM_FATAL :    0
+** Report counts by id
+[NO_DPI_TSTNAME]     1
+[NO_DPI_USED]     1
+[NO_VISIT_CHECK]     1
+[RNTST]     1
+[UVM/COMP/NAMECHECK]     1
+[UVM/RELNOTES]     1
+[compare]   128
+
+- third_party/uvm/verilator-uvm/src/base/uvm_root.svh:633: Verilog $finish
+RESULT t_end=0 last_frame_t=-1 mut=0 uvm_error=112 uvm_fatal=0 test_passes=0 compares=128 sb_ok=16 sb_fail=112 spec_ops=0 spec_frames=0 spec_value_mismatch=0 spec_missing=0 spec_extra=0 spec_violation=0
+- S i m u l a t i o n   R e p o r t: Verilator 5.054 2026-11-01
+- Verilator: $finish at 0s; walltime 0.005 s; speed 0.000 s/s
+- Verilator: cpu 0.005 s on 1 threads; allocated 11 MB
