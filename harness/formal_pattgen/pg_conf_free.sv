@@ -248,7 +248,7 @@ module pg_conf_free (
 `else
   localparam LATO = 1'b1;
 `endif
-  wire        spec_viol, silent_viol, o_oob;
+  wire        spec_viol, silent_viol, o_oob, o_hyp_oob;
   wire [14:0] req_viol;
   wire [11:0] silent_id;
   pattgen_spec_oracle #(.DOC_VERSION(DOCV), .LAT_OPEN(LATO)) u_spec (
@@ -256,9 +256,9 @@ module pg_conf_free (
     .polarity(polarity), .inact_pcl(inact_pcl), .inact_pda(inact_pda),
     .enable(enable), .intr_done(intr_done), .pcl(pcl), .pda(pda),
     .spec_viol(spec_viol), .req_viol(req_viol), .silent_viol(silent_viol), .silent_id(silent_id),
-    .exp_pcl(), .exp_pda(), .exp_valid(), .cfg_oob(o_oob)
+    .exp_pcl(), .exp_pda(), .exp_valid(), .cfg_oob(o_oob), .hyp_oob(o_hyp_oob)
   );
-  always @(*) if (rst_n) assume (!o_oob);
+  always @(*) if (rst_n) assume (!o_oob && !o_hyp_oob);
 
   // The oracle registers its verdict at the edge that ends the violating line: spec_viol is 1
   // from the following step.  viol_step marks that first step; the violating line is the

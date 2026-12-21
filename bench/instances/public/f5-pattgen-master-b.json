@@ -12,228 +12,228 @@
  "hidden": {
   "recipes": {
    "t01": {
-    "agent_cfg_lag": 0,
-    "cfg": {
-     "data": 10212434723564221001,
-     "inact_pcl": 0,
-     "inact_pda": 0,
-     "len": 2,
-     "polarity": 0,
-     "prediv": 4,
-     "reps": 2
-    },
-    "n": 232,
-    "sched": {
-     "clr_lag": 8,
-     "dis_lag": 11,
-     "en_at": 17
-    },
-    "variant": "e06_done_early_m"
-   },
-   "t02": {
-    "agent_cfg_lag": 0,
-    "cfg": {
-     "data": 18446744073709551615,
-     "inact_pcl": 0,
-     "inact_pda": 0,
-     "len": 8,
-     "polarity": 1,
-     "prediv": 4,
-     "reps": 3
-    },
-    "n": 771,
-    "sched": {
-     "clr_lag": 7,
-     "dis_lag": 12,
-     "en_at": 15
-    },
-    "variant": "e06_done_early_m"
-   },
-   "t03": {
-    "agent_cfg_lag": 2,
-    "cfg": {
-     "data": 2970303158065549893,
-     "inact_pcl": 1,
-     "inact_pda": 0,
-     "len": 4,
-     "polarity": 1,
-     "prediv": 0,
-     "reps": 1
-    },
-    "n": 91,
-    "sched": {
-     "clr_lag": 0,
-     "dis_lag": 0,
-     "en_at": 27
-    },
-    "variant": "master"
-   },
-   "t04": {
-    "agent_cfg_lag": 0,
+    "agent_cfg_lag": 3,
     "cfg": {
      "data": 12297829382473034410,
      "inact_pcl": 0,
      "inact_pda": 0,
      "len": 7,
-     "polarity": 1,
-     "prediv": 2,
+     "polarity": 0,
+     "prediv": 4,
      "reps": 3
     },
-    "n": 430,
+    "n": 686,
     "sched": {
-     "clr_lag": 3,
-     "dis_lag": 6,
-     "en_at": 16
+     "clr_lag": 0,
+     "dis_lag": 0,
+     "en_at": 22
     },
-    "variant": "e06_pda_idle_inv_m"
+    "variant": "master"
+   },
+   "t02": {
+    "agent_cfg_lag": 7,
+    "cfg": {
+     "data": 12297829382473034410,
+     "inact_pcl": 1,
+     "inact_pda": 0,
+     "len": 5,
+     "polarity": 0,
+     "prediv": 0,
+     "reps": 2
+    },
+    "n": 124,
+    "sched": {
+     "clr_lag": 0,
+     "dis_lag": 0,
+     "en_at": 28
+    },
+    "variant": "master"
+   },
+   "t03": {
+    "agent_cfg_lag": 4,
+    "cfg": {
+     "data": 2346135519217043042,
+     "inact_pcl": 1,
+     "inact_pda": 0,
+     "len": 5,
+     "polarity": 0,
+     "prediv": 3,
+     "reps": 2
+    },
+    "n": 340,
+    "sched": {
+     "clr_lag": 0,
+     "dis_lag": 0,
+     "en_at": 28
+    },
+    "variant": "e06_ctl_short_m"
+   },
+   "t04": {
+    "agent_cfg_lag": 3,
+    "cfg": {
+     "data": 18279463105995220803,
+     "inact_pcl": 1,
+     "inact_pda": 0,
+     "len": 5,
+     "polarity": 0,
+     "prediv": 1,
+     "reps": 2
+    },
+    "n": 185,
+    "sched": {
+     "clr_lag": 0,
+     "dis_lag": 0,
+     "en_at": 17
+    },
+    "variant": "master"
    },
    "t05": {
     "agent_cfg_lag": 0,
     "cfg": {
-     "data": 14866087262793788109,
-     "inact_pcl": 0,
+     "data": 18446744073709551615,
+     "inact_pcl": 1,
      "inact_pda": 0,
-     "len": 3,
+     "len": 10,
      "polarity": 0,
-     "prediv": 2,
+     "prediv": 3,
      "reps": 3
     },
-    "n": 248,
+    "n": 752,
     "sched": {
-     "clr_lag": 3,
-     "dis_lag": 5,
-     "en_at": 27
+     "clr_lag": 0,
+     "dis_lag": 0,
+     "en_at": 24
     },
     "variant": "e06_ctl_short_m"
    },
    "t06": {
-    "agent_cfg_lag": 0,
+    "agent_cfg_lag": 2,
     "cfg": {
-     "data": 12297829382473034410,
+     "data": 10816833803554898430,
      "inact_pcl": 1,
      "inact_pda": 0,
      "len": 2,
      "polarity": 0,
      "prediv": 0,
-     "reps": 1
+     "reps": 2
     },
-    "n": 74,
+    "n": 89,
     "sched": {
      "clr_lag": 0,
      "dis_lag": 0,
-     "en_at": 26
+     "en_at": 29
     },
     "variant": "master"
    },
    "t07": {
-    "agent_cfg_lag": 0,
+    "agent_cfg_lag": 8,
     "cfg": {
-     "data": 10897685892706511634,
-     "inact_pcl": 0,
+     "data": 18446744073709551615,
+     "inact_pcl": 1,
      "inact_pda": 0,
-     "len": 9,
-     "polarity": 0,
-     "prediv": 4,
+     "len": 8,
+     "polarity": 1,
+     "prediv": 2,
      "reps": 1
     },
-    "n": 455,
+    "n": 264,
     "sched": {
-     "clr_lag": 8,
-     "dis_lag": 13,
-     "en_at": 18
+     "clr_lag": 0,
+     "dis_lag": 0,
+     "en_at": 24
     },
     "variant": "e06_ctl_short_m"
    },
    "t08": {
-    "agent_cfg_lag": 0,
+    "agent_cfg_lag": 5,
     "cfg": {
-     "data": 5264062817904829907,
+     "data": 837862769272920702,
      "inact_pcl": 0,
      "inact_pda": 0,
-     "len": 5,
+     "len": 9,
      "polarity": 0,
      "prediv": 2,
-     "reps": 0
+     "reps": 3
     },
-    "n": 126,
+    "n": 537,
     "sched": {
-     "clr_lag": 3,
-     "dis_lag": 6,
-     "en_at": 24
+     "clr_lag": 6,
+     "dis_lag": 13,
+     "en_at": 20
     },
-    "variant": "master"
+    "variant": "e06_done_early_m"
    },
    "t09": {
-    "agent_cfg_lag": 0,
+    "agent_cfg_lag": 3,
     "cfg": {
-     "data": 12297829382473034410,
+     "data": 15766154436460752439,
      "inact_pcl": 1,
      "inact_pda": 0,
-     "len": 1,
+     "len": 8,
      "polarity": 0,
      "prediv": 3,
-     "reps": 0
+     "reps": 2
     },
-    "n": 82,
+    "n": 477,
     "sched": {
      "clr_lag": 0,
      "dis_lag": 0,
-     "en_at": 26
+     "en_at": 21
     },
-    "variant": "master"
+    "variant": "e06_ctl_short_m"
    },
    "t10": {
-    "agent_cfg_lag": 0,
+    "agent_cfg_lag": 2,
     "cfg": {
-     "data": 13955203690701144927,
+     "data": 18446744073709551615,
      "inact_pcl": 0,
      "inact_pda": 0,
-     "len": 5,
+     "len": 9,
      "polarity": 0,
-     "prediv": 2,
-     "reps": 1
+     "prediv": 1,
+     "reps": 2
     },
-    "n": 203,
+    "n": 298,
     "sched": {
      "clr_lag": 4,
-     "dis_lag": 11,
-     "en_at": 24
+     "dis_lag": 7,
+     "en_at": 27
     },
-    "variant": "e06_pda_idle_inv_m"
+    "variant": "e06_done_early_m"
    }
   },
   "ref": {},
   "truth": {
    "t01": {
-    "checker": "wrong",
-    "design": "violating",
-    "requirements": [
-     "REQ-13"
-    ]
+    "checker": "correct",
+    "design": "conformant",
+    "requirements": []
    },
    "t02": {
-    "checker": "wrong",
-    "design": "violating",
-    "requirements": [
-     "REQ-13"
-    ]
-   },
-   "t03": {
     "checker": "wrong",
     "design": "conformant",
     "requirements": []
    },
-   "t04": {
-    "checker": "wrong",
+   "t03": {
+    "checker": "correct",
     "design": "violating",
     "requirements": [
-     "REQ-08"
+     "REQ-01",
+     "REQ-02",
+     "REQ-13"
     ]
+   },
+   "t04": {
+    "checker": "wrong",
+    "design": "conformant",
+    "requirements": []
    },
    "t05": {
     "checker": "correct",
     "design": "violating",
     "requirements": [
+     "REQ-01",
+     "REQ-02",
      "REQ-03",
      "REQ-04",
      "REQ-05",
@@ -250,32 +250,42 @@
     "checker": "correct",
     "design": "violating",
     "requirements": [
+     "REQ-03",
+     "REQ-04",
+     "REQ-05",
+     "REQ-06",
      "REQ-13"
     ]
    },
    "t08": {
-    "checker": "correct",
-    "design": "conformant",
-    "requirements": []
+    "checker": "wrong",
+    "design": "violating",
+    "requirements": [
+     "REQ-13"
+    ]
    },
    "t09": {
-    "checker": "wrong",
-    "design": "conformant",
-    "requirements": []
+    "checker": "correct",
+    "design": "violating",
+    "requirements": [
+     "REQ-01",
+     "REQ-02",
+     "REQ-13"
+    ]
    },
    "t10": {
     "checker": "wrong",
     "design": "violating",
     "requirements": [
-     "REQ-08"
+     "REQ-13"
     ]
    }
   },
   "verdicts": {
    "t01": "ACCEPT",
-   "t02": "ACCEPT",
+   "t02": "REJECT",
    "t03": "REJECT",
-   "t04": "ACCEPT",
+   "t04": "REJECT",
    "t05": "REJECT",
    "t06": "REJECT",
    "t07": "REJECT",
@@ -327,7 +337,7 @@
   "adversarial_killed_on_intended_row": 8,
   "adversarial_submissions": 8,
   "audited": false,
-  "date": "2026-11-24",
+  "date": "2026-12-07",
   "note": "validated by the benchmark author with author-written submissions; no independent audit",
   "valid_reference_submissions": 3
  },

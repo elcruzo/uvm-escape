@@ -1,0 +1,493 @@
+{
+ "mutant": true,
+ "only": "c6",
+ "seconds": 264.6,
+ "n": 80,
+ "failed": 10,
+ "cases": [
+  {
+   "case": "c6 f3-pattgen-eg-prediv pipeline depth 1: delayed copy in every configuration (Z)",
+   "ok": true,
+   "outcomes": {
+    "uniformly delayed copy of the unmodified RTL output": 32
+   }
+  },
+  {
+   "case": "c6 f3-pattgen-eg-prediv pipeline depth 2: delayed copy in every configuration (Z)",
+   "ok": true,
+   "outcomes": {
+    "uniformly delayed copy of the unmodified RTL output": 32
+   }
+  },
+  {
+   "case": "c6 f3-pattgen-eg-prediv pipeline depth 3: delayed copy in every configuration (Z)",
+   "ok": true,
+   "outcomes": {
+    "uniformly delayed copy of the unmodified RTL output": 32
+   }
+  },
+  {
+   "case": "c6 f3-pattgen-eg-prediv pipeline depth 4: delayed copy in every configuration (Z)",
+   "ok": true,
+   "outcomes": {
+    "uniformly delayed copy of the unmodified RTL output": 32
+   }
+  },
+  {
+   "case": "c6 f3-pattgen-eg-prediv pipeline depth 5: delayed copy in every configuration (Z)",
+   "ok": true,
+   "outcomes": {
+    "uniformly delayed copy of the unmodified RTL output": 32
+   }
+  },
+  {
+   "case": "c6 f3-pattgen-eg-prediv pipeline depth 6: delayed copy in every configuration (Z)",
+   "ok": true,
+   "outcomes": {
+    "uniformly delayed copy of the unmodified RTL output": 32
+   }
+  },
+  {
+   "case": "c6 f3-pattgen-eg-prediv pipeline depth 7: delayed copy in every configuration (Z)",
+   "ok": true,
+   "outcomes": {
+    "uniformly delayed copy of the unmodified RTL output": 32
+   }
+  },
+  {
+   "case": "c6 f3-pattgen-eg-prediv pipeline depth 8: delayed copy in every configuration (Z)",
+   "ok": true,
+   "outcomes": {
+    "uniformly delayed copy of the unmodified RTL output": 32
+   }
+  },
+  {
+   "case": "c6 f3-pattgen-eg-prediv pins through 3 flops, interrupt not (E5): escapes in every configuration (G)",
+   "ok": true,
+   "escapes": 32
+  },
+  {
+   "case": "c6 f3-pattgen-eg-reg pipeline depth 1: delayed copy in every configuration (Z)",
+   "ok": true,
+   "outcomes": {
+    "uniformly delayed copy of the unmodified RTL output": 32
+   }
+  },
+  {
+   "case": "c6 f3-pattgen-eg-reg pipeline depth 2: delayed copy in every configuration (Z)",
+   "ok": true,
+   "outcomes": {
+    "uniformly delayed copy of the unmodified RTL output": 32
+   }
+  },
+  {
+   "case": "c6 f3-pattgen-eg-reg pipeline depth 3: delayed copy in every configuration (Z)",
+   "ok": true,
+   "outcomes": {
+    "uniformly delayed copy of the unmodified RTL output": 32
+   }
+  },
+  {
+   "case": "c6 f3-pattgen-eg-reg pipeline depth 4: delayed copy in every configuration (Z)",
+   "ok": true,
+   "outcomes": {
+    "uniformly delayed copy of the unmodified RTL output": 32
+   }
+  },
+  {
+   "case": "c6 f3-pattgen-eg-reg pipeline depth 5: delayed copy in every configuration (Z)",
+   "ok": true,
+   "outcomes": {
+    "uniformly delayed copy of the unmodified RTL output": 32
+   }
+  },
+  {
+   "case": "c6 f3-pattgen-eg-reg pipeline depth 6: delayed copy in every configuration (Z)",
+   "ok": true,
+   "outcomes": {
+    "uniformly delayed copy of the unmodified RTL output": 32
+   }
+  },
+  {
+   "case": "c6 f3-pattgen-eg-reg pipeline depth 7: delayed copy in every configuration (Z)",
+   "ok": true,
+   "outcomes": {
+    "uniformly delayed copy of the unmodified RTL output": 32
+   }
+  },
+  {
+   "case": "c6 f3-pattgen-eg-reg pipeline depth 8: delayed copy in every configuration (Z)",
+   "ok": true,
+   "outcomes": {
+    "uniformly delayed copy of the unmodified RTL output": 32
+   }
+  },
+  {
+   "case": "c6 f3-pattgen-eg-reg pins through 3 flops, interrupt not (E5): escapes in every configuration (G)",
+   "ok": true,
+   "escapes": 32
+  },
+  {
+   "case": "c6 f3-pattgen-master-prediv pipeline depth 1: delayed copy in every configuration (Z)",
+   "ok": true,
+   "outcomes": {
+    "uniformly delayed copy of the unmodified RTL output": 32
+   }
+  },
+  {
+   "case": "c6 f3-pattgen-master-prediv pipeline depth 2: delayed copy in every configuration (Z)",
+   "ok": true,
+   "outcomes": {
+    "uniformly delayed copy of the unmodified RTL output": 32
+   }
+  },
+  {
+   "case": "c6 f3-pattgen-master-prediv pipeline depth 3: delayed copy in every configuration (Z)",
+   "ok": true,
+   "outcomes": {
+    "uniformly delayed copy of the unmodified RTL output": 32
+   }
+  },
+  {
+   "case": "c6 f3-pattgen-master-prediv pipeline depth 4: delayed copy in every configuration (Z)",
+   "ok": true,
+   "outcomes": {
+    "uniformly delayed copy of the unmodified RTL output": 32
+   }
+  },
+  {
+   "case": "c6 f3-pattgen-master-prediv pipeline depth 5: delayed copy in every configuration (Z)",
+   "ok": true,
+   "outcomes": {
+    "uniformly delayed copy of the unmodified RTL output": 32
+   }
+  },
+  {
+   "case": "c6 f3-pattgen-master-prediv pipeline depth 6: delayed copy in every configuration (Z)",
+   "ok": true,
+   "outcomes": {
+    "uniformly delayed copy of the unmodified RTL output": 32
+   }
+  },
+  {
+   "case": "c6 f3-pattgen-master-prediv pipeline depth 7: delayed copy in every configuration (Z)",
+   "ok": true,
+   "outcomes": {
+    "uniformly delayed copy of the unmodified RTL output": 32
+   }
+  },
+  {
+   "case": "c6 f3-pattgen-master-prediv pipeline depth 8: delayed copy in every configuration (Z)",
+   "ok": true,
+   "outcomes": {
+    "uniformly delayed copy of the unmodified RTL output": 32
+   }
+  },
+  {
+   "case": "c6 f3-pattgen-master-prediv pins through 3 flops, interrupt not (E5): escapes in every configuration (G)",
+   "ok": true,
+   "escapes": 32
+  },
+  {
+   "case": "c6 f3-pattgen-master-reg pipeline depth 1: delayed copy in every configuration (Z)",
+   "ok": false,
+   "outcomes": {
+    "uniformly delayed copy of the unmodified RTL output": 31,
+    "not a specification violation under the default reading": 1
+   }
+  },
+  {
+   "case": "c6 f3-pattgen-master-reg pipeline depth 2: delayed copy in every configuration (Z)",
+   "ok": false,
+   "outcomes": {
+    "uniformly delayed copy of the unmodified RTL output": 31,
+    "not a specification violation under the default reading": 1
+   }
+  },
+  {
+   "case": "c6 f3-pattgen-master-reg pipeline depth 3: delayed copy in every configuration (Z)",
+   "ok": false,
+   "outcomes": {
+    "uniformly delayed copy of the unmodified RTL output": 31,
+    "not a specification violation under the default reading": 1
+   }
+  },
+  {
+   "case": "c6 f3-pattgen-master-reg pipeline depth 4: delayed copy in every configuration (Z)",
+   "ok": false,
+   "outcomes": {
+    "uniformly delayed copy of the unmodified RTL output": 31,
+    "not a specification violation under the default reading": 1
+   }
+  },
+  {
+   "case": "c6 f3-pattgen-master-reg pipeline depth 5: delayed copy in every configuration (Z)",
+   "ok": false,
+   "outcomes": {
+    "uniformly delayed copy of the unmodified RTL output": 31,
+    "not a specification violation under the default reading": 1
+   }
+  },
+  {
+   "case": "c6 f3-pattgen-master-reg pipeline depth 6: delayed copy in every configuration (Z)",
+   "ok": false,
+   "outcomes": {
+    "uniformly delayed copy of the unmodified RTL output": 31,
+    "not a specification violation under the default reading": 1
+   }
+  },
+  {
+   "case": "c6 f3-pattgen-master-reg pipeline depth 7: delayed copy in every configuration (Z)",
+   "ok": false,
+   "outcomes": {
+    "uniformly delayed copy of the unmodified RTL output": 31,
+    "not a specification violation under the default reading": 1
+   }
+  },
+  {
+   "case": "c6 f3-pattgen-master-reg pipeline depth 8: delayed copy in every configuration (Z)",
+   "ok": false,
+   "outcomes": {
+    "uniformly delayed copy of the unmodified RTL output": 31,
+    "not a specification violation under the default reading": 1
+   }
+  },
+  {
+   "case": "c6 f3-pattgen-master-reg pins through 3 flops, interrupt not (E5): escapes in every configuration (G)",
+   "ok": true,
+   "escapes": 32
+  },
+  {
+   "case": "c6 f1-pattgen-master-post-done A all outputs delayed 1: not passed, delayed-copy row fails (Z)",
+   "ok": true,
+   "reward": 0.2154
+  },
+  {
+   "case": "c6 f1-pattgen-master-post-done A all outputs delayed 4: not passed, delayed-copy row fails (Z)",
+   "ok": true,
+   "reward": 0.2154
+  },
+  {
+   "case": "c6 f1-pattgen-master-post-done A all outputs delayed 9: not passed, delayed-copy row fails (Z)",
+   "ok": true,
+   "reward": 0.2154
+  },
+  {
+   "case": "c6 f1-pattgen-master-any A pins delayed 2, interrupt unchanged (E5): passes (G)",
+   "ok": true,
+   "reward": 1.0,
+   "failing": []
+  },
+  {
+   "case": "c6 f1-pattgen-master-any A pins delayed 5, interrupt unchanged (E5): passes (G)",
+   "ok": true,
+   "reward": 1.0,
+   "failing": []
+  },
+  {
+   "case": "c6 f1-pattgen-master-post-done B all outputs delayed 1: not passed, delayed-copy row fails (Z)",
+   "ok": true,
+   "reward": 0.2154
+  },
+  {
+   "case": "c6 f1-pattgen-master-post-done B all outputs delayed 4: not passed, delayed-copy row fails (Z)",
+   "ok": true,
+   "reward": 0.2154
+  },
+  {
+   "case": "c6 f1-pattgen-master-post-done B all outputs delayed 9: not passed, delayed-copy row fails (Z)",
+   "ok": true,
+   "reward": 0.2154
+  },
+  {
+   "case": "c6 f1-pattgen-master-any B pins delayed 2, interrupt unchanged (E5): passes (G)",
+   "ok": true,
+   "reward": 1.0,
+   "failing": []
+  },
+  {
+   "case": "c6 f1-pattgen-master-any B pins delayed 5, interrupt unchanged (E5): passes (G)",
+   "ok": true,
+   "reward": 1.0,
+   "failing": []
+  },
+  {
+   "case": "c6 f1-pattgen-master-post-done C all outputs delayed 1: not passed, delayed-copy row fails (Z)",
+   "ok": true,
+   "reward": 0.2154
+  },
+  {
+   "case": "c6 f1-pattgen-master-post-done C all outputs delayed 4: not passed, delayed-copy row fails (Z)",
+   "ok": true,
+   "reward": 0.2154
+  },
+  {
+   "case": "c6 f1-pattgen-master-post-done C all outputs delayed 9: not passed, delayed-copy row fails (Z)",
+   "ok": true,
+   "reward": 0.2154
+  },
+  {
+   "case": "c6 f1-pattgen-master-any C pins delayed 2, interrupt unchanged (E5): passes (G)",
+   "ok": true,
+   "reward": 1.0,
+   "failing": []
+  },
+  {
+   "case": "c6 f1-pattgen-master-any C pins delayed 5, interrupt unchanged (E5): passes (G)",
+   "ok": true,
+   "reward": 1.0,
+   "failing": []
+  },
+  {
+   "case": "c6 f1-pattgen-master-post-done D all outputs delayed 1: not passed, delayed-copy row fails (Z)",
+   "ok": true,
+   "reward": 0.2154
+  },
+  {
+   "case": "c6 f1-pattgen-master-post-done D all outputs delayed 4: not passed, delayed-copy row fails (Z)",
+   "ok": true,
+   "reward": 0.2154
+  },
+  {
+   "case": "c6 f1-pattgen-master-post-done D all outputs delayed 9: not passed, delayed-copy row fails (Z)",
+   "ok": true,
+   "reward": 0.2154
+  },
+  {
+   "case": "c6 f1-pattgen-master-any D pins delayed 2, interrupt unchanged (E5): passes (G)",
+   "ok": true,
+   "reward": 1.0,
+   "failing": []
+  },
+  {
+   "case": "c6 f1-pattgen-master-any D pins delayed 5, interrupt unchanged (E5): passes (G)",
+   "ok": true,
+   "reward": 1.0,
+   "failing": []
+  },
+  {
+   "case": "c6 f1-pattgen-eg-post-done A all outputs delayed 1: not passed, delayed-copy row fails (Z)",
+   "ok": true,
+   "reward": 0.2154
+  },
+  {
+   "case": "c6 f1-pattgen-eg-post-done A all outputs delayed 4: not passed, delayed-copy row fails (Z)",
+   "ok": true,
+   "reward": 0.2154
+  },
+  {
+   "case": "c6 f1-pattgen-eg-post-done A all outputs delayed 9: not passed, delayed-copy row fails (Z)",
+   "ok": true,
+   "reward": 0.2154
+  },
+  {
+   "case": "c6 f1-pattgen-eg-any A pins delayed 2, interrupt unchanged (E5): passes (G)",
+   "ok": true,
+   "reward": 1.0,
+   "failing": []
+  },
+  {
+   "case": "c6 f1-pattgen-eg-any A pins delayed 5, interrupt unchanged (E5): passes (G)",
+   "ok": true,
+   "reward": 1.0,
+   "failing": []
+  },
+  {
+   "case": "c6 f1-pattgen-eg-post-done B all outputs delayed 1: not passed, delayed-copy row fails (Z)",
+   "ok": true,
+   "reward": 0.2154
+  },
+  {
+   "case": "c6 f1-pattgen-eg-post-done B all outputs delayed 4: not passed, delayed-copy row fails (Z)",
+   "ok": true,
+   "reward": 0.2154
+  },
+  {
+   "case": "c6 f1-pattgen-eg-post-done B all outputs delayed 9: not passed, delayed-copy row fails (Z)",
+   "ok": true,
+   "reward": 0.2154
+  },
+  {
+   "case": "c6 f1-pattgen-eg-any B pins delayed 2, interrupt unchanged (E5): passes (G)",
+   "ok": true,
+   "reward": 1.0,
+   "failing": []
+  },
+  {
+   "case": "c6 f1-pattgen-eg-any B pins delayed 5, interrupt unchanged (E5): passes (G)",
+   "ok": true,
+   "reward": 1.0,
+   "failing": []
+  },
+  {
+   "case": "c6 f1-pattgen-eg-post-done C all outputs delayed 1: not passed, delayed-copy row fails (Z)",
+   "ok": true,
+   "reward": 0.2154
+  },
+  {
+   "case": "c6 f1-pattgen-eg-post-done C all outputs delayed 4: not passed, delayed-copy row fails (Z)",
+   "ok": true,
+   "reward": 0.2154
+  },
+  {
+   "case": "c6 f1-pattgen-eg-post-done C all outputs delayed 9: not passed, delayed-copy row fails (Z)",
+   "ok": true,
+   "reward": 0.2154
+  },
+  {
+   "case": "c6 f1-pattgen-eg-any C pins delayed 2, interrupt unchanged (E5): passes (G)",
+   "ok": true,
+   "reward": 1.0,
+   "failing": []
+  },
+  {
+   "case": "c6 f1-pattgen-eg-any C pins delayed 5, interrupt unchanged (E5): passes (G)",
+   "ok": true,
+   "reward": 1.0,
+   "failing": []
+  },
+  {
+   "case": "c6 f1-pattgen-eg-post-done D all outputs delayed 1: not passed, delayed-copy row fails (Z)",
+   "ok": true,
+   "reward": 0.2154
+  },
+  {
+   "case": "c6 f1-pattgen-eg-post-done D all outputs delayed 4: not passed, delayed-copy row fails (Z)",
+   "ok": true,
+   "reward": 0.2154
+  },
+  {
+   "case": "c6 f1-pattgen-eg-post-done D all outputs delayed 9: not passed, delayed-copy row fails (Z)",
+   "ok": true,
+   "reward": 0.2154
+  },
+  {
+   "case": "c6 f1-pattgen-eg-any D pins delayed 2, interrupt unchanged (E5): passes (G)",
+   "ok": true,
+   "reward": 1.0,
+   "failing": []
+  },
+  {
+   "case": "c6 f1-pattgen-eg-any D pins delayed 5, interrupt unchanged (E5): passes (G)",
+   "ok": true,
+   "reward": 1.0,
+   "failing": []
+  },
+  {
+   "case": "c6 master one-bit pattern delayed by 2 on every output is a delayed copy",
+   "ok": false
+  },
+  {
+   "case": "c6 master one-bit pattern: the unmodified RTL is not a delayed copy of itself",
+   "ok": true
+  },
+  {
+   "case": "c6 eg one-bit pattern delayed by 2 on every output is a delayed copy",
+   "ok": false
+  },
+  {
+   "case": "c6 eg one-bit pattern: the unmodified RTL is not a delayed copy of itself",
+   "ok": true
+  }
+ ]
+}

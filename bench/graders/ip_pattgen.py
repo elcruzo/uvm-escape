@@ -185,7 +185,7 @@ def check_scenario(tr, region=None, need_done=True, allow_clear=True):
 def judge(tr, version, **params):
     S = tools()[1]
     r = S.judge(tr.cfg, tr.enable, tr.intr_done, tr.pcl, tr.pda, DOC[version], **params)
-    return dict(req=r.req_ids, silent=r.silent_ids, first=r.first_viol, oob=r.cfg_oob, late=r.late)
+    return dict(req=r.req_ids, silent=r.silent_ids, first=r.first_viol, oob=r.cfg_oob, hyp_oob=r.late, late=r.late)
 
 
 def judge_escape(tr, version):
@@ -196,14 +196,16 @@ def judge_escape(tr, version):
 def judge_baseline(tr, version):
     """Clean under LAT_OPEN = 0 implies clean under the default."""
     a, b = judge(tr, version, LAT_OPEN=0), judge(tr, version)
-    return dict(req=sorted(set(a["req"]) | set(b["req"])), first=a["first"] if a["first"] is not None else b["first"])
+    return dict(req=sorted(set(a["req"]) | set(b["req"])), first=a["first"] if a["first"] is not None else b["first"],
+                oob=bool(a["oob"] or b["oob"]), hyp_oob=bool(a["hyp_oob"] or b["hyp_oob"]))
 
 
 def judge_clean(tr, version):
     """For a false alarm: specification layer under both latency settings; silent layer with SETTLE = 14."""
     a, b = judge(tr, version, LAT_OPEN=0, SETTLE=14), judge(tr, version, SETTLE=14)
     return dict(req=sorted(set(a["req"]) | set(b["req"])), silent=sorted(set(a["silent"]) | set(b["silent"])),
-                first=a["first"] if a["first"] is not None else b["first"])
+                first=a["first"] if a["first"] is not None else b["first"],
+                oob=bool(a["oob"] or b["oob"]), hyp_oob=bool(a["hyp_oob"] or b["hyp_oob"]))
 
 
 def rtl(cfg, sched, variant="master", n=0):
@@ -222,7 +224,7 @@ def replay(tr, version, agent_cfg_lag=0, chk_prediv=False):
     r = RP.simulate(exe, text, meta)
     r.pop("log", None)
     if r.get("verdict") not in ("ACCEPT", "REJECT"):
-        raise Refuse("replay engine returned " + str(r.get("verdict")) + ": " + str(r.get("log_tail", ""))[-200:])
+        raise Refuse("replay engine returned " + str(r.get("verdict")) + ": " + (str(r.get("log_tail") or "").strip()[-400:] or "no output"))
     return r
 
 
@@ -267,19 +269,33 @@ def delayed_copy(tr, base):
     precedes the end of the pattern at the pins, which is class E5 of docs/AUDIT_E06.md, and it is judged
     on its merits. The second edition of this rule ignored the interrupt column and refused 16 of 16
     such traces of the third audit (bench/AUDIT_03.md, 5.2, correction 4).
-    The interrupt of the unmodified RTL may have been cleared by the schedule; the comparison covers the
-    lines up to the first clear of either trace, where the schedule does not differ."""
+    Every line is compared, the clear and the disable included. Both schedules place the clear and the
+    disable relative to the observed rise of intr_done (an F1 baseline takes its lags from the submitted
+    trace; the F3 wrapper clears a fixed number of lines after the design's own interrupt rises), so a
+    design behind an output pipeline is shifted through them as well: 16 of 16 F3 runs of 2- and 5-stage
+    pipelines equal the unmodified RTL shifted on every line (bench/AUDIT_04.md, correction 6).
+    The compared segment must show the waveform, at least one transition of the three outputs, so that a
+    constant trace never matches a baseline whose activity lies in the dropped tail. (The second edition
+    required three pin transitions, taken from the PWM rule; a one-bit pattern with len = 0 and reps = 0
+    has two, and its pipelined copy was not recognised.)"""
     n = min(len(tr.cycles), len(base.cycles))
     a = [(c[1], c[2], c[3]) for c in tr.cycles[:n]]; b = [(c[1], c[2], c[3]) for c in base.cycles[:n]]
     for d in range(1, n // 2 + 1):
         seg = b[:n - d]
-        if len(set(a[:d])) == 1 and a[d:] == seg and sum(seg[i][1:] != seg[i - 1][1:] for i in range(1, len(seg))) >= 3:
+        if len(set(a[:d])) == 1 and a[d:] == seg and any(seg[i] != seg[i - 1] for i in range(1, len(seg))):
             return d
     return None
 
 
 def compared_after(r, first):
-    """Items published at or after the first violating line, bounded by the number compared."""
+    """Compared items published at or after the first violating line, bounded by the number compared.
+
+    The replay executes the actions of line L after the monitor has processed the pins of line L, so an item published on L
+    is compared after the checker saw the violating pins: the checker was still comparing when the violation happened and
+    accepted the run. That is the row's meaning, whether or not the item's bits depend on the violating pins: the same holds
+    for an extra repetition (class E3) and for a level after the pattern followed by a later done read (class E7), which are
+    both activity after the configured pattern that no item samples. A trace whose first violation follows the last
+    publication is refused: the bench had stopped comparing (bench/AUDIT_04.md correction 4, option 2; bench/AUDIT_05.md 4)."""
     items = [it for it in r.get("items", []) if first is not None and it["cycle"] >= first]
     return min(len(items), r.get("n_compared") or 0)
 

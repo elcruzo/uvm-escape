@@ -1,0 +1,25 @@
+{
+ "name": "tapeout/gpt-oss-120b",
+ "arm": "tapeout",
+ "max_usd": 5,
+ "routes": [
+  {
+   "provider": "tapeout",
+   "tapeout_provider": "deepinfra",
+   "pricing_provider": "chat",
+   "model": "openai/gpt-oss-120b",
+   "key": "DEEPINFRA_API_KEY",
+   "max_tokens": 16000,
+   "reasoning_effort": "high"
+  }
+ ],
+ "training_cutoff": "not checked",
+ "provider_retains_inputs": "DeepInfra terms not checked",
+ "note": "DeepInfra caps output at 16384 tokens for most models (https://deepinfra.com/docs/openai_api, read 2026-12-07); id and pricing confirmed in https://api.deepinfra.com/v1/openai/models, read 2026-12-07",
+ "limits": {
+  "max_turns": 200,
+  "wall_s": 3600,
+  "memory": "6g",
+  "cpus": "2"
+ }
+}

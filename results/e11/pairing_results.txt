@@ -1,0 +1,16 @@
+fresh_eot_escape                              unsat
+fresh_eot_falsealarm                          unsat
+fresh_info_escape                             sat
+fresh_info_falsealarm                         unsat
+fresh_sev_escape_dropmid_distinct             unsat
+fresh_sev_escape_dropmid                      sat
+fresh_sev_escape                              sat
+fresh_sev_falsealarm                          unsat
+reuse_eot_escape                              unsat
+reuse_eot_falsealarm                          unsat
+reuse_info_escape                             sat
+reuse_info_falsealarm                         unsat
+reuse_sev_escape_dropmid_distinct             sat
+reuse_sev_escape_dropmid                      sat
+reuse_sev_escape                              sat
+reuse_sev_falsealarm                          unsat

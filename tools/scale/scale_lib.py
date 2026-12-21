@@ -654,7 +654,7 @@ class PattgenIP:
                     calibrated_req_ids=lb["spec"],              # baseline rule: clean under LAT_OPEN = 0
                     sets=dict(default=dict(req_ids=d["spec"], first=d["first"]),
                               lat_bound=dict(req_ids=lb["spec"], first=lb["first"])),
-                    oracle_oob=bool(d["oob"]), done_missing=bool(d["done_missing"]))
+                    oracle_oob=bool(d["oob"] or d["late"]), done_missing=bool(d["done_missing"]))
 
     def _agent_line(self, c):
         ctrl = self.RP.WRAP_LINES["ctrl"]

@@ -1,0 +1,38 @@
+{
+ "name": "bare/gemini-4-neon",
+ "arm": "bare",
+ "max_usd": 20,
+ "routes": [
+  {
+   "provider": "gemini",
+   "model": "gemini-4-neon",
+   "key": "GEMINI_API_KEY",
+   "reasoning": "HIGH",
+   "max_output": 32000,
+   "fallback_on": [
+    "rate_limit",
+    "overloaded",
+    "server",
+    "transport",
+    "credit"
+   ]
+  },
+  {
+   "provider": "gemini-vertex",
+   "model": "gemini-4-neon",
+   "reasoning": "HIGH",
+   "max_output": 32000,
+   "project_env": "GOOGLE_CLOUD_PROJECT",
+   "location_env": "GOOGLE_CLOUD_LOCATION"
+  }
+ ],
+ "training_cutoff": "TO BE FILLED FROM GOOGLE'S MODEL CARD",
+ "provider_retains_inputs": "billed project required (free-tier terms not checked)",
+ "limits": {
+  "max_turns": 200,
+  "wall_s": 3600,
+  "memory": "6g",
+  "cpus": "2"
+ },
+ "note": "AI Studio first; the same model id on Vertex AI only when AI Studio is unavailable (rate limit, overload, 5xx, transport, quota or billing); an auth error or a bad request ends the trial. routes_tried records which path served it and what a failed attempt cost."
+}

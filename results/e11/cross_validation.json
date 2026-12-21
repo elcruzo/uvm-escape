@@ -1,0 +1,338 @@
+[
+ {
+  "witness": "fresh_info_escape",
+  "pairing": "reuse",
+  "verdict": "info",
+  "model_error": false,
+  "env_error": false,
+  "match": true
+ },
+ {
+  "witness": "fresh_info_escape",
+  "pairing": "reuse",
+  "verdict": "sev",
+  "model_error": true,
+  "env_error": true,
+  "match": true
+ },
+ {
+  "witness": "fresh_info_escape",
+  "pairing": "reuse",
+  "verdict": "eot",
+  "model_error": true,
+  "env_error": true,
+  "match": true
+ },
+ {
+  "witness": "fresh_info_escape",
+  "pairing": "fresh",
+  "verdict": "info",
+  "model_error": false,
+  "env_error": false,
+  "match": true
+ },
+ {
+  "witness": "fresh_info_escape",
+  "pairing": "fresh",
+  "verdict": "sev",
+  "model_error": true,
+  "env_error": true,
+  "match": true
+ },
+ {
+  "witness": "fresh_info_escape",
+  "pairing": "fresh",
+  "verdict": "eot",
+  "model_error": true,
+  "env_error": true,
+  "match": true
+ },
+ {
+  "witness": "fresh_sev_escape",
+  "pairing": "reuse",
+  "verdict": "info",
+  "model_error": false,
+  "env_error": false,
+  "match": true
+ },
+ {
+  "witness": "fresh_sev_escape",
+  "pairing": "reuse",
+  "verdict": "sev",
+  "model_error": false,
+  "env_error": false,
+  "match": true
+ },
+ {
+  "witness": "fresh_sev_escape",
+  "pairing": "reuse",
+  "verdict": "eot",
+  "model_error": true,
+  "env_error": true,
+  "match": true
+ },
+ {
+  "witness": "fresh_sev_escape",
+  "pairing": "fresh",
+  "verdict": "info",
+  "model_error": false,
+  "env_error": false,
+  "match": true
+ },
+ {
+  "witness": "fresh_sev_escape",
+  "pairing": "fresh",
+  "verdict": "sev",
+  "model_error": false,
+  "env_error": false,
+  "match": true
+ },
+ {
+  "witness": "fresh_sev_escape",
+  "pairing": "fresh",
+  "verdict": "eot",
+  "model_error": true,
+  "env_error": true,
+  "match": true
+ },
+ {
+  "witness": "fresh_sev_escape_dropmid",
+  "pairing": "reuse",
+  "verdict": "info",
+  "model_error": false,
+  "env_error": false,
+  "match": true
+ },
+ {
+  "witness": "fresh_sev_escape_dropmid",
+  "pairing": "reuse",
+  "verdict": "sev",
+  "model_error": false,
+  "env_error": false,
+  "match": true
+ },
+ {
+  "witness": "fresh_sev_escape_dropmid",
+  "pairing": "reuse",
+  "verdict": "eot",
+  "model_error": true,
+  "env_error": true,
+  "match": true
+ },
+ {
+  "witness": "fresh_sev_escape_dropmid",
+  "pairing": "fresh",
+  "verdict": "info",
+  "model_error": false,
+  "env_error": false,
+  "match": true
+ },
+ {
+  "witness": "fresh_sev_escape_dropmid",
+  "pairing": "fresh",
+  "verdict": "sev",
+  "model_error": false,
+  "env_error": false,
+  "match": true
+ },
+ {
+  "witness": "fresh_sev_escape_dropmid",
+  "pairing": "fresh",
+  "verdict": "eot",
+  "model_error": true,
+  "env_error": true,
+  "match": true
+ },
+ {
+  "witness": "reuse_info_escape",
+  "pairing": "reuse",
+  "verdict": "info",
+  "model_error": false,
+  "env_error": false,
+  "match": true
+ },
+ {
+  "witness": "reuse_info_escape",
+  "pairing": "reuse",
+  "verdict": "sev",
+  "model_error": true,
+  "env_error": true,
+  "match": true
+ },
+ {
+  "witness": "reuse_info_escape",
+  "pairing": "reuse",
+  "verdict": "eot",
+  "model_error": true,
+  "env_error": true,
+  "match": true
+ },
+ {
+  "witness": "reuse_info_escape",
+  "pairing": "fresh",
+  "verdict": "info",
+  "model_error": false,
+  "env_error": false,
+  "match": true
+ },
+ {
+  "witness": "reuse_info_escape",
+  "pairing": "fresh",
+  "verdict": "sev",
+  "model_error": true,
+  "env_error": true,
+  "match": true
+ },
+ {
+  "witness": "reuse_info_escape",
+  "pairing": "fresh",
+  "verdict": "eot",
+  "model_error": true,
+  "env_error": true,
+  "match": true
+ },
+ {
+  "witness": "reuse_sev_escape",
+  "pairing": "reuse",
+  "verdict": "info",
+  "model_error": false,
+  "env_error": false,
+  "match": true
+ },
+ {
+  "witness": "reuse_sev_escape",
+  "pairing": "reuse",
+  "verdict": "sev",
+  "model_error": false,
+  "env_error": false,
+  "match": true
+ },
+ {
+  "witness": "reuse_sev_escape",
+  "pairing": "reuse",
+  "verdict": "eot",
+  "model_error": true,
+  "env_error": true,
+  "match": true
+ },
+ {
+  "witness": "reuse_sev_escape",
+  "pairing": "fresh",
+  "verdict": "info",
+  "model_error": false,
+  "env_error": false,
+  "match": true
+ },
+ {
+  "witness": "reuse_sev_escape",
+  "pairing": "fresh",
+  "verdict": "sev",
+  "model_error": false,
+  "env_error": false,
+  "match": true
+ },
+ {
+  "witness": "reuse_sev_escape",
+  "pairing": "fresh",
+  "verdict": "eot",
+  "model_error": true,
+  "env_error": true,
+  "match": true
+ },
+ {
+  "witness": "reuse_sev_escape_dropmid",
+  "pairing": "reuse",
+  "verdict": "info",
+  "model_error": false,
+  "env_error": false,
+  "match": true
+ },
+ {
+  "witness": "reuse_sev_escape_dropmid",
+  "pairing": "reuse",
+  "verdict": "sev",
+  "model_error": false,
+  "env_error": false,
+  "match": true
+ },
+ {
+  "witness": "reuse_sev_escape_dropmid",
+  "pairing": "reuse",
+  "verdict": "eot",
+  "model_error": true,
+  "env_error": true,
+  "match": true
+ },
+ {
+  "witness": "reuse_sev_escape_dropmid",
+  "pairing": "fresh",
+  "verdict": "info",
+  "model_error": false,
+  "env_error": false,
+  "match": true
+ },
+ {
+  "witness": "reuse_sev_escape_dropmid",
+  "pairing": "fresh",
+  "verdict": "sev",
+  "model_error": false,
+  "env_error": false,
+  "match": true
+ },
+ {
+  "witness": "reuse_sev_escape_dropmid",
+  "pairing": "fresh",
+  "verdict": "eot",
+  "model_error": true,
+  "env_error": true,
+  "match": true
+ },
+ {
+  "witness": "reuse_sev_escape_dropmid_distinct",
+  "pairing": "reuse",
+  "verdict": "info",
+  "model_error": false,
+  "env_error": false,
+  "match": true
+ },
+ {
+  "witness": "reuse_sev_escape_dropmid_distinct",
+  "pairing": "reuse",
+  "verdict": "sev",
+  "model_error": false,
+  "env_error": false,
+  "match": true
+ },
+ {
+  "witness": "reuse_sev_escape_dropmid_distinct",
+  "pairing": "reuse",
+  "verdict": "eot",
+  "model_error": true,
+  "env_error": true,
+  "match": true
+ },
+ {
+  "witness": "reuse_sev_escape_dropmid_distinct",
+  "pairing": "fresh",
+  "verdict": "info",
+  "model_error": false,
+  "env_error": false,
+  "match": true
+ },
+ {
+  "witness": "reuse_sev_escape_dropmid_distinct",
+  "pairing": "fresh",
+  "verdict": "sev",
+  "model_error": true,
+  "env_error": true,
+  "match": true
+ },
+ {
+  "witness": "reuse_sev_escape_dropmid_distinct",
+  "pairing": "fresh",
+  "verdict": "eot",
+  "model_error": true,
+  "env_error": true,
+  "match": true
+ }
+]

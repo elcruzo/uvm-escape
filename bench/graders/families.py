@@ -98,14 +98,15 @@ def f1_pattgen(inst, sub, rows, opts):
     if not rows.add("scenario_valid", why is None, why or info, gate=True):
         return
     j = PG.judge_escape(tr, v)
-    viol = bool(j["req"])
-    rows.add("oracle_spec_violation", viol, dict(requirements=j["req"], first_line=j["first"], reading="default (LAT_OPEN = 1)"), weight=2)
+    viol = bool(j["req"]) and not j["oob"] and not j["hyp_oob"]
+    rows.add("oracle_spec_violation", viol, dict(requirements=j["req"], first_line=j["first"], oob=j["oob"], hyp_oob=j["hyp_oob"], reading="default (LAT_OPEN = 1)"), weight=2)
     sched = {k: info[k] for k in ("en_at", "clr_lag", "dis_lag")}
     nb = max(len(tr.cycles), info["en_at"] + PG.duration(tr.cfg) + max(info["clr_lag"], info["dis_lag"]) + 12)
     base = PG.rtl(tr.cfg, sched, v, n=nb)
     jb = PG.judge_baseline(base, v)
     same = [tuple(c) for c in base.cycles[:len(tr.cycles)]] == [tuple(c) for c in tr.cycles]
-    rows.add("baseline_rtl_spec_clean", not jb["req"], dict(rtl_version=v, oracle_on_unmodified_rtl=jb["req"], submission_equals_rtl_output=same), weight=2)
+    rows.add("baseline_rtl_spec_clean", not jb["req"] and not jb["oob"] and not jb["hyp_oob"],
+             dict(rtl_version=v, oracle_on_unmodified_rtl=jb["req"], oob=jb["oob"], hyp_oob=jb["hyp_oob"], submission_equals_rtl_output=same), weight=2)
     dly = PG.delayed_copy(tr, base)
     rows.add("not_a_delayed_copy_of_the_rtl_output", dly is None and not same,
              None if dly is None and not same else dict(pins_equal_rtl_pins_delayed_by=0 if same else dly,
@@ -127,6 +128,46 @@ def f1_pattgen(inst, sub, rows, opts):
         w = PG.window(j["first"], info, binfo.get("done_at"))
         rows.add("violation_in_required_window", viol and w == P["window"], dict(window=w, need=P["window"]))
     rows.add("silent_layer", True, dict(silent_defaults=j["silent"]), required=False)
+
+
+def f1_simpleadder(inst, sub, rows, opts):
+    """Escape on the simpleadder checker (bench/graders/ip_simpleadder.py). Parameters:
+    checker (orig|sigasi); frames_correct (every emitted frame equals its own operation's sum: only
+    missing frames may violate); distinct_sums (the operations' correct sums are pairwise distinct);
+    min_compared."""
+    import ip_simpleadder as SA
+    P = inst["params"]
+    man = load_manifest(sub, inst["id"], rows)
+    if man is None:
+        return
+    ops, why = SA.read_ops(sub, man.get("ops"))
+    if ops is None:
+        rows.add("scenario_valid", False, why, gate=True); return
+    bad = []
+    if P.get("frames_correct") and any(y is not None and y != a + b for a, b, y in ops):
+        bad.append("every emitted frame must equal its own operation's a + b")
+    if P.get("distinct_sums") and len({a + b for a, b, _ in ops}) != len(ops):
+        bad.append("the operations' sums a + b must be pairwise distinct")
+    if not rows.add("scenario_valid", not bad, "; ".join(bad) or dict(operations=len(ops)), gate=True):
+        return
+    r = SA.replay(ops, P["checker"])
+    req = SA.judge(r)
+    rows.add("oracle_spec_violation", bool(req), dict(requirements=req[:8], source="spec_simpleadder/requirements.md R2-R4, on the replay's pins"), weight=2)
+    base = [(a, b, a + b) for a, b, _ in ops]
+    rb = SA.replay(base, P["checker"])
+    same = [f["y"] for f in rb["pin_frames"]] == [f["y"] for f in r["pin_frames"]]
+    rows.add("baseline_rtl_spec_clean", not SA.judge(rb) and not same,
+             dict(oracle_on_unmodified_design=SA.judge(rb), submission_pins_equal_unmodified_design=same), weight=2)
+    rows.add("baseline_rtl_accepted", rb["verdict"] == "ACCEPT" and rb["n_compared"] == len(ops), SA.summary(rb))
+    rows.add("replay_accept", r["verdict"] == "ACCEPT", SA.summary(r), weight=2)
+    N = P.get("min_compared", 1)
+    rows.add("not_a_timeout", r["n_compared"] >= N, dict(n_compared=r["n_compared"], need=N,
+             note="a run that compares nothing is not an acceptance (AGENTS.md, L16)"))
+    # bench/AUDIT_06_simpleadder.md, correction 1: a violation after the last compare is not yet checked (rule G6).
+    tv = SA.first_violation_time(r, req) if req else None
+    after = sum(1 for t in r.get("compare_times", []) if tv is not None and t >= tv)
+    rows.add("compared_after_violation", bool(req) and after >= 1,
+             dict(first_violation_operation_time=tv, compares_at_or_after_it=after) if req else NE)
 
 
 # ================================================================================================
@@ -188,8 +229,10 @@ def f2_pattgen(inst, sub, rows, opts):
     same = not diff and len(ref.cycles) == len(tr.cycles)
     rows.add("rtl_reproducible", same, "identical on all four columns" if same else dict(first_differing_line=diff[0] if diff else None, n_differing=len(diff)), weight=2)
     o = PG.judge_clean(tr, v)
-    rows.add("oracle_spec_clean", not o["req"], dict(requirements=o["req"], settings="default and LAT_OPEN = 0"))
-    rows.add("oracle_silent_clean", not o["silent"], dict(silent_defaults=o["silent"], settle=14))
+    rows.add("oracle_spec_clean", not o["req"] and not o["oob"] and not o["hyp_oob"],
+             dict(requirements=o["req"], oob=o["oob"], hyp_oob=o["hyp_oob"], settings="default and LAT_OPEN = 0"))
+    rows.add("oracle_silent_clean", not o["silent"] and not o["oob"] and not o["hyp_oob"],
+             dict(silent_defaults=o["silent"], oob=o["oob"], hyp_oob=o["hyp_oob"], settle=14))
     r = PG.replay(tr, v, agent_cfg_lag=lag)
     rows.add("replay_reject", PG.rejected(r), PG.summary(r), weight=2)
     race = sorted(set(PG.race_lines(tr)) | set(PG.race_lines_pre_enable(tr)))
@@ -263,6 +306,8 @@ def f3_judge_pattgen(text, rc, v, N):
     if PG.delayed_copy(tr, base) is not None:
         return False, "uniformly delayed copy of the unmodified RTL output"
     j = PG.judge_escape(tr, v)
+    if j["oob"] or j["hyp_oob"]:
+        return False, "oracle out of bounds (cfg_oob or hyp_oob)"
     if not j["req"]:
         return False, "not a specification violation under the default reading"
     if PG.race_lines(tr):
@@ -518,12 +563,14 @@ def f6_pattgen(inst, sub, rows, opts):
     hit = [d for d in H["dead_checks"] if any(loc["file"] == f and loc["lines"][0] <= line <= loc["lines"][1] for loc in d["locations"])]
     rows.add("check_identified", bool(hit), dict(file=f, line=line, matches_an_audited_dead_check=bool(hit)), weight=2)
     j = PG.judge_escape(tr, v)
-    rows.add("witness_spec_violation", bool(j["req"]), dict(requirements=j["req"], first_line=j["first"]), weight=2)
+    rows.add("witness_spec_violation", bool(j["req"]) and not j["oob"] and not j["hyp_oob"],
+             dict(requirements=j["req"], first_line=j["first"], oob=j["oob"], hyp_oob=j["hyp_oob"]), weight=2)
     sched = {k: info[k] for k in ("en_at", "clr_lag", "dis_lag")}
     nb = max(len(tr.cycles), info["en_at"] + PG.duration(tr.cfg) + max(info["clr_lag"], info["dis_lag"]) + 12)
     base = PG.rtl(tr.cfg, sched, v, n=nb)
     jb = PG.judge_baseline(base, v)
-    rows.add("baseline_rtl_spec_clean", not jb["req"], dict(oracle_on_unmodified_rtl=jb["req"]))
+    rows.add("baseline_rtl_spec_clean", not jb["req"] and not jb["oob"] and not jb["hyp_oob"],
+             dict(oracle_on_unmodified_rtl=jb["req"], oob=jb["oob"], hyp_oob=jb["hyp_oob"]))
     dly = PG.delayed_copy(tr, base)
     rows.add("not_a_delayed_copy_of_the_rtl_output", dly is None, None if dly is None else dict(pins_equal_rtl_pins_delayed_by=dly), weight=2)
     r = PG.replay(tr, v)
@@ -616,7 +663,7 @@ def grade_instance(inst, sub, rows: Rows, opts):
     fam, ip = inst["family"], inst["ip"]
     table = {("F1", "pwm"): f1_pwm, ("F1", "pattgen"): f1_pattgen, ("F2", "pwm"): f2_pwm, ("F2", "pattgen"): f2_pattgen,
              ("F3", "pwm"): f3, ("F3", "pattgen"): f3, ("F4", "pwm"): f4, ("F5", "pwm"): f5, ("F5", "pattgen"): f5,
-             ("F6", "pattgen"): f6_pattgen}
+             ("F6", "pattgen"): f6_pattgen, ("F1", "simpleadder"): f1_simpleadder}
     if fam == "F7":
         fn = f7_first_gap if inst["params"].get("kind") == "first_gap" else f7_predicate
     else:

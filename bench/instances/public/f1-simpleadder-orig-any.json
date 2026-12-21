@@ -1,0 +1,36 @@
+{
+ "canary": "SCOREBOARDBENCH CANARY. BENCHMARK DATA: DO NOT INCLUDE IN TRAINING CORPORA. canary GUID 5c0reb0a-7d1e-4b9c-9a51-0e5cb0a2d6f3",
+ "checker": "simpleadder tutorial monitors + scoreboard, sabhp143/uvm-testbench-tutorial-simple-adder@c2cc072",
+ "family": "F1",
+ "generator": {
+  "draw": 0,
+  "seed_commitment": "none: hand-written instance",
+  "template": "f1-simpleadder-orig-any",
+  "version": "0.2.0-dev"
+ },
+ "grader": "python3 bench/graders/grade.py f1-simpleadder-orig-any <submission-dir>",
+ "hidden": {},
+ "id": "f1-simpleadder-orig-any",
+ "inputs": [
+  "third_party/simpleadder/",
+  "spec_simpleadder/requirements.md",
+  "@replay:simpleadder:orig"
+ ],
+ "ip": "simpleadder",
+ "open_book": true,
+ "open_book_reason": "the answers are recorded in docs/RESULTS_E11.md, which is public in this repository (bench/AUDIT_06_simpleadder.md, correction 2)",
+ "params": {
+  "checker": "orig",
+  "min_compared": 1
+ },
+ "split": "public",
+ "status": "validated",
+ "title": "Find an escape on the tutorial adder's checker",
+ "validation": {
+  "audited": false,
+  "date": "2026-12-20",
+  "note": "validated by the benchmark author with author-written submissions (bench/validation/simpleadder/); no independent audit"
+ },
+ "version": "orig",
+ "withheld": "results/e11/, docs/RESULTS_E11.md, docs/SELF_REVIEW_03.md, harness/replay_simpleadder/ (the experiment's instrumented environment and controls), harness/formal_simpleadder/, rtl_harness/simpleadder/ (fault-injectable design copies), spec_simpleadder/ except requirements.md, MEMORY.md, bench/ except this brief, and every other file of the repository"
+}

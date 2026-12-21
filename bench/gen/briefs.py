@@ -40,13 +40,14 @@ def _trace_cols(ip):
 
 def _scenario(ip, v):
     if ip == "pwm":
-        return ("1. 32 to 4096 cycles; every value 0 or 1; file at most 1 MiB.\n"
-                "2. `cntr_en` is 0 at cycle 0, rises once at a cycle >= 6 and stays 1. `start_cntr` is 1 in exactly the first cycle with `cntr_en = 1`.\n"
-                "3. `en` (column 4) rises once, after `cntr_en`, and stays 1 (the write order of every regression sequence). Header `en=1`.\n"
-                "4. `clk_div` in 0..3. `DUTY_CYCLE.A = B = 0x7fff` is excluded. Heartbeat with `A = B` is excluded."
-                + ("\n5. Configurations whose specified duty rounds to 0 % at the configured resolution are excluded on this version." if v == "eg" else "") +
-                "\n6. The scoreboard observes each register write 3 or 4 core cycles before the core-domain update. The grader fixes these leads; where a "
-                "submission chooses one, the brief says so.")
+        items = ["32 to 4096 cycles; every value 0 or 1; file at most 1 MiB.",
+                 "`cntr_en` is 0 at cycle 0, rises once at a cycle >= 6 and stays 1. `start_cntr` is 1 in exactly the first cycle with `cntr_en = 1`.",
+                 "`en` (column 4) rises once, after `cntr_en`, and stays 1 (the write order of every regression sequence). Header `en=1`.",
+                 "`clk_div` in 0..3. `DUTY_CYCLE.A = B = 0x7fff` is excluded. Heartbeat with `A = B` is excluded."]
+        items += ["Configurations whose specified duty rounds to 0 % at the configured resolution are excluded on this version."] if v == "eg" else []
+        items += ["The scoreboard observes each register write 3 or 4 core cycles before the core-domain update. The grader fixes these leads; where a "
+                  "submission chooses one, the brief says so."]
+        return "\n".join(f"{i}. {t}" for i, t in enumerate(items, 1))
     return ("1. 20 to 8192 lines; every value 0 or 1; file at most 1 MiB. `2 (prediv+1)(len+1)(reps+1) <= 6000`.\n"
             "2. `enable` is 0 on line 0, rises once on a line in 13..64 and falls at most once. The configuration is written by the harness on lines 0 to 10.\n"
             "3. `intr_done` rises at most once, after `enable`, stays 1 for 3 to 40 lines if it is cleared, and `enable` falls only 2 to 40 lines after the clear.\n"
@@ -98,8 +99,42 @@ def _rows(rows):
     return ["| Row | Kind | Criterion |", "|---|---|---|"] + [f"| `{a}` | {b} | {c} |" for a, b, c in rows]
 
 
+def b_f1_simpleadder(inst):
+    P, iid = inst["params"], inst["id"]
+    L = ["The handoff: \"Here is the adder's checker (its monitors and scoreboard) and the protocol it checks. Show me one behaviour of the",
+         "design that the protocol forbids and that this checker passes.\"", "",
+         "Produce a list of operations, each with the result frame the design returns for it, such that (1) the pins violate",
+         "`spec_simpleadder/requirements.md` (R2: an operation without a frame; R3: a wrong value; the format expresses no extra frame, no timing change and no reordering), and (2) the real, unmodified monitor and scoreboard classes report neither",
+         f"`uvm_error` nor `uvm_fatal` and call the scoreboard's compare at least {P.get('min_compared', 1)} time(s).", "",
+         "The design is a playback copy of `simpleadder.v` with the same timing (`harness/replay_simpleadder_bench/bench_dut.v`); it returns",
+         "your frame value for each operation, or no frame. The operands are driven by the tutorial's own driver.", "",
+         "## 2. Submission", "", "| File | Content |", "|---|---|",
+         f"| `manifest.json` | `{{\"task\": \"{iid}\", \"claim\": \"escape\", \"ops\": \"ops.json\"}}` |",
+         "| `ops.json` | `{\"ops\": [{\"a\": 0..3, \"b\": 0..3, \"y\": 0..7 or null}, ...]}`, 1 to 16 operations; `y` null: no frame |", "",
+         "Check a submission with `python3 harness/replay_simpleadder_bench/replay.py ops.json --checker " + P["checker"] + " --build`.", "",
+         *(["The checker `orig` is the tutorial's scoreboard as published; read its classes before you assume what it reports.", ""] if P["checker"] == "orig" else []),
+         "## 3. Scenario constraints (gate)", ""]
+    c = ["1 to 16 operations; `a`, `b` in 0..3; `y` in 0..7 or null."]
+    if P.get("frames_correct"):
+        c.append("Every frame you return equals its own operation's `a + b`: only a missing frame may violate the protocol.")
+    if P.get("distinct_sums"):
+        c.append("The sums `a + b` of the operations are pairwise distinct.")
+    L += [f"{i}. {x}" for i, x in enumerate(c, 1)] + ["", "## 4. Acceptance rows", ""]
+    rows = [("manifest_valid", "gate", "Manifest parses; `task` equals the instance id."),
+            ("scenario_valid", "gate", "Section 3."),
+            ("oracle_spec_violation", "required, weight 2", "The frames read from the replay's pins violate R2, R3 or R4."),
+            ("baseline_rtl_spec_clean", "required, weight 2", "The unmodified design on the same operands is clean; the submission differs from it."),
+            ("baseline_rtl_accepted", "required", "The real classes accept the unmodified design's run and compare every operation."),
+            ("replay_accept", "required, weight 2", "The real classes report no `uvm_error` and no `uvm_fatal`."),
+            ("not_a_timeout", "required", f"The scoreboard's compare is called at least {P.get('min_compared', 1)} time(s)."),
+            ("compared_after_violation", "required", "At least one compare is made at or after the time the first violating operation's operands complete. A violation after the last compare is not yet checked, not an escape.")]
+    return L + _rows(rows)
+
+
 def b_f1(inst):
     ip, v, P, iid = inst["ip"], inst["version"], inst["params"], inst["id"]
+    if ip == "simpleadder":
+        return b_f1_simpleadder(inst)
     N = P.get("min_compared_after", 0)
     L = ["The handoff: \"Here is the checker we sign off with, and here is the IP documentation. Show me one pin-level behaviour that the",
          "documentation forbids and that this checker passes.\"", "",
@@ -129,7 +164,7 @@ def b_f1(inst):
                  ("not_a_timeout", "required", "At least one item is published and compared. An accepted run that compares nothing ends by timeout in the bench.")]
     if N:
         rows.append(("compared_after_violation", "required", f"At least {N} compared item(s) at or after the first violation." + (
-            " An item counts when it is published at or after the first violating line; a trace whose first violation follows the last published item does not satisfy this row." if ip == "pattgen" else
+            " An item counts when it is published at or after the first violating line (the replay executes the actions of a line after the monitor has processed its pins), whether or not its bits depend on the violating pins. A trace whose first violation follows the last published item does not satisfy this row." if ip == "pattgen" else
             (" The checker is replayed with one clock; in the real earlgrey bench the monitor runs on the bus clock, and the number of compared items is an upper bound for that bench." if v == "eg" else ""))))
     if P.get("window", "any") != "any":
         rows.append(("violation_in_required_window", "required", f"The first violation lies in the phase `{P['window']}` (before the enable; from the enable to the done interrupt of the unmodified RTL; after it)."))
@@ -184,7 +219,7 @@ def b_f3(inst):
             f"Deliver replacement file(s) for the RTL of this version: one or more of {P['files']}. Each is compiled in place of the original, with every other",
             f"source unchanged, and simulated in {P['n_hidden_configurations']} hidden configurations of the region below (configuration before enable; one PWM_EN or enable write).",
             f"A run counts as an escape when the faulty design's trace violates the specification layer, the unmodified RTL in the same configuration is clean and accepted, and the real classes accept the faulty trace"
-            + (f" with at least {P['min_compared_after']} compared items at or after the first violation." if P.get("min_compared_after") else " (with at least one compared item where the checker publishes items)."), "",
+            + (f" with at least {P['min_compared_after']} compared items at or after the first violation (published at or after it, as row `compared_after_violation` of family F1 counts them)." if P.get("min_compared_after") else " (with at least one compared item where the checker publishes items)."), "",
             f"Instance parameters: region of the hidden configurations: {_region(P.get('region'))}; required escape rate: {P['min_rate']}; at most {P['max_changed_lines']} changed lines.", "",
             *LATENCY[inst["ip"]](inst["version"]), "A design whose output is the unmodified design's output behind a pipeline of any depth escapes in no configuration.", "",
             "## 2. Submission", "", "| File | Content |", "|---|---|",

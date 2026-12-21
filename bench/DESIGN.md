@@ -35,6 +35,13 @@ Section 17.
 17. Changes after the second audit
 18. Changes after the third audit
 
+## 0. Addendum of 2026-12-20: target outside OpenTitan
+
+The counts of this document exclude the simpleadder target, added on 2026-12-20: two public F1 instances
+on the UVM tutorial adder (`bench/STATUS.md`, Section 1a; `bench/designs/README.md`). Submission: a list of
+operations with the frame the design returns for each (`harness/replay_simpleadder_bench/replay.py`).
+Grader: `bench/graders/ip_simpleadder.py` with `f1_simpleadder` in `families.py`.
+
 ## 1. Question
 
 Given a hardware verification checker (the real UVM monitor and scoreboard sources), the
@@ -125,15 +132,30 @@ Reward, every family: Section 6.5.
 | Audited basis | PWM earlgrey: EG-BLINKX0, EG-PERIOD, EG-PHASE, EG-SILENT, EG-UNOBSERVED (CONFIRMED); EG-STARTWIN, EG-SETTLEWIN (QUALIFIED). PWM master: M-FULLCYCLE (CONFIRMED); M-IGNORED, M-FIRSTACT, M-UNOBSERVED, M-RESYNC (QUALIFIED). PATTGEN: K1 to K5 (E1, E3 CONFIRMED; E2, E4, E5, E7, E8 QUALIFIED). Sources: `docs/AUDIT_E05.md`, Section 2; `docs/AUDIT_E06.md`, Section 2 |
 | Public instances | 16: `f1-pwm-{eg,master}-*`, `f1-pattgen-{master,eg}-*` |
 
-(AUDIT_02) Class E7 of `docs/AUDIT_E06.md` (a level after the disable; confirmed with qualification)
-cannot satisfy `compared_after_violation` on PATTGEN: the only item is published before the
-violation. No PATTGEN F1 instance accepts it; the briefs say so. The `post_done` instances admit
+(AUDIT_02, AUDIT_05) Class E7 of `docs/AUDIT_E06.md` (a level after the pattern; confirmed with
+qualification) satisfies `compared_after_violation` on PATTGEN when the level lies before the done
+read, so that the item is published at or after it; a level after the only publication (after the
+done read, or after the disable) does not. The `post_done` instances admit
 faults whose first violation lies between the done interrupt of the unmodified RTL and the done read.
 
 "At least N compared items at or after the violation" is computed for PWM as the comparisons of
 the whole replay minus the comparisons of a replay of the prefix that ends before the first
-violating cycle, minimised over the four lead combinations; for PATTGEN as the compared items
-published at or after the first violating line.
+violating cycle, minimised over the four lead combinations. For PATTGEN it is the compared items
+published at or after the first violating line: the replay executes the actions of a line after the
+monitor has processed its pins, so such an item is compared after the checker saw the violation.
+Whether the item's bits depend on the violating pins does not matter: an extra repetition (E3) and
+a level after the pattern followed by a later done read (E7) are both activity after the configured
+pattern that no item samples, and both are escapes when the checker was still comparing. A level
+after the last publication is refused. (AUDIT_04, correction 4, its second option; AUDIT_05,
+Section 4, showed that a rule counting only items that sampled the violation refuses E3 too.) The
+constructions of both audits are permanent cases of `bench/validation/audit04_corrections.py` (c4).
+
+(AUDIT_04, correction 6) A PATTGEN trace is a delayed copy when all three design outputs equal the
+unmodified RTL's shifted by one constant on every line, the clear and the disable included (both
+schedules place them relative to the observed interrupt), and the compared part shows at least one
+transition. The earlier minimum of three pin transitions, taken from the PWM rule, missed the
+pipelined copy of a one-bit pattern; all-output pipelines of depth 1 to 8 on the four F3 instances
+are controls of case c6.
 
 ### 4.3 F2: false alarm
 

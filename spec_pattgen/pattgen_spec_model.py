@@ -2,7 +2,7 @@
 """Cycle-accurate documentation-only model of OpenTitan PATTGEN channel 0 (stdlib only).
 
 Same semantics as spec_pattgen/pattgen_spec_oracle.sv, formulated in closed form (cycle index
-arithmetic) instead of counters. Requirements: requirements.md; readings: ambiguities.md;
+arithmetic) instead of counters. Start latencies: NH slots (requirements.md REQ-10, 10.1, 10.2). Requirements: requirements.md; readings: ambiguities.md;
 defaults: silent_defaults.md.
 
 API
@@ -176,8 +176,9 @@ class Result:
     sid: list            # per cycle: silent_id mask after the cycle
     first: dict          # id -> first cycle
     cfg_oob: bool = False
-    late: bool = False           # only the untracked reading "latency > DEPTH" is left
+    late: bool = False           # hyp_oob at end of trace: every slot died (or intr_done rose early) after a live start was dropped
     done_missing: bool = False   # REQ-14 on a finite trace: completed, intr_done never seen
+    hyp_oob: list = dataclasses.field(default_factory=list)  # per cycle: hyp_oob after the cycle (sticky)
 
     @property
     def req_ids(self):
@@ -195,6 +196,10 @@ class Result:
         return None
 
 
+class OracleOutOfBoundsError(ValueError):
+    """Raised by judge_trace when cfg_oob or hyp_oob prevents the oracle from judging the trace."""
+
+
 def judge(cfg: dict, enable, intr_done, pcl, pda, version="master", **params) -> Result:
     c, p = _cfg(cfg), _params(params)
     eg = bool(VERSIONS[version])
@@ -202,15 +207,17 @@ def judge(cfg: dict, enable, intr_done, pcl, pda, version="master", **params) ->
     E, F, X = ref.E, ref.F, ref.X
     lmin, depth = p["LAT_MIN"], p["DEPTH"]
     nh = depth - lmin + 1
-    jd = p["LAT_DEF"] - lmin
     ip, idd, ep = _sets(c, eg)
     oob = (c["prediv"] >> p["PREDIV_W"]) != 0
     lat_eff = max(p["LAT_MAX"], c["prediv"] + 1)
-    eff = [lmin + j <= lat_eff for j in range(nh)]              # S-09 bound
-    mask = [bool(p["LAT_OPEN"]) or eff[j] for j in range(nh)]
     strict, lat_open = bool(p["STRICT"]), bool(p["LAT_OPEN"])
+    # NH slots, each one start-latency hypothesis. They start as L = LAT_MIN .. DEPTH; while the "not started yet" reading is
+    # alive (wt: pins in the REQ-08 sets in every cycle since E), a start later than E + DEPTH takes a dead slot in its cycle.
+    lat = [lmin + j for j in range(nh)]
+    eff = lambda j: lat[j] <= lat_eff                          # S-09 bound
+    mask = lambda j: lat_open or eff(j)
     alive = [True] * nh
-    w, late = True, False
+    wt, late, dropped = True, False, False
     chg = [False, False]
     aseen, adead, isw = [False, False], False, False
     viol, reqm, sidm = False, 0, 0
@@ -224,12 +231,13 @@ def judge(cfg: dict, enable, intr_done, pcl, pda, version="master", **params) ->
         res.spec.append(int(viol))
         res.req.append(reqm)
         res.sid.append(sidm)
+        res.hyp_oob.append(int(late))
 
     for t in range(len(enable)):
         done, pc, pd = intr_done[t], pcl[t], pda[t]
         pclp = pcl[t - 1] if t else 0
         pdap = pda[t - 1] if t else 0
-        if oob or (X is not None and t >= X) or viol:
+        if oob or (X is not None and t >= X) or viol or late:
             out()
             continue
         fell = F is not None and t >= F
@@ -238,21 +246,31 @@ def judge(cfg: dict, enable, intr_done, pcl, pda, version="master", **params) ->
         idle_p, idle_d = pc in ip, pd in idd
         idle_ok = idle_p and idle_d
         const_p, const_d = pc == pclp, pd == pdap
-        tps = [ref.x0(t - lmin - j) for j in range(nh)]
-        alive_m = [alive[j] and mask[j] for j in range(nh)]
+        spawn_ok = (not strict) and lat_open and wt and seen_en and not fell and (t - E > depth)
+        no_slot = False
+        if spawn_ok:
+            free = next((j for j in range(nh) if not (alive[j] and mask(j))), None)
+            if free is None:
+                no_slot = True                                   # more starts than slots (10.2)
+            else:
+                lat[free], alive[free] = t - E, True             # the start in this cycle
+        start_okp = pc == c["polarity"]
+        start_okd = (pd == (c["data"] & 1)) or (bool(p["PDA_LAG"]) and idle_d)
+        start_ok = start_okp and start_okd
+        dropped_now = dropped or (no_slot and start_ok)          # only a genuinely live unslotted start sets dropped
+        tps = [ref.x0(t - lat[j]) for j in range(nh)]
+        alive_m = [alive[j] and mask(j) for j in range(nh)]
         any_q = any(alive_m)
-        alive_n, w_n, late_n = list(alive), w, late
+        alive_n, wt_n, late_n = list(alive), wt, late
         aseen_n, adead_n, isw_n = list(aseen), adead, isw
         pin_viol, cause = False, 0
         ups, uds = set(ALL), set(ALL)
         hyp = None
-        if not late and seen_en:
-            hyp = [_hyp(tps[j], ref.x0(t - lmin - j - 1), pc, pd, pclp, pdap, ip, idd, ep)
+        if seen_en:
+            hyp = [_hyp(tps[j], ref.x0(t - lat[j] - 1), pc, pd, pclp, pdap, ip, idd, ep)
                    for j in range(nh)]
             alive_n = [alive_m[j] and hyp[j][2] for j in range(nh)]
-        if late:
-            pass
-        elif not seen_en:
+        if not seen_en:
             if t > 0:
                 ups = {pclp} if chg[0] else ({pclp} | ip)
                 uds = {pdap} if chg[1] else ({pdap} | idd)
@@ -261,39 +279,46 @@ def judge(cfg: dict, enable, intr_done, pcl, pda, version="master", **params) ->
                 if pd not in uds:
                     pin_viol, cause = True, cause | (R(9) if chg[1] else R(8))
         elif not fell:
-            w_win = t <= E + depth
-            w_n = w and (idle_ok or not w_win)
+            wt_n = wt and idle_ok
             for j in range(nh):
                 if alive_m[j]:
                     cause |= hyp[j][3]
-            if not any(alive_n):
-                if lat_open and w_n:
-                    late_n = True
-                else:
-                    pin_viol = True
+            if no_slot:
+                if not start_okp:
+                    cause |= R(1) | R(2) | R(10)
+                if not start_okd:
+                    cause |= R(4) | R(10) | R(11)
+            if not any(alive_n) and not (lat_open and wt_n):     # no start reading left, and the pattern did start
+                late_n, pin_viol = dropped_now, not dropped_now  # a dropped start might explain the pins: hyp_oob, never silent accept
             ups, uds = set(), set()
             for j in range(nh):
                 if alive_m[j]:
                     ups |= hyp[j][0]
                     uds |= hyp[j][1]
-            if lat_open and w:
-                ups |= ip if w_win else ALL
-                uds |= idd if w_win else ALL
+            if lat_open and wt:                                  # not started yet: the REQ-08 sets
+                ups |= ip
+                uds |= idd
+            if no_slot:                                          # the unslotted start in this cycle (independent of pcl/pda)
+                ups |= {c["polarity"]}
+                uds |= {c["data"] & 1} | (set(idd) if p["PDA_LAG"] else set())
+            if dropped:                                          # an earlier dropped start: its pins are not known
+                ups, uds = set(ALL), set(ALL)
         else:
             isw_n = (isw and const_p and const_d) or (any_q and idle_ok)
             if not adead:
                 if (aseen[0] and not const_p) or (aseen[1] and not const_d):
                     adead_n = True
                 aseen_n = [aseen[0] or idle_p, aseen[1] or idle_d]
-            w_open = lat_open and w
-            pin_viol = not any(alive_n) and not isw_n and adead_n and not w_open
+            w_open = lat_open and wt                             # never started: no reading pins the pins down
+            lost = not any(alive_n) and not isw_n and adead_n and not w_open
+            late_n, pin_viol = late_n or (lost and dropped), lost and not dropped
             cause = R(9) if idle_ok else R(12)
             ups, uds = set(), set()
             for j in range(nh):
                 if alive_m[j]:
                     ups |= hyp[j][0]
                     uds |= hyp[j][1]
-            if w_open:
+            if w_open or dropped:
                 ups, uds = set(ALL), set(ALL)
             if not adead:
                 ups |= {pclp} if aseen[0] else ALL
@@ -306,8 +331,10 @@ def judge(cfg: dict, enable, intr_done, pcl, pda, version="master", **params) ->
                 uds |= idd
         # intr_done
         allow_now = allow or any(alive_n[j] and tps[j][3] for j in range(nh))
-        early = bool(done) and not allow_now and not fell and not late_n
-        cnt_end = tps[nh - 1][0] >= ENDW and not fell
+        early_raw = bool(done) and not allow_now and not fell and not late_n
+        early = early_raw and not dropped_now
+        late_final = (not strict) and (late_n or (early_raw and dropped_now))
+        cnt_end = ref.x0(t - depth)[0] >= ENDW and not fell     # the deepest initially tracked latency has completed
         late_d = p["DONE_MAX"] > 0 and cnt_end and dl == p["DONE_MAX"] and not (seen or done)
         sticky = bool(p["CHECK_STICKY"]) and seen and not done
         # silent layer: default reading
@@ -329,7 +356,7 @@ def judge(cfg: dict, enable, intr_done, pcl, pda, version="master", **params) ->
                         s |= R(2) if idle_p else R(8)
                     if dm:
                         s |= R(3) if idle_d else R(8)
-            elif not alive_n[jd]:
+            elif not any(alive_n[j] and lat[j] == p["LAT_DEF"] for j in range(nh)):
                 s |= R(1)
             elif d_ph == ACT:
                 s |= R(11)
@@ -346,7 +373,7 @@ def judge(cfg: dict, enable, intr_done, pcl, pda, version="master", **params) ->
             s |= R(6)
         if seen and not done:
             s |= R(7)
-        if seen_en and not fell and not any(alive_n[j] and eff[j] for j in range(nh)):
+        if seen_en and not fell and not any(alive_n[j] and eff(j) for j in range(nh)):
             s |= R(9)
         s_esc = s & ~R(7)
         strict_viol = strict and s_esc != 0
@@ -373,7 +400,7 @@ def judge(cfg: dict, enable, intr_done, pcl, pda, version="master", **params) ->
         # state update
         if not seen_en and t > 0:
             chg = [chg[0] or not const_p, chg[1] or not const_d]
-        alive, w, late = alive_n, w_n, late_n
+        alive, wt, dropped, late = alive_n, wt_n, dropped_now, late_final and not viol_now
         aseen, adead, isw = aseen_n, adead_n, isw_n
         allow, seen, ddone = allow_now, seen or bool(done), ddone_now
         if cnt_end and dl != p["DONE_MAX"]:
@@ -391,19 +418,25 @@ def judge(cfg: dict, enable, intr_done, pcl, pda, version="master", **params) ->
         res.spec.append(int(viol))
         res.req.append(reqm)
         res.sid.append(sidm)
+        res.hyp_oob.append(int(late))
     res.late = late
-    # REQ-14 on a finite trace: every tracked reading still alive has completed, no intr_done
-    if not (oob or viol or late or X is not None or F is not None) and E is not None and enable:
+    # REQ-14 on a finite trace: every tracked reading still alive has completed (and none dropped), no intr_done
+    if not (oob or viol or late or dropped or X is not None or F is not None) and E is not None and enable:
         t_end = len(enable) - 1
-        live = [j for j in range(nh) if alive[j] and mask[j]]
+        live = [j for j in range(nh) if alive[j] and mask(j)]
         res.done_missing = (not seen and bool(live)
-                            and all(ref.x0(t_end - lmin - j)[0] >= ENDW for j in live))
+                            and all(ref.x0(t_end - lat[j])[0] >= ENDW for j in live))
     return res
 
 
 def judge_trace(trace, version="master", **params):
-    """trace: tools/pattgen_trace.Trace. Returns (REQ ids, silent ids, {id: first cycle})."""
+    """trace: tools/pattgen_trace.Trace. Returns (REQ ids, silent ids, {id: first cycle}).
+    Raises OracleOutOfBoundsError if cfg_oob or hyp_oob (the oracle could not judge the trace)."""
     r = judge(trace.cfg, trace.enable, trace.intr_done, trace.pcl, trace.pda, version, **params)
+    if r.cfg_oob:
+        raise OracleOutOfBoundsError(f"cfg_oob: prediv={trace.cfg.get('prediv')} exceeds PREDIV_W")
+    if r.late:
+        raise OracleOutOfBoundsError("hyp_oob: more live start-latency hypotheses than NH slots")
     return r.req_ids, r.silent_ids, dict(r.first)
 
 

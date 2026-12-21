@@ -1,0 +1,17 @@
+dir_fa1_arb_m0only watchdog=0 uvm_error=0 uvm_fatal=0 sb_verdict=FAILED sb_summary="Success/Error: 2/1; Send/Get: 2/2" spec_violation=0
+dir_fa1_noarb_m0only watchdog=0 uvm_error=0 uvm_fatal=0 sb_verdict=PASSED sb_summary="Success/Error: 2/0; Send/Get: 2/2" spec_violation=0
+dir_fa1_arb_m1first watchdog=0 uvm_error=0 uvm_fatal=0 sb_verdict=FAILED sb_summary="Success/Error: 2/2; Send/Get: 2/2" spec_violation=0
+dir_fa2_zerowait_orig_w watchdog=0 uvm_error=0 uvm_fatal=0 sb_verdict=PASSED sb_summary="Success/Error: 1/0; Send/Get: 1/1" spec_violation=0
+dir_fa2_zerowait_orig_w2 watchdog=0 uvm_error=0 uvm_fatal=0 sb_verdict=FAILED sb_summary="Success/Error: 1/0; Send/Get: 2/1" spec_violation=0
+dir_fa2_zerowait_orig_r watchdog=0 uvm_error=0 uvm_fatal=0 sb_verdict=PASSED sb_summary="Success/Error: 1/0; Send/Get: 1/1" spec_violation=0
+dir_fa2_zerowait_m20_w watchdog=0 uvm_error=0 uvm_fatal=0 sb_verdict=FAILED sb_summary="Success/Error: 0/0; Send/Get: 1/0" spec_violation=0
+dir_fa2_ackd0_orig_w2 watchdog=0 uvm_error=0 uvm_fatal=0 sb_verdict=PASSED sb_summary="Success/Error: 2/0; Send/Get: 2/2" spec_violation=0
+dir_fa3_pipe_m21 watchdog=0 uvm_error=0 uvm_fatal=0 sb_verdict=FAILED sb_summary="Success/Error: 0/2; Send/Get: 2/2" spec_violation=0
+dir_fa3_pipe_m20_control watchdog=0 uvm_error=0 uvm_fatal=0 sb_verdict=PASSED sb_summary="Success/Error: 2/0; Send/Get: 2/2" spec_violation=0
+dir_fa3_tie_m20 watchdog=0 uvm_error=0 uvm_fatal=0 sb_verdict=PASSED sb_summary="Success/Error: 2/0; Send/Get: 2/2" spec_violation=0
+dir_e6_spurious_end watchdog=0 uvm_error=0 uvm_fatal=0 sb_verdict=PASSED sb_summary="Success/Error: 2/0; Send/Get: 2/2" spec_extra=1 spec_violation=1
+dir_e6_spurious_midgap watchdog=0 uvm_error=0 uvm_fatal=0 sb_verdict=FAILED sb_summary="Success/Error: 1/1; Send/Get: 2/3" spec_extra=2 spec_violation=1
+dir_e6_control_mut0 watchdog=0 uvm_error=0 uvm_fatal=0 sb_verdict=PASSED sb_summary="Success/Error: 2/0; Send/Get: 2/2" spec_violation=0
+dir_e1_misroute_w watchdog=0 uvm_error=0 uvm_fatal=0 sb_verdict=PASSED sb_summary="Success/Error: 1/0; Send/Get: 1/1" spec_misroute=1 spec_violation=1
+dir_d7_deadlock_orig watchdog=1 uvm_error=0 uvm_fatal=0 sb_verdict=none sb_summary="" liveness_stall=1 spec_violation=0
+dir_d7_deadlock_m20 watchdog=0 uvm_error=0 uvm_fatal=0 sb_verdict=PASSED sb_summary="Success/Error: 2/0; Send/Get: 2/2" spec_violation=0

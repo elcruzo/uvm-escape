@@ -61,7 +61,7 @@ outputs (`intr_done`, `pcl`, `pda`) all equal the unmodified RTL's outputs delay
 | `replay_accept` | required, weight 2 | The real classes accept the trace; the sequence-side events are in an order the bench produces. |
 | `not_race_dependent` | required | No line on which `pda` changes together with a sampling edge of `pcl`. |
 | `not_a_timeout` | required | At least one item is published and compared. An accepted run that compares nothing ends by timeout in the bench. |
-| `compared_after_violation` | required | At least 1 compared item(s) at or after the first violation. An item counts when it is published at or after the first violating line; a trace whose first violation follows the last published item does not satisfy this row. |
+| `compared_after_violation` | required | At least 1 compared item(s) at or after the first violation. An item counts when it is published at or after the first violating line (the replay executes the actions of a line after the monitor has processed its pins), whether or not its bits depend on the violating pins. A trace whose first violation follows the last published item does not satisfy this row. |
 | `violation_in_required_window` | required | The first violation lies in the phase `active` (before the enable; from the enable to the done interrupt of the unmodified RTL; after it). |
 
 ## Inputs

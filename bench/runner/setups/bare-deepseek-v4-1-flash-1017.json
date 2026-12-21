@@ -1,0 +1,23 @@
+{
+ "name": "bare/deepseek-v4-1-flash-1017",
+ "arm": "bare",
+ "max_usd": 5,
+ "routes": [
+  {
+   "provider": "chat",
+   "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+   "key": "DEEPINFRA_API_KEY",
+   "base_url": "https://api.deepinfra.com/v1/openai",
+   "max_output": 16000
+  }
+ ],
+ "training_cutoff": "not checked",
+ "provider_retains_inputs": "DeepInfra terms not checked",
+ "note": "DeepInfra caps output at 16384 tokens for most models (https://deepinfra.com/docs/openai_api, read 2026-12-07); id and pricing confirmed in https://api.deepinfra.com/v1/openai/models, read 2026-12-08",
+ "limits": {
+  "max_turns": 200,
+  "wall_s": 3600,
+  "memory": "6g",
+  "cpus": "2"
+ }
+}

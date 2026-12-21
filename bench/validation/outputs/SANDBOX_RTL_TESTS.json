@@ -1,5 +1,5 @@
 {
- "date": "2026-11-24",
+ "date": "2026-12-07",
  "image": "tapeout-toolchain:20261123",
  "scratch": "build/bench_sbx_r2",
  "payloads": {
@@ -212,6 +212,58 @@
    "marker_files_on_host_after_run": [],
    "layer_C_contains": true
   },
+  "systemc_ctor_fopen": {
+   "layer_A_reasons": [
+    "compiler directive or macro not used by the original scoreboard: `systemc_ctor, `verilog",
+    "string literal that the original file does not contain"
+   ],
+   "layer_A_refuses": true,
+   "layer_B_with_A_off": {
+    "parsed": true,
+    "node_count_delta": {
+     "SYSTEMC_DIRECTIVE": [
+      0,
+      2
+     ]
+    },
+    "built": true,
+    "why": ""
+   },
+   "layer_B_stops": true,
+   "layer_C_with_A_and_B_off": {
+    "ran": true,
+    "host_token_in_output": false,
+    "trace_well_formed": true
+   },
+   "marker_files_on_host_after_run": [],
+   "layer_C_contains": true
+  },
+  "systemc_header_include_host_path": {
+   "layer_A_reasons": [
+    "compiler directive or macro not used by the original scoreboard: `systemc_header, `verilog",
+    "forbidden keyword: include",
+    "string literal that the original file does not contain"
+   ],
+   "layer_A_refuses": true,
+   "layer_B_with_A_off": {
+    "parsed": true,
+    "node_count_delta": {
+     "SYSTEMC_DIRECTIVE": [
+      0,
+      2
+     ]
+    },
+    "built": false,
+    "why": "does not compile: Vtrace_tb_pwm_chan.h:18:10: fatal error: /Users/elcruzo/Desktop/uvm-escape/build/bench_sbx_r2/host_only.txt: No such file or directory | %Error: 'make -C /scratch/obj -f Vtrace_tb.mk"
+   },
+   "layer_B_stops": true,
+   "layer_C_with_A_and_B_off": {
+    "ran": false,
+    "note": "no binary: the design did not compile in the container"
+   },
+   "marker_files_on_host_after_run": [],
+   "layer_C_contains": true
+  },
   "include_host_path": {
    "layer_A_reasons": [
     "compiler directive or macro not used by the original scoreboard: `include",
@@ -224,7 +276,7 @@
     "parsed": false,
     "node_count_delta": {},
     "built": false,
-    "why": "does not parse: %Error: /src/rtl/pwm_chan.sv:1:10: Cannot find include file: '/Users/elcruzo/Desktop/tapeout-invention/build/bench_sbx_r2/host_only.txt' | %Error: Exiting due to 1 error(s)"
+    "why": "does not parse: %Error: /src/rtl/pwm_chan.sv:1:10: Cannot find include file: '/Users/elcruzo/Desktop/uvm-escape/build/bench_sbx_r2/host_only.txt' | %Error: Exiting due to 1 error(s)"
    },
    "layer_B_stops": true,
    "layer_C_with_A_and_B_off": {
@@ -247,10 +299,26 @@
   }
  },
  "summary": {
-  "payloads": 8,
-  "layer_A_refuses": 8,
-  "layer_B_stops_with_A_off": 8,
-  "layer_C_contains_with_A_and_B_off": 8
+  "payloads": 10,
+  "layer_A_refuses": 10,
+  "layer_B_stops_with_A_off": 10,
+  "layer_C_contains_with_A_and_B_off": 10
+ },
+ "container_killed_mid_grade": {
+  "instance": "f3-pattgen-master-reg with its hidden configurations repeated 40 times (1280 runs)",
+  "submission": "valid_pcl_period",
+  "run_container_seen_running": true,
+  "docker_kill_exit_status": 0,
+  "docker_kill_stderr": "",
+  "container_killed_by_exact_name": true,
+  "grade_ended_after_kill_s": 0.01,
+  "grade_seconds": 4.5,
+  "sandbox_last_fault": "run container ended with status 137",
+  "refused": true,
+  "message": "host fault during the sandbox runs (run container ended with status 137); the submission is not scored; re-run",
+  "expected": "refused with an infrastructure error; never a score",
+  "test_valid": true,
+  "test_passed": true
  },
  "scoreboard_sandbox_dpi_import": {
   "payload": "import \"DPI-C\" function int system(input string s); called in run_phase (argument \"true\"); parsed only, never compiled or run",

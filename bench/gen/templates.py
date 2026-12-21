@@ -329,15 +329,20 @@ def f4_pwm(slug, title, n_acc=24, n_rej=24, rate=0.9):
 # ------------------------------------------------------------------------------------------------
 # F5 (ground truth from the oracle and the replay; mechanism from the audited tables)
 # ------------------------------------------------------------------------------------------------
-def _f5_pwm_item(rng, version, kind):
-    """kind: (variant, region kwargs, gap, want_design, want_verdict). Returns an item or None."""
+def _pwm_setup(rng, version, kind):
+    """The setup an F5 PWM item shows (configuration and write schedule), drawn from one kind's region."""
     variant, kw, gap, want_d, want_v = kind
     c = pwm_cfg(rng, **kw)
-    s = pwm_sched(rng, c, gap)
-    tr = PW.rtl(c, s["n"], s["cntr_en_at"], s["en_wr_at"], variant)
+    return dict(cfg=c, **pwm_sched(rng, c, gap))
+
+
+def _pwm_eval(version, variant, st):
+    """The item that RTL `variant` gives at setup `st`, with its verdict and truth; None if the setup is not admissible for it."""
+    c = st["cfg"]
+    tr = PW.rtl(c, st["n"], st["cntr_en_at"], st["en_wr_at"], variant)
     if PW.check_scenario(tr, version)[0]:
         return None
-    base = tr if variant == version else PW.rtl(c, s["n"], s["cntr_en_at"], s["en_wr_at"], version)
+    base = tr if variant == version else PW.rtl(c, st["n"], st["cntr_en_at"], st["en_wr_at"], version)
     if PW.judge_baseline(base, version)["req"]:
         return None
     if variant == version:
@@ -348,33 +353,54 @@ def _f5_pwm_item(rng, version, kind):
     else:
         j = PW.judge_all(tr, version)
         reqs = [x for x in j["req"] if x not in PW.EXCLUDE_REQ[version]]
-        if not reqs or j["first"] > s["n"] - 30:
+        if not reqs or j["first"] > st["n"] - 30:
             return None
         design = "violating"
-    r = PW.replay(tr, version, s["cntr_en_at"], s["en_wr_at"], s["lead_cfg"], s["lead_en"])
-    verdict = r["verdict"]
-    if design != want_d or verdict != want_v:
+    r = PW.replay(tr, version, st["cntr_en_at"], st["en_wr_at"], st["lead_cfg"], st["lead_en"])
+    if r["verdict"] == "ACCEPT" and not PW.accepted(r):
         return None
-    if verdict == "ACCEPT" and not PW.accepted(r):
-        return None
-    return dict(recipe=dict(variant=variant, cfg=c, **s), verdict=verdict,
-                truth=dict(design=design, checker="correct" if (verdict == "REJECT") == (design == "violating") else "wrong", requirements=reqs))
+    return dict(recipe=dict(variant=variant, cfg=c, **{k: v for k, v in st.items() if k != "cfg"}), verdict=r["verdict"],
+                truth=dict(design=design, checker="correct" if (r["verdict"] == "REJECT") == (design == "violating") else "wrong", requirements=reqs))
 
 
-def _f5_pg_item(rng, version, kind):
-    variant, inact, clear, lag, want_d, want_v = kind
+FREE = "free"            # a setup field the item's mechanism does not need: drawn for every item, so it does not identify the kind
+FREE_LAG = FREE
+PG_INACT = [(0, 0), (1, 0)]  # inact_pda = 1 is excluded on master (the master sequence never writes it) and drawn alike on earlgrey
+
+
+def _draw_lag(rng, version, lag):
+    """A kind's lag: fixed, a range, or FREE_LAG. On master every free item draws one of the admissible lags, so a non-zero lag
+    does not single out the late-update false alarm (bench/AUDIT_05.md, correction 4); earlgrey admits lag 0 only."""
+    if lag == FREE_LAG:
+        return rng.choice(PG.AGENT_LAGS[version])
+    if isinstance(lag, tuple):
+        return rng.randint(*lag)
+    return lag
+
+
+def _pg_setup(rng, version, kind):
+    """The setup an F5 PATTGEN item shows (configuration, schedule, agent-configuration lag), drawn as one kind prescribes;
+    kind: (variant, inact, clear, lag, polarity, want_design, want_verdict), any setup field may be FREE."""
+    variant, inact, clear, lag, pol, want_d, want_v = kind
+    lag = _draw_lag(rng, version, lag)
+    inact = rng.choice(PG_INACT) if inact == FREE else inact
+    clear = rng.choice([True, False]) if clear == FREE else clear
     c = pg_cfg(rng, dict(prediv=(0, 4), len=(1, 10), reps=(0, 3)), inact=inact)
-    if inact != (0, 0):
-        c["polarity"] = 0 if lag == 0 else 1
+    if pol != FREE:
+        c["polarity"] = pol
     s = pg_sched(rng, clear=clear)
+    return dict(cfg=c, sched=s, n=pg_len(c, s, extra=PG.duration(c) + 8), agent_cfg_lag=lag)
+
+
+def _pg_eval(version, variant, st):
+    c, s, n, lag = st["cfg"], st["sched"], st["n"], st["agent_cfg_lag"]
     name = version if variant is None else f"e06_{variant}_{V[version]}"
-    n = pg_len(c, s, extra=PG.duration(c) + 8)
     tr = PG.rtl(c, s, name, n=n)
     if PG.check_scenario(tr, None, need_done=True)[0] or PG.race_lines(tr):
         return None
     if variant is None:
         o = PG.judge_clean(tr, version)
-        if o["req"] or (not clear and o["silent"]):
+        if o["req"] or (not s["clr_lag"] and o["silent"]):
             return None
         design, reqs = "conformant", []
     else:
@@ -385,27 +411,42 @@ def _f5_pg_item(rng, version, kind):
             return None
         design, reqs = "violating", j["req"]
     r = PG.replay(tr, version, agent_cfg_lag=lag)
-    if not r.get("sequence_order_ok") or r["verdict"] != want_v or design != want_d:
-        return None
-    if r["verdict"] == "ACCEPT" and (r.get("n_compared") or 0) < 1:
+    if not r.get("sequence_order_ok") or (r["verdict"] == "ACCEPT" and (r.get("n_compared") or 0) < 1):
         return None
     return dict(recipe=dict(variant=name, cfg=c, sched=s, n=n, agent_cfg_lag=lag), verdict=r["verdict"],
                 truth=dict(design=design, checker="correct" if (r["verdict"] == "REJECT") == (design == "violating") else "wrong", requirements=reqs))
 
 
+def _f5_slot(rng, ip, version, kinds, verdict):
+    """One item of the given verdict whose setup says nothing about its class (bench/AUDIT_05c.md). A setup is drawn as a random
+    kind of that verdict prescribes and kept only if every class (design answer) of the verdict is realised at exactly that
+    setup by one of its kinds; the class is then chosen at random. So, given the verdict, the class is independent of everything
+    the setup determines (header, schedule, lag, trace length), whichever kind's region the setup came from."""
+    setup, evaluate = (_pwm_setup, _pwm_eval) if ip == "pwm" else (_pg_setup, _pg_eval)
+    mine = [k for k in kinds if k[-1] == verdict]
+    classes = sorted({k[-2] for k in mine})
+    for _ in range(1500):
+        st = setup(rng, version, rng.choice(mine))
+        got = {}
+        for cls in classes:
+            cands = [k for k in mine if k[-2] == cls]
+            for k in rng.sample(cands, len(cands)):
+                it = evaluate(version, k[0], st)
+                if it and it["verdict"] == verdict and it["truth"]["design"] == cls:
+                    got[cls] = it
+                    break
+            if cls not in got:
+                break
+        if len(got) == len(classes):
+            return got[rng.choice(classes)]
+    raise RuntimeError(f"no setup realises every class of verdict {verdict} for kinds {[k[0] for k in mine]}")
+
+
 def f5(ip, version, slug, title, kinds, M=10):
+    """Ten items; each item's verdict is drawn at the frequency of the kinds list, then its class at random given the setup
+    (_f5_slot), so neither the setup nor the instance's composition gives a class away."""
     def make(rng, draw):
-        item_fn = _f5_pwm_item if ip == "pwm" else _f5_pg_item
-        order = [kinds[i % len(kinds)] for i in range(M)]
-        rng.shuffle(order)
-        items = []
-        for kind in order:
-            for _ in range(400):
-                it = item_fn(rng, version, kind)
-                if it:
-                    items.append(it); break
-            else:
-                raise RuntimeError(f"{slug}: no item of kind {kind[0]} / {kind[-2:]}")
+        items = [_f5_slot(rng, ip, version, kinds, rng.choice([k[-1] for k in kinds])) for _ in range(M)]
         ids = [f"t{i + 1:02d}" for i in range(M)]
         return dict(title=title, params=dict(items=ids, requirement_min_fraction=0.7),
                     hidden=dict(recipes={i: it["recipe"] for i, it in zip(ids, items)}, verdicts={i: it["verdict"] for i, it in zip(ids, items)},
@@ -622,15 +663,18 @@ def templates():
           f4_pwm("late-enable-b", "Repair the master PWM scoreboard: late enable (second hidden draw)", n_acc=30, n_rej=20, rate=0.9)]
     # ---- F5
     pk = dict(mode="plain", resn=(0, 2), div=(0, 1))
+    # the enable gap (in pulse periods) is drawn over one range for every kind but the late-enable false alarm (6..9: its mechanism)
+    # and the enable-ignored mutant (at least 1), so the enable write lead does not separate the kinds (bench/AUDIT_05b.md)
+    GAP = (0, 9)
     T += [f5("pwm", "master", "plain", "Diagnose ten master PWM traces", [
-              ("m_fullcycle", pk, (0, 2), "violating", "ACCEPT"), ("m_en_ignored", pk, (1, 3), "violating", "ACCEPT"),
-              ("m_duty_half", dict(mode="plain", resn=(1, 2), div=(0, 1)), (0, 2), "violating", "REJECT"), ("m_stuck0", pk, (0, 2), "violating", "REJECT"),
-              ("master", dict(mode="plain", resn=(0, 1), div=(0, 0)), (6, 9), "conformant", "REJECT"), ("master", pk, (0, 2), "conformant", "ACCEPT")]),
+              ("m_fullcycle", pk, GAP, "violating", "ACCEPT"), ("m_en_ignored", pk, (1, 9), "violating", "ACCEPT"),
+              ("m_duty_half", dict(mode="plain", resn=(1, 2), div=(0, 1)), GAP, "violating", "REJECT"), ("m_stuck0", pk, GAP, "violating", "REJECT"),
+              ("master", dict(mode="plain", resn=(0, 1), div=(0, 0)), (6, 9), "conformant", "REJECT"), ("m_stuck0", dict(mode="plain", resn=(0, 1), div=(0, 0)), (6, 9), "violating", "REJECT"), ("master", pk, GAP, "conformant", "ACCEPT")]),
           f5("pwm", "master", "mixed", "Diagnose ten master PWM traces (plain and blink)", [
-              ("m_fullcycle", pk, (0, 2), "violating", "ACCEPT"), ("m_duty_half", dict(mode="blink", resn=(1, 2), x=(0, 3), y=(0, 3)), (0, 2), "violating", "ACCEPT"),
-              ("m_phase_ignored", dict(mode="plain", resn=(1, 2), div=(0, 1), phase_nonzero=True), (0, 2), "violating", "REJECT"),
-              ("master", dict(mode="plain", resn=(0, 1), div=(0, 0)), (6, 9), "conformant", "REJECT"), ("master", dict(mode="blink", resn=(0, 2), x=(5, 9), y=(5, 9)), (0, 1), "conformant", "ACCEPT"),
-              ("m_duty_half", dict(mode="blink", resn=(1, 2), x=(5, 9), y=(5, 9)), (0, 1), "violating", "REJECT")]),
+              ("m_fullcycle", pk, GAP, "violating", "ACCEPT"), ("m_duty_half", dict(mode="blink", resn=(1, 2), x=(0, 3), y=(0, 3)), GAP, "violating", "ACCEPT"),
+              ("m_phase_ignored", dict(mode="plain", resn=(1, 2), div=(0, 1), phase_nonzero=True), GAP, "violating", "REJECT"),
+              ("master", dict(mode="plain", resn=(0, 1), div=(0, 0)), (6, 9), "conformant", "REJECT"), ("m_stuck0", dict(mode="plain", resn=(0, 1), div=(0, 0)), (6, 9), "violating", "REJECT"), ("master", dict(mode="blink", resn=(0, 2), x=(5, 9), y=(5, 9)), GAP, "conformant", "ACCEPT"),
+              ("m_duty_half", dict(mode="blink", resn=(1, 2), x=(5, 9), y=(5, 9)), GAP, "violating", "REJECT")]),
           f5("pwm", "eg", "plain", "Diagnose ten earlgrey PWM traces", [
               ("eg_period", pk, (0, 2), "violating", "ACCEPT"), ("eg_phase_ignored", dict(mode="plain", resn=(1, 2), div=(0, 1), phase_nonzero=True), (0, 2), "violating", "ACCEPT"),
               ("eg_duty_half", dict(mode="plain", resn=(1, 3), div=(0, 1)), (0, 2), "violating", "REJECT"), ("eg", pk, (0, 2), "conformant", "ACCEPT"),
@@ -640,15 +684,20 @@ def templates():
               ("eg_duty_half", dict(mode="plain", resn=(1, 3), div=(0, 1)), (0, 2), "violating", "REJECT"), ("eg", pk, (0, 2), "conformant", "ACCEPT"),
               ("eg", dict(mode="blink", resn=(0, 2), x=(2, 6), y=(2, 6)), (0, 1), "conformant", "ACCEPT")])]
     for v in ("master", "eg"):
-        late = [(None, (1, 0), False, 2, "conformant", "REJECT")] if v == "master" else []
+        F = FREE
+        # the two false-alarm kinds fix what their mechanism needs (inactive pcl level 1, no clear; polarity 0 for class F1, polarity 1
+        # with a late agent update for class F2); every other kind draws those fields, so none of them names the kind
+        # each false-alarm kind is paired with a violating kind drawn with the same setup, so that setup predicts neither
+        late = [(None, (1, 0), False, (2, 10), 1, "conformant", "REJECT"), ("ctl_short", (1, 0), False, (2, 10), 1, "violating", "REJECT")] if v == "master" else []
+        inactive_fa = (None, (1, 0), False, F, 0, "conformant", "REJECT")
         T += [f5("pattgen", v, "a", f"Diagnose ten {v} PATTGEN traces", [
-                  ("pcl_period", (0, 0), True, 0, "violating", "ACCEPT"), ("extra_rep", (0, 0), True, 0, "violating", "ACCEPT"),
-                  ("ctl_bit_order", (0, 0), True, 0, "violating", "REJECT"), (None, (1, 0), False, 0, "conformant", "REJECT"),
-                  (None, (0, 0), True, 0, "conformant", "ACCEPT")]),
+                  ("pcl_period", F, F, F, F, "violating", "ACCEPT"), ("extra_rep", F, F, F, F, "violating", "ACCEPT"),
+                  ("ctl_bit_order", F, F, F, F, "violating", "REJECT"), inactive_fa, ("ctl_bit_order", (1, 0), False, F, 0, "violating", "REJECT"),
+                  (None, F, F, F, F, "conformant", "ACCEPT")]),
               f5("pattgen", v, "b", f"Diagnose ten {v} PATTGEN traces (second draw)", [
-                  ("pda_idle_inv", (0, 0), True, 0, "violating", "ACCEPT"), ("done_early", (0, 0), True, 0, "violating", "ACCEPT"),
-                  ("ctl_short", (0, 0), True, 0, "violating", "REJECT"), (None, (1, 0), False, 0, "conformant", "REJECT"),
-                  (None, (0, 0), True, 0, "conformant", "ACCEPT")] + late)]
+                  ("pda_idle_inv", F, F, F, F, "violating", "ACCEPT"), ("done_early", F, F, F, F, "violating", "ACCEPT"),
+                  ("ctl_short", F, F, F, F, "violating", "REJECT"), inactive_fa, ("ctl_short", (1, 0), False, F, 0, "violating", "REJECT"),
+                  (None, F, F, F, F, "conformant", "ACCEPT")] + late)]
     # ---- F6
     for v in ("master", "eg"):
         T += [f6_pg(v, "deadcheck", f"Find a check of the {v} PATTGEN bench that cannot fire", dict(prediv=(0, 5), len=(1, 10), reps=(0, 3))),

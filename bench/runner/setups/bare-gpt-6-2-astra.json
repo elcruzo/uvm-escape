@@ -1,0 +1,27 @@
+{
+ "name": "bare/gpt-6.2-astra",
+ "arm": "bare",
+ "max_usd": 40,
+ "routes": [
+  {
+   "provider": "openai",
+   "model": "gpt-6.2-astra",
+   "key": "OPENAI_API_KEY",
+   "reasoning": "high",
+   "max_output": 32000
+  },
+  {
+   "provider": "codex-login",
+   "model": "gpt-6.2-astra",
+   "reasoning": "high"
+  }
+ ],
+ "training_cutoff": "2026-05-18 (OpenAI GPT-6.2 Astra model page, developers.openai.com/api/docs/models/gpt-6.2-astra, read 2026-12-08: May 18, 2026)",
+ "provider_retains_inputs": "API with store=false; the login route follows the ChatGPT plan's terms (not checked)",
+ "limits": {
+  "max_turns": 200,
+  "wall_s": 3600,
+  "memory": "6g",
+  "cpus": "2"
+ }
+}
