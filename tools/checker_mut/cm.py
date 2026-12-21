@@ -81,7 +81,9 @@ def build(version, tag, mut=None, jobs=8, extra=()):
     shutil.rmtree(d, ignore_errors=True); d.mkdir(parents=True)
     # One fixed work path per version: identical paths across mutants let ccache reuse every
     # translation unit the mutation does not touch (precompiled headers record absolute paths).
-    w = BUILD / version / "work"
+    # Correction 13 of docs/AUDIT_E12.md: one work directory per caller process (ccache still matches
+    # across mutants of one process); two callers never share a work path.
+    w = BUILD / version / f"work_{os.getpid()}"
     shutil.rmtree(w, ignore_errors=True); w.mkdir(parents=True)
     art_root = w / "art"
     shutil.copytree(ROOT / "artifacts/opentitan_pwm" / VERDIR[version], art_root / VERDIR[version])

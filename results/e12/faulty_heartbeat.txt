@@ -1,0 +1,8 @@
+eg faulty traces 296 unmutated ACCEPT 202 REJECT 94
+eg SDL-335 SURVIVED weaker=0 stronger=0
+eg SDL-342 SURVIVED weaker=0 stronger=0
+eg SDL-367 KILLED weaker=38 stronger=0
+eg SDL-368 SURVIVED weaker=0 stronger=0
+eg SDL-375 KILLED weaker=20 stronger=0
+master faulty traces 296 unmutated ACCEPT 6 REJECT 290
+master SDL-392 SURVIVED weaker=0 stronger=0
