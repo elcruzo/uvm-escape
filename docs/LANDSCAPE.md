@@ -844,6 +844,61 @@ Section 3.5.2 cross-references a further 9 datasets that are described under A a
 - **Relation.** Complementary (validation of a testbench without a golden design).
 - **Status.** VERIFIED (abstract).
 
+#### B15. Measuring the Checker: Mutation Analysis for GPU-Kernel Benchmark Oracles
+
+- **Organisation.** Mingzhe Du and three co-authors (names not read).
+- **Date.** 2026-09-02 (arXiv v1, per the listing summary).
+- **URL.** https://arxiv.org/abs/2609.22220
+- **Description.** Reported to apply mutation analysis to the correctness checkers of a GPU-kernel benchmark, with a released artifact (KernelBench-M).
+- **Grading.** Tool re-execution (reported).
+- **Scale.** Reported: 188 problems, about 10,000 mutants (not read).
+- **Relation.** Adjacent: grades the checker of a benchmark by mutation, as `docs/RESULTS_E12.md` grades a UVM checker by checker mutation.
+- **Status.** UNVERIFIED (seen in a search-engine summary on 2026-12-20; not opened; nothing here is a quotation, L1 and L15).
+
+#### B16. Beyond Coverage and Mutation: A Blind-Spot Analysis of LLM-Generated Unit Tests
+
+- **Organisation.** Not read.
+- **Date.** 2026-10 (arXiv number 2610.32548).
+- **URL.** https://arxiv.org/abs/2610.32548
+- **Description.** Reported to define an oracle-strength measure that perturbs return values and exceptions to test whether assertions notice.
+- **Grading.** Tool re-execution (reported).
+- **Scale.** Not read.
+- **Relation.** Adjacent (software): oracle adequacy separate from coverage.
+- **Status.** UNVERIFIED (seen in a search-engine summary on 2026-12-20; not opened; nothing here is a quotation, L1 and L15).
+
+#### B17. Oracles That Cannot Fail: Anchoring and the Expectation That Moves With the Fault
+
+- **Organisation.** Not read.
+- **Date.** 2026-08 (arXiv number 2608.17214).
+- **URL.** https://arxiv.org/abs/2608.17214
+- **Description.** Only the title was seen. The title names the mechanism of E11 Finding B (an expectation that follows the observed behaviour); whether the paper describes the same mechanism is not established.
+- **Grading.** Not read.
+- **Scale.** Not read.
+- **Relation.** Possible overlap with E11, Section 3.3; to be read before any comparison is written.
+- **Status.** UNVERIFIED (seen in a search-engine summary on 2026-12-20; not opened; nothing here is a quotation, L1 and L15).
+
+#### B18. LLM-Based Test Oracles: Source-of-Authority Taxonomy, a systematic literature review
+
+- **Organisation.** Not read.
+- **Date.** 2026-07 (arXiv number 2607.05031).
+- **URL.** https://arxiv.org/abs/2607.05031
+- **Description.** Reported to find that few LLM-oracle studies measure oracle quality by mutation killing.
+- **Grading.** Literature review.
+- **Scale.** Not read.
+- **Relation.** Context for the oracle-independence argument.
+- **Status.** UNVERIFIED (seen in a search-engine summary on 2026-12-20; not opened; nothing here is a quotation, L1 and L15).
+
+#### B19. Practitioner reports of transaction-handle reuse in UVM analysis paths
+
+- **Organisation.** Verification Academy forum threads; DVCon scoreboarding papers.
+- **Date.** various.
+- **URL.** https://verificationacademy.com/forums/uvm/analysistlmfifo-only-gets-latest-trans
+- **Description.** Forum threads report the symptom that every queued item shows the last transaction when a producer writes one reused handle, and recommend cloning. Reported as a common beginner error.
+- **Grading.** Practitioner reports.
+- **Scale.** Not applicable.
+- **Relation.** Prior record of the pattern behind E11 Finding B; no record found of its masking of dropped results.
+- **Status.** UNVERIFIED (seen in a search-engine summary on 2026-12-20; not opened; nothing here is a quotation, L1 and L15).
+
 ### 3.3 Category C: formal analysis of testbench code; UVM on open-source simulators
 
 #### C01. UVM support in Verilator
@@ -899,6 +954,17 @@ Not found in this search for category C: a formal semantics or formalisation of 
 (phasing, TLM ports, analysis FIFOs); model checking or symbolic execution applied to UVM
 scoreboard or monitor code; a published synthesizable port of a production UVM scoreboard.
 Queries 7, 18, 33, 40, 44 and 45 of `tools/landscape_queries.txt` address these topics.
+
+#### C04. Open-Source LLM-Driven Formal Verification: A Multi-Agent Pipeline for RTL Repair
+
+- **Organisation.** Not read.
+- **Date.** 2026-07 (arXiv number 2607.28877).
+- **URL.** https://arxiv.org/abs/2607.28877
+- **Description.** Reported to have an LLM write a typed intermediate representation from which a compiler emits SystemVerilog assertions, with Yosys, SymbiYosys and Z3 in the loop.
+- **Grading.** Tool re-execution (reported).
+- **Scale.** Not read.
+- **Relation.** Candidate method for generating checker ports with the toolchain of this project (`docs/SELF_REVIEW_03.md`, Section 3).
+- **Status.** UNVERIFIED (seen in a search-engine summary on 2026-12-20; not opened; nothing here is a quotation, L1 and L15).
 
 ### 3.4 Category D: companies and projects building AI agents for design verification
 
@@ -1135,6 +1201,17 @@ Queries 7, 18, 33, 40, 44 and 45 of `tools/landscape_queries.txt` address these 
   testbenches).
 - **Status.** UNVERIFIED. Reason: the repository page returned a bot challenge; content known
   from a search summary only.
+
+#### D18. Autonomous verification agents of the three EDA vendors (2026)
+
+- **Organisation.** Synopsys, Cadence, Siemens EDA.
+- **Date.** 2026-02 to 2026-07 (reported).
+- **URL.** https://mindpattern.ai/s/cross-category-all-three-eda-incumbents-shipped-long-running-autonomous-agents-in-the-same-week
+- **Description.** Secondary news reports that each vendor shipped agents that generate testbenches, test plans and verification code. Vendor figures are the vendors' own.
+- **Grading.** Self-report (vendors).
+- **Scale.** Products.
+- **Relation.** Context: generated scoreboards are a growing population of checkers to be audited.
+- **Status.** UNVERIFIED (seen in a search-engine summary on 2026-12-20; not opened; nothing here is a quotation, L1 and L15).
 
 ### 3.5 Category E: datasets
 
@@ -1422,3 +1499,4 @@ checker itself as the task, in either error direction.
 | Date | Change |
 |---|---|
 | 2026-11-23 | First edition. 48 queries run (`tools/landscape_queries.txt`). 66 entries added: A 26, B 14, C 3, D 17, E 6; 60 VERIFIED at some depth, 6 UNVERIFIED (A19, A20, D02, D04, D17, E06). Partially unverified fields inside VERIFIED entries: A13 (AAAI figures), A16 and E04 (dataset sizes), A04 (problem count), D01 (company figures). No entry superseded. Sources blocked on fetch: cadence.com, semiwiki.com, vmblog.com, doria.fi. |
+| 2026-12-20 | Seven entries added from four standard and four extended web searches (E11/E12 session): B15 to B19, C04, D18, each UNVERIFIED (search summary only). Summary table of Section 2 not extended; no entry superseded. |

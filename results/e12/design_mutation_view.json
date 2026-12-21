@@ -1,0 +1,85 @@
+{
+ "pattgen_eg_planted": {
+  "nondetected_with_escape": 3,
+  "detected": 2,
+  "excluded_all_runs": 1,
+  "mutants": 6
+ },
+ "pattgen_eg_src": {
+  "detected": 67,
+  "nondetected_no_violation": 78,
+  "not_activated": 93,
+  "nondetected_with_escape": 25,
+  "excluded_all_runs": 5,
+  "mutants": 268
+ },
+ "pattgen_eg_yosys": {
+  "not_activated": 107,
+  "nondetected_with_escape": 18,
+  "nondetected_no_violation": 76,
+  "detected": 97,
+  "excluded_all_runs": 3,
+  "mutants": 301
+ },
+ "pattgen_master_planted": {
+  "nondetected_with_escape": 3,
+  "detected": 2,
+  "excluded_all_runs": 1,
+  "mutants": 6
+ },
+ "pattgen_master_src": {
+  "detected": 68,
+  "nondetected_no_violation": 80,
+  "not_activated": 93,
+  "excluded_all_runs": 5,
+  "nondetected_with_escape": 21,
+  "mutants": 267
+ },
+ "pattgen_master_yosys": {
+  "not_activated": 108,
+  "detected": 98,
+  "nondetected_no_violation": 76,
+  "nondetected_with_escape": 17,
+  "excluded_all_runs": 2,
+  "mutants": 301
+ },
+ "pwm_eg_planted": {
+  "detected": 2,
+  "nondetected_with_escape": 3,
+  "mutants": 5
+ },
+ "pwm_eg_src": {
+  "nondetected_with_escape": 89,
+  "detected": 148,
+  "not_activated": 106,
+  "nondetected_no_violation": 3,
+  "mutants": 346
+ },
+ "pwm_eg_yosys": {
+  "not_activated": 146,
+  "detected": 105,
+  "nondetected_with_escape": 50,
+  "mutants": 301
+ },
+ "pwm_master_planted": {
+  "nondetected_with_escape": 1,
+  "detected": 4,
+  "mutants": 5
+ },
+ "pwm_master_src": {
+  "detected": 228,
+  "not_activated": 85,
+  "nondetected_no_violation": 5,
+  "nondetected_with_escape": 25,
+  "excluded_all_runs": 2,
+  "mutants": 345
+ },
+ "pwm_master_yosys": {
+  "not_activated": 140,
+  "detected": 140,
+  "nondetected_with_escape": 19,
+  "nondetected_no_violation": 1,
+  "excluded_all_runs": 1,
+  "mutants": 301
+ }
+}
