@@ -5,7 +5,7 @@ before, and what is still open. Entries are dated. This file is versioned; it is
 project memory. Evidence labels (verified / secondhand / hypothesis) follow `AGENTS.md`,
 Section 3.1.
 
-Last updated: 2026-12-20 (E11 rows added on branch `e11-simpleadder`; E12 rows on branch `checker-mutation`; the rows of 2026-11-24 are unchanged).
+Last updated: 2026-12-30 (E11 rows added on branch `e11-simpleadder`; E12 rows on branch `checker-mutation`; the rows of 2026-11-24 are unchanged).
 
 Reading rule (2026-11-24, `AGENTS.md`, Section 3.1, rule 6): wherever a row of this file names
 "the E02 false alarm", "the E02 behaviour" or "the late-enable class", it denotes the finding
@@ -17,6 +17,7 @@ regression and not reproduced in the full dvsim bench.
 
 | Date | State |
 |---|---|
+| 2026-12-30 | The entry README links to the original research record in `RESEARCH.md`. `make demo` runs the E11 baseline, escape and severity control. A full bench PWM sequence patch is prepared but not run; human review is pending. |
 | 2026-11-23 | Artifacts pinned for two OpenTitan PWM versions. Real `pwm_core` simulates under Verilator for both. `scripts/setup.sh` verified in an empty directory. Self-review 01 complete. Spec oracle, checker models and replay engine in progress. No conformance result. Superseded by the next row on 2026-11-23. |
 | 2026-11-23 (second entry) | Delivered: oracle revision 2 (two verdict layers), checker ports, replay engine on the real UVM classes, container image, product machines `conf_top2` and `conf_rtl`. Results recorded: E01 (calibration against the master RTL), E02 (false alarm of the master scoreboard; audit verdict CONFIRMED WITH QUALIFICATION: reduced environment, trigger condition `G >= 5P + 3 + skew`, nearly unreachable by the regression, not reproduced in the full dvsim bench), E03 (formal search reaches the E02 class unguided, also at scoreboard lead 3 to 4). Benchmark design with six validated tasks; paper draft; upstream issue drafted, not filed. In progress: E04, E05, PATTGEN, audit of the benchmark grader. Not started: SPI Host, CSRNG, openTPU, agent evaluation, large-scale campaign. Sources: `README.md`, Section 4; `docs/RESULTS_E01.md` to `RESULTS_E03.md`. Superseded by the next row on 2026-11-24. |
 | 2026-11-24 | Four targets (PWM, PATTGEN, SPI Host, CSRNG), each with a documentation-only oracle at revision 2, checker ports, a replay engine and an RTL harness; each of the twelve components has an independent audit of its first revision, with the corrections committed and no re-audit. Results at revision 2 after adversarial audits: E04, E05, E06, E08. E07 is a draft; E09 (per-requirement matrix), the extraction study, the benchmark expansion, the scale campaign, the patent package and the fact check are in progress. The upstream issue `lowRISC/opentitan#32615` is filed with a public gist and one follow-up comment; no maintainer response is recorded. Novelty record and patent-literature record delivered, each with an audit. The repository is private and not released. No closure, no complete class list and no first-of-kind claim. Sources: `README.md`, Sections 4 and 16; `git log` to `b57fa12`. Supersedes the row above. Superseded by the next row on 2026-11-24. |
