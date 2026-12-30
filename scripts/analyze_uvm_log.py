@@ -4,6 +4,8 @@ import argparse
 import re
 from pathlib import Path
 
+from simpleadder_trace import decode_oracle_events, decode_pins
+
 
 def analyze(text):
     summaries = re.findall(
@@ -17,8 +19,43 @@ def analyze(text):
         return report
     error, fatal = map(int, summaries[0])
     report.append(f"UVM errors: {error}, fatals: {fatal}")
+    try:
+        pins = decode_pins(text)
+        events = decode_oracle_events(text)
+    except ValueError as exc:
+        report.append(f"Verdict: inconclusive (tutorial trace: {exc})")
+        return report
+    if pins is not None:
+        report.append(
+            f"PIN reconstruction: {pins['spec_ops']} operations, "
+            f"{pins['spec_frames']} frames, {pins['spec_value_mismatch']} value mismatches"
+        )
+    if pins is not None and events is not None and pins != events:
+        report.append("Verdict: inconclusive (PIN and operation records disagree)")
+        return report
+    evidence = pins if pins is not None else events
+    if pins is None and events is not None:
+        report.append(
+            f"Operation records: {events['spec_ops']} operations, "
+            f"{events['spec_frames']} frames, {events['spec_value_mismatch']} value mismatches"
+        )
     if not results:
-        report.append("Verdict: no oracle result; specification conformance is unknown")
+        if evidence is None:
+            report.append("Verdict: no oracle result; specification conformance is unknown")
+        else:
+            comparisons = len(re.findall(r"(?m)^CMP n=\d+ ", text))
+            if not comparisons:
+                comparisons = len(re.findall(
+                    r"(?m)^UVM_(?:INFO|ERROR|FATAL)\b[^\n]*\[compare\]\s*Test: (?:OK|Fail)!", text
+                ))
+            if not comparisons:
+                report.append("Verdict: inconclusive (no observed checker comparisons)")
+            elif evidence["spec_violation"] and error + fatal == 0:
+                report.append("Verdict: candidate escape in this tutorial trace")
+            elif evidence["spec_violation"]:
+                report.append("Verdict: tutorial violation and UVM failure")
+            else:
+                report.append("Verdict: no tutorial violation reconstructed")
         return report
     fields = dict(re.findall(r"(\w+)=(\d+)", results[0]))
     required = {"uvm_error", "uvm_fatal", "test_passes", "compares", "spec_ops",
@@ -27,6 +64,11 @@ def analyze(text):
         report.append("Verdict: inconclusive (incomplete RESULT)")
         return report
     values = {k: int(fields[k]) for k in required}
+    if evidence is not None:
+        for key, value in evidence.items():
+            if key not in fields or int(fields[key]) != value:
+                report.append(f"Verdict: inconclusive (trace reconstruction disagrees on {key})")
+                return report
     if (error != values["uvm_error"] or fatal != values["uvm_fatal"]
             or values["test_passes"] != int(error + fatal == 0)):
         report.append("Verdict: inconclusive (inconsistent UVM counts)")

@@ -26,7 +26,8 @@ The command fetches pinned tutorial and UVM sources, builds the replay and runs
 a clean baseline, the fault and a severity control. It prints the checker and
 oracle verdicts. The first build may take a few minutes. Logs are in
 `build/demo/`. The demo uses the original scoreboard comparison with logging
-added through a factory override. See [demo details](docs/DEMO.md).
+added through a factory override. The demo also reconstructs results from
+pin samples and checks them against the simulation summary. See [demo details](docs/DEMO.md).
 
 ## Read a simulation log
 

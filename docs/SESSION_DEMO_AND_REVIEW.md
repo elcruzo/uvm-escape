@@ -27,6 +27,7 @@ and provide a human review brief while preserving the research record.
 | R2 | A fresh source tree built and ran the demo. | verified | Exported HEAD with git archive, copied the changed Makefile and demo scripts, then ran `make demo`; Verilator build took 55 seconds on macOS arm64. |
 | R3 | The proposed patch applies to the pinned template. | verified | `git apply --check` against the upstream template fetched at the pinned commit. |
 | R4 | Stored E11 logs distinguish the escape from the severity control. | verified | Ran `python3 scripts/analyze_uvm_log.py` on the two stored mutant logs. The escape has 15 oracle mismatches and zero errors. The control has 15 errors. |
+| R5 | The upgraded demo reconstructs all three runs from pins. | verified | `make demo` reports agreement on 16 operations per run. Saved E11 operation records also reproduce the 15 mismatches. |
 
 ## 4. Corrections to earlier claims
 

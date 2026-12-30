@@ -19,5 +19,6 @@ not derived independently of the checker. This is a guided replay, not a
 formal discovery or evidence of a full OpenTitan run.
 
 The script checks that comparisons and oracle frames occurred and exits nonzero
-on unexpected results. Logs are in `build/demo/`. For the research context see
+on unexpected results. It also reconstructs operations and results from the
+logged pins and checks those counts against the simulation result. Logs are in `build/demo/`. For the research context see
 [RESULTS_E11](RESULTS_E11.md) and [AUDIT_E11](AUDIT_E11.md).

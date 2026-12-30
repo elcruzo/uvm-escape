@@ -15,10 +15,10 @@ project's reduced replay does not establish support for the complete bench.
 
 ## Read an existing log
 
-\`\`\`sh
+```sh
 python3 scripts/analyze_uvm_log.py results/e11/logs/env_seq-orig_gap-0_sb-instr_mon-orig_mut-1.log
 python3 scripts/analyze_uvm_log.py path/to/simulation.log
-\`\`\`
+```
 
 The reader processes a single simulation log. It reads the UVM severity
 summary and, when present, the replay's `RESULT` record. It also counts
@@ -31,6 +31,32 @@ value mismatches and zero UVM errors or fatals. The severity control reports
 15 UVM errors for the same fault. These are reduced tutorial runs.
 The unmodified tutorial log has no oracle record, so the reader cannot infer
 specification conformance from its severity counts.
+
+## Reconstruct tutorial pins
+
+The tutorial supports `+TRACE` to print a sample at each falling clock edge.
+The reader decodes the serial operands and result frames, computes the sums
+and checks the counts against `RESULT` when it is present. It can also
+use tutorial comparison messages when the final `RESULT` is absent.
+
+This decoder assumes the simpleadder protocol and complete, evenly spaced
+samples. It flags unknown values, gaps and partial frames. Missing samples
+at the beginning or end may be undetectable. A candidate escape still needs
+review of the stimulus, trace boundaries and checker activity. Other DUTs
+need their own protocol decoder.
+
+Run the decoder checks with
+```sh
+python3 -m unittest discover -s scripts -p 'test_*.py'
+```
+
+## Reconstruct saved tutorial records
+
+Older E11 logs include `ORACLE_OP` and `ORACLE_FRAME` records. The reader
+recomputes sums from the operands and compares them with the recorded frames.
+When raw pins are also present, it checks both reconstructions. These records
+still depend on the simulator's sampling and the tutorial protocol. Missing
+records at the end of a truncated log may resemble missing results.
 
 ## Full bench evidence
 
