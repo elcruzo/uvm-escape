@@ -55,13 +55,13 @@ Current state (2026-11-24, second refresh; `git log` to `e616213`):
 | Paper | `paper/main.tex` and the conference-length `paper/main_conf.tex`, revised after `paper/AUDIT_03.md` (commit `23dd62b`, named the fifth draft there). Audits: `paper/AUDIT_01.md` (first draft), `AUDIT_02.md` (third), `AUDIT_03.md` (fourth). The last round of corrections has no independent check; not submission-ready; not submitted. |
 | Standing limitations | No closure and no complete class list on any target; no class was found unguided; every regression rate is an estimate; every bounded statement is about a port in its exact space; a SOUND cell of E09 is a statement about a port and not about the real classes or a requirement as a whole; no formal use of a generated model; every corpus rate depends on its denominator; nothing is reproduced in the dvsim bench (`README.md`, Section 4.6). |
 
-The authoritative status is `README.md`, Section 4.
+The authoritative historical research status is `RESEARCH.md`, Section 4. The short `README.md` links to it.
 
 ## 2. Reading order
 
 | Order | File | Content |
 |---|---|---|
-| 1 | `README.md` | Overview, status tables, standing limitations, quickstart, public record. |
+| 1 | `README.md`, `RESEARCH.md` | Entry point and demo; detailed research status, limitations and setup. |
 | 2 | `MEMORY.md` | Decisions with reasons, known pitfalls, open questions. |
 | 3 | `docs/RESULTS_E04.md`, `RESULTS_E05.md`, `RESULTS_E06.md`, `RESULTS_E07.md`, `RESULTS_E08.md`, each with `docs/AUDIT_E0n.md`; `docs/RESULTS_E09.md` with `docs/AUDIT_E09.md` and `docs/AUDIT_E09_02.md` | The results at revision 2 (E09: revision 3) and the adversarial audits; in each audit the section "claims a paper may make" (E07: Section 10, "What survives"; E09: Section 11 of the second audit with Section 11.4 of the first) is the ceiling for any statement. |
 | 4 | `docs/RESULTS_E01.md`, `RESULTS_E02.md`, `RESULTS_E03.md`; `harness/replay/AUDIT_01.md` | The first results and the audit of E02. |
@@ -101,7 +101,7 @@ and does not follow this reading order: of the items above its access list conta
 4. **Scenario scope is stated.** A v1 result is reported as a "config-before-enable" result.
    No claim about the master checker is made from v1 alone (SELF_REVIEW_01, E2).
 5. **Status tables are kept true.** A change that completes, breaks or invalidates a component
-   updates `README.md` Section 4 in the same commit.
+   updates `RESEARCH.md` Section 4 in the same commit.
 6. **E02 is stated with its qualification.** Every sentence that states the E02 finding carries,
    in the same sentence, the audit's qualification: confirmed on the unmodified classes in a
    reduced environment; trigger condition `G >= 5P + 3 + skew`; nearly unreachable by the
@@ -446,7 +446,7 @@ remains in force for oracle authors (Section 3.3).
    `command gh auth token --hostname github.com --user elcruzo`. Use `command gh`: the
    interactive shell wraps `gh`.
 5. No force-push to `main`. No history rewriting after a push.
-6. A commit that adds or changes a result also updates the `README.md` status table and
+6. A commit that adds or changes a result also updates the `RESEARCH.md` status table and
    `MEMORY.md`. Subagents do not edit these two files: a subagent's report states, under
    "Open items", the exact rows to change, and the lead applies them in the commit that carries
    the result. None of the seven result commits between `abfa32b` and `d1dc4a0` did so
@@ -501,7 +501,7 @@ This standard applies to every document, report, commit message and code comment
 
 ## 11. Session checklist
 
-1. Read `MEMORY.md` and the `README.md` status table.
+1. Read `MEMORY.md` and the `RESEARCH.md` status table.
 2. Confirm the directory assignment (Section 7) and, for oracle work, the access list
    (Section 3.3).
 3. Do the work; label every statement (Section 3.1).
@@ -509,5 +509,5 @@ This standard applies to every document, report, commit message and code comment
    reporting it (Section 3.5, L3), and apply L8 to L11 to every escape, class and bounded
    statement.
 5. Use private names for every scratch file and job (L13); remove the scratch at the end.
-6. Update the `README.md` status table and `MEMORY.md`.
+6. Update the `RESEARCH.md` status table and `MEMORY.md`.
 7. Return a report in the form of `docs/REPORT_TEMPLATE.md`.

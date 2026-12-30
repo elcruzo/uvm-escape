@@ -50,3 +50,7 @@ lint:
 
 clean:
 	rm -rf build/examples obj_dir tools/__pycache__ rtl_harness/__pycache__
+
+.PHONY: demo
+demo:
+	bash scripts/demo.sh
